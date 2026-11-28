@@ -9,7 +9,7 @@ modules:
   - Mathlib.MeasureTheory.Function.EssSup
   - Mathlib.MeasureTheory.Integral.MeanInequalities
 explains:
-  E3: [MeasureTheory.eLpNorm, MeasureTheory.MemLp, essSup, ENNReal.lintegral_mul_le_Lp_mul_Lq, ENNReal.lintegral_Lp_add_le, MeasureTheory.eLpNorm_add_le]
+  E3: [MeasureTheory.eLpNorm, MeasureTheory.MemLp, essSup, ENNReal.lintegral_mul_le_Lp_mul_Lq, ENNReal.lintegral_Lp_add_le, MeasureTheory.eLpNorm_add_le, NNReal.lintegral_mul_le_Lp_mul_Lq]
   E2: [MeasureTheory.eLpNorm', MeasureTheory.eLpNormEssSup, MeasureTheory.eLpNorm_eq_lintegral_rpow_eNorm_toReal, MeasureTheory.eLpNorm_one_eq_lintegral_eNorm, MeasureTheory.eLpNorm_exponent_top, MeasureTheory.eLpNorm_of_not_aestronglyMeasurable, essSup_eq_sInf, ENNReal.ae_le_essSup, MeasureTheory.eNorm_ae_le_eLpNormEssSup, MeasureTheory.eLpNorm_eq_zero_iff, MeasureTheory.MemLp.add, MeasureTheory.eLpNorm_add_le', MeasureTheory.eLpNorm_le_eLpNorm_mul_rpow_measure_univ, MeasureTheory.MemLp.mono_exponent, MeasureTheory.eLpNorm_smul_le_mul_eLpNorm]
   E1: auto
 families: []
@@ -105,6 +105,21 @@ Hölder for functions with values in `ℝ≥0∞` is `ENNReal.lintegral_mul_le_L
 <?decl MeasureTheory.eLpNorm_smul_le_mul_eLpNorm?>
 :::
 
+**Corollary 5 (Hölder for functions with values in $[0, \infty)$).** Let $1 < p < \infty$ and $\frac1p + \frac1q = 1$, and let $f, g : X \to [0, \infty)$ be almost everywhere equal to measurable functions. Then, in $[0, \infty]$,
+$$\int f g \, d\mu \le \Big( \int f^p \, d\mu \Big)^{1/p} \Big( \int g^q \, d\mu \Big)^{1/q}.$$
+
+*Proof.* The functions are nonnegative, so $|fg| = fg$, $\|f\|_p = (\int f^p \, d\mu)^{1/p}$ and $\|g\|_q = (\int g^q \, d\mu)^{1/q}$, all as elements of $[0, \infty]$. Theorem 2 gives the claim. The integrals of Chapter 4 do not change when $f$ and $g$ change on a null set, so the hypothesis of measurability almost everywhere is enough. $\square$
+
+The point of the corollary is the type of the values. A function with values in $[0, \infty)$ has finite values at every point, and the product $f(x) g(x)$ is the product of real numbers, with no convention for $0 \cdot \infty$.
+
+::: mathlib
+`NNReal.lintegral_mul_le_Lp_mul_Lq` · `Mathlib.MeasureTheory.Integral.MeanInequalities`
+
+For `f g : α → ℝ≥0` with `AEMeasurable f μ` and `AEMeasurable g μ`, and `p.HolderConjugate q` for real `p, q`: `∫⁻ a, ↑((f * g) a) ∂μ ≤ (∫⁻ a, ↑(f a) ^ p ∂μ) ^ (1 / p) * (∫⁻ a, ↑(g a) ^ q ∂μ) ^ (1 / q)`. Mathlib proves it from `ENNReal.lintegral_mul_le_Lp_mul_Lq`, because the coercion `ℝ≥0 → ℝ≥0∞` maps products to products.
+
+<?decl NNReal.lintegral_mul_le_Lp_mul_Lq?>
+:::
+
 ### Examples
 
 **Example (Powers on the interval and on the half line).** Let $a > 0$ and $f(x) = x^{-a}$. On $(0, 1)$ with Lebesgue measure, $\int_0^1 x^{-ap} \, dx$ is $\frac{1}{1 - ap}$ if $ap < 1$ and $\infty$ otherwise (Chapter 8, Section 1). So $f \in \mathcal{L}^p(0, 1)$ exactly when $p < 1/a$. On $(1, \infty)$, the integral $\int_1^\infty x^{-ap} \, dx$ is finite exactly when $ap > 1$. So $f \in \mathcal{L}^p(1, \infty)$ exactly when $p > 1/a$. With $a = 1/2$: $x^{-1/2}$ on $(0, 1)$ is in $\mathcal{L}^1$ but not in $\mathcal{L}^2$, which agrees with Proposition 4. The function $x^{-1}$ on $(1, \infty)$ is in $\mathcal{L}^2$ but not in $\mathcal{L}^1$. So Proposition 4 fails when $\mu(X) = \infty$, and on $(0, \infty)$ neither of $\mathcal{L}^1$ and $\mathcal{L}^2$ contains the other.
@@ -112,6 +127,10 @@ Hölder for functions with values in `ℝ≥0∞` is `ENNReal.lintegral_mul_le_L
 **Counterexample (Minkowski fails for $p < 1$).** On $[0, 1]$ let $f = \mathbf{1}_{[0, 1/2]}$ and $g = \mathbf{1}_{(1/2, 1]}$. Then $\|f\|_p = \|g\|_p = 2^{-1/p}$ and $\|f + g\|_p = 1$. For $0 < p < 1$, $\|f\|_p + \|g\|_p = 2^{1 - 1/p} < 1$. So $\|\cdot\|_p$ is not a seminorm for $p < 1$. The proof of Theorem 3 breaks because $t \mapsto t^p$ is concave there, and Hölder needs $p \ge 1$.
 
 **Example (Equality in Hölder).** On $[0, 1]$ let $f(x) = x$, $p = q = 2$, and $g = f$. Then $\int fg = \int_0^1 x^2 \, dx = \frac{1}{3}$ and $\|f\|_2 \|g\|_2 = \frac{1}{3}$. Equality holds, as it does in general when $|f|^p$ and $|g|^q$ are proportional, which is the case of equality in Young.
+
+**Example (Cauchy-Schwarz for sequences).** Let $\mu$ be the counting measure on $\{1, \dots, n\}$, $p = q = 2$, and $f(i) = a_i$, $g(i) = b_i$ with $a_i, b_i \ge 0$. Corollary 5 gives $\sum_i a_i b_i \le (\sum_i a_i^2)^{1/2} (\sum_i b_i^2)^{1/2}$.
+
+**Example (A weighted mean).** On a probability space, take $g = 1$. Corollary 5 gives $\int f \, d\mu \le (\int f^p \, d\mu)^{1/p}$: the mean of $f$ is at most its $p$-th power mean. For $f$ with the values $1$ and $3$, each with probability $\frac12$, and $p = 2$: $2 \le \sqrt{5}$.
 
 ### The library around it
 

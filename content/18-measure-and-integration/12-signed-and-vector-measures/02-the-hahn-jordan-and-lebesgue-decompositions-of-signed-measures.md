@@ -41,7 +41,7 @@ The Hahn decomposition follows. Let $c$ be the infimum of $s(B)$ over the negati
 
 $$0 \le s \text{ on } P, \qquad s \le 0 \text{ on } P^c,$$
 
-in the notation `0 ≤[P] s` and `s ≤[Pᶜ] 0` of Section 1. The version with two complementary sets is `MeasureTheory.SignedMeasure.exists_isCompl_positive_negative`. The decomposition is unique up to null sets: for two Hahn decompositions $P$ and $Q$, `MeasureTheory.SignedMeasure.of_symmDiff_compl_positive_negative` gives $s(P \mathbin{\triangle} Q) = 0$. The lemma states only that $s(P \mathbin{\triangle} Q) = 0$, but every subset of $P \mathbin{\triangle} Q$ also has value $0$, since it is the union of a subset of $P \setminus Q$, which is positive and negative, and a subset of $Q \setminus P$.
+in the notation `0 ≤[P] s` and `s ≤[Pᶜ] 0` of Section 1. The version with two complementary sets is `MeasureTheory.SignedMeasure.exists_isCompl_positive_negative`. Section 5 of this chapter proves the decomposition in full. The decomposition is unique up to null sets: for two Hahn decompositions $P$ and $Q$, `MeasureTheory.SignedMeasure.of_symmDiff_compl_positive_negative` gives $s(P \mathbin{\triangle} Q) = 0$. The lemma states only that $s(P \mathbin{\triangle} Q) = 0$, but every subset of $P \mathbin{\triangle} Q$ also has value $0$, since it is the union of a subset of $P \setminus Q$, which is positive and negative, and a subset of $Q \setminus P$.
 
 #### The Jordan decomposition
 

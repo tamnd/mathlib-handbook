@@ -10,7 +10,7 @@ modules:
   - Mathlib.MeasureTheory.Function.AEEqOfIntegral
   - Mathlib.MeasureTheory.Function.AEEqOfLIntegral
 explains:
-  E2: [MeasureTheory.condExp, MeasureTheory.setIntegral_condExp, MeasureTheory.integral_condExp, MeasureTheory.condExp_condExp_of_le, MeasureTheory.ae_eq_condExp_of_forall_setIntegral_eq, MeasureTheory.condExpL2, MeasureTheory.condExpL1CLM, MeasureTheory.lpMeas, MeasureTheory.lpMeasToLpTrimLie, MeasureTheory.ae_eq_of_forall_setIntegral_eq_of_sigmaFinite]
+  E2: [MeasureTheory.setIntegral_condExp, MeasureTheory.integral_condExp, MeasureTheory.condExp_condExp_of_le, MeasureTheory.ae_eq_condExp_of_forall_setIntegral_eq, MeasureTheory.condExpL2, MeasureTheory.condExpL1CLM, MeasureTheory.lpMeas, MeasureTheory.lpMeasToLpTrimLie, MeasureTheory.ae_eq_of_forall_setIntegral_eq_of_sigmaFinite]
   E1: auto
 families: []
 requires: [V18.C02, V18.C04, V18.C05, V18.C07]
@@ -30,7 +30,7 @@ Let $(\alpha, m_0, \mu)$ be a measure space and let $m \le m_0$ be a smaller σ-
 $$\int_s g \, d\mu = \int_s f \, d\mu \quad \text{for every } m\text{-measurable set } s.$$
 It is the best guess of $f$ from the information in $m$. Probability theory uses it for martingales, conditional laws and Markov processes.
 
-The function $g$ is unique up to a null set. Its existence is a theorem. The classical proof uses the theorem of Radon and Nikodym. Mathlib uses a different proof, which works for functions with values in any complete normed space. It defines the conditional expectation first on $L^2$, as an orthogonal projection, then extends it to $L^1$ by continuity, and finally to functions. This section explains the three steps, the final definition `MeasureTheory.condExp` and the uniqueness lemmas that most proofs use.
+The function $g$ is unique up to a null set. Its existence is a theorem. The classical proof uses the theorem of Radon and Nikodym. Section 3 of this chapter gives this proof in full. Mathlib uses a different proof, which works for functions with values in any complete normed space. It defines the conditional expectation first on $L^2$, as an orthogonal projection, then extends it to $L^1$ by continuity, and finally to functions. This section explains the three steps, the final definition `MeasureTheory.condExp` and the uniqueness lemmas that most proofs use.
 
 The section needs the measures of Chapter 2, the integrals of Chapters 4 and 5 and the spaces $L^p$ of Chapter 7. Section 2 of this chapter gives the properties of the conditional expectation, and Volume 20 builds martingales on it.
 

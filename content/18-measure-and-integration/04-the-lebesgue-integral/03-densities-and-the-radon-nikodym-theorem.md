@@ -9,8 +9,8 @@ modules:
   - Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
   - Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
 explains:
-  E3: [MeasureTheory.Measure.withDensity, MeasureTheory.Measure.AbsolutelyContinuous, MeasureTheory.Measure.MutuallySingular, MeasureTheory.Measure.HaveLebesgueDecomposition, MeasureTheory.Measure.rnDeriv, MeasureTheory.Measure.withDensity_rnDeriv_eq]
-  E2: [MeasureTheory.withDensity_apply, MeasureTheory.lintegral_withDensity_eq_lintegral_mul, MeasureTheory.withDensity_absolutelyContinuous, MeasureTheory.hahn_decomposition, MeasureTheory.Measure.exists_positive_of_not_mutuallySingular, MeasureTheory.Measure.singularPart, MeasureTheory.Measure.haveLebesgueDecomposition_add, MeasureTheory.Measure.haveLebesgueDecomposition_of_sigmaFinite, MeasureTheory.Measure.rnDeriv_withDensity, MeasureTheory.Measure.setLIntegral_rnDeriv]
+  E3: [MeasureTheory.Measure.withDensity, MeasureTheory.Measure.AbsolutelyContinuous, MeasureTheory.Measure.MutuallySingular, MeasureTheory.Measure.HaveLebesgueDecomposition, MeasureTheory.Measure.rnDeriv, MeasureTheory.Measure.withDensity_rnDeriv_eq, MeasureTheory.Measure.haveLebesgueDecomposition_of_sigmaFinite, MeasureTheory.Measure.absolutelyContinuous_iff_withDensity_rnDeriv_eq]
+  E2: [MeasureTheory.withDensity_apply, MeasureTheory.lintegral_withDensity_eq_lintegral_mul, MeasureTheory.withDensity_absolutelyContinuous, MeasureTheory.hahn_decomposition, MeasureTheory.Measure.exists_positive_of_not_mutuallySingular, MeasureTheory.Measure.singularPart, MeasureTheory.Measure.haveLebesgueDecomposition_add, MeasureTheory.Measure.rnDeriv_withDensity, MeasureTheory.Measure.setLIntegral_rnDeriv]
   E1: auto
 families: []
 requires: [V04, V13, V18.C01, V18.C02, V18.C03]
@@ -131,10 +131,9 @@ For uniqueness, let $f \nu = g \nu$, and let first $\nu$ be finite with $\int f 
 ::: mathlib
 `MeasureTheory.Measure.HaveLebesgueDecomposition` · `Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue`
 
-`μ.HaveLebesgueDecomposition ν` is a class: there is a pair `p` with `Measurable p.2`, `p.1 ⟂ₘ ν` and `μ = p.1 + ν.withDensity p.2`. The instance `haveLebesgueDecomposition_of_sigmaFinite` needs `[SFinite μ] [SigmaFinite ν]`.
+`μ.HaveLebesgueDecomposition ν` is a class: there is a pair `p` with `Measurable p.2`, `p.1 ⟂ₘ ν` and `μ = p.1 + ν.withDensity p.2`. The instance `haveLebesgueDecomposition_of_sigmaFinite` needs `[SFinite μ] [SigmaFinite ν]`, and the theorem on s-finite measures below proves it in full.
 
 <?decl MeasureTheory.Measure.HaveLebesgueDecomposition?>
-<?decl MeasureTheory.Measure.haveLebesgueDecomposition_of_sigmaFinite?>
 :::
 
 ::: mathlib
@@ -157,11 +156,43 @@ The theorem of Radon and Nikodym: `μ ≪ ν → ν.withDensity (μ.rnDeriv ν) 
 <?decl MeasureTheory.Measure.setLIntegral_rnDeriv?>
 :::
 
+The finite case of the Lebesgue decomposition extends to the measures of the instance in Mathlib. A measure is *s-finite* if it is a countable sum of finite measures (Chapter 2). Every σ-finite measure is s-finite.
+
+**Theorem (Lebesgue decomposition for s-finite measures).** Let $\mu$ be s-finite and $\nu$ be σ-finite. There are a measurable $\xi \ge 0$ and a measure $\mu_s \perp \nu$ with $\mu = \mu_s + \xi \nu$.
+
+*Proof.* Step 1: $\mu$ finite. Choose disjoint measurable $X_k$ with union $X$ and $\nu(X_k) < \infty$. The measures $\mu|_{X_k}$ and $\nu|_{X_k}$ are finite, and the theorem for finite measures gives $\mu|_{X_k} = \mu_k + \xi_k \, \nu|_{X_k}$ and a measurable $S_k$ with $\mu_k(S_k) = 0$ and $\nu(X_k \setminus S_k) = 0$. Since $\mu_k \le \mu|_{X_k}$, also $\mu_k(X \setminus X_k) = 0$. Put $\mu_s = \sum_k \mu_k$, $\xi = \sum_k \xi_k \mathbf{1}_{X_k}$ and $S = \bigcup_k (S_k \cap X_k)$. The corollary on series of Section 2 gives $\xi \nu = \sum_k \xi_k \, \nu|_{X_k}$, so $\mu = \sum_k \mu|_{X_k} = \mu_s + \xi \nu$. The sets $X_k$ are disjoint, so $X_k \setminus S = X_k \setminus S_k$, and $\nu(X \setminus S) = \sum_k \nu(X_k \setminus S_k) = 0$. Also $\mu_j(S) = \mu_j(S \cap X_j) = \mu_j(S_j \cap X_j) = 0$ for each $j$, so $\mu_s(S) = 0$.
+
+Step 2: $\mu = \sum_n \mu_n$ with each $\mu_n$ finite. Step 1 gives $\mu_n = \sigma_n + \xi_n \nu$ and $S_n$ with $\sigma_n(S_n) = 0$ and $\nu(X \setminus S_n) = 0$. Put $\mu_s = \sum_n \sigma_n$, $\xi = \sum_n \xi_n$ and $S = \bigcap_n S_n$. The corollary on series gives $\xi \nu = \sum_n \xi_n \nu$, so $\mu = \mu_s + \xi \nu$. Then $\sigma_n(S) \le \sigma_n(S_n) = 0$ for each $n$, so $\mu_s(S) = 0$, and $\nu(X \setminus S) \le \sum_n \nu(X \setminus S_n) = 0$. $\square$
+
+::: mathlib
+`MeasureTheory.Measure.haveLebesgueDecomposition_of_sigmaFinite` · `Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue`
+
+The instance `μ.HaveLebesgueDecomposition ν` for `[SFinite μ] [SigmaFinite ν]`. Through it, `rnDeriv` and `singularPart` have their intended values for the measures of most applications.
+
+<?decl MeasureTheory.Measure.haveLebesgueDecomposition_of_sigmaFinite?>
+:::
+
+**Theorem (Absolute continuity by the density).** Let $\mu = \mu_s + \xi \nu$ be a Lebesgue decomposition. Then $\mu \ll \nu$ if and only if $\mu = \xi \nu$.
+
+*Proof.* If $\mu = \xi \nu$ and $\nu(A) = 0$, then $\mu(A) = \int_A \xi \, d\nu = 0$ by Section 1, so $\mu \ll \nu$. Conversely, let $\mu \ll \nu$, and let $S$ satisfy $\mu_s(S) = 0$ and $\nu(X \setminus S) = 0$. Then $\mu(X \setminus S) = 0$, and $\mu_s \le \mu$ gives $\mu_s(X \setminus S) = 0$. So $\mu_s = 0$ and $\mu = \xi \nu$. $\square$
+
+::: mathlib
+`MeasureTheory.Measure.absolutelyContinuous_iff_withDensity_rnDeriv_eq` · `Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym`
+
+`μ ≪ ν ↔ ν.withDensity (μ.rnDeriv ν) = μ`, under `[μ.HaveLebesgueDecomposition ν]`. The forward direction is `withDensity_rnDeriv_eq`.
+
+<?decl MeasureTheory.Measure.absolutelyContinuous_iff_withDensity_rnDeriv_eq?>
+:::
+
 ### Examples
 
 **Example (Discrete measures).** Let $X$ be countable with the counting measure $c$, and let $\mu$ be any measure on all subsets. Then $\mu \ll c$, since only $\emptyset$ is $c$-null. The density is $f(x) = \mu(\{x\})$: by countable additivity, $\mu(A) = \sum_{x \in A} f(x) = \int_A f \, dc$.
 
 **Example (A decomposition).** On $\mathbb{R}$ let $\mu = \lambda|_{[0, 1]} + 3 \delta_2$, with $\lambda$ Lebesgue measure. Relative to $\lambda$, $\xi = \mathbf{1}_{[0, 1]}$ and $\mu_s = 3 \delta_2$. The set $S = \mathbb{R} \setminus \{2\}$ shows $\mu_s \perp \lambda$: $\mu_s(S) = 0$ and $\lambda(\{2\}) = 0$.
+
+**Example (An s-finite measure).** On $\mathbb{R}$ let $\mu = \sum_{n \ge 1} \lambda$, so $\mu(A) = \infty$ if $\lambda(A) > 0$ and $\mu(A) = 0$ otherwise. It is s-finite but not σ-finite. The theorem for s-finite measures applies with $\nu = \lambda$: $\mu_s = 0$ and $\xi = \sum_n 1 = \infty$, the constant function. Since $\mu \ll \lambda$, the second theorem gives $\mu = \infty \cdot \lambda$.
+
+**Example (A density on an atom).** Let $\nu = \delta_0 + \lambda$ and $\mu = \delta_0$ on $\mathbb{R}$. Then $\mu \ll \nu$, since $\nu(A) = 0$ forces $0 \notin A$. The density is $\mathbf{1}_{\{0\}}$: $\int_A \mathbf{1}_{\{0\}} \, d\nu = \nu(A \cap \{0\}) = \delta_0(A)$. Relative to $\lambda$ alone, $\delta_0$ is singular, and its density part is $0$.
 
 **Counterexample ($\sigma$-finiteness is needed).** Let $c$ be the counting measure on the Borel sets of $[0, 1]$. Then $\lambda \ll c$, since only $\emptyset$ is $c$-null. Suppose $\lambda = f c$. Then $0 = \lambda(\{x\}) = \int_{\{x\}} f \, dc = f(x)$ for every $x$, so $f = 0$ and $\lambda = 0$, which is false. The measure $c$ is not $\sigma$-finite. In Mathlib the instance does not apply, and `λ.rnDeriv c` is the junk value $0$.
 

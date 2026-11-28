@@ -11,7 +11,7 @@ modules:
   - Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 explains:
   E3: [intervalIntegral, IntervalIntegrable, intervalIntegral.integral_add_adjacent_intervals, intervalIntegral.integral_hasDerivAt_right, intervalIntegral.integral_eq_sub_of_hasDerivAt, MeasureTheory.integral_Ioi_of_hasDerivAt_of_tendsto]
-  E2: [intervalIntegrable_iff, intervalIntegral.integral_of_le, intervalIntegral.integral_same, intervalIntegral.integral_symm, intervalIntegral.integral_const, intervalIntegral.norm_integral_le_integral_norm, Continuous.intervalIntegrable, Continuous.deriv_integral, intervalIntegral.integral_mul_deriv_eq_deriv_mul, intervalIntegral.integral_comp_mul_deriv, integrableOn_Ioi_rpow_iff, integral_Ioi_rpow_of_lt, integral_exp_neg_Ioi_zero, integral_pow, integral_inv_one_add_sq, integral_Ioi_inv_one_add_sq, MeasureTheory.intervalIntegral_tendsto_integral_Ioi]
+  E2: [intervalIntegrable_iff, intervalIntegral.integral_of_le, intervalIntegral.integral_same, intervalIntegral.integral_symm, intervalIntegral.integral_const, intervalIntegral.norm_integral_le_integral_norm, Continuous.intervalIntegrable, intervalIntegral.integral_comp_mul_deriv, integrableOn_Ioi_rpow_iff, integral_Ioi_rpow_of_lt, integral_exp_neg_Ioi_zero, integral_pow, integral_inv_one_add_sq, integral_Ioi_inv_one_add_sq, MeasureTheory.intervalIntegral_tendsto_integral_Ioi]
   E1: auto
 families: []
 requires: [V15, V18.C03, V18.C05]
@@ -62,19 +62,21 @@ $$\int_a^b f + \int_b^c f = \int_a^c f.$$
 $$F(b + h) - F(b) - h f(b) = \int_b^{b + h} (f(x) - f(b)) \, dx.$$
 By item 3, the norm of the right side is at most $\varepsilon |h|$. Thus $\|F(b + h) - F(b) - h f(b)\| \le \varepsilon |h|$ for $|h| < \delta$, which is the definition of the derivative from Volume 15, Chapter 3. $\square$
 
-Mathlib states this measurability as a hypothesis. It is true for continuous $f$. When $f$ is continuous everywhere, the result is `Continuous.deriv_integral`.
+Mathlib states this measurability as a hypothesis. It is true for continuous $f$. When $f$ is continuous everywhere, the result is `Continuous.deriv_integral`. Section 5 of this chapter proves `Continuous.deriv_integral` in full.
 
 **Theorem 4 (Fundamental theorem of calculus, second form).** Let $f$ be differentiable at all points of $[a, b]$, with derivative $f'$, and let $f'$ be continuous on $[a, b]$. Then
 $$\int_a^b f' = f(b) - f(a).$$
 
 *Proof.* Take $E = \mathbb{R}$; for a general $E$ apply the result to $\ell \circ f$ for each continuous linear functional $\ell$. Let $G(x) = \int_a^x f' - f(x)$ for $x \in [a, b]$. By Theorem 3, applied to $f'$ extended continuously outside $[a, b]$, the function $G$ has derivative $f'(x) - f'(x) = 0$ at each point of $(a, b)$. $G$ is continuous on $[a, b]$, because both terms are. By the mean value theorem (Volume 15, Chapter 3), $G$ is constant on $[a, b]$. Then $G(b) = G(a) = -f(a)$, which is the claim. $\square$
 
-Mathlib asks only that $f'$ be interval integrable. Its proof bounds $f'$ above by a lower semicontinuous function with a near integral, from the theorem of Vitali and Carathéodory. The counterexample below shows that integrability of $f'$ is necessary.
+Mathlib asks only that $f'$ be interval integrable, and Section 5 of this chapter proves this form. Its proof bounds $f'$ above by a lower semicontinuous function with a near integral, from the theorem of Vitali and Carathéodory. The counterexample below shows that integrability of $f'$ is necessary.
 
-**Corollary 5 (Integration by parts).** Let $u$ and $v$ have derivatives $u'$ and $v'$ at each point of $[a, b]$, with $u'$ and $v'$ interval integrable. Then
+**Corollary 5 (Integration by parts).** Let $u$ and $v$ have derivatives $u'$ and $v'$ at each point of $[a, b]$, with $u'$ and $v'$ continuous on $[a, b]$. Then
 $$\int_a^b u v' = u(b)v(b) - u(a)v(a) - \int_a^b u' v.$$
 
-*Proof.* The product $uv$ has the derivative $u'v + uv'$, which is integrable because $u$ and $v$ are continuous. Apply the second form to $uv$ and use the linearity of the integral. $\square$
+*Proof.* The product $uv$ has the derivative $u'v + uv'$, which is continuous on $[a, b]$ because $u$, $v$, $u'$ and $v'$ are. Apply the second form to $uv$ and use the linearity of the integral. $\square$
+
+Section 5 of this chapter proves the form with interval integrable $u'$ and $v'$, `intervalIntegral.integral_mul_deriv_eq_deriv_mul`, in full.
 
 **Corollary 6 (Substitution).** Let $\varphi$ have a derivative $\varphi'$ at each point of $[a, b]$, with $\varphi'$ continuous on $[a, b]$, and let $g$ be continuous. Then
 $$\int_a^b g(\varphi(x)) \varphi'(x) \, dx = \int_{\varphi(a)}^{\varphi(b)} g.$$

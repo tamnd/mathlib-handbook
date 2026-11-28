@@ -6,7 +6,7 @@ modules:
   - Mathlib.MeasureTheory.Integral.Bochner.L1
   - Mathlib.MeasureTheory.Integral.Bochner.Set
 explains:
-  E3: [MeasureTheory.integral, MeasureTheory.SimpleFunc.integral, MeasureTheory.L1.integral, MeasureTheory.integral_eq_lintegral_of_nonneg_ae, MeasureTheory.norm_integral_le_integral_norm]
+  E3: [MeasureTheory.integral, MeasureTheory.SimpleFunc.integral, MeasureTheory.L1.integral, MeasureTheory.integral_eq_lintegral_of_nonneg_ae, MeasureTheory.norm_integral_le_integral_norm, MeasureTheory.integral_tendsto_of_tendsto_of_antitone]
   E2: [MeasureTheory.L1.integralCLM, MeasureTheory.SimpleFunc.integral_eq_sum, MeasureTheory.integral_undef, MeasureTheory.integral_add, MeasureTheory.integral_sub, MeasureTheory.integral_smul, MeasureTheory.integral_congr_ae, MeasureTheory.integral_mono, MeasureTheory.integral_const, MeasureTheory.integral_eq_integral_pos_part_sub_integral_neg_part, MeasureTheory.setIntegral_union, MeasureTheory.integral_indicator]
   E1: auto
 families: []
@@ -126,6 +126,18 @@ For the bound, let $f$ be integrable; otherwise the left side is $0$. The bound 
 <?decl MeasureTheory.integral_const?>
 :::
 
+**Theorem (Decreasing sequences).** Let $f_n, F : X \to \mathbb{R}$ be integrable. Suppose that for almost every $x$ the sequence $f_n(x)$ decreases and tends to $F(x)$. Then $\int f_n \, d\mu \to \int F \, d\mu$.
+
+*Proof.* Put $h_n = f_n - F$. For almost every $x$, the sequence $h_n(x)$ decreases to $0$, so $h_n \ge 0$ almost everywhere. Change each $h_n$ on a null set so that it is measurable and nonnegative; this changes no integral. By the theorem on real functions, $\int h_n \, d\mu$ is the integral of Chapter 4 of $h_n$, a finite number. The almost everywhere form of the theorem for decreasing sequences in Chapter 4, Section 2 applies, since $h_{n+1} \le h_n$ almost everywhere and $h_0$ has a finite integral. It gives $\inf_n \int h_n \, d\mu = \int \inf_n h_n \, d\mu = 0$, because $\inf_n h_n = 0$ almost everywhere. The integrals $\int h_n \, d\mu$ decrease, so they tend to $0$. Linearity gives $\int f_n \, d\mu - \int F \, d\mu = \int h_n \, d\mu \to 0$. $\square$
+
+::: mathlib
+`MeasureTheory.integral_tendsto_of_tendsto_of_antitone` · `Mathlib.MeasureTheory.Integral.Bochner.Basic`
+
+The hypotheses are `∀ n, Integrable (f n) μ`, `Integrable F μ`, `∀ᵐ x ∂μ, Antitone fun n ↦ f n x` and the almost everywhere limit. The conclusion is `Tendsto (fun n ↦ ∫ x, f n x ∂μ) atTop (𝓝 (∫ x, F x ∂μ))`. The increasing form is `integral_tendsto_of_tendsto_of_monotone`.
+
+<?decl MeasureTheory.integral_tendsto_of_tendsto_of_antitone?>
+:::
+
 ### Examples
 
 **Example (A complex step function).** Let $f = \mathbf{1}_{[0, 1]} + i \, \mathbf{1}_{[1, 3]}$ on $\mathbb{R}$, with values in $\mathbb{C}$. It is simple with the values $1$, $1 + i$ and $i$ on $[0, 1)$, $\{1\}$ and $(1, 3]$. The definition gives $\int f \, d\lambda = 1 \cdot 1 + 0 \cdot (1 + i) + 2 \cdot i = 1 + 2i$.
@@ -135,6 +147,10 @@ For the bound, let $f$ be integrable; otherwise the left side is $0$. The bound 
 **Counterexample (Monotonicity needs integrability).** Let $f = \mathbf{1}_{[0, 1]}$ and $g = 1$ on $\mathbb{R}$. Then $f \le g$, but $g$ is not integrable, so $\int g \, d\lambda = 0 < 1 = \int f \, d\lambda$. So `integral_mono` asks for both integrability proofs.
 
 **Counterexample (An improper integral).** Let $f(x) = (-1)^n / (n + 1)$ on $[n, n + 1)$ for $n \ge 0$. The limit $\lim_{N \to \infty} \int_{[0, N)} f \, d\lambda = \sum_n (-1)^n / (n + 1) = \log 2$ exists. But $\int |f| \, d\lambda$ is the harmonic series, so $f$ is not integrable and $\int f \, d\lambda = 0$. The Bochner integral sees only absolutely convergent integrals.
+
+**Example (Shrinking steps).** On $[0, 1]$ with Lebesgue measure, let $f_n = 1 + \mathbf{1}_{[0, 1/n]}$ for $n \ge 1$. The sequence decreases at every point and tends to $1$ outside the null set $\{0\}$. The theorem gives $\int f_n \, d\lambda = 1 + 1/n \to 1 = \int 1 \, d\lambda$.
+
+**Counterexample (The limit must be integrable).** On $\mathbb{R}$, let $f_n = -\mathbf{1}_{[0, n]}$. Each $f_n$ is integrable, and the sequence decreases to $F = -\mathbf{1}_{[0, \infty)}$. But $\int f_n \, d\lambda = -n$, while $F$ is not integrable and $\int F \, d\lambda = 0$ by the convention of Mathlib. So `integral_tendsto_of_tendsto_of_antitone` asks for `Integrable F μ`.
 
 ### The library around it
 
