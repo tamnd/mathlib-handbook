@@ -6,9 +6,10 @@ modules:
   - Mathlib.RingTheory.Polynomial.SeparableDegree
   - Mathlib.RingTheory.Polynomial.Wronskian
   - Mathlib.RingTheory.Polynomial.Nilpotent
+  - Mathlib.RingTheory.Polynomial.Vieta
 explains:
-  E3: [Polynomial.derivative, Polynomial.one_lt_rootMultiplicity_iff_isRoot, AdjoinRoot, AdjoinRoot.lift]
-  E2: [Polynomial.derivative_mul, Polynomial.derivative_X_pow, Polynomial.derivative_pow, Polynomial.derivative_comp, Polynomial.rootMultiplicity, Polynomial.le_rootMultiplicity_iff, Polynomial.rootMultiplicity_pos, Polynomial.derivative_rootMultiplicity_of_root, Polynomial.isRoot_of_isRoot_of_dvd_derivative_mul, AdjoinRoot.mk, AdjoinRoot.root, AdjoinRoot.of, AdjoinRoot.mk_eq_zero, AdjoinRoot.isRoot_root, AdjoinRoot.lift_root, AdjoinRoot.instField, AdjoinRoot.powerBasis, AdjoinRoot.liftAlgHom, AdjoinRoot.of.injective_of_degree_ne_zero]
+  E3: [Polynomial.derivative, Polynomial.one_lt_rootMultiplicity_iff_isRoot, AdjoinRoot, AdjoinRoot.lift, Multiset.prod_X_add_C_eq_sum_esymm, Polynomial.coeff_eq_esymm_roots_of_card]
+  E2: [Polynomial.derivative_mul, Polynomial.derivative_X_pow, Polynomial.derivative_pow, Polynomial.derivative_comp, Polynomial.le_rootMultiplicity_iff, Polynomial.rootMultiplicity_pos, Polynomial.derivative_rootMultiplicity_of_root, Polynomial.isRoot_of_isRoot_of_dvd_derivative_mul, AdjoinRoot.mk, AdjoinRoot.root, AdjoinRoot.of, AdjoinRoot.mk_eq_zero, AdjoinRoot.isRoot_root, AdjoinRoot.lift_root, AdjoinRoot.instField, AdjoinRoot.powerBasis, AdjoinRoot.liftAlgHom, AdjoinRoot.of.injective_of_degree_ne_zero]
   E1: [Polynomial.derivative_C, Polynomial.derivative_X, Polynomial.derivative_add, Polynomial.rootMultiplicity_eq_zero, Polynomial.lt_rootMultiplicity_iff_isRoot_iterate_derivative, AdjoinRoot.mk_self, AdjoinRoot.mk_surjective, AdjoinRoot.algHom_ext, AdjoinRoot.span_maximal_of_irreducible, AdjoinRoot.induction_on, Polynomial.Separable, Polynomial.Separable.squarefree, PerfectField.separable_iff_squarefree]
 families: []
 requires: [V06.C05, V06.C06, V09.C01]
@@ -24,7 +25,7 @@ reviewed_by: []
 
 ### Overview
 
-The rule $X^n \mapsto n X^{n-1}$ defines a derivative over every commutative ring, and this section uses it to detect multiple roots and repeated factors. The second half builds roots that do not exist yet: the quotient $R[X]/(f)$ contains a root of $f$, the class of $X$. This is Kronecker's construction, and it gives a field when $R$ is a field and $f$ is irreducible.
+The rule $X^n \mapsto n X^{n-1}$ defines a derivative over every commutative ring, and this section uses it to detect multiple roots and repeated factors. The second half builds roots that do not exist yet: the quotient $R[X]/(f)$ contains a root of $f$, the class of $X$. This is Kronecker's construction, and it gives a field when $R$ is a field and $f$ is irreducible. When a polynomial has as many roots as its degree, Vieta's formulas give its coefficients from the roots.
 
 ### Definitions
 
@@ -53,6 +54,8 @@ The multiplicity is at most $\deg f$, since $X - a$ is monic. By the factor theo
 
 <?decl Polynomial.rootMultiplicity?>
 :::
+
+Chapter 8, Section 11 of this volume proves the first properties of the multiplicity in full.
 
 ### Theorems and proofs
 
@@ -126,11 +129,45 @@ Induction on the degree gives a field in which $f$ splits into linear factors. V
 <?decl AdjoinRoot.lift?>
 :::
 
+For elements $r_1, \dots, r_n$ of a commutative ring and $0 \le j \le n$, the elementary symmetric function $e_j(r_1, \dots, r_n)$ is the sum of the products $r_{i_1} \cdots r_{i_j}$ over all $i_1 < \dots < i_j$. So $e_0 = 1$, $e_1 = r_1 + \dots + r_n$ and $e_n = r_1 \cdots r_n$. Put $e_j = 0$ for $j < 0$ and for $j > n$.
+
+**Theorem (Vieta's formulas).** Let $R$ be a commutative ring and $r_1, \dots, r_n \in R$.
+
+1. $\prod_{i=1}^n (X + r_i) = \sum_{j=0}^n e_j(r_1, \dots, r_n) X^{n-j}$.
+2. Let $R$ be a domain and $f = a_n X^n + \dots + a_0 \in R[X]$ of degree $n$. Suppose that $f$ has $n$ roots $r_1, \dots, r_n$ in $R$, counted with multiplicity. Then $a_k = a_n (-1)^{n-k} e_{n-k}(r_1, \dots, r_n)$ for $0 \le k \le n$.
+
+*Proof.* (1) Use induction on $n$. For $n = 0$ both sides are $1$. Let $e_j$ be the functions of $r_1, \dots, r_n$ and $e'_j$ the functions of $r_1, \dots, r_{n+1}$. A set of $j$ indices in $\{1, \dots, n+1\}$ either does not contain $n + 1$ or contains it, so $e'_j = e_j + r_{n+1} e_{j-1}$. By induction,
+$$\prod_{i=1}^{n+1} (X + r_i) = (X + r_{n+1}) \sum_{j=0}^{n} e_j X^{n-j} = \sum_{j=0}^{n+1} e_j X^{n+1-j} + \sum_{j=0}^{n+1} r_{n+1} e_{j-1} X^{n+1-j} = \sum_{j=0}^{n+1} e'_j X^{n+1-j}.$$
+
+(2) First, $f = a_n \prod_i (X - r_i)$. Let $K$ be the field of fractions of $R$, and let $b_1, \dots, b_t$ be the distinct roots, with multiplicities $m_1, \dots, m_t$ and $m_1 + \dots + m_t = n$. In $K[X]$ the elements $X - b_l$ are irreducible and pairwise not associate, and $K[X]$ is a unique factorization domain (Volume 6, Chapter 6). Each $(X - b_l)^{m_l}$ divides $f$, so their product $g = \prod_i (X - r_i)$ divides $f$ in $K[X]$. Both $f$ and $g$ have degree $n$, so $f = c g$ with $c \in K$, and the leading coefficients give $c = a_n$. Next apply part 1 to the elements $-r_1, \dots, -r_n$. Each product in $e_j(-r_1, \dots, -r_n)$ has $j$ factors, so $e_j(-r_1, \dots, -r_n) = (-1)^j e_j(r_1, \dots, r_n)$. So the coefficient of $X^k$ in $g$, from the term $j = n - k$, is $(-1)^{n-k} e_{n-k}(r_1, \dots, r_n)$. Multiply by $a_n$. $\square$
+
+::: mathlib
+`Multiset.prod_X_add_C_eq_sum_esymm` · `Mathlib.RingTheory.Polynomial.Vieta`
+
+For a multiset `s` over a commutative semiring, `(s.map (fun r ↦ X + C r)).prod = ∑ j ∈ Finset.range (s.card + 1), C (s.esymm j) * X ^ (s.card - j)`. Here `Multiset.esymm s j` is $e_j$, and a multiset allows repeated elements. The form with the factors $X - r$ is `Multiset.prod_X_sub_X_eq_sum_esymm`.
+
+<?decl Multiset.prod_X_add_C_eq_sum_esymm?>
+:::
+
+::: mathlib
+`Polynomial.coeff_eq_esymm_roots_of_card` · `Mathlib.RingTheory.Polynomial.Vieta`
+
+For a domain `R` and `p` with `p.roots.card = p.natDegree`, it gives `p.coeff k = p.leadingCoeff * (-1) ^ (p.natDegree - k) * p.roots.esymm (p.natDegree - k)` for `k ≤ p.natDegree`. The multiset `p.roots` lists each root with its multiplicity, so the hypothesis says that $f$ has $n$ roots. The factorization $f = a_n \prod (X - r_i)$ of the proof is `Polynomial.C_leadingCoeff_mul_prod_multiset_X_sub_C`.
+
+<?decl Polynomial.coeff_eq_esymm_roots_of_card?>
+:::
+
 ### Examples
 
 **Example (A double root).** Let $f = X^3 - 3X + 2$. Then $f(1) = 0$ and $f' = 3X^2 - 3$ with $f'(1) = 0$. So $(X - 1)^2 \mid f$, and indeed $f = (X - 1)^2 (X + 2)$. As $f''(1) = 6 \ne 0$, the multiplicity of $1$ is exactly $2$.
 
 **Example ($\mathbb{Q}[X]/(X^2 - 2)$).** The polynomial $X^2 - 2$ is irreducible over $\mathbb{Q}$ (Section 2), so $A = \mathbb{Q}[\alpha]$ with $\alpha^2 = 2$ is a field with basis $1, \alpha$. The universal property with $s = \sqrt 2$ embeds $A$ in $\mathbb{R}$. The inverse of $1 + \alpha$ comes from $(1 + \alpha)(\alpha - 1) = \alpha^2 - 1 = 1$, so $(1 + \alpha)^{-1} = \alpha - 1$.
+
+**Example (Vieta for small degrees).** For a quadratic, part 1 gives $(X - r_1)(X - r_2) = X^2 - (r_1 + r_2) X + r_1 r_2$. For example $X^2 - 5X + 6 = (X - 2)(X - 3)$, and $2 + 3 = 5$, $2 \cdot 3 = 6$. For a cubic with $r = (1, 2, 3)$: $e_1 = 6$, $e_2 = 1 \cdot 2 + 1 \cdot 3 + 2 \cdot 3 = 11$ and $e_3 = 6$. So $(X + 1)(X + 2)(X + 3) = X^3 + 6X^2 + 11X + 6$, which a direct expansion confirms.
+
+**Example (The sum of the primitive $p$-th roots of unity).** Let $p$ be prime. The polynomial $\Phi_p = X^{p-1} + X^{p-2} + \dots + 1$ of Section 2 has the $p - 1$ distinct roots $e^{2 \pi i k/p}$, $1 \le k \le p - 1$, in $\mathbb{C}$. Part 2 with $k = p - 2$ gives $1 = a_{p-2} = (-1)^1 e_1$. So the sum of the primitive $p$-th roots of unity is $-1$. For $p = 3$ the two roots are $(-1 \pm \sqrt{-3})/2$, with sum $-1$.
+
+**Counterexample (Too few roots).** In $\mathbb{R}[X]$ the polynomial $X^2 + 1$ of degree $2$ has no root. The formula of part 2 for $k = 0$, with the empty list of roots, would give $a_0 = a_2 \cdot e_2 = 0$, but $a_0 = 1$. The hypothesis that $f$ has $n$ roots is needed.
 
 **Counterexample (Reducible $f$ gives zero divisors).** Let $f = X^2 - 1 \in \mathbb{Q}[X]$. In $A = \mathbb{Q}[X]/(f)$, $(\alpha - 1)(\alpha + 1) = \alpha^2 - 1 = 0$, but $\alpha \pm 1 \ne 0$, since $f$ does not divide $X \pm 1$. So $A$ is not a domain. By the Chinese remainder theorem of Chapter 1, $A \cong \mathbb{Q} \times \mathbb{Q}$.
 
@@ -150,10 +187,12 @@ The Wronskian $W(a, b) = a b' - a' b$ of two polynomials is `Polynomial.wronskia
 4. (B) Show that $\mathbb{F}_2[X]/(X^3 + X + 1)$ is a field with $8$ elements and that its multiplicative group is cyclic of order $7$.
 5. (B) Let $R$ be a commutative ring and $f \in R[X]$ monic of degree $n$. Show that $R[X]/(f)$ is a free $R$-module of rank $n$. Give an example where $f$ is not monic and $R \to R[X]/(f)$ is not injective. Hint: $f = 2X + 1$ over $\mathbb{Z}/4$ is a unit, since $(2X + 1)^2 = 1$.
 6. (C) Let $k$ be a field of characteristic $p > 0$ and $f \in k[X]$ irreducible. Show that $\gcd(f, f') \ne 1$ if and only if $f = g(X^p)$ for some $g \in k[X]$. Hint: $f' = 0$ is the only way for $f \mid f'$.
+7. (A) The polynomial $2X^3 - 3X^2 + 5X - 7$ has three roots in $\mathbb{C}$, counted with multiplicity. Find their sum, their product and the sum of their squares.
+8. (B) Let $r \in R$ and $n \ge 0$. Apply part 1 of Vieta's formulas to $n$ copies of $r$, and deduce the binomial theorem $(X + r)^n = \sum_{j=0}^n \binom{n}{j} r^j X^{n-j}$.
 
 ### Notes and history
 
-Kronecker built roots as classes of polynomials in the 1880s, so that no root had to be found inside $\mathbb{C}$.
+Kronecker built roots as classes of polynomials in the 1880s, so that no root had to be found inside $\mathbb{C}$. Vieta's formulas carry the name of François Viète.
 
 ### Reference
 

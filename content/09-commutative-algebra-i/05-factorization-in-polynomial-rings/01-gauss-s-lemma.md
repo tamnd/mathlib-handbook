@@ -8,8 +8,8 @@ modules:
   - Mathlib.RingTheory.Polynomial.UniqueFactorization
   - Mathlib.RingTheory.Polynomial.IrreducibleRing
 explains:
-  E3: [Polynomial.IsPrimitive.mul, Polynomial.IsPrimitive.irreducible_iff_irreducible_map_fraction_map, Polynomial.uniqueFactorizationMonoid, Polynomial.content]
-  E2: [Polynomial.IsPrimitive, Polynomial.primPart, Polynomial.isPrimitive_primPart, Polynomial.content_mul, Polynomial.isPrimitive_iff_content_eq_one, Polynomial.Monic.isPrimitive, Polynomial.isPrimitive_of_dvd, Polynomial.content_primPart, Polynomial.IsPrimitive.Int.irreducible_iff_irreducible_map_cast, Polynomial.IsPrimitive.dvd_iff_fraction_map_dvd_fraction_map, Polynomial.Monic.irreducible_iff_irreducible_map_fraction_map, MvPolynomial.uniqueFactorizationMonoid, Polynomial.wfDvdMonoid, Polynomial.exists_irreducible_of_degree_pos, Polynomial.normalizedGcdMonoid]
+  E3: [Polynomial.IsPrimitive.mul, Polynomial.IsPrimitive.irreducible_iff_irreducible_map_fraction_map, Polynomial.uniqueFactorizationMonoid, Polynomial.content, MvPolynomial.uniqueFactorizationMonoid, Polynomial.normalizedGcdMonoid]
+  E2: [Polynomial.IsPrimitive, Polynomial.primPart, Polynomial.isPrimitive_primPart, Polynomial.content_mul, Polynomial.isPrimitive_iff_content_eq_one, Polynomial.Monic.isPrimitive, Polynomial.isPrimitive_of_dvd, Polynomial.content_primPart, Polynomial.IsPrimitive.Int.irreducible_iff_irreducible_map_cast, Polynomial.IsPrimitive.dvd_iff_fraction_map_dvd_fraction_map, Polynomial.Monic.irreducible_iff_irreducible_map_fraction_map, Polynomial.wfDvdMonoid, Polynomial.exists_irreducible_of_degree_pos]
   E1: [NormalizedGCDMonoid, GCDMonoid, UniqueFactorizationMonoid, ufm_of_decomposition_of_wfDvdMonoid, Polynomial.IsPrimitive.dvd_of_fraction_map_dvd_fraction_map, Polynomial.IsPrimitive.irreducible_of_irreducible_map_of_injective]
 families: []
 requires: [V06.C05, V06.C06, V09.C01]
@@ -91,9 +91,39 @@ Now suppose that $f$ is irreducible in $R[X]$, and assume that $f = GH$ in $K[X]
 
 *Irreducible elements are prime.* Let $q$ be irreducible in $R[X]$. If $\deg q = 0$, then $q$ is a prime element of $R$, and so prime in $R[X]$ by the first lemma. If $\deg q \ge 1$, then $c(q)$ is a unit, since $\operatorname{pp}(q)$ is not a unit. So $q$ is primitive and irreducible in $K[X]$, hence prime in the principal ideal domain $K[X]$. If $q \mid gh$ in $R[X]$, then $q \mid g$ or $q \mid h$ in $K[X]$, and the divisibility lemma moves this to $R[X]$. $\square$
 
-**Corollary (Several variables).** If $R$ is a unique factorization domain, then $R[x_1, \dots, x_n]$ is a unique factorization domain. In particular $\mathbb{Z}[x_1, \dots, x_n]$ and $k[x_1, \dots, x_n]$ for a field $k$ are unique factorization domains.
+**Corollary (Several variables).** If $R$ is a unique factorization domain, then the polynomial ring $R[x_i : i \in \Lambda]$ is a unique factorization domain for each set $\Lambda$ of variables, finite or infinite. In particular $\mathbb{Z}[x_1, \dots, x_n]$ and $k[x_1, \dots, x_n]$ for a field $k$ are unique factorization domains.
 
-*Proof.* Induction on $n$, with $R[x_1, \dots, x_n] \cong R[x_1, \dots, x_{n-1}][x_n]$ (Chapter 6, Section 1). $\square$
+*Proof.* For finite $\Lambda = \{1, \dots, n\}$, use induction on $n$, with $R[x_1, \dots, x_n] \cong R[x_1, \dots, x_{n-1}][x_n]$ (Chapter 6, Section 1) and the theorem.
+
+Let $\Lambda$ be infinite and $A = R[x_i : i \in \Lambda]$. Each element of $A$ involves finitely many variables. For a finite $F \subseteq \Lambda$ put $A_F = R[x_i : i \in F]$, a unique factorization domain by the finite case. View $A$ as a polynomial ring over the domain $A_F$ in the other variables. The total degree in these other variables is additive on products. So if $f \in A_F$ and $f = g h$ in $A$, then $g, h \in A_F$. Hence $A_F$ and $A$ have the same units in $A_F$, an element of $A_F$ is irreducible in $A_F$ if and only if it is irreducible in $A$, and for $f, g \in A_F$ with $g \ne 0$, $g \mid f$ in $A$ implies $g \mid f$ in $A_F$.
+
+Existence: a nonzero nonunit $f \in A$ lies in some $A_F$, and its factorization into irreducible elements of $A_F$ is one in $A$. Primality: let $p$ be irreducible in $A$ with $p \mid a b$. Choose a finite $F$ with $p, a, b \in A_F$. Then $p$ is irreducible in $A_F$, so prime there, and $p \mid a b$ in $A_F$. So $p$ divides $a$ or $b$ in $A_F$, hence in $A$. By Volume 6, Chapter 6, Section 3, $A$ is a unique factorization domain. $\square$
+
+::: mathlib
+`MvPolynomial.uniqueFactorizationMonoid` · `Mathlib.RingTheory.Polynomial.UniqueFactorization`
+
+An instance for `MvPolynomial σ D`, for any type `σ` of variables and a domain `D` with `[UniqueFactorizationMonoid D]`. The library proof also reduces to finitely many variables, through the polynomial rings over `Fin n`.
+
+<?decl MvPolynomial.uniqueFactorizationMonoid?>
+:::
+
+**Theorem (Greatest common divisors in $R[X]$).** Let $R$ be a unique factorization domain with field of fractions $K$, and let $f, g \in R[X]$ be nonzero. Let $h$ be a greatest common divisor of $f$ and $g$ in $K[X]$, write $h = b h_0$ with $h_0 \in R[X]$ primitive, and let $a$ be a greatest common divisor of $c(f)$ and $c(g)$ in $R$. Then $d = a h_0$ is a greatest common divisor of $f$ and $g$ in $R[X]$. If $R$ has a normalization, then $R[X]$ has one, given by the leading coefficient, and $\gcd$ and $\operatorname{lcm}$ can be chosen normalized.
+
+*Proof.* The gcd $h$ exists since $K[X]$ is a principal ideal domain (Volume 6, Chapter 6, Section 1), and $h_0$ exists by the clearing lemma.
+
+$d$ divides $f$. Since $h_0 \mid h \mid f$ in $K[X]$ and $h_0$ is primitive, the divisibility lemma gives $f = h_0 q$ with $q \in R[X]$. By Gauss's lemma, $c(f) = c(h_0) c(q) = c(q)$ up to a unit. Since $a \mid c(f)$, $a$ divides each coefficient of $q$, so $q = a q'$ with $q' \in R[X]$ and $f = d q'$. In the same way $d \mid g$.
+
+Each common divisor $e$ divides $d$. Write $e = c(e) e_0$ with $e_0$ primitive. From $f = e w$, Gauss's lemma gives $c(f) = c(e) c(w)$ up to a unit, so $c(e) \mid c(f)$, and also $c(e) \mid c(g)$. So $c(e) \mid a$. In $K[X]$, $e_0$ divides $f$ and $g$, so $e_0 \mid h$, and $e_0 \mid h_0 = b^{-1} h$. The divisibility lemma gives $e_0 \mid h_0$ in $R[X]$. So $e = c(e) e_0$ divides $a h_0 = d$.
+
+Normalization. The units of $R[X]$ are the units of $R$. For $f \ne 0$ let $u(f)$ be the unit of $R$ that normalizes the leading coefficient of $f$. The leading coefficient of $f g$ is the product of the leading coefficients, since $R$ is a domain, so $u(f g) = u(f) u(g)$. So $f \mapsto u(f) f$ is a normalization of $R[X]$. Replace $d$ by $u(d) d$, and put $\operatorname{lcm}(f, g) = f g / \gcd(f, g)$, normalized in the same way. $\square$
+
+::: mathlib
+`Polynomial.normalizedGcdMonoid` · `Mathlib.RingTheory.Polynomial.Content`
+
+An instance `NormalizedGCDMonoid R[X]` for a domain `R` with `[NormalizedGCDMonoid R]`. Mathlib needs only a gcd on `R`, not unique factorization, so the instance covers all GCD domains. It builds the lcm from the contents and the primitive parts, and the normalization uses the leading coefficient.
+
+<?decl Polynomial.normalizedGcdMonoid?>
+:::
 
 ::: mathlib
 `Polynomial.IsPrimitive.mul` · `Mathlib.RingTheory.Polynomial.Content`
@@ -127,6 +157,12 @@ An instance for a domain `D` with unique factorization. Its proof has the two pa
 
 **Counterexample (Gauss's lemma fails without unique factorization).** Let $R = \mathbb{Z}[\sqrt{-3}]$ and $s = \sqrt{-3}$. The norm $N(a + bs) = a^2 + 3b^2$ is multiplicative. Let $f = 2X - (1 + s)$ and $g = 2X - (1 - s)$. A common divisor $d$ of $2$ and $1 + s$ has norm dividing $4$. No element has norm $2$, and $N(d) = 4$ would make $d$ an associate of $2$, since $d \mid 2$, but $(1 + s)/2 \notin R$. So $d = \pm 1$, and $f$ and likewise $g$ are primitive. But $fg = (2X - 1)^2 - s^2 = 4X^2 - 4X + 4$ is not primitive. The proof breaks because $2$ is irreducible in $R$ but not prime: $2 \mid (1 + s)(1 - s)$.
 
+**Example (A gcd in $\mathbb{Z}[X]$).** Let $f = 6X^2 + 6X = 6 X (X + 1)$ and $g = 4X^2 - 4 = 4 (X - 1)(X + 1)$. In $\mathbb{Q}[X]$ the gcd is $h = X + 1$, which is primitive, so $h_0 = X + 1$. The contents are $6$ and $4$, with gcd $a = 2$. So $\gcd(f, g) = 2 (X + 1) = 2X + 2$ in $\mathbb{Z}[X]$. It is normalized, since its leading coefficient $2$ is positive. Over $\mathbb{Q}$ the gcd would be $X + 1$, since $2$ is a unit there.
+
+**Example (A gcd that does not generate the ideal).** In $\mathbb{Z}[X]$, $\gcd(2, X) = 1$: the contents $2$ and $1$ have gcd $1$, and the gcd of $2$ and $X$ in $\mathbb{Q}[X]$ is $1$. But the ideal $(2, X)$ is not $\mathbb{Z}[X]$: each $2 p + X q$ has an even constant term. So $\mathbb{Z}[X]$ has gcds but no Bezout identity for them, and it is not a principal ideal domain.
+
+**Example (Factoring in two variables).** In $\mathbb{Q}[x, y]$, $x^2 - y^2 = (x - y)(x + y)$. Each factor has total degree $1$. In a factorization $x - y = g h$, the total degrees add, so one factor is a nonzero constant, a unit. So $x - y$ and $x + y$ are irreducible, and by the corollary they are prime. The factorization is unique up to the units $\mathbb{Q}^{\times}$.
+
 ### The library around it
 
 `Polynomial.exists_irreducible_of_degree_pos` gives an irreducible factor of a polynomial of positive degree. `IsPrimitive.dvd_iff_fraction_map_dvd_fraction_map` is the divisibility lemma of the text.
@@ -141,7 +177,9 @@ A common error of a learner: `NormalizedGCDMonoid` is not inferred from `UniqueF
 2. (A) Show that a polynomial $f \in R[X]$ of degree $1$ is irreducible if and only if it is primitive.
 3. (B) Show that the units of $R[X]$ are the units of $R$ when $R$ is a domain, and give an example of a commutative ring $R$ for which $R[X]$ has a unit of positive degree. Hint: $(1 + 2X)(1 - 2X)$ in $(\mathbb{Z}/4)[X]$.
 4. (B) Let $f \in \mathbb{Z}[X]$ be monic and let $g \in \mathbb{Q}[X]$ be a monic divisor of $f$ in $\mathbb{Q}[X]$. Show that $g \in \mathbb{Z}[X]$. Hint: write $f = gh$, clear the denominators of $g$ and $h$ and use Gauss's lemma.
-5. (C) Show that $x^2 + y^2 - 1$ is irreducible in $\mathbb{Q}[x, y]$. Hint: view it as a monic polynomial in $y$ over the unique factorization domain $\mathbb{Q}[x]$ and look for a root in $\mathbb{Q}(x)$.
+5. (B) Use the theorem on greatest common divisors to compute $\gcd(12X^2 - 12, 18X^2 + 36X + 18)$ in $\mathbb{Z}[X]$.
+6. (B) Let $A = \mathbb{Z}[x_1, x_2, x_3, \dots]$ in countably many variables. Show that $A$ is not Noetherian, but that it is a unique factorization domain. Hint: the chain $(x_1) \subseteq (x_1, x_2) \subseteq \cdots$.
+7. (C) Show that $x^2 + y^2 - 1$ is irreducible in $\mathbb{Q}[x, y]$. Hint: view it as a monic polynomial in $y$ over the unique factorization domain $\mathbb{Q}[x]$ and look for a root in $\mathbb{Q}(x)$.
 
 ### Notes and history
 

@@ -12,7 +12,7 @@ modules:
   - Mathlib.RingTheory.Ideal.Cotangent
   - Mathlib.RingTheory.Ideal.CotangentBaseChange
 explains:
-  E2: [Ideal.Quotient.lift, Ideal.Quotient.eq, Ideal.Quotient.maximal_ideal_iff_isField_quotient, Ideal.Quotient.isDomain_iff_prime, RingHom.quotientKerEquivOfSurjective, DoubleQuot.quotQuotEquivQuotOfLE, IsNilpotent.isUnit_quotient_mk_iff, Ideal.quotEquivPowQuotPowSucc, Ideal.toCotangent_eq_zero]
+  E2: [Ideal.Quotient.lift, Ideal.Quotient.eq, Ideal.Quotient.maximal_ideal_iff_isField_quotient, Ideal.Quotient.isDomain_iff_prime, DoubleQuot.quotQuotEquivQuotOfLE, IsNilpotent.isUnit_quotient_mk_iff, Ideal.quotEquivPowQuotPowSucc, Ideal.toCotangent_eq_zero]
   E1: auto
 families: []
 requires: [V06.C02, V06.C03, V07.C01, V07.C02]
@@ -74,7 +74,7 @@ The module `Mathlib.RingTheory.Ideal.Quotient.Operations` holds the isomorphism 
 
 Here $\bar J$ is the image `Ideal.map (Ideal.Quotient.mk I) J`. The ideals of $R/I$ correspond to the ideals of $R$ that contain $I$: `Ideal.comap_map_mk` gives $\pi^{-1}(\pi(J)) = J$ for $J \ge I$, and `Ideal.mem_quotient_iff_mem_sup` gives $\bar x \in \bar J$ if and only if $x \in J + I$. The lemma `Ideal.isPrime_map_quotientMk_of_isPrime` says that a prime above $I$ maps to a prime, and `Ideal.bot_quotient_isMaximal_iff` says that $0$ is maximal in $R/I$ if and only if $I$ is maximal.
 
-**Theorem.** `RingHom.quotientKerEquivOfSurjective`: a surjective ring homomorphism $f : R \to S$ gives $R/\ker f \cong S$. `DoubleQuot.quotQuotEquivQuotOfLE`: for $I \le J$, $(R/I)/(J/I) \cong R/J$.
+**Theorem.** `RingHom.quotientKerEquivOfSurjective`: a surjective ring homomorphism $f : R \to S$ gives $R/\ker f \cong S$. `DoubleQuot.quotQuotEquivQuotOfLE`: for $I \le J$, $(R/I)/(J/I) \cong R/J$. Section 10 of this chapter proves the first of the two in full.
 
 *Proof.* The map $\bar f$ of `Ideal.Quotient.lift` is onto since $f$ is, and $\bar f(\bar x) = 0$ means $x \in \ker f$, so $\bar f$ is injective. For the second statement, apply the first to the factor map $R/I \to R/J$. It is onto, and its kernel is $J/I$, which is the image of $J$ (`Ideal.Quotient.factor_ker`). $\square$
 

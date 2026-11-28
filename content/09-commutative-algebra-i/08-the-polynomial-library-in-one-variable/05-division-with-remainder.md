@@ -7,7 +7,7 @@ modules:
   - Mathlib.Algebra.Polynomial.FieldDivision
   - Mathlib.Algebra.Polynomial.PartialFractions
 explains:
-  E2: [Polynomial.modByMonic_add_div, Polynomial.div_modByMonic_unique, Polynomial.modByMonic_X_sub_C_eq_C_eval, Polynomial.dvd_iff_isRoot, Polynomial.modByMonic_eq_zero_iff_dvd, Polynomial.map_modByMonic, Polynomial.rootMultiplicity_mul, Polynomial.mod_def, Polynomial.irreducible_iff_degree_lt, Polynomial.div_eq_quo_add_rem_div_add_rem_div]
+  E2: [Polynomial.modByMonic_add_div, Polynomial.div_modByMonic_unique, Polynomial.modByMonic_X_sub_C_eq_C_eval, Polynomial.modByMonic_eq_zero_iff_dvd, Polynomial.map_modByMonic, Polynomial.rootMultiplicity_mul, Polynomial.mod_def, Polynomial.irreducible_iff_degree_lt, Polynomial.div_eq_quo_add_rem_div_add_rem_div]
   E1: auto
 families: []
 requires: [V06.C05]
@@ -43,7 +43,7 @@ Uniqueness gives the rest of the API. `Polynomial.modByMonic_eq_zero_iff_dvd` sa
 
 For $q = X - a$ the remainder is a constant, and the constant is the value at $a$. This is `Polynomial.modByMonic_X_sub_C_eq_C_eval`: `p %ₘ (X - C a) = C (eval a p)`. Proof: the remainder has degree less than $1$, so it is a constant $c$. Evaluate $p = (X - a)s + c$ at $a$ to get $p(a) = c$.
 
-The factor theorem follows. `Polynomial.dvd_iff_isRoot` says that $X - a$ divides $p$ exactly when $p(a) = 0$. Proof: by `Polynomial.modByMonic_eq_zero_iff_dvd`, $X - a \mid p$ exactly when the remainder $C(p(a))$ is zero, and $C$ is injective. The form `Polynomial.mul_divByMonic_eq_iff_isRoot` gives the factorization $p = (X - a)(p /ₘ (X - a))$. Two related lemmas are `Polynomial.X_sub_C_dvd_sub_C_eval`, for $X - a \mid p - p(a)$, and `Polynomial.sub_dvd_eval_sub`, for $a - b \mid p(a) - p(b)$ in $R$. The case $a = 0$ is `Polynomial.X_dvd_iff`: $X \mid f$ exactly when the constant term of $f$ is zero.
+The factor theorem follows. `Polynomial.dvd_iff_isRoot` says that $X - a$ divides $p$ exactly when $p(a) = 0$. Proof: by `Polynomial.modByMonic_eq_zero_iff_dvd`, $X - a \mid p$ exactly when the remainder $C(p(a))$ is zero, and $C$ is injective. The form `Polynomial.mul_divByMonic_eq_iff_isRoot` gives the factorization $p = (X - a)(p /ₘ (X - a))$. Two related lemmas are `Polynomial.X_sub_C_dvd_sub_C_eval`, for $X - a \mid p - p(a)$, and `Polynomial.sub_dvd_eval_sub`, for $a - b \mid p(a) - p(b)$ in $R$. The case $a = 0$ is `Polynomial.X_dvd_iff`: $X \mid f$ exactly when the constant term of $f$ is zero. Section 10 of this chapter proves it in full.
 
 #### The multiplicity of a root
 

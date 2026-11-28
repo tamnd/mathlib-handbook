@@ -8,8 +8,9 @@ modules:
   - Mathlib.RingTheory.OreLocalization.OreSet
   - Mathlib.RingTheory.OreLocalization.NonZeroDivisors
   - Mathlib.RingTheory.OreLocalization.Cardinality
+  - Mathlib.RingTheory.Localization.FractionRing
 explains:
-  E3: [IsLocalization, "IsLocalization.mk'", IsLocalization.lift]
+  E3: [IsLocalization, "IsLocalization.mk'", IsLocalization.lift, IsFractionRing]
   E2: [IsLocalization.map_units, IsLocalization.surj, IsLocalization.exists_of_eq, "IsLocalization.mk'_spec", "IsLocalization.mk'_surjective", "IsLocalization.mk'_eq_iff_eq", IsLocalization.lift_eq, IsLocalization.lift_unique, IsLocalization.lift_comp, IsLocalization.map_eq_zero_iff, "IsLocalization.mk'_eq_zero_iff", IsLocalization.algEquiv, Localization.isLocalization, "Localization.mk_eq_mk'", Localization.add_mk, IsLocalization.Away, IsLocalization.Away.invSelf, IsLocalization.Away.mul_invSelf, IsLocalization.Away.algebraMap_isUnit, IsLocalization.Away.surj, IsLocalization.Away.lift, Localization.AtPrime, IsLocalization.AtPrime, Ideal.primeCompl, IsLocalization.injective, IsLocalization.uniqueOfZeroMem, IsLocalization.to_map_eq_zero_iff]
   E1: auto
 families: []
@@ -48,6 +49,18 @@ and let $\iota : R \to S^{-1} R$ be $a \mapsto a/1$.
 `IsLocalization M S` is a predicate on an `R`-algebra `S` and a `Submonoid` `M` of `R`. Its three fields are the conditions of the definition for `algebraMap R S`: `IsLocalization.map_units`, `IsLocalization.surj` and `IsLocalization.exists_of_eq`. The construction of the text is `Localization M` of Volume 5, with the instance `Localization.isLocalization`. A theorem stated with `IsLocalization` applies to every model.
 
 <?decl IsLocalization?>
+:::
+
+**Definition (Total ring of fractions).** Let $R^{\circ}$ be the set of non-zero-divisors of $R$, that is, the $s \in R$ such that $s a = 0$ implies $a = 0$. A localization $R \to K$ at $R^{\circ}$ is a total ring of fractions of $R$. When $R$ is a domain, it is called a field of fractions of $R$.
+
+The motivation: $R^{\circ}$ is the largest multiplicative set for which $\iota$ is still injective, so $K$ is the largest ring of fractions that contains $R$. The set $R^{\circ}$ is multiplicative: $1 \in R^{\circ}$, and if $s, t \in R^{\circ}$ and $s t a = 0$, then $t a = 0$ and so $a = 0$. The first properties are in the theorem on fraction rings below.
+
+::: mathlib
+`IsFractionRing` · `Mathlib.RingTheory.Localization.FractionRing`
+
+`IsFractionRing R K` is an abbreviation for `IsLocalization (nonZeroDivisors R) K`, so each lemma on `IsLocalization` applies to it. The model is `FractionRing R`, and `FractionRing.field` makes it a field when `R` is a domain. For another model `K`, the field structure is `IsFractionRing.toField`, and the map is injective by `IsFractionRing.injective`.
+
+<?decl IsFractionRing?>
 :::
 
 ### Theorems and proofs
@@ -116,7 +129,23 @@ By the uniqueness in the universal property, any two localizations at $S$ are is
 <?decl IsLocalization.Away?>
 :::
 
+**Theorem (Fraction rings).** Let $g : R \to K$ be a total ring of fractions of $R$.
+
+1. $g$ is injective.
+2. If $R$ is a domain, then $K$ is a field.
+3. $g$ is an isomorphism if and only if each non-zero-divisor of $R$ is a unit.
+
+*Proof.* (1) No element of $R^{\circ}$ is a zero divisor, so $g$ is injective by the kernel theorem and the characteristic property. (2) For a domain, $R^{\circ} = R \setminus \{0\}$ does not contain $0$, so $K \ne 0$ by the kernel theorem. Let $z = g(a) g(s)^{-1}$ be nonzero. Then $a \ne 0$, so $a \in R^{\circ}$ and $g(a)$ is a unit. The inverse of $z$ is $g(s) g(a)^{-1}$. Also $K$ is commutative. So $K$ is a field. (3) If $g$ is an isomorphism, each $g(s)$ with $s \in R^{\circ}$ is a unit, so $s$ is a unit. Conversely, if each $s \in R^{\circ}$ is a unit, then the identity $R \to R$ satisfies the three conditions: (1) is the hypothesis, (2) holds with $s = 1$, and (3) holds with $u = 1$. By the characteristic property, $K \cong R$ over $R$, so $g$ is an isomorphism. $\square$
+
+The Lean form of (3) is `IsFractionRing.self_iff_nonZeroDivisors_le_isUnit`. Section 5 of this chapter gives more of the API.
+
 ### Examples
+
+**Example (The rationals).** For $R = \mathbb{Z}$, the non-zero-divisors are the nonzero integers. The inclusion $\mathbb{Z} \to \mathbb{Q}$ satisfies the three conditions. Each nonzero integer is a unit in $\mathbb{Q}$. Each rational is $a b^{-1}$ with $b \ne 0$. And $a = b$ in $\mathbb{Q}$ gives $1 \cdot a = 1 \cdot b$ in $\mathbb{Z}$. So $\mathbb{Q}$ is the field of fractions of $\mathbb{Z}$. This is the instance `Rat.isFractionRing`.
+
+**Example (Rational functions).** Let $k$ be a field. The ring $k[X]$ is a domain, and its field of fractions is the field $k(X)$ of rational functions $f/g$ with $g \ne 0$. Two fractions $f/g$ and $f'/g'$ are equal exactly when $f g' = f' g$, since $u (f g' - f' g) = 0$ with $u \ne 0$ forces $f g' = f' g$ in a domain. For example $(X^2 - 1)/(X - 1) = (X + 1)/1$, since $(X^2 - 1) \cdot 1 = (X + 1)(X - 1)$.
+
+**Example (A ring with zero divisors).** Let $R = \mathbb{Z}/6$. An element $s$ is a non-zero-divisor exactly when $\gcd(s, 6) = 1$, so $R^{\circ} = \{1, 5\}$. Both are units, so by part (3) of the theorem $R$ is its own total ring of fractions. The total ring of fractions of a ring with zero divisors is not a field.
 
 **Example (Subrings of $\mathbb{Q}$).** Let $R$ be a domain and $0 \notin S$. Then no element of $S$ is a zero divisor, so $\iota$ is injective and $S^{-1} R$ is the subring $\{ a/s \}$ of the field of fractions. For $R = \mathbb{Z}$ and a prime $p$, this gives
 $$\mathbb{Z}_{(p)} = \{ a/b \in \mathbb{Q} : p \nmid b \}, \qquad \mathbb{Z}[1/p] = \{ a/p^n : a \in \mathbb{Z}, n \ge 0 \}.$$
@@ -130,7 +159,7 @@ Now compute $S^{-1} R$. The kernel of $\iota$ is the set of $r$ with $2 r = 0$ o
 
 For a noncommutative ring the construction needs the Ore condition: for $r \in R$ and $s \in S$ there are $r'$ and $s' \in S$ with $s' r = r' s$, so that a left fraction can be rewritten as a right fraction. The class is `OreLocalization.OreSet`, the localization is `OreLocalization S R`, and its elements are the fractions `OreLocalization.oreDiv`, written `r /ₒ s`. The modules `Mathlib.RingTheory.OreLocalization.Basic` and `Mathlib.RingTheory.OreLocalization.Ring` put the additive group, the ring and the module structures on it (`OreLocalization.instRing`, `OreLocalization.instCommRing`, `OreLocalization.instModule`). The sum of two fractions brings them to a common denominator, `OreLocalization.oreDiv_add_oreDiv`. The map $r \mapsto r /ₒ 1$ is `OreLocalization.numeratorRingHom`, it is injective when $S$ has no left zero divisors (`OreLocalization.numeratorHom_inj`), and `OreLocalization.universalHom` is the universal property. The localization is the zero ring exactly when $0 \in S$, by `OreLocalization.subsingleton_iff` and `OreLocalization.nontrivial_iff`. The module `Mathlib.RingTheory.OreLocalization.OreSet` gives Ore sets from cancellation: `OreLocalization.oreSetOfIsCancelMulZero`, `OreLocalization.oreSetOfNoZeroDivisors`, and the criterion `OreLocalization.nonempty_oreSet_iff`. For a domain in which the nonzero elements form an Ore set, `Mathlib.RingTheory.OreLocalization.NonZeroDivisors` makes the localization a division ring, `OreLocalization.instDivisionRingNonZeroDivisors`, and a field in the commutative case, `OreLocalization.instFieldNonZeroDivisors`. The module `Mathlib.RingTheory.OreLocalization.Cardinality` proves `OreLocalization.cardinalMk`: the localization at a set of left non-zero-divisors has the cardinality of $R$.
 
-The predicate and the basic API sit in `Mathlib.RingTheory.Localization.Defs`, and the field of fractions is `IsFractionRing R K := IsLocalization (nonZeroDivisors R) K`. Common errors:
+The predicate and the basic API sit in `Mathlib.RingTheory.Localization.Defs`, and the field of fractions `IsFractionRing R K` is the definition of this section. Common errors:
 
 - A lemma on `IsLocalization M S` needs the instance `[IsLocalization M S]`. For `Localization M` it is found automatically, but for a concrete ring it must be proved, usually by its three fields.
 - `IsLocalization.mk' S x y` takes `y : M`, an element of the submonoid, not of `R`.
@@ -142,7 +171,8 @@ The predicate and the basic API sit in `Mathlib.RingTheory.Localization.Defs`, a
 3. (B) Show that a localization of a reduced ring is reduced. Hint: from $u a^n = 0$ deduce $(u a)^n = 0$.
 4. (B) Show $(R_f)_{g/1} \cong R_{f g}$. Hint: check the three conditions for $R \to R_{f g}$ composed in two steps.
 5. (C) Show $R_f \cong R[x]/(f x - 1)$. Hint: check the three conditions for $R \to R[x]/(f x - 1)$. For (3), if $a = (f x - 1) q$ with $q = \sum_{i \le m} q_i x^i$, compare coefficients to get $q_i = f^i q_0$ and $f^{m + 1} q_0 = 0$.
-6. (C) Let $\bar{S}$ be the set of $r \in R$ that divide some element of $S$. Show that $\bar{S}$ is multiplicative and $S^{-1} R \cong \bar{S}^{-1} R$. Hint: if $r r' = s \in S$, then $\iota(r) \iota(r') \iota(s)^{-1} = 1$.
+6. (B) Let $R = \mathbb{Z}[i]$, a domain. Show that the inclusion $\mathbb{Z}[i] \to \mathbb{Q}(i) = \{ a + b i : a, b \in \mathbb{Q} \}$ is a field of fractions. Hint: $(a + b i)^{-1} = (a - b i)/(a^2 + b^2)$, and clear the denominators of $a$ and $b$.
+7. (C) Let $\bar{S}$ be the set of $r \in R$ that divide some element of $S$. Show that $\bar{S}$ is multiplicative and $S^{-1} R \cong \bar{S}^{-1} R$. Hint: if $r r' = s \in S$, then $\iota(r) \iota(r') \iota(s)^{-1} = 1$.
 
 ### Notes and history
 

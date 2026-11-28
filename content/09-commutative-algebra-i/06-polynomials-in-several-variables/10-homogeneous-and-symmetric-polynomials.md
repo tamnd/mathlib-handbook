@@ -9,7 +9,7 @@ modules:
   - Mathlib.RingTheory.MvPolynomial.Symmetric.FundamentalTheorem
   - Mathlib.RingTheory.MvPolynomial.Symmetric.NewtonIdentities
 explains:
-  E2: [MvPolynomial.homogeneousSubmodule, MvPolynomial.IsHomogeneous.totalDegree, MvPolynomial.IsHomogeneous.funext, MvPolynomial.weightedHomogeneousComponent, MvPolynomial.IsHomogeneous.sum_X_mul_pderiv, MvPolynomial.symmetricSubalgebra, MvPolynomial.psum, MvPolynomial.esymmAlgHom_fin_bijective, MvPolynomial.mul_esymm_eq_sum]
+  E2: [MvPolynomial.homogeneousSubmodule, MvPolynomial.IsHomogeneous.totalDegree, MvPolynomial.IsHomogeneous.funext, MvPolynomial.weightedHomogeneousComponent, MvPolynomial.IsHomogeneous.sum_X_mul_pderiv, MvPolynomial.symmetricSubalgebra, MvPolynomial.psum, MvPolynomial.esymmAlgHom_fin_bijective]
   E1: auto
 families: []
 requires: [V06.C05, V09.C05]
@@ -64,7 +64,7 @@ which is `MvPolynomial.esymmAlgHom σ R n`, with `MvPolynomial.esymmAlgHom_apply
 $$\sum_{i + j = n} (-1)^i e_i p_j = 0,$$
 which is `MvPolynomial.sum_antidiagonal_card_esymm_psum_eq_zero`. For each $k$ there is a recursive form
 $$k e_k = (-1)^{k+1} \sum_{i + j = k,\ i < k} (-1)^i e_i p_j,$$
-which is `MvPolynomial.mul_esymm_eq_sum`, and the form `MvPolynomial.psum_eq_mul_esymm_sub_sum` expresses $p_k$ through the $e_i$ and the lower power sums. Over a ring in which $k!$ is invertible, these identities show that the power sums also generate the symmetric polynomials.
+which is `MvPolynomial.mul_esymm_eq_sum`, and the form `MvPolynomial.psum_eq_mul_esymm_sub_sum` expresses $p_k$ through the $e_i$ and the lower power sums. Over a ring in which $k!$ is invertible, these identities show that the power sums also generate the symmetric polynomials. Section 11 of this chapter proves Newton's identities in full.
 
 #### Common errors
 

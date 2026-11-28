@@ -7,7 +7,7 @@ modules:
   - Mathlib.Algebra.Polynomial.RuleOfSigns
   - Mathlib.Algebra.Polynomial.Sturm.Sequence
 explains:
-  E2: [Polynomial.roots_mul, Polynomial.count_roots, Polynomial.card_roots', Polynomial.C_leadingCoeff_mul_prod_multiset_X_sub_C, Polynomial.zero_of_eval_zero, Polynomial.splits_iff_card_roots, Polynomial.Splits.eval_eq_prod_roots, Polynomial.Splits.nextCoeff_eq_neg_sum_roots_of_monic, Polynomial.roots_countP_pos_le_signVariations, Polynomial.dvd_of_mem_sturmSeq]
+  E2: [Polynomial.roots_mul, Polynomial.count_roots, Polynomial.card_roots', Polynomial.C_leadingCoeff_mul_prod_multiset_X_sub_C, Polynomial.zero_of_eval_zero, Polynomial.splits_iff_card_roots, Polynomial.Splits.eval_eq_prod_roots, Polynomial.Splits.nextCoeff_eq_neg_sum_roots_of_monic, Polynomial.dvd_of_mem_sturmSeq]
   E1: auto
 families: []
 requires: [V06.C05]
@@ -94,7 +94,7 @@ A split polynomial of nonzero degree has a root, chosen by `Polynomial.rootOfSpl
 
 #### The rule of signs
 
-For a polynomial $P$ over a linearly ordered ring, `Polynomial.signVariations` $P$ is the number of sign changes in the list of its nonzero coefficients, read from `Polynomial.coeffList`. The theorem `Polynomial.roots_countP_pos_le_signVariations` says that the number of positive roots of $P$, counted with multiplicity, is at most this number. Proof: the key step is `Polynomial.succ_signVariations_le_X_sub_C_mul`. For $\eta > 0$ and $P \ne 0$, the product $(X - \eta) P$ has at least one more sign change than $P$. Then induct on the positive roots: each positive root $\eta$ gives $P = (X - \eta) Q$, and $Q$ has one positive root less and at least one sign change less. The lemmas `Polynomial.signVariations_C_mul` and `Polynomial.signVariations_neg` say that a nonzero constant factor does not change the count. With `Polynomial.roots_comp_neg_X` the same bound holds for negative roots and the coefficients of $P(-X)$.
+For a polynomial $P$ over a linearly ordered ring, `Polynomial.signVariations` $P$ is the number of sign changes in the list of its nonzero coefficients, read from `Polynomial.coeffList`. The theorem `Polynomial.roots_countP_pos_le_signVariations` says that the number of positive roots of $P$, counted with multiplicity, is at most this number. Proof: the key step is `Polynomial.succ_signVariations_le_X_sub_C_mul`. For $\eta > 0$ and $P \ne 0$, the product $(X - \eta) P$ has at least one more sign change than $P$. Then induct on the positive roots: each positive root $\eta$ gives $P = (X - \eta) Q$, and $Q$ has one positive root less and at least one sign change less. The lemmas `Polynomial.signVariations_C_mul` and `Polynomial.signVariations_neg` say that a nonzero constant factor does not change the count. With `Polynomial.roots_comp_neg_X` the same bound holds for negative roots and the coefficients of $P(-X)$. Section 11 of this chapter proves it in full.
 
 #### Sturm sequences
 

@@ -19,7 +19,7 @@ modules:
   - Mathlib.RingTheory.PrincipalIdealDomain
   - Mathlib.RingTheory.PrincipalIdealDomainOfPrime
 explains:
-  E2: [UniqueFactorizationMonoid.iff_exists_prime_factors, UniqueFactorizationMonoid.dvd_iff_normalizedFactors_le_normalizedFactors, UniqueFactorizationMonoid.iff_exists_prime_mem_of_isPrime, IsPrincipalIdealRing.of_prime, Ideal.irreducible_iff_isMaximal_span_singleton_of_not_isField, exists_gcd_eq_mul_add_mul, mul_eq_mul_prime_pow]
+  E2: [UniqueFactorizationMonoid.iff_exists_prime_factors, UniqueFactorizationMonoid.dvd_iff_normalizedFactors_le_normalizedFactors, UniqueFactorizationMonoid.iff_exists_prime_mem_of_isPrime, IsPrincipalIdealRing.of_prime, Ideal.irreducible_iff_isMaximal_span_singleton_of_not_isField, mul_eq_mul_prime_pow]
   E1: auto
 families: []
 requires: [V06.C06, V09.C01, V09.C03]
@@ -61,7 +61,7 @@ which is `Ideal.irreducible_iff_isMaximal_span_singleton_of_not_isField`. If $p$
 
 **Bezout rings.** A ring is Bezout, `IsBezout`, when every finitely generated ideal is principal, or equivalently every ideal $(x, y)$. The gcd of a Bezout ring is a generator of $(x, y)$, `IsBezout.gcd`, so Bezout's identity holds:
 $$\gcd(a, b) = a x + b y \text{ for some } x, y,$$
-which is `exists_gcd_eq_mul_add_mul`, with `span_gcd` for the equality of ideals. A Bezout domain is a gcd domain, the instance `IsBezout.instIsGCDMonoidOfIsCancelMulZero`. Coprimality and divisibility behave as in $\mathbb{Z}$: `isRelPrime_iff_isCoprime`, `Irreducible.coprime_iff_not_dvd` and `Prime.coprime_iff_not_dvd`. A Noetherian Bezout ring is a principal ideal ring, `IsPrincipalIdealRing.of_isNoetherianRing_of_isBezout`.
+which is `exists_gcd_eq_mul_add_mul`, with `span_gcd` for the equality of ideals. Section 13 of this chapter proves it in full. A Bezout domain is a gcd domain, the instance `IsBezout.instIsGCDMonoidOfIsCancelMulZero`. Coprimality and divisibility behave as in $\mathbb{Z}$: `isRelPrime_iff_isCoprime`, `Irreducible.coprime_iff_not_dvd` and `Prime.coprime_iff_not_dvd`. A Noetherian Bezout ring is a principal ideal ring, `IsPrincipalIdealRing.of_isNoetherianRing_of_isBezout`.
 
 **Principal ideals from prime ideals.** The module `Mathlib.RingTheory.PrincipalIdealDomainOfPrime` proves that a commutative ring in which every prime ideal is principal is a principal ideal ring, `IsPrincipalIdealRing.of_prime`, and that it is enough to check the nonzero primes, `IsPrincipalIdealRing.of_prime_ne_bot`. The proof is the same as for Cohen's theorem of Chapter 3: the principal ideals form an Oka family, `Ideal.isOka_isPrincipal`. If some ideal is not principal, Zorn's lemma gives an ideal maximal among the non-principal ideals, `Ideal.exists_maximal_not_isPrincipal`, and the Oka property makes it prime.
 

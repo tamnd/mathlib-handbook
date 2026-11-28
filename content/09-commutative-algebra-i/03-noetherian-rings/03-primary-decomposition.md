@@ -9,7 +9,7 @@ modules:
   - Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness
   - Mathlib.RingTheory.Ideal.AssociatedPrime.Localization
 explains:
-  E3: [Ideal.IsPrimary, IsLasker, Submodule.isLasker, InfIrred.isPrimary, Submodule.IsMinimalPrimaryDecomposition]
+  E3: [Ideal.IsPrimary, IsLasker, Submodule.isLasker, InfIrred.isPrimary, Submodule.IsMinimalPrimaryDecomposition, Submodule.isPrimary_decomposition_pairwise_ne_radical]
   E2: [Ideal.isPrimary_iff, Ideal.isPrime_radical, Ideal.isPrimary_of_isMaximal_radical, Ideal.IsPrime.isPrimary, Ideal.IsPrimary.inf, Ideal.isPrimary_finsetInf, Submodule.IsPrimary, Submodule.IsLasker.exists_isMinimalPrimaryDecomposition, Submodule.IsMinimalPrimaryDecomposition.image_radical_eq_associated_primes, Ideal.IsMinimalPrimaryDecomposition.minimalPrimes_subset_image_radical, Submodule.associatedPrimes]
   E1: auto
 families: []
@@ -88,9 +88,21 @@ The theorem on maximal radicals. The first theorem is `Ideal.isPrime_radical`, p
 
 *Proof.* First, every ideal is the intersection of a finite set of irreducible ideals, where $R$ is the intersection of the empty set. Let $\mathcal{S}$ be the set of ideals for which this fails, and assume $\mathcal{S} \ne \varnothing$. By the maximal condition, $\mathcal{S}$ has a maximal element $I$. Then $I \ne R$, and $I$ is not irreducible. So $I = J \cap K$ with $J \ne I$ and $K \ne I$. Then $J$ and $K$ strictly contain $I$, so they are not in $\mathcal{S}$. They are finite intersections of irreducible ideals, and so is $I$, a contradiction. For $I \ne R$ the set is nonempty, and its members are primary by the previous theorem. $\square$
 
+**Theorem (Distinct radicals).** Let $I = q_1 \cap \cdots \cap q_k$ with every $q_i$ primary. Then $I = q'_1 \cap \cdots \cap q'_l$ with every $q'_j$ primary, the radicals $r(q'_j)$ pairwise distinct, and each $r(q'_j)$ equal to some $r(q_i)$.
+
+*Proof.* Let $p_1, \dots, p_l$ be the distinct ideals among $r(q_1), \dots, r(q_k)$. For each $j$, let $q'_j$ be the intersection of the $q_i$ with $r(q_i) = p_j$. This set of indices is not empty. Each of these $q_i$ is $p_j$-primary, so $q'_j$ is $p_j$-primary by the theorem on intersections. Each $q_i$ is in exactly one group, so $q'_1 \cap \cdots \cap q'_l = q_1 \cap \cdots \cap q_k = I$. The radicals $r(q'_j) = p_j$ are pairwise distinct by the choice of the $p_j$. $\square$
+
+::: mathlib
+`Submodule.isPrimary_decomposition_pairwise_ne_radical` · `Mathlib.RingTheory.Lasker`
+
+From a `Finset` `s` of primary submodules with `s.inf id = N` it gives a `Finset` `t` with `t.inf id = N`, primary members, and pairwise distinct radicals `(J.colon Set.univ).radical`. The statement is for submodules of a module over a commutative semiring, and the radical is that of the annihilator of the quotient.
+
+<?decl Submodule.isPrimary_decomposition_pairwise_ne_radical?>
+:::
+
 **Theorem (Minimal decompositions).** If $I$ has a primary decomposition, then it has a minimal one.
 
-*Proof.* Group the $q_i$ by their radicals, and replace each group by its intersection. By the theorem on intersections this gives a decomposition with distinct radicals. Then, while some $q_i$ contains the intersection of the others, delete it. The intersection does not change, the radicals stay distinct, and the process stops because the set is finite. $\square$
+*Proof.* By the theorem on distinct radicals, $I$ has a decomposition with distinct radicals. Then, while some $q_i$ contains the intersection of the others, delete it. The intersection does not change, the radicals stay distinct, and the process stops because the set is finite. $\square$
 
 ::: mathlib
 `Submodule.isLasker` · `Mathlib.RingTheory.Lasker`
@@ -126,6 +138,8 @@ A structure with three fields: `t.inf id = N`, the members are primary, and the 
 $$I = (x) \cap (x^2, y) = (x) \cap (x, y)^2.$$
 An element $xg$ of $(x)$ lies in $(x^2, y)$, or in $(x, y)^2$, exactly when $g \in (x, y)$, that is, when $xg \in (x^2, xy)$. The ideal $(x)$ is prime, and $(x^2, y)$ and $(x, y)^2$ have the maximal radical $(x, y)$, so they are primary. Both decompositions are minimal and differ, but the radicals agree: $(I : x) = (x, y)$ and $(I : y) = (x)$. The minimal prime is $(x)$, and $(x, y)$ is embedded.
 
+**Example (Merging pieces with equal radical).** In $\mathbb{Z}$, $(12) = (4) \cap (3) \cap (2)$, since an integer is divisible by $12$ exactly when it is divisible by $4$ and by $3$. Each piece is primary: $(4)$ and $(2)$ have the radical $(2)$, and $(3)$ is prime. The radicals are not distinct. The theorem on distinct radicals groups $(4)$ and $(2)$ and replaces them by $(4) \cap (2) = (4)$. The result is $(12) = (4) \cap (3)$, with the distinct radicals $(2)$ and $(3)$. This decomposition is also minimal, since $(4) \not\supseteq (3)$ and $(3) \not\supseteq (4)$.
+
 **Counterexample (A ring without primary decompositions).** Let $R = \prod_{n \in \mathbb{N}} \mathbb{F}_2$. Every element satisfies $x^2 = x$, so $r(q) = q$ for every ideal $q$, and a primary ideal is prime. A prime $p$ gives a domain $R/p$ in which every element satisfies $x^2 = x$, so $R/p \cong \mathbb{F}_2$ and $p$ is maximal. If $0 = m_1 \cap \cdots \cap m_k$ with distinct maximal $m_i$, then the Chinese remainder theorem of Chapter 1 gives $R \cong \mathbb{F}_2^k$, which is finite. But $R$ is infinite. So the zero ideal has no primary decomposition, and the Lasker-Noether theorem needs the Noetherian hypothesis.
 
 ### The library around it
@@ -148,6 +162,7 @@ Common errors of a learner:
 5. (B) Let $R$ be Noetherian. Show that the set of zero divisors of $R$ is the union of the associated primes of $0$. Hint: $x$ is a zero divisor exactly when $(0 : x) \ne 0$.
 6. (B) Find a minimal primary decomposition of $(xy, xz, yz)$ in $k[x, y, z]$.
 7. (C) Let $q$ be $p$-primary in a Noetherian ring. Show that $p^n \subseteq q$ for some $n$, and that the symbolic power $p^{(n)} = p^n R_p \cap R$ is $p$-primary. Hint: Chapter 2 for the localization.
+8. (B) In $k[x, y]$, let $I = (x) \cap (x^2, y) \cap (x, y^3)$. Apply the theorem on distinct radicals and find a decomposition of $I$ with two pieces. Is it minimal? Hint: $(x^2, y) \cap (x, y^3)$ is $(x, y)$-primary.
 
 ### Notes and history
 
