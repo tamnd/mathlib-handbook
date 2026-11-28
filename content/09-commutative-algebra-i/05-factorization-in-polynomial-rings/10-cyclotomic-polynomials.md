@@ -8,7 +8,7 @@ modules:
   - Mathlib.RingTheory.Polynomial.Cyclotomic.Factorization
   - Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
 explains:
-  E2: [Polynomial.cyclotomic, Polynomial.prod_cyclotomic_eq_X_pow_sub_one, Polynomial.map_cyclotomic_int, Polynomial.natDegree_cyclotomic, Polynomial.isRoot_cyclotomic_iff, Polynomial.cyclotomic_eq_minpoly, Polynomial.cyclotomic_expand_eq_cyclotomic_mul, Polynomial.cyclotomic_mul_prime_pow_eq]
+  E2: [Polynomial.prod_cyclotomic_eq_X_pow_sub_one, Polynomial.map_cyclotomic_int, Polynomial.natDegree_cyclotomic, Polynomial.isRoot_cyclotomic_iff, Polynomial.cyclotomic_eq_minpoly, Polynomial.cyclotomic_expand_eq_cyclotomic_mul, Polynomial.cyclotomic_mul_prime_pow_eq]
   E1: auto
 families: []
 requires: [V06.C04, V06.C05, V06.C06]
@@ -28,7 +28,7 @@ The $n$-th cyclotomic polynomial $\Phi_n$ is the monic polynomial whose roots in
 $$\Phi_n = \prod_{\zeta \text{ primitive of order } n} (X - \zeta).$$
 Its coefficients are integers, its degree is $\varphi(n)$, and the product of the $\Phi_d$ over the divisors $d$ of $n$ is $X^n - 1$. For example, $\Phi_1 = X - 1$, $\Phi_2 = X + 1$, $\Phi_3 = X^2 + X + 1$ and $\Phi_6 = X^2 - X + 1$. The polynomial $\Phi_n$ is irreducible over $\mathbb{Q}$, so it is the minimal polynomial of $e^{2 \pi i / n}$, and the field $\mathbb{Q}(e^{2 \pi i / n})$ has degree $\varphi(n)$ over $\mathbb{Q}$.
 
-The library defines $\Phi_n$ over $\mathbb{Z}$ and maps it to every ring, so that $\Phi_n$ exists over $\mathbb{Z}/p$ and over any other ring. This section is a guide to the five modules on cyclotomic polynomials: the definition and the product formula, the values at real points, the behavior under $X \mapsto X^p$ and in characteristic $p$, the factorization over finite fields, and the roots and irreducibility over $\mathbb{Q}$. Section 2 used $\Phi_p$ as an example for the criterion of Eisenstein. A proof about $\Phi_n$ over a ring $R$ often starts over $\mathbb{Z}$ or $\mathbb{Q}$, where the polynomial is irreducible and its roots are known, and then moves the result to $R$ with `Polynomial.map_cyclotomic`.
+The library defines $\Phi_n$ over $\mathbb{Z}$ and maps it to every ring, so that $\Phi_n$ exists over $\mathbb{Z}/p$ and over any other ring. This section is a guide to the five modules on cyclotomic polynomials: the definition and the product formula, the values at real points, the behavior under $X \mapsto X^p$ and in characteristic $p$, the factorization over finite fields, and the roots and irreducibility over $\mathbb{Q}$. Section 2 used $\Phi_p$ as an example for the criterion of Eisenstein. Section 2 of this chapter defines $\Phi_n$ and proves the product formula, the integer coefficients and the degree in full. A proof about $\Phi_n$ over a ring $R$ often starts over $\mathbb{Z}$ or $\mathbb{Q}$, where the polynomial is irreducible and its roots are known, and then moves the result to $R$ with `Polynomial.map_cyclotomic`.
 
 ### The library around it
 

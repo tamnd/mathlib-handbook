@@ -85,7 +85,7 @@ The well-ordered support is what makes this a total order: the support of $x - y
 
 #### The Hahn embedding
 
-The file HahnEmbedding.lean gives the Hahn embedding theorem for groups. `hahnEmbedding_isOrderedAddMonoid` states that each linearly ordered abelian group $M$ has an injective ordered group map $f$ into `Lex (HahnSeries (FiniteArchimedeanClass M) ℝ)` such that the Archimedean class of $a$ corresponds to the `HahnSeries.orderTop` of $f(a)$. The variant `hahnEmbedding_isOrderedModule_rat` gives the form for ordered $\mathbb{Q}$-modules. The general module form and its proof are in the section on Archimedean modules in V07.
+The file HahnEmbedding.lean gives the Hahn embedding theorem for groups. `hahnEmbedding_isOrderedAddMonoid` states that each linearly ordered abelian group $M$ has an injective ordered group map $f$ into `Lex (HahnSeries (FiniteArchimedeanClass M) ℝ)` such that the Archimedean class of $a$ corresponds to the `HahnSeries.orderTop` of $f(a)$. The variant `hahnEmbedding_isOrderedModule_rat` gives the form for ordered $\mathbb{Q}$-modules. The general module form and its proof are in the section on Archimedean modules in V07. Section 12 of this chapter proves the theorem for groups in full.
 
 #### Size of the support
 

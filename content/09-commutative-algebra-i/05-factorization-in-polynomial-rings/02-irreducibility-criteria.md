@@ -10,9 +10,10 @@ modules:
   - Mathlib.RingTheory.Polynomial.IntegralNormalization
   - Mathlib.RingTheory.Polynomial.Selmer
   - Mathlib.RingTheory.Polynomial.Morse
+  - Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 explains:
-  E3: [Polynomial.IsEisensteinAt, Polynomial.IsEisensteinAt.irreducible, Polynomial.Monic.irreducible_of_irreducible_map, num_dvd_of_is_root]
-  E2: [Polynomial.isEisensteinAt_iff, Polynomial.irreducible_of_eisenstein_criterion, Polynomial.generalizedEisenstein, Polynomial.Monic.isEisensteinAt_of_mem_of_notMem, Polynomial.IsWeaklyEisensteinAt, cyclotomic_comp_X_add_one_isEisensteinAt, Polynomial.cyclotomic_prime, Polynomial.cyclotomic.irreducible_rat, den_dvd_of_is_root, isInteger_of_is_root_of_monic, Polynomial.irreducible_of_degree_le_three_of_not_isRoot, Polynomial.Monic.irreducible_iff_roots_eq_zero_of_degree_le_three, Polynomial.taylor, Polynomial.taylor_apply, Polynomial.taylor_mul]
+  E3: [Polynomial.IsEisensteinAt, Polynomial.IsEisensteinAt.irreducible, Polynomial.Monic.irreducible_of_irreducible_map, num_dvd_of_is_root, Polynomial.irreducible_of_eisenstein_criterion, den_dvd_of_is_root, isInteger_of_is_root_of_monic, Polynomial.cyclotomic]
+  E2: [Polynomial.isEisensteinAt_iff, Polynomial.generalizedEisenstein, Polynomial.Monic.isEisensteinAt_of_mem_of_notMem, Polynomial.IsWeaklyEisensteinAt, cyclotomic_comp_X_add_one_isEisensteinAt, Polynomial.cyclotomic_prime, Polynomial.cyclotomic.irreducible_rat, Polynomial.irreducible_of_degree_le_three_of_not_isRoot, Polynomial.Monic.irreducible_iff_roots_eq_zero_of_degree_le_three, Polynomial.taylor, Polynomial.taylor_apply, Polynomial.taylor_mul]
   E1: [Polynomial.Monic.irreducible_of_irreducible_map_of_isPrime_nilradical, Polynomial.IsPrimitive.irreducible_of_irreducible_map_of_injective, Polynomial.map, Polynomial.IsPrimitive]
 families: []
 requires: [V06.C05, V06.C06, V09.C01]
@@ -50,6 +51,20 @@ For $R = \mathbb{Z}$ and $P = (p)$ the conditions read: $p \nmid a_n$, $p \mid a
 <?decl Polynomial.IsEisensteinAt?>
 :::
 
+The cyclotomic polynomials are the main test case for the criterion of Eisenstein. The polynomial $X^n - 1$ factors over $\mathbb{C}$ into linear factors $X - \zeta$, one for each $n$-th root of unity $\zeta$. The cyclotomic polynomial $\Phi_n$ collects the factors that belong to $n$ and to no smaller exponent.
+
+**Definition (Cyclotomic polynomial).** Let $n \ge 1$. A complex number $\zeta$ is a primitive $n$-th root of unity if $\zeta^n = 1$ and $\zeta^k \ne 1$ for $0 < k < n$. The $n$-th cyclotomic polynomial is
+$$\Phi_n = \prod_{\zeta \text{ primitive } n\text{-th root of unity}} (X - \zeta) \in \mathbb{C}[X].$$
+The proposition on cyclotomic polynomials below shows that $\Phi_n$ is monic with integer coefficients. For a ring $R$, the polynomial $\Phi_n \in R[X]$ is the image of $\Phi_n \in \mathbb{Z}[X]$ under the ring homomorphism $\mathbb{Z} \to R$.
+
+::: mathlib
+`Polynomial.cyclotomic` · `Mathlib.RingTheory.Polynomial.Cyclotomic.Basic`
+
+`Polynomial.cyclotomic n R` is defined for every ring `R`: it is the polynomial over $\mathbb{Z}$ whose image in $\mathbb{C}[X]$ is the product `Polynomial.cyclotomic' n ℂ`, mapped to `R`, and `Polynomial.map_cyclotomic_int` says that the two steps agree. By convention `Polynomial.cyclotomic_zero` gives $\Phi_0 = 1$. The product formula and the degree are `Polynomial.prod_cyclotomic_eq_X_pow_sub_one` and `Polynomial.natDegree_cyclotomic`.
+
+<?decl Polynomial.cyclotomic?>
+:::
+
 ### Theorems and proofs
 
 **Theorem (Rational root test).** Let $R$ be a unique factorization domain and $f = a_n X^n + \dots + a_0 \in R[X]$ with $a_n \ne 0$. Let $r/s \in K$ be a root of $f$ with $r, s \in R$ coprime. Then $r \mid a_0$ and $s \mid a_n$. In particular a root in $K$ of a monic polynomial over $R$ lies in $R$.
@@ -57,6 +72,22 @@ For $R = \mathbb{Z}$ and $P = (p)$ the conditions read: $p \nmid a_n$, $p \mid a
 *Proof.* Multiply $f(r/s) = 0$ by $s^n$:
 $$a_n r^n + a_{n-1} r^{n-1} s + \dots + a_1 r s^{n-1} + a_0 s^n = 0.$$
 Every term except $a_0 s^n$ is divisible by $r$, so $r \mid a_0 s^n$. The elements $r$ and $s^n$ have no common prime factor, so $r \mid a_0$. In the same way every term except $a_n r^n$ is divisible by $s$, so $s \mid a_n r^n$ and $s \mid a_n$. If $a_n = 1$, then $s$ is a unit and $r/s \in R$. $\square$
+
+::: mathlib
+`den_dvd_of_is_root` · `Mathlib.RingTheory.Polynomial.RationalRoot`
+
+For a unique factorization domain `A` with a fraction field `K` (the class `IsFractionRing A K`) and `aeval r p = 0`, it gives `(IsFractionRing.den A r : A) ∣ p.leadingCoeff`. The pair `IsFractionRing.num A r` and `IsFractionRing.den A r` is a reduced fraction for `r`, so this is the statement $s \mid a_n$.
+
+<?decl den_dvd_of_is_root?>
+:::
+
+::: mathlib
+`isInteger_of_is_root_of_monic` · `Mathlib.RingTheory.Polynomial.RationalRoot`
+
+For a monic `p` and a root `r : K` it gives `IsLocalization.IsInteger A r`, that is, `r` is the image of an element of `A`. This is the last sentence of the theorem.
+
+<?decl isInteger_of_is_root_of_monic?>
+:::
 
 **Theorem (Reduction modulo a prime).** Let $R$ be a unique factorization domain, $\varphi \colon R \to F$ a ring homomorphism to a field, and $f \in R[X]$ primitive with $\varphi(a_n) \ne 0$ for the leading coefficient $a_n$. If $\varphi(f)$ is irreducible in $F[X]$, then $f$ is irreducible in $R[X]$ and in $K[X]$. For $R = \mathbb{Z}$: if $p \nmid a_n$ and $f \bmod p$ is irreducible in $\mathbb{F}_p[X]$, then $f$ is irreducible in $\mathbb{Q}[X]$.
 
@@ -88,6 +119,26 @@ Let $R$ be a unique factorization domain, and write $f = c f_0$ with $c = c(f)$ 
 <?decl Polynomial.IsEisensteinAt.irreducible?>
 :::
 
+::: mathlib
+`Polynomial.irreducible_of_eisenstein_criterion` · `Mathlib.RingTheory.Polynomial.Eisenstein.Criterion`
+
+The same criterion with the conditions written out: for a domain `R` and a prime `P`, the hypotheses `f.leadingCoeff ∉ P`, `f.coeff n ∈ P` for `n < f.degree`, `0 < f.degree`, `f.coeff 0 ∉ P ^ 2` and `f.IsPrimitive` give `Irreducible f`. It is the second sentence of the theorem.
+
+<?decl Polynomial.irreducible_of_eisenstein_criterion?>
+:::
+
+**Proposition (Cyclotomic polynomials).** Let $n \ge 1$.
+
+1. $X^n - 1 = \prod_{d \mid n} \Phi_d$, the product over the positive divisors $d$ of $n$.
+2. $\Phi_n$ is monic and has coefficients in $\mathbb{Z}$.
+3. $\Phi_n$ has $\varphi(n)$ distinct roots, so $\deg \Phi_n = \varphi(n)$, where $\varphi(n)$ is the number of $k$ with $1 \le k \le n$ and $\gcd(k, n) = 1$.
+
+*Proof.* Put $\omega = e^{2 \pi i / n}$. The fact that $\omega^k$ for $0 \le k < n$ are $n$ distinct complex numbers with $\omega^n = 1$ is outside the subject of this volume and well known.
+
+1. The $n$ distinct numbers $\omega^k$ are roots of $X^n - 1$, so the monic polynomial $\prod_{k=0}^{n-1} (X - \omega^k)$ of degree $n$ divides $X^n - 1$, and the two polynomials are equal. Let $\zeta$ be a root of $X^n - 1$, and let $d \ge 1$ be the least exponent with $\zeta^d = 1$. Divide with remainder, $n = qd + r$ with $0 \le r < d$. Then $\zeta^r = \zeta^n (\zeta^d)^{-q} = 1$, so $r = 0$ and $d \mid n$. So $\zeta$ is a primitive $d$-th root of unity for exactly one divisor $d$ of $n$. Conversely, a primitive $d$-th root of unity with $d \mid n$ is a root of $X^n - 1$. Group the linear factors of $X^n - 1$ by the value of $d$: the factors with a given $d$ have the product $\Phi_d$.
+2. Use induction on $n$. For $n = 1$, $\Phi_1 = X - 1$. Let $n > 1$ and put $g = \prod_{d \mid n, \, d < n} \Phi_d$. By induction, $g$ is monic with integer coefficients. The leading coefficient of $g$ is $1$, so long division of $X^n - 1$ by $g$ uses no division of coefficients and gives $X^n - 1 = qg + r$ with $q, r \in \mathbb{Z}[X]$ and $\deg r < \deg g$. By part 1, $X^n - 1 = \Phi_n g$ in $\mathbb{C}[X]$. So $(\Phi_n - q) g = r$. If $\Phi_n \ne q$, the left side has degree at least $\deg g > \deg r$, a contradiction. So $\Phi_n = q \in \mathbb{Z}[X]$, and $\Phi_n$ is monic as a product of monic factors.
+3. For $0 \le k < n$ and $m \ge 1$, $(\omega^k)^m = 1$ if and only if $n \mid km$, that is, if and only if $n / \gcd(k, n)$ divides $m$. So the least such $m$ is $n / \gcd(k, n)$, and $\omega^k$ is primitive exactly when $\gcd(k, n) = 1$. Every $n$-th root of unity is some $\omega^k$, and these are distinct. Replace $k = 0$ by $k = n$, which gives the same root. So $\Phi_n$ has $\varphi(n)$ distinct linear factors. $\square$
+
 **Lemma (Change of variable).** Let $a \in R$. The map $\tau_a \colon R[X] \to R[X]$, $f(X) \mapsto f(X + a)$, is a ring automorphism that preserves the degree. So $f$ is irreducible if and only if $f(X + a)$ is irreducible.
 
 *Proof.* $\tau_a$ is the ring homomorphism with $X \mapsto X + a$, and $\tau_{-a}$ is its inverse, since both composites fix $X$. The leading term of $(X + a)^n$ is $X^n$, so $\tau_a$ preserves the degree. A ring automorphism preserves units and factorizations. $\square$
@@ -108,6 +159,12 @@ Let $R$ be a unique factorization domain, and write $f = c f_0$ with $c = c(f)$ 
 $$\Phi_p(X + 1) = \frac{(X + 1)^p - 1}{X} = \sum_{k = 1}^{p} \binom{p}{k} X^{k-1} = X^{p-1} + p X^{p-2} + \dots + \binom{p}{2} X + p.$$
 The binomial coefficients $\binom{p}{k}$ for $0 < k < p$ are divisible by $p$, since $p$ divides $p!$ but not $k!(p-k)!$. The constant term is $p$. So $\Phi_p(X + 1)$ is monic and Eisenstein at $(p)$, and $\Phi_p$ is irreducible over $\mathbb{Q}$ by the lemma on the change of variable.
 
+**Example (The first cyclotomic polynomials).** Part 1 of the proposition gives $\Phi_n = (X^n - 1) / \prod_{d \mid n, \, d < n} \Phi_d$. So $\Phi_1 = X - 1$ and $\Phi_2 = (X^2 - 1)/(X - 1) = X + 1$. For a prime $p$, $\Phi_p = (X^p - 1)/(X - 1) = X^{p-1} + \dots + X + 1$, so $\Phi_3 = X^2 + X + 1$ and $\Phi_5 = X^4 + X^3 + X^2 + X + 1$. Next, $\Phi_4 = (X^4 - 1)/((X - 1)(X + 1)) = X^2 + 1$. For $n = 6$ the proper divisors are $1, 2, 3$, and $\Phi_1 \Phi_3 = X^3 - 1$, so
+$$\Phi_6 = \frac{X^6 - 1}{(X^3 - 1)(X + 1)} = \frac{X^3 + 1}{X + 1} = X^2 - X + 1.$$
+The degrees $1, 1, 2, 2, 4, 2$ are $\varphi(1), \dots, \varphi(6)$, as part 3 says.
+
+**Example ($\Phi_8 = X^4 + 1$).** The proper divisors of $8$ are $1, 2, 4$, and $\Phi_1 \Phi_2 \Phi_4 = X^4 - 1$ by part 1 for $n = 4$. So $\Phi_8 = (X^8 - 1)/(X^4 - 1) = X^4 + 1$, of degree $4 = \varphi(8)$. Its roots are $e^{2 \pi i k/8}$ for $k = 1, 3, 5, 7$. The next example proves that $\Phi_8$ is irreducible over $\mathbb{Q}$.
+
 **Example ($X^4 + 1$ over $\mathbb{Q}$).** Put $f = X^4 + 1$. Then
 $$f(X + 1) = X^4 + 4X^3 + 6X^2 + 4X + 2,$$
 which is monic and Eisenstein at $(2)$: the coefficients $4, 6, 4, 2$ are even and $4 \nmid 2$. So $f$ is irreducible over $\mathbb{Q}$.
@@ -119,6 +176,14 @@ which is monic and Eisenstein at $(2)$: the coefficients $4, 6, 4, 2$ are even a
 - $-2 = c^2$: $\bar f = (X^2 - 1)^2 + 2X^2 = (X^2 - 1)^2 - c^2 X^2 = (X^2 - cX - 1)(X^2 + cX - 1)$.
 
 So $\bar f$ is reducible for every $p$. For $p = 7$: $2 = 3^2$, and $(X^2 - 3X + 1)(X^2 + 3X + 1) = X^4 - 7X^2 + 1 = X^4 + 1$ in $\mathbb{F}_7[X]$.
+
+**Example (The rational roots of $6X^2 - X - 1$).** A root $r/s$ in lowest terms has $r \mid -1$ and $s \mid 6$. So the candidates are $\pm 1, \pm 1/2, \pm 1/3, \pm 1/6$. The values are $f(1/2) = 6/4 - 1/2 - 1 = 0$ and $f(-1/3) = 6/9 + 1/3 - 1 = 0$. So the roots are $1/2$ and $-1/3$, with the denominators $2$ and $3$ dividing $6$, and $6X^2 - X - 1 = (2X - 1)(3X + 1)$.
+
+**Example (Square roots of integers).** Let $n \in \mathbb{Z}$ be not a square of an integer. The polynomial $X^2 - n$ is monic. By the last sentence of the rational root test, a rational root lies in $\mathbb{Z}$. An integer $r$ with $r^2 = n$ does not exist. So $X^2 - n$ has no rational root, and $\sqrt{2}$ and $\sqrt{3}$ are not rational.
+
+**Example (An Eisenstein polynomial that is not monic).** Let $f = 3X^4 + 10X^3 - 5X + 15$. The content is $\gcd(3, 10, 5, 15) = 1$, so $f$ is primitive. At $p = 5$: $5 \nmid 3$, $5$ divides $10$, $0$, $-5$ and $15$, and $25 \nmid 15$. So $f$ is irreducible in $\mathbb{Z}[X]$ by the criterion of Eisenstein.
+
+**Counterexample (Primitivity in $\mathbb{Z}[X]$).** The polynomial $2X + 6$ is Eisenstein at $(3)$: $3 \nmid 2$, $3 \mid 6$ and $9 \nmid 6$. But $2X + 6 = 2 \cdot (X + 3)$, and neither $2$ nor $X + 3$ is a unit of $\mathbb{Z}[X]$. So $2X + 6$ is reducible in $\mathbb{Z}[X]$ and irreducible in $\mathbb{Q}[X]$. The hypothesis that $f$ is primitive is needed for irreducibility in $R[X]$.
 
 **Counterexample (The hypotheses of the tests).** In the reduction test the leading coefficient matters: $2X^2 + X = X(2X + 1)$ is reducible over $\mathbb{Q}$, but its reduction modulo $2$ is the irreducible $X$, as the degree drops. In the criterion of Eisenstein condition 3 matters: $X^2 - 4 = (X - 2)(X + 2)$ satisfies conditions 1 and 2 at $(2)$.
 
@@ -144,10 +209,15 @@ For a unique factorization domain `A` with fraction field `K` and `aeval r p = 0
 4. (B) Show that $X^5 + X^2 + 1$ is irreducible in $\mathbb{F}_2[X]$, and deduce that $X^5 - 4X^4 + 2X^3 + 7X^2 + 1$ is irreducible over $\mathbb{Q}$. Hint: a reducible quintic has a factor of degree $1$ or $2$.
 5. (B) Let $p$ be prime. Show that $\Phi_{p^2} = \Phi_p(X^p)$ is irreducible over $\mathbb{Q}$. Hint: compute $\Phi_{p^2}(X + 1)$ modulo $p$, using $(X + 1)^{p^2} \equiv X^{p^2} + 1$.
 6. (C) Show that $y^3 + x^2 y + x$ is irreducible in $\mathbb{Q}[x, y]$. Hint: Eisenstein in $(\mathbb{Q}[x])[y]$ at the prime $x$.
+7. (A) Compute $\Phi_9$ and $\Phi_{12}$ from $X^n - 1 = \prod_{d \mid n} \Phi_d$, and check that their degrees are $\varphi(9)$ and $\varphi(12)$.
+8. (B) Let $n > 1$ be odd. Show that $\Phi_{2n}(X) = \Phi_n(-X)$. Hint: the map $\zeta \mapsto -\zeta$ sends the primitive $n$-th roots of unity to the primitive $2n$-th roots of unity.
+9. (A) Use $r \mid a_0$ and $s \mid a_n$ to list the candidates, and find all rational roots of $4X^3 - 8X^2 - X + 2$.
+10. (B) Let $n \ge 1$ and $k \ge 2$ be integers. Show that the real number $n^{1/k}$ is rational only if $n = m^k$ for an integer $m$.
+11. (A) Show that $3X^3 + 4X^2 + 2X + 2$ is irreducible in $\mathbb{Z}[X]$. Then show that $2X^3 + 6X + 6$ is Eisenstein at $(3)$, irreducible in $\mathbb{Q}[X]$ and reducible in $\mathbb{Z}[X]$.
 
 ### Notes and history
 
-Eisenstein published the criterion in 1850. Schönemann had found an equivalent form a few years before, and some texts use both names.
+Eisenstein published the criterion in 1850. Schönemann had found an equivalent form a few years before, and some texts use both names. The name of the polynomials $\Phi_n$ comes from the division of the circle into $n$ equal parts, which their roots give.
 
 ### Reference
 

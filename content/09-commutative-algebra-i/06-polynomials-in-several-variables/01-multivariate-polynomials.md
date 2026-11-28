@@ -12,9 +12,10 @@ modules:
   - Mathlib.RingTheory.MvPolynomial.Localization
   - Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
   - Mathlib.RingTheory.MvPolynomial.DeterminantalIdeal
+  - Mathlib.Algebra.MvPolynomial.SchwartzZippel
 explains:
-  E3: [MvPolynomial, MvPolynomial.aeval, MvPolynomial.finSuccEquiv, MvPolynomial.funext]
-  E2: [MvPolynomial.X, MvPolynomial.C, MvPolynomial.monomial, MvPolynomial.support, MvPolynomial.coeff_mul, MvPolynomial.monomial_mul_monomial, MvPolynomial.as_sum, MvPolynomial.ext, MvPolynomial.induction_on, MvPolynomial.totalDegree, MvPolynomial.totalDegree_mul, MvPolynomial.totalDegree_mul_of_isDomain, MvPolynomial.degreeOf, MvPolynomial.eval₂Hom, MvPolynomial.eval, MvPolynomial.aeval_X, MvPolynomial.aeval_unique, MvPolynomial.algHom_ext, MvPolynomial.rename, MvPolynomial.rename_injective, MvPolynomial.exists_finset_rename, MvPolynomial.optionEquivLeft, MvPolynomial.IsHomogeneous, MvPolynomial.homogeneousComponent, MvPolynomial.sum_homogeneousComponent, MvPolynomial.instIsDomainOfIsCancelAdd]
+  E3: [MvPolynomial, MvPolynomial.aeval, MvPolynomial.finSuccEquiv, MvPolynomial.funext, MvPolynomial.schwartz_zippel_sup_sum]
+  E2: [MvPolynomial.X, MvPolynomial.C, MvPolynomial.monomial, MvPolynomial.support, MvPolynomial.coeff_mul, MvPolynomial.monomial_mul_monomial, MvPolynomial.as_sum, MvPolynomial.ext, MvPolynomial.induction_on, MvPolynomial.totalDegree, MvPolynomial.totalDegree_mul, MvPolynomial.totalDegree_mul_of_isDomain, MvPolynomial.degreeOf, MvPolynomial.eval₂Hom, MvPolynomial.eval, MvPolynomial.aeval_X, MvPolynomial.aeval_unique, MvPolynomial.algHom_ext, MvPolynomial.rename, MvPolynomial.rename_injective, MvPolynomial.exists_finset_rename, MvPolynomial.optionEquivLeft, MvPolynomial.IsHomogeneous, MvPolynomial.homogeneousComponent, MvPolynomial.instIsDomainOfIsCancelAdd]
   E1: [MvPolynomial.eval₂, MvPolynomial.vars, MvPolynomial.degrees, MvPolynomial.totalDegree_add, MvPolynomial.totalDegree_X, MvPolynomial.IsHomogeneous.mul, MvPolynomial.homogeneousComponent_isHomogeneous, MvPolynomial.instNoZeroDivisors, MvPolynomial.sumAlgEquiv, MvPolynomial.constantCoeff, MvPolynomial.IsSymmetric, MvPolynomial.esymm, MvPolynomial.esymmAlgEquiv, MvPolynomial.IsWeightedHomogeneous, AddMonoidAlgebra, Finsupp]
 families: []
 requires: [V06.C05, V09.C03, V09.C05]
@@ -32,7 +33,7 @@ reviewed_by: []
 
 Many texts define $R[x, y]$ as $R[x][y]$. Mathlib takes a direct route: a monomial gives each variable an exponent, and a polynomial is a finite linear combination of monomials, for any set $\sigma$ of variables. For finitely many variables the two constructions agree, and the isomorphism moves the results of Chapter 5 to several variables.
 
-This section sets up the ring, its universal property and its degrees, and proves that it is a domain when $R$ is one and that over an infinite domain a polynomial is determined by its values.
+This section sets up the ring, its universal property and its degrees, and proves that it is a domain when $R$ is one and that over an infinite domain a polynomial is determined by its values. The lemma of Schwartz and Zippel makes the last fact quantitative: a nonzero polynomial vanishes only on a small part of a finite grid.
 
 ### Definitions
 
@@ -59,7 +60,7 @@ The inner sum is finite, since $e$ has finitely many decompositions $e = a + b$,
 ::: mathlib
 `MvPolynomial.totalDegree` · `Mathlib.Algebra.MvPolynomial.Degrees`
 
-`f.totalDegree : ℕ` has the junk value `0` at `f = 0`, and `degreeOf i f` is the degree in `X i`. `totalDegree_mul` is only the inequality `≤`, valid over any semiring, and `totalDegree_mul_of_isDomain` is the equality for nonzero factors. `IsHomogeneous f d` and `homogeneousComponent d f` are in `Mathlib.RingTheory.MvPolynomial.Homogeneous`, and `sum_homogeneousComponent` is $f = \sum_d f_d$.
+`f.totalDegree : ℕ` has the junk value `0` at `f = 0`, and `degreeOf i f` is the degree in `X i`. `totalDegree_mul` is only the inequality `≤`, valid over any semiring, and `totalDegree_mul_of_isDomain` is the equality for nonzero factors. `IsHomogeneous f d` and `homogeneousComponent d f` are in `Mathlib.RingTheory.MvPolynomial.Homogeneous`, and `sum_homogeneousComponent` is $f = \sum_d f_d$. Section 11 of this chapter proves it in full.
 
 <?decl MvPolynomial.totalDegree?>
 :::
@@ -116,6 +117,32 @@ Here $f_d g_e$ is nonzero by the corollary and homogeneous of degree $d + e$. $\
 <?decl MvPolynomial.funext?>
 :::
 
+**Theorem (Schwartz and Zippel).** Let $R$ be a domain, $f \in R[x_0, \dots, x_{n-1}]$ nonzero, and $S_0, \dots, S_{n-1}$ nonempty finite subsets of $R$. Let $Z$ be the set of points $a \in S_0 \times \cdots \times S_{n-1}$ with $f(a) = 0$. Then
+$$\frac{|Z|}{\prod_i |S_i|} \le \max_{c_a \ne 0} \ \sum_{i = 0}^{n - 1} \frac{a(i)}{|S_i|},$$
+where the maximum runs over the monomials $x^a$ of $f$ with nonzero coefficient.
+
+So a random point of the grid is a zero of $f$ with small probability when the sets $S_i$ are large compared to the degrees. For $S_i = S$ for all $i$, the right side is at most $\deg f / |S|$. The idea of the proof is to single out the variable $x_0$, to look at the top coefficient in $x_0$, and to count the zeros in two groups.
+
+*Proof.* Induction on $n$. For $n = 0$, $f$ is a nonzero constant, so $Z$ is empty, and the left side is $0$. The right side is a maximum of sums of nonnegative numbers, so it is at least $0$.
+
+Let $f \in R[x_0, \dots, x_n]$ be nonzero, with $n + 1$ variables. By the theorem on one variable at a time, write $f = \sum_{j = 0}^{k} f_j \, x_0^j$ with $f_j \in R[x_1, \dots, x_n]$ and $f_k \ne 0$. Write a point as $(t, b)$ with $t \in S_0$ and $b \in S' = S_1 \times \cdots \times S_n$, and let $N = \prod_{i \ge 1} |S_i|$. Split $Z$ into two parts.
+
+The first part is the set of zeros $(t, b)$ with $f_k(b) = 0$. Let $Z_k \subseteq S'$ be the set of zeros of $f_k$. The first part has at most $|S_0| \, |Z_k|$ elements.
+
+The second part is the set of zeros $(t, b)$ with $f_k(b) \ne 0$. Fix such a $b$. The polynomial $h(T) = \sum_j f_j(b) T^j \in R[T]$ has degree $k$, since its top coefficient $f_k(b)$ is not zero, and $h(t) = f(t, b)$. A nonzero polynomial of degree $k$ over a domain has at most $k$ roots (Volume 6, Chapter 5). So there are at most $k$ values of $t$, and the second part has at most $k N$ elements.
+
+Divide by $|S_0| N$:
+$$\frac{|Z|}{|S_0| N} \le \frac{|Z_k|}{N} + \frac{k}{|S_0|}.$$
+By the induction hypothesis for $f_k$, there is a monomial $x^b$ of $f_k$ with nonzero coefficient such that $|Z_k| / N \le \sum_{i \ge 1} b(i) / |S_i|$. The monomial $x_0^k x^b$ of $f$ has the same coefficient, which is not zero. So the right side is at most $k / |S_0| + \sum_{i \ge 1} b(i) / |S_i|$, which is the sum for the monomial $x_0^k x^b$ of $f$, and this is at most the maximum. $\square$
+
+::: mathlib
+`MvPolynomial.schwartz_zippel_sup_sum` · `Mathlib.Algebra.MvPolynomial.SchwartzZippel`
+
+The statement is for `p : MvPolynomial (Fin n) R` with `p ≠ 0` over `[CommRing R] [IsDomain R]` and `S : Fin n → Finset R`. The grid is `Fintype.piFinset S`, the quotient is computed in `ℚ≥0`, and the maximum is `p.support.sup`. An empty $S_i$ is allowed, because division by $0$ gives $0$ in `ℚ≥0`. The weaker forms `MvPolynomial.schwartz_zippel_sum_degreeOf` and `MvPolynomial.schwartz_zippel_totalDegree` bound the right side by $\sum_i \deg_{x_i} f / |S_i|$ and by $\deg f / |S|$.
+
+<?decl MvPolynomial.schwartz_zippel_sup_sum?>
+:::
+
 ### Examples
 
 **Example (Degrees of $x^2 y + 3 x y^3$).** Let $f = x^2 y + 3 x y^3 \in \mathbb{Z}[x, y]$. The monomials are $x^{(2,1)}$ and $x^{(1,3)}$, of degrees $3$ and $4$. So $\deg f = 4$, $\deg_x f = 2$ and $\deg_y f = 3$. The homogeneous components are $f_3 = x^2 y$ and $f_4 = 3 x y^3$. Its square is $f^2 = x^4 y^2 + 6 x^3 y^4 + 9 x^2 y^6$, of total degree $8 = 4 + 4$, with top component $f_4^2 = 9 x^2 y^6$.
@@ -123,6 +150,8 @@ Here $f_d g_e$ is nonzero by the corollary and homogeneous of degree $d + e$. $\
 **Example (Symmetric polynomials).** The elementary symmetric polynomials in $x_1, x_2, x_3$ are $e_1 = x_1 + x_2 + x_3$, $e_2 = x_1 x_2 + x_1 x_3 + x_2 x_3$ and $e_3 = x_1 x_2 x_3$. They are homogeneous of degrees $1$, $2$, $3$. The power sum $p_2 = x_1^2 + x_2^2 + x_3^2$ is symmetric, and $p_2 = e_1^2 - 2 e_2$. By the fundamental theorem every symmetric polynomial is a unique polynomial in $e_1, \dots, e_n$, stated in Mathlib as `MvPolynomial.esymmAlgEquiv`.
 
 **Counterexample (A finite field).** Over $\mathbb{F}_2$ the polynomial $x^2 - x$ is nonzero, but its value at $0$ and at $1$ is $0$. So the function $\mathbb{F}_2 \to \mathbb{F}_2$ is zero, and the theorem on polynomials and functions fails without the hypothesis that $R$ is infinite.
+
+**Example (Schwartz and Zippel on a grid).** Let $S = \{0, 1, \dots, m - 1\} \subseteq \mathbb{Q}$ with $m \ge 1$. The polynomial $x - y$ vanishes at the $m$ points $(t, t)$ of $S \times S$, so the left side is $m / m^2 = 1/m$. Its monomials $x$ and $y$ give the sums $1/m$ and $1/m$, so the bound is $1/m$, and it is sharp. The polynomial $xy$ vanishes at the $2m - 1$ points with $x = 0$ or $y = 0$, so the left side is $(2m - 1)/m^2$. Its only monomial gives $2/m$, and $(2m - 1)/m^2 < 2/m$.
 
 **Counterexample (Degree over a ring with zero divisors).** Over $\mathbb{Z}/4$, $f = 2x + 1$ and $g = 2y + 1$ have total degree $1$, but $fg = 4xy + 2x + 2y + 1 = 2x + 2y + 1$ has total degree $1 < 2$. So the domain hypothesis is needed, and `totalDegree_mul` is only an inequality.
 
@@ -144,6 +173,7 @@ A common error of a learner: `MvPolynomial (Fin 2) R` and `Polynomial (Polynomia
 4. (B) Let $k$ be a field. Show that the ring homomorphism $k[x, y] \to k[t]$ with $x \mapsto t^2$ and $y \mapsto t^3$ has the kernel $(y^2 - x^3)$. Hint: divide by $y^2 - x^3$ as a monic polynomial in $y$, and write the remainder as $a(x) + b(x) y$.
 5. (B) Let $k$ be a field with $q$ elements. Show that every function $k^n \to k$ is the function of a polynomial with all degrees $\deg_{x_i} < q$, and that this polynomial is unique. Hint: $\prod_i \bigl( 1 - (x_i - a_i)^{q-1} \bigr)$ is the indicator function of the point $a$; then count both sides.
 6. (C) Show that a divisor of a homogeneous polynomial over a domain is homogeneous. Deduce that $x^2 + y^2 + z^2$ factors over $\mathbb{C}$ only into homogeneous factors, and show that it is irreducible over $\mathbb{C}$. Hint: a product of two linear forms is a quadratic form of rank at most $2$.
+7. (B) Let $K$ be a field with $q$ elements and $f \in K[x_1, \dots, x_n]$ nonzero with $\deg f < q$. Use the theorem of Schwartz and Zippel to show that $f$ has a point $a \in K^n$ with $f(a) \ne 0$. Then compare with the polynomial $x^q - x$.
 
 ### Notes and history
 
