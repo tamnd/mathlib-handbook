@@ -8,8 +8,8 @@ modules:
   - Mathlib.Analysis.Calculus.ImplicitContDiff
   - Mathlib.Analysis.Calculus.LagrangeMultipliers
 explains:
-  E3: [ImplicitFunctionData, HasStrictFDerivAt.implicitFunctionOfProdDomain, HasStrictFDerivAt.implicitFunction, IsLocalExtrOn.exists_multipliers_of_hasStrictFDerivAt]
-  E2: [ImplicitFunctionData.implicitFunction, ImplicitFunctionData.hasStrictFDerivAt_implicitFunction, HasStrictFDerivAt.to_implicitFunction, HasStrictFDerivAt.map_implicitFunction_eq, HasStrictFDerivAt.eventually_apply_eq_iff_implicitFunctionOfProdDomain, HasStrictFDerivAt.hasStrictFDerivAt_implicitFunctionOfProdDomain, implicitFunctionOfBivariate, ContDiffAt.implicitFunction, ContDiffAt.contDiffAt_implicitFunction, IsLocalExtrOn.exists_multipliers_of_hasStrictFDerivAt_1d, IsLocalExtrOn.exists_linear_map_of_hasStrictFDerivAt, IsLocalExtrOn.range_ne_top_of_hasStrictFDerivAt]
+  E3: [ImplicitFunctionData, ImplicitFunctionData.implicitFunction, HasStrictFDerivAt.implicitFunctionOfProdDomain, HasStrictFDerivAt.implicitFunction, IsLocalExtrOn.exists_multipliers_of_hasStrictFDerivAt]
+  E2: [ImplicitFunctionData.hasStrictFDerivAt_implicitFunction, HasStrictFDerivAt.to_implicitFunction, HasStrictFDerivAt.map_implicitFunction_eq, HasStrictFDerivAt.eventually_apply_eq_iff_implicitFunctionOfProdDomain, HasStrictFDerivAt.hasStrictFDerivAt_implicitFunctionOfProdDomain, implicitFunctionOfBivariate, ContDiffAt.implicitFunction, ContDiffAt.contDiffAt_implicitFunction, IsLocalExtrOn.exists_multipliers_of_hasStrictFDerivAt_1d, IsLocalExtrOn.exists_linear_map_of_hasStrictFDerivAt, IsLocalExtrOn.range_ne_top_of_hasStrictFDerivAt]
   E1: auto
 families: []
 requires: [V17.C01, V17.C02, V17.C03, V17.C04]
@@ -77,6 +77,28 @@ A term `φ : ImplicitFunctionData 𝕜 E F G` holds a point `pt : E`, two maps `
 <?decl ImplicitFunctionData?>
 :::
 
+**Definition (The implicit function of the data).** Let $\varphi$ be such data, with the point $p \in E$, the maps $\ell : E \to F$ and $r : E \to G$ and their strict derivatives $L$ and $R$ at $p$. The map $\Phi = (\ell, r) : E \to F \times G$ has the strict derivative $(L, R)$ at $p$. The *implicit function* of $\varphi$ is the map $\chi : F \times G \to E$, $\chi(y, z) = \Phi^{-1}(y, z)$, where $\Phi^{-1}$ is the local inverse of $\Phi$ at $p$ of Section 2.
+
+The motivation: fix $y$ near $\ell(p)$. The level set $\{\ell = y\}$ near $p$ is then parametrized by the value $z$ of $r$, through $z \mapsto \chi(y, z)$. In the theorem above, $\ell = f$, $r$ is the projection to $E_1$, and $\chi(f(u), x) = (x, \psi(x))$.
+
+The derivative $(L, R)$ is a linear equivalence. It is injective, because $\ker L \cap \ker R = 0$. It is onto: let $(y, z) \in F \times G$. Since $E = \ker L \oplus \ker R$, $L(E) = L(\ker R)$ and $R(E) = R(\ker L)$, so there are $v \in \ker R$ with $Lv = y$ and $w \in \ker L$ with $Rw = z$, and $(L, R)(v + w) = (y, z)$. By the open mapping theorem of Volume 16, the inverse is continuous, so the inverse function theorem applies to $\Phi$. Its local inverse gives the first properties:
+
+- $\ell(\chi(y, z)) = y$ and $r(\chi(y, z)) = z$ for $(y, z)$ near $(\ell(p), r(p))$;
+- $\chi(\ell(x), r(x)) = x$ for $x$ near $p$;
+- $z \mapsto \chi(\ell(p), z)$ is strictly differentiable at $r(p)$, and its derivative is the map $T : G \to E$ with $RT = \mathrm{id}$ and $LT = 0$, by the chain rule applied to the first property.
+
+::: mathlib
+`ImplicitFunctionData.implicitFunction` · `Mathlib.Analysis.Calculus.Implicit`
+
+It is defined as `Function.curry φ.toOpenPartialHomeomorph.symm`, so `φ.implicitFunction y z : E`. The three properties are `ImplicitFunctionData.leftFun_implicitFunction`, `ImplicitFunctionData.rightFun_implicitFunction` and `ImplicitFunctionData.implicitFunction_apply_image`, all stated with `∀ᶠ`. The derivative is `ImplicitFunctionData.hasStrictFDerivAt_implicitFunction`, which takes `g'inv : G →L[𝕜] E` with `φ.rightDeriv.comp g'inv = ContinuousLinearMap.id 𝕜 G` and `φ.leftDeriv.comp g'inv = 0`.
+
+<?decl ImplicitFunctionData.implicitFunction?>
+:::
+
+**Example (A circle parametrized by $x$).** Let $E = \mathbb{R}^2$, $F = G = \mathbb{R}$, $p = (0, 1)$, $\ell(x, y) = x^2 + y^2$ and $r(x, y) = x$. Then $L(h, k) = 2k$ and $R(h, k) = h$ at $p$, with $\ker L$ the first axis and $\ker R$ the second axis, which are complementary. For $(c, s)$ near $(1, 0)$, the point $\chi(c, s)$ is near $(0, 1)$ and satisfies $x^2 + y^2 = c$ and $x = s$. So $\chi(c, s) = (s, \sqrt{c - s^2})$. The derivative of $s \mapsto \chi(1, s)$ at $0$ is $t \mapsto (t, 0)$, the map $T$ with $RT = \mathrm{id}$ and $LT = 0$.
+
+**Example (Linear data).** Let $\ell(x, y) = x + y$ and $r(x, y) = x - y$ on $\mathbb{R}^2$, with $p = 0$. The kernels are the lines $y = -x$ and $y = x$, which are complementary. Here $\Phi$ is linear and invertible, and its inverse is $(c, s) \mapsto \big(\frac{c + s}{2}, \frac{c - s}{2}\big)$. By the first properties, $\chi$ agrees with this map near $(0, 0)$. For each $c$, the line $x + y = c$ is parametrized by $s = x - y$.
+
 ::: mathlib
 `HasStrictFDerivAt.implicitFunction` · `Mathlib.Analysis.Calculus.Implicit`
 
@@ -137,6 +159,8 @@ Common errors of a learner:
 4. (B) Let $p_c(t) = t^n + c_{n-1}t^{n-1} + \dots + c_0$, and let $t_0$ be a simple real root of $p_{c^0}$. Show that for $c$ near $c^0$, $p_c$ has a root $t(c)$ near $t_0$ that depends smoothly on $c$, and that $\partial t/\partial c_0 = -1/p_{c^0}'(t_0)$ at $c^0$.
 5. (B) Let $\varphi(x, y) = x$ and $f(x, y) = y^2 - x^3$. Show that $\varphi$ has a minimum on $\{f = 0\}$ at $(0, 0)$, that no $\mu$ satisfies $D\varphi = \mu Df$ there, and find $(\Lambda, \Lambda_0)$.
 6. (C) Let $S$ be a symmetric real $n \times n$ matrix. Apply the multiplier rule to $\varphi(x) = \langle Sx, x\rangle$ on the unit sphere and show that $S$ has an eigenvector. Hint: $D\varphi(x)h = 2\langle Sx, h\rangle$.
+7. (A) In the example of the circle, compute $\chi(c, s)$ for $p = (0, -1)$, and the derivative of $s \mapsto \chi(1, s)$ at $0$.
+8. (B) Let $\ell(x, y, z) = x^2 + y^2 + z^2$ and $r(x, y, z) = (x, y)$ on $\mathbb{R}^3$, with $p = (0, 0, 1)$. Check the hypotheses of the data, and find the implicit function $\chi$ near $(1, (0, 0))$.
 
 ### Notes and history
 

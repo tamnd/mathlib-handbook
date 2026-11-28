@@ -7,8 +7,8 @@ modules:
   - Mathlib.Analysis.Calculus.FDeriv.Extend
   - Mathlib.Analysis.Calculus.LogDerivUniformlyOn
 explains:
-  E3: [HasStrictFDerivAt, hasFDerivAt_of_tendstoUniformlyOn, hasFDerivAt_tsum]
-  E2: [hasStrictFDerivAt_iff_isLittleO, HasStrictFDerivAt.hasFDerivAt, HasStrictFDerivAt.exists_lipschitzOnWith, hasFDerivAt_of_tendstoUniformly, hasFDerivAt_of_tendstoLocallyUniformlyOn, hasDerivAt_of_tendstoUniformly, hasDerivAt_tsum, hasFDerivAt_tsum_of_isPreconnected, differentiable_tsum, fderiv_tsum]
+  E3: [HasStrictFDerivAt, hasFDerivAt_of_tendstoUniformlyOn, hasFDerivAt_tsum, hasFDerivAt_of_tendstoUniformly, differentiable_tsum]
+  E2: [hasStrictFDerivAt_iff_isLittleO, HasStrictFDerivAt.hasFDerivAt, HasStrictFDerivAt.exists_lipschitzOnWith, hasFDerivAt_of_tendstoLocallyUniformlyOn, hasDerivAt_of_tendstoUniformly, hasDerivAt_tsum, hasFDerivAt_tsum_of_isPreconnected, fderiv_tsum]
   E1: auto
 families: []
 requires: [V17.C01, V17.C02, V15.C01, V15.C03]
@@ -103,12 +103,25 @@ The three terms have norms at most $\varepsilon\|h\|$ by Steps 1 and 2 and the c
 ::: mathlib
 `hasFDerivAt_of_tendstoUniformlyOn` · `Mathlib.Analysis.Calculus.UniformLimitsDeriv`
 
-`IsOpen s → TendstoUniformlyOn f' g' l s → (∀ n, ∀ x ∈ s, HasFDerivAt (f n) (f' n x) x) → (∀ x ∈ s, Tendsto (fun n => f n x) l (𝓝 (g x))) → x ∈ s → HasFDerivAt g (g' x) x`, for a filter `l` with `[NeBot l]` in place of the sequence. The local form is `hasFDerivAt_of_tendstoLocallyUniformlyOn`, the form on all of `E` is `hasFDerivAt_of_tendstoUniformly`, and the form in one variable is `hasDerivAt_of_tendstoUniformly`.
+`IsOpen s → TendstoUniformlyOn f' g' l s → (∀ n, ∀ x ∈ s, HasFDerivAt (f n) (f' n x) x) → (∀ x ∈ s, Tendsto (fun n => f n x) l (𝓝 (g x))) → x ∈ s → HasFDerivAt g (g' x) x`, for a filter `l` with `[NeBot l]` in place of the sequence. The local form is `hasFDerivAt_of_tendstoLocallyUniformlyOn`, and the form in one variable is `hasDerivAt_of_tendstoUniformly`.
 
 <?decl hasFDerivAt_of_tendstoUniformlyOn?>
 <?decl hasFDerivAt_of_tendstoLocallyUniformlyOn?>
-<?decl hasFDerivAt_of_tendstoUniformly?>
 <?decl hasDerivAt_of_tendstoUniformly?>
+:::
+
+**Theorem (Limits of derivatives on the whole space).** Let $f_n : E \to F$ be differentiable, with $f_n(z) \to g(z)$ for each $z \in E$ and $Df_n \to G$ uniformly on $E$. Then $g$ is differentiable with $Dg(x) = G(x)$ for each $x \in E$.
+
+*Proof.* The set $U = E$ is open, and each $f_n$ is differentiable at each point of $U$. Apply the theorem on limits of derivatives. $\square$
+
+Uniform convergence on all of $E$ is a strong hypothesis. The partial sums $s_N(x) = \sum_{k \le N} x^k/k!$ of the exponential on $\mathbb{R}$ do not satisfy it: $s_N' = s_{N - 1}$, and $e^x - s_{N - 1}(x) \ge x^N/N!$ for $x > 0$ is unbounded. The theorem on an open set, applied to each ball $B(0, R)$, still gives $\exp' = \exp$.
+
+::: mathlib
+`hasFDerivAt_of_tendstoUniformly` · `Mathlib.Analysis.Calculus.UniformLimitsDeriv`
+
+`TendstoUniformly f' g' l → (∀ n x, HasFDerivAt (f n) (f' n x) x) → (∀ x, Tendsto (fun n => f n x) l (𝓝 (g x))) → ∀ x, HasFDerivAt g (g' x) x`, for a filter `l` with `[NeBot l]`. Mathlib proves it from `hasFDerivAt_of_tendstoUniformlyOn` with `s = univ`, as in the text.
+
+<?decl hasFDerivAt_of_tendstoUniformly?>
 :::
 
 **Theorem (Termwise derivative of a series).** Let $F$ be a Banach space, $f_n : E \to F$ differentiable, and $u_n \ge 0$ with $\sum_n u_n < \infty$ and $\|Df_n(z)\| \le u_n$ for all $n$ and $z$. Assume that $\sum_n f_n(x_0)$ converges for one $x_0$. Then $\sum_n f_n(z)$ converges for each $z$, the sum $g$ is differentiable, and $Dg(z) = \sum_n Df_n(z)$.
@@ -118,18 +131,37 @@ The three terms have norms at most $\varepsilon\|h\|$ by Steps 1 and 2 and the c
 ::: mathlib
 `hasFDerivAt_tsum` · `Mathlib.Analysis.Calculus.SmoothSeries`
 
-`Summable u → (∀ n x, HasFDerivAt (f n) (f' n x) x) → (∀ n x, ‖f' n x‖ ≤ u n) → Summable (fun n => f n x₀) → ∀ x, HasFDerivAt (fun y => ∑' n, f n y) (∑' n, f' n x) x`. The form on an open connected set is `hasFDerivAt_tsum_of_isPreconnected`. The one-variable form is `hasDerivAt_tsum`, and `differentiable_tsum` and `fderiv_tsum` give the other forms.
+`Summable u → (∀ n x, HasFDerivAt (f n) (f' n x) x) → (∀ n x, ‖f' n x‖ ≤ u n) → Summable (fun n => f n x₀) → ∀ x, HasFDerivAt (fun y => ∑' n, f n y) (∑' n, f' n x) x`. The form on an open connected set is `hasFDerivAt_tsum_of_isPreconnected`. The one-variable form is `hasDerivAt_tsum`, and `fderiv_tsum` gives the `fderiv` form.
 
 <?decl hasFDerivAt_tsum?>
 <?decl hasFDerivAt_tsum_of_isPreconnected?>
 <?decl hasDerivAt_tsum?>
-<?decl differentiable_tsum?>
 <?decl fderiv_tsum?>
+:::
+
+The convergence at one point $x_0$ can be dropped if one reads a divergent series as $0$, as Mathlib does. A series $\sum_n a_n$ in Mathlib is *summable* if its finite partial sums converge along the finite sets of indices, and the sum $\sum' a_n$ is $0$ when the series is not summable.
+
+**Theorem (Termwise differentiability without a base point).** Let $F$ be a Banach space, $f_n : E \to F$ differentiable, and $u_n \ge 0$ with $\sum_n u_n < \infty$ and $\|Df_n(z)\| \le u_n$ for all $n$ and $z$. Let $g(z) = \sum'_n f_n(z)$, with the value $0$ where the series is not summable. Then $g$ is differentiable.
+
+*Proof.* There are two cases. If the series is summable at one point $x_0$, the theorem on the termwise derivative gives that $g$ is differentiable. If it is summable at no point, then $g = 0$ on $E$, and a constant map is differentiable. $\square$
+
+The proof of the termwise derivative shows more: the series is summable at all points or at none, because $\sum_n \big(f_n(z) - f_n(x_0)\big)$ converges absolutely.
+
+::: mathlib
+`differentiable_tsum` · `Mathlib.Analysis.Calculus.SmoothSeries`
+
+`Summable u → (∀ n x, HasFDerivAt (f n) (f' n x) x) → (∀ n x, ‖f' n x‖ ≤ u n) → Differentiable 𝕜 fun y => ∑' n, f n y`. It has no hypothesis at a point $x_0$. The proof is the case split of the text, with `hasFDerivAt_tsum` in the first case and `tsum_eq_zero_of_not_summable` in the second. The transfer of summability from one point to another is `summable_of_summable_hasFDerivAt`.
+
+<?decl differentiable_tsum?>
 :::
 
 ### Examples
 
 **Example (A series of sines).** Let $g(x) = \sum_{n \ge 1} \frac{\sin nx}{n^3}$. The terms have the derivatives $\frac{\cos nx}{n^2}$, bounded by $u_n = \frac{1}{n^2}$, and $\sum_n u_n = \frac{\pi^2}{6}$. The series converges at $0$. So $g$ is differentiable on $\mathbb{R}$ with $g'(x) = \sum_{n \ge 1} \frac{\cos nx}{n^2}$, and $g'(0) = \frac{\pi^2}{6}$. The next step fails: the derivatives $-\frac{\sin nx}{n}$ of the terms of $g'$ have no summable bound. Indeed $g'(x) = \frac{\pi^2}{6} - \frac{\pi x}{2} + \frac{x^2}{4}$ on $[0, 2\pi]$, and $g'$ is even. So the right derivative of $g'$ at $0$ is $-\frac{\pi}{2}$ and the left derivative is $\frac{\pi}{2}$: $g'$ is not differentiable at $0$.
+
+**Example (A series that diverges everywhere).** Let $f_n(x) = 1$ for each $n$ and $x \in \mathbb{R}$. Then $Df_n = 0$, and $u_n = 0$ is a summable bound. The series $\sum_n 1$ is summable at no point, so the sum in the sense of Mathlib is $g = 0$, and $g$ is differentiable, as the theorem without a base point says. The theorem on the termwise derivative does not apply, because it asks for convergence at one point.
+
+**Example (A uniform limit on the whole line).** Let $f_n(x) = x + \frac{1}{n}\sin x$ on $\mathbb{R}$. Then $f_n(x) \to x$ for each $x$, and $f_n'(x) = 1 + \frac{1}{n}\cos x$ converges to $1$ uniformly on $\mathbb{R}$, with error at most $\frac1n$. The theorem on the whole space gives the derivative $1$ of the limit $x \mapsto x$, which agrees with the direct computation.
 
 **Example (Differentiable but not strict).** Let $f(x) = x^2\sin(1/x)$ for $x \neq 0$ and $f(0) = 0$. Then $f'(0) = \lim_{h \to 0} h\sin(1/h) = 0$, and $f'(x) = 2x\sin(1/x) - \cos(1/x)$ for $x \neq 0$. The function is differentiable everywhere, but $f'$ is not continuous at $0$. By the theorem above, $f$ is not strictly differentiable at $0$.
 
@@ -160,7 +192,9 @@ Common errors of a learner:
 3. (B) Let $f$ have a strict derivative $L$ at $x$, and let $L$ be injective with $\|Lh\| \ge c\|h\|$ for some $c > 0$. Show that $f$ is injective on a ball around $x$.
 4. (B) Let $A$ be a Banach algebra. Show that $\exp(a) = \sum_{n \ge 0} a^n/n!$ is differentiable on each ball $B(0, R)$, with $D\exp(0) = \mathrm{id}$. Hint: the theorem on series on an open connected set, with $u_n = nR^{n-1}/n!$.
 5. (B) Let $f_n(x) = \frac{\sin(n^2 x)}{n}$. Show that $f_n \to 0$ uniformly and that $f_n'(0)$ does not tend to $0$.
-6. (C) Prove the theorem on limits of derivatives with the pointwise convergence asked at one point $x_0$ only, for a connected open $U$ on which $Df_n \to G$ uniformly and a Banach space $F$. Hint: show that the set of points where $f_n(z)$ converges is open and closed in $U$, by Step 1 of the proof.
+6. (A) Let $f_n(x) = \frac{x^2}{n}$ on $\mathbb{R}$. Show that $f_n \to 0$ pointwise and that $f_n' \to 0$ uniformly on each bounded interval, but not uniformly on $\mathbb{R}$. Which of the two theorems on limits of derivatives applies?
+7. (B) Let $f_n(x) = 2^{-n}\cos(3^n x)$. Show that the hypothesis $\|Df_n\| \le u_n$ with $\sum u_n < \infty$ fails for each choice of $u_n$, although $\sum_n f_n$ converges uniformly. Then show that $\sum_n 4^{-n}\cos(3^n x)$ is differentiable.
+8. (C) Prove the theorem on limits of derivatives with the pointwise convergence asked at one point $x_0$ only, for a connected open $U$ on which $Df_n \to G$ uniformly and a Banach space $F$. Hint: show that the set of points where $f_n(z)$ converges is open and closed in $U$, by Step 1 of the proof.
 
 ### Notes and history
 

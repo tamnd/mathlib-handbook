@@ -88,7 +88,7 @@ The module `Mathlib.Analysis.Calculus.Rademacher` assumes that $E$ is a finite-d
 
 `LipschitzWith.ae_differentiableAt : LipschitzWith C f → ∀ᵐ x ∂μ, DifferentiableAt ℝ f x`
 
-for $f : E \to F$ with $F$ finite-dimensional. The local form `LipschitzOnWith.ae_differentiableWithinAt` takes a measurable set $s$ and gives differentiability within $s$ for almost every point of $s$, and `LipschitzOnWith.ae_differentiableWithinAt_of_mem` removes the condition that $s$ is measurable. The proof has four steps, each a lemma of the module:
+for $f : E \to F$ with $F$ finite-dimensional. The local form `LipschitzOnWith.ae_differentiableWithinAt` takes a measurable set $s$ and gives differentiability within $s$ for almost every point of $s$, and `LipschitzOnWith.ae_differentiableWithinAt_of_mem` removes the condition that $s$ is measurable. Section 4 of this chapter proves the local form in full. The proof has four steps, each a lemma of the module:
 
 1. For each direction $v$, $f$ has a line derivative a.e. (`LipschitzWith.ae_lineDifferentiableAt`). This is the one-dimensional theorem for Lipschitz functions on each line, with Fubini.
 2. The line derivative satisfies the integration by parts `LipschitzWith.integral_lineDeriv_mul_eq` against Lipschitz functions of compact support.

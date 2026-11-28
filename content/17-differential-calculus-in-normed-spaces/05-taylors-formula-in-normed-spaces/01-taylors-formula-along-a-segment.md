@@ -5,11 +5,11 @@ modules:
   - Mathlib.Analysis.Calculus.Taylor
   - Mathlib.Analysis.Calculus.TaylorIntegral
 explains:
-  E3: [taylorWithinEval, map_add_eq_sum_add_integral_iteratedFDeriv]
+  E3: [taylorWithinEval, map_add_eq_sum_add_integral_iteratedFDeriv, taylor_mean_remainder_lagrange, taylor_mean_remainder_cauchy, taylor_integral_remainder_of_absolutelyContinuous]
   E2: [taylor_mean_remainder_bound, taylor_integral_remainder, ContDiffAt.deriv_fderiv_add_smul, DifferentiableAt.deriv_comp_add_smul, taylor_isLittleO_univ, taylor_within_apply, exists_taylor_mean_remainder_bound]
   E1: auto
 families: []
-requires: [V17.C03, V17.C04, V15.C04]
+requires: [V17.C03, V17.C04, V15.C03, V15.C04, V18]
 reads_with: ["MIL"]
 lean: []
 mathlib: e54979a532247ae4eb9d5578a8fd40a1bc332101
@@ -26,7 +26,7 @@ Volume 15, Chapter 4 proved Taylor's theorem for a function of one real variable
 $$T_n(h) = \sum_{k=0}^{n} \frac{1}{k!} D^k f(x)(h, \dots, h),$$
 with the iterated derivatives of Chapter 4. The method is a reduction to one variable: on the segment from $x$ to $x + h$, the curve $g(t) = f(x + th)$ has the derivatives $g^{(k)}(t) = D^k f(x + th)(h, \dots, h)$.
 
-The values of $f$ lie in a normed space, so the mean value theorem with an intermediate point fails (Chapter 3). The section replaces it by a comparison inequality and proves three forms of the remainder: a bound with $(n+1)!$, an integral, and the Peano form $o(\|h\|^n)$.
+The values of $f$ lie in a normed space, so the mean value theorem with an intermediate point fails (Chapter 3). The section replaces it by a comparison inequality and proves three forms of the remainder: a bound with $(n+1)!$, an integral, and the Peano form $o(\|h\|^n)$. For real values it adds the remainders of Lagrange and Cauchy with an intermediate point, and the integral form for a function whose $n$-th derivative is only absolutely continuous.
 
 ### Definitions
 
@@ -109,6 +109,58 @@ For `f : ℝ → E` of class $C^{n+1}$ on `Icc a b` and a bound `C` on `iterated
 
 The index of this edition has no declaration for the bound with $(n+1)!$ in several variables, and none for the Peano form for maps on a normed space $E$.
 
+For real values the remainder has the forms with an intermediate point of Volume 15, and for an absolutely continuous derivative it has the integral form under a weaker hypothesis. Mathlib states these forms in one variable.
+
+**Theorem (Lagrange remainder).** Let $x_0 \ne x$ be real, $I$ the closed interval between them and $I^\circ$ its interior. Let $f : \mathbb{R} \to \mathbb{R}$ be of class $C^n$ on $I$, with $f^{(n)}$ differentiable on $I^\circ$, where the derivatives are taken within $I$. Then there is $\xi \in I^\circ$ with
+$$f(x) - \sum_{k=0}^{n}\frac{f^{(k)}(x_0)}{k!}(x - x_0)^k = \frac{f^{(n+1)}(\xi)}{(n+1)!}(x - x_0)^{n+1}.$$
+
+::: mathlib
+`taylor_mean_remainder_lagrange` · `Mathlib.Analysis.Calculus.Taylor`
+
+The hypotheses are `x₀ ≠ x`, `ContDiffOn ℝ n f (Set.uIcc x₀ x)` and `DifferentiableOn ℝ (iteratedDerivWithin n f (Set.uIcc x₀ x)) (Set.uIoo x₀ x)`. The conclusion is `∃ x' ∈ Set.uIoo x₀ x, f x - taylorWithinEval f n (Set.uIcc x₀ x) x₀ x = iteratedDerivWithin (n + 1) f (Set.uIcc x₀ x) x' * (x - x₀) ^ (n + 1) / (n + 1)!`. The general form with an auxiliary function $g$ is `taylor_mean_remainder`.
+
+<?decl taylor_mean_remainder_lagrange?>
+:::
+
+*Proof.* Volume 15, Chapter 4, Section 1 proves the general form: for $g$ continuous on $I$ and differentiable on $I^\circ$ with $g' \ne 0$ there, some $\xi \in I^\circ$ satisfies $R = \frac{f^{(n+1)}(\xi)}{n!}(x - \xi)^n\,\frac{g(x) - g(x_0)}{g'(\xi)}$, where $R$ is the left side. Its proof applies the Cauchy mean value theorem to $g$ and to $F(t) = \sum_{k \le n}\frac{f^{(k)}(t)}{k!}(x - t)^k$, with $F' (t)= \frac{f^{(n+1)}(t)}{n!}(x - t)^n$. Take $g(t) = (x - t)^{n+1}$. Then $g'(\xi) = -(n+1)(x - \xi)^n \ne 0$ and $g(x) - g(x_0) = -(x - x_0)^{n+1}$, so $R = \frac{f^{(n+1)}(\xi)}{(n+1)!}(x - x_0)^{n+1}$. $\square$
+
+**Theorem (Cauchy remainder).** Under the same hypotheses there is $\xi \in I^\circ$ with
+$$f(x) - \sum_{k=0}^{n}\frac{f^{(k)}(x_0)}{k!}(x - x_0)^k = \frac{f^{(n+1)}(\xi)}{n!}(x - \xi)^n(x - x_0).$$
+
+::: mathlib
+`taylor_mean_remainder_cauchy` · `Mathlib.Analysis.Calculus.Taylor`
+
+The hypotheses are those of `taylor_mean_remainder_lagrange`. The right side is `iteratedDerivWithin (n + 1) f (Set.uIcc x₀ x) x' * (x - x') ^ n / n ! * (x - x₀)`.
+
+<?decl taylor_mean_remainder_cauchy?>
+:::
+
+*Proof.* Take $g(t) = t$ in the general form. Then $g' = 1$ and $g(x) - g(x_0) = x - x_0$. $\square$
+
+**Corollary (Intermediate point on a segment).** Let $f : U \to \mathbb{R}$ be of class $C^{n+1}$ and $[x, x + h] \subseteq U$. Then there is $\theta \in (0, 1)$ with
+$$f(x + h) = \sum_{k=0}^{n}\frac{1}{k!}D^k f(x)h^k + \frac{1}{(n+1)!}D^{n+1}f(x + \theta h)h^{n+1}.$$
+
+*Proof.* Apply the Lagrange remainder to $g(t) = f(x + th)$ with $x_0 = 0$ and $x = 1$. By the first lemma, $g$ is $C^{n+1}$ near $[0, 1]$ and $g^{(k)}(t) = D^k f(x + th)h^k$. $\square$
+
+**Theorem (Integral remainder with an absolutely continuous derivative).** Let $f : \mathbb{R} \to \mathbb{R}$ be of class $C^n$ on $I$, with $f^{(n)}$ absolutely continuous on $I$. Then
+$$f(x) - \sum_{k=0}^{n}\frac{f^{(k)}(x_0)}{k!}(x - x_0)^k = \int_{x_0}^{x}\frac{(x - t)^n}{n!}f^{(n+1)}(t)\,dt.$$
+
+::: mathlib
+`taylor_integral_remainder_of_absolutelyContinuous` · `Mathlib.Analysis.Calculus.Taylor`
+
+The hypotheses are `ContDiffOn ℝ n f (Set.uIcc x₀ x)` and `AbsolutelyContinuousOnInterval (iteratedDerivWithin n f (Set.uIcc x₀ x)) x₀ x`. The integrand is `(x - t) ^ n / n ! * iteratedDerivWithin (n + 1) f (Set.uIcc x₀ x) t`, an interval integral. The version `taylor_integral_remainder` asks for $C^{n+1}$ and allows values in a Banach space.
+
+<?decl taylor_integral_remainder_of_absolutelyContinuous?>
+:::
+
+*Proof.* For $x = x_0$ both sides are $0$. Let $x \ne x_0$ and $F(t) = \sum_{k \le n}\frac{f^{(k)}(t)}{k!}(x - t)^k$ on $I$, so that the left side is $F(x) - F(x_0)$. For $k < n$, $f^{(k)}$ is $C^1$ on the compact interval $I$, so it is Lipschitz and absolutely continuous. The function $f^{(n)}$ is absolutely continuous by hypothesis, and each $(x - t)^k$ is Lipschitz. Sums and products of absolutely continuous functions on a compact interval are absolutely continuous, so $F$ is. An absolutely continuous function has bounded variation, so it is differentiable almost everywhere by the theorem of Lebesgue (Volume 15, Chapter 3, Section 5). At each $t \in I^\circ$ where $f^{(n)}$ is differentiable, the product rule and the telescoping sum of the general form give $F'(t) = \frac{(x - t)^n}{n!}f^{(n+1)}(t)$. So this formula holds for almost every $t$. The fundamental theorem of calculus for absolutely continuous functions, `AbsolutelyContinuousOnInterval.integral_deriv_eq_sub` of Volume 18, Chapter 8, Section 3, gives $F(x) - F(x_0) = \int_{x_0}^{x}F'(t)\,dt$. $\square$
+
+**Example (The number $e$).** Let $f = \exp$, $x_0 = 0$, $x = 1$. The Lagrange remainder gives $\xi \in (0, 1)$ with $e - \sum_{k \le n}\frac{1}{k!} = \frac{e^\xi}{(n+1)!}$, which lies in $\big(\frac{1}{(n+1)!}, \frac{3}{(n+1)!}\big)$. For $n = 9$ the error is below $10^{-6}$.
+
+**Example (The logarithm on $(-1, 0)$).** Let $f(t) = \log(1 + t)$, $x_0 = 0$ and $-1 < x < 0$. Then $f^{(n+1)}(t) = (-1)^n n!/(1 + t)^{n+1}$. The Lagrange form gives only $|R_n| \le \frac{|x|^{n+1}}{(n+1)(1 + x)^{n+1}}$, which does not tend to $0$ for $x < -\frac12$. The Cauchy form gives $\xi \in (x, 0)$ with $|R_n| = \frac{|x|}{1 + \xi}\Big(\frac{\xi - x}{1 + \xi}\Big)^n$. Since $\xi - x \le |x|(1 + \xi)$, this is at most $\frac{|x|^{n+1}}{1 + x}$, which tends to $0$. So the series of $\log(1 + x)$ converges to it on $(-1, 0)$.
+
+**Example (A derivative with a corner).** Let $f(t) = \frac12 t|t|$, $n = 1$, $x_0 = -1$, $x = 1$. Then $f'(t) = |t|$ is absolutely continuous, $f'' = \operatorname{sign}$ almost everywhere, and $f$ is not $C^2$. The left side is $f(1) - f(-1) - 2f'(-1) = -1$. The right side is $\int_{-1}^{1}(1 - t)\operatorname{sign}(t)\,dt = \frac12 - \frac32 = -1$.
+
 ### Examples
 
 **Example ($e^x \cos y$ at $0$).** Let $f(x, y) = e^x\cos y$. Its derivatives at $0$ up to order $2$ are $f = 1$, $\partial_x f = 1$, $\partial_y f = 0$, $\partial_x^2 f = 1$, $\partial_x\partial_y f = 0$, $\partial_y^2 f = -1$. So $T_2(h) = 1 + h_1 + \frac12(h_1^2 - h_2^2)$. Since $f = \operatorname{Re} e^{x + iy}$, $D^3 f(p)h^3 = \operatorname{Re}\big(e^{p_1 + ip_2}(h_1 + ih_2)^3\big)$, so $|D^3 f(p)h^3| \le e^{p_1}|h|^3$ with the Euclidean norm. For $h = (0.1, 0.1)$ the theorem gives $|R_2(h)| \le e^{0.1}(0.02)^{3/2}/6 \approx 0.00052$. The true values are $f(h) = 1.0996497$ and $T_2(h) = 1.1$, so $R_2(h) \approx -0.00035$.
@@ -137,6 +189,10 @@ Common errors of a learner:
 4. (B) Show that $D^k\iota(1)h^k = (-1)^k k!\,h^k$ for the inversion $\iota$ of a Banach algebra. Hint: compare the Peano form with the Neumann series, and use that a homogeneous polynomial of degree $k$ that is $o(\|h\|^k)$ is $0$.
 5. (B) Let $H$ be a real Hilbert space and $f(x) = \|x\|^4$. Expand $\|x + h\|^4 = (\|x\|^2 + 2\langle x, h\rangle + \|h\|^2)^2$ and read off $D^k f(x)h^k$ for $k = 1, \dots, 4$.
 6. (C) Let $f$ be $C^2$ on a real Hilbert space $H$, with $f \ge 0$ and $\|D^2 f\| \le M$, $M > 0$. Show that $\|\nabla f(x)\|^2 \le 2M f(x)$. Hint: apply the theorem with $n = 1$ and $h = -\nabla f(x)/M$.
+7. (A) Use the Lagrange remainder to show that $|\cos x - 1 + x^2/2| \le x^4/24$ for real $x$.
+8. (B) Let $f(t) = t^{5/2}$ on $[0, 1]$ and $n = 2$. Show that $f''$ is absolutely continuous on $[0, 1]$, that $f$ is not $C^3$ there, and check the integral remainder at $x_0 = 0$, $x = 1$.
+9. (B) Let $-1 < x < 0$. Show that $\sum_{k=1}^{n}(-1)^{k+1}x^k/k \to \log(1 + x)$ with the Cauchy remainder, and give the bound on the error.
+10. (C) Show that the corollary on a segment fails for $f : \mathbb{R} \to \mathbb{R}^2$, $f(t) = (\cos t, \sin t)$, $x = 0$, $h = 2\pi$, $n = 0$.
 
 ### Notes and history
 

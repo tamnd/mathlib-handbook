@@ -11,8 +11,8 @@ modules:
   - Mathlib.Analysis.Analytic.WithLp
   - Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic
 explains:
-  E3: [AnalyticAt.comp, AnalyticAt.mul, AnalyticAt.eventually_eq_zero_or_eventually_ne_zero, AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq]
-  E2: [AnalyticAt.add, AnalyticAt.pow, AnalyticAt.inv, AnalyticAt.div, analyticAt_inverse, HasFPowerSeriesAt.comp, FormalMultilinearSeries.comp, HasFPowerSeriesAt.locally_ne_zero, AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq, AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero, AnalyticAt.exists_eventuallyEq_pow_smul_ne_zero_iff, AnalyticAt.frequently_zero_iff_eventually_zero, HasFPowerSeriesAt.apply_eq_zero, OpenPartialHomeomorph.hasFPowerSeriesAt_symm, FormalMultilinearSeries.leftInv]
+  E3: [AnalyticAt.comp, AnalyticAt.mul, AnalyticAt.eventually_eq_zero_or_eventually_ne_zero, AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq, AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq]
+  E2: [AnalyticAt.add, AnalyticAt.pow, AnalyticAt.inv, AnalyticAt.div, analyticAt_inverse, HasFPowerSeriesAt.comp, FormalMultilinearSeries.comp, HasFPowerSeriesAt.locally_ne_zero, AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero, AnalyticAt.exists_eventuallyEq_pow_smul_ne_zero_iff, AnalyticAt.frequently_zero_iff_eventually_zero, HasFPowerSeriesAt.apply_eq_zero, OpenPartialHomeomorph.hasFPowerSeriesAt_symm, FormalMultilinearSeries.leftInv]
   E1: auto
 families: []
 requires: [V17.C04, V17.C05, V17.C06, V13.C06]
@@ -108,12 +108,20 @@ This shows that the points of $U$ that are limits of $S$ lie in $S$. Each $z \in
 
 **Corollary (Identity theorem in one variable).** Let $U \subseteq \mathbb{K}$ be open and preconnected, let $f, g$ be analytic on $U$, and let $z_0 \in U$ be a limit of points $z \ne z_0$ with $f(z) = g(z)$. Then $f = g$ on $U$.
 
+::: mathlib
+`AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq` · `Mathlib.Analysis.Analytic.IsolatedZeros`
+
+For `f g : 𝕜 → E`, from `AnalyticOnNhd 𝕜 f U`, `AnalyticOnNhd 𝕜 g U`, `IsPreconnected U`, `z₀ ∈ U` and `∃ᶠ z in 𝓝[≠] z₀, f z = g z`, it gives `EqOn f g U`. The filter `𝓝[≠] z₀` is the neighbourhood filter of $z_0$ with the point removed, so the hypothesis says that $z_0$ is a limit of points $z \ne z_0$ where $f$ and $g$ agree. The form for $g = 0$ is `AnalyticOnNhd.eqOn_zero_of_preconnected_of_frequently_eq_zero`.
+
+<?decl AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq?>
+:::
+
 *Proof.* The function $f - g$ is analytic at $z_0$ and vanishes at points $z \ne z_0$ arbitrarily close to $z_0$. By the isolated zeros, it vanishes on a neighbourhood of $z_0$. By the identity theorem, $f - g = 0$ on $U$. $\square$
 
 ::: mathlib
 `AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq` · `Mathlib.Analysis.Analytic.Uniqueness`
 
-From `hf : AnalyticOnNhd 𝕜 f U`, `hg : AnalyticOnNhd 𝕜 g U`, `hU : IsPreconnected U`, `h₀ : z₀ ∈ U` and `hfg : f =ᶠ[𝓝 z₀] g`, it gives `EqOn f g U`. It is deduced from `AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero` applied to `f - g`. The step on the vanishing coefficients is `HasFPowerSeriesAt.apply_eq_zero`. The corollary in one variable is `AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq`, with the hypothesis `∃ᶠ z in 𝓝[≠] z₀, f z = g z`.
+From `hf : AnalyticOnNhd 𝕜 f U`, `hg : AnalyticOnNhd 𝕜 g U`, `hU : IsPreconnected U`, `h₀ : z₀ ∈ U` and `hfg : f =ᶠ[𝓝 z₀] g`, it gives `EqOn f g U`. It is deduced from `AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero` applied to `f - g`. The step on the vanishing coefficients is `HasFPowerSeriesAt.apply_eq_zero`.
 
 <?decl AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq?>
 :::
@@ -140,6 +148,10 @@ The coefficients come from the binomial series of $\sqrt{1 + 4y}$, and up to sig
 
 **Counterexample (Connectedness is needed).** On $U = (-1, 0) \cup (0, 1)$, let $f = 0$ on $(-1, 0)$ and $f = 1$ on $(0, 1)$. It is analytic on $U$, since it is locally constant, and it vanishes on an open set, but not on $U$. The set $U$ is not preconnected.
 
+**Example (Identities extend from the real line).** The functions $\sin^2 z + \cos^2 z$ and $1$ are analytic on $\mathbb{C}$, which is open and connected, and they agree on $\mathbb{R}$, which accumulates at $0$ with points $z \ne 0$. By the corollary, $\sin^2 z + \cos^2 z = 1$ for every $z \in \mathbb{C}$. In the same way $e^{z + w} = e^z e^w$ extends from real $z$ to complex $z$, for each fixed real $w$, and then to complex $w$.
+
+**Counterexample (The limit point must lie in $U$).** Let $U = \mathbb{C} \setminus \{0\}$ and $f(z) = \sin(1/z)$, which is analytic on $U$. It vanishes at the points $1/(n\pi)$, which accumulate only at $0 \notin U$, and $f \ne 0$. So the corollary needs the limit point $z_0$ inside $U$.
+
 ### The library around it
 
 In practice `fun_prop` proves analyticity from `AnalyticAt.add`, `AnalyticAt.mul`, `AnalyticAt.comp` and the basic functions. The uniqueness results are in `Mathlib.Analysis.Analytic.Uniqueness` for any `E`, and in `Mathlib.Analysis.Analytic.IsolatedZeros` for `𝕜 → E`.
@@ -161,6 +173,7 @@ Common errors of a learner:
 4. (B) Show that no analytic $f$ on $(-1, 1)$ satisfies $f(1/n) = (-1)^n/n$ for every $n \ge 2$.
 5. (B) Verify the coefficient $-5$ of $y^4$ in the inverse of $x + x^2$. Hint: iterate $x \mapsto y - x^2$ from $x = y$.
 6. (C) Let $U \subseteq \mathbb{K}$ be open and preconnected, and let $f$ be analytic on $U$ and not identically $0$. Show that the zeros of $f$ in $U$ have no limit point in $U$, and that a compact subset of $U$ contains finitely many zeros.
+7. (A) Use the identity theorem in one variable to show that $\cos(2z) = 1 - 2\sin^2 z$ for every $z \in \mathbb{C}$.
 
 ### Notes and history
 

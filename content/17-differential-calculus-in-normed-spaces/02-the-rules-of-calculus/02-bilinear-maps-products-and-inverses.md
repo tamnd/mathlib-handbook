@@ -10,7 +10,7 @@ modules:
   - Mathlib.Analysis.Calculus.FDeriv.ContinuousAlternatingMap
   - Mathlib.Analysis.Calculus.FDeriv.Star
 explains:
-  E3: [IsBoundedBilinearMap.hasFDerivAt, HasFDerivAt.mul', hasFDerivAt_ringInverse]
+  E3: [IsBoundedBilinearMap.hasFDerivAt, HasFDerivAt.mul', hasFDerivAt_ringInverse, fderiv_mul]
   E2: [IsBoundedBilinearMap.fderiv, HasFDerivAt.mul, HasFDerivAt.smul, hasFDerivAt_pow', hasFDerivAt_pow, HasFDerivAt.clm_comp, HasFDerivAt.clm_apply, fderiv_inverse, hasFDerivAt_inv']
   E1: auto
 families: []
@@ -73,6 +73,19 @@ In a normed ring `𝔸` with `[NormedAlgebra 𝕜 𝔸]`, `HasFDerivAt a a' x �
 <?decl HasFDerivAt.mul'?>
 <?decl HasFDerivAt.mul?>
 <?decl HasFDerivAt.smul?>
+:::
+
+**Theorem (Product rule for the derivative function).** Let $A$ be a commutative normed algebra and $c, d : E \to A$ differentiable at $x$. Then
+$$\operatorname{fderiv}(cd)\,x = c(x)\,\operatorname{fderiv} d\,x + d(x)\,\operatorname{fderiv} c\,x.$$
+
+*Proof.* Since $c$ and $d$ are differentiable at $x$, $\operatorname{fderiv} c\,x = Dc(x)$ and $\operatorname{fderiv} d\,x = Dd(x)$. The product rule shows that $h \mapsto c(x)\,Dd(x)h + \big(Dc(x)h\big)\,d(x)$ is a derivative of $cd$ at $x$, and in a commutative algebra the second term is $d(x)\,Dc(x)h$. By the uniqueness of the derivative (Chapter 1, Section 1), $\operatorname{fderiv}(cd)\,x$ is this map. $\square$
+
+::: mathlib
+`fderiv_mul` · `Mathlib.Analysis.Calculus.FDeriv.Mul`
+
+For `c d : E → 𝔸'` with `[NormedCommRing 𝔸'] [NormedAlgebra 𝕜 𝔸']`, `DifferentiableAt 𝕜 c x → DifferentiableAt 𝕜 d x → fderiv 𝕜 (c * d) x = c x • fderiv 𝕜 d x + d x • fderiv 𝕜 c x`. The proof is `(hc.hasFDerivAt.mul hd.hasFDerivAt).fderiv`. For a noncommutative ring the form is `fderiv_mul'`, and `fderiv_fun_mul` states the rule for `fun y => c y * d y`.
+
+<?decl fderiv_mul?>
 :::
 
 **Theorem (Powers).** Let $A$ be a normed algebra with unit and $n \ge 1$. The map $p_n(x) = x^n$ is differentiable at each $x$, with
@@ -158,6 +171,12 @@ A direct check: $(A + tH)^{-1} = \frac{1}{2 - t^2}\begin{pmatrix} 1 & -t \\ -t &
 
 
 
+**Example (A product of two polynomials).** On $\mathbb{R}^2$ let $c(x, y) = x + y$ and $d(x, y) = xy$. At $(1, 2)$, $c = 3$, $d = 2$, $\operatorname{fderiv} c\,(1, 2)(h, k) = h + k$ and $\operatorname{fderiv} d\,(1, 2)(h, k) = 2h + k$. The theorem gives
+$$\operatorname{fderiv}(cd)\,(1, 2)(h, k) = 3(2h + k) + 2(h + k) = 8h + 5k.$$
+Directly, $cd = x^2 y + xy^2$ has the partial derivatives $2xy + y^2 = 8$ and $x^2 + 2xy = 5$ at $(1, 2)$.
+
+**Counterexample (The product rule for `fderiv` without its hypotheses).** On $\mathbb{R}$ let $c(x) = x^{1/3}$, the real cube root, and $d(x) = x^{2/3} = c(x)^2$. Then $cd(x) = x$, so $\operatorname{fderiv}(cd)\,0 = \mathrm{id}$. Neither factor is differentiable at $0$: the slopes $h^{-2/3}$ and $h^{-1/3}$ are unbounded near $0$. So $\operatorname{fderiv} c\,0 = \operatorname{fderiv} d\,0 = 0$, and the right side of the formula is $0$.
+
 ### The library around it
 
 The file `FDeriv.Bilinear` proves the derivative of `IsBoundedBilinearMap` once, and `FDeriv.Mul` and `FDeriv.CompCLM` deduce the rules for products, scalar multiples, composites and evaluation from it.
@@ -180,7 +199,8 @@ Common errors of a learner:
 3. (B) Let $A$ be a Banach algebra and $f(x) = x^{-2}$ on the invertible elements. Compute $Df(x)h$, and check the result in $\mathbb{R}$.
 4. (B) Let $\gamma : \mathbb{R} \to M_n(\mathbb{R})$ be differentiable with $\gamma(t)$ invertible. Show that $\frac{d}{dt}\det\gamma(t) = \det\gamma(t)\operatorname{tr}\big(\gamma(t)^{-1}\gamma'(t)\big)$. Deduce that $\det e^{tM} = e^{t\operatorname{tr}M}$.
 5. (B) Let $B : E \times E \to F$ be bounded bilinear and $q(x) = B(x, x)$. Show that $Dq(x)h = B(h, x) + B(x, h)$, and recover the quadratic form of Chapter 1.
-6. (C) Show that the set of invertible elements of a Banach algebra is open, and that the map $x \mapsto x^{-1}$ on it is continuous, from the estimates of the proof. Deduce that $D(y \mapsto y^{-1})$ depends continuously on $x$, as a map into $L(A, A)$.
+6. (A) Let $c, d : E \to \mathbb{R}$ be differentiable at $x$ with $c(x) = d(x) = 0$. Show that $\operatorname{fderiv}(cd)\,x = 0$. Give an example where $cd$ is differentiable at $x$ with derivative $0$, but $c$ is not differentiable at $x$.
+7. (C) Show that the set of invertible elements of a Banach algebra is open, and that the map $x \mapsto x^{-1}$ on it is continuous, from the estimates of the proof. Deduce that $D(y \mapsto y^{-1})$ depends continuously on $x$, as a map into $L(A, A)$.
 
 ### Notes and history
 

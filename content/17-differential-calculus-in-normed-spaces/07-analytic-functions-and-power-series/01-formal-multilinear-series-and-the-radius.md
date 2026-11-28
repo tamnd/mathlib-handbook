@@ -10,7 +10,7 @@ modules:
   - Mathlib.Analysis.Analytic.Binomial
   - Mathlib.Analysis.Analytic.Within
 explains:
-  E3: [FormalMultilinearSeries, FormalMultilinearSeries.radius, HasFPowerSeriesOnBall, AnalyticAt]
+  E3: [FormalMultilinearSeries, FormalMultilinearSeries.radius, HasFPowerSeriesOnBall, AnalyticAt, FormalMultilinearSeries.radius_inv_eq_limsup, HasFPowerSeriesOnBall.continuousOn]
   E2: [FormalMultilinearSeries.le_radius_of_bound, FormalMultilinearSeries.summable_norm_mul_pow, FormalMultilinearSeries.not_summable_norm_of_radius_lt_nnNorm, HasFPowerSeriesAt, AnalyticOnNhd, FormalMultilinearSeries.ofScalars, FormalMultilinearSeries.ofScalars_radius_eq_inv_of_tendsto, AnalyticAt.continuousAt, HasFPowerSeriesOnBall.coeff_zero, FormalMultilinearSeries.radius_eq_top_of_forall_image_add_eq_zero]
   E1: auto
 families: []
@@ -117,6 +117,42 @@ The formula of Cauchy and Hadamard in the form `p.radius = liminf (fun n => (1 /
 <?decl FormalMultilinearSeries.radius_eq_liminf?>
 :::
 
+**Corollary (The inverse of the radius).** For every formal multilinear series $p$,
+$$\frac{1}{R(p)} = \limsup_{n \to \infty}\|p_n\|^{1/n},$$
+in $[0, \infty]$, with $1/0 = \infty$ and $1/\infty = 0$.
+
+::: mathlib
+`FormalMultilinearSeries.radius_inv_eq_limsup` · `Mathlib.Analysis.Analytic.RadiusLiminf`
+
+It states `p.radius⁻¹ = limsup (fun n ↦ ((‖p n‖₊ ^ (1 / (n : ℝ)) : ℝ≥0) : ℝ≥0∞)) atTop`, in `ℝ≥0∞`. The term $n = 0$ is `‖p 0‖₊ ^ 0 = 1`, which does not change the limsup.
+
+<?decl FormalMultilinearSeries.radius_inv_eq_limsup?>
+:::
+
+*Proof.* The theorem gives $R = 1/L$. The map $t \mapsto 1/t$ of $[0, \infty]$ is its own inverse, with $1/0 = \infty$ and $1/\infty = 0$, so $1/R = L$. $\square$
+
+This form is the one for estimates: $1/R$ is the exponential rate of growth of $\|p_n\|$. For example, if $\|p_n\| \le C n^k a^n$ for all $n$, then $\|p_n\|^{1/n} \le C^{1/n}n^{k/n}a \to a$, so $1/R \le a$ and $R \ge 1/a$. A polynomial factor never changes the radius.
+
+**Theorem (Continuity on the ball).** If $f$ has the expansion $p$ on $B(x, r)$, then $f$ is continuous on $B(x, r)$.
+
+::: mathlib
+`HasFPowerSeriesOnBall.continuousOn` · `Mathlib.Analysis.Analytic.Basic`
+
+From `HasFPowerSeriesOnBall f p x r` it gives `ContinuousOn f (Metric.eball x r)`, where the ball has the radius `r : ℝ≥0∞`. The proof uses `HasFPowerSeriesOnBall.tendstoLocallyUniformlyOn`: the partial sums `p.partialSum n` tend to `fun y ↦ f (x + y)` locally uniformly on the ball. No completeness of $F$ is needed, since the expansion contains the convergence.
+
+<?decl HasFPowerSeriesOnBall.continuousOn?>
+:::
+
+*Proof.* Let $0 < s < r$. For $\|y\| \le s$ and $N \in \mathbb{N}$, the expansion gives
+$$\Big\|f(x + y) - \sum_{n < N}p_n(y^n)\Big\| = \Big\|\sum_{n \ge N}p_n(y^n)\Big\| \le \sum_{n \ge N}\|p_n\|\,s^n.$$
+Since $s < R(p)$, part 1 of the first theorem shows that $\sum_n\|p_n\|s^n$ converges, so the right side tends to $0$ as $N \to \infty$, independently of $y$. So the partial sums converge to $y \mapsto f(x + y)$ uniformly on the ball $\|y\| \le s$. Each partial sum is continuous, because $y \mapsto p_n(y, \dots, y)$ is the composition of the continuous map $y \mapsto (y, \dots, y)$ with the continuous multilinear map $p_n$. A uniform limit of continuous maps is continuous. So $f$ is continuous on $B(x, s)$, and $B(x, r)$ is the union of these balls. $\square$
+
+The theorem is stronger than continuity at $x$: Section 2 needs the change of origin to show that $f$ is analytic at the other points of the ball, but continuity on the ball follows from the estimates of this section alone.
+
+**Example (Continuity of the inverse near $1$).** By the example of the geometric series below, $y \mapsto (1 - y)^{-1}$ has an expansion on $B(0, 1)$ in a Banach algebra. The theorem shows that inversion is continuous on the ball $\|a - 1\| < 1$, with $a = 1 - y$.
+
+**Example (A radius from the inverse form).** Let $p_n = n^3 \cdot (y_1 \cdots y_n)$ on $\mathbb{K}$. Then $\|p_n\|^{1/n} = n^{3/n} \to 1$, so $1/R = 1$ and $R = 1$. The sum $\sum_n n^3 z^n$ is continuous on the open unit disc, and the theorem says nothing about $|z| = 1$, where the series diverges.
+
 **Theorem (Analytic functions are continuous).** If $f$ has the expansion $p$ on $B(x, r)$, then $f(x) = p_0$ and $f$ is continuous at $x$.
 
 *Proof.* For $y = 0$, every term with $n \ge 1$ vanishes, so $f(x) = p_0$. Choose $s$ with $0 < s < r$ and a bound $\|p_n\| s^n \le C$; it exists because $s < R(p)$. For $\|y\| \le s/2$,
@@ -163,7 +199,7 @@ So $f$ has the expansion $p_0 = B(x, x)$, $p_1(y) = B(x, y) + B(y, x)$, $p_2 = B
 
 The type is in `Mathlib.Analysis.Calculus.FormalMultilinearSeries`, the radius and the sum `p.sum` in `Mathlib.Analysis.Analytic.ConvergenceRadius`, and the expansions in `Mathlib.Analysis.Analytic.Basic`. The predicates come in a family: `HasFPowerSeriesOnBall`, `HasFPowerSeriesAt`, `AnalyticAt`, `AnalyticOnNhd`, and their versions within a set.
 
-The module `Mathlib.Analysis.Analytic.RadiusLiminf` holds the formula of Cauchy and Hadamard above, `FormalMultilinearSeries.radius_eq_liminf`, and its form for the inverse, `FormalMultilinearSeries.radius_inv_eq_limsup`: $1/R = \limsup_n \|p_n\|^{1/n}$.
+The module `Mathlib.Analysis.Analytic.RadiusLiminf` holds the formula of Cauchy and Hadamard above, `FormalMultilinearSeries.radius_eq_liminf`, and its form for the inverse, `FormalMultilinearSeries.radius_inv_eq_limsup`, which the corollary above proves.
 
 The module `Mathlib.Analysis.Analytic.Binomial` gives the binomial series. For a field $\mathbb{K}$ of characteristic $0$ and a $\mathbb{K}$-algebra $\mathbb{A}$, `binomialSeries 𝔸 a` has the term of degree $n$ equal to $\binom{a}{n} x^n$, with the generalized binomial coefficient `Ring.choose a n` (`binomialSeries_apply`). Its radius is at least $1$ (`binomialSeries_radius_ge_one`), exactly $1$ when $a$ is not a natural number (`binomialSeries_radius_eq_one`), and $\infty$ when it is (`binomialSeries_radius_eq_top_of_nat`). Over $\mathbb{R}$ and $\mathbb{C}$ it is the series of $(1 + x)^a$ on the unit ball: `Real.one_add_rpow_hasFPowerSeriesOnBall_zero` and `Complex.one_add_cpow_hasFPowerSeriesOnBall_zero`. The module also gives the series at $0$ of $1/(r - x)$, $1/(r - x)^2$ and $1/(r - x)^{a+1}$, for example `Real.one_div_sub_hasFPowerSeriesOnBall_zero` with radius $|r|$, and it writes the binomial series as a hypergeometric series (`binomialSeries_eq_ordinaryHypergeometricSeries`).
 
@@ -183,6 +219,8 @@ Common errors of a learner:
 4. (B) Let $p_n = c_n \cdot (y_1 \cdots y_n)$ on $\mathbb{K}$ with $c_n = 1$ for even $n$ and $c_n = 2^n$ for odd $n$. Show that the ratio $|c_{n+1}|/|c_n|$ has no limit, and compute $R$ by the formula of Cauchy and Hadamard.
 5. (B) Let $\mathcal{A}$ be a Banach algebra with $\|1\| = 1$ and $a \in \mathcal{A}$ with $\|a\| < 1$. Find a series for $y \mapsto (1 - a - y)^{-1}$ at $0$ and a lower bound for its radius. Hint: $1 - a - y = (1 - a)(1 - (1 - a)^{-1}y)$.
 6. (C) Prove that if $f$ has the expansion $p$ on $B(x, r)$ and $p_1 = 0$, then $\|f(x + y) - f(x)\| = O(\|y\|^2)$. Deduce that $f$ is differentiable at $x$ with $Df(x) = 0$.
+7. (A) Use the inverse form to find the radius of $\sum_n 3^n n^{-2}z^n$, and show that its sum is continuous on $|z| < \frac13$.
+8. (B) Let $f$ have the expansion $p$ on $B(x, r)$ and let $\|p_n\| \le M$ for all $n$. Show that $\|f(x + y)\| \le M/(1 - \|y\|)$ for $\|y\| < \min(r, 1)$, and that $f$ is continuous there.
 
 ### Notes and history
 
