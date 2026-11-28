@@ -9,7 +9,7 @@ modules:
   - Mathlib.Topology.ContinuousMap.BoundedCompactlySupported
   - Mathlib.Topology.Bornology.BoundedOperation
 explains:
-  E2: [BoundedContinuousFunction.dist_le, BoundedContinuousFunction.tendsto_iff_tendstoUniformly, BoundedContinuousFunction.instCompleteSpace, BoundedContinuousFunction.arzela_ascoli, BoundedContinuousFunction.arzela_ascoli₂, isBounded_mul]
+  E2: [BoundedContinuousFunction.dist_le, BoundedContinuousFunction.tendsto_iff_tendstoUniformly, BoundedContinuousFunction.arzela_ascoli₂, isBounded_mul]
   E1: auto
 families: []
 requires: [V04, V13.C01, V13.C02, V13.C03, V13.C05, V13.C07]
@@ -62,7 +62,7 @@ The second claim is a statement about uniform convergence. Thus a family $F_i$ t
 
 *Proof.* Let $(f_n)$ be a Cauchy sequence. For each $x$, the rule $d(f_n(x), f_m(x)) \le d(f_n, f_m)$ shows that $(f_n(x))$ is a Cauchy sequence in $Y$. Let $f(x)$ be its limit. For $\varepsilon > 0$, choose $N$ with $d(f_n, f_m) \le \varepsilon$ for $n, m \ge N$. Let $m \to \infty$: then $d(f_n(x), f(x)) \le \varepsilon$ for $n \ge N$ and each $x$. So $f_n \to f$ uniformly. A uniform limit of continuous functions is continuous, and $f$ is bounded since it is within $\varepsilon$ of the bounded function $f_N$. By the second rule of the proposition, $d(f_n, f) \le \varepsilon$ for $n \ge N$. $\square$
 
-This is the instance `BoundedContinuousFunction.instCompleteSpace`. By Section 1, `C(X, Y)` for a compact space $X$ is isometric to `X →ᵇ Y`, so it is complete too.
+This is the instance `BoundedContinuousFunction.instCompleteSpace`. By Section 1, `C(X, Y)` for a compact space $X$ is isometric to `X →ᵇ Y`, so it is complete too. Section 5 of this chapter proves the completeness in full.
 
 #### Maps between the spaces
 
@@ -80,7 +80,7 @@ So each seminormed ring has the class (`instBoundedMul`), and `isBounded_mul` st
 
 #### Normed structure
 
-The module `Mathlib.Topology.ContinuousMap.Bounded.Normed` gives the normed structures. The norm is the distance to zero (`BoundedContinuousFunction.norm_def`). The type `X →ᵇ E` is a normed group when $E$ is (`BoundedContinuousFunction.instNormedAddCommGroup`), a normed space over a normed field (`BoundedContinuousFunction.instNormedSpace`), a normed ring (`BoundedContinuousFunction.instNormedRing`) and a normed algebra (`BoundedContinuousFunction.instNormedAlgebra`). The constants give the ring hom `BoundedContinuousFunction.C`, and the forgetful map to `C(X, γ)` is the algebra hom `BoundedContinuousFunction.toContinuousMapₐ`. Evaluation at a point is the continuous linear map `BoundedContinuousFunction.evalCLM`.
+The module `Mathlib.Topology.ContinuousMap.Bounded.Normed` gives the normed structures. The norm is the distance to zero (`BoundedContinuousFunction.norm_def`). The type `X →ᵇ E` is a normed group when $E$ is (`BoundedContinuousFunction.instNormedAddCommGroup`), a normed space over a normed field (`BoundedContinuousFunction.instNormedSpace`, proved in Section 5 of this chapter), a normed ring (`BoundedContinuousFunction.instNormedRing`) and a normed algebra (`BoundedContinuousFunction.instNormedAlgebra`). The constants give the ring hom `BoundedContinuousFunction.C`, and the forgetful map to `C(X, γ)` is the algebra hom `BoundedContinuousFunction.toContinuousMapₐ`. Evaluation at a point is the continuous linear map `BoundedContinuousFunction.evalCLM`.
 
 The order is pointwise. When the norm of $E$ is solid, that is $|a| \le |b|$ gives $\lVert a \rVert \le \lVert b \rVert$, the type is a lattice with a solid norm (`BoundedContinuousFunction.instLattice`, `BoundedContinuousFunction.instHasSolidNorm`). A real function splits into its positive and negative parts, as functions to $\mathbb{R}_{\ge 0}$: `BoundedContinuousFunction.nnrealPart` and `BoundedContinuousFunction.self_eq_nnrealPart_sub_nnrealPart_neg`. The indicator function of a clopen set is a bounded continuous function (`BoundedContinuousFunction.indicator`).
 
@@ -96,7 +96,7 @@ A family $A$ of functions $X \to Y$ is equicontinuous if for each $x$ and $\vare
 
 **Theorem (Arzelà-Ascoli).** Let $X$ be compact and $s \subseteq Y$ compact. Let $A$ be an equicontinuous set of `X →ᵇ Y` whose functions take their values in $s$. Then the closure of $A$ is compact.
 
-This is `BoundedContinuousFunction.arzela_ascoli`, in `Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli`. The form `BoundedContinuousFunction.arzela_ascoli₂` states the compactness of $A$ itself for a closed set $A$.
+This is `BoundedContinuousFunction.arzela_ascoli`, in `Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli`. The form `BoundedContinuousFunction.arzela_ascoli₂` states the compactness of $A$ itself for a closed set $A$. Section 6 of this chapter proves the theorem in full.
 
 *Proof sketch.* The closure of $A$ is complete, because the values stay in the complete set $s$. So it suffices to show that $A$ is totally bounded. Fix $\varepsilon > 0$. By equicontinuity, each point $x$ has an open neighbourhood $U_x$ on which each $f \in A$ varies by less than $\varepsilon$. By compactness of $X$, finitely many sets $U_{x_1}, \dots, U_{x_n}$ cover $X$. By compactness of $s$, finitely many balls $B_1, \dots, B_m$ of radius $\varepsilon$ cover $s$. To each $f \in A$ attach the tuple of the indices $j_i$ with $f(x_i) \in B_{j_i}$. There are at most $m^n$ tuples. Two functions $f, g$ with the same tuple satisfy $d(f(y), g(y)) < 4\varepsilon$ at each point $y$: choose $i$ with $y \in U_{x_i}$, and compare $f(y)$, $f(x_i)$, $g(x_i)$ and $g(y)$. So $A$ is covered by at most $m^n$ sets of diameter at most $4 \varepsilon$. $\square$
 

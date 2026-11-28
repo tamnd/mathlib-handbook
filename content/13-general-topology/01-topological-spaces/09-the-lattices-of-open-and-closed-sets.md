@@ -7,7 +7,7 @@ modules:
   - Mathlib.Topology.Sets.Order
   - Mathlib.Topology.Sets.OpenCover
 explains:
-  E2: [TopologicalSpace.Opens, TopologicalSpace.Opens.instFrame, TopologicalSpace.Opens.coe_himp, TopologicalSpace.Opens.gi, TopologicalSpace.Closeds.coe_sSup, TopologicalSpace.Closeds.complOrderIso, TopologicalSpace.Clopens.instBooleanAlgebra, TopologicalSpace.Opens.isBasis_iff_nbhd]
+  E2: [TopologicalSpace.Opens.instFrame, TopologicalSpace.Opens.coe_himp, TopologicalSpace.Opens.gi, TopologicalSpace.Closeds.coe_sSup, TopologicalSpace.Closeds.complOrderIso, TopologicalSpace.Clopens.instBooleanAlgebra, TopologicalSpace.Opens.isBasis_iff_nbhd]
   E1: auto
 families: []
 requires: [V01, V04]
@@ -23,7 +23,7 @@ reviewed_by: []
 
 ### Overview
 
-Section 1 treats an open set as a set `s : Set X` together with a proof of `IsOpen s`. For many purposes it is better to have a type whose elements are the open sets. The type `TopologicalSpace.Opens X` is this type. Its elements carry their openness, so a function that takes an open set needs no separate hypothesis, and the order on the type is the order of the lattice of open sets. The same idea gives the types `TopologicalSpace.Closeds X` of closed sets, `TopologicalSpace.Clopens X` of clopen sets and `TopologicalSpace.IrreducibleCloseds X` of irreducible closed sets.
+Section 1 treats an open set as a set `s : Set X` together with a proof of `IsOpen s`. For many purposes it is better to have a type whose elements are the open sets. The type `TopologicalSpace.Opens X` is this type. Section 1 of this chapter defines it in full and proves that it is a complete lattice. Its elements carry their openness, so a function that takes an open set needs no separate hypothesis, and the order on the type is the order of the lattice of open sets. The same idea gives the types `TopologicalSpace.Closeds X` of closed sets, `TopologicalSpace.Clopens X` of clopen sets and `TopologicalSpace.IrreducibleCloseds X` of irreducible closed sets.
 
 These types matter in three places. Sheaf theory and algebraic geometry index presheaves by `Opens X`. The theory of locales, or pointless topology, studies the frame of open sets in place of the space. Stone duality studies the Boolean algebra of clopen sets. This section describes the four modules `Mathlib.Topology.Sets.Opens`, `Mathlib.Topology.Sets.Closeds`, `Mathlib.Topology.Sets.Order` and `Mathlib.Topology.Sets.OpenCover`. It uses the complete lattices of Volume 4.
 

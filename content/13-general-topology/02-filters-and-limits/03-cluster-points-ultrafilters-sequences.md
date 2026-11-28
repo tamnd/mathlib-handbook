@@ -11,8 +11,8 @@ modules:
   - Mathlib.Order.Filter.Ultrafilter.Basic
   - Mathlib.Order.Filter.Ultrafilter.Cardinality
 explains:
-  E3: [ClusterPt, Ultrafilter, FrechetUrysohnSpace]
-  E2: [MapClusterPt, ClusterPt.neBot, clusterPt_principal_iff, mem_closure_iff_clusterPt, mem_closure_iff_nhds, isClosed_iff_clusterPt, Ultrafilter.mem_or_compl_mem, Ultrafilter.em, Ultrafilter.of, Ultrafilter.of_le, Filter.exists_ultrafilter_le, Ultrafilter.map, Ultrafilter.clusterPt_iff, mem_closure_iff_ultrafilter, FirstCountableTopology.frechetUrysohnSpace, mem_closure_iff_seq_limit, tendsto_nhds_iff_seq_tendsto, IsSeqClosed, SequentialSpace, isSeqClosed_iff_isClosed]
+  E3: [ClusterPt, Ultrafilter, FrechetUrysohnSpace, MapClusterPt, SequentialSpace]
+  E2: [ClusterPt.neBot, clusterPt_principal_iff, mem_closure_iff_clusterPt, mem_closure_iff_nhds, isClosed_iff_clusterPt, Ultrafilter.mem_or_compl_mem, Ultrafilter.em, Ultrafilter.of, Ultrafilter.of_le, Filter.exists_ultrafilter_le, Ultrafilter.map, Ultrafilter.clusterPt_iff, mem_closure_iff_ultrafilter, FirstCountableTopology.frechetUrysohnSpace, mem_closure_iff_seq_limit, tendsto_nhds_iff_seq_tendsto, IsSeqClosed, isSeqClosed_iff_isClosed]
   E1: auto
 families: []
 requires: [V04, V13.C01]
@@ -32,7 +32,7 @@ A sequence in $[0, 1]$ need not converge, but it has a convergent subsequence. I
 
 An ultrafilter is a filter that cannot be refined. For each set, it contains the set or its complement. An ultrafilter has no room to oscillate, so an ultrafilter that has a cluster point converges to it. Each proper filter is contained in an ultrafilter, by Zorn's lemma. Ultrafilters play the part of subsequences, and they work in each space.
 
-The section ends with sequences. In a first countable space, such as a metric space, sequences describe the closure and limits. In general they do not, and the filters are necessary.
+The section ends with sequences. In a first countable space, such as a metric space, sequences describe the closure and limits. In general they do not, and the filters are necessary. A sequential space is a space in which sequences suffice to find the closed sets, and in such a space continuity is sequential continuity.
 
 ### Definitions
 
@@ -56,10 +56,14 @@ A cluster point gives the properness of `𝓝 x ⊓ F`.
 <?decl ClusterPt.neBot?>
 :::
 
+**Definition (Cluster point of a map).** Let $u : I \to X$ be a map to a space $X$, and let $F$ be a filter on $I$. A point $x \in X$ is a cluster point of $u$ along $F$ if $x$ is a cluster point of the image filter $u_{*}F$.
+
+A sequence can fail to converge and still come back near some points again and again. These points are the cluster points of the sequence along $\mathrm{atTop}$, and the definition extends them to each map and each filter. The first properties are in the proposition on cluster points of a map below: $x$ is a cluster point if and only if each neighbourhood of $x$ meets $u(A)$ for each $A \in F$, a limit is a cluster point, and a cluster point of a subsequence is a cluster point of the sequence.
+
 ::: mathlib
 `MapClusterPt` · `Mathlib.Topology.Defs.Filter`
 
-`MapClusterPt x F u` is `ClusterPt x (map u F)`. For a sequence: `MapClusterPt x atTop u`.
+`MapClusterPt x F u` is `ClusterPt x (map u F)`. For a sequence: `MapClusterPt x atTop u`. The criterion of the proposition below is `mapClusterPt_iff_frequently`.
 
 <?decl MapClusterPt?>
 :::
@@ -110,15 +114,41 @@ A set is sequentially closed if it contains the limit of each convergent sequenc
 <?decl IsSeqClosed?>
 :::
 
+A closed set is always sequentially closed, by the theorem on sequential spaces below. The converse is what makes sequences sufficient. In a sequential space, a proof that a set is closed needs only sequences, and a proof that a map is continuous needs only the limits of sequences. The first properties are in the theorem on sequential spaces: each Fréchet-Urysohn space is sequential, so each first countable space is sequential, and in a sequential space continuity is sequential continuity.
+
 ::: mathlib
 `SequentialSpace` · `Mathlib.Topology.Defs.Sequences`
 
-The class of spaces in which sequentially closed sets are closed.
+The class of spaces in which sequentially closed sets are closed. Its field is `SequentialSpace.isClosed_of_seq`, and `IsSeqClosed.isClosed` is the form that finds the instance. The instance `FrechetUrysohnSpace.to_sequentialSpace` is part 2 of the theorem on sequential spaces.
 
 <?decl SequentialSpace?>
 :::
 
 ### Theorems and proofs
+
+**Proposition (Cluster points of a map).** Let $u : I \to X$, let $F$ be a filter on $I$ and let $x \in X$.
+
+1. The point $x$ is a cluster point of $u$ along $F$ if and only if for each $N \in \mathcal{N}(x)$ and each $A \in F$ there is an $i \in A$ with $u(i) \in N$.
+2. If $F$ is proper and $u$ tends to $x$ along $F$, then $x$ is a cluster point of $u$ along $F$.
+3. If $G \le F$ and $x$ is a cluster point of $u$ along $G$, then $x$ is a cluster point of $u$ along $F$.
+4. Let $\varphi : J \to I$ tend to $F$ along a filter $P$ on $J$. If $x$ is a cluster point of $u \circ \varphi$ along $P$, then $x$ is a cluster point of $u$ along $F$.
+
+*Proof.* Recall that $B \in u_{*}F$ if and only if $u^{-1}(B) \in F$.
+
+1. Assume that $x$ is a cluster point of $u_{*}F$. Let $N \in \mathcal{N}(x)$ and $A \in F$. Then $u^{-1}(u(A)) \supseteq A$, so $u(A) \in u_{*}F$. So $N \cap u(A) \ne \emptyset$, and a point of this set is $u(i)$ with $i \in A$ and $u(i) \in N$. Conversely, assume the condition. Let $N \in \mathcal{N}(x)$ and $B \in u_{*}F$. Then $A = u^{-1}(B) \in F$, so there is an $i \in A$ with $u(i) \in N$. Then $u(i) \in N \cap B$, and $N \cap B \ne \emptyset$. So $x$ is a cluster point of $u_{*}F$.
+2. The hypothesis says $u_{*}F \le \mathcal{N}(x)$. The filter $u_{*}F$ is proper, since $\emptyset \in u_{*}F$ means $u^{-1}(\emptyset) = \emptyset \in F$. A limit of a proper filter is a cluster point, by the remark after the definition of a cluster point.
+3. Let $N \in \mathcal{N}(x)$ and $A \in F$. Then $A \in G$, since $G \le F$. Part 1 for $G$ gives an $i \in A$ with $u(i) \in N$. Part 1 for $F$ then gives the claim.
+4. Let $N \in \mathcal{N}(x)$ and $A \in F$. Then $\varphi^{-1}(A) \in P$, since $\varphi$ tends to $F$. Part 1 for $u \circ \varphi$ gives a $j \in \varphi^{-1}(A)$ with $u(\varphi(j)) \in N$. Then $i = \varphi(j)$ is in $A$ and $u(i) \in N$. Part 1 gives the claim. $\square$
+
+Part 4 applies to a subsequence: if $\varphi : \mathbb{N} \to \mathbb{N}$ is strictly increasing, then $\varphi$ tends to $\mathrm{atTop}$ along $\mathrm{atTop}$, so a cluster point of $(u_{\varphi(k)})$ is a cluster point of $(u_n)$.
+
+::: mathlib
+`mapClusterPt_iff_frequently` · `Mathlib.Topology.ClusterPt`
+
+Part 1: for each `s ∈ 𝓝 x`, `∃ᶠ a in F, u a ∈ s`. The quantifier "frequently" says that the set of such `a` meets each member of `F`. Parts 2, 3 and 4 are `Filter.Tendsto.mapClusterPt`, `MapClusterPt.mono` and `MapClusterPt.of_comp`.
+
+<?decl mapClusterPt_iff_frequently?>
+:::
 
 **Theorem (Closure by cluster points).** Let $A \subseteq X$ and $x \in X$. The following are equivalent.
 
@@ -268,6 +298,28 @@ In a sequential space, sequentially closed and closed agree.
 <?decl isSeqClosed_iff_isClosed?>
 :::
 
+**Theorem (Sequential spaces).** Let $X$ and $Y$ be topological spaces.
+
+1. Each closed set $C \subseteq X$ is sequentially closed.
+2. If $X$ is a Fréchet-Urysohn space, then $X$ is a sequential space. In particular, each first countable space is a sequential space.
+3. Let $X$ be a sequential space and $f : X \to Y$. Then $f$ is continuous if and only if $f$ is sequentially continuous: $a_n \to a$ in $X$ implies $f(a_n) \to f(a)$ in $Y$.
+
+*Proof.* 1. Let $a_n \in C$ and $a_n \to x$. Assume $x \notin C$. Then $X \setminus C$ is open and contains $x$, so it is a neighbourhood of $x$. So $a_n \in X \setminus C$ for large $n$. This contradicts $a_n \in C$. So $x \in C$.
+
+2. Let $A \subseteq X$ be sequentially closed, and let $x \in \overline{A}$. Since $X$ is a Fréchet-Urysohn space, there is a sequence in $A$ that tends to $x$. Since $A$ is sequentially closed, $x \in A$. So $\overline{A} \subseteq A$, and $A$ is closed. A first countable space is a Fréchet-Urysohn space by the theorem on sequences in a first countable space, so it is a sequential space.
+
+3. Assume that $f$ is continuous, and let $a_n \to a$. The map $f$ tends to $\mathcal{N}(f(a))$ along $\mathcal{N}(a)$, by the theorem that continuity is continuity at each point (Section 2 of this chapter). The sequence tends to $\mathcal{N}(a)$ along $\mathrm{atTop}$. The theorem on composition of limits (Section 2) gives $f(a_n) \to f(a)$. This direction does not use the hypothesis on $X$. Conversely, assume that $f$ is sequentially continuous. Let $C \subseteq Y$ be closed. The set $f^{-1}(C)$ is sequentially closed: if $a_n \in f^{-1}(C)$ and $a_n \to a$, then $f(a_n) \in C$ and $f(a_n) \to f(a)$, so $f(a) \in C$ by part 1. Since $X$ is sequential, $f^{-1}(C)$ is closed. So the preimage of each closed set is closed, and $f$ is continuous (Chapter 1, Section 3). $\square$
+
+The cocountable topology in the examples below shows that the hypothesis of part 3 is necessary.
+
+::: mathlib
+`continuous_iff_seqContinuous` · `Mathlib.Topology.Sequences`
+
+Part 3, with `[SequentialSpace X]`. The predicate `SeqContinuous f` is the sequence condition. One direction, `Continuous.seqContinuous`, holds in each space. Part 1 is `IsClosed.isSeqClosed`.
+
+<?decl continuous_iff_seqContinuous?>
+:::
+
 ### Examples
 
 **Example (Cluster points of a sequence).** Let $u_n = (-1)^n + 1/(n+1)$ in $\mathbb{R}$. The image filter $u_{*}\mathrm{atTop}$ has the cluster points $-1$ and $1$, and no limit. For example, each neighbourhood of $1$ contains $u_n$ for each large even $n$, so it meets each tail of the sequence. A point $y \notin \{-1, 1\}$ has a neighbourhood that contains $u_n$ for finitely many $n$ only, and this neighbourhood misses a tail.
@@ -279,6 +331,14 @@ A sequence $(a_n)$ tends to $x$ only if it is eventually equal to $x$. Indeed, t
 The same space shows that the sequential criterion for continuity fails. The identity map from $X$ to $\mathbb{R}$ with its discrete topology preserves the limits of all sequences, since convergent sequences are eventually constant. It is not continuous, since $\{0\}$ is open in the discrete topology and not in $X$.
 
 **Example (A principal ultrafilter).** The ultrafilter $\mathcal{P}(\{x\})$ tends to $x$ in each space, since each neighbourhood of $x$ contains $x$. In a Hausdorff space it tends to no other point. In the indiscrete space it tends to each point. A free ultrafilter on $\mathbb{N}$, that is, one with no finite member, exists by the ultrafilter lemma applied to the cofinite filter.
+
+**Example (The cluster points of $\sin(1/x)$ at $0$ from the right).** Let $u(x) = \sin(1/x)$ on $(0, \infty)$, and let $F = \mathcal{N}_{>}(0)$, the filter of the sets that contain an interval $(0, \delta)$ with $\delta > 0$. The cluster points of $u$ along $F$ are the points of $[-1, 1]$. Let $y \in [-1, 1]$. Choose $t \in [0, 2\pi)$ with $\sin t = y$, and set $x_k = 1/(t + 2\pi k)$ for $k \ge 1$. Then $x_k > 0$, $x_k \to 0$ and $u(x_k) = \sin(t + 2\pi k) = y$. Let $N \in \mathcal{N}(y)$ and $A \in F$, with $(0, \delta) \subseteq A$. For large $k$, $x_k < \delta$, so $x_k \in A$ and $u(x_k) = y \in N$. By part 1 of the proposition on cluster points of a map, $y$ is a cluster point. A point $y$ with $|y| > 1$ is not a cluster point: the neighbourhood $N = \{z : |z| > 1\}$ of $y$ contains no value of $u$. So $u$ has no limit at $0$ from the right. A limit $L$ would give $|u(x) - L| < 1/2$ for small $x > 0$, but $u$ takes the values $1$ and $-1$ at points as small as required, and $|1 - (-1)| = 2$.
+
+**Example (An enumeration of the rationals).** Let $(q_n)$ be an enumeration of $\mathbb{Q}$. Each real number $a$ is a cluster point of $(q_n)$ along $\mathrm{atTop}$. Let $N$ be a neighbourhood of $a$. It contains an interval $(a - \varepsilon, a + \varepsilon)$, and this interval contains infinitely many rationals. Each of them is $q_n$ for exactly one $n$, so $q_n \in N$ for infinitely many $n$. So $N$ meets the image of each tail $\{n : n \ge m\}$, and part 1 of the proposition gives the claim. The sequence has the whole line as its set of cluster points.
+
+**Example (First countable spaces are sequential).** The real line is first countable: the intervals $(x - 1/(n+1), x + 1/(n+1))$ form a countable basis of $\mathcal{N}(x)$. So $\mathbb{R}$ is a sequential space, by part 2 of the theorem on sequential spaces. For instance, the set $A = \{(x, y) \in \mathbb{R}^2 : xy \ge 1\}$ is closed, and a proof by sequences suffices: if $(x_n, y_n) \in A$ tends to $(x, y)$, then $x_n y_n \to xy$, so $xy \ge 1$. Here $\mathbb{R}^2$ is first countable by the products of such intervals. Each finite space is first countable as well, since each point has a smallest neighbourhood, the intersection of its finitely many open neighbourhoods. So each finite space is sequential.
+
+**Counterexample (A space that is not sequential).** The cocountable topology on $\mathbb{R}$ of the counterexample above is not a sequential space. Each set is sequentially closed there, since a convergent sequence is eventually constant. But $\mathbb{R} \setminus \{0\}$ is not closed. This space also shows why part 3 of the theorem on sequential spaces needs its hypothesis: the identity map to the discrete topology is sequentially continuous and not continuous.
 
 ### The library around it
 
@@ -302,6 +362,8 @@ The reference table at the end of the section lists the declarations of the modu
 6. (B) Show that a filter $F$ is the intersection, as families of sets, of the ultrafilters $U \le F$.
 7. (B) Show that the cocountable topology on $\mathbb{R}$ is not first countable.
 8. (C) Let $U$ be a free ultrafilter on $\mathbb{N}$. Show that each bounded real sequence $u$ has exactly one limit along $U$, that is, $u_{*}U \le \mathcal{N}(L)$ for exactly one $L$. Show that $u \mapsto L$ is linear and multiplicative.
+9. (A) Let $u_n = \cos(n \pi / 2)$. Find the cluster points of $(u_n)$ along $\mathrm{atTop}$, and prove with part 4 of the proposition on cluster points of a map that each of them is a cluster point.
+10. (B) Let $X$ be a sequential space and let $q : X \to Y$ be a quotient map. Show that $Y$ is a sequential space. (Hint: show that the preimage of a sequentially closed set is sequentially closed.)
 
 ### Notes and history
 

@@ -8,8 +8,8 @@ modules:
   - Mathlib.Topology.Maps.Proper.CompactlyGenerated
   - Mathlib.Topology.Maps.Proper.UniversallyClosed
 explains:
-  E3: [IsCompact, CompactSpace]
-  E2: [isCompact_iff_finite_subcover, IsCompact.elim_finite_subcover, isCompact_iff_finite_subfamily_closed, IsCompact.exists_clusterPt, isCompact_iff_compactSpace, IsCompact.of_isClosed_subset, IsClosed.isCompact, IsCompact.image, isCompact_singleton, Set.Finite.isCompact, IsCompact.union, IsCompact.isClosed, SeparatedNhds.of_isCompact_isCompact, NormalSpace.of_compactSpace_r1Space, Continuous.isClosedMap, Continuous.homeoOfEquivCompactToT2, IsCompact.exists_isMinOn, IsCompact.exists_isMaxOn]
+  E3: [IsCompact, CompactSpace, isCompact_iff_finite_subcover, IsCompact.exists_isMinOn, IsCompact.nonempty_sInter_of_directed_nonempty_isCompact_isClosed]
+  E2: [IsCompact.elim_finite_subcover, isCompact_iff_finite_subfamily_closed, IsCompact.exists_clusterPt, isCompact_iff_compactSpace, IsCompact.of_isClosed_subset, IsClosed.isCompact, IsCompact.image, isCompact_singleton, Set.Finite.isCompact, IsCompact.union, IsCompact.isClosed, SeparatedNhds.of_isCompact_isCompact, NormalSpace.of_compactSpace_r1Space, Continuous.isClosedMap, Continuous.homeoOfEquivCompactToT2, IsCompact.exists_isMaxOn]
   E1: auto
 families: []
 requires: [V04, V13.C01, V13.C02, V13.C04]
@@ -25,7 +25,7 @@ reviewed_by: []
 
 ### Overview
 
-The classical definition of compactness uses open covers. The definition of Mathlib uses filters: a set $K$ is compact if each proper filter that contains $K$ has a cluster point in $K$. For a sequence, the filter of its tails is such a filter, and a cluster point is the limit of a subnet; so the filter definition is the general form of "each sequence has a convergent subsequence". This section proves that the two definitions agree, and then proves the basic theorems with whichever definition is shorter.
+The classical definition of compactness uses open covers. The definition of Mathlib uses filters: a set $K$ is compact if each proper filter that contains $K$ has a cluster point in $K$. For a sequence, the filter of its tails is such a filter, and a cluster point is the limit of a subnet; so the filter definition is the general form of "each sequence has a convergent subsequence". This section proves that the two definitions agree, and then proves the basic theorems with whichever definition is shorter. Among them are the Cantor intersection theorem for nested compact sets and the extreme value theorem.
 
 ### Definitions
 
@@ -95,6 +95,24 @@ A compact set and an open cover give a finite subcover.
 The dual form with closed sets: if a family of closed sets has an intersection that misses `s`, then so has a finite subfamily. For `s = univ` it is the finite intersection property.
 
 <?decl isCompact_iff_finite_subfamily_closed?>
+:::
+
+**Theorem (Cantor intersection theorem).** Let $\mathcal{K}$ be a nonempty family of nonempty, compact and closed subsets of a space $X$. Assume that $\mathcal{K}$ is directed downward: for $K, L \in \mathcal{K}$ there is an $M \in \mathcal{K}$ with $M \subseteq K \cap L$. Then $\bigcap \mathcal{K} \ne \emptyset$. In particular, if $K_0 \supseteq K_1 \supseteq K_2 \supseteq \dots$ are nonempty, compact and closed, then $\bigcap_n K_n \ne \emptyset$.
+
+The idea of the proof: an empty intersection gives an open cover of one member of the family by complements, and directedness turns a finite subcover into an empty member.
+
+*Proof.* Fix $K_0 \in \mathcal{K}$. Assume that $\bigcap \mathcal{K} = \emptyset$. For each $K \in \mathcal{K}$ the set $X \setminus K$ is open, since $K$ is closed. Each $x \in K_0$ is outside some $K \in \mathcal{K}$, so the sets $X \setminus K$ cover $K_0$. By the theorem on open covers, finitely many of them cover $K_0$: there are $K_1, \dots, K_n \in \mathcal{K}$ with $K_0 \subseteq (X \setminus K_1) \cup \dots \cup (X \setminus K_n)$. By directedness and induction on $n$, there is an $M \in \mathcal{K}$ with $M \subseteq K_0 \cap K_1 \cap \dots \cap K_n$. The set $M$ is nonempty, so choose $x \in M$. Then $x \in K_0$, so $x \in X \setminus K_j$ for some $j \ge 1$. But $x \in M \subseteq K_j$. This is a contradiction, so $\bigcap \mathcal{K} \ne \emptyset$.
+
+A decreasing sequence is a directed family: for $K_m$ and $K_n$, the set $K_{\max(m, n)}$ lies in both. $\square$
+
+The proof uses compactness for one member only, and closedness for all members. In a Hausdorff space each compact set is closed, by the theorem on compact sets in Hausdorff spaces below, so there the hypothesis of closedness is automatic.
+
+::: mathlib
+`IsCompact.nonempty_sInter_of_directed_nonempty_isCompact_isClosed` · `Mathlib.Topology.Compactness.Compact`
+
+The theorem for a set `S` of sets, with `[Nonempty S]` and `DirectedOn (· ⊇ ·) S`. The form for an indexed family is `IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed`, and the form for a decreasing sequence, which asks compactness of `t 0` only, is `IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed`.
+
+<?decl IsCompact.nonempty_sInter_of_directed_nonempty_isCompact_isClosed?>
 :::
 
 **Theorem (Closed subsets, images, unions).** Let $K$ be compact.
@@ -196,7 +214,7 @@ The homeomorphism built from a continuous equivalence of a compact space with a 
 ::: mathlib
 `IsCompact.exists_isMinOn` · `Mathlib.Topology.Order.Compact`
 
-The theorem for a function into a linear order with a closed order topology, continuous on the set.
+The theorem for a function into a linear order with a closed order topology, `[ClosedIicTopology α]`, and continuous on the set, `ContinuousOn f s`. The conclusion `IsMinOn f s x` says $f(x) \le f(y)$ for each $y \in s$. The target can be $\mathbb{R}$, $\mathbb{Q}$ or any order with the order topology.
 
 <?decl IsCompact.exists_isMinOn?>
 :::
@@ -217,6 +235,14 @@ The maximum.
 
 **Example (A continuous bijection again).** The map $[0, 1) \to S^1$ of Chapter 1 is a continuous bijection and not a homeomorphism. The corollary does not apply: $[0, 1)$ is not compact. The map $[0, 1]/{\sim} \to S^1$ that identifies the ends is a homeomorphism, by the corollary.
 
+**Example (Nested intervals).** Let $K_n = [0, 1/(n+1)]$ in $\mathbb{R}$. Each $K_n$ is nonempty, closed and compact (Section 2), and $K_{n+1} \subseteq K_n$. The Cantor intersection theorem gives $\bigcap_n K_n \ne \emptyset$, and here $\bigcap_n K_n = \{0\}$: the point $0$ is in each $K_n$, and a point $x > 0$ is outside $K_n$ for $1/(n+1) < x$. The nested interval property of the real numbers is the same statement for any decreasing sequence of intervals $[a_n, b_n]$.
+
+**Counterexample (Each hypothesis of the Cantor intersection theorem is needed).** The sets $(0, 1/(n+1)]$ are nonempty and decrease, but their intersection is empty: a point $x > 0$ is outside the set for $1/(n+1) < x$. These sets are neither closed nor compact in $\mathbb{R}$. The sets $[n, \infty)$ are nonempty, closed and decreasing, with an empty intersection. They are not compact, since the cover by the intervals $(m - 1, m + 1)$ has no finite subcover. The family of the two sets $[0, 1]$ and $[2, 3]$ is not directed, and its intersection is empty.
+
+**Example (The extreme value theorem for a polynomial).** Let $f(x) = x^2 - x$ on $K = [0, 2]$. The set $K$ is compact and $f$ is continuous, so $f$ has a minimum and a maximum on $K$. Here $f(x) = (x - 1/2)^2 - 1/4$, so the minimum is $f(1/2) = -1/4$. On $[0, 2]$, the value $(x - 1/2)^2$ is largest at the point farthest from $1/2$, that is, at $x = 2$, so the maximum is $f(2) = 2$.
+
+**Counterexample (The hypotheses of the extreme value theorem).** On $(0, 1)$, which is not compact, $f(x) = x$ is continuous with $\inf f = 0$ and $\sup f = 1$, and it takes neither value. On $(0, 1]$, $f(x) = 1/x$ is unbounded above. On the compact set $[0, 1]$, the function $g$ with $g(0) = 1$ and $g(x) = x$ for $x > 0$ is not continuous at $0$. Its infimum $0$ is not a value, so $g$ has no minimum.
+
 ### The library around it
 
 The definition is in `Mathlib.Topology.Defs.Filter`, and the general theory in `Mathlib.Topology.Compactness.Compact`. The extreme value theorem and the compactness of intervals are in `Mathlib.Topology.Order.Compact`. Local compactness, `LocallyCompactSpace`, and σ-compactness are in the same folder `Mathlib.Topology.Compactness`. The homeomorphism criterion is in `Mathlib.Topology.Homeomorph.Lemmas`.
@@ -236,6 +262,8 @@ The reference table at the end of the section lists the declarations of the modu
 5. (B) Show that a space is compact if and only if each family of closed sets with the finite intersection property has a nonempty intersection.
 6. (B) Let $X$ be compact and $f : X \to \mathbb{R}$ be such that each point has a neighbourhood on which $f$ is bounded. Show that $f$ is bounded.
 7. (C) Show that a compact Hausdorff space has no strictly coarser Hausdorff topology and no strictly finer compact topology.
+8. (A) Let $f : \mathbb{R} \to \mathbb{R}$ be continuous with $f(x) \to \infty$ as $x \to \infty$ and as $x \to -\infty$. Show that $f$ has a minimum on $\mathbb{R}$. (Hint: apply the extreme value theorem on an interval $[-R, R]$.)
+9. (B) Let $X$ be a compact space and $(F_n)$ a decreasing sequence of nonempty closed sets. Let $U$ be an open set with $\bigcap_n F_n \subseteq U$. Show that $F_n \subseteq U$ for some $n$.
 
 ### Notes and history
 

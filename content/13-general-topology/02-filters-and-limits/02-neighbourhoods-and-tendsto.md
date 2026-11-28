@@ -7,9 +7,10 @@ modules:
   - Mathlib.Order.Filter.Tendsto
   - Mathlib.Topology.Filter
   - Mathlib.Topology.Germ
+  - Mathlib.Topology.DenseEmbedding
 explains:
-  E3: [nhds, Filter.Tendsto, ContinuousAt]
-  E2: [nhds_def, mem_nhds_iff, nhds_basis_opens, isOpen_iff_mem_nhds, tendsto_nhds, tendsto_const_nhds, Filter.tendsto_def, Filter.Tendsto.comp, Filter.tendsto_iff_comap, Filter.map_le_iff_le_comap, Filter.tendsto_id, Filter.Tendsto.mono_left, Filter.Tendsto.congr', Filter.Tendsto.eventually, Filter.HasBasis.tendsto_iff, Filter.tendsto_atTop, Filter.tendsto_atTop_atTop, continuousAt_def, continuous_iff_continuousAt, Continuous.tendsto, nhdsWithin, ContinuousWithinAt, Metric.tendsto_atTop, Metric.tendsto_nhds_nhds]
+  E3: [nhds, Filter.Tendsto, ContinuousAt, IsDenseInducing.extend]
+  E2: [nhds_def, mem_nhds_iff, nhds_basis_opens, isOpen_iff_mem_nhds, tendsto_nhds, tendsto_const_nhds, Filter.tendsto_def, Filter.Tendsto.comp, Filter.tendsto_iff_comap, Filter.map_le_iff_le_comap, Filter.tendsto_id, Filter.Tendsto.mono_left, Filter.Tendsto.congr', Filter.Tendsto.eventually, Filter.HasBasis.tendsto_iff, Filter.tendsto_atTop, Filter.tendsto_atTop_atTop, continuousAt_def, continuous_iff_continuousAt, Continuous.tendsto, nhdsWithin, ContinuousWithinAt, Metric.tendsto_nhds_nhds]
   E1: auto
 families: []
 requires: [V02, V04, V13.C01]
@@ -27,7 +28,7 @@ reviewed_by: []
 
 This section is the centre of the volume. It defines one filter for each point of a space, the filter of its neighbourhoods, and one predicate for limits, `Tendsto`. It then shows, statement by statement, that the classical definitions of limit are special cases.
 
-The key idea is a change of view. The classical definition of $\lim_{x \to a} f(x) = b$ is a game with two moves: given an $\varepsilon$, find a $\delta$. The filter definition hides the game in two filters. The filter $\mathcal{N}(a)$ of neighbourhoods of $a$ describes "$x$ near $a$". The filter $\mathcal{N}(b)$ describes "$y$ near $b$". The limit statement is that $f$ sends the first filter into the second: for each neighbourhood $V$ of $b$, the set $f^{-1}(V)$ is a neighbourhood of $a$. The $\varepsilon$ chooses $V$, the $\delta$ shows that $f^{-1}(V)$ is a neighbourhood. Nothing is lost, and one definition now covers each kind of limit.
+The key idea is a change of view. The classical definition of $\lim_{x \to a} f(x) = b$ is a game with two moves: given an $\varepsilon$, find a $\delta$. The filter definition hides the game in two filters. The filter $\mathcal{N}(a)$ of neighbourhoods of $a$ describes "$x$ near $a$". The filter $\mathcal{N}(b)$ describes "$y$ near $b$". The limit statement is that $f$ sends the first filter into the second: for each neighbourhood $V$ of $b$, the set $f^{-1}(V)$ is a neighbourhood of $a$. The $\varepsilon$ chooses $V$, the $\delta$ shows that $f^{-1}(V)$ is a neighbourhood. Nothing is lost, and one definition now covers each kind of limit. The section ends with a first use of these limits: a map on a dense part of a space extends to the whole space by limits, and the extension is unique when the target is Hausdorff.
 
 ### Definitions
 
@@ -137,6 +138,18 @@ The Galois connection between `map m` and `comap m`.
 <?decl ContinuousWithinAt?>
 :::
 
+**Definition (Dense inducing map, extension along it).** A map $i : A \to B$ of topological spaces is dense inducing if the topology of $A$ is the topology induced by $i$ (Chapter 1, Section 3) and the image $i(A)$ is dense in $B$. Let $i$ be dense inducing and let $f : A \to C$ be a map to a nonempty space $C$. The extension of $f$ along $i$ is the map $\bar f : B \to C$ such that $\bar f(b)$ is a chosen limit of $f$ along the filter $i^{*}\mathcal{N}(b)$, if $f$ has a limit along this filter, and a chosen point of $C$ otherwise.
+
+The filter $i^{*}\mathcal{N}(b)$ has as members the sets that contain $i^{-1}(N)$ for some $N \in \mathcal{N}(b)$: it is the filter of the points of $A$ whose image is near $b$. So $\bar f(b)$ is the limit of $f(a)$ as $i(a)$ tends to $b$. This is the classical way to extend a function from $\mathbb{Q}$ to $\mathbb{R}$, or from a space to its completion (Chapter 7). The first properties are in the theorem on extension along a dense inducing map below: the filter $i^{*}\mathcal{N}(b)$ is proper, and if $C$ is Hausdorff, then $\bar f$ extends each continuous $f$ and is the only continuous extension.
+
+::: mathlib
+`IsDenseInducing.extend` · `Mathlib.Topology.DenseEmbedding`
+
+For `di : IsDenseInducing i`, `di.extend f b` is `limUnder (comap i (𝓝 b)) f`, where `Filter.limUnder` chooses a limit with the axiom of choice. The value is defined for each `f`, and it is a junk value where no limit exists. Each lemma about it needs a hypothesis such as `[T2Space γ]`.
+
+<?decl IsDenseInducing.extend?>
+:::
+
 ### Theorems and proofs
 
 **Theorem (Tendsto to a neighbourhood filter).** Let $F$ be a filter on $A$, $f : A \to X$ and $x \in X$. Then $\mathrm{Tendsto}\ f\ F\ \mathcal{N}(x)$ if and only if $f^{-1}(U) \in F$ for each open $U$ with $x \in U$.
@@ -168,7 +181,7 @@ Conversely, assume the $\varepsilon$-$N$ condition and let $V \in \mathcal{N}(L)
 ::: mathlib
 `Metric.tendsto_atTop` · `Mathlib.Topology.MetricSpace.Pseudo.Defs`
 
-The theorem for a sequence in any pseudometric space (Chapter 3), with any nonempty directed index type: `Tendsto u atTop (𝓝 a) ↔ ∀ ε > 0, ∃ N, ∀ n ≥ N, dist (u n) a < ε`. This is the bridge from the filter form to the classical form, and a proof uses it in both directions.
+The theorem for a sequence in any pseudometric space (Chapter 3), with any nonempty directed index type: `Tendsto u atTop (𝓝 a) ↔ ∀ ε > 0, ∃ N, ∀ n ≥ N, dist (u n) a < ε`. Chapter 3, Section 1 proves it in full. This is the bridge from the filter form to the classical form, and a proof uses it in both directions.
 
 <?decl Metric.tendsto_atTop?>
 :::
@@ -231,6 +244,40 @@ The unfolding of `ContinuousAt` in terms of neighbourhoods: `ContinuousAt f x �
 <?decl continuousAt_def?>
 :::
 
+**Theorem (Extension along a dense inducing map).** Let $i : A \to B$ be dense inducing, let $C$ be a nonempty space, let $f : A \to C$ and let $\bar f$ be the extension of $f$ along $i$.
+
+1. For each $a \in A$, $\mathcal{N}(a) = i^{*}\mathcal{N}(i(a))$.
+2. For each $b \in B$, the filter $i^{*}\mathcal{N}(b)$ is proper.
+3. Let $C$ be Hausdorff. If $f$ tends to $c$ along $i^{*}\mathcal{N}(b)$, then $\bar f(b) = c$.
+4. Let $C$ be Hausdorff. If $f$ is continuous, then $\bar f(i(a)) = f(a)$ for each $a \in A$.
+5. Let $C$ be Hausdorff. If $g : B \to C$ is continuous and $g \circ i = f$, then $g = \bar f$.
+
+Here $C$ is Hausdorff if two distinct points of $C$ have disjoint open neighbourhoods (Chapter 4, Section 1). The proof uses one fact on such spaces, with its proof below.
+
+*Lemma (Uniqueness of limits).* Let $C$ be Hausdorff and let $G$ be a proper filter on $C$. If $G \le \mathcal{N}(c)$ and $G \le \mathcal{N}(c')$, then $c = c'$.
+
+*Proof.* Assume $c \ne c'$. Choose disjoint open sets $U \ni c$ and $U' \ni c'$. Then $U \in \mathcal{N}(c)$ and $U' \in \mathcal{N}(c')$, so $U, U' \in G$. So $\emptyset = U \cap U' \in G$, and $G$ is not proper. This is a contradiction. $\square$
+
+*Proof of the theorem.* 1. The open sets of $A$ are the sets $i^{-1}(V)$ with $V$ open in $B$. So $N \in \mathcal{N}(a)$ if and only if $N \supseteq i^{-1}(V)$ for an open $V$ with $i(a) \in V$. Each such $V$ is in $\mathcal{N}(i(a))$. Conversely, each $M \in \mathcal{N}(i(a))$ contains an open $V \ni i(a)$, and $i^{-1}(M) \supseteq i^{-1}(V)$. So the two filters have the same members.
+
+2. Let $W \in i^{*}\mathcal{N}(b)$, with $W \supseteq i^{-1}(N)$ and $N \in \mathcal{N}(b)$. The set $N$ contains an open set $U$ with $b \in U$. The set $i(A)$ is dense, so it meets the nonempty open set $U$: there is an $a$ with $i(a) \in U$. Then $a \in i^{-1}(U) \subseteq W$, so $W \ne \emptyset$.
+
+3. The function $f$ has a limit along $i^{*}\mathcal{N}(b)$, so by the definition $\bar f(b)$ is a limit. So $f_{*}(i^{*}\mathcal{N}(b))$ is below $\mathcal{N}(c)$ and below $\mathcal{N}(\bar f(b))$. This filter is proper, since $i^{*}\mathcal{N}(b)$ is proper by part 2. The lemma gives $\bar f(b) = c$.
+
+4. By part 1, $i^{*}\mathcal{N}(i(a)) = \mathcal{N}(a)$. The map $f$ is continuous, so it tends to $f(a)$ along $\mathcal{N}(a)$, by the theorem that continuity is continuity at each point. Part 3 with $b = i(a)$ gives $\bar f(i(a)) = f(a)$.
+
+5. Let $b \in B$. The map $i$ tends to $\mathcal{N}(b)$ along $i^{*}\mathcal{N}(b)$, by the Galois connection of map and comap (Section 1 of this chapter). The map $g$ tends to $g(b)$ along $\mathcal{N}(b)$, since $g$ is continuous. By the composition of limits, $f = g \circ i$ tends to $g(b)$ along $i^{*}\mathcal{N}(b)$. Part 3 gives $\bar f(b) = g(b)$. $\square$
+
+The counterexample on an indiscrete space in the examples below shows that parts 3 to 5 need the Hausdorff hypothesis. A fourth result, the continuity of $\bar f$ when $f$ has a limit along each $i^{*}\mathcal{N}(b)$, needs a regular space $C$, and Section 4 of this chapter sketches it.
+
+::: mathlib
+`IsDenseInducing.extend_eq_of_tendsto` · `Mathlib.Topology.DenseEmbedding`
+
+Part 3, with `[T2Space γ]`. Parts 1, 2, 4 and 5 are `IsDenseInducing.nhds_eq_comap`, `IsDenseInducing.comap_nhds_neBot`, `IsDenseInducing.extend_eq` and `IsDenseInducing.extend_unique`. The lemma of uniqueness of limits is the class `T2Space` at work, as in Chapter 4.
+
+<?decl IsDenseInducing.extend_eq_of_tendsto?>
+:::
+
 ### Examples
 
 **Example (A table of translations).** Each line gives a classical statement and its filter form. Here $u$ is a sequence and $f$ a real function.
@@ -259,6 +306,12 @@ Limits along `l₁` depend only on the eventual values of the map.
 
 <?decl Filter.Tendsto.congr'?>
 :::
+
+**Example (Extension from $\mathbb{Q}$ to $\mathbb{R}$).** Let $i : \mathbb{Q} \to \mathbb{R}$ be the inclusion. The topology of $\mathbb{Q}$ is the subspace topology, which is the induced topology, and $\mathbb{Q}$ is dense in $\mathbb{R}$. So $i$ is dense inducing. Let $f(q) = q^2$. The map $g(x) = x^2$ is continuous on $\mathbb{R}$ and $g(q) = f(q)$ for each $q \in \mathbb{Q}$. By part 5 of the theorem, $\bar f = g$. In particular $\bar f(\sqrt 2) = 2$: it is the limit of $q^2$ as the rational $q$ tends to $\sqrt 2$.
+
+**Example (A continuous map with no continuous extension).** Keep $i : \mathbb{Q} \to \mathbb{R}$, and let $f(q) = 1$ if $q^2 < 2$ and $f(q) = 0$ if $q^2 > 2$. Each rational $q$ has $q^2 \ne 2$, so $f$ is defined on $\mathbb{Q}$. It is continuous: near each rational $q$, the sign of $q^2 - 2$ is constant, so $f$ is constant on a neighbourhood of $q$. By part 4, $\bar f(q) = f(q)$ for each rational $q$. At $b = \sqrt 2$, each member of $i^{*}\mathcal{N}(b)$ contains rationals $q < \sqrt 2$ and $q > \sqrt 2$ near $\sqrt 2$, with $f(q) = 1$ and $f(q) = 0$. So $f$ has no limit along this filter, and $\bar f(\sqrt 2)$ is a junk value. No choice of this value makes $\bar f$ continuous at $\sqrt 2$.
+
+**Counterexample (The Hausdorff hypothesis).** Let $C = \{p, q\}$ with the indiscrete topology. Each map into $C$ tends to $p$ and to $q$ along each filter, as in the counterexample on limits above. Let $f : \mathbb{Q} \to C$ be the constant map $p$. It is continuous, and the definition of $\bar f$ can choose the limit $q$ at each point. Then $\bar f(i(a)) = q \ne f(a)$, so part 4 fails. The cause is the failure of the lemma of uniqueness of limits.
 
 ### The library around it
 
@@ -336,6 +389,8 @@ The reference table at the end of the section lists the declarations of the modu
 6. (B) Prove the punctured form of the limit theorem stated in the remarks.
 7. (B) Show that $f : X \to Y$ is continuous at $a$ if and only if $f_{*}\mathcal{N}(a) \le \mathcal{N}(f(a))$, and deduce that the composite of maps continuous at $a$ and at $f(a)$ is continuous at $a$.
 8. (C) Let $X$ be a set with a family $(\mathcal{N}(x))_{x \in X}$ of filters such that each member of $\mathcal{N}(x)$ contains $x$, and each $N \in \mathcal{N}(x)$ contains some $M \in \mathcal{N}(x)$ with $N \in \mathcal{N}(y)$ for all $y \in M$. Show that there is exactly one topology on $X$ whose neighbourhood filters are the $\mathcal{N}(x)$.
+9. (A) Let $i : \mathbb{Q} \to \mathbb{R}$ be the inclusion and $f(q) = 1/(1 + q^2)$. Find the extension $\bar f$, and justify each step with the theorem on extension along a dense inducing map.
+10. (B) Let $i : (0, 1] \to [0, 1]$ be the inclusion and $f(x) = x \sin(1/x)$. Show that $i$ is dense inducing, that $\bar f(0) = 0$, and that $\bar f$ is continuous. Then show that for $f(x) = \sin(1/x)$ the value $\bar f(0)$ is a junk value.
 
 ### Notes and history
 

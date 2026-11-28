@@ -6,8 +6,10 @@ modules:
   - Mathlib.Topology.Basic
   - Mathlib.Topology.Closure
   - Mathlib.Topology.Perfect
+
+  - Mathlib.Topology.Sets.Opens
 explains:
-  E3: [TopologicalSpace, IsOpen, IsClosed, closure, interior]
+  E3: [TopologicalSpace, IsOpen, IsClosed, closure, interior, Perfect, TopologicalSpace.Opens]
   E2: [isOpen_univ, IsOpen.inter, isOpen_sUnion, isOpen_iUnion, isClosed_compl_iff, isClosed_sInter, IsClosed.union, closure_compl, interior_compl, subset_closure, interior_subset, IsClosed.closure_subset_iff, closure_union, Dense, dense_iff_inter_open, frontier, CofiniteTopology, CofiniteTopology.isOpen_iff, CofiniteTopology.isClosed_iff, TopologicalSpace.le_def]
   E1: auto
 families: []
@@ -26,7 +28,7 @@ reviewed_by: []
 
 Analysis on $\mathbb{R}$ uses the distance $|x - y|$ to say that a point is near a set, that a sequence converges, or that a function is continuous. Many of these notions do not need the distance itself. They need only to know which sets are open. A topology is this information: a family of subsets, the open sets, that is closed under finite intersections and arbitrary unions. With this small structure, the notions of closure, interior, convergence and continuity make sense on sets that carry no metric at all: spaces of functions with pointwise convergence, the spectrum of a ring, the space of ultrafilters.
 
-This section gives the axioms, the closed sets, the interior and the closure of a set, and the first examples. The main results are the properties of the closed sets (finite unions, arbitrary intersections), the description of the closure as the set of points whose every open neighbourhood meets the set, and the duality $\overline{X \setminus A} = X \setminus A^\circ$. The examples include the discrete, the indiscrete and the cofinite topologies, and the closure of $\mathbb{Q}$ in $\mathbb{R}$.
+This section gives the axioms, the closed sets, the interior and the closure of a set, and the first examples. The main results are the properties of the closed sets (finite unions, arbitrary intersections), the description of the closure as the set of points whose every open neighbourhood meets the set, and the duality $\overline{X \setminus A} = X \setminus A^\circ$. The examples include the discrete, the indiscrete and the cofinite topologies, and the closure of $\mathbb{Q}$ in $\mathbb{R}$. The section also defines perfect sets, the closed sets with no isolated points, and the lattice $\mathcal{O}(X)$ of all open sets of a space.
 
 ### Definitions
 
@@ -212,6 +214,30 @@ The topologies on a type form a complete lattice, and Mathlib orders them so tha
 <?decl TopologicalSpace.le_def?>
 :::
 
+**Definition (Perfect set).** Let $X$ be a topological space and $C \subseteq X$. A point $x \in X$ is an accumulation point of $C$ if each open set $U$ with $x \in U$ contains a point of $C$ other than $x$. The set $C$ is preperfect if each point of $C$ is an accumulation point of $C$. The set $C$ is perfect if it is closed and preperfect.
+
+A point $x \in C$ that is not an accumulation point of $C$ is an isolated point of $C$: some open set meets $C$ only in $x$. So a perfect set is a closed set with no isolated points. In $\mathbb{R}$ the closed interval $[0, 1]$ and the Cantor set are perfect, and $\mathbb{Z}$ is not, as the examples below show. The theorem of Cantor and Bendixson splits each closed subset of $\mathbb{R}$ into a perfect set and a countable set, so the perfect part is the large part of a closed set. The library part of this section and Section 10 describe this theorem in Mathlib.
+
+::: mathlib
+`Perfect` · `Mathlib.Topology.Perfect`
+
+`Perfect C` is a structure with two fields, read as `Perfect.isClosed` and `Perfect.preperfect`. The predicate `Preperfect C` is `∀ x ∈ C, AccPt x (𝓟 C)`, with the filter form of an accumulation point from Chapter 2. The lemma `preperfect_iff_nhds` turns it into the form of this section, with neighbourhoods in place of open sets. The definition has no separation hypothesis, as in the textbook.
+
+<?decl Perfect?>
+:::
+
+**Definition (The lattice of open sets).** Let $X$ be a topological space. The set $\mathcal{O}(X)$ of all open subsets of $X$, ordered by inclusion, is the lattice of open sets of $X$.
+
+In many constructions the open sets are the objects of study, and the points play a smaller part. A sheaf gives data on each open set, and the theory of locales studies $\mathcal{O}(X)$ in place of $X$. An element of $\mathcal{O}(X)$ carries its openness with it, so a function on $\mathcal{O}(X)$ needs no separate hypothesis that its argument is open. The first properties are in the theorem on $\mathcal{O}(X)$ below: the order is a complete lattice, the supremum is the union, and the infimum of an infinite family is the interior of the intersection, not the intersection.
+
+::: mathlib
+`TopologicalSpace.Opens` · `Mathlib.Topology.Sets.Opens`
+
+`TopologicalSpace.Opens X` is a structure with a carrier `Set X` and a proof that the carrier is open. The lemma `TopologicalSpace.Opens.isOpen` gives this proof back. The complete lattice is the instance `TopologicalSpace.Opens.instCompleteLattice`. The lemma `TopologicalSpace.Opens.coe_iSup` says that a supremum is a union, and `TopologicalSpace.Opens.coe_iInf` says that an infimum is an intersection only for a finite index type. Section 9 describes the rest of the library of this type.
+
+<?decl TopologicalSpace.Opens?>
+:::
+
 ### Theorems and proofs
 
 **Theorem (Properties of closed sets).** In a topological space $X$:
@@ -303,6 +329,50 @@ The closure of a union of two sets is the union of the closures. For an infinite
 <?decl closure_union?>
 :::
 
+**Proposition (First properties of perfect sets).** Let $X$ be a topological space.
+
+1. The union of two perfect sets is perfect.
+2. The closure of a preperfect set is perfect.
+3. In $\mathbb{R}$, a nonempty finite set is not perfect.
+
+*Proof.* (1) Let $A$ and $B$ be perfect. The union $A \cup B$ is closed by the theorem on closed sets. Let $x \in A \cup B$, say $x \in A$, and let $U$ be open with $x \in U$. Since $x$ is an accumulation point of $A$, the set $U$ contains a point $y \in A$ with $y \ne x$. Then $y \in A \cup B$. So $x$ is an accumulation point of $A \cup B$. The case $x \in B$ is the same.
+
+(2) Let $C$ be preperfect. The closure $\overline{C}$ is closed. Let $x \in \overline{C}$ and let $U$ be open with $x \in U$. By the theorem on points of the closure, $U$ contains a point $z \in C$. If $z \ne x$, then $z$ is a point of $\overline{C}$ in $U$ other than $x$. If $z = x$, then $x \in C$. Since $C$ is preperfect, $U$ contains a point $y \in C \subseteq \overline{C}$ with $y \ne x$. In both cases $x$ is an accumulation point of $\overline{C}$.
+
+(3) Let $C = \{x_1, \dots, x_n\}$ with $n \ge 1$. Let $\varepsilon$ be the smallest of the numbers $|x_1 - x_k|$ for $k \ne 1$ with $x_k \ne x_1$, or $\varepsilon = 1$ if there is no such $k$. Then $\varepsilon > 0$, and the open interval $(x_1 - \varepsilon, x_1 + \varepsilon)$ meets $C$ only in $x_1$. So $x_1$ is an isolated point of $C$, and $C$ is not perfect. $\square$
+
+::: mathlib
+`Preperfect.perfect_closure` · `Mathlib.Topology.Perfect`
+
+Part 2 of the proposition. In a $T_1$ space the converse also holds, and `preperfect_iff_perfect_closure` states the equivalence.
+
+<?decl Preperfect.perfect_closure?>
+:::
+
+**Theorem (The lattice of open sets is complete).** Let $X$ be a topological space and $(U_i)_{i \in I}$ a family of open sets.
+
+1. The supremum of the family in $\mathcal{O}(X)$ is $\bigcup_i U_i$.
+2. The infimum of the family in $\mathcal{O}(X)$ is the interior $\left(\bigcap_i U_i\right)^\circ$. If $I$ is finite, it is $\bigcap_i U_i$.
+3. For each open $U$, $U \cap \bigcup_i U_i = \bigcup_i (U \cap U_i)$.
+
+In particular $\mathcal{O}(X)$ is a complete lattice, and finite infima distribute over arbitrary suprema.
+
+*Proof.* (1) The union is open by axiom 3. It contains each $U_i$, so it is an upper bound. Let $W$ be an open upper bound. Then $U_i \subseteq W$ for each $i$, so $\bigcup_i U_i \subseteq W$. So the union is the least upper bound.
+
+(2) Let $V = \left(\bigcap_i U_i\right)^\circ$. It is open, and $V \subseteq \bigcap_i U_i \subseteq U_j$ for each $j$. So $V$ is a lower bound. Let $W$ be an open lower bound. Then $W \subseteq U_i$ for each $i$, so $W \subseteq \bigcap_i U_i$. The interior is the largest open subset, by the remarks after its definition, so $W \subseteq V$. So $V$ is the greatest lower bound. If $I$ is finite, the intersection is open by axiom 2 and induction, and an open set is its own interior. For $I = \emptyset$ the intersection is $X$, the top element.
+
+(3) Both sides are the same set by the distributive law of sets, and both are open.
+
+A partial order in which each family has a supremum and an infimum is a complete lattice, by the definition of Volume 4. $\square$
+
+::: mathlib
+`TopologicalSpace.Opens.instFrame` · `Mathlib.Topology.Sets.Opens`
+
+The lattice of open sets is a frame: a complete lattice in which a finite infimum distributes over each supremum. This is part 3 of the theorem. Section 9 gives the Heyting implication of this frame.
+
+<?decl TopologicalSpace.Opens.instFrame?>
+:::
+
 ### Examples
 
 **Example (Closures in $\mathbb{R}$).** Give $\mathbb{R}$ its usual topology: $U$ is open if for each $x \in U$ there is $\varepsilon > 0$ with $(x - \varepsilon, x + \varepsilon) \subseteq U$. Section 2 shows that this is a topology. Let $A = (0, 1]$. The set $[0, 1]$ is closed, because its complement $(-\infty, 0) \cup (1, \infty)$ is open. It contains $A$, so $\overline{A} \subseteq [0, 1]$. The point $0$ is in $\overline{A}$: an open set $U \ni 0$ contains an interval $(-\varepsilon, \varepsilon)$, and this interval contains $\min(\varepsilon/2, 1) \in A$. So $\overline{A} = [0, 1]$. The interior of $A$ is $(0, 1)$: the point $1$ is not interior, since each interval around $1$ contains points greater than $1$. So $\partial A = \{0, 1\}$.
@@ -314,6 +384,14 @@ The closure of a union of two sets is the union of the closures. For an infinite
 **Counterexample (An infinite union of closed sets).** The sets $F_n = [1/n, 1]$ for $n \ge 1$ are closed in $\mathbb{R}$. Their union is $(0, 1]$, which is not closed by the first example. So part 2 of the theorem on closed sets fails for infinite unions. Dually, the open sets $(-1/n, 1/n)$ have the intersection $\{0\}$, which is not open.
 
 **Example (The Sierpiński space).** Let $X = \{0, 1\}$ with the open sets $\emptyset$, $\{1\}$ and $X$. This is a topology: the family is closed under intersections and unions, as a check of the finitely many cases shows. The closed sets are $X$, $\{0\}$ and $\emptyset$. The closure of $\{1\}$ is $X$, so the point $1$ is dense, while the closure of $\{0\}$ is $\{0\}$. A map $f : Y \to X$ is continuous (Section 3) if and only if $f^{-1}(\{1\})$ is open. So the continuous maps to $X$ correspond to the open subsets of $Y$. This makes the Sierpiński space the "classifier" of open sets.
+
+**Example (Perfect sets of $\mathbb{R}$).** The interval $[0, 1]$ is perfect. It is closed by the first example. Let $x \in [0, 1]$ and let $U$ be open with $x \in U$. Then $U$ contains an interval $(x - \varepsilon, x + \varepsilon)$ with $\varepsilon > 0$. If $x < 1$, the point $y = x + \min(\varepsilon, 1 - x)/2$ is in $U \cap [0, 1]$ and $y \ne x$. If $x = 1$, the point $y = 1 - \min(\varepsilon, 1)/2$ has the same property. So $[0, 1]$ has no isolated points. The set $\mathbb{Z}$ is closed, since its complement is the union of the open intervals $(n, n + 1)$. It is not perfect: for $n \in \mathbb{Z}$ the open interval $(n - 1/2, n + 1/2)$ meets $\mathbb{Z}$ only in $n$. The set $\mathbb{Q}$ is preperfect, since each interval around a rational number contains other rational numbers. It is not closed, so it is not perfect, but its closure $\mathbb{R}$ is perfect, as part 2 of the proposition says.
+
+**Example (The Cantor set is perfect).** Let $C_0 = [0, 1]$. Let $C_{n+1}$ be the set that remains when the open middle third of each interval of $C_n$ is removed. So $C_n$ is a union of $2^n$ closed intervals of length $3^{-n}$, and $C = \bigcap_n C_n$ is the Cantor set. Each $C_n$ is a finite union of closed intervals, so it is closed, and $C$ is closed as an intersection of closed sets. The step from $C_m$ to $C_{m+1}$ replaces $[a, b]$ by $[a, a + (b - a)/3]$ and $[b - (b - a)/3, b]$, so it keeps the endpoints $a$ and $b$. So each endpoint of an interval of $C_n$ is in $C_m$ for all $m$, that is, in $C$. Now let $x \in C$ and let $U$ be open with $x \in U$. Choose $\varepsilon > 0$ with $(x - \varepsilon, x + \varepsilon) \subseteq U$, and choose $n$ with $3^{-n} < \varepsilon$. The point $x$ is in $C_n$, so it is in an interval $[a, b]$ of $C_n$ with $b - a = 3^{-n}$. At least one of $a$ and $b$ is different from $x$. This endpoint is in $C$ and its distance to $x$ is at most $3^{-n} < \varepsilon$, so it is in $U$. So $x$ is an accumulation point of $C$, and $C$ is perfect.
+
+**Example (The lattice of open sets of the Sierpiński space).** Let $X = \{0, 1\}$ with the open sets $\emptyset$, $\{1\}$ and $X$. Then $\mathcal{O}(X)$ is the chain $\emptyset \subset \{1\} \subset X$ of three elements. For the discrete topology on the same set, $\mathcal{O}(X)$ is the full power set, a lattice of four elements in which $\{0\}$ and $\{1\}$ are not comparable. So two topologies on one set can have lattices of open sets that are not isomorphic.
+
+**Example (An infinite infimum in $\mathcal{O}(\mathbb{R})$).** Let $U_n = (-1/n, 1 + 1/n)$ for $n \ge 1$. The intersection of the $U_n$ is $[0, 1]$, which is not open. By part 2 of the theorem, the infimum of the family in $\mathcal{O}(\mathbb{R})$ is the interior of $[0, 1]$. This interior is $(0, 1)$: the set $(0, 1)$ is open and inside $[0, 1]$, and the points $0$ and $1$ are not interior, since each interval around them contains points outside $[0, 1]$. So the infimum is $(0, 1)$, a set strictly smaller than the intersection.
 
 ### The library around it
 
@@ -341,6 +419,9 @@ The reference table at the end of the section lists the declarations of the thre
 6. (B) Show that the intersection of any family of topologies on $X$ is a topology. Deduce that for any family $\mathcal{S}$ of subsets of $X$ there is a coarsest topology that contains $\mathcal{S}$. Hint: intersect all the topologies that contain $\mathcal{S}$; the discrete topology is one of them.
 7. (B) Show that the union of two topologies need not be a topology. Hint: on $\{a, b, c\}$ take the topologies generated by $\{a\}$ and by $\{b\}$.
 8. (C) (Kuratowski) Start from a set $A \subseteq \mathbb{R}$ and apply closure and complement in any order. Show that at most $14$ distinct sets arise, and find a set $A$ for which $14$ sets arise. Hint: write $k$ for the closure and $c$ for the complement, and prove the identity $kckckck(A) = kck(A)$.
+9. (A) Show that each nonempty open subset of $\mathbb{R}$ is preperfect. Find a nonempty open subset of $\mathbb{R}$ that is not perfect.
+10. (A) Compute the infimum and the supremum in $\mathcal{O}(\mathbb{R})$ of the families $(-1/n, 1/n)$ and $(1/n, 1)$ for $n \ge 1$.
+11. (B) Show that a closed set $C$ is perfect if and only if $C$ is equal to the set of its accumulation points. Show that the union of the perfect sets $[1/(2n+1), 1/(2n)]$ for $n \ge 1$ is not perfect.
 
 ### Notes and history
 

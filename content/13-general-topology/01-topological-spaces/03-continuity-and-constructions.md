@@ -3,6 +3,8 @@ title: Continuous maps, homeomorphisms and constructions of spaces
 kind: theory
 modules:
   - Mathlib.Topology.Continuous
+
+  - Mathlib.Topology.Defs.Basic
   - Mathlib.Topology.Homeomorph.Defs
   - Mathlib.Topology.Defs.Induced
   - Mathlib.Topology.Constructions
@@ -13,8 +15,8 @@ modules:
   - Mathlib.Topology.WithTopology
   - Mathlib.Topology.PreorderRestrict
 explains:
-  E3: [Continuous, Homeomorph, TopologicalSpace.induced, TopologicalSpace.coinduced]
-  E2: [continuous_def, Continuous.comp, continuous_iff_isClosed, continuous_id, continuous_const, continuous_induced_rng, continuous_coinduced_dom, continuous_iff_le_induced, continuous_iff_coinduced_le, continuous_subtypeVal, Continuous.subtype_mk, instTopologicalSpaceProd, continuous_fst, continuous_snd, Continuous.prodMk, isOpen_prod_iff, Pi.topologicalSpace, continuous_pi, continuous_apply, continuous_quot_mk, continuous_quot_lift, Topology.IsEmbedding, IsOpenMap, Homeomorph.isOpen_preimage]
+  E3: [Continuous, Homeomorph, TopologicalSpace.induced, TopologicalSpace.coinduced, IsOpenMap, IsClosedMap, tendsto_pi_nhds]
+  E2: [continuous_def, Continuous.comp, continuous_iff_isClosed, continuous_id, continuous_const, continuous_induced_rng, continuous_coinduced_dom, continuous_iff_le_induced, continuous_iff_coinduced_le, continuous_subtypeVal, Continuous.subtype_mk, instTopologicalSpaceProd, continuous_fst, continuous_snd, Continuous.prodMk, isOpen_prod_iff, Pi.topologicalSpace, continuous_pi, continuous_apply, continuous_quot_mk, continuous_quot_lift, Topology.IsEmbedding, Homeomorph.isOpen_preimage]
   E1: auto
 families: []
 requires: [V01, V04]
@@ -32,7 +34,7 @@ reviewed_by: []
 
 A continuous map is a map for which the preimage of each open set is open. On $\mathbb{R}$ this is the $\varepsilon$-$\delta$ definition, as Chapter 3 proves. In general it is the only definition that uses no more than the open sets. Two spaces are the same for topology when there is a homeomorphism between them: a bijection that is continuous in both directions.
 
-This section defines continuity and homeomorphisms and proves the equivalent forms of continuity. It then builds new spaces from old ones. A map into a space induces a topology on its domain, and a map out of a space induces a topology on its codomain. The subspace topology, the product topology and the quotient topology are special cases. Each is characterised by a universal property, which says which maps into or out of the new space are continuous. The universal property is the form that a proof uses, and it is the form that Mathlib states.
+This section defines continuity and homeomorphisms and proves the equivalent forms of continuity. It then builds new spaces from old ones. A map into a space induces a topology on its domain, and a map out of a space induces a topology on its codomain. The subspace topology, the product topology and the quotient topology are special cases. Each is characterised by a universal property, which says which maps into or out of the new space are continuous. The universal property is the form that a proof uses, and it is the form that Mathlib states. The section also defines open and closed maps, and it proves that a limit in a product is a limit in each coordinate.
 
 ### Definitions
 
@@ -75,19 +77,31 @@ Under a homeomorphism, a preimage is open if and only if the set is open. A home
 :::
 
 ::: mathlib
-`IsOpenMap` · `Mathlib.Topology.Defs.Basic`
-
-`IsOpenMap f` says that the image of each open set is open. The closed analogue is `IsClosedMap`.
-
-<?decl IsOpenMap?>
-:::
-
-::: mathlib
 `Topology.IsEmbedding` · `Mathlib.Topology.Defs.Induced`
 
 `IsEmbedding f` is a structure with two fields: `IsInducing f`, which says that the topology of the domain is the induced topology, and `Function.Injective f`. The names live in the namespace `Topology`, so a file writes `open Topology` to use them unqualified.
 
 <?decl Topology.IsEmbedding?>
+:::
+
+**Definition (Open map, closed map).** Let $X$ and $Y$ be topological spaces. A map $f : X \to Y$ is open if $f(U)$ is open in $Y$ for each open $U \subseteq X$. It is closed if $f(F)$ is closed in $Y$ for each closed $F \subseteq X$.
+
+Continuity is a condition on preimages. Open and closed maps are the conditions on images. They answer a different question: a continuous bijection is a homeomorphism exactly when it is also open, or also closed, by the theorem on open and closed maps below. The three notions are independent. The examples below give a map that is closed and not open, a map that is open and not continuous, and the exercises give a map that is open and not closed. The first properties are in the theorem below: the identity is open and closed, a composite of open maps is open, a composite of closed maps is closed, and each property has a form with interior or closure.
+
+::: mathlib
+`IsOpenMap` · `Mathlib.Topology.Defs.Basic`
+
+`IsOpenMap f` is the proposition `∀ U, IsOpen U → IsOpen (f '' U)`. It asks for no continuity, as in the textbook. The lemmas of the theorem below are in `Mathlib.Topology.Maps.Basic`, with names such as `IsOpenMap.comp` and `IsOpenMap.image_interior_subset`.
+
+<?decl IsOpenMap?>
+:::
+
+::: mathlib
+`IsClosedMap` · `Mathlib.Topology.Defs.Basic`
+
+`IsClosedMap f` is the proposition `∀ s, IsClosed s → IsClosed (f '' s)`. The closure criterion of the theorem below is `isClosedMap_iff_closure_image`. A continuous map from a compact space to a Hausdorff space is closed, by `Continuous.isClosedMap` of Chapter 5.
+
+<?decl IsClosedMap?>
 :::
 
 **Definition (Induced and coinduced topologies).** Let $f : X \to Y$ be a map of sets.
@@ -196,6 +210,29 @@ The identity is continuous.
 A constant map is continuous.
 
 <?decl continuous_const?>
+:::
+
+**Theorem (Open and closed maps).** Let $f : X \to Y$ and $g : Y \to Z$ be maps of topological spaces.
+
+1. The identity is open and closed. If $f$ and $g$ are open, $g \circ f$ is open. If $f$ and $g$ are closed, $g \circ f$ is closed.
+2. The map $f$ is open if and only if $f(A^\circ) \subseteq f(A)^\circ$ for each $A \subseteq X$.
+3. The map $f$ is closed if and only if $\overline{f(A)} \subseteq f(\overline{A})$ for each $A \subseteq X$.
+4. Let $f$ be a continuous bijection. Then $f$ is a homeomorphism if and only if $f$ is open, and if and only if $f$ is closed.
+
+*Proof.* (1) The identity sends each set to itself. If $U$ is open, $f(U)$ is open, and then $g(f(U)) = (g \circ f)(U)$ is open. The closed case is the same.
+
+(2) Let $f$ be open and $A \subseteq X$. The set $f(A^\circ)$ is open and contained in $f(A)$. The interior is the largest open subset, so $f(A^\circ) \subseteq f(A)^\circ$. Conversely, assume the inclusion and let $U$ be open. Then $U = U^\circ$, so $f(U) \subseteq f(U)^\circ \subseteq f(U)$. So $f(U)$ is its own interior, and it is open.
+
+(3) Let $f$ be closed and $A \subseteq X$. The set $f(\overline{A})$ is closed and contains $f(A)$. The closure is the smallest closed superset, so $\overline{f(A)} \subseteq f(\overline{A})$. Conversely, assume the inclusion and let $F$ be closed. Then $\overline{F} = F$, so $\overline{f(F)} \subseteq f(F)$. So $f(F)$ is equal to its closure, and it is closed.
+
+(4) Let $h = f^{-1}$. For each $U \subseteq X$, the preimage $h^{-1}(U)$ is $f(U)$, since $f$ is a bijection. So $h$ is continuous if and only if $f(U)$ is open for each open $U$, that is, if and only if $f$ is open. In the same way, by form 2 of the equivalent forms of continuity, $h$ is continuous if and only if $f(F)$ is closed for each closed $F$, that is, if and only if $f$ is closed. $\square$
+
+::: mathlib
+`isClosedMap_iff_closure_image` · `Mathlib.Topology.Maps.Basic`
+
+Part 3 of the theorem. Part 2 in one direction is `IsOpenMap.image_interior_subset`, and the composites are `IsOpenMap.comp` and `IsClosedMap.comp`. Part 4 for closed maps is `isHomeomorph_iff_continuous_isClosedMap_bijective`, one of the criteria of Section 8.
+
+<?decl isClosedMap_iff_closure_image?>
 :::
 
 **Theorem (Universal property of the induced topology).** Let $f : X \to Y$, give $X$ the topology induced by $f$, and let $Z$ be a space. A map $g : Z \to X$ is continuous if and only if $f \circ g : Z \to Y$ is continuous.
@@ -318,6 +355,26 @@ The second projection is continuous.
 <?decl continuous_snd?>
 :::
 
+**Theorem (Limits in a product).** Let $(X_i)_{i \in I}$ be spaces, $Y$ a set, $\mathcal{F}$ a filter on $Y$, $f : Y \to \prod_i X_i$ and $g \in \prod_i X_i$. Then $f$ tends to $g$ along $\mathcal{F}$ if and only if, for each $i \in I$, the coordinate $\pi_i \circ f$ tends to $g_i$ along $\mathcal{F}$.
+
+Chapter 2 defines filters and limits along filters. The proof uses only two facts from there. A filter $\mathcal{F}$ on $Y$ is a family of subsets of $Y$ that contains $Y$ and is closed under finite intersections and under supersets. A map $f$ tends to $g$ along $\mathcal{F}$ if $f^{-1}(V) \in \mathcal{F}$ for each open $V$ with $g \in V$. For $Y = \mathbb{N}$ and the filter of the sets that contain a tail $\{n, n + 1, \dots\}$, this is the convergence of a sequence. So the theorem says in particular that a sequence in a product converges if and only if each of its coordinates converges.
+
+*Proof.* Assume that $f$ tends to $g$, and fix $i$. Let $V \subseteq X_i$ be open with $g_i \in V$. Then $\pi_i^{-1}(V)$ is open in the product and contains $g$. So $f^{-1}(\pi_i^{-1}(V)) = (\pi_i \circ f)^{-1}(V)$ is in $\mathcal{F}$. So $\pi_i \circ f$ tends to $g_i$.
+
+Conversely, assume that each coordinate tends to $g_i$. Let $V$ be open in the product with $g \in V$. The finite intersections of the sets $\pi_j^{-1}(U)$ form a basis of the product topology. So there are indices $i_1, \dots, i_n$ and open sets $U_k \subseteq X_{i_k}$ with
+$$g \in B = \pi_{i_1}^{-1}(U_1) \cap \dots \cap \pi_{i_n}^{-1}(U_n) \subseteq V.$$
+Then $g_{i_k} \in U_k$, so $(\pi_{i_k} \circ f)^{-1}(U_k) \in \mathcal{F}$ for each $k$ by hypothesis. The intersection of these $n$ sets is $f^{-1}(B)$, so $f^{-1}(B) \in \mathcal{F}$. For $n = 0$ the set $B$ is the whole product and $f^{-1}(B) = Y \in \mathcal{F}$. Since $f^{-1}(B) \subseteq f^{-1}(V)$, also $f^{-1}(V) \in \mathcal{F}$. So $f$ tends to $g$. $\square$
+
+The proof uses the basis of the product topology in an essential way. For the box topology the converse direction fails, as the exercises show.
+
+::: mathlib
+`tendsto_pi_nhds` · `Mathlib.Topology.Constructions`
+
+The theorem for a filter `u` on `Y` and a dependent product `(i : ι) → A i`. Mathlib states the limit with the neighbourhood filter, `Tendsto f u (𝓝 g)`, and Chapter 2 shows that this is the condition of the theorem. The reason for the theorem is `nhds_pi`: the neighbourhood filter of a point of the product is the product filter `Filter.pi` of the neighbourhood filters of its coordinates.
+
+<?decl tendsto_pi_nhds?>
+:::
+
 ### Examples
 
 **Example (A continuous bijection that is not a homeomorphism).** Let $X = [0, 1)$ with the subspace topology of $\mathbb{R}$, and $S^1 = \{z \in \mathbb{C} : |z| = 1\}$ with the subspace topology of $\mathbb{C}$. The map $f(t) = e^{2\pi i t}$ is a continuous bijection $X \to S^1$. It is not a homeomorphism. The set $U = [0, 1/2)$ is open in $X$, since $U = X \cap (-1, 1/2)$. Its image $f(U)$ is the upper half circle with the point $1$ and without the point $-1$. Each open set of $\mathbb{C}$ that contains $1$ contains points $e^{2\pi i t}$ with $t$ slightly less than $1$, and these are not in $f(U)$. So $f(U)$ is not open in $S^1$, and $f^{-1}$ is not continuous. Chapter 5 shows that this cannot happen when the domain is compact and the codomain is Hausdorff.
@@ -327,6 +384,14 @@ The second projection is continuous.
 **Counterexample (The box topology).** Give $\mathbb{R}^{\mathbb{N}}$ the box topology, and let $\Delta : \mathbb{R} \to \mathbb{R}^{\mathbb{N}}$ be the diagonal map $\Delta(t) = (t, t, t, \dots)$. Each coordinate of $\Delta$ is the identity, which is continuous. The set $B = \prod_n (-1/(n+1), 1/(n+1))$ is open in the box topology. Its preimage is $\Delta^{-1}(B) = \bigcap_n (-1/(n+1), 1/(n+1)) = \{0\}$, which is not open. So $\Delta$ is not continuous, and the universal property of the product fails for the box topology. For the product topology $\Delta$ is continuous, by the theorem. This is the reason for the definition of the product topology.
 
 **Example (Maps into the cofinite topology).** Let $Y$ have the cofinite topology and $f : X \to Y$. The closed sets of $Y$ are $Y$ and the finite sets. By form 2 of continuity, $f$ is continuous if and only if $f^{-1}(F)$ is closed for each finite $F$. A finite set is a finite union of points, and a preimage of a union is the union of the preimages. So $f$ is continuous if and only if each fibre $f^{-1}(y)$ is closed. For example, each injective map $\mathbb{R} \to Y$ is continuous, since its fibres are empty or points, and points are closed in $\mathbb{R}$.
+
+**Example (A closed map that is not open).** Let $i : [0, 1] \to \mathbb{R}$ be the inclusion, with the subspace topology on $[0, 1]$. A closed set of $[0, 1]$ is a set $[0, 1] \cap G$ with $G$ closed in $\mathbb{R}$, by Exercise 2. It is closed in $\mathbb{R}$, as an intersection of two closed sets. So $i$ is closed. The set $[0, 1]$ is open in itself, and its image $[0, 1]$ is not open in $\mathbb{R}$, since each interval around $0$ contains negative numbers. So $i$ is not open. A constant map $c : \mathbb{R} \to \mathbb{R}$ is another example: each image is empty or a point, so it is closed, and the image $\{c(0)\}$ of $\mathbb{R}$ is not open.
+
+**Example (An open map that is not continuous).** Let $f : \mathbb{R} \to \mathbb{R}$ be the identity, with the usual topology on the domain and the discrete topology on the codomain. Each set is open in the codomain, so $f$ is open. The set $\{0\}$ is open in the codomain, and its preimage $\{0\}$ is not open in $\mathbb{R}$. So $f$ is not continuous. With the two topologies exchanged, the identity from the discrete to the usual topology is continuous. It is not open, since the image of the open set $\{0\}$ is not open in $\mathbb{R}$. So openness and continuity are independent.
+
+**Example (The projection of the plane is open).** Let $\pi : \mathbb{R}^2 \to \mathbb{R}$, $\pi(x, y) = x$. Let $W \subseteq \mathbb{R}^2$ be open and $x \in \pi(W)$, say $(x, y) \in W$. There is an open box $(x - \varepsilon, x + \varepsilon) \times (y - \varepsilon, y + \varepsilon) \subseteq W$. Each $x'$ with $|x' - x| < \varepsilon$ is $\pi(x', y)$ with $(x', y) \in W$. So $(x - \varepsilon, x + \varepsilon) \subseteq \pi(W)$, and $\pi(W)$ is open. Exercise 3 shows that $\pi$ is not closed.
+
+**Example (Coordinatewise convergence in $\mathbb{R}^{\mathbb{N}}$).** Give $\mathbb{R}^{\mathbb{N}}$ the product topology, and let $e_n$ be the sequence with $1$ in place $n$ and $0$ elsewhere. For a fixed coordinate $k$, the numbers $(e_n)_k$ are $0$ for all $n > k$, so they tend to $0$. By the theorem on limits in a product, $e_n$ tends to $0$ in $\mathbb{R}^{\mathbb{N}}$. The distance $\sup_k |(e_n)_k - 0| = 1$ does not tend to $0$, so the convergence is not uniform in the coordinates. The same theorem applied to the product $\mathbb{R}^{[0, 1]}$, the functions $[0, 1] \to \mathbb{R}$, says that convergence in the product topology is pointwise convergence. The functions $f_n(t) = t^n$ tend to the function that is $0$ on $[0, 1)$ and $1$ at $1$, a function that is not continuous.
 
 ### The library around it
 
@@ -358,6 +423,8 @@ The reference table at the end of the section lists the declarations of the modu
 6. (B) Show that the subspace $\mathbb{Q} \subseteq \mathbb{R}$ is not discrete, and that the subspace $\{1/n : n \ge 1\}$ is discrete while $\{0\} \cup \{1/n : n \ge 1\}$ is not.
 7. (B) Let $X$ have the cofinite topology and $Y$ be $\mathbb{R}$. Show that each continuous map $X \to \mathbb{R}$ from an infinite $X$ is constant. Hint: the preimages of two disjoint open intervals are disjoint open sets.
 8. (C) Show that the quotient of $\mathbb{R}$ by the relation $x \sim y \iff x - y \in \mathbb{Q}$ has the indiscrete topology.
+9. (A) Let $c_n \in \mathbb{R}^{\mathbb{N}}$ be the sequence with all coordinates equal to $1/n$. Show that $c_n$ tends to $0$ in the product topology and not in the box topology. Hint: the box $\prod_k (-1/(k+1), 1/(k+1))$.
+10. (B) Let $f : X \to Y$ be a continuous closed surjection. Show that $f$ is a quotient map: a set $V \subseteq Y$ is open if and only if $f^{-1}(V)$ is open.
 
 ### Notes and history
 

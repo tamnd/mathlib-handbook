@@ -27,7 +27,7 @@ A compactification of a space $X$ is a compact space that contains a dense copy 
 
 The *one-point compactification* `OnePoint X` adds one new point $\infty$ to $X$. The open sets of $X$ stay open, and a set that contains $\infty$ is open when its complement in $X$ is closed and compact. The space `OnePoint X` is always compact. It is Hausdorff when $X$ is locally compact and Hausdorff. The one-point compactification of $\mathbb{R}^n$ is the sphere $S^n$, and the one-point compactification of a field $K$ is the projective line over $K$.
 
-The *Stone-Čech compactification* `StoneCech X` has a universal property: each continuous map from $X$ to a compact Hausdorff space extends in a unique way to a continuous map on `StoneCech X`. Mathlib builds it from the ultrafilters on $X$. The space of all ultrafilters on a type, with its own topology, is the Stone-Čech compactification of the type with the discrete topology.
+The *Stone-Čech compactification* `StoneCech X` has a universal property: each continuous map from $X$ to a compact Hausdorff space extends in a unique way to a continuous map on `StoneCech X`. Mathlib builds it from the ultrafilters on $X$. The space of all ultrafilters on a type, with its own topology, is the Stone-Čech compactification of the type with the discrete topology. Section 8 of this chapter builds the compactification step by step and proves its universal property in full.
 
 The section uses compact sets from Section 1, local compactness from Section 4, ultrafilters and the filter `Filter.coclosedCompact` from Chapter 2, and the separation axioms of Chapter 4.
 

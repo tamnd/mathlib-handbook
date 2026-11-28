@@ -5,12 +5,13 @@ modules:
   - Mathlib.Topology.UniformSpace.Defs
   - Mathlib.Topology.UniformSpace.Cauchy
   - Mathlib.Topology.UniformSpace.HeineCantor
+  - Mathlib.Topology.UniformSpace.Real
 explains:
-  E3: [UniformSpace, Cauchy, CauchySeq, CompleteSpace, IsComplete]
-  E2: [uniformity, UniformContinuous, Metric.mem_uniformity_dist, Metric.uniformContinuous_iff, UniformContinuous.continuous, CompactSpace.uniformContinuous_of_continuous, IsCompact.uniformContinuousOn_of_continuous, cauchy_nhds, Cauchy.mono, Cauchy.map, Filter.Tendsto.cauchySeq, le_nhds_of_cauchy_adhp, IsClosed.isComplete, IsComplete.isClosed, completeSpace_iff_isComplete_univ, UniformSpace.complete_of_cauchySeq_tendsto, Real.instCompleteSpace]
+  E3: [UniformSpace, Cauchy, CauchySeq, CompleteSpace, IsComplete, CompactSpace.uniformContinuous_of_continuous, Real.instCompleteSpace]
+  E2: [uniformity, UniformContinuous, Metric.mem_uniformity_dist, UniformContinuous.continuous, IsCompact.uniformContinuousOn_of_continuous, cauchy_nhds, Cauchy.mono, Cauchy.map, Filter.Tendsto.cauchySeq, le_nhds_of_cauchy_adhp, IsClosed.isComplete, IsComplete.isClosed, completeSpace_iff_isComplete_univ, UniformSpace.complete_of_cauchySeq_tendsto]
   E1: auto
 families: []
-requires: [V13.C01, V13.C02, V13.C03, V13.C04, V13.C05]
+requires: [V04, V13.C01, V13.C02, V13.C03, V13.C04, V13.C05]
 reads_with: ["MIL"]
 lean: []
 mathlib: e54979a532247ae4eb9d5578a8fd40a1bc332101
@@ -52,7 +53,7 @@ A class with the filter `uniformity α`, written `𝓤 α`, the three axioms in 
 ::: mathlib
 `UniformContinuous` · `Mathlib.Topology.UniformSpace.Defs`
 
-`Tendsto (fun x : α × α => (f x.1, f x.2)) (𝓤 α) (𝓤 β)`. For metric spaces, `Metric.uniformContinuous_iff` gives the $\varepsilon$-$\delta$ form with one $\delta$ for all points. `UniformContinuous.continuous` gives continuity.
+`Tendsto (fun x : α × α => (f x.1, f x.2)) (𝓤 α) (𝓤 β)`. For metric spaces, `Metric.uniformContinuous_iff` gives the $\varepsilon$-$\delta$ form with one $\delta$ for all points. Chapter 3, Section 1 proves it in full. `UniformContinuous.continuous` gives continuity.
 
 <?decl UniformContinuous?>
 :::
@@ -132,9 +133,33 @@ By continuity at $a$, $P = f^{-1}(W'[f(a)])$ is a neighbourhood of $a$. Choose a
 ::: mathlib
 `CompactSpace.uniformContinuous_of_continuous` · `Mathlib.Topology.UniformSpace.HeineCantor`
 
-The theorem. `IsCompact.uniformContinuousOn_of_continuous` is the version for a compact subset.
+The theorem, with the class `CompactSpace α` on the source and any uniform space as the target. `IsCompact.uniformContinuousOn_of_continuous` is the version for a compact subset. For metric spaces, `Metric.uniformContinuous_iff` turns the conclusion into the form with one $\delta$ for each $\varepsilon$.
 
 <?decl CompactSpace.uniformContinuous_of_continuous?>
+:::
+
+The compactness is needed. The counterexamples at the end of the section give continuous maps on $\mathbb{R}$ and on $(0, 1)$ that are not uniformly continuous.
+
+**Theorem (Completeness of the real line).** The space $\mathbb{R}$, with the uniform structure of the metric $|x - y|$, is complete.
+
+The proof uses one fact from outside the subject of the volume: each nonempty set of real numbers that is bounded above has a least upper bound. Volume 4 states it for conditionally complete lattices, and Volume 2 builds $\mathbb{R}$ with it. The proof first treats Cauchy sequences, and then reduces Cauchy filters to sequences.
+
+*Proof.* Step 1: each Cauchy sequence $(a_n)$ converges. Choose $N_0$ with $|a_m - a_n| < 1$ for $m, n \ge N_0$. Then $|a_n| \le \max(|a_0|, \dots, |a_{N_0}|) + 1$ for all $n$, so the sequence is bounded. For each $n$ let $s_n = \sup \{a_k : k \ge n\}$. It exists by the least upper bound property. The sequence $(s_n)$ is decreasing and bounded below, so $L = \inf_n s_n$ exists.
+
+Let $\varepsilon > 0$, and choose $N$ with $|a_m - a_n| < \varepsilon$ for $m, n \ge N$. For $n \ge N$, all $a_k$ with $k \ge n$ lie in $(a_N - \varepsilon, a_N + \varepsilon)$, so $a_N - \varepsilon \le s_n \le a_N + \varepsilon$. The sequence $(s_n)$ is decreasing, so $L = \inf_{n \ge N} s_n$, and then $a_N - \varepsilon \le L \le a_N + \varepsilon$. So for $n \ge N$, $|a_n - L| \le |a_n - a_N| + |a_N - L| < 2 \varepsilon$. Thus $a_n \to L$.
+
+Step 2: each Cauchy filter $F$ converges. For each $n \ge 1$ choose $A_n \in F$ with $|x - y| < 1/n$ for $x, y \in A_n$. Replace $A_n$ by $A_1 \cap \dots \cap A_n$, which is still in $F$. Then $A_1 \supseteq A_2 \supseteq \cdots$. Each $A_n$ is nonempty, since $F$ is proper, so choose $x_n \in A_n$. For $m \ge n$, $x_m$ and $x_n$ lie in $A_n$, so $|x_m - x_n| < 1/n$. The sequence $(x_n)$ is Cauchy, and by Step 1 it has a limit $L$.
+
+Let $\varepsilon > 0$. Choose $n$ with $1/n < \varepsilon/2$ and $|x_m - L| < \varepsilon / 2$ for $m \ge n$. For $y \in A_n$, $|y - L| \le |y - x_n| + |x_n - L| < \varepsilon$. So the interval $(L - \varepsilon, L + \varepsilon)$ contains $A_n$, and it is in $F$. The intervals around $L$ form a basis of $\mathcal{N}(L)$, so $F \le \mathcal{N}(L)$ and $F \to L$. $\square$
+
+Step 2 works in each metric space: a space in which each Cauchy sequence converges is complete. This is the role of `UniformSpace.complete_of_cauchySeq_tendsto` in the library.
+
+::: mathlib
+`Real.instCompleteSpace` · `Mathlib.Topology.UniformSpace.Real`
+
+The instance `CompleteSpace ℝ`. The proof in Mathlib has the same two steps. It reduces Cauchy filters to Cauchy sequences with `Metric.complete_of_cauchySeq_tendsto`. For a sequence it takes the limit `CauSeq.lim`, which comes from the construction of `ℝ` from Cauchy sequences of rationals, and not from suprema.
+
+<?decl Real.instCompleteSpace?>
 :::
 
 ### Examples
@@ -142,6 +167,10 @@ The theorem. `IsCompact.uniformContinuousOn_of_continuous` is the version for a 
 **Counterexample ($\mathbb{Q}$ is not complete).** Define rationals $a_0 = 1$, $b_0 = 2$, and bisect: with $m = (a_n + b_n)/2$, set $(a_{n+1}, b_{n+1}) = (m, b_n)$ if $m^2 < 2$ and $(a_n, m)$ otherwise. Since no rational has square $2$, the second case means $m^2 > 2$. By induction $a_n^2 < 2 < b_n^2$, $a_n \le a_{n+1} \le b_{n+1} \le b_n$, and $b_n - a_n = 2^{-n}$. For $m \ge n$, $|a_m - a_n| \le 2^{-n}$, so $(a_n)$ is Cauchy in $\mathbb{Q}$. Suppose $a_n \to q \in \mathbb{Q}$. Then $b_n = a_n + 2^{-n} \to q$ too. Squaring is continuous, so $a_n^2 \to q^2$ and $b_n^2 \to q^2$. From $a_n^2 < 2 < b_n^2$, $q^2 \le 2 \le q^2$, and $q^2 = 2$. This is impossible. So $\mathbb{Q}$ is not complete. The same sequence converges to $\sqrt{2}$ in $\mathbb{R}$, which is complete.
 
 **Example (A uniform structure that is not from a metric).** Let $X = \mathbb{R}^{\mathbb{R}}$ with the entourages that contain a set $\{(f, g) : |f(t) - g(t)| < \varepsilon \text{ for } t \in T\}$, with $T$ finite and $\varepsilon > 0$. This is the uniformity of pointwise convergence. Its topology is the product topology, which is not first countable, so no metric gives it. It is complete: a Cauchy filter gives a Cauchy filter in each coordinate.
+
+**Example (The square root on $[0, 1]$).** The map $f(x) = \sqrt{x}$ is continuous on the compact space $[0, 1]$, so the theorem of Heine says that it is uniformly continuous. Here an explicit $\delta$ exists. For $0 \le x \le y$, $(\sqrt{y} - \sqrt{x})^2 \le (\sqrt{y} - \sqrt{x})(\sqrt{y} + \sqrt{x}) = y - x$, so $|\sqrt{y} - \sqrt{x}| \le \sqrt{|y - x|}$. So $\delta = \varepsilon^2$ works for each $\varepsilon > 0$. The derivative $1/(2\sqrt{x})$ is not bounded near $0$, so the map is not Lipschitz. Uniform continuity is weaker than a Lipschitz bound, and the theorem of Heine gives only uniform continuity.
+
+**Example (The decimal expansion converges).** Let $d_1, d_2, \dots$ be digits in $\{0, \dots, 9\}$, and $a_n = \sum_{k = 1}^{n} d_k 10^{-k}$. For $m \ge n$, $0 \le a_m - a_n \le \sum_{k > n} 9 \cdot 10^{-k} = 10^{-n}$. So $(a_n)$ is Cauchy, and by the completeness of $\mathbb{R}$ it converges. This is why each infinite decimal expansion names a real number. In $\mathbb{Q}$ the same sequence need not converge: the digits of $\sqrt{2}$ give a counterexample.
 
 **Counterexample (Continuous but not uniformly continuous).** The map $x \mapsto x^2$ on $\mathbb{R}$ is continuous and not uniformly continuous: $(n + 1/n)^2 - n^2 > 2$ while the points are $1/n$ apart. On the compact set $[0, 1]$ the theorem of Heine applies.
 
@@ -160,6 +189,8 @@ The reference table at the end of the section lists the declarations of the modu
 5. (B) Show that a compact uniform space is complete.
 6. (B) Show that $x \mapsto 1/x$ is not uniformly continuous on $(0, 1)$ and is uniformly continuous on $[1, \infty)$.
 7. (C) Show that on a compact Hausdorff space there is exactly one uniform structure that gives its topology.
+8. (A) Show directly that $x \mapsto x^2$ is uniformly continuous on $[0, 1]$, with $\delta = \varepsilon / 2$.
+9. (B) Show that a monotone bounded sequence of real numbers is Cauchy, and deduce the monotone convergence theorem from the completeness of $\mathbb{R}$.
 
 ### Notes and history
 

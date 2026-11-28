@@ -6,8 +6,8 @@ modules:
   - Mathlib.Topology.Connected.Clopen
   - Mathlib.Topology.Order.IntermediateValue
 explains:
-  E3: [IsPreconnected, IsConnected, connectedComponent]
-  E2: [PreconnectedSpace, ConnectedSpace, IsClopen, isClopen_iff, preconnectedSpace_iff_clopen, isPreconnected_closed_iff, IsPreconnected.image, IsConnected.image, isPreconnected_Icc, isConnected_Icc, isPreconnected_iff_ordConnected, intermediate_value_Icc, IsPreconnected.intermediate_value, IsPreconnected.closure, IsConnected.closure, IsPreconnected.union, isPreconnected_sUnion, IsPreconnected.subset_connectedComponent, isClosed_connectedComponent, isConnected_connectedComponent, TotallyDisconnectedSpace, IsPreconnected.prod]
+  E3: [IsPreconnected, IsConnected, connectedComponent, ConnectedSpace, intermediate_value_Icc, setOfPred_isPreconnected_eq_of_ordered]
+  E2: [PreconnectedSpace, IsClopen, isClopen_iff, preconnectedSpace_iff_clopen, isPreconnected_closed_iff, IsPreconnected.image, IsConnected.image, isPreconnected_Icc, isConnected_Icc, isPreconnected_iff_ordConnected, IsPreconnected.intermediate_value, IsPreconnected.closure, IsConnected.closure, IsPreconnected.union, isPreconnected_sUnion, IsPreconnected.subset_connectedComponent, isClosed_connectedComponent, isConnected_connectedComponent, TotallyDisconnectedSpace, IsPreconnected.prod]
   E1: auto
 families: []
 requires: [V04, V13.C01, V13.C02]
@@ -45,6 +45,18 @@ The definition above, with open sets of `X`. The open sets need not be disjoint 
 A nonempty preconnected set.
 
 <?decl IsConnected?>
+:::
+
+**Definition (Connected space).** A topological space $X$ is connected if $X$ is nonempty and $X$ is not the union of two disjoint nonempty open sets.
+
+The definition is the case $S = X$ of the definition above: $X$ is a connected space if and only if $X$ is a connected subset of itself. A subset $S$ of $X$ is a connected set if and only if the subspace $S$, with the subspace topology, is a connected space, since the open sets of the subspace are the traces $S \cap U$ of the open sets $U$ of $X$. The first properties follow from the theorems below. A space is connected if and only if it is nonempty and its only clopen sets are $\emptyset$ and $X$. The image of a connected space under a continuous map is a connected set. The product of two connected spaces is connected.
+
+::: mathlib
+`ConnectedSpace` · `Mathlib.Topology.Connected.Basic`
+
+A class that extends `PreconnectedSpace` with the field `toNonempty`. The lemma `connectedSpace_iff_univ` says that `ConnectedSpace α` holds if and only if `IsConnected Set.univ`, and `isConnected_iff_connectedSpace` moves between a connected set and the subtype of its points. Mathlib keeps the empty space out of the class, as most textbooks do, and the class `PreconnectedSpace` contains it.
+
+<?decl ConnectedSpace?>
 :::
 
 **Definition (Clopen).** A set is clopen if it is both closed and open.
@@ -105,14 +117,40 @@ The theorem, in a densely ordered conditionally complete linear order. The chara
 <?decl isPreconnected_Icc?>
 :::
 
-**Corollary (Intermediate value theorem).** Let $f : [a, b] \to \mathbb{R}$ be continuous and $y$ between $f(a)$ and $f(b)$. Then $f(c) = y$ for some $c \in [a, b]$.
+The next theorem lists all preconnected subsets of such an order. The idea of the proof is simple: a preconnected set has no gaps, and a set with no gaps is an interval, because each bounded set has a supremum and an infimum.
 
-*Proof.* The image $f([a, b])$ is preconnected, so it is an interval. It contains $f(a)$ and $f(b)$, so it contains $y$. $\square$
+**Theorem (Preconnected subsets of a line).** Let $L$ be a conditionally complete linear order with a dense order and the order topology, for example $\mathbb{R}$. A subset $S \subseteq L$ is preconnected if and only if $S$ is one of the sets $[a, b]$, $[a, b)$, $(a, b]$, $(a, b)$, $[a, \infty)$, $(a, \infty)$, $(-\infty, b]$, $(-\infty, b)$, $L$ and $\emptyset$, for some $a, b \in L$.
+
+*Proof.* Call $S$ order connected if $[x, y] \subseteq S$ for all $x \le y$ in $S$. The proof has three steps.
+
+Step 1: a preconnected set is order connected. Let $x < c < y$ with $x, y \in S$, and suppose that $c \notin S$. The rays $U = (-\infty, c)$ and $V = (c, \infty)$ are open in the order topology. They cover $S$, since $c \notin S$. The set $S$ meets $U$ at $x$ and $V$ at $y$, and $U \cap V = \emptyset$. This contradicts preconnectedness. So $c \in S$.
+
+Step 2: an order connected set is preconnected. First a fact on the order topology. Let $W$ be open, $c \in W$ and $c < v$. Then there is $r > c$ with $[c, r) \subseteq W$. Indeed $W$ contains a finite intersection of open rays that contain $c$. Each ray $(l, \infty)$ with $l < c$ contains $[c, \infty)$. Let $r$ be the least of $v$ and the right ends of the rays $(-\infty, r_i)$ of the intersection. In the same way, if $c \in W$ and $u < c$, there is $l < c$ with $(l, c] \subseteq W$.
+
+Now let $S$ be order connected, and let $U, V$ be open with $S \subseteq U \cup V$, $u \in S \cap U$ and $v \in S \cap V$. Suppose that $S \cap U \cap V = \emptyset$. Then $u \neq v$. By symmetry let $u < v$. Then $[u, v] \subseteq S$. The set $A = \{t \in [u, v] : t \in U\}$ contains $u$ and has the upper bound $v$, so $c = \sup A$ exists, and $u \le c \le v$. Since $c \in S$, $c \in U$ or $c \in V$.
+
+Suppose $c \in U$. Then $c \neq v$, since $v \in V$ and no point of $S$ is in both sets. By the fact above there is $r > c$ with $[c, r) \subseteq U$ and $r \le v$. By density some $t$ satisfies $c < t < r$. Then $t \in A$ and $t > c$, a contradiction. Suppose $c \in V$. Then $c \neq u$, and there is $l < c$ with $(l, c] \subseteq V$. Let $l' = \max(l, u) < c$. The points of $(l', c]$ are in $S \cap V$, so they are not in $U$. So each element of $A$ is at most $l'$, and $l'$ is an upper bound of $A$ below $c$, a contradiction. So $S \cap U \cap V \neq \emptyset$.
+
+Step 3: the order connected sets are the ten kinds of intervals. Each of the ten sets is order connected, directly from the definitions. Conversely let $S$ be order connected and nonempty. If $S$ is bounded below, let $a = \inf S$; if $S$ is bounded above, let $b = \sup S$. Let $x$ satisfy $a < x < b$, where a missing bound is read as $-\infty$ or $+\infty$. Since $x$ is above the infimum, some $s \in S$ has $s < x$. Since $x$ is below the supremum, some $t \in S$ has $t > x$. So $x \in [s, t] \subseteq S$. Thus $S$ contains the open interval with the ends $a$ and $b$, and $S$ lies in the closed interval with these ends. The set $S$ is fixed by the choice of which ends belong to it. This gives the ten kinds: four kinds with two finite ends, four kinds with one finite end, and $L$ itself. The empty set is the tenth kind. $\square$
+
+::: mathlib
+`setOfPred_isPreconnected_eq_of_ordered` · `Mathlib.Topology.Order.IntermediateValue`
+
+The theorem as one equation of sets of sets: `{s | IsPreconnected s}` is the union of the ranges of `Set.Icc`, `Set.Ico`, `Set.Ioc` and `Set.Ioo` (as functions of the pair of ends), of the ranges of the rays `Set.Ici`, `Set.Ioi`, `Set.Iic` and `Set.Iio`, and of `{Set.univ, ∅}`. Steps 1 and 2 are `isPreconnected_iff_ordConnected`, with the class `Set.OrdConnected` for order connected sets. `IsPreconnected.mem_intervals` gives Step 3 with the ends `sInf s` and `sSup s`.
+
+<?decl setOfPred_isPreconnected_eq_of_ordered?>
+:::
+
+**Theorem (Intermediate value theorem).** Let $a \le b$ be real numbers, and let $f : [a, b] \to \mathbb{R}$ be continuous. Then $[f(a), f(b)] \subseteq f([a, b])$. In words: each $y$ with $f(a) \le y \le f(b)$ is a value $f(c)$ for some $c \in [a, b]$.
+
+*Proof.* The interval $[a, b]$ is preconnected by the theorem on intervals. Its image $f([a, b])$ is preconnected by the theorem on images. By Step 1 of the last proof, $f([a, b])$ is order connected. It contains $f(a)$ and $f(b)$. So it contains each $y$ with $f(a) \le y \le f(b)$. $\square$
+
+The hypothesis $f(a) \le f(b)$ in the inclusion is only a choice of direction. If $f(a) > f(b)$, apply the theorem to $-f$. The theorem needs continuity on the closed interval: the function equal to $0$ on $[0, 1)$ and to $1$ at $1$ takes no value in $(0, 1)$.
 
 ::: mathlib
 `intermediate_value_Icc` · `Mathlib.Topology.Order.IntermediateValue`
 
-For `a ≤ b` and `f` continuous on `Icc a b`, the interval `Icc (f a) (f b)` lies in `f '' Icc a b`. The general form `IsPreconnected.intermediate_value` takes a preconnected set in any space and a map to an order topology.
+For `a ≤ b` and `f` continuous on `Icc a b`, the interval `Icc (f a) (f b)` lies in `f '' Icc a b`. The source is any densely ordered conditionally complete linear order, and the target is any linear order with an order closed topology. The form `intermediate_value_Icc'` has `Icc (f b) (f a)`, and `intermediate_value_uIcc` has the unordered interval `Set.uIcc`. The general form `IsPreconnected.intermediate_value` takes a preconnected set in any space.
 
 <?decl intermediate_value_Icc?>
 :::
@@ -162,6 +200,14 @@ The theorem for binary products. `isPreconnected_univ_pi` covers arbitrary produ
 
 **Example (The cofinite topology).** An infinite set $X$ with the cofinite topology is connected. Two nonempty open sets have finite complements, so their intersection has finite complement and is nonempty. The same argument shows that each infinite subset is connected.
 
+**Example ($\mathbb{R}$ and the circle are connected spaces).** The space $\mathbb{R}$ is nonempty, and $\mathbb{R} = (-\infty, \infty)$ is one of the ten kinds of the theorem on preconnected sets, so $\mathbb{R}$ is a connected space. The circle $S^1$ is the image of $\mathbb{R}$ under the continuous map $t \mapsto (\cos t, \sin t)$, so it is a connected space by the theorem on images. The plane $\mathbb{R}^2$ is a connected space by the theorem on products.
+
+**Example (A space that is not connected).** Let $X = [0, 1] \cup [2, 3]$ with the topology of $\mathbb{R}$. The set $[0, 1] = X \cap (-\infty, 3/2)$ is open in $X$, and it is closed in $X$, since it is closed in $\mathbb{R}$. It is neither $\emptyset$ nor $X$. So $X$ is not a connected space. The theorem on preconnected sets gives the same answer: $X$ is not one of the ten kinds of intervals, since $1 < 3/2 < 2$ and $3/2 \notin X$. A two point space $\{0, 1\}$ with the discrete topology is not connected for the same reason: $\{0\}$ is clopen.
+
+**Example (A root of a cubic).** Let $f(x) = x^3 + x - 1$ on $[0, 1]$. The function is continuous, $f(0) = -1$ and $f(1) = 1$. The intermediate value theorem with $y = 0$ gives $c \in [0, 1]$ with $c^3 + c = 1$. Bisection locates $c$: $f(1/2) = -3/8 < 0$, so a root lies in $[1/2, 1]$; $f(3/4) = 11/64 > 0$, so a root lies in $[1/2, 3/4]$. The function is strictly increasing, so the root is unique.
+
+**Counterexample (The rationals).** In $\mathbb{Q}$ the intermediate value theorem fails. Let $f(x) = x^2$ on $\{x \in \mathbb{Q} : 1 \le x \le 2\}$. Then $f(1) = 1$ and $f(2) = 4$, and no rational $x$ has $x^2 = 2$. The set $\{x \in \mathbb{Q} : 1 \le x \le 2\}$ is order connected in $\mathbb{Q}$ but not preconnected: the open sets $\{x^2 < 2\}$ and $\{x^2 > 2\}$ split it. So the theorem on preconnected sets needs the conditional completeness of the order. It also needs the density: in $\mathbb{Z}$, the set $\{0, 1\}$ is order connected, and it is not preconnected, since the topology of $\mathbb{Z}$ is discrete.
+
 **Counterexample (Removing a point).** The interval $(0, 1)$ minus the point $1/2$ is not connected. The circle $S^1$ minus a point is connected, since it is the image of an open interval. So $(0, 1)$ and $S^1$ are not homeomorphic: a homeomorphism would map $(0, 1) \setminus \{1/2\}$ to $S^1$ minus a point.
 
 ### The library around it
@@ -179,6 +225,9 @@ The reference table at the end of the section lists the declarations of the modu
 5. (B) Show that in a space with finitely many components each component is open. Give a space where a component is not open.
 6. (B) Show that if $S$ is connected and $A$ is a set with $S \cap A \neq \emptyset$ and $S \setminus A \neq \emptyset$, then $S$ meets the boundary of $A$.
 7. (C) Show that a connected metric space with at least two points is uncountable. Hint: use the map $x \mapsto d(x, x_0)$.
+8. (A) Show that a nonempty space $X$ is a connected space if and only if each continuous map from $X$ to the discrete space $\{0, 1\}$ is constant.
+9. (B) Show that each polynomial of odd degree with real coefficients has a real root, with the intermediate value theorem on an interval $[-R, R]$ for a large $R$.
+10. (B) Show that a subset of $\mathbb{R}$ with at least two points that is preconnected has a nonempty interior.
 
 ### Notes and history
 

@@ -104,7 +104,7 @@ The module `Mathlib.Topology.MetricSpace.Pseudo.Real` bounds distances inside in
 
 In a proper space the function $y \mapsto d(x, y)$ is a proper map (`isProperMap_dist`), and the lemma `properSpace_iff_isProperMap_dist` turns this into a characterization. A closed set inside an open ball lies in a smaller ball (`exists_lt_subset_ball`, `exists_pos_lt_subset_ball`). The lemma `Metric.exists_isLocalMin_mem_ball` gives a local minimum inside a ball for a continuous function that is smaller at one point of the closed ball than on the whole sphere.
 
-The module `Mathlib.Topology.MetricSpace.Sequences` holds the Bolzano-Weierstrass theorem for proper spaces: `tendsto_subseq_of_bounded` gives a convergent subsequence of a sequence in a bounded set, with limit in its closure. The form `tendsto_subseq_of_frequently_bounded` needs the sequence in the set only frequently.
+The module `Mathlib.Topology.MetricSpace.Sequences` holds the Bolzano-Weierstrass theorem for proper spaces: `tendsto_subseq_of_bounded` gives a convergent subsequence of a sequence in a bounded set, with limit in its closure. The form `tendsto_subseq_of_frequently_bounded` needs the sequence in the set only frequently. Chapter 5, Section 3 proves both in full.
 
 #### Cauchy sequences of the algebra library and completions
 

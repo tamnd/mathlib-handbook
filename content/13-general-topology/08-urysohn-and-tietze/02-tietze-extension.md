@@ -4,8 +4,8 @@ kind: theory
 modules:
   - Mathlib.Topology.TietzeExtension
 explains:
-  E3: [TietzeExtension, ContinuousMap.exists_restrict_eq]
-  E2: [BoundedContinuousFunction.tietze_extension_step, BoundedContinuousFunction.exists_norm_eq_domRestrict_eq_of_closed, BoundedContinuousFunction.exists_extension_norm_eq_of_isClosedEmbedding, ContinuousMap.exists_extension, ContinuousMap.exists_forall_mem_restrict_eq, Real.instTietzeExtension, Pi.instTietzeExtension, TietzeExtension.of_homeo, ContinuousMap.restrict]
+  E3: [TietzeExtension, ContinuousMap.exists_restrict_eq, BoundedContinuousFunction.exists_extension_norm_eq_of_isClosedEmbedding]
+  E2: [BoundedContinuousFunction.tietze_extension_step, BoundedContinuousFunction.exists_norm_eq_domRestrict_eq_of_closed, ContinuousMap.exists_extension, ContinuousMap.exists_forall_mem_restrict_eq, Real.instTietzeExtension, Pi.instTietzeExtension, TietzeExtension.of_homeo, ContinuousMap.restrict]
   E1: auto
 families: []
 requires: [V13.C03, V13.C04, V13.C05]
@@ -72,9 +72,25 @@ The series $F = \sum_n h_n$ converges uniformly on $X$, since $\sum_n \frac13 (2
 ::: mathlib
 `BoundedContinuousFunction.exists_norm_eq_domRestrict_eq_of_closed` · `Mathlib.Topology.TietzeExtension`
 
-The bounded case for a closed set: an extension `g` with `‖g‖ = ‖f‖`. The version for a closed embedding is `BoundedContinuousFunction.exists_extension_norm_eq_of_isClosedEmbedding`.
+The bounded case for a closed set: an extension `g` with `‖g‖ = ‖f‖`. The version for a closed embedding is the next theorem.
 
 <?decl BoundedContinuousFunction.exists_norm_eq_domRestrict_eq_of_closed?>
+:::
+
+**Theorem (Tietze for closed embeddings, with the norm kept).** Let $Y$ be normal, let $e : X \to Y$ be a closed embedding, and let $f : X \to \mathbb{R}$ be continuous and bounded, with $\|f\| = \sup_{x \in X} |f(x)|$. There is a continuous bounded $g : Y \to \mathbb{R}$ with $\|g\| = \|f\|$ and $g \circ e = f$.
+
+*Proof.* Let $A = e(X)$. Since $e$ is a closed embedding, $A$ is closed in $Y$, and $e$ is a homeomorphism from $X$ onto $A$. So $f_A = f \circ e^{-1} : A \to \mathbb{R}$ is continuous, and $\sup_{a \in A} |f_A(a)| = \|f\|$.
+
+Let $c = \|f\|$. If $c = 0$, then $f = 0$, and $g = 0$ has the two properties. Suppose $c > 0$. The function $f_A / c$ is continuous with values in $[-1, 1]$. By the bounded case, there is a continuous $F : Y \to [-1, 1]$ with $F = f_A / c$ on $A$. Let $g = c F$. Then $g$ is continuous, $|g| \le c$, and $g(e(x)) = c \cdot f(x) / c = f(x)$ for each $x \in X$. So $g \circ e = f$ and $\|g\| \le c$.
+
+For the reverse bound, $|f(x)| = |g(e(x))| \le \|g\|$ for each $x$, so $\|f\| \le \|g\|$. So $\|g\| = \|f\|$. $\square$
+
+::: mathlib
+`BoundedContinuousFunction.exists_extension_norm_eq_of_isClosedEmbedding` · `Mathlib.Topology.TietzeExtension`
+
+The statement for `f` a bounded continuous function on `X` with values in `ℝ`, a `NormalSpace Y` and `Topology.IsClosedEmbedding e`. The conclusion is `∃ g, ‖g‖ = ‖f‖ ∧ ⇑g ∘ e = ⇑f`. Mathlib proves this version first, by the series argument, and deduces the version for closed sets from it.
+
+<?decl BoundedContinuousFunction.exists_extension_norm_eq_of_isClosedEmbedding?>
 :::
 
 **Theorem (Tietze).** Let $X$ be normal, $A$ closed and $f : A \to \mathbb{R}$ continuous. There is a continuous $F : X \to \mathbb{R}$ with $F|_A = f$.
@@ -97,6 +113,8 @@ The theorem for each `TietzeExtension` target `Y`: for `s` closed in a normal sp
 
 **Example (Extension from the integers).** Let $A = \mathbb{Z} \subseteq \mathbb{R}$, a closed set, and let $f : \mathbb{Z} \to \mathbb{R}$ be any function. Each function on $\mathbb{Z}$ is continuous, since $\mathbb{Z}$ is discrete. Here the extension is explicit: on each interval $[n, n + 1]$, let $F$ be the affine map with $F(n) = f(n)$ and $F(n + 1) = f(n + 1)$. The theorem of Tietze gives the same conclusion for each closed discrete subset of each normal space, where no such formula exists. If $f$ is bounded by $1$, the bounded case keeps the bound, and the affine map keeps it too.
 
+**Example (An embedding of an interval).** Let $e : [0, 1] \to \mathbb{R}^2$ be $e(t) = (t, t^2)$, a closed embedding onto a piece of a parabola, and let $f(t) = 2t - 1$, with $\|f\| = 1$. The theorem gives a continuous $g : \mathbb{R}^2 \to [-1, 1]$ with $g(t, t^2) = 2t - 1$. Here a formula exists: let $g(x, y) = \max(-1, \min(1, 2x - 1))$. Then $g(t, t^2) = 2t - 1$ for $t \in [0, 1]$, $|g| \le 1$, and $\|g\| = 1 = \|f\|$. The extension $(x, y) \mapsto 2x - 1$ is also continuous, but it is not bounded, so the norm condition needs the cut at $\pm 1$.
+
 **Counterexample (The circle).** The circle $S^1$ does not have the Tietze extension property. Let $X$ be the closed disc and $A = S^1$, and $f$ the identity of $S^1$. An extension $F : X \to S^1$ would be a retraction of the disc onto its boundary, and no such retraction exists, by the theorem of Brouwer on fixed points. So the theorem of Tietze needs targets such as $\mathbb{R}$, intervals and their products.
 
 **Counterexample (Closedness is needed).** Let $A = (0, 1]$ in $X = [0, 1]$, and $f(t) = \sin(1/t)$. The function is continuous and bounded on $A$. No continuous extension exists, since $f$ has no limit at $0$.
@@ -116,6 +134,7 @@ The reference table at the end of the section lists the declarations of the modu
 5. (B) Let $X$ be a metric space and $A$ closed. Give a direct proof of the bounded case with the formula $F(x) = \inf_{a \in A} (f(a) + d(x, a))$ for a Lipschitz $f$ with constant $1$.
 6. (B) Let $A$ be closed in a normal space $X$ and $f : A \to \mathbb{R}$ continuous with $f > 0$. Show that $f$ has an extension $F : X \to \mathbb{R}$ with $F > 0$.
 7. (B) Show that the open interval $(0, 1)$ has the Tietze extension property.
+8. (A) Let $e : X \to Y$ be a closed embedding into a normal space and $f : X \to [0, 1]$ continuous. Use the theorem for closed embeddings to find a continuous $g : Y \to [0, 1]$ with $g \circ e = f$. (Apply the theorem to $f - 1/2$.)
 
 ### Notes and history
 

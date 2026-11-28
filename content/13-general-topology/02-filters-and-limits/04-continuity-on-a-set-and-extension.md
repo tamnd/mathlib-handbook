@@ -6,7 +6,7 @@ modules:
   - Mathlib.Topology.ExtendFrom
   - Mathlib.Topology.DenseEmbedding
 explains:
-  E2: [continuousOn_iff_continuous_domRestrict, ContinuousOn.comp, continuous_of_cover_nhds, ContinuousOn.union_of_isClosed, IsDenseInducing, IsDenseInducing.extend, IsDenseInducing.extend_eq, IsDenseInducing.continuous_extend, isClosed_property, continuous_extendFrom]
+  E2: [continuousOn_iff_continuous_domRestrict, ContinuousOn.comp, continuous_of_cover_nhds, ContinuousOn.union_of_isClosed, IsDenseInducing, IsDenseInducing.extend_eq, IsDenseInducing.continuous_extend, isClosed_property, continuous_extendFrom]
   E1: auto
 families: []
 requires: [V01, V04, V13.C01]
@@ -82,7 +82,7 @@ Let $i : \alpha \to \beta$ be dense inducing and $f : \alpha \to \gamma$. The de
 
 $$\bar f(b) = \lim_{\mathrm{comap}\, i\, \mathcal{N}(b)} f,$$
 
-the value `Filter.limUnder` of $f$ along the filter of points of $\alpha$ whose image is near $b$. If the limit does not exist, the value is a junk value. The main results are these.
+the value `Filter.limUnder` of $f$ along the filter of points of $\alpha$ whose image is near $b$. If the limit does not exist, the value is a junk value. Section 2 of this chapter defines the extension in full and proves its first properties. The main results are these.
 
 - `IsDenseInducing.extend_eq`: if $\gamma$ is Hausdorff and $f$ is continuous, then $\bar f(i(a)) = f(a)$.
 - `IsDenseInducing.extend_eq_of_tendsto`: if $f$ tends to $c$ along `comap i (𝓝 b)`, then $\bar f(b) = c$.

@@ -11,7 +11,7 @@ modules:
   - Mathlib.Topology.MetricSpace.UniformConvergence
   - Mathlib.Topology.MetricSpace.Equicontinuity
 explains:
-  E2: [ContractingWith.dist_inequality, ContractingWith.exists_fixedPoint, ContractingWith.fixedPoint_unique, ContractingWith.apriori_dist_iterate_fixedPoint_le, IsUltrametricDist.ball_eq_of_mem, IsUltrametricDist.isClopen_ball, IsUltrametricDist.dist_eq_max_of_dist_ne_dist, Metric.Snowflaking.dist_toSnowflaking_toSnowflaking, UniformFun.edist_def, Metric.equicontinuousAt_iff]
+  E2: [ContractingWith.dist_inequality, ContractingWith.fixedPoint_unique, ContractingWith.apriori_dist_iterate_fixedPoint_le, IsUltrametricDist.ball_eq_of_mem, IsUltrametricDist.isClopen_ball, IsUltrametricDist.dist_eq_max_of_dist_ne_dist, Metric.Snowflaking.dist_toSnowflaking_toSnowflaking, UniformFun.edist_def, Metric.equicontinuousAt_iff]
   E1: auto
 families: []
 requires: [V04, V13.C01, V13.C02, V13.C03, V13.C05, V13.C06, V13.C07]
@@ -50,7 +50,7 @@ With $x$ and $y$ fixed points, the right side is $0$. So a contraction has at mo
 $$\operatorname{edist}(f^n x, y) \le \frac{\operatorname{edist}(x, f x) \, K^n}{1 - K}$$
 for all $n$.
 
-*Proof sketch.* By induction, $\operatorname{edist}(f^n x, f^{n+1} x) \le K^n \operatorname{edist}(x, f x)$. A geometric sum bounds $\operatorname{edist}(f^n x, f^m x)$ for $n \le m$ by $K^n \operatorname{edist}(x, f x)/(1 - K)$, so the sequence of iterates is Cauchy. By completeness it converges to some $y$. A Lipschitz map is continuous, so $f(y) = \lim f^{n+1}(x) = y$. Let $m \to \infty$ in the Cauchy bound to get the estimate.
+*Proof sketch.* By induction, $\operatorname{edist}(f^n x, f^{n+1} x) \le K^n \operatorname{edist}(x, f x)$. A geometric sum bounds $\operatorname{edist}(f^n x, f^m x)$ for $n \le m$ by $K^n \operatorname{edist}(x, f x)/(1 - K)$, so the sequence of iterates is Cauchy. By completeness it converges to some $y$. A Lipschitz map is continuous, so $f(y) = \lim f^{n+1}(x) = y$. Let $m \to \infty$ in the Cauchy bound to get the estimate. Section 10 of this chapter proves the theorem in full.
 
 The hypothesis $\operatorname{edist}(x, f x) < \infty$ is needed only in an extended metric space. The space may split into pieces at infinite distance from each other, and each piece has its own fixed point. The definition `ContractingWith.efixedPoint` chooses the fixed point that the theorem gives for $x$, with `ContractingWith.efixedPoint_isFixedPt`, `ContractingWith.tendsto_iterate_efixedPoint` and `ContractingWith.efixedPoint_eq_of_edist_lt_top`, which says that two points at finite distance give the same fixed point. The primed forms, such as `ContractingWith.exists_fixedPoint'` and `ContractingWith.efixedPoint'`, work with a complete subset $s$ with $f(s) \subseteq s$, on which only the restriction of $f$ contracts.
 
