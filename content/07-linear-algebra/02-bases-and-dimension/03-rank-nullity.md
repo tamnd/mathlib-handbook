@@ -9,8 +9,8 @@ modules:
   - Mathlib.LinearAlgebra.FiniteDimensional.Basic
   - Mathlib.LinearAlgebra.Dimension.Constructions
 explains:
-  E3: [Module.finrank, LinearMap.finrank_range_add_finrank_ker, LinearMap.rank_range_add_rank_ker]
-  E2: [FiniteDimensional, HasRankNullity, Module.finrank_eq_card_basis, Submodule.finrank_quotient_add_finrank, Submodule.finrank_sup_add_finrank_inf_eq, LinearMap.injective_iff_surjective, Submodule.finrank_le, FiniteDimensional.nonempty_linearEquiv_of_finrank_eq]
+  E3: [Module.finrank, LinearMap.finrank_range_add_finrank_ker, LinearMap.rank_range_add_rank_ker, FiniteDimensional]
+  E2: [HasRankNullity, Module.finrank_eq_card_basis, Submodule.finrank_quotient_add_finrank, Submodule.finrank_sup_add_finrank_inf_eq, LinearMap.injective_iff_surjective, Submodule.finrank_le, FiniteDimensional.nonempty_linearEquiv_of_finrank_eq]
   E1: auto
 families: []
 requires: [V07.C01]
@@ -37,6 +37,8 @@ This section introduces `Module.finrank`, the dimension as a natural number, and
 **Definition (Finite dimension).** A vector space $V$ is finite dimensional if it is spanned by a finite set. Its dimension $\dim_K V$ is then the number of vectors of a basis, a natural number.
 
 A finite spanning set contains a basis by Section 2, and this basis is finite. All the bases have the same number of vectors, so $\dim_K V$ is well defined.
+
+The motivation is to single out the spaces where a basis is a finite list, so that each vector is a column of $n$ scalars. The first properties: the image of a finite dimensional space under a linear map is finite dimensional, since the images of a finite spanning set span the image. So each quotient $V / W$ of a finite dimensional space is finite dimensional, as the image of the quotient map. A space is finite dimensional if and only if it has a finite basis, by Section 2.
 
 ::: mathlib
 `Module.finrank` · `Mathlib.LinearAlgebra.Dimension.Finrank`
@@ -180,6 +182,10 @@ The third coordinate is the first minus the second. So the range lies in the pla
 
 **Example (Interpolation).** Let $a_0, \dots, a_n$ be distinct real numbers and $P_n$ the polynomials of degree at most $n$. The map $\mathrm{ev} : P_n \to \mathbb{R}^{n+1}$, $p \mapsto (p(a_0), \dots, p(a_n))$, is linear. Its kernel is $0$: a nonzero polynomial of degree at most $n$ has at most $n$ roots. Both spaces have dimension $n + 1$. So $\mathrm{ev}$ is surjective by the corollary: for each list of values $b_0, \dots, b_n$ there is exactly one polynomial $p \in P_n$ with $p(a_i) = b_i$. The proof gives existence from uniqueness, with no formula. Lagrange's formula is one explicit inverse.
 
+**Example (The space $K^n$ is finite dimensional).** The standard vectors $e_1, \dots, e_n$ span $K^n$, since $(x_1, \dots, x_n) = \sum_i x_i e_i$. So $K^n$ is finite dimensional, and its dimension is $n$, since the standard basis has $n$ vectors. The same argument shows that the space of the $m \times n$ matrices is finite dimensional of dimension $m n$, with the basis of the matrices that have one entry $1$ and the other entries $0$. In Mathlib, the instance for `Fin n → K` comes from `Module.Finite.pi`.
+
+**Example (The space $K[x]$ is not finite dimensional).** Let $p_1, \dots, p_k$ be finitely many polynomials, and let $d$ be the largest of their degrees, with $d = 0$ if all of them are $0$. Each combination $\sum_i c_i p_i$ has degree at most $d$. The polynomial $x^{d+1}$ has degree $d + 1$, so it is not in the span. So no finite set spans $K[x]$. The subspace $P_n$ of the polynomials of degree at most $n$ is finite dimensional, with the basis $1, x, \dots, x^n$, and Mathlib writes it as `Polynomial.degreeLT K (n + 1)`.
+
 **Counterexample (Infinite dimension).** Let $V = \mathbb{R}[x]$ and $f(p) = x p$. Then $f$ is injective, but not surjective: the constant $1$ is not a multiple of $x$. The derivative $D$ is surjective but not injective. So the corollary on injectivity fails in infinite dimension. In Mathlib, `LinearMap.injective_iff_surjective` asks for `[FiniteDimensional K V]`, and the hypothesis is needed.
 
 ### The library around it
@@ -198,6 +204,7 @@ The tactic of choice is to reduce a statement on dimensions to `omega`: collect 
 6. (B) Let $p \in \mathbb{R}[x]$ have degree $d$. Show that the map $P_n \to P_{n+d}$, $q \mapsto p q$, is injective, and find the dimension of the quotient $P_{n+d} / p P_n$.
 7. (B) Let $V$ be finite dimensional and $f \in \operatorname{End}(V)$. Show that $V = \ker f \oplus \operatorname{im} f$ if and only if $\ker f \cap \operatorname{im} f = 0$. Hint: compute $\dim(\ker f + \operatorname{im} f)$.
 8. (C) Let $f \in \operatorname{End}(V)$ with $V$ finite dimensional. Show that the kernels $\ker f \subseteq \ker f^2 \subseteq \dots$ become constant, and that the dimensions of the steps $\dim \ker f^{k+1} - \dim \ker f^{k}$ do not increase with $k$. Hint: apply rank-nullity to $f$ restricted to $\operatorname{im} f^k$.
+9. (A) Show that the space of the real sequences that are $0$ from some index on is not finite dimensional. Hint: follow the example of $K[x]$ with the last nonzero index in place of the degree.
 
 ### Notes and history
 

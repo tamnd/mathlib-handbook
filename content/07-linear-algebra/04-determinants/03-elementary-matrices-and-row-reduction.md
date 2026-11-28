@@ -70,7 +70,7 @@ The product $T_{ij}(c) M$ adds $c$ times the row $j$ to the row $i$; `Matrix.upd
 
 *Proof sketch.* The proof is by induction on the size, with the index type `Fin r ⊕ Unit`. If the last column or the last row has a nonzero entry, transvections move a nonzero entry to the corner, and then clear the rest of the last row and column. If the last row and column are zero, nothing is to be done. The block that remains has size $r$, and the induction applies to it. The equivalent form `Matrix.Pivot.exists_list_transvec_mul_mul_list_transvec_eq_diagonal` says that $L M L'$ is diagonal. $\square$
 
-The transvections have determinant $1$, so $\det M = \det D$. The theorem gives a principle of induction.
+The transvections have determinant $1$, so $\det M = \det D$. The theorem gives a principle of induction. Section 8 of this chapter proves the theorem in full.
 
 **Theorem (`Matrix.diagonal_transvection_induction_of_det_ne_zero`).** Let $P$ be a property of the square matrices over a field. If $P$ holds for the invertible diagonal matrices and the transvections, and if $P(A)$ and $P(B)$ imply $P(A B)$ for invertible $A$ and $B$, then $P$ holds for each invertible matrix.
 

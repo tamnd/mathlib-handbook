@@ -10,8 +10,8 @@ modules:
   - Mathlib.LinearAlgebra.Charpoly.Basic
   - Mathlib.LinearAlgebra.Charpoly.ToMatrix
 explains:
-  E3: [Module.End.eigenspace, Module.End.HasEigenvalue, Module.End.eigenvectors_linearIndependent, Matrix.charpoly, Module.End.hasEigenvalue_iff_isRoot_charpoly]
-  E2: [Module.End.HasEigenvector, Module.End.mem_eigenspace_iff, Module.End.hasEigenvalue_iff, Module.End.eigenspaces_iSupIndep, Module.End.exists_eigenvalue, Module.End.genEigenspace, Module.End.iSup_maxGenEigenspace_eq_top, Matrix.charmatrix, Matrix.charpoly_monic, Matrix.trace_eq_neg_charpoly_coeff, Matrix.det_eq_sign_charpoly_coeff, Matrix.charpoly_fin_two, LinearMap.charpoly, LinearMap.charpoly_toMatrix]
+  E3: [Module.End.eigenspace, Module.End.HasEigenvalue, Module.End.eigenvectors_linearIndependent, Matrix.charpoly, Module.End.hasEigenvalue_iff_isRoot_charpoly, Module.End.HasEigenvector, Module.End.exists_eigenvalue]
+  E2: [Module.End.mem_eigenspace_iff, Module.End.hasEigenvalue_iff, Module.End.eigenspaces_iSupIndep, Module.End.iSup_maxGenEigenspace_eq_top, Matrix.charmatrix, Matrix.charpoly_monic, Matrix.trace_eq_neg_charpoly_coeff, Matrix.det_eq_sign_charpoly_coeff, Matrix.charpoly_fin_two, LinearMap.charpoly, LinearMap.charpoly_toMatrix]
   E1: auto
 families: []
 requires: [V07.C04]
@@ -53,10 +53,19 @@ The membership criterion `x ∈ f.eigenspace μ ↔ f x = μ • x`.
 <?decl Module.End.mem_eigenspace_iff?>
 :::
 
+**Definition (Eigenvector).** Let $\mu \in R$. A vector $x \in M$ is an eigenvector of $f$ for $\mu$ if $x \neq 0$ and $f x = \mu x$. So the eigenvectors for $\mu$ are the nonzero elements of the eigenspace $\ker(f - \mu \cdot \mathrm{id})$.
+
+An eigenvector $x$ spans a line that $f$ maps into itself, and on this line $f$ is the multiplication by $\mu$. So the eigenvectors are the directions in which $f$ is easy to describe. The first properties follow from the definition:
+
+1. If $x$ is an eigenvector for $\mu$, then $f^k x = \mu^k x$ for each $k \ge 0$. The proof is an induction on $k$: $f^{k+1} x = f(\mu^k x) = \mu^k f x = \mu^{k+1} x$. By linearity, $p(f) x = p(\mu) x$ for each polynomial $p \in R[X]$.
+2. The scalar $\mu$ is an eigenvalue if and only if there is an eigenvector for $\mu$, since a submodule is not $0$ if and only if it has a nonzero element.
+3. Over a field, an eigenvector determines its eigenvalue. If $f x = \mu x$ and $f x = \nu x$ with $x \neq 0$, then $(\mu - \nu) x = 0$, so $\mu = \nu$.
+4. Over a field, each multiple $c x$ with $c \neq 0$ of an eigenvector $x$ for $\mu$ is an eigenvector for $\mu$, since $f(c x) = c f x = \mu (c x)$ and $c x \neq 0$.
+
 ::: mathlib
 `Module.End.HasEigenvector` · `Mathlib.LinearAlgebra.Eigenspace.Basic`
 
-The proposition `f.HasEigenvector μ x`: `x` lies in the eigenspace for `μ` and `x ≠ 0`.
+The proposition `f.HasEigenvector μ x`: `x` lies in the eigenspace for `μ` and `x ≠ 0`, by `Module.End.hasEigenvector_iff`. Property 1 for powers is `Module.End.HasEigenvector.pow_apply`, and property 2 is `Module.End.hasEigenvalue_of_hasEigenvector` with `Module.End.HasEigenvalue.exists_hasEigenvector`. The definition needs only a commutative ring, as in the text.
 
 <?decl Module.End.HasEigenvector?>
 :::
@@ -77,7 +86,7 @@ The unfolding `f.HasEigenvalue μ ↔ f.eigenspace μ ≠ ⊥`. To get an eigenv
 <?decl Module.End.hasEigenvalue_iff?>
 :::
 
-**Definition (Generalized eigenspace).** For $k \ge 1$, the generalized eigenspace of order $k$ is $\ker (f - \mu)^k$. The maximal generalized eigenspace is the union over all $k$.
+**Definition (Generalized eigenspace).** For $k \ge 1$, the generalized eigenspace of order $k$ is $\ker (f - \mu)^k$. The maximal generalized eigenspace is the union over all $k$. Section 7 of this chapter studies these spaces in full.
 
 ::: mathlib
 `Module.End.genEigenspace` · `Mathlib.LinearAlgebra.Eigenspace.Basic`
@@ -200,11 +209,13 @@ The $2 \times 2$ formula `M.charpoly = X ^ 2 - C M.trace * X + C M.det`.
 <?decl Matrix.charpoly_fin_two?>
 :::
 
-**Theorem (Existence of an eigenvalue).** Over an algebraically closed field, each endomorphism of a nonzero space of finite dimension has an eigenvalue. Also, the space is the sum of the maximal generalized eigenspaces.
+**Theorem (Existence of an eigenvalue).** Let $K$ be an algebraically closed field and $V \neq 0$ a vector space of finite dimension over $K$. Then each endomorphism $f$ of $V$ has an eigenvalue $\mu \in K$.
 
-*Proof of the first claim.* $\chi_f$ has the degree $n \ge 1$, so it has a root. The root is an eigenvalue. $\square$
+*Proof.* Let $n = \dim V$. Since $V \neq 0$, $n \ge 1$. Choose a basis $b_1, \dots, b_n$ of $V$, and let $A$ be the matrix of $f$ in this basis. By the theorem on the coefficients, $\chi_A$ is monic of degree $n \ge 1$, so it is not constant. The field $K$ is algebraically closed, so $\chi_A$ has a root $\mu \in K$. By the theorem on the roots of $\chi$, $\mu$ is an eigenvalue of $A$: there is a vector $c \in K^n$ with $c \neq 0$ and $A c = \mu c$. Put $x = \sum_i c_i b_i$. Then $x \neq 0$, since the $b_i$ are independent and $c \neq 0$. The coordinate vector of $f x$ is $A c$, and the coordinate vector of $\mu x$ is $\mu c$. These are equal, so $f x = \mu x$. Thus $x$ is an eigenvector of $f$ for $\mu$. $\square$
 
-The second claim is the first step towards the normal form of Jordan. Its proof uses the minimal polynomial and is in Mathlib; it is not given here.
+Each hypothesis is necessary. Over $\mathbb{R}$, the rotation $J$ of the examples has no eigenvalue, because $X^2 + 1$ has no real root. The zero space has no nonzero vector, so it has no eigenvector. In infinite dimension, the counterexample below gives a map without an eigenvalue over $\mathbb{C}$.
+
+Over an algebraically closed field the space is also the sum of the maximal generalized eigenspaces. This is the first step towards the normal form of Jordan. Its proof uses the minimal polynomial and is in Mathlib; it is not given here.
 
 ::: mathlib
 `Module.End.exists_eigenvalue` · `Mathlib.LinearAlgebra.Eigenspace.Triangularizable`
@@ -234,6 +245,14 @@ The statement `⨆ μ, f.maxGenEigenspace μ = ⊤` over an algebraically closed
 $$A = \begin{pmatrix} 2 & 0 & 0 \\ 1 & 3 & 0 \\ 4 & 5 & 3 \end{pmatrix}.$$
 The matrix $X I - A$ is lower triangular, so $\chi_A = (X - 2)(X - 3)^2$. For $\mu = 2$: $A - 2I$ has the rows $(0, 0, 0)$, $(1, 1, 0)$, $(4, 5, 1)$, and its kernel is spanned by $(1, -1, 1)$. Check: $A(1, -1, 1) = (2, -2, 2)$. For $\mu = 3$: $A - 3I$ has the rows $(-1, 0, 0)$, $(1, 0, 0)$, $(4, 5, 0)$, of rank $2$, and its kernel is spanned by $(0, 0, 1)$. The eigenvalue $3$ is a double root of $\chi_A$ with an eigenspace of dimension $1$, so $A$ is not diagonalizable. Also $\operatorname{tr} A = 8 = 2 + 3 + 3$ and $\det A = 18 = 2 \cdot 3 \cdot 3$.
 
+**Example (The eigenvectors of a diagonal matrix).** Let $D = \operatorname{diag}(d_1, \dots, d_n)$ over a field, with pairwise distinct $d_i$. Then $D e_i = d_i e_i$, so the standard vector $e_i$ is an eigenvector for $d_i$. These are all the eigenvectors, up to a scalar. Indeed, let $D x = \mu x$ with $x \neq 0$. The coordinate $j$ of this equation is $(d_j - \mu) x_j = 0$. Choose $i$ with $x_i \neq 0$. Then $\mu = d_i$. For $j \neq i$, $d_j - d_i \neq 0$, so $x_j = 0$. So $x = x_i e_i$. If two diagonal entries are equal, for example $D = \operatorname{diag}(2, 2, 5)$, then each nonzero vector $(a, b, 0)$ is an eigenvector for $2$, and the eigenvectors are no longer the multiples of standard vectors.
+
+**Example (The eigenvectors of the derivative).** Let $V$ be the space of the polynomials of degree at most $2$ over $\mathbb{Q}$, and $D = d/dX$. A nonzero constant $c$ satisfies $D c = 0 = 0 \cdot c$, so it is an eigenvector for $0$. There are no other eigenvectors. Let $D p = \mu p$ with $p \neq 0$ of degree $d$. If $\mu \neq 0$, then $\mu p$ has the degree $d$, and $D p$ is $0$ or has the degree $d - 1$. This is impossible. So $\mu = 0$, and $p' = 0$ says that $p$ is a constant. The matrix of $D$ in the basis $1, X, X^2$ is strictly upper triangular, and its characteristic polynomial is $X^3$, in agreement with the only eigenvalue $0$.
+
+**Example (An eigenvalue over $\mathbb{C}$).** Let $A = \begin{pmatrix} 1 & 2 \\ -1 & 1 \end{pmatrix}$. Then $\chi_A = X^2 - 2X + 3$, with the discriminant $4 - 12 = -8$. Over $\mathbb{R}$ there is no eigenvalue. Over $\mathbb{C}$, the theorem gives an eigenvalue, and the roots are $\mu = 1 \pm i\sqrt{2}$. For $\mu = 1 + i\sqrt{2}$, the first row of $(A - \mu I) c = 0$ reads $-i\sqrt{2}\, c_1 + 2 c_2 = 0$, so $c = (2, i\sqrt{2})$. Check the second row: $-c_1 + (1 - \mu) c_2 = -2 + (-i\sqrt{2})(i\sqrt{2}) = -2 + 2 = 0$.
+
+**Counterexample (No eigenvalue in infinite dimension).** Let $V = \mathbb{C}[X]$ and $f(p) = X p$. The field $\mathbb{C}$ is algebraically closed, but $f$ has no eigenvalue. If $X p = \mu p$ with $p \neq 0$ of degree $d$, then the left side has the degree $d + 1$ and the right side has a degree at most $d$. So the hypothesis of finite dimension in the theorem is needed.
+
 **Counterexample (Eigenvectors of a sum).** Eigenvalues do not add. For $A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ and $B = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}$, both have only the eigenvalue $0$, but $A + B = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ has the eigenvalues $1$ and $-1$.
 
 ### The library around it
@@ -254,6 +273,8 @@ Common errors of a learner:
 5. (B) Diagonalize $\begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$ and compute its $k$-th power.
 6. (B) Show that the eigenvalues of a real symmetric $2 \times 2$ matrix are real. Hint: the discriminant of $\chi_A$ is $(a - d)^2 + 4 b^2$.
 7. (C) Let $A$ be the $n \times n$ matrix of the cyclic shift, $A e_i = e_{i+1}$ with $e_{n+1} = e_1$. Show that $\chi_A = X^n - 1$, and find the eigenvectors over $\mathbb{C}$. Hint: use the vectors $(1, \zeta, \zeta^2, \dots)$ for an $n$-th root of unity $\zeta$.
+8. (A) Let $f$ be invertible and $x$ an eigenvector of $f$ for $\mu$. Show that $\mu \neq 0$ and that $x$ is an eigenvector of $f^{-1}$ for $\mu^{-1}$.
+9. (B) Show that each endomorphism of a real vector space of odd finite dimension has an eigenvector. Hint: a real polynomial of odd degree has a real root, by the intermediate value theorem.
 
 ### Notes and history
 

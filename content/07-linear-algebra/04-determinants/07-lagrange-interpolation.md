@@ -4,7 +4,7 @@ kind: api
 modules:
   - Mathlib.LinearAlgebra.Lagrange
 explains:
-  E2: [Lagrange.basisDivisor, Lagrange.basis, Lagrange.eval_basis_self, Lagrange.sum_basis, Lagrange.interpolate, Lagrange.eval_interpolate_at_node, Lagrange.degree_interpolate_lt, Lagrange.funEquivDegreeLT, Lagrange.nodal, Lagrange.nodalWeight]
+  E2: [Lagrange.basisDivisor, Lagrange.basis, Lagrange.eval_basis_self, Lagrange.sum_basis, Lagrange.eval_interpolate_at_node, Lagrange.degree_interpolate_lt, Lagrange.funEquivDegreeLT, Lagrange.nodal, Lagrange.nodalWeight]
   E1: auto
 families: []
 requires: [V03, V06]
@@ -57,7 +57,7 @@ The degree of $L_i$ is $|s| - 1$ (`Lagrange.degree_basis`), and its leading coef
 
 **Definition (`Lagrange.interpolate`).** `Lagrange.interpolate s v` is the $F$-linear map from the values $r : \iota \to F$ to the polynomials, with `Lagrange.interpolate s v r` equal to $\sum_{i \in s} r_i L_i$.
 
-The formula is `Lagrange.interpolate_apply`, and the fully expanded form, with the product of the factors $X - v_j$ and the scalar $r_i / \prod_{j \ne i} (v_i - v_j)$, is `Lagrange.interpolate_eq_sum`. The values $r_i$ for $i \notin s$ do not matter (`Lagrange.interpolate_eq_of_values_eq_on`).
+Section 8 of this chapter proves the existence and the uniqueness of the interpolation in full. The formula is `Lagrange.interpolate_apply`, and the fully expanded form, with the product of the factors $X - v_j$ and the scalar $r_i / \prod_{j \ne i} (v_i - v_j)$, is `Lagrange.interpolate_eq_sum`. The values $r_i$ for $i \notin s$ do not matter (`Lagrange.interpolate_eq_of_values_eq_on`).
 
 **Theorem (`Lagrange.eval_interpolate_at_node`).** If $v$ is injective on $s$ and $i \in s$, the value of `Lagrange.interpolate s v r` at $v_i$ is $r_i$.
 

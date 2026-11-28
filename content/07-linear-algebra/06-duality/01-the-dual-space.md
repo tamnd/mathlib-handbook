@@ -6,8 +6,8 @@ modules:
   - Mathlib.LinearAlgebra.Dual.Basis
   - Mathlib.LinearAlgebra.Dual.BaseChange
 explains:
-  E3: [Module.Dual, Module.Basis.dualBasis, Module.Dual.eval]
-  E2: [Module.Basis.dualBasis_apply_self, Module.Basis.dualBasis_repr, Module.Basis.coe_dualBasis, Module.Basis.coord, Module.Basis.toDual, Module.Basis.toDualEquiv, Module.Dual.eval_apply, Module.evalEquiv, Module.IsReflexive, Module.Basis.sum_dual_apply_smul_coord]
+  E3: [Module.Dual, Module.Basis.dualBasis, Module.Dual.eval, Module.evalEquiv]
+  E2: [Module.Basis.dualBasis_apply_self, Module.Basis.dualBasis_repr, Module.Basis.coe_dualBasis, Module.Basis.coord, Module.Basis.toDual, Module.Basis.toDualEquiv, Module.Dual.eval_apply, Module.IsReflexive, Module.Basis.sum_dual_apply_smul_coord]
   E1: auto
 families: []
 requires: [V07.C03]
@@ -149,10 +149,18 @@ The class of the modules for which `Dual.eval` is bijective. Each free module of
 <?decl Module.IsReflexive?>
 :::
 
+**Definition (Reflexive module and the canonical isomorphism).** A module $M$ over a commutative ring $R$ is reflexive if the evaluation $\operatorname{ev} : M \to M^{**}$ is bijective. Then $\operatorname{ev}$ is an isomorphism of modules, the canonical isomorphism $M \cong M^{**}$. Its inverse sends $g \in M^{**}$ to the unique $x \in M$ with $\varphi(x) = g(\varphi)$ for each $\varphi \in M^*$.
+
+The motivation is the theorem above: a space of finite dimension and its double dual are isomorphic, and the isomorphism needs no basis. The definition gives this isomorphism a name for each module where it exists. The first properties are these:
+
+1. A free module $M$ of finite rank $n$ is reflexive. Proof: let $b_1, \dots, b_n$ be a basis, $b^*$ its dual basis and $b^{**}$ the dual basis of $b^*$. Then $\operatorname{ev}(b_j)(b_i^*) = b_i^*(b_j) = \delta_{ij} = b_j^{**}(b_i^*)$. So $\operatorname{ev}(b_j) = b_j^{**}$, and $\operatorname{ev}$ sends a basis to a basis.
+2. The inverse satisfies $\varphi(\operatorname{ev}^{-1}(g)) = g(\varphi)$, by the definition of $\operatorname{ev}$ applied to $x = \operatorname{ev}^{-1}(g)$.
+3. The isomorphism commutes with linear maps: for $f : M \to N$ and $x \in M$, $f^{**}(\operatorname{ev}_M(x)) = \operatorname{ev}_N(f(x))$, where $f^{**}$ is the dual of the dual map of Section 2. Proof: for $\psi \in N^*$, both sides take the value $\psi(f(x))$ at $\psi$.
+
 ::: mathlib
 `Module.evalEquiv` · `Mathlib.LinearAlgebra.Dual.Defs`
 
-For a reflexive module, the evaluation as a linear equivalence `M ≃ₗ[R] Dual R (Dual R M)`. It is canonical: no basis enters its definition.
+For a module with the class `Module.IsReflexive`, the evaluation as a linear equivalence `Module.evalEquiv R M : M ≃ₗ[R] Dual R (Dual R M)`. It is canonical: no basis enters its definition. The lemma `Module.evalEquiv_apply` says that it is `Dual.eval`, property 2 is `Module.apply_evalEquiv_symm_apply`, and property 3 is `Module.Dual.eval_naturality`.
 
 <?decl Module.evalEquiv?>
 :::
@@ -164,6 +172,10 @@ For a reflexive module, the evaluation as a linear equivalence `M ≃ₗ[R] Dual
 **Example (A dual basis by matrix inversion).** In $K^n$, write the basis vectors $b_j$ as the columns of an invertible matrix $P$. A functional is a row vector $\varphi$, with $\varphi(x) = \varphi x$. The conditions $b_i^*(b_j) = \delta_{ij}$ say that the rows of the matrix $Q$ with the rows $b_i^*$ satisfy $Q P = I$. So the dual basis is formed by the rows of $P^{-1}$. For the last example, $P = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$ and $P^{-1} = \tfrac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$, whose rows are $b_1^*$ and $b_2^*$.
 
 **Example (Evaluation at points).** Let $V$ be the space of the polynomials of degree at most $2$ over $\mathbb{Q}$, and $\operatorname{ev}_a(p) = p(a)$. The functionals $\operatorname{ev}_0, \operatorname{ev}_1, \operatorname{ev}_2$ are a basis of $V^*$. They are the dual basis of the Lagrange polynomials $L_0 = \tfrac{(X - 1)(X - 2)}{2}$, $L_1 = -X(X - 2)$, $L_2 = \tfrac{X(X - 1)}{2}$, since $L_i(j) = \delta_{ij}$. The expansion of a functional reads $\varphi = \varphi(L_0) \operatorname{ev}_0 + \varphi(L_1) \operatorname{ev}_1 + \varphi(L_2) \operatorname{ev}_2$. For $\varphi(p) = \int_0^2 p$: $\varphi(L_0) = \tfrac13$, $\varphi(L_1) = \tfrac43$, $\varphi(L_2) = \tfrac13$, which is the rule of Simpson, exact for the degree at most $2$.
+
+**Example (The double dual of $\mathbb{Q}^2$).** Let $V = \mathbb{Q}^2$ with the standard basis $e_1, e_2$ and the dual basis $e_1^*, e_2^*$. An element $g \in V^{**}$ is determined by the two numbers $g(e_1^*)$ and $g(e_2^*)$. The inverse of the canonical isomorphism sends $g$ to $x = (g(e_1^*), g(e_2^*))$, since $e_i^*(x) = g(e_i^*)$, as property 2 says. For example, let $g(\varphi) = \varphi(1, 0) + 2 \varphi(0, 1)$. Then $\operatorname{ev}^{-1}(g) = (1, 2)$, and indeed $g(\varphi) = \varphi(1, 2)$ by the linearity of $\varphi$.
+
+**Example (The inverse in the basis $(1, 1)$, $(1, -1)$).** Let $b_1 = (1, 1)$ and $b_2 = (1, -1)$ in $\mathbb{Q}^2$, with the dual basis of the first example, and let $g = b_1^{**}$, the element of $V^{**}$ with $g(b_1^*) = 1$ and $g(b_2^*) = 0$. By property 1, $\operatorname{ev}^{-1}(g) = b_1$. Check with property 2: $b_1^*(b_1) = 1 = g(b_1^*)$ and $b_2^*(b_1) = 0 = g(b_2^*)$. The result does not depend on the basis that is used to compute it. In the standard dual basis, $e_1^* = b_1^* + b_2^*$ and $e_2^* = b_1^* - b_2^*$, since $x = \tfrac{x + y}{2} + \tfrac{x - y}{2}$ and $y = \tfrac{x + y}{2} - \tfrac{x - y}{2}$. So $g(e_1^*) = 1$ and $g(e_2^*) = 1$, and the first example gives again $\operatorname{ev}^{-1}(g) = (1, 1) = b_1$.
 
 **Counterexample (Infinite dimension).** Let $V = K[X]$, with the basis $1, X, X^2, \dots$. A functional is determined by its values on this basis, and the values can be arbitrary. So $V^* \cong K^{\mathbb{N}}$, the space of all sequences. The coordinate functionals $e_k^*$ span only the sequences with finitely many nonzero terms, so they are not a basis of $V^*$. For $K = \mathbb{Q}$, $V$ is countable and $V^*$ is not, so $V \not\cong V^*$. Also $\operatorname{ev} : V \to V^{**}$ is not surjective.
 
@@ -185,7 +197,8 @@ Common errors of a learner:
 3. (A) Show that for $x \neq y$ in a vector space there is a functional $\varphi$ with $\varphi(x) \neq \varphi(y)$.
 4. (B) Let $a_0, \dots, a_n$ be distinct in $K$. Show that $\operatorname{ev}_{a_0}, \dots, \operatorname{ev}_{a_n}$ are a basis of the dual of the polynomials of degree at most $n$. Hint: the Vandermonde determinant of Chapter 4.
 5. (B) Show that the double dual isomorphism commutes with linear maps: $f^{**} \circ \operatorname{ev}_V = \operatorname{ev}_W \circ f$, with the dual maps of the next section.
-6. (C) Show that $\mathbb{Z}/2$ is a $\mathbb{Z}$-module with dual $0$. Conclude that the evaluation map need not be injective over a ring.
+6. (A) Let $g \in (\mathbb{Q}^3)^{**}$ with $g(e_1^*) = 2$, $g(e_2^*) = 0$ and $g(e_3^*) = -1$. Find $\operatorname{ev}^{-1}(g)$, and check property 2 for the functional $\varphi(x) = x_1 + x_2 + x_3$.
+7. (C) Show that $\mathbb{Z}/2$ is a $\mathbb{Z}$-module with dual $0$. Conclude that the evaluation map need not be injective over a ring.
 
 ### Notes and history
 

@@ -5,8 +5,8 @@ modules:
   - Mathlib.LinearAlgebra.Dual.Lemmas
   - Mathlib.LinearAlgebra.Matrix.Dual
 explains:
-  E3: [Submodule.dualAnnihilator, LinearMap.dualMap, Subspace.finrank_add_finrank_dualAnnihilator_eq]
-  E2: [Submodule.mem_dualAnnihilator, Subspace.dual_finrank_eq, LinearMap.dualMap_apply, LinearMap.toMatrix_transpose, LinearMap.ker_dualMap_eq_dualAnnihilator_range, LinearMap.range_dualMap_eq_dualAnnihilator_ker, LinearMap.finrank_range_dualMap_eq_finrank_range, LinearMap.dualMap_injective_iff, Submodule.dualCoannihilator, Subspace.quotAnnihilatorEquiv, Module.Dual.transpose]
+  E3: [Submodule.dualAnnihilator, LinearMap.dualMap, Subspace.finrank_add_finrank_dualAnnihilator_eq, Module.Dual.transpose]
+  E2: [Submodule.mem_dualAnnihilator, Subspace.dual_finrank_eq, LinearMap.dualMap_apply, LinearMap.toMatrix_transpose, LinearMap.ker_dualMap_eq_dualAnnihilator_range, LinearMap.range_dualMap_eq_dualAnnihilator_ker, LinearMap.finrank_range_dualMap_eq_finrank_range, LinearMap.dualMap_injective_iff, Submodule.dualCoannihilator, Subspace.quotAnnihilatorEquiv]
   E1: auto
 families: []
 requires: [V07.C03]
@@ -72,10 +72,20 @@ The formula `f.dualMap g x = g (f x)`.
 <?decl LinearMap.dualMap_apply?>
 :::
 
+**Definition (The transpose map).** For modules $M$ and $M'$ over a commutative ring $R$, the transpose map is
+$$\operatorname{Hom}_R(M, M') \to \operatorname{Hom}_R(M'^*, M^*), \qquad u \mapsto u^*,$$
+where $u^*(\ell) = \ell \circ u$ is the dual map of $u$.
+
+The dual map is attached to one linear map. The transpose map collects all the dual maps into one map, so that the operations on linear maps can be compared with the operations on their duals. In matrices, it is the map $A \mapsto A^{\mathsf{T}}$, by the theorem on the matrix of the dual map below. The first properties are these:
+
+1. The transpose map is linear: $(u + v)^* = u^* + v^*$ and $(c u)^* = c\, u^*$ for $c \in R$. Proof: for $\ell \in M'^*$ and $x \in M$, $\ell((u + v) x) = \ell(u x) + \ell(v x)$ and $\ell(c\, u x) = c\, \ell(u x)$, since $\ell$ is linear.
+2. It reverses the composition: $(v \circ u)^* = u^* \circ v^*$ for $u : M \to M'$ and $v : M' \to M''$. Proof: $(v \circ u)^*(\ell) = \ell \circ v \circ u = u^*(v^*(\ell))$.
+3. It sends the identity to the identity: $\mathrm{id}^*(\ell) = \ell \circ \mathrm{id} = \ell$.
+
 ::: mathlib
 `Module.Dual.transpose` · `Mathlib.LinearAlgebra.Dual.Defs`
 
-The dual map as a linear map in `f`: `Dual.transpose : (M →ₗ[R] M') →ₗ[R] Dual R M' →ₗ[R] Dual R M`. It is the form that the matrix statement below uses.
+The dual map as a linear map in `u`: `Dual.transpose : (M →ₗ[R] M') →ₗ[R] Dual R M' →ₗ[R] Dual R M`. The formula is `Module.Dual.transpose_apply`, property 2 is `Module.Dual.transpose_comp`, and `LinearMap.dualMap_def` says `f.dualMap = Dual.transpose f`. It is the form that the matrix statement below uses.
 
 <?decl Module.Dual.transpose?>
 :::
@@ -178,6 +188,10 @@ Part 3: `Injective f.dualMap ↔ Surjective f`, over a field.
 
 **Example (The dual of the derivative).** Let $V$ be the polynomials of degree at most $2$ over $\mathbb{Q}$, with the basis $1, X, X^2$, and $D = d/dX$. The matrix of $D$ is $\begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 2 \\ 0 & 0 & 0 \end{pmatrix}$. The dual map sends the coordinate functional $(X^2)^*$ to $(X^2)^* \circ D$, which is $0$ since $D p$ has degree at most $1$. It sends $X^*$ to $p \mapsto$ the coefficient of $X$ in $p'$, which is $2 (X^2)^*$. These are the columns of the transpose matrix $\begin{pmatrix} 0 & 0 & 0 \\ 1 & 0 & 0 \\ 0 & 2 & 0 \end{pmatrix}$. The kernel of $D^*$ is spanned by $(X^2)^*$, the annihilator of $\operatorname{im} D$, which is the space of the polynomials of degree at most $1$.
 
+**Example (The transpose map on $2 \times 2$ matrices).** Let $M = M' = \mathbb{Q}^2$ with the standard basis, and identify each linear map with its matrix and each dual map with its matrix in the dual bases. By the theorem on the matrix of the dual map, the transpose map is $A \mapsto A^{\mathsf{T}}$. For $A = \begin{pmatrix} 1 & 2 \\ 0 & 3 \end{pmatrix}$ and $B = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$, property 1 reads $(A + B)^{\mathsf{T}} = \begin{pmatrix} 1 & 1 \\ 3 & 3 \end{pmatrix} = A^{\mathsf{T}} + B^{\mathsf{T}}$. Property 2 reads $(B A)^{\mathsf{T}} = A^{\mathsf{T}} B^{\mathsf{T}}$: here $B A = \begin{pmatrix} 0 & 3 \\ 1 & 2 \end{pmatrix}$, and $A^{\mathsf{T}} B^{\mathsf{T}} = \begin{pmatrix} 1 & 0 \\ 2 & 3 \end{pmatrix} \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ 3 & 2 \end{pmatrix}$, the transpose of $B A$.
+
+**Example (The transpose of a functional).** Let $u = \varphi : M \to R$ be a functional, a linear map to the module $R$. The dual of $R$ has the basis $\mathrm{id}_R$, since each $\ell \in R^*$ is $\ell = \ell(1)\, \mathrm{id}_R$. The dual map $\varphi^* : R^* \to M^*$ sends $\mathrm{id}_R$ to $\mathrm{id}_R \circ \varphi = \varphi$. So $\varphi^*$ is the map $c\, \mathrm{id}_R \mapsto c\, \varphi$, and the transpose map, restricted to the functionals, is the identification $M^* \cong \operatorname{Hom}_R(R^*, M^*)$ that sends $\varphi$ to the map $\ell \mapsto \ell(1) \varphi$.
+
 **Counterexample (Infinite dimension).** On the space $V = \mathbb{Q}[X]$, the map $f$ of the multiplication by $X$ is injective and not surjective. Its dual map sends $\varphi$ to $p \mapsto \varphi(X p)$. In the identification $V^* \cong \mathbb{Q}^{\mathbb{N}}$, it is the shift $(a_0, a_1, \dots) \mapsto (a_1, a_2, \dots)$, which is surjective and not injective. The kernel is the line of the sequences $(a_0, 0, 0, \dots)$, the annihilator of $X \mathbb{Q}[X]$.
 
 ### The library around it
@@ -233,7 +247,8 @@ The spectral theorem: a symmetric operator on a space of finite dimension has an
 3. (A) Show that $(g \circ f)^* = f^* \circ g^*$, and deduce $(A B)^{\mathsf{T}} = B^{\mathsf{T}} A^{\mathsf{T}}$ from the matrix of the dual map.
 4. (B) Show that $(W_1 + W_2)^0 = W_1^0 \cap W_2^0$ and, in finite dimension, $(W_1 \cap W_2)^0 = W_1^0 + W_2^0$. Hint: for the second, compare the dimensions.
 5. (B) Show that each subspace of dimension $k$ of $K^n$ is the set of the solutions of $n - k$ independent linear equations.
-6. (C) Let $f : V \to V$ in finite dimension. Show that a subspace $U$ is invariant under $f$ if and only if $U^0$ is invariant under $f^*$. Deduce that $f$ and $f^*$ have the same characteristic polynomial.
+6. (B) Let $V$ and $W$ have finite dimension. Show that the transpose map $\operatorname{Hom}(V, W) \to \operatorname{Hom}(W^*, V^*)$ is an isomorphism. Hint: it is injective, since $u^* = 0$ gives $\ell(u x) = 0$ for each $\ell$, and compare the dimensions.
+7. (C) Let $f : V \to V$ in finite dimension. Show that a subspace $U$ is invariant under $f$ if and only if $U^0$ is invariant under $f^*$. Deduce that $f$ and $f^*$ have the same characteristic polynomial.
 
 ### Notes and history
 

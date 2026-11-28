@@ -9,7 +9,7 @@ modules:
   - Mathlib.LinearAlgebra.SymplecticGroup
   - Mathlib.LinearAlgebra.UnitaryGroup
 explains:
-  E2: [Matrix.SpecialLinearGroup, Matrix.SpecialLinearGroup.center_equiv_rootsOfUnity, Matrix.SL2.transvection_induction, Matrix.ProjectiveSpecialLinearGroup, SpecialLinearGroup.SL2Z_generators, FixedDetMatrices.induction_on, SpecialLinearGroup, Matrix.symplecticGroup, SymplecticGroup.det_eq_one, Matrix.unitaryGroup]
+  E2: [Matrix.SpecialLinearGroup.center_equiv_rootsOfUnity, Matrix.SL2.transvection_induction, Matrix.ProjectiveSpecialLinearGroup, SpecialLinearGroup.SL2Z_generators, FixedDetMatrices.induction_on, SpecialLinearGroup, Matrix.symplecticGroup, SymplecticGroup.det_eq_one]
   E1: auto
 families: []
 requires: [V03, V05, V06]
@@ -31,7 +31,7 @@ Section 1 defines the general linear group `GL n R`. This section treats the sub
 
 #### The special linear group of matrices
 
-**Definition (`Matrix.SpecialLinearGroup`).** For a finite type $n$ with decidable equality and a commutative ring $R$, `Matrix.SpecialLinearGroup n R` is the subtype of the matrices `A : Matrix n n R` with $\det A = 1$. The scoped notation `SL(m, R)` in the namespace MatrixGroups means `Matrix.SpecialLinearGroup (Fin m) R`.
+**Definition (`Matrix.SpecialLinearGroup`).** For a finite type $n$ with decidable equality and a commutative ring $R$, `Matrix.SpecialLinearGroup n R` is the subtype of the matrices `A : Matrix n n R` with $\det A = 1$. The scoped notation `SL(m, R)` in the namespace MatrixGroups means `Matrix.SpecialLinearGroup (Fin m) R`. Section 3 of this chapter treats this group in full.
 
 The multiplication, the unit and the inverse are those of the matrices (`Matrix.SpecialLinearGroup.coe_mul`, `Matrix.SpecialLinearGroup.coe_one`, `Matrix.SpecialLinearGroup.coe_inv`). Because the determinant is $1$, the inverse is the adjugate. For size two, `Matrix.SpecialLinearGroup.SL2_inv_expl` gives the explicit formula $\begin{pmatrix} a & b \\ c & d \end{pmatrix}^{-1} = \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$. An element is made from a matrix and a proof of $\det A = 1$ with `Matrix.SpecialLinearGroup.mk`, and two elements are equal when their entries are equal (`Matrix.SpecialLinearGroup.ext`). For $2 \times 2$ matrices, `Matrix.SpecialLinearGroup.fin_two_induction` reduces a statement about all elements to a statement about `!![a, b; c, d]` with $a d - b c = 1$.
 
@@ -99,7 +99,7 @@ Thus the symplectic group is a subgroup of the special linear group. The matrix 
 
 #### Unitary and orthogonal groups
 
-**Definition (`Matrix.unitaryGroup`).** For a commutative ring $\alpha$ with a star operation, `Matrix.unitaryGroup n α` is the submonoid of the matrices $A$ with $A A^* = 1$ and $A^* A = 1$, where $A^*$ is the conjugate transpose of Chapter 3 Section 7.
+**Definition (`Matrix.unitaryGroup`).** For a commutative ring $\alpha$ with a star operation, `Matrix.unitaryGroup n α` is the submonoid of the matrices $A$ with $A A^* = 1$ and $A^* A = 1$, where $A^*$ is the conjugate transpose of Chapter 3 Section 7. Section 4 of this chapter treats this group and the orthogonal and special groups in full.
 
 It is the submonoid `unitary` of Volume 3 for the matrix ring. The membership lemma `Matrix.mem_unitaryGroup_iff` needs only $A A^* = 1$, because a one-sided inverse of a square matrix is two-sided. In the group, the inverse is the star (`Matrix.star_eq_inv`). The determinant of a unitary matrix is a unitary element of $\alpha$ (`Matrix.det_of_mem_unitary`), so over $\mathbb{C}$ its absolute value is $1$. The map `Matrix.UnitaryGroup.embeddingGL` is the inclusion into `LinearMap.GeneralLinearGroup α (n → α)`. The special unitary group `Matrix.specialUnitaryGroup n α` adds the condition $\det A = 1$.
 

@@ -8,7 +8,7 @@ modules:
   - Mathlib.LinearAlgebra.JordanChevalley
 explains:
   E3: [Matrix.aeval_self_charpoly, LinearMap.aeval_self_charpoly, Module.End.hasEigenvalue_iff_isRoot]
-  E2: [Matrix.minpoly_dvd_charpoly, LinearMap.minpoly_dvd_charpoly, Module.End.exists_isNilpotent_isSemisimple, Matrix.trace_eq_sum_roots_charpoly, Matrix.det_eq_prod_roots_charpoly]
+  E2: [Matrix.minpoly_dvd_charpoly, LinearMap.minpoly_dvd_charpoly, Matrix.trace_eq_sum_roots_charpoly, Matrix.det_eq_prod_roots_charpoly]
   E1: auto
 families: []
 requires: [V07.C04]
@@ -148,7 +148,7 @@ The statement `A.det = A.charpoly.roots.prod`.
 
 **Theorem (Jordan and Chevalley).** Let $K$ be a perfect field, for example a field of characteristic $0$ or a finite field, and $f$ an endomorphism of a space of finite dimension over $K$. Then $f = n + s$, with $n$ nilpotent, $s$ semisimple, and both $n$ and $s$ polynomials in $f$. In particular $n$ and $s$ commute.
 
-The proof is not given here. Over an algebraically closed field, $s$ acts on each maximal generalized eigenspace for $\mu$ as $\mu$, and $n = f - s$. Semisimple means that each invariant subspace has an invariant complement; over an algebraically closed field it means diagonalizable.
+The proof is not given here. Section 7 of this chapter proves it in full. Over an algebraically closed field, $s$ acts on each maximal generalized eigenspace for $\mu$ as $\mu$, and $n = f - s$. Semisimple means that each invariant subspace has an invariant complement; over an algebraically closed field it means diagonalizable.
 
 ::: mathlib
 `Module.End.exists_isNilpotent_isSemisimple` · `Mathlib.LinearAlgebra.JordanChevalley`

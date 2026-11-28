@@ -7,8 +7,8 @@ modules:
   - Mathlib.LinearAlgebra.Basis.Basic
   - Mathlib.LinearAlgebra.StdBasis
 explains:
-  E3: [LinearIndependent, Module.Basis]
-  E2: [linearIndependent_iff, Fintype.linearIndependent_iff, LinearIndependent.pair_iff, Module.Basis.repr, Module.Basis.mk, Module.Basis.constr, Module.Basis.equivFun, Pi.basisFun]
+  E3: [LinearIndependent, Module.Basis, Module.Basis.equivFun]
+  E2: [linearIndependent_iff, Fintype.linearIndependent_iff, LinearIndependent.pair_iff, Module.Basis.repr, Module.Basis.mk, Module.Basis.constr, Pi.basisFun]
   E1: auto
 families: []
 requires: [V07.C01, V03]
@@ -80,10 +80,14 @@ The coordinate map `b.repr : M ≃ₗ[R] ι →₀ R`. The coordinate of `x` at 
 <?decl Module.Basis.repr?>
 :::
 
+**Definition (Coordinate isomorphism).** Let $(b_1, \dots, b_n)$ be a basis of $M$ indexed by a finite set. The coordinate isomorphism is the map $\varphi_b : M \to R^n$ that sends $x = \sum_i c_i b_i$ to the column $(c_1, \dots, c_n)$. Its inverse sends $(c_1, \dots, c_n)$ to $\sum_i c_i b_i$.
+
+The motivation is to turn each computation in a free module of finite rank into a computation with columns of scalars, as in Chapter 3. The first properties: $\varphi_b$ is linear, since the coordinates of $x + y$ and of $r x$ are the sums and the multiples of the coordinates, by the uniqueness of the coordinates. It is bijective, since its inverse is the map $c \mapsto \sum_i c_i b_i$, which is well defined because the sum is finite. It sends $b_i$ to the standard vector $e_i$, so $\varphi_b$ is the only linear map $M \to R^n$ with $\varphi_b(b_i) = e_i$ for each $i$.
+
 ::: mathlib
 `Module.Basis.equivFun` · `Mathlib.LinearAlgebra.Basis.Defs`
 
-For a finite index type, the coordinates as a plain function: `b.equivFun : M ≃ₗ[R] (ι → R)`. With `ι = Fin n`, this is the isomorphism $M \cong R^n$ of the textbook.
+For a finite index type, the coordinates as a plain function: `b.equivFun : M ≃ₗ[R] (ι → R)`. With `ι = Fin n`, this is the isomorphism $M \cong R^n$ of the textbook. The lemma `Module.Basis.equivFun_apply` says `b.equivFun x = b.repr x`, and `Module.Basis.equivFun_symm_apply` says that the inverse sends `x` to `∑ i, x i • b i`.
 
 <?decl Module.Basis.equivFun?>
 :::
@@ -156,6 +160,10 @@ The test for two vectors: `LinearIndependent R ![x, y] ↔ ∀ s t, s • x + t 
 
 **Example (A basis of $\mathbb{Z}^2$).** The vectors $u = (2, 1)$ and $w = (1, 1)$ form a basis of $\mathbb{Z}^2$ over $\mathbb{Z}$. They are independent: $a(2, 1) + b(1, 1) = 0$ gives $2a + b = 0$ and $a + b = 0$, so $a = 0$ and $b = 0$. They span: $e_1 = u - w$ and $e_2 = 2w - u$. The vectors $(2, 0)$ and $(0, 1)$ are independent but do not form a basis of $\mathbb{Z}^2$, since $e_1$ is not an integer combination of them. Over $\mathbb{Q}$ they do form a basis. Chapter 4 gives the test: two integer vectors form a basis of $\mathbb{Z}^2$ if and only if their determinant is $\pm 1$. Here $\det \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix} = 1$ and $\det \begin{pmatrix} 2 & 0 \\ 0 & 1 \end{pmatrix} = 2$.
 
+**Example (Coordinates in a basis of $\mathbb{Z}^2$).** For the basis $u = (2, 1)$, $w = (1, 1)$ of the last example, the coordinate isomorphism $\varphi : \mathbb{Z}^2 \to \mathbb{Z}^2$ sends $(x, y)$ to the pair $(a, b)$ with $a(2, 1) + b(1, 1) = (x, y)$. This system gives $2a + b = x$ and $a + b = y$, so $a = x - y$ and $b = 2y - x$. So $\varphi(x, y) = (x - y, 2y - x)$. Check: $\varphi(u) = (1, 0)$ and $\varphi(w) = (0, 1)$. In Mathlib this is `b.equivFun` for the basis `b` with `b 0 = u` and `b 1 = w`.
+
+**Example (Coordinates of a polynomial).** In $P_2$, take the basis $1, x - 1, (x - 1)^2$. The coordinates of $p$ are the coefficients of the expansion of $p$ around $1$, $p = p(1) + p'(1)(x - 1) + \frac{p''(1)}{2}(x - 1)^2$. For $p = x^2$ this gives $x^2 = 1 + 2(x - 1) + (x - 1)^2$, so $\varphi(x^2) = (1, 2, 1)$. In the basis $1, x, x^2$ the coordinates of the same polynomial are $(0, 0, 1)$: the coordinate isomorphism depends on the basis.
+
 **Counterexample (A module with no basis).** The $\mathbb{Z}$-module $\mathbb{Z}/2$ has no basis. A basis is not empty, since $\mathbb{Z}/2 \neq 0$. Each nonempty family contains a vector $v$, and $2 \cdot v = 0$ is a nontrivial relation. The $\mathbb{Z}$-module $\mathbb{Q}$ has no basis either: two nonzero rationals $p/q$ and $r/s$ satisfy $(qr) \cdot \frac{p}{q} - (sp) \cdot \frac{r}{s} = 0$, so a basis has at most one vector, and $\mathbb{Z} \cdot \frac{p}{q}$ does not contain $\frac{p}{2q}$.
 
 ### The library around it
@@ -174,6 +182,7 @@ The type `ι →₀ R` of finitely supported functions plays the part of the col
 6. (B) Let $f : M \to N$ be linear and $(v_i)$ a family in $M$. Show that if $(f(v_i))$ is independent, then $(v_i)$ is independent. Show that the converse holds when $f$ is injective.
 7. (B) Show that $(a, b), (c, d)$ is a basis of $\mathbb{Z}^2$ if and only if $a d - b c = \pm 1$. Hint: write $e_1$ and $e_2$ in the family and compare the two matrices.
 8. (C) Show that the $\mathbb{Z}$-module $\mathbb{Z}^{\mathbb{N}}$ of all integer sequences is not spanned by any countable family. Deduce that the family $(e_n)$ of the unit sequences is independent but does not span. Hint: a countable family has a countable span, and $\mathbb{Z}^{\mathbb{N}}$ is uncountable.
+9. (A) Find the coordinate isomorphism $\mathbb{Q}^2 \to \mathbb{Q}^2$ of the basis $(1, 1), (1, -1)$, and compute the coordinates of $(3, 5)$.
 
 ### Notes and history
 

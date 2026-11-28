@@ -5,8 +5,8 @@ modules:
   - Mathlib.LinearAlgebra.Matrix.ToLin
   - Mathlib.LinearAlgebra.Matrix.Basis
 explains:
-  E3: [LinearMap.toMatrix, Matrix.toLin]
-  E2: [LinearMap.toMatrix_comp, LinearMap.toMatrix', Matrix.toLin', Matrix.mulVecLin, LinearMap.toMatrix_mulVec_repr, Module.Basis.toMatrix, Module.Basis.toMatrix_mul_toMatrix, basis_toMatrix_mul_linearMap_toMatrix_mul_basis_toMatrix]
+  E3: [LinearMap.toMatrix, Matrix.toLin, basis_toMatrix_mul_linearMap_toMatrix_mul_basis_toMatrix]
+  E2: [LinearMap.toMatrix_comp, LinearMap.toMatrix', Matrix.toLin', Matrix.mulVecLin, LinearMap.toMatrix_mulVec_repr, Module.Basis.toMatrix, Module.Basis.toMatrix_mul_toMatrix]
   E1: auto
 families: []
 requires: [V07.C02]
@@ -181,6 +181,10 @@ The traces agree: $2 + 2 = 3 + 1$.
 $$[f] = \begin{pmatrix} 1 & 0 & 0 \\ 1 & 1 & 1 \end{pmatrix}.$$
 In the basis $1, x, x^2 - x$ the last column becomes $f(x^2 - x) = (0, 0)$, which shows a vector of the kernel.
 
+**Example (A change of basis for a map $\mathbb{R}^2 \to \mathbb{R}$).** Let $f(x, y) = x + y$. In $\mathbb{R}^2$ take the standard basis $b$ and the basis $b'_1 = (1, 1)$, $b'_2 = (1, -1)$. In $\mathbb{R}$ take the basis $c = (1)$ and the basis $c' = (2)$. Then $f(b'_1) = 2 = 1 \cdot 2$ and $f(b'_2) = 0$, so $[f]_{c',b'} = \begin{pmatrix} 1 & 0 \end{pmatrix}$. The change of basis matrices are $P_{c,c'} = \begin{pmatrix} 2 \end{pmatrix}$ and, from $e_1 = \frac{1}{2} b'_1 + \frac{1}{2} b'_2$ and $e_2 = \frac{1}{2} b'_1 - \frac{1}{2} b'_2$,
+$$P_{b',b} = \begin{pmatrix} \frac{1}{2} & \frac{1}{2} \\ \frac{1}{2} & -\frac{1}{2} \end{pmatrix}.$$
+The theorem gives $[f]_{c,b} = \begin{pmatrix} 2 \end{pmatrix} \begin{pmatrix} 1 & 0 \end{pmatrix} P_{b',b} = \begin{pmatrix} 2 & 0 \end{pmatrix} P_{b',b} = \begin{pmatrix} 1 & 1 \end{pmatrix}$, and this is the matrix of $f$ read off from $f(e_1) = 1$ and $f(e_2) = 1$. The matrices on the two sides of $[f]_{c',b'}$ have the sizes $1 \times 1$ and $2 \times 2$, so the theorem works for maps between spaces of different dimensions.
+
 **Counterexample (Similar or not).** The matrices $I$ and $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ have the same trace $2$, but they are not similar: $P^{-1} I P = I$ for each invertible $P$, so the class of $I$ contains only $I$. Equal traces do not imply similarity.
 
 ### The library around it
@@ -199,6 +203,7 @@ In a proof about a concrete map on `Fin n → R`, the standard versions with a p
 6. (B) Show that the matrices $\begin{pmatrix} 1 & 1 \\ 0 & 2 \end{pmatrix}$ and $\begin{pmatrix} 1 & 0 \\ 0 & 2 \end{pmatrix}$ are similar over $\mathbb{Q}$. Hint: find a basis of eigenvectors of the first one.
 7. (B) Let $f$ have the matrix $A$ in a basis $b$. Find the matrix of $f$ in the basis $b$ read in the reverse order $b_n, \dots, b_1$.
 8. (C) Show that each $n \times n$ matrix $A$ over a field with $\operatorname{tr} A = 0$ is similar to a matrix with only $0$ on the diagonal. Hint: if $A$ is not a scalar matrix, find $v$ with $v$ and $A v$ independent, and use a basis that starts with $v, A v$; then argue by induction.
+9. (A) Let $f : \mathbb{R}^2 \to \mathbb{R}^2$ have the matrix $\begin{pmatrix} 1 & 2 \\ 0 & 3 \end{pmatrix}$ in the standard basis. Compute its matrix in the basis $(1, 0), (1, 1)$ with the change of basis theorem, and check the result on the images of the two basis vectors.
 
 ### Notes and history
 

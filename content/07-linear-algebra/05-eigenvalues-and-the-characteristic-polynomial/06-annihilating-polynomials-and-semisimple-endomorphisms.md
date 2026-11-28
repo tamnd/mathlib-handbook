@@ -10,7 +10,7 @@ modules:
   - Mathlib.LinearAlgebra.Eigenspace.Pi
   - Mathlib.LinearAlgebra.Eigenspace.ContinuousLinearMap
 explains:
-  E2: [Polynomial.annIdeal, Polynomial.annIdealGenerator, Polynomial.annIdealGenerator_eq_minpoly, Module.End.IsSemisimple, Module.End.isSemisimple_iff, Module.End.isSemisimple_of_squarefree_aeval_eq_zero, Module.End.IsSemisimple.add_of_commute, Module.End.IsFinitelySemisimple.maxGenEigenspace_eq_eigenspace, LinearMap.finrank_maxGenEigenspace_eq, LinearMap.hasEigenvalue_zero_tfae]
+  E2: [Polynomial.annIdealGenerator, Polynomial.annIdealGenerator_eq_minpoly, Module.End.IsSemisimple, Module.End.isSemisimple_iff, Module.End.isSemisimple_of_squarefree_aeval_eq_zero, Module.End.IsSemisimple.add_of_commute, Module.End.IsFinitelySemisimple.maxGenEigenspace_eq_eigenspace, LinearMap.finrank_maxGenEigenspace_eq, LinearMap.hasEigenvalue_zero_tfae]
   E1: auto
 families: []
 requires: [V04, V05, V06]
@@ -34,7 +34,7 @@ Section 2 defines the minimal polynomial of an endomorphism $f$ as the monic pol
 
 **Definition (`Polynomial.annIdeal`).** For a commutative semiring $R$, an $R$-algebra $A$ and $a \in A$, `Polynomial.annIdeal R a` is the ideal of the polynomials $p \in R[X]$ with $p(a) = 0$.
 
-It is the kernel of the evaluation map `Polynomial.aeval a`, and `Polynomial.mem_annIdeal_iff_aeval_eq_zero` states the membership. Over a field $K$ the ring $K[X]$ is a principal ideal domain, so the ideal has a generator.
+It is the kernel of the evaluation map `Polynomial.aeval a`, and `Polynomial.mem_annIdeal_iff_aeval_eq_zero` states the membership. Over a field $K$ the ring $K[X]$ is a principal ideal domain, so the ideal has a generator. Section 7 of this chapter treats this ideal in full.
 
 **Definition (`Polynomial.annIdealGenerator`).** For a field $K$ and $a$ in a $K$-algebra, `Polynomial.annIdealGenerator K a` is the monic generator of `Polynomial.annIdeal K a`, or $0$ when the ideal is zero.
 
