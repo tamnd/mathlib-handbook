@@ -4,9 +4,10 @@ kind: theory
 modules:
   - Mathlib.Analysis.PSeries
   - Mathlib.Analysis.SpecificLimits.Normed
+  - Mathlib.Analysis.SpecificLimits.Basic
 explains:
-  E3: [summable_condensed_iff_of_nonneg, Real.summable_nat_rpow_inv, summable_of_ratio_test_tendsto_lt_one, Antitone.tendsto_alternating_series_of_tendsto_zero]
-  E2: [summable_geometric_of_lt_one, tsum_geometric_of_lt_one, hasSum_geometric_of_lt_one, summable_geometric_of_abs_lt_one, tsum_geometric_of_abs_lt_one, summable_geometric_iff_norm_lt_one, Real.summable_one_div_nat_rpow, Real.summable_nat_pow_inv, Real.summable_one_div_nat_pow, Real.not_summable_natCast_inv, Real.not_summable_one_div_natCast, Real.tendsto_sum_range_one_div_nat_succ_atTop, Finset.sum_condensed_le, Finset.le_sum_condensed, summable_of_ratio_norm_eventually_le, not_summable_of_ratio_test_tendsto_gt_one, Real.summable_pow_div_factorial, Antitone.cauchySeq_alternating_series_of_tendsto_zero, alternating_series_error_bound]
+  E3: [summable_condensed_iff_of_nonneg, Real.summable_nat_rpow_inv, summable_of_ratio_test_tendsto_lt_one, Antitone.tendsto_alternating_series_of_tendsto_zero, tsum_geometric_of_norm_lt_one, NNReal.hasSum_geometric, Real.summable_one_div_nat_rpow, Real.tendsto_sum_range_one_div_nat_succ_atTop]
+  E2: [summable_geometric_of_lt_one, tsum_geometric_of_lt_one, hasSum_geometric_of_lt_one, summable_geometric_of_abs_lt_one, tsum_geometric_of_abs_lt_one, summable_geometric_iff_norm_lt_one, Real.summable_nat_pow_inv, Real.summable_one_div_nat_pow, Real.not_summable_natCast_inv, Real.not_summable_one_div_natCast, Finset.sum_condensed_le, Finset.le_sum_condensed, summable_of_ratio_norm_eventually_le, not_summable_of_ratio_test_tendsto_gt_one, Real.summable_pow_div_factorial, Antitone.cauchySeq_alternating_series_of_tendsto_zero, alternating_series_error_bound]
   E1: auto
 families: []
 requires: [V02, V13]
@@ -60,6 +61,34 @@ The case $0 \le r < 1$, with the sum `tsum_geometric_of_lt_one` and the form `ha
 <?decl summable_geometric_of_lt_one?>
 :::
 
+**Theorem (Geometric series in a normed field).** Let $K$ be a normed field, such as $\mathbb{R}$ or $\mathbb{C}$, and let $\xi \in K$ with $\|\xi\| < 1$. Then $\sum_{n \ge 0} \xi^n$ has the unconditional sum $(1 - \xi)^{-1}$, and in particular $\sum_{n=0}^{\infty} \xi^n = (1 - \xi)^{-1}$. The unconditional sum is defined as above, with the norm in place of the absolute value.
+
+*Proof.* The norm of $K$ is multiplicative, so $\|1\| = 1$ and $\|\xi^n\| = \|\xi\|^n$. Since $\|\xi\| < 1 = \|1\|$, $\xi \ne 1$, and $1 - \xi$ has an inverse. Put $s = (1 - \xi)^{-1}$ and $S_N = \sum_{n=0}^{N-1} \xi^n$. The identity $(1 - \xi) S_N = 1 - \xi^N$ gives $S_N - s = -(1 - \xi)^{-1} \xi^N$, so $\|S_N - s\| \le \|(1 - \xi)^{-1}\| \, \|\xi\|^N$. Now let $F$ be a finite set of indices with $F \supseteq \{0, \ldots, N - 1\}$. Then
+$$\Big\| \sum_{n \in F} \xi^n - s \Big\| \le \|S_N - s\| + \sum_{n \in F,\, n \ge N} \|\xi\|^n \le \|(1 - \xi)^{-1}\| \, \|\xi\|^N + \frac{\|\xi\|^N}{1 - \|\xi\|},$$
+by the triangle inequality and the real geometric series. The right side tends to $0$ as $N \to \infty$, because $\|\xi\|^N \to 0$ by Section 1. So for each $\varepsilon > 0$ some $N$ makes the right side less than $\varepsilon$, and $F_0 = \{0, \ldots, N - 1\}$ is a finite set as in the definition. $\square$
+
+The proof does not use the completeness of $K$. The estimate over finite sets replaces it.
+
+::: mathlib
+`tsum_geometric_of_norm_lt_one` · `Mathlib.Analysis.SpecificLimits.Normed`
+
+The statement `∑' n, ξ ^ n = (1 - ξ)⁻¹` for `‖ξ‖ < 1` in a `NormedDivisionRing`, so the field need not be commutative. The form with `HasSum` is `hasSum_geometric_of_norm_lt_one`. In a normed ring, `summable_geometric_of_norm_lt_one` gives `Summable` under the class `HasSummableGeomSeries`.
+
+<?decl tsum_geometric_of_norm_lt_one?>
+:::
+
+**Theorem (Geometric series of nonnegative reals).** Let $0 \le r < 1$. In the space $[0, \infty)$ with the topology of $\mathbb{R}$, the family $(r^n)_{n \ge 0}$ has the unconditional sum $(1 - r)^{-1}$.
+
+*Proof.* The real case of the theorem above gives the unconditional sum $(1 - r)^{-1}$ in $\mathbb{R}$. Each finite sum $\sum_{n \in F} r^n$ is the same number in $[0, \infty)$ and in $\mathbb{R}$, and $(1 - r)^{-1} > 0$ is in $[0, \infty)$. The distance in $[0, \infty)$ is the distance of $\mathbb{R}$. So the condition of the definition holds in $[0, \infty)$ with the same sets $F_0$. $\square$
+
+::: mathlib
+`NNReal.hasSum_geometric` · `Mathlib.Analysis.SpecificLimits.Basic`
+
+The statement `HasSum (fun n ↦ r ^ n) (1 - r)⁻¹` for `r : NNReal` with `r < 1`. The subtraction `1 - r` is the truncated subtraction of `NNReal`, and it agrees with the real one because `r ≤ 1`. Mathlib proves it with `NNReal.hasSum_coe`, the passage to `ℝ` of the proof above. The forms `NNReal.summable_geometric` and `NNReal.tsum_geometric` follow.
+
+<?decl NNReal.hasSum_geometric?>
+:::
+
 **Theorem (Comparison test).** A series of nonnegative terms converges if and only if its partial sums are bounded. If $0 \le a_n \le b_n$ and $\sum b_n$ converges, then $\sum a_n$ converges and $\sum a_n \le \sum b_n$.
 
 *Proof.* If $a_n \ge 0$, then $S_{N+1} = S_N + a_N \ge S_N$, so $(S_N)$ is increasing, and the monotone convergence theorem of Section 2 gives the first claim. For the second, $\sum_{n<N} a_n \le \sum_{n<N} b_n \le \sum_{n=0}^{\infty} b_n$, so the partial sums of $\sum a_n$ are bounded. Limits keep $\le$. $\square$
@@ -103,6 +132,32 @@ a geometric series. It converges if and only if $2^{1-p} < 1$, that is $p > 1$. 
 The statement `Summable (fun n : ℕ => ((n : ℝ) ^ p)⁻¹) ↔ 1 < p`, with the real power of Chapter 5. The forms with `1 / n ^ p` and natural exponents are `Real.summable_one_div_nat_rpow`, `Real.summable_nat_pow_inv` and `Real.summable_one_div_nat_pow`. The harmonic series is `Real.not_summable_natCast_inv` and `Real.not_summable_one_div_natCast`, and `Real.tendsto_sum_range_one_div_nat_succ_atTop` says that its partial sums tend to infinity.
 
 <?decl Real.summable_nat_rpow_inv?>
+:::
+
+**Theorem ($p$-series with a value at $0$).** Let $p \in \mathbb{R}$, and define $a_n = 1/n^p$ for $n \ge 1$, with any real value $a_0$. Then $(a_n)_{n \ge 0}$ has an unconditional sum if and only if $p > 1$.
+
+*Proof.* The terms $a_n$ with $n \ge 1$ are positive. A change of the one term $a_0$ changes each finite sum over a set that contains $0$ by the same amount, so it does not change the existence of an unconditional sum. By the theorem on unconditional and absolute summability, the family has an unconditional sum if and only if $\sum_{n \ge 1} |a_n| = \sum_{n \ge 1} 1/n^p$ converges. By the $p$-series theorem, this holds if and only if $p > 1$. $\square$
+
+::: mathlib
+`Real.summable_one_div_nat_rpow` · `Mathlib.Analysis.PSeries`
+
+The statement `(Summable fun n : ℕ ↦ 1 / (n : ℝ) ^ p) ↔ 1 < p`. At `n = 0` the term is a junk value: `(0 : ℝ) ^ p = 0` for `p ≠ 0` (`Real.zero_rpow`), so the term is `1 / 0 = 0`, and for `p = 0` it is `1`. The proof above shows why this value plays no part. Mathlib proves the theorem by `simp` from `Real.summable_nat_rpow_inv`, since `1 / x = x⁻¹`.
+
+<?decl Real.summable_one_div_nat_rpow?>
+:::
+
+**Theorem (Divergence of the harmonic series).** The partial sums $H_n = \sum_{i=0}^{n-1} \frac{1}{i + 1}$ tend to $+\infty$: for each $M$ there is $N$ with $H_n > M$ for all $n \ge N$.
+
+*Proof.* The terms are positive, so $(H_n)$ is increasing. For $n \ge 1$,
+$$H_{2n} - H_n = \sum_{k=n+1}^{2n} \frac{1}{k} \ge n \cdot \frac{1}{2n} = \frac{1}{2},$$
+because each of the $n$ terms is at least $\frac{1}{2n}$. Induction on $m$ gives $H_{2^m} \ge 1 + \frac{m}{2}$: the case $m = 0$ is $H_1 = 1$, and $H_{2^{m+1}} \ge H_{2^m} + \frac12$. Let $M$ be real, and choose an integer $m$ with $1 + \frac{m}{2} > M$. For $n \ge 2^m$, $H_n \ge H_{2^m} > M$. $\square$
+
+::: mathlib
+`Real.tendsto_sum_range_one_div_nat_succ_atTop` · `Mathlib.Analysis.PSeries`
+
+The statement `Tendsto (fun n ↦ ∑ i ∈ Finset.range n, 1 / (i + 1 : ℝ)) atTop atTop`. Mathlib deduces it from `Real.not_summable_natCast_inv` with `not_summable_iff_tendsto_nat_atTop_of_nonneg`: a series of nonnegative terms with no sum has partial sums that tend to $+\infty$.
+
+<?decl Real.tendsto_sum_range_one_div_nat_succ_atTop?>
 :::
 
 **Theorem (Ratio test).** Let $a_n \ne 0$ for large $n$, and $|a_{n+1}| / |a_n| \to \rho$. If $\rho < 1$, then $\sum |a_n|$ converges. If $\rho > 1$, then $\sum a_n$ diverges.
@@ -159,6 +214,14 @@ The Leibniz test as `∃ l, Tendsto (fun n => ∑ i ∈ range n, (-1) ^ i * f i)
 
 **Example (The alternating harmonic series).** Let $b_n = \frac{1}{n+1}$. By the Leibniz test $1 - \frac12 + \frac13 - \cdots$ converges to some $L$. The partial sums are $1, \frac12, \frac56, \frac{7}{12}, \frac{47}{60}$, and $|S_4 - L| \le \frac15$ with $S_4 = \frac{7}{12}$ gives $0.383 \le L \le 0.784$. Chapter 5 shows $L = \log 2 \approx 0.6931$. The convergence is conditional. In Mathlib, `Summable (fun n : ℕ => (-1 : ℝ) ^ n / (n + 1))` is false, and its `tsum` is the junk value `0`. A rearrangement with two positive terms after each negative one converges to $\frac32 \log 2$; Riemann proved that a conditionally convergent series can be rearranged to any sum.
 
+**Example (A complex geometric series).** Let $\xi = i/2$ in $\mathbb{C}$. Then $|\xi| = \frac12 < 1$, and the theorem for normed fields gives
+$$\sum_{n=0}^{\infty} \left(\frac{i}{2}\right)^n = \frac{1}{1 - i/2} = \frac{1 + i/2}{1 + 1/4} = \frac45 + \frac25 i.$$
+The terms are $1, \frac{i}{2}, -\frac14, -\frac{i}{8}, \frac{1}{16}, \ldots$. The real parts give $1 - \frac14 + \frac{1}{16} - \cdots = \frac{1}{1 + 1/4} = \frac45$, and the imaginary parts give $\frac12 - \frac18 + \cdots = \frac{1/2}{1 + 1/4} = \frac25$. The two computations agree.
+
+**Example (A geometric series in `NNReal`).** For $r = \frac12$, the theorem for nonnegative reals gives $\sum_{n \ge 0} 2^{-n} = (1 - \frac12)^{-1} = 2$ in $[0, \infty)$. In Mathlib this is `NNReal.tsum_geometric` with `r = 1 / 2`, and the real form is `tsum_geometric_two`. The partial sums $1, 1.5, 1.75, 1.875$ differ from $2$ by $2^{1-N}$.
+
+**Example (The harmonic numbers).** The bound $H_{2^m} \ge 1 + \frac{m}{2}$ gives $H_{16} \ge 3$. The exact values are $H_{10} \approx 2.9290$ and $H_{11} \approx 3.0199$, so $N = 11$ is the first index with $H_N > 3$. The bound is weak: it asks for $2^{19}$ terms to pass $10$, and $12367$ terms suffice.
+
 ### The library around it
 
 `Mathlib.Analysis.SpecificLimits.Basic` gives the geometric series, `Mathlib.Analysis.SpecificLimits.Normed` the ratio and alternating tests, and `Mathlib.Analysis.PSeries` the condensation test and the $p$-series. To pass between the two definitions: `HasSum.tendsto_sum_nat` gives the partial sums from `HasSum`; `hasSum_iff_tendsto_nat_of_nonneg` gives `HasSum` from the partial sums for nonnegative terms; `summable_nat_add_iff` drops finitely many terms. For a conditionally convergent series, use `Tendsto` of the partial sums or `HasSum f a (SummationFilter.conditional ℕ)`.
@@ -178,6 +241,8 @@ Common errors of a learner:
 5. (B) Give a convergent series $\sum a_n$ with $\sum a_n^2$ divergent. Hint: an alternating series.
 6. (B) How many terms of $\sum_{n \ge 0} \frac{(-1)^n}{2n + 1} = \frac{\pi}{4}$ give an error less than $10^{-3}$ by the Leibniz bound?
 7. (C) Prove the root test: if $\limsup |a_n|^{1/n} < 1$, then $\sum |a_n|$ converges. Give a series where it applies and the ratio test does not. Hint: $a_n = 2^{-n}$ for $n$ even and $3^{-n}$ for $n$ odd.
+8. (A) Compute $\sum_{n=0}^{\infty} \left(\frac{1 + i}{2}\right)^n$ in $\mathbb{C}$, and check that $\left|\frac{1+i}{2}\right| < 1$.
+9. (B) Show that $H_{2^m} \le 1 + m$ for each $m \ge 0$, and deduce that $H_n \to \infty$ more slowly than any positive power $n^{\delta}$ with $\delta > 0$ tends to infinity, in the sense that $H_n / n^{\delta} \to 0$.
 
 ### Notes and history
 

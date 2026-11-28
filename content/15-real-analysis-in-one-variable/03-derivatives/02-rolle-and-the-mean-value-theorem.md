@@ -8,8 +8,8 @@ modules:
   - Mathlib.Analysis.Calculus.MeanValue
   - Mathlib.Analysis.Calculus.Darboux
 explains:
-  E3: [IsLocalMax.hasDerivAt_eq_zero, exists_hasDerivAt_eq_zero, exists_hasDerivAt_eq_slope, exists_ratio_hasDerivAt_eq_ratio_slope]
-  E2: [exists_deriv_eq_zero, monotoneOn_of_deriv_nonneg, strictMonoOn_of_deriv_pos, is_const_of_deriv_eq_zero, Convex.norm_image_sub_le_of_norm_deriv_le, exists_hasDerivWithinAt_eq_of_gt_of_lt]
+  E3: [IsLocalMax.hasDerivAt_eq_zero, exists_hasDerivAt_eq_zero, exists_hasDerivAt_eq_slope, exists_ratio_hasDerivAt_eq_ratio_slope, IsLocalExtr.deriv_eq_zero, IsLocalExtr.fderiv_eq_zero, IsLocalMin.fderiv_eq_zero, exists_deriv_eq_zero, exists_deriv_eq_slope, exists_ratio_deriv_eq_ratio_slope]
+  E2: [monotoneOn_of_deriv_nonneg, strictMonoOn_of_deriv_pos, is_const_of_deriv_eq_zero, Convex.norm_image_sub_le_of_norm_deriv_le]
   E1: auto
 families: []
 requires: [V02, V13, V15.C01, V15.C02]
@@ -41,6 +41,11 @@ A local extremum is an interior notion. A maximum of $f$ on $[a, b]$ at the end 
 <?decl IsLocalMax?>
 :::
 
+**Definition (Fréchet derivative of a real function).** Let $E$ be a real normed space, $f : E \to \mathbb{R}$ and $a \in E$. A continuous linear map $L : E \to \mathbb{R}$ is the *Fréchet derivative* of $f$ at $a$ if
+$$f(a + h) = f(a) + L(h) + r(h), \qquad \frac{|r(h)|}{\|h\|} \to 0 \text{ as } h \to 0.$$
+
+This is the linear approximation form of Section 1 with a vector $h$ in place of the number $x - a$. For $E = \mathbb{R}$ the map $L$ is $h \mapsto f'(a) h$. For $E = \mathbb{R}^2$ and $f(x, y) = x^2 + y^2$ at $a = (1, 0)$, the map $L(h_1, h_2) = 2h_1$ works: $f(1 + h_1, h_2) = 1 + 2h_1 + (h_1^2 + h_2^2)$, and the rest is $\|h\|^2$. Volume 17 develops this derivative. In Mathlib, `fderiv ℝ f a` is $L$ when it exists and the junk value $0$ otherwise (`fderiv_zero_of_not_differentiableAt`), as `deriv` is in Section 1.
+
 **Definition (Monotone function).** A function $f$ on an interval $I$ is *increasing* if $x \le y$ implies $f(x) \le f(y)$, and *strictly increasing* if $x < y$ implies $f(x) < f(y)$. In Mathlib these are `MonotoneOn f I` and `StrictMonoOn f I` (Volume 4).
 
 ### Theorems and proofs
@@ -59,6 +64,42 @@ The converse fails: $x^3$ has derivative $0$ at $0$ and no local extremum there.
 <?decl IsLocalMax.hasDerivAt_eq_zero?>
 :::
 
+**Theorem (Fermat for the derivative function).** If $f : \mathbb{R} \to \mathbb{R}$ has a local extremum at $a$, then $\operatorname{deriv} f\, a = 0$. No differentiability is assumed.
+
+*Proof.* If $f$ is differentiable at $a$, then $\operatorname{deriv} f\, a = f'(a) = 0$ by Fermat's theorem. If $f$ is not differentiable at $a$, then $\operatorname{deriv} f\, a = 0$ by the junk value of Section 1. $\square$
+
+::: mathlib
+`IsLocalExtr.deriv_eq_zero` · `Mathlib.Analysis.Calculus.LocalExtr.Basic`
+
+The statement `IsLocalExtr f a → deriv f a = 0`, with the forms `IsLocalMax.deriv_eq_zero` and `IsLocalMin.deriv_eq_zero`. The case split of the proof is the case split of the Mathlib proof.
+
+<?decl IsLocalExtr.deriv_eq_zero?>
+:::
+
+**Theorem (Fermat in a normed space).** Let $E$ be a real normed space, and let $f : E \to \mathbb{R}$ have a local minimum or a local maximum at $a$. If $f$ has the Fréchet derivative $L$ at $a$, then $L = 0$. So in every case $\operatorname{fderiv} f\, a = 0$.
+
+*Proof.* Let $a$ be a local minimum; for a maximum apply the argument to $-f$. Fix $v \in E$ with $v \ne 0$, and put $\varphi(t) = f(a + tv)$ for real $t$. For small $|t|$, $a + tv$ is near $a$, so $\varphi(t) \ge \varphi(0)$, and $\varphi$ has a local minimum at $0$. With $h = tv$ and $\|h\| = |t|\,\|v\|$,
+$$\frac{\varphi(t) - \varphi(0)}{t} = L(v) + \frac{r(tv)}{t}, \qquad \left| \frac{r(tv)}{t} \right| = \frac{|r(tv)|}{\|tv\|}\, \|v\| \to 0.$$
+So $\varphi'(0) = L(v)$, and Fermat's theorem gives $L(v) = 0$. Also $L(0) = 0$ by linearity. So $L = 0$. If $f$ has no Fréchet derivative at $a$, then $\operatorname{fderiv} f\, a$ is the junk value $0$. $\square$
+
+The proof reduces the vector case to lines through $a$. It also shows that each directional derivative vanishes at an extremum.
+
+::: mathlib
+`IsLocalMin.fderiv_eq_zero` · `Mathlib.Analysis.Calculus.LocalExtr.Basic`
+
+The statement `IsLocalMin f a → fderiv ℝ f a = 0` for `f : E → ℝ` on a real normed space `E`, with no differentiability hypothesis because of the junk value. The form with a given derivative is `IsLocalMin.hasFDerivAt_eq_zero`. Mathlib proves it with tangent cones, which also give a version for extrema within a set.
+
+<?decl IsLocalMin.fderiv_eq_zero?>
+:::
+
+::: mathlib
+`IsLocalExtr.fderiv_eq_zero` · `Mathlib.Analysis.Calculus.LocalExtr.Basic`
+
+The same for a local extremum, `IsLocalExtr f a → fderiv ℝ f a = 0`. It splits into `IsLocalMin.fderiv_eq_zero` and `IsLocalMax.fderiv_eq_zero`.
+
+<?decl IsLocalExtr.fderiv_eq_zero?>
+:::
+
 **Theorem (Rolle).** Let $a < b$, $f$ continuous on $[a, b]$, differentiable on $(a, b)$, and $f(a) = f(b)$. Then $f'(c) = 0$ for some $c \in (a, b)$.
 
 *Proof.* By the extreme value theorem there are $p, q \in [a, b]$ with $f(p) \le f(x) \le f(q)$ on $[a, b]$. If $p$ and $q$ are both end points, then $f(p) = f(q) = f(a)$, so $f$ is constant and $f' = 0$ on $(a, b)$. Otherwise one of them, $c$, lies in $(a, b)$. Since $(a, b)$ is a neighbourhood of $c$, $c$ is a local extremum, and Fermat's theorem gives $f'(c) = 0$. $\square$
@@ -70,6 +111,12 @@ From `a < b`, `ContinuousOn f (Icc a b)`, `f a = f b` and `∀ x ∈ Ioo a b, Ha
 
 <?decl exists_hasDerivAt_eq_zero?>
 :::
+
+**Theorem (Rolle for the derivative function).** Let $a < b$, $f$ continuous on $[a, b]$, and $f(a) = f(b)$. Then $\operatorname{deriv} f\, c = 0$ for some $c \in (a, b)$. No differentiability is assumed.
+
+*Proof.* By the extreme value theorem there are $p, q \in [a, b]$ with $f(p) \le f(x) \le f(q)$ for $x \in [a, b]$. If $p$ or $q$ lies in $(a, b)$, call it $c$. If both are end points, then $f(p) = f(q) = f(a)$, so $f$ is constant on $[a, b]$; put $c = \frac{a + b}{2}$. In each case $f(c)$ is the maximum or the minimum of $f$ on $[a, b]$, and $(a, b)$ is a neighbourhood of $c$, so $c$ is a local extremum. Fermat for the derivative function gives $\operatorname{deriv} f\, c = 0$. $\square$
+
+The point $c$ is a critical point only when $f$ is differentiable at $c$, as the box below says.
 
 ::: mathlib
 `exists_deriv_eq_zero` · `Mathlib.Analysis.Calculus.LocalExtr.Rolle`
@@ -105,6 +152,29 @@ With $g(x) = x$ this is the theorem of Lagrange. Applying Lagrange to $f$ and $g
 The cross multiplied form `(g b - g a) * f' c = (f b - f a) * g' c`, which needs no hypothesis on `g'`.
 
 <?decl exists_ratio_hasDerivAt_eq_ratio_slope?>
+:::
+
+**Theorem (The mean value theorems for the derivative function).** Let $a < b$, and let $f$ and $g$ be continuous on $[a, b]$ and differentiable on $(a, b)$. Then there are $c, c' \in (a, b)$ with
+$$\operatorname{deriv} f\, c = \frac{f(b) - f(a)}{b - a}, \qquad \big(g(b) - g(a)\big)\operatorname{deriv} f\, c' = \big(f(b) - f(a)\big)\operatorname{deriv} g\, c'.$$
+
+*Proof.* Each point $x \in (a, b)$ has a neighbourhood inside the open interval $(a, b)$, so $f$ and $g$ are differentiable at $x$, with the derivatives $\operatorname{deriv} f\, x$ and $\operatorname{deriv} g\, x$. The theorem of Lagrange with $f' = \operatorname{deriv} f$ gives $c$, and the theorem of Cauchy with $f' = \operatorname{deriv} f$ and $g' = \operatorname{deriv} g$ gives $c'$. $\square$
+
+Here the differentiability is necessary, in contrast with Rolle. The second counterexample below shows why.
+
+::: mathlib
+`exists_deriv_eq_slope` · `Mathlib.Analysis.Calculus.Deriv.MeanValue`
+
+The statement `∃ c ∈ Ioo a b, deriv f c = (f b - f a) / (b - a)` under `a < b`, `ContinuousOn f (Icc a b)` and `DifferentiableOn ℝ f (Ioo a b)`. The function `f` is an explicit argument. The step from `DifferentiableOn` on the open interval to `DifferentiableAt` is `DifferentiableOn.differentiableAt`.
+
+<?decl exists_deriv_eq_slope?>
+:::
+
+::: mathlib
+`exists_ratio_deriv_eq_ratio_slope` · `Mathlib.Analysis.Calculus.Deriv.MeanValue`
+
+The Cauchy form `∃ c ∈ Ioo a b, (g b - g a) * deriv f c = (f b - f a) * deriv g c`, with continuity on `Icc a b` and differentiability on `Ioo a b` for both functions. As in the `HasDerivAt` form, the cross multiplied equation needs no hypothesis on `deriv g`.
+
+<?decl exists_ratio_deriv_eq_ratio_slope?>
 :::
 
 **Theorem (Monotonicity from the derivative).** Let $f$ be continuous on an interval $I$ and differentiable at each interior point $x$ of $I$.
@@ -156,13 +226,7 @@ Part 4 on a convex set, for values in any normed space: if `‖deriv f x‖ ≤ 
 
 So a function with a jump, such as the sign function, is not a derivative on an interval, while the discontinuous derivative of $x^2 \sin(1/x)$ still has the intermediate value property.
 
-::: mathlib
-`exists_hasDerivWithinAt_eq_of_gt_of_lt` · `Mathlib.Analysis.Calculus.Darboux`
-
-The theorem with derivatives within `Icc a b`: if `f' a < m < f' b`, then `m ∈ f' '' Ioo a b`. The set form `Convex.image_deriv` says that `deriv f '' s` is convex.
-
-<?decl exists_hasDerivWithinAt_eq_of_gt_of_lt?>
-:::
+Section 6 of this chapter proves the Mathlib forms of this theorem in full: `exists_hasDerivWithinAt_eq_of_gt_of_lt`, its three companions, and the statements `Convex.image_deriv` and `Set.OrdConnected.image_deriv` on the image of a derivative.
 
 ### Examples
 
@@ -175,6 +239,12 @@ The theorem with derivatives within `Icc a b`: if `f' a < m < f' b`, then `m ∈
 **Counterexample (Rolle without differentiability).** The function $|x|$ on $[-1, 1]$ is continuous with equal values at $\pm 1$, but its derivative is $\pm 1$ where it exists. So no $c$ has $f'(c) = 0$. The lemma `exists_deriv_eq_zero` still gives $c = 0$, the junk value.
 
 **Counterexample (Rolle without continuity at an end point).** Let $f(x) = x$ on $[0, 1)$ and $f(1) = 0$. Then $f(0) = f(1)$ and $f' = 1$ on $(0, 1)$. The proof fails at the extreme value theorem: $f$ has no maximum on $[0, 1]$.
+
+**Example (Fermat in the plane).** Let $f(x, y) = x^2 + 2y^2$ on $\mathbb{R}^2$. It has a minimum at $0$, and indeed $f(h) = 0 + 0 + (h_1^2 + 2h_2^2)$ with $|r(h)| \le 2\|h\|^2$, so the Fréchet derivative at $0$ is $0$. The function $g(x, y) = x^2 - y^2$ also has the Fréchet derivative $0$ at $0$, and it has no extremum there: $g(t, 0) > 0 > g(0, t)$ for $t \ne 0$. So the converse of Fermat fails in the plane too.
+
+**Example (The mean value theorems for $\operatorname{deriv}$).** For $f(x) = x^2$ on $[1, 3]$ the slope is $\frac{9 - 1}{2} = 4$, and $\operatorname{deriv} f\, c = 2c = 4$ gives $c = 2$. For $f(x) = x^3$ and $g(x) = x^2$ on $[0, 1]$, the Cauchy form asks for $1 \cdot 3c^2 = 1 \cdot 2c$, so $c = \frac23$.
+
+**Counterexample (The mean value theorem without differentiability).** Let $f(x) = |x|$ on $[-1, 2]$. The slope is $\frac{2 - 1}{3} = \frac13$. The values of $\operatorname{deriv} f$ are $-1$ on $(-1, 0)$, $1$ on $(0, 2)$, and the junk value $0$ at $0$. None is $\frac13$. So `exists_deriv_eq_slope` needs its differentiability hypothesis, while the `deriv` form of Rolle does not.
 
 ### The library around it
 
@@ -196,6 +266,8 @@ Common errors of a learner:
 5. (B) Let $f$ be continuous on $[a, b]$, differentiable on $(a, b)$, and $f'(x) \to L$ as $x \to a^+$. Show that the right derivative of $f$ at $a$ is $L$. Hint: the mean value theorem on $[a, x]$.
 6. (C) Let $\gamma(t) = (\cos t, \sin t)$ on $[0, 2\pi]$. Show that no $c$ has $2\pi\gamma'(c) = \gamma(2\pi) - \gamma(0)$. Hint: $|\gamma'(c)| = 1$.
 7. (C) Let $f$ be differentiable on an interval with $f'$ increasing. Show that $f$ is convex. Hint: compare the slopes on $[x, z]$ and $[z, y]$ by the mean value theorem.
+8. (B) Let $f(x, y) = x^4 + y^4 - 4xy$ on $\mathbb{R}^2$. Use Fermat in a normed space to find the candidates for local extrema. Hint: the directional derivatives along $(1, 0)$ and $(0, 1)$ vanish.
+
 
 ### Notes and history
 

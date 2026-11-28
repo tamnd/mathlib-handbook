@@ -11,7 +11,7 @@ modules:
   - Mathlib.Analysis.SpecialFunctions.PolarCoord
   - Mathlib.Analysis.SpecialFunctions.MulExpNegMulSqIntegral
 explains:
-  E2: [intervalIntegral.integrableOn_Ioo_rpow_iff, intervalIntegrable_inv_iff, not_integrableOn_Ioi_inv, MeasureTheory.lintegral_rpow_eq_lintegral_meas_le_mul, Frullani.integral_comp_mul_inv_smul, Frullani.integral_Ioi_eq, det_fderivPolarCoordSymm, integral_comp_polarCoord_symm]
+  E2: [intervalIntegral.integrableOn_Ioo_rpow_iff, intervalIntegrable_inv_iff, not_integrableOn_Ioi_inv, MeasureTheory.lintegral_rpow_eq_lintegral_meas_le_mul, Frullani.integral_comp_mul_inv_smul, Frullani.integral_Ioi_eq, det_fderivPolarCoordSymm]
   E1: auto
 families: []
 requires: [V13, V15.C02, V15.C03, V15.C05, V15.C06, V18]
@@ -91,7 +91,7 @@ The forward map sends $q$ to $(\sqrt{q_1^2 + q_2^2}, \arg q)$ (`polarCoord_apply
 
 This is `det_fderivPolarCoordSymm`, for the derivative `fderivPolarCoordSymm` of `hasFDerivAt_polarCoord_symm`. The removed half-line has measure $0$ (`polarCoord_source_ae_eq_univ`), so the change of variables formula of Volume 18 gives `integral_comp_polarCoord_symm`:
 $$\int_{\mathbb{R}^2} f(p)\, dp = \int_{(0,\infty) \times (-\pi, \pi)} r\, f(r\cos\theta, r\sin\theta)\, dr\, d\theta.$$
-The version `lintegral_comp_polarCoord_symm` is for functions with values in $[0, \infty]$, and the versions for products, such as `integral_comp_pi_polarCoord_symm`, use polar coordinates in each factor of $(\mathbb{R}^2)^\iota$. The complex version `Complex.polarCoord` sends $z$ to $(|z|, \arg z)$ (`Complex.polarCoord_apply`), with source the slit plane `Complex.slitPlane`, and `Complex.integral_comp_polarCoord_symm` is its change of variables. The computation of the Gaussian integral $\int_{\mathbb{R}} e^{-x^2} dx = \sqrt{\pi}$ uses this formula for $e^{-(x^2 + y^2)}$.
+The version `lintegral_comp_polarCoord_symm` is for functions with values in $[0, \infty]$, and the versions for products, such as `integral_comp_pi_polarCoord_symm`, use polar coordinates in each factor of $(\mathbb{R}^2)^\iota$. The complex version `Complex.polarCoord` sends $z$ to $(|z|, \arg z)$ (`Complex.polarCoord_apply`), with source the slit plane `Complex.slitPlane`, and `Complex.integral_comp_polarCoord_symm` is its change of variables. The computation of the Gaussian integral $\int_{\mathbb{R}} e^{-x^2} dx = \sqrt{\pi}$ uses this formula for $e^{-(x^2 + y^2)}$. Section 7 of this chapter proves `integral_comp_polarCoord_symm` in full and computes the Gaussian integral with it.
 
 #### Integrals of $x e^{-\varepsilon x^2}$
 
