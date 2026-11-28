@@ -9,8 +9,8 @@ modules:
   - Mathlib.Geometry.Euclidean.Sphere.Power
   - Mathlib.Geometry.Euclidean.Sphere.PolePolar
 explains:
-  E3: [EuclideanGeometry.Sphere, EuclideanGeometry.Cospherical, EuclideanGeometry.Sphere.secondInter, EuclideanGeometry.Sphere.orthRadius, EuclideanGeometry.Sphere.IsTangentAt, EuclideanGeometry.Sphere.power, EuclideanGeometry.Sphere.mul_dist_eq_abs_power, EuclideanGeometry.Sphere.dist_sq_eq_mul_dist_of_tangent_and_secant]
-  E2: [EuclideanGeometry.mem_sphere, EuclideanGeometry.Concyclic, EuclideanGeometry.Sphere.inner_vsub_center_midpoint_vsub, EuclideanGeometry.Cospherical.affineIndependent_of_ne, EuclideanGeometry.Sphere.secondInter_dist, EuclideanGeometry.Sphere.secondInter_mem, EuclideanGeometry.Sphere.secondInter_eq_self_iff, EuclideanGeometry.Sphere.mem_orthRadius_iff_inner_left, EuclideanGeometry.Sphere.inter_orthRadius_eq_singleton_of_dist_eq_radius, EuclideanGeometry.Sphere.IsTangentAt.dist_sq_eq_of_mem, EuclideanGeometry.Sphere.IsTangent, EuclideanGeometry.Sphere.tangentsFrom, EuclideanGeometry.Sphere.ncard_tangentsFrom_eq_two_of_radius_lt_dist, EuclideanGeometry.Sphere.tangentsFrom_eq_empty_of_dist_lt_radius, EuclideanGeometry.Sphere.isExtTangent_iff_dist_center, EuclideanGeometry.Sphere.isIntTangent_iff_dist_center, EuclideanGeometry.Sphere.power_eq_zero_iff_mem_sphere, EuclideanGeometry.Sphere.power_pos_iff_radius_lt_dist_center, EuclideanGeometry.mul_dist_eq_mul_dist_of_cospherical_of_angle_eq_pi, EuclideanGeometry.mul_dist_eq_mul_dist_of_cospherical_of_angle_eq_zero, EuclideanGeometry.Sphere.polar, EuclideanGeometry.Sphere.pole, EuclideanGeometry.Sphere.mem_polar_iff_inner]
+  E3: [EuclideanGeometry.Sphere, EuclideanGeometry.Cospherical, EuclideanGeometry.Sphere.secondInter, EuclideanGeometry.Sphere.orthRadius, EuclideanGeometry.Sphere.IsTangentAt, EuclideanGeometry.Sphere.power, EuclideanGeometry.Sphere.mul_dist_eq_abs_power, EuclideanGeometry.Sphere.dist_sq_eq_mul_dist_of_tangent_and_secant, EuclideanGeometry.mul_dist_eq_mul_dist_of_cospherical_of_angle_eq_pi, EuclideanGeometry.mul_dist_eq_mul_dist_of_cospherical_of_angle_eq_zero]
+  E2: [EuclideanGeometry.mem_sphere, EuclideanGeometry.Sphere.inner_vsub_center_midpoint_vsub, EuclideanGeometry.Cospherical.affineIndependent_of_ne, EuclideanGeometry.Sphere.secondInter_dist, EuclideanGeometry.Sphere.secondInter_mem, EuclideanGeometry.Sphere.secondInter_eq_self_iff, EuclideanGeometry.Sphere.mem_orthRadius_iff_inner_left, EuclideanGeometry.Sphere.inter_orthRadius_eq_singleton_of_dist_eq_radius, EuclideanGeometry.Sphere.IsTangentAt.dist_sq_eq_of_mem, EuclideanGeometry.Sphere.IsTangent, EuclideanGeometry.Sphere.tangentsFrom, EuclideanGeometry.Sphere.ncard_tangentsFrom_eq_two_of_radius_lt_dist, EuclideanGeometry.Sphere.tangentsFrom_eq_empty_of_dist_lt_radius, EuclideanGeometry.Sphere.isExtTangent_iff_dist_center, EuclideanGeometry.Sphere.isIntTangent_iff_dist_center, EuclideanGeometry.Sphere.power_eq_zero_iff_mem_sphere, EuclideanGeometry.Sphere.power_pos_iff_radius_lt_dist_center, EuclideanGeometry.Sphere.polar, EuclideanGeometry.Sphere.pole, EuclideanGeometry.Sphere.mem_polar_iff_inner]
   E1: auto
 families: []
 requires: [V07, V13, V16.C06, V16.C07, V22.C01, V22.C02, V22.C03]
@@ -34,7 +34,7 @@ The section works in a Euclidean affine space $P$ over a real inner product spac
 
 **Definition (Sphere).** Let $c \in P$ and $r \in \mathbb{R}$. The *sphere* with centre $c$ and radius $r$ is $S(c, r) = \{p \in P : d(p, c) = r\}$. A set of points is *cospherical* if it lies in some sphere. A set is *concyclic* if it is cospherical and coplanar.
 
-A sphere with $r < 0$ is empty, and a sphere with $r = 0$ is the single point $c$. Textbooks usually ask $r > 0$. Mathlib allows each real radius and puts the hypothesis $0 \le r$ or $0 < r$ on the theorems that need it.
+A sphere with $r < 0$ is empty, and a sphere with $r = 0$ is the single point $c$. Textbooks usually ask $r > 0$. Mathlib allows each real radius and puts the hypothesis $0 \le r$ or $0 < r$ on the theorems that need it. Section 4 of this chapter studies concyclic sets.
 
 ::: mathlib
 `EuclideanGeometry.Sphere` · `Mathlib.Geometry.Euclidean.Sphere.Basic`
@@ -130,9 +130,34 @@ Subtract: $d(p, c)^2 - r^2 = \sigma^2 - h^2$. $\square$
 ::: mathlib
 `EuclideanGeometry.Sphere.mul_dist_eq_abs_power` · `Mathlib.Geometry.Euclidean.Sphere.Power`
 
-The statement is `dist p a * dist p b = |s.power p|` for `p ∈ line[ℝ, a, b]`, `a ∈ s` and `b ∈ s`. The notation `line[ℝ, a, b]` is the affine span of `{a, b}`. The forms for a cospherical set `{a, b, c, d}` state "between" through angles: `mul_dist_eq_mul_dist_of_cospherical_of_angle_eq_pi` (chords, `∠ a p b = π`) and `mul_dist_eq_mul_dist_of_cospherical_of_angle_eq_zero` (secants, `∠ a p b = 0`). The tangent case is `Sphere.dist_sq_eq_mul_dist_of_tangent_and_secant`, with the hypothesis `s.IsTangentAt t (line[ℝ, p, t])`.
+The statement is `dist p a * dist p b = |s.power p|` for `p ∈ line[ℝ, a, b]`, `a ∈ s` and `b ∈ s`. The notation `line[ℝ, a, b]` is the affine span of `{a, b}`. The forms of items 1 and 2 with angles are in the next corollary. The tangent case is `Sphere.dist_sq_eq_mul_dist_of_tangent_and_secant`, with the hypothesis `s.IsTangentAt t (line[ℝ, p, t])`.
 
 <?decl EuclideanGeometry.Sphere.mul_dist_eq_abs_power?>
+:::
+
+**Corollary (chords and secants with angles).** Let $a, b, a', b', p \in P$, and let $\{a, b, a', b'\}$ be cospherical.
+
+1. If $\angle apb = \pi$ and $\angle a'pb' = \pi$, then $d(a, p)\, d(b, p) = d(a', p)\, d(b', p)$.
+2. If $a \ne b$, $a' \ne b'$, $\angle apb = 0$ and $\angle a'pb' = 0$, then $d(a, p)\, d(b, p) = d(a', p)\, d(b', p)$.
+
+*Proof.* Since the set is cospherical, there is a sphere $s$ that contains $a, b, a', b'$. It is sufficient to show that $p$ is on the line $ab$ and on the line $a'b'$. Then the theorem gives $d(p, a)\, d(p, b) = |\operatorname{pow}_s(p)| = d(p, a')\, d(p, b')$, and $d(p, a) = d(a, p)$. (1) By Chapter 3, Section 1, $\angle apb = \pi$ says that $p$ is strictly between $a$ and $b$, so $p$ is on the line $ab$. The same holds for $a'$ and $b'$. (2) By Chapter 3, Section 1, $\angle apb = 0$ gives $a - p \ne 0$ and $b - p = t(a - p)$ with $t > 0$. Then $b - a = (t - 1)(a - p)$. Since $a \ne b$, $t \ne 1$, and $p - a = (1 - t)^{-1}(b - a)$. So $p$ is on the line $ab$, and the same holds for $a'$ and $b'$. $\square$
+
+In item 1 the hypothesis puts $p$ inside the sphere, between the ends of two chords. In item 2, $p$ is outside the sphere or on it, and $a, b$ are on the same ray from $p$. The hypothesis $a \ne b$ is necessary: $\angle apa = 0$ for each $p \ne a$, so without it $p$ need not be on a line through two points of the sphere.
+
+::: mathlib
+`EuclideanGeometry.mul_dist_eq_mul_dist_of_cospherical_of_angle_eq_pi` · `Mathlib.Geometry.Euclidean.Sphere.Power`
+
+`mul_dist_eq_mul_dist_of_cospherical_of_angle_eq_pi (h : Cospherical {a, b, c, d}) (hapb : ∠ a p b = π) (hcpd : ∠ c p d = π) : dist a p * dist b p = dist c p * dist d p`. Here `c` and `d` are the ends of the second chord, not a centre. No hypothesis `a ≠ b` is necessary, because `∠ a p b = π` implies it.
+
+<?decl EuclideanGeometry.mul_dist_eq_mul_dist_of_cospherical_of_angle_eq_pi?>
+:::
+
+::: mathlib
+`EuclideanGeometry.mul_dist_eq_mul_dist_of_cospherical_of_angle_eq_zero` · `Mathlib.Geometry.Euclidean.Sphere.Power`
+
+`mul_dist_eq_mul_dist_of_cospherical_of_angle_eq_zero (h : Cospherical {a, b, c, d}) (hab : a ≠ b) (hcd : c ≠ d) (hapb : ∠ a p b = 0) (hcpd : ∠ c p d = 0) : dist a p * dist b p = dist c p * dist d p`. The proofs of the two lemmas use `cospherical_iff_exists_sphere` and `mul_dist_eq_abs_power`, as above.
+
+<?decl EuclideanGeometry.mul_dist_eq_mul_dist_of_cospherical_of_angle_eq_zero?>
 :::
 
 ### Examples
@@ -142,6 +167,10 @@ The statement is `dist p a * dist p b = |s.power p|` for `p ∈ line[ℝ, a, b]`
 **Example (Intersecting chords).** In the same circle let $p = (1, 0)$, inside. The chord on the $x$ axis has ends $(\pm 5, 0)$, and $d(p, (5, 0))\, d(p, (-5, 0)) = 4 \cdot 6 = 24$. The vertical chord through $p$ has ends $(1, \pm\sqrt{24})$, and the product is $\sqrt{24}^2 = 24$. Both equal $|\operatorname{pow}_s(p)| = |1 - 25| = 24$.
 
 **Counterexample (A negative radius).** The statement $\operatorname{pow}_s(p) = 0 \Leftrightarrow p \in s$ needs $r \ge 0$. Let $s$ have centre $c$ and radius $-5$, and let $d(p, c) = 5$. Then $\operatorname{pow}_s(p) = 25 - 25 = 0$, but $s$ is empty. This is why `power_eq_zero_iff_mem_sphere` has the hypothesis `0 ≤ s.radius`.
+
+**Example (Two secants).** In the circle $x^2 + y^2 = 25$ let $p = (7, 1)$ again. The line through $p$ with direction $(-2, -1)$ has the points $p + t(-2, -1)$, which are on the circle if and only if $(7 - 2t)^2 + (1 - t)^2 = 25$, that is, $t^2 - 6t + 5 = 0$. So $t \in \{1, 5\}$, and the points are $a = (5, 0)$ and $b = (-3, -4)$. The vectors $a - p = (-2, -1)$ and $b - p = (-10, -5)$ have the same direction, so $\angle apb = 0$. Then $d(a, p)\, d(b, p) = \sqrt 5 \cdot 5\sqrt 5 = 25$. With $a' = (\sqrt{24}, 1)$ and $b' = (-\sqrt{24}, 1)$ from the first example, $\angle a'pb' = 0$ and the product is also $25$, as item 2 of the corollary says.
+
+**Counterexample (Equal points in the secant form).** Keep $p = (7, 1)$, $a'$ and $b'$, and let $a = b = (5, 0)$. Then $\angle apb = 0$, but $d(a, p)\, d(b, p) = 5 \ne 25$. Item 2 of the corollary does not apply, since $a = b$.
 
 ### The library around it
 
@@ -160,6 +189,7 @@ In the plane, `ncard_tangentsFrom_eq_two_of_radius_lt_dist` says that exactly tw
 5. (B) Prove the converse of the theorem of intersecting chords in the plane: if two segments $ab$ and $a'b'$ meet at a point $p$ strictly between the ends and $d(p, a)\, d(p, b) = d(p, a')\, d(p, b')$, and the two lines are different, then $a, b, a', b'$ are concyclic. Hint: take the circle through $a, b, a'$ and its second intersection with the line $a'p$.
 6. (C) Let $s$ be a circle with centre $c$ and $p$ a point outside. Show that the polar line of $p$ passes through the two points of contact of the tangents from $p$, and that $p$ lies on the polar of a point $q$ if and only if $q$ lies on the polar of $p$.
 7. (C) Show that $d(c_1, c_2) = r_1 + r_2$ with $r_1, r_2 \ge 0$ implies that the spheres $S(c_1, r_1)$ and $S(c_2, r_2)$ meet in exactly one point, and find it.
+8. (B) Let $a, b, a', b'$ be four distinct points of a circle, and let the lines $ab$ and $a'b'$ meet at a point $p$ outside the circle. Show that $\angle apb = 0$ and $\angle a'pb' = 0$, and deduce the theorem of intersecting secants from item 2 of the corollary with angles.
 
 ### Notes and history
 

@@ -8,7 +8,7 @@ The chapters are in the order of a course.
 
 - Chapter 1 defines affine spaces as torsors under a vector space, affine maps and their linear parts, affine equivalences, slopes, and continuous affine maps.
 - Chapter 2 studies affine subspaces and their directions, affine spans, affine combinations and centroids, the theorem of Ceva, affine independence, affine bases and barycentric coordinates, simplices, and the betweenness of points and the sides of a hyperplane.
-- Chapter 3 defines Euclidean affine spaces and the unoriented angle, proves the theorems on triangles (the law of cosines, the angle sum, the law of sines, the congruence and similarity criteria), and studies orthogonal projections, reflections, perpendicular bisectors and signed distances.
+- Chapter 3 defines Euclidean affine spaces and the unoriented angle, proves the theorems on triangles (the law of cosines, the angle sum, the law of sines, the congruence and similarity criteria), proves the theorems of Stewart, Apollonius and the British flag, and studies orthogonal projections, reflections, perpendicular bisectors and signed distances.
 - Chapter 4 defines the orientation of a plane and the oriented angle with values modulo $2\pi$, proves the oriented angle sum, and studies rotations and right-angled triangles.
 - Chapter 5 proves the classical theorems on spheres and triangles: the power of a point, tangents, the inscribed angle theorem, Thales, Ptolemy, inversion, Euler's quadrilateral theorem, and the circumcentre, orthocentre, nine-point circle, incentre and area of a triangle.
 - Chapter 6 studies convex sets and convex functions in a vector space and in the abstract convex spaces of Mathlib.

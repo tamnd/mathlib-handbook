@@ -8,7 +8,7 @@ modules:
   - Mathlib.LinearAlgebra.AffineSpace.Ordered
   - Mathlib.LinearAlgebra.AffineSpace.Homogenization
 explains:
-  E3: [AffineMap, AffineMap.mk', AffineMap.lineMap, AffineMap.homothety, AffineEquiv, AffineEquiv.ofBijective, AffineEquiv.linearHom, slope, map_le_lineMap_iff_slope_le_slope, Homogenization, Homogenization.lift]
+  E3: [AffineMap, AffineMap.mk', AffineMap.lineMap, AffineMap.homothety, AffineEquiv, AffineEquiv.ofBijective, AffineEquiv.group, AffineEquiv.linearHom, slope, map_le_lineMap_iff_slope_le_slope, Homogenization, Homogenization.lift]
   E2: [AffineMap.map_vadd, AffineMap.ext_linear, AffineMap.const, AffineMap.linear_injective_iff, AffineMap.lineMap_apply, AffineMap.decomp, AffineMap.linearHom, AffineEquiv.symm, AffineEquiv.trans, AffineEquiv.constVAdd, AffineMap.slope_comp, lineMap_le_map_iff_slope_le_slope, Homogenization.ofPoint, Homogenization.weight]
   E1: auto
 families: []
@@ -107,6 +107,20 @@ In Lean these are `AffineMap.linear_injective_iff` and its two variants.
 <?decl AffineEquiv.ofBijective?>
 :::
 
+**Theorem (the group of affine automorphisms).** The affine equivalences $P \to P$ form a group. The product is the composition $f \circ g$, the unit is the identity, and the inverse of $f$ is the inverse map $f^{-1}$.
+
+*Proof.* Let $f$ and $g$ be affine equivalences with linear parts $L_f$ and $L_g$. The map $f \circ g$ is a bijection, and $f(g(v +_v p)) = f(L_g v +_v g(p)) = L_f L_g v +_v f(g(p))$. The map $L_f L_g$ is a linear equivalence, so $f \circ g$ is an affine equivalence. The identity is an affine equivalence with linear part $\mathrm{id}$. By the theorem on the inverse, $f^{-1}$ is an affine equivalence with linear part $L_f^{-1}$. Composition of maps is associative, the identity is neutral, and $f \circ f^{-1} = f^{-1} \circ f = \mathrm{id}$. These equations of maps are equations of affine equivalences, because an affine equivalence is determined by its map: the linear part is $L v = f(v +_v p) -_v f(p)$, by the construction theorem. $\square$
+
+The hypothesis that $f$ is bijective is needed. An affine map that is not bijective, such as a constant map, has no inverse, so the affine endomorphisms form only a monoid.
+
+::: mathlib
+`AffineEquiv.group` · `Mathlib.LinearAlgebra.AffineSpace.AffineEquiv`
+
+`AffineEquiv.group : Group (P₁ ≃ᵃ[k] P₁)` for any ring `k`. The product follows the order of composition: `AffineEquiv.mul_def` says `e * e' = e'.trans e`, so `AffineEquiv.coe_mul` gives `⇑(e * e') = ⇑e ∘ ⇑e'`. The unit is `AffineEquiv.refl k P₁` by `AffineEquiv.one_def`, and the inverse is `AffineEquiv.symm` by `AffineEquiv.inv_def`.
+
+<?decl AffineEquiv.group?>
+:::
+
 **Theorem (the affine group).** The affine automorphisms of $P$ form a group under composition. The map $f \mapsto L$ that sends an automorphism to its linear part is a surjective group homomorphism onto $GL(V)$, and its kernel is the group of translations, which is isomorphic to $V$.
 
 *Proof.* The linear part of $f \circ g$ is $L_f L_g$, since $f(g(v +_v p)) = f(L_g v +_v g p) = L_f L_g v +_v f g p$. So the map is a homomorphism. For surjectivity, fix $o \in P$ and $A \in GL(V)$. The map $p \mapsto A(p -_v o) +_v o$ is affine with linear part $A$, by the construction theorem, and it is bijective by the theorem on bijectivity. If $L = \mathrm{id}$, put $v = f(o) -_v o$. For each $p$, $f(p) = (p -_v o) +_v f(o)$ and $v +_v p = (v + (p -_v o)) +_v o$. Both are $((f(o) -_v o) + (p -_v o)) +_v o$. So $f$ is the translation by $v$. Conversely, translations have linear part $\mathrm{id}$, and $v \mapsto (p \mapsto v +_v p)$ is an injective homomorphism from $V$. $\square$
@@ -135,6 +149,10 @@ The statement needs instances such as `PosSMulReflectLE k E`. The reverse form i
 
 **Example (an explicit affine equivalence).** Let $f : \mathbb{R}^2 \to \mathbb{R}^2$, $f(x, y) = (2x + y + 1, x - 3)$. By `AffineMap.decomp`, $L(x, y) = (2x + y, x)$ and $f(0) = (1, -3)$. The determinant of $L$ is $-1$, so $f$ is bijective and $f^{-1}$ is affine with linear part $L^{-1}(u, v) = (v, u - 2v)$. Solving $u = 2x + y + 1$, $v = x - 3$ gives $f^{-1}(u, v) = (v + 3, u - 2v - 7)$.
 
+**Example (the affine group of the line).** Let $k$ be a field and $P = k$. By Exercise 2, an affine map $k \to k$ is $x \mapsto ax + b$, and it is bijective if and only if $a \neq 0$. Write $f_{a, b}(x) = ax + b$. Then $f_{a, b}(f_{c, d}(x)) = a(cx + d) + b = acx + (ad + b)$, so $f_{a, b} \circ f_{c, d} = f_{ac, ad + b}$. The unit is $f_{1, 0}$, and the inverse of $f_{a, b}$ is $f_{a^{-1}, -a^{-1} b}$, since $f_{a, b} \circ f_{a^{-1}, -a^{-1}b} = f_{1, -b + b} = f_{1, 0}$. The group is not commutative: $f_{2, 0} \circ f_{1, 1} = f_{2, 2}$, but $f_{1, 1} \circ f_{2, 0} = f_{2, 1}$.
+
+**Example (an affine group over the integers).** Let $k = \mathbb{Z}$ and $P = V = \mathbb{Z}$. The linear equivalences $\mathbb{Z} \to \mathbb{Z}$ are $x \mapsto x$ and $x \mapsto -x$, since the image of $1$ must generate $\mathbb{Z}$. By `AffineMap.decomp`, the affine equivalences of $\mathbb{Z}$ are the maps $x \mapsto x + b$ and $x \mapsto -x + b$ with $b \in \mathbb{Z}$. The map $x \mapsto 2x$ is affine and injective, but it is not an element of the group, because it is not surjective.
+
 **Counterexample (the ring matters).** Complex conjugation $\kappa : \mathbb{C} \to \mathbb{C}$ is $\mathbb{R}$-linear, so it is an $\mathbb{R}$-affine map. It is not $\mathbb{C}$-affine. If it were, `AffineMap.decomp` would give $\kappa(z) = a z + \kappa(0) = a z$ with $a \in \mathbb{C}$. From $\kappa(1) = 1$, $a = 1$, but $\kappa(i) = -i \neq i$.
 
 ### The library around it
@@ -157,10 +175,11 @@ The file `Mathlib.LinearAlgebra.AffineSpace.Homogenization` embeds $P$, by `Homo
 4. (B) In $\mathbb{R}^n$, let $rs \neq 1$. Show that $h_{a, r} \circ h_{b, s}$ is a homothety with ratio $rs$, and find its center.
 5. (B) Let $f : \mathbb{R} \to \mathbb{R}$, $a < b$, and suppose $\operatorname{slope}(f, a, c) \le \operatorname{slope}(f, c, b)$ for each $c \in (a, b)$. Show that the graph of $f$ on $[a, b]$ lies below the chord.
 6. (C) Show that the conjugation of a translation by an affine automorphism $g$ is a translation: $g \circ t_v \circ g^{-1} = t_{L_g v}$. Deduce that the affine group is a semidirect product of $V$ and $GL(V)$.
+7. (A) In the affine group of $\mathbb{R}$, let $f(x) = 2x$ and $g(x) = x + 1$. Compute $f \circ g \circ f^{-1} \circ g^{-1}$ and show that it is a translation.
 
 ### Notes and history
 
-The file on affine maps has the author Joseph Myers. Yury Kudryashov wrote the files on affine equivalences, slopes and ordered line maps. The file on homogenization has the author Attila Gáspár and dates from 2026.
+The file on affine maps has the author Joseph Myers. Yury Kudryashov wrote the files on affine equivalences, slopes and ordered line maps. The file on homogenization has the author Attila Gáspár.
 
 ### Reference
 

@@ -9,8 +9,8 @@ modules:
   - Mathlib.Geometry.Euclidean.Inversion.ImageHyperplane
   - Mathlib.Geometry.Euclidean.Inversion.Calculus
 explains:
-  E3: [EuclideanGeometry.Sphere.oangle_center_eq_two_zsmul_oangle, EuclideanGeometry.Sphere.two_zsmul_oangle_eq, EuclideanGeometry.Sphere.angle_eq_pi_div_two_iff_mem_sphere_of_isDiameter, EuclideanGeometry.mul_dist_add_mul_dist_eq_mul_dist_of_cospherical, EuclideanGeometry.inversion, EuclideanGeometry.dist_inversion_inversion, EuclideanGeometry.mul_dist_le_mul_dist_add_mul_dist, EuclideanGeometry.dist_sq_add_dist_sq_add_dist_sq_add_dist_sq_eq_dist_sq_add_dist_sq_add_four_mul_dist_sq]
-  E2: [EuclideanGeometry.concyclic_or_collinear_of_two_zsmul_oangle_eq, EuclideanGeometry.Sphere.angle_center_eq_two_mul_angle_of_two_mul_angle_le_pi, EuclideanGeometry.Cospherical.two_zsmul_oangle_eq, EuclideanGeometry.cospherical_of_two_zsmul_oangle_eq_of_not_collinear, EuclideanGeometry.Sphere.thales_theorem, EuclideanGeometry.Sphere.isDiameter_of_angle_eq_pi_div_two, EuclideanGeometry.Sphere.IsDiameter, EuclideanGeometry.Sphere.IsTangentAt_iff_angle_eq_pi_div_two, Affine.Triangle.dist_div_sin_angle_eq_two_mul_circumradius, EuclideanGeometry.inversion_inversion, EuclideanGeometry.dist_inversion_center, EuclideanGeometry.inversion_of_mem_sphere, EuclideanGeometry.image_inversion_perpBisector, EuclideanGeometry.image_inversion_sphere_dist_center, EuclideanGeometry.hasFDerivAt_inversion, EuclideanGeometry.dist_sq_add_dist_sq_add_dist_sq_add_dist_sq_eq_dist_sq_add_dist_sq_iff_midpoint_eq]
+  E3: [EuclideanGeometry.Sphere.oangle_center_eq_two_zsmul_oangle, EuclideanGeometry.Sphere.two_zsmul_oangle_eq, EuclideanGeometry.Sphere.angle_eq_pi_div_two_iff_mem_sphere_of_isDiameter, EuclideanGeometry.Sphere.thales_theorem, EuclideanGeometry.mul_dist_add_mul_dist_eq_mul_dist_of_cospherical, EuclideanGeometry.inversion, EuclideanGeometry.dist_inversion_inversion, EuclideanGeometry.mul_dist_le_mul_dist_add_mul_dist, EuclideanGeometry.dist_sq_add_dist_sq_add_dist_sq_add_dist_sq_eq_dist_sq_add_dist_sq_add_four_mul_dist_sq]
+  E2: [EuclideanGeometry.concyclic_or_collinear_of_two_zsmul_oangle_eq, EuclideanGeometry.Sphere.angle_center_eq_two_mul_angle_of_two_mul_angle_le_pi, EuclideanGeometry.Cospherical.two_zsmul_oangle_eq, EuclideanGeometry.cospherical_of_two_zsmul_oangle_eq_of_not_collinear, EuclideanGeometry.Sphere.isDiameter_of_angle_eq_pi_div_two, EuclideanGeometry.Sphere.IsDiameter, EuclideanGeometry.Sphere.IsTangentAt_iff_angle_eq_pi_div_two, Affine.Triangle.dist_div_sin_angle_eq_two_mul_circumradius, EuclideanGeometry.inversion_inversion, EuclideanGeometry.dist_inversion_center, EuclideanGeometry.inversion_of_mem_sphere, EuclideanGeometry.image_inversion_perpBisector, EuclideanGeometry.image_inversion_sphere_dist_center, EuclideanGeometry.hasFDerivAt_inversion, EuclideanGeometry.dist_sq_add_dist_sq_add_dist_sq_add_dist_sq_eq_dist_sq_add_dist_sq_iff_midpoint_eq]
   E1: auto
 families: []
 requires: [V07, V15.C06, V16.C06, V22.C02, V22.C03, V22.C04]
@@ -107,9 +107,10 @@ The theorem holds in each dimension, with no hypothesis $b \ne a$: in Mathlib an
 ::: mathlib
 `EuclideanGeometry.Sphere.angle_eq_pi_div_two_iff_mem_sphere_of_isDiameter` · `Mathlib.Geometry.Euclidean.Angle.Sphere`
 
-From `s.IsDiameter p₁ p₃` it gives `∠ p₁ p₂ p₃ = π / 2 ↔ p₂ ∈ s`. The alias `Sphere.thales_theorem` has the same statement. No dimension or orientation instance is needed.
+From `s.IsDiameter p₁ p₃` it gives `∠ p₁ p₂ p₃ = π / 2 ↔ p₂ ∈ s`. The alias `Sphere.thales_theorem` has the same statement, and the theorem above is a proof of both. No dimension or orientation instance is needed.
 
 <?decl EuclideanGeometry.Sphere.angle_eq_pi_div_two_iff_mem_sphere_of_isDiameter?>
+<?decl EuclideanGeometry.Sphere.thales_theorem?>
 :::
 
 **Theorem (Ptolemy).** Let $a, b, c, d$ be cospherical and let $p$ be a point with $\angle\, a\, p\, c = \pi$ and $\angle\, b\, p\, d = \pi$, so that the diagonals $ac$ and $bd$ cross at $p$. Then
@@ -192,6 +193,8 @@ The statement has no hypothesis. The companion `dist_sq_add_dist_sq_add_dist_sq_
 ### Examples
 
 **Example (An inscribed angle).** On the unit circle in $\mathbb{R}^2$ with centre $o = (0, 0)$, take $a = (1, 0)$, $c = (0, 1)$ and $b = (-1, 0)$. Then $a - b = (2, 0)$ and $c - b = (1, 1)$, so $\angle\, a\, b\, c = \pi/4$. The central angle $\angle\, a\, o\, c$ is $\pi/2$, twice as large. With $b = (0, -1)$ instead, $a - b = (1, 1)$ and $c - b = (0, 2)$, and the angle is again $\pi/4$: $b$ moved on the same arc.
+
+**Example (Thales).** Let $s$ be the circle with centre $o = (0, 0)$ and radius $5$, with the diameter $a = (-5, 0)$, $c = (5, 0)$. For $b = (3, 4) \in s$, $\langle a - b, c - b\rangle = \langle (-8, -4), (2, -4)\rangle = -16 + 16 = 0$, so the angle at $b$ is $\pi/2$. For $b = (3, 3)$, inside the circle, the inner product is $\langle (-8, -3), (2, -3)\rangle = -7 = d(b, o)^2 - r^2$, as in the proof. It is not $0$, so the angle is not $\pi/2$; it is larger, since the inner product is negative.
 
 **Example (Pythagoras from Ptolemy).** A rectangle with sides $3$ and $4$ is inscribed in a circle, and its diagonals have length $5$ and cross at the centre. Ptolemy's theorem gives $3 \cdot 3 + 4 \cdot 4 = 5 \cdot 5$.
 
