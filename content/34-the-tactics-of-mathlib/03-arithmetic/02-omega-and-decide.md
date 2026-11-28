@@ -1,7 +1,8 @@
 ---
 title: omega and decide
 kind: tactic
-modules: []
+modules:
+  - Mathlib.Tactic.PNatToNat
 explains:
   E1: [Nat.decidablePrime, Nat.decidableLoHi]
 families: []
@@ -79,6 +80,10 @@ The instance of `Decidable (∀ x, lo ≤ x → x < hi → P x)`, for a decidabl
 Write `omega` on a goal over `ℕ` or `ℤ` that is linear after the removal of `/` and `%` by numerals. The tactic uses the hypotheses of the context of these types, and it does not need a list of terms. It does not use a hypothesis with a quantifier, and it does not use the facts about a function: `f n` is an atom. If a needed fact is a lemma, state it with `have` first.
 
 Write `decide` on a closed goal: a goal with no free variable and no hypothesis, about numerals of `ℕ`, `ℤ`, `Fin n` or `ZMod n`, about lists with a fixed length, or about a finite type. For a large numeral, `norm_num` is better: it uses the binary form of the numerals and a proof for each step, while `decide` evaluates. The variant `decide +kernel` skips the evaluation in the elaborator and gives the work to the kernel only. It is faster on some goals.
+
+#### The library around it
+
+The tactic `omega` does not know the type `ℕ+` of the positive natural numbers. The module `Mathlib.Tactic.PNatToNat` defines `pnat_to_nat`, which moves a goal about `ℕ+` to `ℕ`. For each `x : ℕ+` of the context, the step `pnat_positivity` adds `0 < (x : ℕ)`. Then a set of `simp` lemmas rewrites each relation and each operation on `ℕ+` as a cast to `ℕ`: `Mathlib.Tactic.PNatToNat.coe_le_coe` for the order, the casts of the sum and the product, and `Mathlib.Tactic.PNatToNat.sub_coe` for the truncated subtraction of `ℕ+`, whose value is at least $1$. The usual form is `pnat_to_nat; omega`.
 
 ### What it cannot do
 

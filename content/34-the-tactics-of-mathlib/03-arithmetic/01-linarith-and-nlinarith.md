@@ -1,7 +1,9 @@
 ---
 title: linarith and nlinarith
 kind: tactic
-modules: [Mathlib.Tactic.Linarith.Frontend]
+modules:
+  - Mathlib.Tactic.Linarith.Frontend
+  - Mathlib.Data.Ineq
 explains:
   E2: [Mathlib.Tactic.Linarith.linarith]
   E1: [Mathlib.Tactic.Linarith.lt_irrefl, sq_nonneg]
@@ -181,6 +183,10 @@ example (x : ℝ) (hx : 0 < x) : x + 1 / x ≥ 2 := by
   have : 0 ≤ (x - 1) ^ 2 / x := by positivity
   linarith
 ```
+
+### The library around it
+
+The module `Mathlib.Data.Ineq` holds the type `Mathlib.Ineq` with the three values `Mathlib.Ineq.eq`, `Mathlib.Ineq.le` and `Mathlib.Ineq.lt`, the strength of a comparison $t = 0$, $t \leq 0$ or $t < 0$. A certificate adds hypotheses with positive coefficients, and the strength of a sum is the strongest strength of its terms: `Mathlib.Ineq.max` computes it in the order `eq < le < lt` of `Mathlib.Ineq.cmp`. So a sum that contains one strict inequality is strict. The module also prints a value as its symbol, with `Mathlib.Ineq.toString`.
 
 ### Exercises
 

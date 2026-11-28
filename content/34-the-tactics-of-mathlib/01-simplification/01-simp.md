@@ -1,7 +1,9 @@
 ---
 title: simp
 kind: tactic
-modules: []
+modules:
+  - Mathlib.Tactic.BDSimp
+  - Mathlib.Tactic.DSimpPercent
 explains:
   E1: [mul_comm, mul_left_comm]
 families: [F-simp]
@@ -182,6 +184,10 @@ In the same way, `simp [hx]` proves `x / x = 1` from `hx : x ≠ 0`. Here the le
 example (s : Set ℕ) (x : ℕ) : x ∈ s ∩ s ↔ x ∈ s := by
   simp
 ```
+
+### The library around it
+
+Two small modules add variants of `dsimp`. The module `Mathlib.Tactic.BDSimp` defines `bdsimp`, a tactic that keeps old proofs working: like `dsimp` it uses only lemmas whose proof is `rfl`, but it accepts each such lemma and also rewrites in positions that other terms depend on, so its result can fail to type check at the transparency of instances. The module `Mathlib.Tactic.DSimpPercent` defines the term `dsimp% [lemmas] t`, which runs `dsimp` on the term `t`, or on the type of `t` when `t` is a proof, so that `rw [dsimp% h]` replaces the three steps `have`, `dsimp at` and `rw`.
 
 ### Exercises
 

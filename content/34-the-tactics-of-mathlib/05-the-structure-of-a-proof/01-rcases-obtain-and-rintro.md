@@ -1,7 +1,8 @@
 ---
 title: rcases, obtain and rintro
 kind: tactic
-modules: []
+modules:
+  - Mathlib.Tactic.RSuffices
 explains:
   E1: [Set.mem_inter_iff]
 families: []
@@ -66,6 +67,10 @@ The membership in an intersection: $x \in s \cap t \iff x \in s \wedge x \in t$.
 ### How to use it
 
 Write `obtain ⟨x, hx⟩ := h` to take a witness from `h : ∃ x, P x`, and `obtain ⟨hp, hq⟩ := h` to split a conjunction. Write `obtain h1 | h2 := h` for a case split on `h : p ∨ q`. Write `rcases h with ⟨x, rfl⟩` when the equation of the hypothesis defines a variable that the rest of the proof does not need. Write `rintro x ⟨hs, ht⟩` on a goal `∀ x, x ∈ s ∩ t → …` or `s ∩ t ⊆ u`, where the inclusion unfolds to this form. Write `obtain ⟨k, hk⟩ : ∃ k, n = 2 * k := h` to state the form of the hypothesis that the pattern expects, when the definition of `h` is not visible.
+
+#### The library around it
+
+The module `Mathlib.Tactic.RSuffices` defines `rsuffices`, the form of `suffices` with a pattern. The step `rsuffices ⟨x, hx⟩ : ∃ x, P x` makes the goal `∃ x, P x` the second goal, and in the first goal it puts `x` and `hx : P x` in the context. So the proof first uses the witness, and then proves that a witness exists. The tactic is `obtain` with no proof, followed by `rotate_left`.
 
 ### What it cannot do
 

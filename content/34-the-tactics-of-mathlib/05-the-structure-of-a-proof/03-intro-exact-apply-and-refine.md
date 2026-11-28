@@ -1,7 +1,20 @@
 ---
 title: intro, exact, apply and refine
 kind: tactic
-modules: []
+modules:
+  - Mathlib.Tactic.ApplyAt
+  - Mathlib.Tactic.ApplyWith
+  - Mathlib.Tactic.Assume
+  - Mathlib.Tactic.Constructor
+  - Mathlib.Tactic.ClearExclamation
+  - Mathlib.Tactic.ClearExcept
+  - Mathlib.Tactic.Clear_
+  - Mathlib.Tactic.Basic
+  - Mathlib.Tactic.Check
+  - Mathlib.Tactic.Clean
+  - Mathlib.Tactic.Use
+  - Mathlib.Tactic.Relation.Rfl
+  - Mathlib.Tactic.Relation.Symm
 explains:
   E1: [le_trans, exists_between]
 families: []
@@ -180,6 +193,18 @@ h : f 3 = 2 * 3
 ```
 
 The tactic `omega` treats `f 3` as an atom and closes the goal with `h`. The step `have` is necessary here: `omega` does not instantiate `hf` by itself.
+
+### The library around it
+
+Several small modules add variants of the tactics of this section. The module `Mathlib.Tactic.ApplyAt` defines `apply t at h`: if `t` has the type $\alpha_1 \to \dots \to \alpha_n$ and `h` has the type $\alpha_i$, it replaces `h` by `t _ … _ h` of type $\alpha_{i+1} \to \dots \to \alpha_n$, and the earlier arguments become new goals. The module `Mathlib.Tactic.ApplyWith` adds `apply (config := cfg) e`, which passes options to `apply`, for example which new goals to keep. The module `Mathlib.Tactic.Assume` defines `assume e`, the same as `intro (_ : e)`, which introduces an unnamed hypothesis in the exact form that the user writes. The module `Mathlib.Tactic.Constructor` defines `fconstructor`, which keeps the goals of all arguments in their order, and `econstructor`, which keeps only the arguments that no later argument depends on.
+
+The tactics for clearing hypotheses are in four modules. The module `Mathlib.Tactic.ClearExclamation` defines `clear! h`, which also clears each hypothesis that depends on `h`. The module `Mathlib.Tactic.ClearExcept` defines `clear * - h₁ h₂`, which clears all hypotheses except the given ones and the ones they need, with `Lean.Elab.Tactic.clearExcept`. The module `Mathlib.Tactic.Clear_` defines `clear_`, which clears the hypotheses whose name starts with `_`. The module `Mathlib.Tactic.Basic` defines `clear_aux_decl`, which clears the auxiliary declarations, and also `introv`, which introduces the dependent variables with their own names and names only the other hypotheses, and `assumption'`, which tries `assumption` on all goals. It also has a stub `variables` that warns that the command is now `variable`, and helpers for programs such as `Mathlib.Tactic.withResetServerInfo`, which runs a tactic and returns its messages instead of showing them.
+
+Two modules help to read the goal. The module `Mathlib.Tactic.Check` makes `#check t` a tactic, so the type of a term can be shown in the middle of a proof with the local hypotheses, and adds `#check'`, which shows only the explicit arguments. The module `Mathlib.Tactic.Clean` defines the term `clean% t`, which removes from `t` the identity functions that `show` and `dsimp` insert as type hints, with `Lean.Expr.clean`.
+
+The module `Mathlib.Tactic.Use` defines `use`. The step `use e₁, e₂` is the same as `refine ⟨e₁, e₂, ?_⟩` with as many holes as the constructor needs, and then it tries the tactic `use_discharger` on each new goal of type `Prop`. This tactic splits a conjunction, turns `∃ _ : p, q` into `p ∧ q`, and tries `rfl`, `assumption` and `True.intro`, with reducible transparency only. The form `use (discharger := skip) e` keeps all the goals, and `use (discharger := tac) e` uses another tactic. The form `use! e₁, e₂` applies the constructors also at the inner nodes of nested structures, so on `∃ n : {n : ℕ // n % 2 = 0}, 10 < n.val` the step `use! 20` gives the value of the subtype and leaves the side conditions, which `simp` closes. The function `Mathlib.Tactic.applyTheConstructor` applies the one constructor of the target.
+
+The modules `Mathlib.Tactic.Relation.Rfl` and `Mathlib.Tactic.Relation.Symm` support the tactics `rfl` and `symm` for relations other than equality. The function `Mathlib.Tactic.rflTac` closes a goal `x ~ x` with a lemma that has the attribute `@[refl]`, and `Mathlib.Tactic.liftReflToEq` changes a goal `x ~ y` for such a relation into `x = y`, by the theorem `Mathlib.Tactic.rel_of_eq_and_refl`. The function `Lean.Expr.relSidesIfSymm?` finds the two sides of a relation with a lemma that has the attribute `@[symm]`.
 
 ### Exercises
 

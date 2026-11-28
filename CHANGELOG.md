@@ -18,6 +18,8 @@ Each release has a section. The newest release is first.
 
 - V24 has a home section for each of its modules. 72 new sections of the kind `api` treat them. They treat quivers and paths, categories of orders and lattices, groupoids, the special shapes of limits, final functors, ind-objects, the category of commutative squares, profunctors, monoidal actions, Day convolution, group objects, Hopf objects and Markov categories. New chapters treat subobjects and subfunctors (Chapter 9), bicategories (Chapter 10), Kan extensions (Chapter 11) and fibered categories (Chapter 12) (#76).
 
+- V34 has a home section for each of its modules. 32 new sections of the kind `api` treat them. They treat `abel` and `cancel_denoms`, the ring normalizer, determinants by certificate and Bareiss elimination, the internals of `linarith` and `fun_prop`, interval arithmetic, `wlog`, `peel` and `tfae`, `convert` and `congr!`, the derive handlers, the attributes and the linters of the library. The new Chapter 6 treats the tools that Mathlib uses to write itself, and the new Chapter 7 treats the tactics for category theory. The volume intro now says that the Lean blocks without an anchor are not built (#77).
+
 ## v0.8.2 - 2026-11-28
 
 ### Changed
