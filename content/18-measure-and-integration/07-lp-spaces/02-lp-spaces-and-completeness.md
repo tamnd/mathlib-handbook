@@ -5,11 +5,12 @@ modules:
   - Mathlib.MeasureTheory.Function.AEEqFun
   - Mathlib.MeasureTheory.Function.LpSpace.Basic
   - Mathlib.MeasureTheory.Function.LpSpace.Complete
+  - Mathlib.MeasureTheory.Function.SimpleFuncDense
   - Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
   - Mathlib.MeasureTheory.Function.ContinuousMapDense
   - Mathlib.MeasureTheory.Function.L2Space
 explains:
-  E3: [MeasureTheory.AEEqFun, MeasureTheory.Lp, MeasureTheory.Lp.norm_def, MeasureTheory.Lp.instCompleteSpace, MeasureTheory.Lp.simpleFunc.dense, MeasureTheory.MemLp.exists_hasCompactSupport_eLpNorm_sub_le, MeasureTheory.L2.innerProductSpace]
+  E3: [MeasureTheory.AEEqFun, MeasureTheory.Lp, MeasureTheory.Lp.norm_def, MeasureTheory.Lp.instCompleteSpace, MeasureTheory.Lp.simpleFunc.dense, MeasureTheory.MemLp.exists_hasCompactSupport_eLpNorm_sub_le, MeasureTheory.L2.innerProductSpace, MeasureTheory.SimpleFunc.tendsto_approxOn]
   E2: [MeasureTheory.AEEqFun.mk, MeasureTheory.AEEqFun.mk_eq_mk, MeasureTheory.Measure.aeEqSetoid, MeasureTheory.MemLp.toLp, MeasureTheory.MemLp.coeFn_toLp, MeasureTheory.Lp.mem_Lp_iff_memLp, MeasureTheory.Lp.instNormedAddCommGroup, MeasureTheory.Lp.ae_tendsto_of_cauchy_eLpNorm, MeasureTheory.Lp.cauchy_complete_eLpNorm, MeasureTheory.Lp.eLpNorm_lim_le_liminf_eLpNorm, MeasureTheory.Lp.simpleFunc, MeasureTheory.MemLp.induction, MeasureTheory.Integrable.induction, MeasureTheory.L2.inner_def, MeasureTheory.memLp_two_iff_integrable_sq]
   E1: auto
 families: []
@@ -104,7 +105,32 @@ Theorem 3 is the instance `Lp.instCompleteSpace`, for `[CompleteSpace E] [Fact (
 <?decl MeasureTheory.Lp.eLpNorm_lim_le_liminf_eLpNorm?>
 :::
 
+The proof of Theorem 5 uses the order of $[0, \infty)$. For functions with values in a separable normed space $E$, such as the Bochner integrable functions of Chapter 5, Mathlib uses a construction that needs only a distance.
+
+**Definition (Nearest point approximation).** Let $Y$ be a metric space, $s \subseteq Y$ a separable set, and $y_0 \in s$. Choose a sequence $e_0 = y_0, e_1, e_2, \dots$ of points of $s$ that is dense in $s$. For $N \ge 0$ and $y \in Y$, let $p_N(y) = e_k$, where $k \le N$ is the least index with $d(e_k, y) = \min_{j \le N} d(e_j, y)$. For a measurable $f : X \to Y$, the *approximation of $f$ on $s$* is the sequence $\varphi_N = p_N \circ f$.
+
+Each $p_N$ takes at most $N + 1$ values, and the set where it takes the value $e_k$ is defined by finitely many inequalities between the continuous functions $y \mapsto d(e_j, y)$. So $p_N$ is a simple function, and $\varphi_N$ is a simple function on $X$ with values in $s$. The defining property gives $d(\varphi_N(x), f(x)) \le d(e_k, f(x))$ for each $k \le N$, and in particular $d(\varphi_N(x), f(x)) \le d(y_0, f(x))$.
+
+**Proposition 8 (Pointwise convergence of the approximation).** If $f(x) \in \overline{s}$, then $\varphi_N(x) \to f(x)$.
+
+*Proof.* Let $\varepsilon > 0$. Since $f(x) \in \overline{s}$, there is $z \in s$ with $d(z, f(x)) < \varepsilon/2$, and since the $e_k$ are dense in $s$, there is $k$ with $d(e_k, z) < \varepsilon/2$. So $d(e_k, f(x)) < \varepsilon$. For each $N \ge k$, the defining property gives $d(\varphi_N(x), f(x)) \le d(e_k, f(x)) < \varepsilon$. $\square$
+
+With $Y = E$, $s = E$ and $y_0 = 0$, the bound $\|\varphi_N(x) - f(x)\| \le \|f(x)\|$ is a dominating function for $\|\varphi_N - f\|^p$, which gives Theorem 5 for $E$ valued $f$ by dominated convergence.
+
+::: mathlib
+`MeasureTheory.SimpleFunc.tendsto_approxOn` · `Mathlib.MeasureTheory.Function.SimpleFuncDense`
+
+For `hf : Measurable f`, `h₀ : y₀ ∈ s` and `[SeparableSpace s]`: `f x ∈ closure s → Tendsto (fun n ↦ approxOn f hf s y₀ h₀ n x) atTop (𝓝 (f x))`. The nearest point map is `MeasureTheory.SimpleFunc.nearestPt`, and the bound by `y₀` is `MeasureTheory.SimpleFunc.edist_approxOn_y0_le`.
+
+<?decl MeasureTheory.SimpleFunc.tendsto_approxOn?>
+:::
+
 ### Examples
+
+**Example (Rounding to rationals).** Let $Y = s = \mathbb{R}$, $y_0 = 0$, and let $e_0 = 0, e_1, e_2, \dots$ list $\mathbb{Q}$. For $f(x) = x$ on $\mathbb{R}$, $\varphi_N(x)$ is the nearest of the numbers $e_0, \dots, e_N$ to $x$. By Proposition 8, $\varphi_N(x) \to x$ for every real $x$, and $|\varphi_N(x) - x| \le |x|$.
+
+**Counterexample (The closure is needed).** Let $s = [0, 1]$, $y_0 = 0$, and $f(x) = 2$ for all $x$. Every $\varphi_N$ takes values in $[0, 1]$, so $|\varphi_N(x) - 2| \ge 1$, and the approximation does not converge. Indeed $f(x) = 2 \notin \overline{s}$.
+
 
 **Counterexample (Convergence in $L^p$ without convergence almost everywhere).** On $[0, 1]$ write $n = 2^k + j$ with $0 \le j < 2^k$ and let $f_n = \mathbf{1}_{[j 2^{-k}, (j + 1) 2^{-k}]}$. Then $\|f_n\|_p = 2^{-k/p} \to 0$, so $f_n \to 0$ in $L^p$ for every $p < \infty$. For each $x$ and $k \ge 1$, at least one and at most two of the $2^k$ intervals of generation $k$ contain $x$. So $f_n(x) = 1$ and $f_n(x) = 0$ both occur for infinitely many $n$, and $f_n(x)$ converges at no point. The subsequence $f_{2^k} = \mathbf{1}_{[0, 2^{-k}]}$ converges to $0$ at every $x > 0$, as Corollary 4 predicts.
 

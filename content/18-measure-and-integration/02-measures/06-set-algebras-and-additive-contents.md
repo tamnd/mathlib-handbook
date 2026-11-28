@@ -7,7 +7,7 @@ modules:
   - Mathlib.MeasureTheory.Measure.AddContent.CompactSystem
   - Mathlib.MeasureTheory.OuterMeasure.OfAddContent
 explains:
-  E2: [MeasureTheory.generateFrom_generateSetAlgebra_eq, MeasureTheory.countable_generateSetAlgebra, MeasureTheory.addContent_union, MeasureTheory.addContent_sUnion_le_sum, MeasureTheory.AddContent.onIoc_apply, MeasureTheory.addContent_iUnion_eq_sum_of_tendsto_zero, MeasureTheory.tendsto_zero_of_innerRegular_addContent, MeasureTheory.AddContent.inducedOuterMeasure_eq, MeasureTheory.AddContent.measure_eq]
+  E2: [MeasureTheory.generateFrom_generateSetAlgebra_eq, MeasureTheory.countable_generateSetAlgebra, MeasureTheory.addContent_union, MeasureTheory.addContent_sUnion_le_sum, MeasureTheory.AddContent.onIoc_apply, MeasureTheory.addContent_iUnion_eq_sum_of_tendsto_zero, MeasureTheory.tendsto_zero_of_innerRegular_addContent, MeasureTheory.AddContent.inducedOuterMeasure_eq]
   E1: auto
 families: []
 requires: [V03, V13, V18.C01]
@@ -65,7 +65,7 @@ The file `Mathlib.MeasureTheory.OuterMeasure.OfAddContent` is the theorem of Car
 
 Two measures come out. The measure `MeasureTheory.AddContent.measureCaratheodory` lives on the σ-algebra of Carathéodory measurable sets. The measure `MeasureTheory.AddContent.measure` lives on a given σ-algebra $m_\alpha$ with $m_\alpha \le \sigma(C)$, and is the restriction of the first. When $C$ generates $m_\alpha$, `MeasureTheory.AddContent.measure_eq` says that the measure agrees with the content on $C$:
 $$\mu(s) = m(s) \quad \text{for } s \in C.$$
-Uniqueness comes from Section 3: two finite measures that agree on a generating π-system are equal, and a semiring is a π-system.
+Uniqueness comes from Section 3: two finite measures that agree on a generating π-system are equal, and a semiring is a π-system. Section 7 of this chapter proves these results in full.
 
 #### Common errors
 

@@ -5,7 +5,7 @@ modules:
   - Mathlib.MeasureTheory.Function.UniformIntegrable
   - Mathlib.MeasureTheory.Function.UnifTight
 explains:
-  E2: [MeasureTheory.UnifIntegrable, MeasureTheory.UniformIntegrable, MeasureTheory.UnifTight, MeasureTheory.tendsto_Lp_finite_of_tendsto_ae, MeasureTheory.tendstoInMeasure_iff_tendsto_Lp_finite, MeasureTheory.tendstoInMeasure_iff_tendsto_Lp, MeasureTheory.uniformIntegrable_iff]
+  E2: [MeasureTheory.UnifIntegrable, MeasureTheory.UnifTight, MeasureTheory.tendsto_Lp_finite_of_tendsto_ae, MeasureTheory.tendstoInMeasure_iff_tendsto_Lp_finite, MeasureTheory.uniformIntegrable_iff]
   E1: auto
 families: []
 requires: [V18.C04, V18.C05]
@@ -32,10 +32,10 @@ The theorem of Vitali says that, for $1 \le p < \infty$, a sequence converges in
 Mathlib has three predicates on a family `f : ι → α → β`, all with an exponent `p : ENNReal` and a measure `μ`.
 
 1. `MeasureTheory.UnifIntegrable f p μ` says: for every $\varepsilon > 0$ there is $\delta > 0$ such that $\|\mathbf{1}_s f_i\|_p \le \varepsilon$ for every $i$ and every measurable set $s$ with $\mu(s) \le \delta$. This is the condition of small mass on small sets, with one $\delta$ for the whole family.
-2. `MeasureTheory.UniformIntegrable f p μ` adds two conditions to the first one: every `f i` is almost everywhere strongly measurable, and the seminorms `eLpNorm (f i) p μ` have a common finite bound. This is the notion of probability theory.
+2. `MeasureTheory.UniformIntegrable f p μ` adds one condition to the first one: the seminorms `eLpNorm (f i) p μ` have a common finite bound. This is the notion of probability theory. Section 6 of this chapter treats it in full.
 3. `MeasureTheory.UnifTight f p μ` says: for every $\varepsilon > 0$ there is a set $s$ of finite measure with $\|\mathbf{1}_{s^c} f_i\|_p \le \varepsilon$ for every $i$. This is the condition of no mass at infinity.
 
-The names are close, and the difference matters. `UnifIntegrable` has no bound on the norms. On a finite measure space with no atoms it implies the bound, but on a space with an atom it does not: the constant functions $f_n = n$ on a one-point space form a `UnifIntegrable` family, because the only set of small measure is empty. The lemma `MeasureTheory.UniformIntegrable.unifIntegrable` forgets the extra conditions. The lemma `MeasureTheory.UniformIntegrable.mk` builds the strong predicate from the weak one and a bound, and `MeasureTheory.UniformIntegrable.iSup_eLpNorm_lt` extracts the bound.
+The names are close, and the difference matters. `UnifIntegrable` has no bound on the norms. On a finite measure space with no atoms it implies the bound, but on a space with an atom it does not: the constant functions $f_n = n$ on a one-point space form a `UnifIntegrable` family, because the only set of small measure is empty. The lemma `MeasureTheory.UniformIntegrable.unifIntegrable` forgets the extra condition. The lemma `MeasureTheory.UniformIntegrable.mk` builds the strong predicate from the weak one and a bound, and `MeasureTheory.UniformIntegrable.iSup_eLpNorm_lt` extracts the bound.
 
 The first predicate has several equivalent forms. The lemma `MeasureTheory.unifIntegrable_iff` replaces the indicator by the restricted measure: `eLpNorm (f i) p (μ.restrict s) ≤ ε`. The lemma `MeasureTheory.unifIntegrable_iff_tendsto` says that the supremum over $i$ and over sets of measure at most $\varepsilon$ tends to zero as $\varepsilon \to 0$. The third predicate has forms with $\varepsilon$ in `ℝ` and `NNReal`: `MeasureTheory.unifTight_iff_real` and `MeasureTheory.unifTight_iff_nnreal`. The form with `ENNReal` is the definition itself.
 
@@ -82,7 +82,7 @@ The main results relate convergence in $L^p$ to convergence in measure. On a fin
 | `MeasureTheory.tendsto_Lp_of_tendstoInMeasure` | any $\mu$, with convergence in measure |
 | `MeasureTheory.tendstoInMeasure_iff_tendsto_Lp` | any $\mu$: convergence in measure, `UnifIntegrable` and `UnifTight` if and only if convergence in $L^p$ |
 
-All of them need $1 \le p < \infty$ and the strong measurability of each $f_n$. The proof for a finite measure uses the theorem of Egorov of Chapter 5: outside a set of small measure the convergence is uniform, and on the small set uniform integrability controls the seminorm. For a general measure, tightness reduces the problem to a set of finite measure.
+All of them need $1 \le p < \infty$ and the strong measurability of each $f_n$. The proof for a finite measure uses the theorem of Egorov of Chapter 5: outside a set of small measure the convergence is uniform, and on the small set uniform integrability controls the seminorm. For a general measure, tightness reduces the problem to a set of finite measure. Section 6 of this chapter proves `MeasureTheory.tendstoInMeasure_iff_tendsto_Lp` in full.
 
 The converse direction has its own lemmas. `MeasureTheory.unifIntegrable_of_tendsto_Lp` says that a sequence that converges in $L^p$ is `UnifIntegrable`. For limits, `MeasureTheory.UniformIntegrable.memLp_of_ae_tendsto` and `MeasureTheory.UniformIntegrable.integrable_of_ae_tendsto` say that the limit of a uniformly integrable sequence is in $L^p$ and integrable. They are the form of the lemma of Fatou for this setting.
 

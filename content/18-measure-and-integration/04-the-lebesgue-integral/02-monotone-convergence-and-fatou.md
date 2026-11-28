@@ -9,7 +9,7 @@ modules:
   - Mathlib.MeasureTheory.Integral.Lebesgue.Map
   - Mathlib.MeasureTheory.Integral.Lebesgue.Sub
 explains:
-  E3: [MeasureTheory.lintegral_iSup, MeasureTheory.lintegral_add_left, MeasureTheory.lintegral_liminf_le, MeasureTheory.mul_meas_ge_le_lintegral, MeasureTheory.tendsto_lintegral_of_dominated_convergence]
+  E3: [MeasureTheory.lintegral_iSup, MeasureTheory.lintegral_add_left, MeasureTheory.lintegral_liminf_le, MeasureTheory.mul_meas_ge_le_lintegral, MeasureTheory.tendsto_lintegral_of_dominated_convergence, MeasureTheory.lintegral_tendsto_of_tendsto_of_monotone, MeasureTheory.lintegral_iInf_ae]
   E2: [MeasureTheory.lintegral_eq_iSup_eapprox_lintegral, MeasureTheory.lintegral_add_right, MeasureTheory.lintegral_tsum, MeasureTheory.lintegral_const_mul, MeasureTheory.ae_lt_top, MeasureTheory.lintegral_sub, MeasureTheory.lintegral_iInf, MeasureTheory.lintegral_map, MeasureTheory.lintegral_dirac, MeasureTheory.lintegral_count]
   E1: auto
 families: []
@@ -26,7 +26,7 @@ reviewed_by: []
 
 ### Overview
 
-The definition of Section 1 makes monotonicity free, but additivity is not visible: a simple function below $f + g$ need not split into one below $f$ and one below $g$. The way out is a limit theorem. The monotone convergence theorem says that the integral commutes with increasing limits. With the approximation theorem of Section 1 it gives additivity, series and the lemma of Fatou. The section ends with the inequality of Markov and the dominated convergence theorem for functions with values in $[0, \infty]$. All functions are measurable maps $X \to [0, \infty]$ unless the text says otherwise.
+The definition of Section 1 makes monotonicity free, but additivity is not visible: a simple function below $f + g$ need not split into one below $f$ and one below $g$. The way out is a limit theorem. The monotone convergence theorem says that the integral commutes with increasing limits. With the approximation theorem of Section 1 it gives additivity, series and the lemma of Fatou. The section ends with the inequality of Markov, the dominated convergence theorem for functions with values in $[0, \infty]$, and almost everywhere forms of the convergence theorems for increasing and decreasing sequences. All functions are measurable maps $X \to [0, \infty]$ unless the text says otherwise.
 
 ### Definitions
 
@@ -122,6 +122,36 @@ The arguments are `bound`, `∀ n, Measurable (F n)`, `∀ n, F n ≤ᵐ[μ] bou
 <?decl MeasureTheory.lintegral_iInf?>
 :::
 
+The theorems so far ask for measurable functions and for hypotheses at every point. Two forms ask less: the functions need only agree almost everywhere with measurable functions, and the order and the limit need only hold almost everywhere.
+
+**Theorem (Monotone convergence, almost everywhere form).** Let each $f_n$ agree almost everywhere with a measurable function. Suppose that for almost every $x$ the sequence $f_n(x)$ increases and tends to $F(x)$. Then $\int f_n \, d\mu \to \int F \, d\mu$.
+
+*Proof.* Choose measurable $g_n$ with $g_n = f_n$ almost everywhere. Let $N$ be the set of the points where $g_n(x) \ne f_n(x)$ for some $n$, or where $f_n(x)$ does not increase to $F(x)$. It is a countable union of null sets, so it lies in a measurable null set $M$. Put $h_n = g_n \mathbf{1}_{X \setminus M}$. Each $h_n$ is measurable, the sequence $h_n$ increases at every point, and $\sup_n h_n = F$ outside $M$. Section 1 shows that functions that agree almost everywhere have the same integral. So $\int h_n \, d\mu = \int f_n \, d\mu$ and $\int \sup_n h_n \, d\mu = \int F \, d\mu$. Monotone convergence gives $\sup_n \int f_n \, d\mu = \int F \, d\mu$, and an increasing sequence in $[0, \infty]$ tends to its supremum. $\square$
+
+::: mathlib
+`MeasureTheory.lintegral_tendsto_of_tendsto_of_monotone` · `Mathlib.MeasureTheory.Integral.Lebesgue.Add`
+
+The hypotheses are `∀ n, AEMeasurable (f n) μ`, `∀ᵐ x ∂μ, Monotone fun n ↦ f n x` and `∀ᵐ x ∂μ, Tendsto (fun n ↦ f n x) atTop (𝓝 (F x))`. The conclusion is `Tendsto (fun n ↦ ∫⁻ x, f n x ∂μ) atTop (𝓝 (∫⁻ x, F x ∂μ))`. The limit `F` needs no measurability.
+
+<?decl MeasureTheory.lintegral_tendsto_of_tendsto_of_monotone?>
+:::
+
+**Theorem (Decreasing sequences, almost everywhere form).** Let $f_n$ be measurable with $f_{n+1} \le f_n$ almost everywhere for each $n$, and $\int f_0 \, d\mu < \infty$. Then $\int \inf_n f_n \, d\mu = \inf_n \int f_n \, d\mu$.
+
+*Proof.* Let $N$ be the null set of the points where $f_{n+1}(x) > f_n(x)$ for some $n$, or where $f_0(x) = \infty$. The second part is null by the Markov inequality. Outside $N$ the sequence $f_n(x)$ decreases, so $f_n \le f_0$ there, and the functions $g_n = f_0 - f_n$ increase to $f_0 - \inf_n f_n$, because $f_0(x)$ is finite. The functions $g_n$ and $\inf_n f_n$ are measurable. The almost everywhere form of monotone convergence gives
+$$\int (f_0 - \inf_n f_n) \, d\mu = \sup_n \int (f_0 - f_n) \, d\mu.$$
+The subtraction lemma applies to $f_n \le f_0$ and to $\inf_n f_n \le f_0$, since these functions have integrals at most $\int f_0 \, d\mu < \infty$. So
+$$\int f_0 \, d\mu - \int \inf_n f_n \, d\mu = \sup_n \Big( \int f_0 \, d\mu - \int f_n \, d\mu \Big) = \int f_0 \, d\mu - \inf_n \int f_n \, d\mu.$$
+All terms are real numbers, and cancelling $\int f_0 \, d\mu$ gives the claim. $\square$
+
+::: mathlib
+`MeasureTheory.lintegral_iInf_ae` · `Mathlib.MeasureTheory.Integral.Lebesgue.Sub`
+
+The hypotheses are `∀ n, Measurable (f n)`, `∀ n, f n.succ ≤ᵐ[μ] f n` and `∫⁻ a, f 0 a ∂μ ≠ ⊤`. The conclusion is `∫⁻ a, ⨅ n, f n a ∂μ = ⨅ n, ∫⁻ a, f n a ∂μ`. The form `lintegral_iInf` above, with an `Antitone` sequence, is a special case.
+
+<?decl MeasureTheory.lintegral_iInf_ae?>
+:::
+
 ### Examples
 
 **Example (A series of bumps).** On $\mathbb{R}$ with Lebesgue measure, let $f = \sum_{n \ge 0} 2^n \mathbf{1}_{[n, n + 4^{-n})}$. The corollary on series gives $\int f \, d\lambda = \sum_n 2^n 4^{-n} = \sum_n 2^{-n} = 2$. The function is unbounded, and its integral is finite.
@@ -131,6 +161,10 @@ $$\sum_n \sum_m a_{nm} = \sum_m \sum_n a_{nm}.$$
 The value $\infty$ is allowed.
 
 **Counterexample (Mass escapes to infinity).** Let $f_n = \mathbf{1}_{[n, n+1]}$ on $\mathbb{R}$. Then $f_n \to 0$ at every point, and $\int f_n \, d\lambda = 1$. Fatou's inequality is strict: $0 < 1$. The sequence is not increasing, so monotone convergence does not apply. The only bound is $\sup_n f_n = \mathbf{1}_{[0, \infty)}$, with infinite integral, so dominated convergence does not apply.
+
+**Example (Monotone off a null set).** On $[0, 1]$ with Lebesgue measure, let $f_n(x) = 1 - 1/n$ for irrational $x$ and $f_n(x) = 1/n$ for rational $x$. The sequence decreases at the rational points, so it is not monotone. It increases to $1$ outside the null set $\mathbb{Q}$, and the almost everywhere form of monotone convergence gives $\int f_n \, d\lambda \to 1$. Indeed $\int f_n \, d\lambda = 1 - 1/n$.
+
+**Example (Decreasing off a null set).** On $[0, 1]$, let $f_n = \mathbf{1}_{[0, 1/n]} + n \mathbf{1}_{\mathbb{Q} \cap [0, 1]}$ for $n \ge 1$. At rational points the values grow, but outside $\mathbb{Q}$ the sequence decreases, and $\int f_1 \, d\lambda = 1$. The theorem gives $\int \inf_n f_n \, d\lambda = \inf_n 1/n = 0$, which agrees with $\inf_n f_n = 0$ outside $\mathbb{Q} \cup \{0\}$.
 
 **Counterexample (Decreasing limits).** The functions $f_n = \mathbf{1}_{[n, \infty)}$ decrease to $0$, but every $\int f_n \, d\lambda$ is $\infty$. The finiteness hypothesis of `lintegral_iInf` is needed.
 

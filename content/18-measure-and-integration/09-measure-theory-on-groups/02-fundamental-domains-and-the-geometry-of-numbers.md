@@ -6,7 +6,7 @@ modules:
   - Mathlib.MeasureTheory.Group.GeometryOfNumbers
   - Mathlib.MeasureTheory.Group.FoelnerFilter
 explains:
-  E2: [MeasureTheory.IsFundamentalDomain, MeasureTheory.IsFundamentalDomain.measure_eq, MeasureTheory.IsFundamentalDomain.lintegral_eq_tsum, MeasureTheory.IsFundamentalDomain.exists_ne_one_smul_eq, MeasureTheory.covolume, MeasureTheory.QuotientMeasureEqMeasurePreimage, MeasureTheory.exists_pair_mem_lattice_not_disjoint_vadd, MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure, IsFoelner, IsFoelner.amenable]
+  E2: [MeasureTheory.IsFundamentalDomain, MeasureTheory.IsFundamentalDomain.measure_eq, MeasureTheory.IsFundamentalDomain.lintegral_eq_tsum, MeasureTheory.IsFundamentalDomain.exists_ne_one_smul_eq, MeasureTheory.covolume, MeasureTheory.QuotientMeasureEqMeasurePreimage, MeasureTheory.exists_pair_mem_lattice_not_disjoint_vadd, IsFoelner, IsFoelner.amenable]
   E1: auto
 families: []
 requires: [V13, V18.C02, V18.C03, V18.C04, V18.C05]
@@ -60,7 +60,7 @@ The lemma `MeasureTheory.IsFundamentalDomain.measure_le_of_pairwise_disjoint` sa
 
 The file `Mathlib.MeasureTheory.Group.GeometryOfNumbers` proves the theorem of Minkowski. Let $E$ be a finite dimensional real vector space of dimension $n$ with a Haar measure, $L$ a countable subgroup with a fundamental domain $F$, and $s$ a convex set with $-s = s$. The lemma `MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure` says:
 $$2^n \mu(F) < \mu(s) \implies s \text{ contains a point of } L \setminus \{0\}.$$
-The proof applies the lemma of Blichfeldt to $\tfrac{1}{2} s$. This gives $x \ne y$ in $\tfrac{1}{2} s$ with $x - y \in L$. Symmetry and convexity put $x - y = \tfrac{1}{2}(2x) + \tfrac{1}{2}(-2y)$ in $s$. The lemma `MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_le_measure` allows equality, for a compact set and a discrete lattice. Algebraic number theory uses these lemmas to prove the finiteness of the class group and the unit theorem of Dirichlet.
+The proof applies the lemma of Blichfeldt to $\tfrac{1}{2} s$. This gives $x \ne y$ in $\tfrac{1}{2} s$ with $x - y \in L$. Symmetry and convexity put $x - y = \tfrac{1}{2}(2x) + \tfrac{1}{2}(-2y)$ in $s$. The lemma `MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_le_measure` allows equality, for a compact set and a discrete lattice. Algebraic number theory uses these lemmas to prove the finiteness of the class group and the unit theorem of Dirichlet. Section 5 of this chapter proves the lemma of Blichfeldt and the theorem of Minkowski in full.
 
 #### Interior, frontier and quotient measures
 

@@ -7,7 +7,7 @@ modules:
   - Mathlib.MeasureTheory.Group.Convolution
   - Mathlib.MeasureTheory.Group.IntegralConvolution
 explains:
-  E2: [MeasureTheory.convolution, MeasureTheory.ConvolutionExistsAt, MeasureTheory.ConvolutionExists, MeasureTheory.convolution_def, HasCompactSupport.continuous_convolution_right, MeasureTheory.integral_convolution, MeasureTheory.convolution_tendsto_right, MeasureTheory.lconvolution, MeasureTheory.Measure.conv, MeasureTheory.integral_conv]
+  E2: [MeasureTheory.ConvolutionExistsAt, MeasureTheory.ConvolutionExists, MeasureTheory.convolution_def, HasCompactSupport.continuous_convolution_right, MeasureTheory.integral_convolution, MeasureTheory.convolution_tendsto_right, MeasureTheory.lconvolution, MeasureTheory.Measure.conv, MeasureTheory.integral_conv]
   E1: auto
 families: []
 requires: [V13, V18.C04, V18.C05, V18.C06, V18.C07, V18.C08]
@@ -39,7 +39,7 @@ The function `MeasureTheory.convolution f g L μ` takes $f : G \to E$, $g : G \t
 $$(f * g)(x) = \int L(f(t), g(x - t)) \, d\mu(t).$$
 The bilinear map makes one definition cover many cases. For scalar functions, `L` is the multiplication `ContinuousLinearMap.mul 𝕜 𝕜`, and `MeasureTheory.convolution_mul` gives the usual formula. For a scalar function and a vector function, `L` is `ContinuousLinearMap.lsmul ℝ ℝ`, and `MeasureTheory.convolution_lsmul` gives $\int f(t) \, g(x - t) \, d\mu(t)$ with scalar multiplication. The notation `f ⋆[L, μ] g` for this function is available after `open Convolution`.
 
-The integral has the junk value $0$ when the integrand is not integrable. The predicate `MeasureTheory.ConvolutionExistsAt f g x L μ` says that the integrand at $x$ is integrable, and `MeasureTheory.ConvolutionExists f g L μ` says that this holds at every $x$. Most theorems about the value need one of these predicates.
+The integral has the junk value $0$ when the integrand is not integrable. The predicate `MeasureTheory.ConvolutionExistsAt f g x L μ` says that the integrand at $x$ is integrable, and `MeasureTheory.ConvolutionExists f g L μ` says that this holds at every $x$. Most theorems about the value need one of these predicates. Section 6 of this chapter proves the main theorem on the convolution of integrable functions in full.
 
 #### When the convolution exists
 

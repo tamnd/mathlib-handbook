@@ -8,7 +8,7 @@ modules:
   - Mathlib.MeasureTheory.Measure.LevyConvergence
   - Mathlib.MeasureTheory.Measure.ResolventTransform
 explains:
-  E2: [MeasureTheory.charFun, MeasureTheory.charFunDual, MeasureTheory.Measure.ext_of_charFun, MeasureTheory.charFun_conv, MeasureTheory.charFun_eq_prod_iff, MeasureTheory.iteratedDeriv_charFun_zero, MeasureTheory.measureReal_abs_gt_le_integral_charFun, MeasureTheory.isTightMeasureSet_of_tendsto_charFun, MeasureTheory.ProbabilityMeasure.tendsto_iff_tendsto_charFun, MeasureTheory.resolventTransform]
+  E2: [MeasureTheory.charFunDual, MeasureTheory.Measure.ext_of_charFun, MeasureTheory.charFun_conv, MeasureTheory.charFun_eq_prod_iff, MeasureTheory.iteratedDeriv_charFun_zero, MeasureTheory.measureReal_abs_gt_le_integral_charFun, MeasureTheory.isTightMeasureSet_of_tendsto_charFun, MeasureTheory.resolventTransform]
   E1: auto
 families: []
 requires: [V13, V15, V16, V18.C04, V18.C05, V18.C06, V18.C08, V18.C09]
@@ -36,7 +36,7 @@ This section describes the definition and the computation rules, the uniqueness 
 
 #### The definition
 
-The characteristic function `MeasureTheory.charFun μ` is defined on a real inner product space, and `MeasureTheory.charFun_apply` gives its value as the integral of `Complex.exp (⟪x, t⟫ * I)`. On $\mathbb{R}$ the inner product is the product, `MeasureTheory.charFun_apply_real`. For a normed space without an inner product, the variable is a continuous linear form: `MeasureTheory.charFunDual μ L` is $\int e^{i L(x)} \, d\mu(x)$ for $L$ in the dual space. On an inner product space the two agree through the Riesz map, `MeasureTheory.charFun_eq_charFunDual_toDualMap`. The connection with the Fourier transform of Mathlib is `MeasureTheory.charFun_eq_fourierIntegral`.
+The characteristic function `MeasureTheory.charFun μ` is defined on a real inner product space, and `MeasureTheory.charFun_apply` gives its value as the integral of `Complex.exp (⟪x, t⟫ * I)`. On $\mathbb{R}$ the inner product is the product, `MeasureTheory.charFun_apply_real`. For a normed space without an inner product, the variable is a continuous linear form: `MeasureTheory.charFunDual μ L` is $\int e^{i L(x)} \, d\mu(x)$ for $L$ in the dual space. On an inner product space the two agree through the Riesz map, `MeasureTheory.charFun_eq_charFunDual_toDualMap`. The connection with the Fourier transform of Mathlib is `MeasureTheory.charFun_eq_fourierIntegral`. Section 7 of this chapter treats the definition and its basic properties with proofs.
 
 The basic values: $\varphi_\mu(0) = \mu(E)$, `MeasureTheory.charFun_zero`, and $|\varphi_\mu(t)| \le 1$ for a probability measure, `MeasureTheory.norm_charFun_le_one`. For a point mass, $\varphi_{\delta_x}(t) = e^{i \langle x, t \rangle}$, `MeasureTheory.charFun_dirac`. The value at $-t$ is the complex conjugate of the value at $t$, `MeasureTheory.charFun_neg`, since $e^{-i\theta}$ is the conjugate of $e^{i\theta}$. Under a translation by $a$, the image measure has the characteristic function $\varphi_\mu(t) e^{i \langle a, t \rangle}$, `MeasureTheory.charFun_map_const_add`. On $\mathbb{R}$, the image under $x \mapsto c x$ has the characteristic function $\varphi_\mu(c t)$, `MeasureTheory.charFun_map_mul`. The function is continuous for a finite $\mu$, `MeasureTheory.continuous_charFun`, by dominated convergence with the bound $1$.
 
@@ -76,7 +76,7 @@ The file `Mathlib.MeasureTheory.Measure.LevyConvergence` proves the theorem in a
 
 The second step uses the separating algebra again. A tight sequence whose integrals converge for every element of a separating star subalgebra converges weakly, `MeasureTheory.ProbabilityMeasure.tendsto_of_tight_of_separatesPoints`. The proof applies the theorem of Prokhorov of Section 3: every subsequence has a further subsequence with a weak limit, and the limit is $\mu$ by the uniqueness from the algebra. The integrals of the trigonometric polynomials converge when the characteristic functions converge, `MeasureTheory.ProbabilityMeasure.tendsto_charPoly_of_tendsto_charFun`.
 
-The result is `MeasureTheory.ProbabilityMeasure.tendsto_iff_tendsto_charFun`: in a finite dimensional inner product space, a sequence of probability measures converges weakly to $\mu$ if and only if the characteristic functions converge pointwise to $\varphi_\mu$. The direction from characteristic functions to weak convergence alone is `MeasureTheory.ProbabilityMeasure.tendsto_of_tendsto_charFun`. For random variables, the form with convergence in distribution is `MeasureTheory.tendstoInDistribution_iff_tendsto_charFun`.
+The result is `MeasureTheory.ProbabilityMeasure.tendsto_iff_tendsto_charFun`: in a finite dimensional inner product space, a sequence of probability measures converges weakly to $\mu$ if and only if the characteristic functions converge pointwise to $\varphi_\mu$. The direction from characteristic functions to weak convergence alone is `MeasureTheory.ProbabilityMeasure.tendsto_of_tendsto_charFun`. For random variables, the form with convergence in distribution is `MeasureTheory.tendstoInDistribution_iff_tendsto_charFun`. Section 7 of this chapter proves the theorem in full.
 
 #### The resolvent transform
 

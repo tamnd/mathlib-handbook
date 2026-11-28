@@ -7,8 +7,8 @@ modules:
   - Mathlib.MeasureTheory.Function.ConvergenceInMeasure
   - Mathlib.MeasureTheory.Function.ConvergenceInDistribution
 explains:
-  E3: [MeasureTheory.tendsto_integral_of_dominated_convergence, MeasureTheory.integral_tsum, MeasureTheory.tendstoUniformlyOn_of_ae_tendsto, MeasureTheory.TendstoInMeasure]
-  E2: [MeasureTheory.tendsto_integral_filter_of_dominated_convergence, MeasureTheory.hasSum_integral_of_dominated_convergence, MeasureTheory.integral_tsum_of_summable_integral_norm, intervalIntegral.continuous_of_dominated_interval, MeasureTheory.tendstoInMeasure_of_tendsto_ae, MeasureTheory.TendstoInMeasure.exists_seq_tendsto_ae]
+  E3: [MeasureTheory.tendsto_integral_of_dominated_convergence, MeasureTheory.integral_tsum, MeasureTheory.tendstoUniformlyOn_of_ae_tendsto, MeasureTheory.TendstoInMeasure, intervalIntegral.continuous_of_dominated_interval]
+  E2: [MeasureTheory.tendsto_integral_filter_of_dominated_convergence, MeasureTheory.hasSum_integral_of_dominated_convergence, MeasureTheory.integral_tsum_of_summable_integral_norm, MeasureTheory.tendstoInMeasure_of_tendsto_ae, MeasureTheory.TendstoInMeasure.exists_seq_tendsto_ae]
   E1: auto
 families: []
 requires: [V13, V15, V18.C02, V18.C03, V18.C04]
@@ -83,10 +83,16 @@ $$\int \sum_k f_k \, d\mu = \sum_k \int f_k \, d\mu.$$
 
 *Proof.* In a metric space, continuity at $y$ follows from sequential continuity. Let $y_n \to y$. For almost every $x$, $F(y_n, x) \to F(y, x)$. The bound $g$ does not depend on $n$, and the theorem gives $\int F(y_n, x) \, d\mu(x) \to \int F(y, x) \, d\mu(x)$. $\square$
 
+For a measure $\mu$ on $\mathbb{R}$ and reals $a, b$, the *oriented integral* is $\int_a^b f \, d\mu = \int_{(a, b]} f \, d\mu$ if $a \le b$ and $\int_a^b f \, d\mu = -\int_{(b, a]} f \, d\mu$ if $b < a$. Chapter 8 studies it in detail. Write $I_{a,b} = (\min(a, b), \max(a, b)]$.
+
+**Theorem (Continuity of parameter integrals over an interval).** Let $Y$ be a first countable topological space, $\mu$ a measure on $\mathbb{R}$, and $F : Y \times \mathbb{R} \to E$. Suppose that each $F(y, \cdot)$ is almost everywhere strongly measurable on $I_{a,b}$, that $g$ is integrable on $I_{a,b}$ with $\|F(y, t)\| \le g(t)$ for all $y$ and almost every $t \in I_{a,b}$, and that $y \mapsto F(y, t)$ is continuous for almost every $t \in I_{a,b}$. Then $y \mapsto \int_a^b F(y, t) \, d\mu(t)$ is continuous.
+
+*Proof.* Let $\nu = \mu|_{I_{a,b}}$. Then $\int_a^b F(y, t) \, d\mu(t) = \pm \int F(y, t) \, d\nu(t)$, with the sign $+$ if $a \le b$ and $-$ otherwise, and the sign does not depend on $y$. The hypotheses hold for $\nu$ almost every $t$, by the proposition on the almost everywhere filter of a restriction in Chapter 2. In a first countable space, a map is continuous at $y$ if it maps each sequence $y_n \to y$ to a convergent sequence with the limit at $y$ (Volume 13). Let $y_n \to y$. Then $F(y_n, t) \to F(y, t)$ for $\nu$ almost every $t$, with the bound $g$ for every $n$, and the dominated convergence theorem for $\nu$ gives $\int F(y_n, t) \, d\nu(t) \to \int F(y, t) \, d\nu(t)$. Multiplication by the fixed sign keeps the limit. $\square$
+
 ::: mathlib
 `intervalIntegral.continuous_of_dominated_interval` · `Mathlib.MeasureTheory.Integral.DominatedConvergence`
 
-The corollary for an integral over an interval, which Chapter 8 defines. The general form `MeasureTheory.continuous_of_dominated` is in `Mathlib.MeasureTheory.Integral.Bochner.Basic` and needs only a first countable parameter space.
+The theorem, with the interval written `Set.uIoc a b` and the integral `∫ t in a..b, F x t ∂μ`. The pointwise form is `intervalIntegral.continuousAt_of_dominated_interval`. The general form `MeasureTheory.continuous_of_dominated` is in `Mathlib.MeasureTheory.Integral.Bochner.Basic` and needs only a first countable parameter space.
 
 <?decl intervalIntegral.continuous_of_dominated_interval?>
 <?decl MeasureTheory.continuous_of_dominated?>

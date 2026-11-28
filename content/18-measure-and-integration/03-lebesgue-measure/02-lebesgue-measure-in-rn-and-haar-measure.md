@@ -14,7 +14,7 @@ modules:
   - Mathlib.MeasureTheory.Constructions.SubmoduleQuotient
 explains:
   E3: [MeasureTheory.Measure.IsAddHaarMeasure, MeasureTheory.Measure.addHaarMeasure, MeasureTheory.Measure.addHaarMeasure_unique, MeasureTheory.Measure.isAddLeftInvariant_eq_smul, MeasureTheory.Measure.addHaar_image_linearMap, MeasureTheory.Measure.addHaar_smul, Real.volume_Icc_pi, Real.map_matrix_volume_pi_eq_smul_volume_pi, InnerProductSpace.volume_ball]
-  E2: [Real.volume_pi_Ioo, Real.volume_pi_Ioc, Real.volume_preserving_transvectionStruct, Real.smul_map_diagonal_volume_pi, Real.map_linearMap_volume_pi_eq_smul_volume_pi, MeasureTheory.Measure.addHaar_preimage_linearMap, MeasureTheory.Measure.map_linearMap_addHaar_eq_smul_addHaar, MeasureTheory.Measure.addHaar_ball, MeasureTheory.Measure.addHaar_closedBall, MeasureTheory.Measure.addHaar_submodule, MeasureTheory.Measure.addHaar_affineSubspace, MeasureTheory.Measure.addHaar_sphere, MeasureTheory.Measure.addHaar_parallelepiped, MeasureTheory.Measure.haarMeasure, MeasureTheory.Measure.haarMeasure_unique, MeasureTheory.Measure.addHaarMeasure_self, MeasureTheory.Measure.addHaarScalarFactor, MeasureTheory.Measure.haar.haarContent, MeasureTheory.Measure.haar.index, MeasureTheory.Measure.IsAddLeftInvariant, MeasureTheory.measure_preimage_add, Module.Basis.addHaar, Module.Basis.parallelepiped, measureSpaceOfInnerProductSpace, Real.measureSpace, OrthonormalBasis.volume_parallelepiped, EuclideanSpace.volume_ball]
+  E2: [Real.volume_pi_Ioo, Real.volume_pi_Ioc, Real.volume_preserving_transvectionStruct, Real.smul_map_diagonal_volume_pi, Real.map_linearMap_volume_pi_eq_smul_volume_pi, MeasureTheory.Measure.addHaar_preimage_linearMap, MeasureTheory.Measure.map_linearMap_addHaar_eq_smul_addHaar, MeasureTheory.Measure.addHaar_ball, MeasureTheory.Measure.addHaar_closedBall, MeasureTheory.Measure.addHaar_submodule, MeasureTheory.Measure.addHaar_affineSubspace, MeasureTheory.Measure.addHaar_sphere, MeasureTheory.Measure.addHaar_parallelepiped, MeasureTheory.Measure.haarMeasure_unique, MeasureTheory.Measure.addHaarMeasure_self, MeasureTheory.Measure.addHaarScalarFactor, MeasureTheory.Measure.haar.haarContent, MeasureTheory.Measure.haar.index, MeasureTheory.Measure.IsAddLeftInvariant, MeasureTheory.measure_preimage_add, Module.Basis.addHaar, Module.Basis.parallelepiped, measureSpaceOfInnerProductSpace, OrthonormalBasis.volume_parallelepiped, EuclideanSpace.volume_ball]
   E1: auto
 families: []
 requires: [V07, V13, V18.C01, V18.C02]
@@ -121,7 +121,7 @@ The theorem for any additive Haar measure `μ` on a finite dimensional real norm
 
 **Theorem 4 (Haar).** Let $G$ be a locally compact Hausdorff group. There is a Haar measure on $G$, and any two Haar measures differ by a positive constant factor.
 
-The proof is long, and this volume does not give it. Haar's idea is to count coverings. For a compact $K$ and an open $U \ni 0$, let $(K : U)$ be the least number of translates of $U$ that cover $K$. Fix a compact $K_0$ with nonempty interior. A limit of the ratios $(K : U)/(K_0 : U)$ along smaller and smaller $U$ is an invariant content, and Chapter 2, Section 2 turns it into a measure.
+Section 5 of this chapter gives the construction of the measure in full. Haar's idea is to count coverings. For a compact $K$ and an open $U \ni 0$, let $(K : U)$ be the least number of translates of $U$ that cover $K$. Fix a compact $K_0$ with nonempty interior. A limit of the ratios $(K : U)/(K_0 : U)$ along smaller and smaller $U$ is an invariant content, and Chapter 2, Section 2 turns it into a measure.
 
 ::: mathlib
 `MeasureTheory.Measure.addHaarMeasure` · `Mathlib.MeasureTheory.Measure.Haar.Basic`
@@ -134,7 +134,7 @@ The proof is long, and this volume does not give it. Haar's idea is to count cov
 ::: mathlib
 `MeasureTheory.Measure.addHaarMeasure_unique` · `Mathlib.MeasureTheory.Measure.Haar.Basic`
 
-Uniqueness on a second countable group: a σ-finite left invariant `μ` equals `μ K₀ • addHaarMeasure K₀`. The volume of a finite dimensional inner product space is defined this way (`measureSpaceOfInnerProductSpace`): it is `Module.Basis.addHaar` of an orthonormal basis, the Haar measure that gives the parallelepiped of the basis the value $1$ (`OrthonormalBasis.volume_parallelepiped`). `Real.measureSpace` is the case of $\mathbb{R}$.
+Uniqueness on a second countable group: a σ-finite left invariant `μ` equals `μ K₀ • addHaarMeasure K₀`. The volume of a finite dimensional inner product space is defined this way (`measureSpaceOfInnerProductSpace`): it is `Module.Basis.addHaar` of an orthonormal basis, the Haar measure that gives the parallelepiped of the basis the value $1$ (`OrthonormalBasis.volume_parallelepiped`). `Real.measureSpace` is the case of $\mathbb{R}$. Section 5 of this chapter proves `haarMeasure` and `Real.measureSpace` in full.
 
 <?decl MeasureTheory.Measure.addHaarMeasure_unique?>
 :::

@@ -7,7 +7,7 @@ modules:
   - Mathlib.Analysis.BoxIntegral.Integrability
   - Mathlib.Analysis.BoxIntegral.DivergenceTheorem
 explains:
-  E2: [BoxIntegral.IntegrationParams, BoxIntegral.IntegrationParams.Riemann, BoxIntegral.IntegrationParams.Henstock, BoxIntegral.IntegrationParams.McShane, BoxIntegral.IntegrationParams.GP, BoxIntegral.integralSum, BoxIntegral.HasIntegral, BoxIntegral.integral, MeasureTheory.IntegrableOn.hasBoxIntegral, BoxIntegral.hasIntegral_GP_divergence_of_forall_hasDerivWithinAt]
+  E2: [BoxIntegral.IntegrationParams, BoxIntegral.IntegrationParams.Riemann, BoxIntegral.IntegrationParams.Henstock, BoxIntegral.IntegrationParams.McShane, BoxIntegral.IntegrationParams.GP, BoxIntegral.HasIntegral, BoxIntegral.integral, MeasureTheory.IntegrableOn.hasBoxIntegral, BoxIntegral.hasIntegral_GP_divergence_of_forall_hasDerivWithinAt]
   E1: auto
 families: []
 requires: [V13, V18.C02, V18.C05]
@@ -58,7 +58,7 @@ For a box `I` and parameters `l`, the predicate `BoxIntegral.IntegrationParams.M
 
 #### The definition of the integral
 
-The integral sum is `BoxIntegral.integralSum f vol π`. It takes a box additive map `vol : ι →ᵇᵃ (E →L[ℝ] F)` and applies `vol J` to `f (tag J)`. For a measure, the volume is `BoxIntegral.BoxAdditiveMap.toSMul (MeasureTheory.Measure.toBoxAdditive μ)`, and the sum is the usual Riemann sum. The bilinear form lets one definition cover integrals of vector valued functions against vector valued volumes.
+The integral sum is `BoxIntegral.integralSum f vol π`. It takes a box additive map `vol : ι →ᵇᵃ (E →L[ℝ] F)` and applies `vol J` to `f (tag J)`. For a measure, the volume is `BoxIntegral.BoxAdditiveMap.toSMul (MeasureTheory.Measure.toBoxAdditive μ)`, and the sum is the usual Riemann sum. The bilinear form lets one definition cover integrals of vector valued functions against vector valued volumes. Section 3 of this chapter treats the integral sum in full and proves that continuous functions are integrable.
 
 | Lean name | Meaning |
 |---|---|
