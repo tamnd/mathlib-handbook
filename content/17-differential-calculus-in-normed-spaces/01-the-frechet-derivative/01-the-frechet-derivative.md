@@ -13,7 +13,7 @@ modules:
   - Mathlib.Analysis.Calculus.Conformal.InnerProduct
   - Mathlib.Analysis.Calculus.DiffContOnCl
 explains:
-  E3: [HasFDerivAt, fderiv, HasFDerivAt.unique, HasFDerivAt.continuousAt]
+  E3: [HasFDerivAt, fderiv, HasFDerivAt.unique, HasFDerivAt.continuousAt, Differentiable, DifferentiableOn]
   E2: [DifferentiableAt, hasFDerivAt_iff_isLittleO_nhds_zero, HasFDerivAt.fderiv, fderiv_zero_of_not_differentiableAt, ContinuousLinearMap.hasFDerivAt, hasFDerivAt_const, HasFDerivAtFilter]
   E1: auto
 families: []
@@ -30,7 +30,7 @@ reviewed_by: []
 
 ### Overview
 
-In one variable the derivative $f'(a)$ is a number, a slope. For a map $f : E \to F$ between normed spaces a slope makes no sense, because $E$ has many directions. The right object is the linear approximation itself: a continuous linear map $Df(x) : E \to F$ with $f(x + h) = f(x) + Df(x)h + o(\|h\|)$. This section defines this derivative, proves that it is unique and that a differentiable map is continuous, and computes it in five examples. The one-variable derivative of Volume 15, Chapter 3 is the special case $E = \mathbb{K}$.
+In one variable the derivative $f'(a)$ is a number, a slope. For a map $f : E \to F$ between normed spaces a slope makes no sense, because $E$ has many directions. The right object is the linear approximation itself: a continuous linear map $Df(x) : E \to F$ with $f(x + h) = f(x) + Df(x)h + o(\|h\|)$. This section defines this derivative and the maps that are differentiable everywhere or on a set, proves that the derivative is unique and that a differentiable map is continuous, and computes it in seven examples. The one-variable derivative of Volume 15, Chapter 3 is the special case $E = \mathbb{K}$.
 
 Throughout, $E$ and $F$ are normed spaces over $\mathbb{K}$, where $\mathbb{K}$ is $\mathbb{R}$ or $\mathbb{C}$. Volume 16 defines the space $L(E, F)$ of continuous linear maps with the operator norm $\|A\| = \sup_{h \neq 0} \|Ah\|/\|h\|$, so that $\|Ah\| \le \|A\|\,\|h\|$.
 
@@ -66,6 +66,36 @@ An equation `fderiv 𝕜 f x = A` says nothing about $f$ unless $f$ is different
 
 <?decl fderiv?>
 <?decl fderiv_zero_of_not_differentiableAt?>
+:::
+
+**Definition (Differentiable map).** A map $f : E \to F$ is *differentiable* if it is differentiable at every point $x \in E$.
+
+This is the global hypothesis of most theorems of this volume, for example the mean value inequality of Chapter 3. Its first properties come from the theorem on continuity below: a differentiable map is continuous, because it is continuous at each point. A constant map and a continuous linear map are differentiable (Examples below), and the identity of $E$ is differentiable with derivative $\operatorname{id}$ at each point.
+
+::: mathlib
+`Differentiable` · `Mathlib.Analysis.Calculus.FDeriv.Defs`
+
+`Differentiable 𝕜 f` is defined as `∀ x, DifferentiableAt 𝕜 f x`. The basic lemmas are `Differentiable.differentiableAt`, `Differentiable.continuous`, `differentiable_id` and `differentiable_const`.
+
+<?decl Differentiable?>
+:::
+
+**Definition (Differentiable on a set).** Let $s \subseteq E$ and $f : E \to F$. Then $f$ is *differentiable on $s$* if for each $x \in s$ there is $L \in L(E, F)$ with
+$$f(y) = f(x) + L(y - x) + o(\|y - x\|) \quad \text{as } y \to x \text{ with } y \in s.$$
+
+The motivation is a map that is only defined or only regular on a part of $E$, such as $\sqrt{x}$ on $[0, \infty)$ or a map on a closed ball. Only the points of $s$ enter the condition, and $L$ need not be unique when $s$ is small near $x$; Section 2 studies this "derivative within $s$". The first properties follow at once from the definition.
+
+- If $f$ is differentiable on $t$ and $s \subseteq t$, then $f$ is differentiable on $s$, because a limit along $t$ is also a limit along the smaller set $s$.
+- $f$ is differentiable on $E$ if and only if $f$ is differentiable, because the condition along $y \in E$ is the definition of differentiability at $x$.
+- If $s$ is open, then $f$ is differentiable on $s$ if and only if $f$ is differentiable at each point of $s$. Indeed, for $x \in s$ there is $\delta > 0$ with $B(x, \delta) \subseteq s$, so the points $y \in s$ near $x$ are all the points near $x$.
+- If $f$ is differentiable on $s$, then $f$ is continuous on $s$: the proof of the continuity theorem below, with $h = y - x$ restricted to $y \in s$, gives $\|f(y) - f(x)\| \le C\|y - x\|$ for $y \in s$ near $x$.
+
+::: mathlib
+`DifferentiableOn` · `Mathlib.Analysis.Calculus.FDeriv.Defs`
+
+`DifferentiableOn 𝕜 f s` is `∀ x ∈ s, DifferentiableWithinAt 𝕜 f s x`, with the limit along `𝓝[s] x`. The properties above are `DifferentiableOn.mono`, `differentiableOn_univ`, `DifferentiableOn.differentiableAt` (which asks for `s ∈ 𝓝 x`) and `DifferentiableOn.continuousOn`.
+
+<?decl DifferentiableOn?>
 :::
 
 ### Theorems and proofs
@@ -145,6 +175,10 @@ The map $h \mapsto 2\langle x, h\rangle$ is linear and continuous with norm $2\|
 <?decl hasStrictFDerivAt_norm_sq?>
 :::
 
+**Example (Differentiable maps on $\mathbb{R}$).** Let $f(x) = x|x|$ on $\mathbb{R}$. For $x \neq 0$ the map equals $x^2$ or $-x^2$ near $x$, so it is differentiable at $x$ with derivative $2|x|$. At $0$, $|f(h) - f(0)| = h^2 = o(|h|)$, so $Df(0) = 0$. So $f$ is differentiable, although $|x|$ is not differentiable at $0$. The map $x \mapsto \|x\|^2$ of the previous example is differentiable on every real inner product space.
+
+**Example (Differentiable on a set but not at every point of it).** Let $f(x) = x^{3/2}$ for $x \ge 0$ and $f(x) = 0$ for $x < 0$, and let $s = [0, \infty)$. For $x > 0$ the one-variable rule gives the derivative $\frac32 x^{1/2}$. At $0$, $|f(y) - f(0)| = y^{3/2} = o(y)$ for $y \in s$, so $L = 0$ works and $f$ is differentiable on $s$. The square root $g(x) = \sqrt{x}$ on $s$ is not differentiable on $s$: a derivative $L h = ch$ at $0$ would give $|\sqrt{y} - cy| \le y$ for small $y > 0$, so $1/\sqrt{y} \le |c| + 1$, which fails as $y \to 0$. It is differentiable on the open set $(0, \infty)$, by the third property above.
+
 **Counterexample (The norm at $0$).** Let $E \neq \{0\}$ be a real normed space and $f(x) = \|x\|$. Suppose that $L$ is a derivative of $f$ at $0$. Then $\|h\| = Lh + r(h)$, and with $-h$ in place of $h$, $\|h\| = -Lh + r(-h)$. Adding the two equations gives $2\|h\| = r(h) + r(-h)$. For $\varepsilon = \frac12$ and small $h \neq 0$, the right side has absolute value at most $\|h\|$, and $2\|h\| \le \|h\|$ is false. So the norm is not differentiable at $0$. Away from $0$ the Euclidean norm is differentiable, with $D\|\cdot\|(x)h = \langle x, h\rangle/\|x\|$ by the chain rule of Chapter 2, while the norm $\max(|x|, |y|)$ of $\mathbb{R}^2$ is not differentiable at $(1, 1)$ (Exercise 3).
 
 ::: mathlib
@@ -181,6 +215,8 @@ Common errors of a learner:
 4. (B) Let $f : E \to F$ be differentiable at $x$ and $A \in L(F, G)$. Show from the definition that $A \circ f$ is differentiable at $x$ with $D(A \circ f)(x) = A \circ Df(x)$.
 5. (B) Let $E = C([0, 1])$ with the sup norm and $F(u) = u^2$, the pointwise square. Show that $F : E \to E$ is differentiable with $DF(u)h = 2uh$.
 6. (C) Let $E$ be a real normed space and $f : E \to \mathbb{R}$ with $|f(x)| \le \|x\|^2$ for all $x$. Show that $f$ is differentiable at $0$ with $Df(0) = 0$. Give such an $f$ on $\mathbb{R}$ that is continuous only at $0$.
+7. (A) Let $f$ be differentiable on $t$ and let $s \subseteq t$. Show from the definition that $f$ is differentiable on $s$. Show that $f(x) = |x|$ is differentiable on $[0, \infty)$ although it is not differentiable.
+8. (B) Let $s \subseteq E$ be open. Show that $f$ is differentiable on $s$ if and only if $f$ is differentiable at each point of $s$. Give a closed set $s \subseteq \mathbb{R}$ and a map that is differentiable on $s$ but not differentiable at a point of $s$.
 
 ### Notes and history
 

@@ -7,8 +7,8 @@ modules:
   - Mathlib.Analysis.Calculus.FDeriv.Prod
   - Mathlib.Analysis.Calculus.FDeriv.Equiv
 explains:
-  E3: [HasFDerivAt.comp, HasFDerivAt.add, HasFDerivAt.prodMk]
-  E2: [HasFDerivAt.const_smul, HasFDerivAt.sub, HasFDerivAt.sum, fderiv_add, fderiv_comp, DifferentiableAt.comp, hasFDerivAt_fst, hasFDerivAt_prodMk_left, hasFDerivAt_pi, ContinuousLinearEquiv.comp_hasFDerivAt_iff]
+  E3: [HasFDerivAt.comp, HasFDerivAt.add, HasFDerivAt.prodMk, fderiv_comp]
+  E2: [HasFDerivAt.const_smul, HasFDerivAt.sub, HasFDerivAt.sum, fderiv_add, DifferentiableAt.comp, hasFDerivAt_fst, hasFDerivAt_prodMk_left, hasFDerivAt_pi, ContinuousLinearEquiv.comp_hasFDerivAt_iff]
   E1: auto
 families: []
 requires: [V17.C01, V07, V15.C03]
@@ -87,12 +87,26 @@ The bound $\|k(h)\| \le C\|h\|$ is the key step. It replaces the division by $k(
 ::: mathlib
 `HasFDerivAt.comp` · `Mathlib.Analysis.Calculus.FDeriv.Comp`
 
-`HasFDerivAt.comp x (hg : HasFDerivAt g g' (f x)) (hf : HasFDerivAt f f' x) : HasFDerivAt (g ∘ f) (g'.comp f') x`. The point `x` is an explicit argument, because Lean cannot find it from the hypothesis on `g`, which mentions only `f x`. The function forms are `fderiv_comp`, with the two hypotheses of differentiability, and `DifferentiableAt.comp`. For a curve, `HasFDerivAt.comp_hasDerivAt` combines a Fréchet derivative with the derivative of Volume 15.
+`HasFDerivAt.comp x (hg : HasFDerivAt g g' (f x)) (hf : HasFDerivAt f f' x) : HasFDerivAt (g ∘ f) (g'.comp f') x`. The point `x` is an explicit argument, because Lean cannot find it from the hypothesis on `g`, which mentions only `f x`. The predicate form for `DifferentiableAt` is `DifferentiableAt.comp`. For a curve, `HasFDerivAt.comp_hasDerivAt` combines a Fréchet derivative with the derivative of Volume 15.
 
 <?decl HasFDerivAt.comp?>
-<?decl fderiv_comp?>
 <?decl DifferentiableAt.comp?>
 <?decl HasFDerivAt.comp_hasDerivAt?>
+:::
+
+**Theorem (Chain rule for the derivative function).** Let $f$ be differentiable at $x$ and $g$ differentiable at $f(x)$. Then
+$$\operatorname{fderiv}(g \circ f)\,x = \operatorname{fderiv} g\,(f(x)) \circ \operatorname{fderiv} f\,x.$$
+
+*Proof.* By the definition of `fderiv` in Chapter 1, $\operatorname{fderiv} f\,x = Df(x)$ and $\operatorname{fderiv} g\,(f(x)) = Dg(f(x))$, because both maps are differentiable at these points. The chain rule shows that $Dg(f(x)) \circ Df(x)$ is a derivative of $g \circ f$ at $x$. So $g \circ f$ is differentiable at $x$, and by the uniqueness of the derivative (Chapter 1, Section 1) $\operatorname{fderiv}(g \circ f)\,x$ equals this derivative. $\square$
+
+The two hypotheses cannot be dropped, even when $g \circ f$ is differentiable. The counterexample in the Examples part shows this.
+
+::: mathlib
+`fderiv_comp` · `Mathlib.Analysis.Calculus.FDeriv.Comp`
+
+`fderiv_comp x (hg : DifferentiableAt 𝕜 g (f x)) (hf : DifferentiableAt 𝕜 f x) : fderiv 𝕜 (g ∘ f) x = (fderiv 𝕜 g (f x)).comp (fderiv 𝕜 f x)`, written with `∘SL`. The proof is `(hg.hasFDerivAt.comp x hf.hasFDerivAt).fderiv`, the argument of the text. For a lambda form `fun y => g (f y)` there is `fderiv_fun_comp`.
+
+<?decl fderiv_comp?>
 :::
 
 **Theorem (Maps into a product).** The map $f = (f_1, f_2) : E \to F \times G$ is differentiable at $x$ if and only if $f_1$ and $f_2$ are. Then $Df(x) = (Df_1(x), Df_2(x))$. The same holds for a finite product $\prod_i F_i$, with $Df(x)h = (Df_i(x)h)_i$.
@@ -142,6 +156,12 @@ and in $\mathbb{R}^n$ the gradient of $q$ is $2A^{\mathsf T}Ax$.
 
 **Counterexample (Product of derivatives in the wrong order).** Let $f(x) = Ax$ and $g(y) = By$ on $\mathbb{R}^2$, with $A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ and $B = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}$. Then $D(g \circ f) = BA = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}$, while $AB = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$. The chain rule composes in the order of the maps: the derivative of the outer map stands on the left.
 
+**Example (The derivative function of a composite).** Let $f(x, y) = (x + y, xy)$ and $g(u, v) = u^2 - 2v$, so $(g \circ f)(x, y) = (x + y)^2 - 2xy = x^2 + y^2$. Both maps are differentiable everywhere, with $\operatorname{fderiv} g\,(u, v)(a, b) = 2ua - 2b$ and $\operatorname{fderiv} f\,(x, y)(h, k) = (h + k, yh + xk)$. The theorem gives
+$$\operatorname{fderiv}(g \circ f)\,(x, y)(h, k) = 2(x + y)(h + k) - 2(yh + xk) = 2xh + 2yk,$$
+which is the derivative of $x^2 + y^2$.
+
+**Counterexample (The chain rule for `fderiv` without its hypotheses).** Let $f(x) = x^3$ and $g(y) = y^{1/3}$, the real cube root, on $\mathbb{R}$. Then $g \circ f = \mathrm{id}$, so $\operatorname{fderiv}(g \circ f)\,0 = \mathrm{id}$. The cube root is not differentiable at $0 = f(0)$, because its slope $h^{1/3}/h = h^{-2/3}$ tends to $\infty$. So $\operatorname{fderiv} g\,0 = 0$ by the junk value, and the right side of the formula is $0 \circ \operatorname{fderiv} f\,0 = 0$. The formula fails, although $g \circ f$ is differentiable.
+
 ### The library around it
 
 Each rule exists in many forms: for `HasFDerivAt`, `HasFDerivWithinAt`, `HasStrictFDerivAt`, `HasFDerivAtFilter`, `DifferentiableAt`, `DifferentiableOn`, `Differentiable` and `fderiv`. In a proof, establish `HasFDerivAt f L x` with an explicit `L` by the rules, then read off `fderiv 𝕜 f x = L` with `HasFDerivAt.fderiv`. The tactic `fun_prop` proves goals of the form `DifferentiableAt 𝕜 f x` by these rules.
@@ -160,7 +180,8 @@ Common errors of a learner:
 3. (B) Let $E$ be a real inner product space and $\gamma : \mathbb{R} \to E$ differentiable with $\|\gamma(t)\| = 1$ for all $t$. Show that $\langle \gamma(t), \gamma'(t)\rangle = 0$.
 4. (B) Let $f : \mathbb{R}^2 \to \mathbb{R}$ be differentiable and $F(r, \theta) = f(r\cos\theta, r\sin\theta)$. Express $\partial_r F$ and $\partial_\theta F$ through $\partial_1 f$ and $\partial_2 f$, and show that $(\partial_r F)^2 + r^{-2}(\partial_\theta F)^2 = \|\nabla f\|^2$ at the corresponding points for $r > 0$.
 5. (B) Let $f : \mathbb{R}^n \to \mathbb{R}$ be differentiable with $f(tx) = t^k f(x)$ for all $t > 0$ and $x$. Prove Euler's identity $Df(x)x = k f(x)$. Hint: differentiate $t \mapsto f(tx)$ at $t = 1$.
-6. (C) Let $f : E \to F$ and $g : F \to E$ with $g \circ f = \mathrm{id}_E$ near $x$ and $f \circ g = \mathrm{id}_F$ near $f(x)$. Assume $f$ is differentiable at $x$ and $g$ at $f(x)$. Show that $Df(x)$ is a continuous linear equivalence with inverse $Dg(f(x))$. Deduce that there is no differentiable bijection $\mathbb{R}^2 \to \mathbb{R}$ with a differentiable inverse.
+6. (A) Let $f(x) = |x|$ and $g(y) = y^2$ on $\mathbb{R}$. Show that $g \circ f$ is differentiable at $0$, and decide whether the formula for $\operatorname{fderiv}(g \circ f)\,0$ holds there. Explain the answer with the hypotheses of the theorem.
+7. (C) Let $f : E \to F$ and $g : F \to E$ with $g \circ f = \mathrm{id}_E$ near $x$ and $f \circ g = \mathrm{id}_F$ near $f(x)$. Assume $f$ is differentiable at $x$ and $g$ at $f(x)$. Show that $Df(x)$ is a continuous linear equivalence with inverse $Dg(f(x))$. Deduce that there is no differentiable bijection $\mathbb{R}^2 \to \mathbb{R}$ with a differentiable inverse.
 
 ### Notes and history
 

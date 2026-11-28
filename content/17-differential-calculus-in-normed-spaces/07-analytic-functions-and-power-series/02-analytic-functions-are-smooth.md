@@ -6,7 +6,7 @@ modules:
   - Mathlib.Analysis.Calculus.FDeriv.Analytic
   - Mathlib.Analysis.Analytic.IteratedFDeriv
 explains:
-  E3: [FormalMultilinearSeries.changeOrigin, HasFPowerSeriesOnBall.changeOrigin, HasFPowerSeriesOnBall.fderiv, AnalyticAt.contDiffAt]
+  E3: [FormalMultilinearSeries.changeOrigin, HasFPowerSeriesOnBall.changeOrigin, HasFPowerSeriesOnBall.fderiv, AnalyticAt.contDiffAt, HasFPowerSeriesOnBall.differentiableOn]
   E2: [HasFPowerSeriesOnBall.analyticAt_of_mem, HasFPowerSeriesOnBall.analyticOnNhd, isOpen_analyticAt, FormalMultilinearSeries.changeOrigin_radius, HasFPowerSeriesAt.hasStrictFDerivAt, HasFPowerSeriesAt.fderiv_eq, AnalyticAt.fderiv, AnalyticAt.differentiableAt, HasFPowerSeriesOnBall.factorial_smul, HasFPowerSeriesOnBall.hasSum_iteratedFDeriv, HasFPowerSeriesOnBall.iteratedFDeriv_eq_sum, FormalMultilinearSeries.derivSeries, AnalyticOnNhd.iteratedFDeriv]
   E1: auto
 families: []
@@ -92,6 +92,24 @@ With `[CompleteSpace F]`, from `HasFPowerSeriesOnBall f p x r` it gives `HasFPow
 <?decl HasFPowerSeriesOnBall.fderiv?>
 :::
 
+**Corollary (Differentiability on the ball).** Let $F$ be complete and let $f$ have the expansion $p$ on $B(x, r)$. Then $f$ is differentiable at every point of $B(x, r)$, and $Df(x + z) = p^{(z)}_1$ for $\|z\| < r$.
+
+::: mathlib
+`HasFPowerSeriesOnBall.differentiableOn` · `Mathlib.Analysis.Calculus.FDeriv.Analytic`
+
+With `[CompleteSpace F]`, from `HasFPowerSeriesOnBall f p x r` it gives `DifferentiableOn 𝕜 f (Metric.eball x r)`. The proof applies `HasFPowerSeriesOnBall.analyticAt_of_mem` at each point of the ball and then `AnalyticAt.differentiableAt`. The same holds for `AnalyticOnNhd.differentiableOn`.
+
+<?decl HasFPowerSeriesOnBall.differentiableOn?>
+:::
+
+*Proof.* Let $\|z\| < r$. By the change of origin, $f$ has the expansion $p^{(z)}$ on $B(x + z, r - \|z\|)$, a ball of positive radius. By the first part of the last theorem applied at the center $x + z$, $f$ is differentiable at $x + z$ with $Df(x + z) = p^{(z)}_1$. Every point of $B(x, r)$ has this form. $\square$
+
+The corollary needs only the first part of the theorem, the differentiability at the center, and the change of origin. Completeness enters through the change of origin, whose coefficients are sums of series.
+
+**Example (The geometric series on the unit disc).** On $\mathbb{C}$, $f(z) = \sum_n z^n$ has the expansion with $p_n(z_1, \dots, z_n) = z_1 \cdots z_n$ on $B(0, 1)$. The corollary gives that $f$ is complex differentiable on the open unit disc, without the closed formula $f(z) = 1/(1 - z)$. By the example of the inverse below, $f'(z) = (1 - z)^{-2}$.
+
+**Example (Entire series).** If $R(p) = \infty$ and $f(x + y) = \sum_n p_n(y^n)$ for all $y$, then $f$ has the expansion on the ball of radius $\infty$, and the corollary makes $f$ differentiable on all of $E$. This applies to $\exp$ in a Banach algebra, and to $\sin$ and $\cos$ on $\mathbb{C}$.
+
 **Theorem (Analytic functions are smooth).** If $f$ is analytic at $x$, then $f$ is $C^\infty$ on a neighbourhood of $x$.
 
 *Proof.* The proof is by induction on $k$ of this claim: for every Banach space $G$ and every $g : E \to G$ analytic on an open set $U$, the map $g$ is $C^k$ on $U$. For $k = 0$, $g$ is continuous at each point of $U$ by Section 1. Assume the claim for $k$, and let $g$ be analytic on $U$. By the last theorem, $g$ is differentiable on $U$, and $Dg : E \to L(E, G)$ is analytic on $U$, with values in the Banach space $L(E, G)$. By the hypothesis of induction, $Dg$ is $C^k$ on $U$. By Chapter 4, a map that is differentiable with a $C^k$ derivative is $C^{k+1}$, so $g$ is $C^{k+1}$ on $U$.
@@ -152,6 +170,7 @@ Common errors of a learner:
 4. (B) Let $\mathbb{K} = \mathbb{R}$, let $f$ have an expansion on $B(x, r)$, and let $D^k f(x) = 0$ for every $k \ge 1$. Show that $f$ is constant on $B(x, r)$.
 5. (B) Let $f(x) = \sum_{n \ge 0} e^{-n}\cos(n^2 x)$ on $\mathbb{R}$. Show that $f$ is $C^\infty$, that $|f^{(2k)}(0)| \ge e^{-k}k^{4k}$, and that the Taylor series of $f$ at $0$ has radius $0$. Hint: the series of the derivatives converge uniformly (Chapter 3), and $(2k)! \le (2k)^{2k}$.
 6. (C) Let $\mathcal{A}$ be a commutative Banach algebra. Prove $\exp(z + w) = \exp z \exp w$ by the change of origin of the series of $\exp$ at $z$.
+7. (A) Let $f(z) = \sum_{n \ge 0} z^{2n}/2^n$ on $\mathbb{C}$. Find the radius, and show that $f$ is differentiable on the disc $|z| < \sqrt2$.
 
 ### Notes and history
 

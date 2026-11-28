@@ -9,7 +9,7 @@ modules:
   - Mathlib.Analysis.Calculus.BumpFunction.SmoothApprox
   - Mathlib.Analysis.Calculus.ContDiff.Convolution
 explains:
-  E2: [ContDiffBumpBase, IsOpen.exists_contDiff_support_eq, ContDiffBump.normed, ContDiffBump.integral_normed, HasCompactSupport.contDiff_convolution_left, HasCompactSupport.hasFDerivAt_convolution_right, ContDiffBump.dist_normed_convolution_le, ContDiffBump.convolution_tendsto_right_of_continuous, ContinuousMap.dense_setOfPred_contDiff]
+  E2: [ContDiffBumpBase, IsOpen.exists_contDiff_support_eq, ContDiffBump.normed, ContDiffBump.integral_normed, HasCompactSupport.hasFDerivAt_convolution_right, ContDiffBump.dist_normed_convolution_le, ContDiffBump.convolution_tendsto_right_of_continuous, ContinuousMap.dense_setOfPred_contDiff]
   E1: auto
 families: []
 requires: [V17.C02, V16, V18]
@@ -80,7 +80,7 @@ The module `Mathlib.Analysis.Calculus.ContDiff.Convolution` proves that a convol
 | `HasCompactSupport.contDiff_convolution_left` | $f$ of class $C^n$ with compact support: $f \star g$ is $C^n$ |
 | `HasCompactSupport.hasDerivAt_convolution_right` | the version with `deriv` on $𝕜$ |
 
-In the derivative $f \star Dg$, the bilinear map is not $L$ but `ContinuousLinearMap.precompR G L`, because $Dg$ takes values in operators. The versions `MeasureTheory.contDiffOn_convolution_right_with_param` and `MeasureTheory.contDiffOn_convolution_left_with_param` let $g$ depend on a parameter $p$ in an open set and prove joint smoothness in $(p, x)$. They need a fixed compact set $k$ outside of which every $g_p$ vanishes.
+In the derivative $f \star Dg$, the bilinear map is not $L$ but `ContinuousLinearMap.precompR G L`, because $Dg$ takes values in operators. The versions `MeasureTheory.contDiffOn_convolution_right_with_param` and `MeasureTheory.contDiffOn_convolution_left_with_param` let $g$ depend on a parameter $p$ in an open set and prove joint smoothness in $(p, x)$. They need a fixed compact set $k$ outside of which every $g_p$ vanishes. Section 6 of this chapter proves `HasCompactSupport.contDiff_convolution_left` and `ContDiffBump.convolution_tendsto_right` in full.
 
 #### Approximation by convolution
 

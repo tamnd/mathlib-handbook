@@ -8,8 +8,8 @@ modules:
   - Mathlib.Analysis.Calculus.InverseFunctionTheorem.FiniteDimensional
   - Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
 explains:
-  E3: [HasStrictFDerivAt.toOpenPartialHomeomorph, HasStrictFDerivAt.localInverse, HasStrictFDerivAt.to_localInverse, ContDiffAt.to_localInverse]
-  E2: [HasStrictFDerivAt.approximates_deriv_on_nhds, HasStrictFDerivAt.map_nhds_eq_of_surj, HasStrictFDerivAt.to_local_left_inverse, HasStrictFDerivAt.eventually_left_inverse, HasStrictFDerivAt.eventually_right_inverse, HasStrictFDerivAt.localInverse_unique, ContDiffAt.toOpenPartialHomeomorph, ContDiffAt.localInverse, HasStrictDerivAt.localInverse, HasStrictDerivAt.to_localInverse, isOpenMap_of_hasStrictDerivAt, ApproximatesLinearOn.exists_homeomorph_extension]
+  E3: [HasStrictFDerivAt.toOpenPartialHomeomorph, HasStrictFDerivAt.localInverse, HasStrictFDerivAt.to_localInverse, ContDiffAt.to_localInverse, HasFDerivAt.of_local_left_inverse, HasStrictDerivAt.to_localInverse]
+  E2: [HasStrictFDerivAt.approximates_deriv_on_nhds, HasStrictFDerivAt.map_nhds_eq_of_surj, HasStrictFDerivAt.to_local_left_inverse, HasStrictFDerivAt.eventually_left_inverse, HasStrictFDerivAt.eventually_right_inverse, HasStrictFDerivAt.localInverse_unique, ContDiffAt.toOpenPartialHomeomorph, ContDiffAt.localInverse, HasStrictDerivAt.localInverse, isOpenMap_of_hasStrictDerivAt, ApproximatesLinearOn.exists_homeomorph_extension]
   E1: auto
 families: []
 requires: [V17.C01, V17.C02, V17.C03, V17.C04]
@@ -62,7 +62,25 @@ Let $\varepsilon > 0$. By strict differentiability, there is $\eta > 0$ with $\|
 $$\|g(y) - g(y') - A^{-1}(y - y')\| \le N\varepsilon\|x - x'\| \le N\varepsilon \cdot 2N\|y - y'\|.$$
 Since $\varepsilon$ is arbitrary, $g$ is strictly differentiable at $f(a)$ with the derivative $A^{-1}$. $\square$
 
-The same lines prove a pointwise statement. If $g$ is $L$-Lipschitz on $V$, $f(g(z)) = z$ on $V$, and $f$ is differentiable at $g(y)$ with an invertible derivative $B$, then $g$ is differentiable at $y$ with $Dg(y) = B^{-1}$. Use $x' = g(y)$ fixed in the display above, and $\|x - x'\| \le L\|z - y\|$.
+The same lines prove a pointwise statement, where no completeness and no inverse function theorem is needed.
+
+**Theorem (Derivative of a continuous local inverse).** Let $f : F \to E$, $g : E \to F$ and $a \in E$. Assume that $g$ is continuous at $a$, that $f$ is differentiable at $g(a)$ with an invertible derivative $B$, and that $f(g(y)) = y$ for $y$ near $a$. Then $g$ is differentiable at $a$ with $Dg(a) = B^{-1}$.
+
+::: mathlib
+`HasFDerivAt.of_local_left_inverse` · `Mathlib.Analysis.Calculus.FDeriv.OfCompLeft`
+
+For `f' : F ≃L[𝕜] E`, it states `ContinuousAt g a → HasFDerivAt f (f' : F →L[𝕜] E) (g a) → (∀ᶠ y in 𝓝 a, f (g y) = y) → HasFDerivAt g (f'.symm : E →L[𝕜] F) a`. The one-variable form is `HasDerivAt.of_local_left_inverse`, with the derivative `f'⁻¹`.
+
+<?decl HasFDerivAt.of_local_left_inverse?>
+:::
+
+*Proof.* Let $N = \|B^{-1}\|$, and for $y$ near $a$ put $u(y) = g(y) - g(a)$, so $u(y) \to 0$ as $y \to a$ by continuity. Since $f(g(y)) = y$ near $a$, also $f(g(a)) = a$, and
+$$r(y) = y - a - Bu(y) = f(g(a) + u(y)) - f(g(a)) - Bu(y).$$
+Let $0 < \varepsilon \le 1/(2N)$. By the differentiability of $f$ and $u(y) \to 0$, $\|r(y)\| \le \varepsilon\|u(y)\|$ for $y$ near $a$. Apply $B^{-1}$: $u(y) = B^{-1}(y - a) - B^{-1}r(y)$. So $\|u(y)\| \le N\|y - a\| + \frac12\|u(y)\|$, that is, $\|u(y)\| \le 2N\|y - a\|$. Then
+$$\|g(y) - g(a) - B^{-1}(y - a)\| = \|B^{-1}r(y)\| \le N\varepsilon\|u(y)\| \le 2N^2\varepsilon\|y - a\|$$
+for $y$ near $a$. Since $\varepsilon$ is arbitrary, $Dg(a) = B^{-1}$. $\square$
+
+The continuity of $g$ at $a$ cannot be dropped. Let $f = \sin$, $a = 0$, and $g(y) = \arcsin y$ for $y \ge 0$ and $g(y) = \pi - \arcsin y$ for $y < 0$. Then $\sin(g(y)) = y$ on $[-1, 1]$ and $f'(g(0)) = \cos 0 = 1$, but $g(y) \to \pi$ as $y \to 0^-$, so $g$ is not differentiable at $0$.
 
 ::: mathlib
 `HasStrictFDerivAt.toOpenPartialHomeomorph` · `Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv`
@@ -106,7 +124,25 @@ For `hf : ContDiffAt 𝕂 n f a` with `[RCLike 𝕂]`, `hf' : HasFDerivAt f (f' 
 <?decl ContDiffAt.to_localInverse?>
 :::
 
-In one variable, the hypothesis reads $f'(a) \ne 0$. Mathlib has `HasStrictDerivAt.localInverse` and `HasStrictDerivAt.to_localInverse`, with the derivative $f'(a)^{-1}$ at $f(a)$, and `isOpenMap_of_hasStrictDerivAt`: a map with a nonzero strict derivative at every point is an open map.
+In one variable, the hypothesis reads $f'(a) \ne 0$.
+
+**Theorem (Inverse function theorem in one variable).** Let $\mathbb{K}$ be complete, and let $f : \mathbb{K} \to \mathbb{K}$ be strictly differentiable at $a$ with $f'(a) \ne 0$. Then $f$ has a local inverse $g$ at $a$, and $g$ is strictly differentiable at $f(a)$ with $g'(f(a)) = 1/f'(a)$.
+
+::: mathlib
+`HasStrictDerivAt.to_localInverse` · `Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv`
+
+For `hf : HasStrictDerivAt f f' a` and `hf' : f' ≠ 0` with `[CompleteSpace 𝕜]`, it states `HasStrictDerivAt (HasStrictDerivAt.localInverse f f' a hf hf') f'⁻¹ (f a)`. The map `HasStrictDerivAt.localInverse` is the local inverse of the theorem above for the equivalence $h \mapsto f'h$ of $\mathbb{K}$. The open map form is `isOpenMap_of_hasStrictDerivAt`: a map with a nonzero strict derivative at every point is an open map.
+
+<?decl HasStrictDerivAt.to_localInverse?>
+:::
+
+*Proof.* The map $A(h) = f'(a)h$ is a continuous linear equivalence of $\mathbb{K}$, with inverse $h \mapsto h/f'(a)$, and $f$ has the strict derivative $A$ at $a$ in the sense of Fréchet. The inverse function theorem gives the local inverse $g$ and its strict derivative $A^{-1}$ at $f(a)$, that is, $g'(f(a)) = 1/f'(a)$. $\square$
+
+**Example (The square root at $4$).** Let $f(x) = x^2$ and $a = 2$, so $f'(2) = 4 \ne 0$. The local inverse at $2$ agrees with $\sqrt{\ }$ near $4$, since both are inverse to $f$ on a neighbourhood of $2$ in $(0, \infty)$. So $\sqrt{\ }'(4) = 1/4$. At $a = -2$ the local inverse is $y \mapsto -\sqrt{y}$, with derivative $-1/4$ at $4$. At $a = 0$ the theorem does not apply, and indeed no inverse exists near $0$.
+
+**Example (The logarithm through the exponential).** The exponential has the strict derivative $e^a \ne 0$ at each $a \in \mathbb{R}$. With $y = e^a$, the local inverse at $a$ is $\log$ near $y$, so $\log$ is strictly differentiable at $y$ with $\log'(y) = 1/e^a = 1/y$. The theorem on a continuous local inverse gives the same result directly from the continuity of $\log$ and $\exp(\log y) = y$ for $y > 0$.
+
+**Example (The cube root at $8$).** Let $g(y) = y^{1/3}$, which is continuous, and $f(x) = x^3$, so $f(g(y)) = y$ and $f'(g(8)) = f'(2) = 12$. The theorem on a continuous local inverse gives $g'(8) = 1/12$. At $y = 0$ it does not apply, since $f'(0) = 0$.
 
 In finite dimension over $\mathbb{R}$, `ApproximatesLinearOn.exists_homeomorph_extension` extends an approximately linear map on $s$ with a small constant to a homeomorphism of the whole space. Measure theory uses it for the change of variables formula.
 
@@ -152,6 +188,9 @@ Common errors of a learner:
 4. (B) Let $f : \mathbb{R}^n \to \mathbb{R}^n$ be $C^1$ with $Df(x)$ invertible for every $x$. Show that $f$ is an open map. Give an example where $f(\mathbb{R}^n) \ne \mathbb{R}^n$.
 5. (B) Let $\mathcal{A}$ be a Banach algebra over $\mathbb{R}$. Show that $s(x) = x^2$ has a smooth local inverse at $1$, and that this square root satisfies $\sqrt{1 + h} = 1 + \frac12 h + o(\|h\|)$. Hint: $Ds(1)h = 2h$.
 6. (C) Let $f : \mathbb{R}^n \to \mathbb{R}^n$ be $C^1$ with $\|Df(x) - I\| \le \frac12$ for every $x$. Show that $f$ is a diffeomorphism of $\mathbb{R}^n$ onto $\mathbb{R}^n$. Hint: Section 1 and the smooth inverse function theorem.
+7. (A) Use the theorem on a continuous local inverse to compute the derivative of $\arcsin$ at $\frac12$.
+8. (B) Let $f(x) = x + x^3$ on $\mathbb{R}$. Show that $f$ is a bijection, and compute $(f^{-1})'(2)$ with the inverse function theorem in one variable.
+9. (B) Let $f(x) = x^2$ on $\mathbb{C}$ and $a = 1$. Show that the local inverse at $1$ is the principal square root near $1$, and give its derivative at $1$.
 
 ### Notes and history
 
