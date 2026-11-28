@@ -11,7 +11,7 @@ modules:
   - Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.MvPolynomial
   - Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Projective
 explains:
-  E2: [LinearMap.GeneralLinearGroup, LinearMap.GeneralLinearGroup.generalLinearEquiv, LinearEquiv.conjAlgEquiv_surjective, Matrix.GeneralLinearGroup, Matrix.GeneralLinearGroup.det, Matrix.GeneralLinearGroup.toLin, Matrix.GLPos, Matrix.GeneralLinearGroup.center_eq_range_scalar, Matrix.card_GL_field, Matrix.ProjGenLinGroup]
+  E2: [LinearMap.GeneralLinearGroup.generalLinearEquiv, LinearEquiv.conjAlgEquiv_surjective, Matrix.GeneralLinearGroup.det, Matrix.GeneralLinearGroup.toLin, Matrix.GLPos, Matrix.GeneralLinearGroup.center_eq_range_scalar, Matrix.card_GL_field, Matrix.ProjGenLinGroup]
   E1: auto
 families: []
 requires: [V03, V05, V06]
@@ -35,7 +35,7 @@ The invertible linear maps of a module $M$ to itself make a group under composit
 
 **Definition (`LinearMap.GeneralLinearGroup`).** For a semiring $R$ and an $R$-module $M$, `LinearMap.GeneralLinearGroup R M` is the group of units of the monoid `Module.End R M`.
 
-An element is a linear map $f : M \to M$ together with a linear map $g$ such that $f \circ g = g \circ f = \mathrm{id}$. Thus an element is the same as a linear equivalence of $M$ with itself.
+An element is a linear map $f : M \to M$ together with a linear map $g$ such that $f \circ g = g \circ f = \mathrm{id}$. Thus an element is the same as a linear equivalence of $M$ with itself. Section 3 of this chapter proves it in full.
 
 **Definition (`LinearMap.GeneralLinearGroup.generalLinearEquiv`).** `LinearMap.GeneralLinearGroup.generalLinearEquiv R M` is the group isomorphism from `LinearMap.GeneralLinearGroup R M` to the group `M ≃ₗ[R] M` of linear automorphisms.
 
@@ -51,7 +51,7 @@ This is a form of the theorem of Skolem and Noether for the endomorphism algebra
 
 #### The matrix group
 
-**Definition (`Matrix.GeneralLinearGroup`).** For a finite type $n$ with decidable equality and a semiring $R$, `Matrix.GeneralLinearGroup n R` is the group of units of the ring `Matrix n n R`. The notation is `GL n R`.
+**Definition (`Matrix.GeneralLinearGroup`).** For a finite type $n$ with decidable equality and a semiring $R$, `Matrix.GeneralLinearGroup n R` is the group of units of the ring `Matrix n n R`. The notation is `GL n R`. Section 3 of this chapter treats this group in full.
 
 An element `A : GL n R` has the underlying matrix `↑A` and the inverse matrix `↑A⁻¹`. Over a commutative ring, `↑A⁻¹` is the inverse matrix of Chapter 4 Section 2 (`Matrix.GeneralLinearGroup.coe_inv`). Two elements are equal when their entries are equal (`Matrix.GeneralLinearGroup.ext_iff`). The usual ways to make an element from a matrix $A$ are `Matrix.GeneralLinearGroup.mk'` from an instance `Invertible A.det`, `Matrix.GeneralLinearGroup.mk''` from a proof of `IsUnit A.det`, and, over a field, `Matrix.GeneralLinearGroup.mkOfDetNeZero` from a proof of $\det A \ne 0$. An example is `Matrix.planeConformalMatrix a b`, the matrix `!![a, -b; b, a]` over a field when $a^2 + b^2 \ne 0$.
 

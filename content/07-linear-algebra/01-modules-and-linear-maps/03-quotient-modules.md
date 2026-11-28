@@ -6,7 +6,7 @@ modules:
   - Mathlib.LinearAlgebra.Quotient.Basic
   - Mathlib.LinearAlgebra.Isomorphisms
 explains:
-  E3: [LinearMap.quotKerEquivRange]
+  E3: [LinearMap.quotKerEquivRange, Submodule.hasQuotient]
   E2: [Submodule.mkQ, Submodule.Quotient.eq, Submodule.liftQ, LinearMap.quotKerEquivOfSurjective, LinearMap.quotientInfEquivSupQuotient, Submodule.quotientQuotientEquivQuotient, Submodule.Quotient.module]
   E1: auto
 families: []
@@ -34,6 +34,16 @@ $$\bar{x} + \bar{y} = \overline{x + y}, \qquad r \cdot \bar{x} = \overline{r x}.
 The quotient map is $\pi : M \to M / N$, $\pi(x) = \bar{x}$.
 
 The operations are well defined. Let $\bar{x} = \bar{x}'$ and $\bar{y} = \bar{y}'$, so $x - x' \in N$ and $y - y' \in N$. Then $(x + y) - (x' + y') = (x - x') + (y - y') \in N$, and $r x - r x' = r (x - x') \in N$. So the classes of $x + y$ and of $r x$ do not depend on the choice of the representatives. The axioms of a module hold in $M / N$ because they hold in $M$ for the representatives.
+
+The first properties come at once from the definition. The coset of $0$ is $N$ itself, and it is the zero of $M / N$. The map $\pi$ is linear by the two formulas, and it is surjective, since each coset is $\bar{x}$ for some $x$. The quotient is a module over the same ring $R$, and the next part proves that $\ker \pi = N$.
+
+::: mathlib
+`Submodule.hasQuotient` · `Mathlib.LinearAlgebra.Quotient.Defs`
+
+The instance `HasQuotient M (Submodule R M)` gives the notation `M ⧸ N` for a submodule `N` of a module over a ring. The class `HasQuotient` of `Mathlib.Algebra.Quotient` holds only the notation, and this instance sends `N` to the type `Quotient (Submodule.quotientRel N)`. The ring must be a ring and not a semiring, since the relation $x - y \in N$ needs subtraction. The quotient `R ⧸ I` of a ring by an ideal uses the same instance, because `Ideal R` is `Submodule R R`.
+
+<?decl Submodule.hasQuotient?>
+:::
 
 ::: mathlib
 `Submodule.Quotient.module` · `Mathlib.LinearAlgebra.Quotient.Defs`
@@ -133,6 +143,8 @@ The equivalence `((M ⧸ S) ⧸ map S.mkQ T) ≃ₗ[R] M ⧸ T` for `S ≤ T`. T
 
 **Example (Polynomials modulo a polynomial).** Let $V = \mathbb{Q}[x]$ and $N = (x^2 + 1) \mathbb{Q}[x]$, the multiples of $x^2 + 1$. Division with remainder writes each $p$ as $p = q (x^2 + 1) + a + b x$ with unique $a, b \in \mathbb{Q}$. So the map $V \to \mathbb{Q}^2$ that sends $p$ to $(a, b)$ is linear and surjective, with kernel $N$. Thus $V / N \cong \mathbb{Q}^2$. The class of $x^3$ is the class of $-x$, since $x^3 = x (x^2 + 1) - x$. The quotient is also a ring, the field $\mathbb{Q}(i)$, but that structure is the subject of Volume 6.
 
+**Example (The quotient $\mathbb{Z} / 4\mathbb{Z}$ as a module).** Let $M = \mathbb{Z}$ and $N = 4\mathbb{Z}$, a submodule of the $\mathbb{Z}$-module $\mathbb{Z}$. Two integers have the same coset if and only if their difference is a multiple of $4$. So $M / N$ has the four elements $\bar{0}, \bar{1}, \bar{2}, \bar{3}$. The operations act on the representatives: $\bar{3} + \bar{2} = \bar{5} = \bar{1}$, and $3 \cdot \bar{3} = \bar{9} = \bar{1}$. The result does not depend on the representative: $\bar{7} = \bar{3}$, and $3 \cdot \bar{7} = \overline{21} = \bar{1}$ again. In Lean this module is `ℤ ⧸ Ideal.span {4}`, and the notation comes from `Submodule.hasQuotient`.
+
 **Counterexample (A quotient is not a submodule).** In $\mathbb{Z}$, the quotient $\mathbb{Z} / 2 \mathbb{Z}$ has two elements. It is not isomorphic to a submodule of $\mathbb{Z}$, since each nonzero submodule $n \mathbb{Z}$ is infinite. In a vector space, each quotient $V / W$ is isomorphic to a complement of $W$ in $V$, by Chapter 2. Over $\mathbb{Z}$ this fails, and this is one of the main differences between vector spaces and modules.
 
 ### The library around it
@@ -149,7 +161,8 @@ The Mathlib form of the quotient uses `Quotient` of a `Setoid`. A coset is not a
 4. (B) Let $N \subseteq M$. Show that $M / N = 0$ if and only if $N = M$, and that $\pi$ is injective if and only if $N = 0$.
 5. (B) Let $f : M \to P$ be surjective and $L \supseteq \ker f$ a submodule of $M$. Show that $M / L \cong P / f(L)$. Hint: compose $f$ with the quotient map of $P$.
 6. (B) Prove that $\mathbb{Q}/\mathbb{Z}$ has, for each $n \ge 1$, exactly one submodule of order $n$. Hint: a submodule of order $n$ is killed by $n$, and the elements of $\mathbb{Q}/\mathbb{Z}$ killed by $n$ form a cyclic group of order $n$.
-7. (C) Let $V = \mathbb{R}^{\mathbb{N}}$ be the space of the real sequences and $c_0$ the subspace of the sequences that tend to $0$. Show that the map $V \to V / c_0$ sends two sequences to the same class if and only if their difference tends to $0$, and that the limit gives a well defined linear map from (convergent sequences)$/c_0$ to $\mathbb{R}$ which is an isomorphism.
+7. (A) In the quotient $\mathbb{Q}^2 / \mathbb{Q}(1, 2)$, decide if the cosets of $(3, 1)$ and $(1, -3)$ are equal, and compute $5 \cdot \overline{(1, 0)} - \overline{(3, 4)}$ as the coset of an explicit vector. Hint: use the test $\bar{x} = \bar{y}$ if and only if $x - y \in N$.
+8. (C) Let $V = \mathbb{R}^{\mathbb{N}}$ be the space of the real sequences and $c_0$ the subspace of the sequences that tend to $0$. Show that the map $V \to V / c_0$ sends two sequences to the same class if and only if their difference tends to $0$, and that the limit gives a well defined linear map from (convergent sequences)$/c_0$ to $\mathbb{R}$ which is an isomorphism.
 
 ### Notes and history
 

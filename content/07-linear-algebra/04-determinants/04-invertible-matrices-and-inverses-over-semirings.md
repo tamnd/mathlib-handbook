@@ -7,7 +7,7 @@ modules:
   - Mathlib.LinearAlgebra.Matrix.SemiringInverse
   - Mathlib.LinearAlgebra.Matrix.ZPow
 explains:
-  E2: [Matrix.invOf_add_mul_mul, Matrix.invertibleTranspose, Matrix.detp, Matrix.adjp, Matrix.Nonsingular, Matrix.instIsStablyFiniteRingOfCommSemiring, Matrix.nonsingular_iff_det_mem_nonZeroDivisors, Matrix.linearIndependent_col_iff, Matrix.zpow_add, Matrix.zpow_neg]
+  E2: [Matrix.invertibleTranspose, Matrix.detp, Matrix.adjp, Matrix.Nonsingular, Matrix.instIsStablyFiniteRingOfCommSemiring, Matrix.nonsingular_iff_det_mem_nonZeroDivisors, Matrix.linearIndependent_col_iff, Matrix.zpow_add, Matrix.zpow_neg]
   E1: auto
 families: []
 requires: [V03, V05, V06]
@@ -46,7 +46,7 @@ $$(A + U C V)^{-1} = A^{-1} - A^{-1} U (C^{-1} + V A^{-1} U)^{-1} V A^{-1}.$$
 
 *Proof sketch.* Multiply $A + U C V$ by the right side and expand. The terms with $U$ combine to $U C (C^{-1} + V A^{-1} U)(C^{-1} + V A^{-1} U)^{-1} V A^{-1} = U C V A^{-1}$, which cancels the term $U C V A^{-1}$ of the first product. What remains is $A A^{-1} = 1$. This is `Matrix.add_mul_mul_invOf_mul_eq_one`. $\square$
 
-This is the Woodbury identity. When $m$ is small, it computes the inverse of $A + U C V$ from the inverse of $A$ with the inversion of an $m \times m$ matrix only. The instance `Matrix.invertibleAddMulMul` gives the inverse from the inverses of $A$, $C$ and $C^{-1} + V A^{-1} U$. The variant `Matrix.invOf_add_mul_mul'` is the binomial inverse theorem, which does not need $C$ to be invertible. The case $m = 1$ is the formula of Sherman and Morrison.
+This is the Woodbury identity, and Section 8 of this chapter proves it in full. When $m$ is small, it computes the inverse of $A + U C V$ from the inverse of $A$ with the inversion of an $m \times m$ matrix only. The instance `Matrix.invertibleAddMulMul` gives the inverse from the inverses of $A$, $C$ and $C^{-1} + V A^{-1} U$. The variant `Matrix.invOf_add_mul_mul'` is the binomial inverse theorem, which does not need $C$ to be invertible. The case $m = 1$ is the formula of Sherman and Morrison.
 
 #### Integer powers
 

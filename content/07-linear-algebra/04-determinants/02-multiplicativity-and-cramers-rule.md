@@ -8,8 +8,8 @@ modules:
   - Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
   - Mathlib.LinearAlgebra.Vandermonde
 explains:
-  E3: [Matrix.det_mul, Matrix.isUnit_iff_isUnit_det, Matrix.adjugate, Matrix.mul_adjugate, Matrix.cramer, LinearMap.det]
-  E2: [Matrix.det_mul_aux, Matrix.det_conj, Matrix.adjugate_apply, Matrix.mulVec_cramer, Matrix.cramer_eq_adjugate_mulVec, Matrix.inv_def, Matrix.nonsing_inv_mul, Matrix.exists_mulVec_eq_zero_iff, LinearMap.det_toMatrix, LinearMap.det_comp, Matrix.det_vandermonde]
+  E3: [Matrix.det_mul, Matrix.isUnit_iff_isUnit_det, Matrix.adjugate, Matrix.mul_adjugate, Matrix.cramer, LinearMap.det, Matrix.mulVec_cramer, Matrix.inv, Module.Basis.det]
+  E2: [Matrix.det_mul_aux, Matrix.det_conj, Matrix.adjugate_apply, Matrix.cramer_eq_adjugate_mulVec, Matrix.inv_def, Matrix.nonsing_inv_mul, Matrix.exists_mulVec_eq_zero_iff, LinearMap.det_toMatrix, LinearMap.det_comp, Matrix.det_vandermonde]
   E1: auto
 families: []
 requires: [V07.C03, V05.C07]
@@ -59,6 +59,30 @@ The adjugate `A.adjugate`. Its row `i` is `Aᵀ.cramer (Pi.single i 1)`. The exp
 The entry formula `A.adjugate i j = (A.updateRow j (Pi.single i 1)).det`: replace the row `j` of `A` by the basis vector `e_i`. The expansion along the row `j` reduces this to the signed minor.
 
 <?decl Matrix.adjugate_apply?>
+:::
+
+**Definition (Inverse matrix).** Let $A$ be an $n \times n$ matrix over a commutative ring $R$. If $\det A$ is a unit of $R$, the inverse of $A$ is $A^{-1} = (\det A)^{-1} \operatorname{adj} A$. If $\det A$ is not a unit, Mathlib puts $A^{-1} = 0$.
+
+The motivation is to have one formula for the inverse that works over each commutative ring, with no division except by a unit. The first properties follow from the adjugate identity and the theorem on invertibility below. If $\det A$ is a unit, then $A A^{-1} = A^{-1} A = I$. If $B A = I$, then $B = B (A A^{-1}) = (B A) A^{-1} = A^{-1}$, so a left inverse is the inverse. If $\det A$ and $\det B$ are units, then $(A B)^{-1} = B^{-1} A^{-1}$, since $B^{-1} A^{-1}$ is a left inverse of $A B$.
+
+::: mathlib
+`Matrix.inv` · `Mathlib.LinearAlgebra.Matrix.NonsingularInverse`
+
+The instance `Inv (Matrix n n α)` over a commutative ring, with the formula `Matrix.inv_def`. The lemma `Matrix.nonsing_inv_apply_not_isUnit` gives `A⁻¹ = 0` for a singular `A`, and `Matrix.inv_eq_left_inv` turns `B * A = 1` into `A⁻¹ = B`. The rule `Matrix.mul_inv_rev` holds with no hypothesis.
+
+<?decl Matrix.inv?>
+:::
+
+**Definition (Determinant of a family in a basis).** Let $R$ be commutative and $e = (e_1, \dots, e_n)$ a basis of $M$. For a family $v = (v_1, \dots, v_n)$ of vectors of $M$, the determinant of $v$ in the basis $e$ is $\det_e(v) = \det P_{e,v}$, where $P_{e,v}$ is the matrix whose column $j$ holds the coordinates of $v_j$ in $e$, as in Section 2 of Chapter 3.
+
+The motivation is to measure a family against a fixed basis: over $\mathbb{R}$, $\det_e(v)$ is the signed volume of the box spanned by $v$, with the box of $e$ as the unit. The first properties: $\det_e$ is multilinear and alternating in $v$, since the coordinates are linear in each $v_j$ and the determinant is multilinear and alternating in the columns by Section 1. Also $\det_e(e) = \det I = 1$. For a linear $f : M \to M$, the coordinates of $f(v_j)$ form the column $j$ of $[f]_e P_{e,v}$, so multiplicativity gives $\det_e(f \circ v) = \det f \cdot \det_e(v)$. For a second basis $e'$, $\det_e(e') \det_{e'}(e) = \det(P_{e,e'} P_{e',e}) = \det I = 1$, so $\det_e(e')$ is a unit.
+
+::: mathlib
+`Module.Basis.det` · `Mathlib.LinearAlgebra.Determinant`
+
+The alternating map `e.det : M [⋀^ι]→ₗ[R] R` for a basis `e` indexed by a finite type. The value is `Module.Basis.det_apply`, `e.det v = (e.toMatrix v).det`. The properties above are `Module.Basis.det_self`, `Module.Basis.det_comp` and `Module.Basis.det_mul_det`, and `Module.Basis.isUnit_det` says that `e.det e'` is a unit.
+
+<?decl Module.Basis.det?>
 :::
 
 ### Theorems and proofs
@@ -230,6 +254,10 @@ The statement `(vandermonde v).det = ∏ i, ∏ j > i, (v j - v i)`, for `v : Fi
 <?decl Matrix.det_vandermonde?>
 :::
 
+**Example (The inverse of a singular matrix in Mathlib).** Let $A = \begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$ over $\mathbb{Q}$. Then $\det A = 0$, so $A^{-1} = 0$ by the definition, and $A A^{-1} = 0 \neq I$. Also $(A^{-1})^{-1} = 0^{-1} = 0 \neq A$. So the rules $A A^{-1} = I$ and $(A^{-1})^{-1} = A$ need the hypothesis that $\det A$ is a unit, and Mathlib states them with `IsUnit A.det` or `[Invertible A]`.
+
+**Example (Determinants of families in the plane).** Let $e$ be the standard basis of $\mathbb{R}^2$ and $e'_1 = (1, 1)$, $e'_2 = (1, -1)$. Then $\det_e(e') = \det \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} = -2$: the box of $e'$ has the area $2$, and the family has the opposite orientation of $e$. The coordinates of $e_1$ and $e_2$ in $e'$ are $(\frac{1}{2}, \frac{1}{2})$ and $(\frac{1}{2}, -\frac{1}{2})$, so $\det_{e'}(e) = -\frac{1}{4} - \frac{1}{4} = -\frac{1}{2}$, and the product is $1$. For the shear $f(x, y) = (x + y, y)$, with $\det f = 1$, $\det_e(f(e'_1), f(e'_2)) = \det \begin{pmatrix} 2 & 0 \\ 1 & -1 \end{pmatrix} = -2 = \det f \cdot \det_e(e')$.
+
 **Counterexample (A left inverse in infinite dimension).** On the space of the sequences over $\mathbb{Q}$, the shift $S(a_0, a_1, \dots) = (0, a_0, a_1, \dots)$ has the left inverse $T(a_0, a_1, \dots) = (a_1, a_2, \dots)$: $T S = \mathrm{id}$. But $S T \neq \mathrm{id}$, since $S T$ sends $(1, 0, 0, \dots)$ to $0$. There is no determinant here, and the theorem on invertibility needs finite dimension.
 
 ### The library around it
@@ -245,6 +273,8 @@ The determinant of a linear map is in `Mathlib.LinearAlgebra.Determinant`, toget
 5. (B) Show that $\det(\operatorname{adj} A) = (\det A)^{n-1}$ for an $n \times n$ matrix with $\det A$ a unit. Hint: take the determinant of the adjugate identity.
 6. (B) Show that an orthogonal real matrix, $Q^{\mathsf{T}} Q = I$, has $\det Q = \pm 1$.
 7. (C) Show that $\det(\operatorname{adj} A) = (\det A)^{n-1}$ for each $n \times n$ matrix over a commutative ring. Hint: prove it for the matrix with indeterminate entries over $\mathbb{Z}[x_{ij}]$, whose determinant is not a zero divisor, and specialize.
+8. (A) Compute $A^{-1}$ for $A = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$ over $\mathbb{Z}$ by the definition, and check that $A A^{-1} = I$.
+9. (B) Let $e$ and $e'$ be bases of $M$ with $n$ vectors each. Show that $\det_e(v) = \det_e(e') \det_{e'}(v)$ for each family $v$ of $n$ vectors. Hint: $P_{e,v} = P_{e,e'} P_{e',v}$ by Section 2 of Chapter 3.
 
 ### Notes and history
 

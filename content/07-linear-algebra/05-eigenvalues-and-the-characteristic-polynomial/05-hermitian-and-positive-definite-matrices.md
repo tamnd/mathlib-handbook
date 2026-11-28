@@ -8,7 +8,7 @@ modules:
   - Mathlib.LinearAlgebra.Matrix.Gershgorin
   - Mathlib.LinearAlgebra.Matrix.ZMatrix
 explains:
-  E2: [Matrix.IsHermitian, Matrix.IsHermitian.commute_iff, Matrix.PosSemidef, Matrix.PosDef, Matrix.posDef_iff_dotProduct_mulVec, Matrix.PosDef.det_pos, Matrix.det_fromBlocks₁₁, Matrix.det_one_add_mul_comm, eigenvalue_mem_ball, Matrix.lt_two_mul_of_mul_diagonal_posDef_of_for_le_of_hasEigen]
+  E2: [Matrix.IsHermitian, Matrix.IsHermitian.commute_iff, Matrix.PosSemidef, Matrix.PosDef, Matrix.posDef_iff_dotProduct_mulVec, Matrix.PosDef.det_pos, Matrix.det_fromBlocks₁₁, Matrix.lt_two_mul_of_mul_diagonal_posDef_of_for_le_of_hasEigen]
   E1: auto
 families: []
 requires: [V03, V05, V06]
@@ -92,7 +92,7 @@ The determinant formula gives an identity for rectangular matrices.
 
 *Proof.* Compute the determinant of $\begin{pmatrix} 1 & -A \\ B & 1 \end{pmatrix}$ in two ways. With the Schur complement of the upper left block, it is $\det(1 + B A)$. With the Schur complement of the lower right block, it is $\det(1 + A B)$. $\square$
 
-This is the identity of Weinstein and Aronszajn, also called Sylvester's determinant identity. The variants are `Matrix.det_mul_add_one_comm` and `Matrix.det_one_sub_mul_comm`. With $n = 1$ it gives `Matrix.det_one_add_replicateCol_mul_replicateRow`: $\det(1 + u v^T) = 1 + v \cdot u$. The general form `Matrix.det_add_mul` is the matrix determinant lemma, $\det(A + U V) = \det A \det(1 + V A^{-1} U)$ for $A$ with a unit determinant.
+This is the identity of Weinstein and Aronszajn, also called Sylvester's determinant identity. Section 8 of this chapter proves it in full. The variants are `Matrix.det_mul_add_one_comm` and `Matrix.det_one_sub_mul_comm`. With $n = 1$ it gives `Matrix.det_one_add_replicateCol_mul_replicateRow`: $\det(1 + u v^T) = 1 + v \cdot u$. The general form `Matrix.det_add_mul` is the matrix determinant lemma, $\det(A + U V) = \det A \det(1 + V A^{-1} U)$ for $A$ with a unit determinant.
 
 For Hermitian blocks, the Schur complement decides the positivity. `Matrix.PosDef.fromBlocks₁₁` says that, for a positive definite $A$, the block matrix with blocks $A, B, B^*, D$ is positive semidefinite if and only if $D - B^* A^{-1} B$ is. The proof uses the identity `Matrix.schur_complement_eq₁₁`, which writes the quadratic form of the block matrix as a sum of a form in $A$ and a form in the Schur complement.
 
@@ -102,7 +102,7 @@ For Hermitian blocks, the Schur complement decides the positivity. `Matrix.PosDe
 
 *Proof.* Let $v$ be an eigenvector and $k$ an index where $\|v_k\|$ is a maximum, so $v_k \ne 0$. Row $k$ of $A v = \mu v$ gives $(\mu - A_{kk}) v_k = \sum_{j \ne k} A_{kj} v_j$. Take norms and divide by $\|v_k\|$, with $\|v_j\| \le \|v_k\|$. $\square$
 
-So each eigenvalue is in one of the discs of Gershgorin. A matrix is strictly diagonally dominant when $\sum_{j \ne k} \|A_{kj}\| < \|A_{kk}\|$ for each $k$. Then $0$ is in no disc, so $0$ is not an eigenvalue, and `det_ne_zero_of_sum_row_lt_diag` says that $\det A \ne 0$. The version for columns is `det_ne_zero_of_sum_col_lt_diag`.
+So each eigenvalue is in one of the discs of Gershgorin. Section 8 of this chapter proves it in full. A matrix is strictly diagonally dominant when $\sum_{j \ne k} \|A_{kj}\| < \|A_{kk}\|$ for each $k$. Then $0$ is in no disc, so $0$ is not an eigenvalue, and `det_ne_zero_of_sum_row_lt_diag` says that $\det A \ne 0$. The version for columns is `det_ne_zero_of_sum_col_lt_diag`.
 
 A Z-matrix is a real matrix with $A_{ij} \le 0$ for $i \ne j$. The module `Mathlib.LinearAlgebra.Matrix.ZMatrix` studies such matrices when $D A$ is positive definite for a diagonal matrix $D$ with positive entries. The Cartan matrices of Chapter 6 Section 4 are the main examples. First, `Matrix.diag_pos_of_mul_diagonal_posDef` says that the diagonal entries of $A$ are then positive.
 

@@ -8,8 +8,8 @@ modules:
   - Mathlib.LinearAlgebra.Dimension.StrongRankCondition
   - Mathlib.LinearAlgebra.InvariantBasisNumber
 explains:
-  E3: [mem_span_insert_exchange, Module.rank, mk_eq_mk_of_basis, Module.Basis.ofVectorSpace]
-  E2: [exists_linearIndependent, Module.Basis.extend, StrongRankCondition, InvariantBasisNumber, Module.Basis.mk_eq_rank, linearIndependent_le_span_finset, Submodule.exists_isCompl]
+  E3: [mem_span_insert_exchange, Module.rank, mk_eq_mk_of_basis, Module.Basis.ofVectorSpace, Submodule.exists_isCompl]
+  E2: [exists_linearIndependent, Module.Basis.extend, StrongRankCondition, InvariantBasisNumber, Module.Basis.mk_eq_rank, linearIndependent_le_span_finset]
   E1: auto
 families: []
 requires: [V07.C01, V01]
@@ -182,6 +182,8 @@ Each subspace `p` of a vector space has a complement: `∃ q, IsCompl p q`. The 
 **Example (A spanning family reduced to a basis).** In $\mathbb{R}^3$, let $G = \{g_1, g_2, g_3, g_4\}$ with $g_1 = (1, 0, 1)$, $g_2 = (2, 0, 2)$, $g_3 = (0, 1, 1)$ and $g_4 = (1, 1, 2)$. Keep $g_1$. Drop $g_2 = 2 g_1$. Keep $g_3$, since it is not a multiple of $g_1$. Drop $g_4 = g_1 + g_3$. So $\{g_1, g_3\}$ is a basis of $\operatorname{span} G$, and this span is a plane. It is the plane $x_1 + x_2 = x_3$: both $g_1$ and $g_3$ satisfy the equation, and a plane through $0$ is fixed by two independent vectors.
 
 **Example (The rank of $\mathbb{Q}$ over $\mathbb{Z}$).** Two nonzero rationals are dependent over $\mathbb{Z}$, as shown in Section 1. So the independent subsets of $\mathbb{Q}$ have at most one element, and $\{1\}$ is independent. Thus $\operatorname{rank}_{\mathbb{Z}} \mathbb{Q} = 1$, although $\mathbb{Q}$ has no basis over $\mathbb{Z}$. The rank of $\mathbb{Z}/n$ over $\mathbb{Z}$ is $0$, since $n \cdot x = 0$ for each $x$.
+
+**Example (Complements of a line).** Let $W = \mathbb{R}(1, 0)$ in $\mathbb{R}^2$. For each $t \in \mathbb{R}$, the line $W_t = \mathbb{R}(t, 1)$ is a complement of $W$. If $a(1, 0) = b(t, 1)$, then $b = 0$ and $a = 0$, so $W \cap W_t = 0$. Also $(x, y) = (x - t y)(1, 0) + y(t, 1)$, so $W + W_t = \mathbb{R}^2$. The lines $W_t$ are different for different $t$, so a complement exists but is not unique. The proof of the theorem picks one of them through the choice of the basis $B$: the basis $(1, 0), (t, 1)$ gives $W_t$.
 
 **Counterexample (A ring without invariant basis number).** Let $V$ be a vector space over $K$ with a countable basis $e_0, e_1, \dots$, and let $E = \operatorname{End}_K(V)$. Then $E \cong E^2$ as left $E$-modules. The map sends $f$ to the pair $(f \circ \iota_0, f \circ \iota_1)$, where $\iota_0(e_n) = e_{2n}$ and $\iota_1(e_n) = e_{2n+1}$. So the noncommutative ring $E$ has bases of $1$ and of $2$ elements on the same module. This is why Mathlib makes invariant basis number a class and does not prove it for all rings.
 
