@@ -1,0 +1,7 @@
+# Subobjects and subfunctors
+
+A subset of a set is the image of an injective map, and two injective maps give the same subset when they differ by a bijection. In a general category the injective maps become the monomorphisms, and a subobject of $X$ is a monomorphism into $X$ up to isomorphism over $X$. Subgroups, submodules, closed subschemes and subpresheaves are subobjects in their categories. This chapter covers the API of subobjects in Mathlib and of the concrete form that they take for functors to types, the subfunctors.
+
+Section 1 covers the monomorphisms over an object, the partial order of subobjects, the pullback, image and composition of subobjects, the factorization of a map through a subobject, and the well-powered categories. Section 2 covers the lattice operations on subobjects and the limits that they need, the equalizer, kernel and image subobjects, the Artinian and Noetherian objects, the subobject classifier, and the subterminal objects. Section 3 covers the subfunctors of a functor to types, their images and preimages, the equalizer of two maps, the subpresheaf that a section generates, the comparison of subfunctors with subobjects, and the functors of submonoids.
+
+The chapter needs limits and colimits from Chapter 4 and the category over an object from Chapter 5. Sections 2 and 3 also use the representable functors of Chapter 3. The sieves and sheaves that rest on subpresheaves are in Volume 25.

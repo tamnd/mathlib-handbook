@@ -16,6 +16,8 @@ Each release has a section. The newest release is first.
 
 - V16 has a home section for each of its modules. 42 new sections of the kind `api` treat them. They treat the class `RCLike`, normed torsors, multilinear and bilinear maps, compact and Fredholm operators, constructions of inner product spaces, positive operators and matrix norms. New chapters treat seminorms and locally convex spaces (Chapter 8), normed rings and Banach algebras (Chapter 9), absolute values and seminorms on rings (Chapter 10), convexity (Chapter 11) and C*-algebras (Chapter 12) (#74).
 
+- V24 has a home section for each of its modules. 72 new sections of the kind `api` treat them. They treat quivers and paths, categories of orders and lattices, groupoids, the special shapes of limits, final functors, ind-objects, the category of commutative squares, profunctors, monoidal actions, Day convolution, group objects, Hopf objects and Markov categories. New chapters treat subobjects and subfunctors (Chapter 9), bicategories (Chapter 10), Kan extensions (Chapter 11) and fibered categories (Chapter 12) (#76).
+
 ## v0.8.2 - 2026-11-28
 
 ### Changed

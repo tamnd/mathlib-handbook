@@ -5,6 +5,8 @@ modules:
   - Mathlib.CategoryTheory.Equivalence
   - Mathlib.CategoryTheory.EssentialImage
   - Mathlib.CategoryTheory.Skeletal
+  - Mathlib.CategoryTheory.Equivalence.Symmetry
+  - Mathlib.CategoryTheory.Category.ULift
 explains:
   E3: [CategoryTheory.Equivalence, CategoryTheory.Functor.IsEquivalence, CategoryTheory.Functor.EssSurj, CategoryTheory.Skeleton, CategoryTheory.ThinSkeleton]
   E2: [CategoryTheory.Equivalence.mk, CategoryTheory.Equivalence.functor, CategoryTheory.Equivalence.inverse, CategoryTheory.Equivalence.unitIso, CategoryTheory.Equivalence.counitIso, CategoryTheory.Equivalence.functor_unitIso_comp, CategoryTheory.Equivalence.unit_inverse_comp, CategoryTheory.Equivalence.adjointifyη, CategoryTheory.Equivalence.symm, CategoryTheory.Equivalence.trans, CategoryTheory.Equivalence.fullyFaithfulFunctor, CategoryTheory.Functor.IsEquivalence.mk', CategoryTheory.Functor.asEquivalence, CategoryTheory.Functor.inv, CategoryTheory.Functor.essImage, CategoryTheory.Functor.objPreimage, CategoryTheory.Functor.objObjPreimageIso, CategoryTheory.Skeletal, CategoryTheory.skeletonEquivalence, CategoryTheory.skeleton_skeletal, CategoryTheory.ThinSkeleton.equivalence, CategoryTheory.Functor.isEquivalence_iff_isIso_of_skeletal]
@@ -132,6 +134,10 @@ For a thin category `C`, `ThinSkeleton C` is the quotient of the objects by isom
 ### The library around it
 
 The file `Mathlib.CategoryTheory.Equivalence` has `Equivalence` and `Functor.IsEquivalence`. The two forms play two roles. Use `C ≌ D` when the inverse functor matters, and `F.IsEquivalence` for a property of a given functor. The file `Mathlib.CategoryTheory.EssentialImage` has the essential image, and `Mathlib.CategoryTheory.Skeletal` has skeletons. For an isomorphism of categories, `Cat.equivOfIso` gives an equivalence.
+
+The module `Mathlib.CategoryTheory.Category.ULift` lifts a category to higher universes without a change up to equivalence. `ULift.equivalence` lifts the objects, `ULiftHom.equiv` lifts the morphisms, and `AsSmall.equiv` is the equivalence of $C$ with `AsSmall C`, a small category with objects and morphisms in the same universe. These equivalences let a statement about small categories apply to an essentially small category.
+
+The equivalences `C ≌ D` form a category, whose morphisms are the natural transformations of the functors, and the file `Mathlib.CategoryTheory.Equivalence.Symmetry` makes the inverse functorial in it. A morphism $e \to f$ of equivalences induces a morphism $f^{-1} \to e^{-1}$ of inverses, in the other direction. So `Equivalence.inverseFunctor C D` is a functor from `C ≌ D` to `(D ⥤ C)ᵒᵖ`, and `Equivalence.symmEquivFunctor C D` lifts it to a functor into `(D ≌ C)ᵒᵖ`. Together with its inverse `Equivalence.symmEquivInverse`, it forms the equivalence `Equivalence.symmEquiv C D : (C ≌ D) ≌ (D ≌ C)ᵒᵖ`. The functor `Equivalence.congrLeftFunctor` does the same for precomposition with an equivalence, into `(C ⥤ E ≌ D ⥤ E)ᵒᵖ`.
 
 Common errors of a learner:
 

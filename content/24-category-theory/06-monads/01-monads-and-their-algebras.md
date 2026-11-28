@@ -6,6 +6,7 @@ modules:
   - Mathlib.CategoryTheory.Monad.Algebra
   - Mathlib.CategoryTheory.Monad.Adjunction
   - Mathlib.CategoryTheory.Monad.Types
+  - Mathlib.CategoryTheory.Endofunctor.Algebra
 explains:
   E3: [CategoryTheory.Monad, CategoryTheory.Monad.Algebra, CategoryTheory.Adjunction.toMonad, CategoryTheory.Monad.adj, CategoryTheory.Monad.comparison, CategoryTheory.ofTypeMonad]
   E2: [CategoryTheory.Monad.assoc, CategoryTheory.Monad.left_unit, CategoryTheory.Monad.right_unit, CategoryTheory.Monad.Algebra.unit, CategoryTheory.Monad.Algebra.assoc, CategoryTheory.Monad.Algebra.Hom, CategoryTheory.Monad.free, CategoryTheory.Monad.forget, CategoryTheory.Monad.left_comparison, CategoryTheory.Monad.comparisonForget, CategoryTheory.MonadHom, CategoryTheory.Monad.forget_reflects_iso, CategoryTheory.Monad.algebraFunctorOfMonadHom, CategoryTheory.Comonad, CategoryTheory.Adjunction.toComonad]
@@ -119,6 +120,10 @@ Lean's class `Monad m` gives `pure : α → m α` and `bind : m α → (α → m
 
 <?decl CategoryTheory.ofTypeMonad?>
 :::
+
+The module `Mathlib.CategoryTheory.Endofunctor.Algebra` has the algebras of an endofunctor that is not a monad. For `F : C ⥤ C`, an object of `Endofunctor.Algebra F` is an object `a` with a morphism `str : F.obj a ⟶ a`, with no unit or associativity law. A morphism is a morphism `f` of $C$ with `F.map f ≫ B.str = A.str ≫ f`, the field `Endofunctor.Algebra.Hom.h`. The forgetful functor `Endofunctor.Algebra.forget F` is faithful and reflects isomorphisms, by the instances `Endofunctor.Algebra.forget_faithful` and `Endofunctor.Algebra.forget_reflects_iso`. A natural isomorphism $F \cong G$ gives an equivalence of the categories of algebras, `Endofunctor.Algebra.equivOfNatIso`. The dual notion is `Endofunctor.Coalgebra F`, with `str : V ⟶ F.obj V`. For an adjunction $F \dashv G$ of endofunctors, `Endofunctor.Adjunction.algebraCoalgebraEquiv` is an equivalence between the $F$-algebras and the $G$-coalgebras: a map $F(a) \to a$ corresponds to a map $a \to G(a)$ by the adjunction.
+
+An initial algebra is the categorical form of an inductive type. For the functor $X \mapsto 1 + X$ on types, the natural numbers with $0$ and the successor form the initial algebra. Lambek's lemma says that the structure map of an initial algebra is an isomorphism, so an initial algebra is a fixed point $F(A) \cong A$. This is `Endofunctor.Algebra.Initial.str_isIso`, and `Endofunctor.Algebra.Initial.strInv` is the inverse. The proof applies $F$ to the algebra: $F(A)$ with structure $F(\mathrm{str})$ is an algebra, so initiality gives a morphism $g : A \to F(A)$. The composite $g \gg \mathrm{str}$ is an endomorphism of the initial algebra, so it is the identity. Then $\mathrm{str} \gg g = F(g) \gg F(\mathrm{str}) = F(g \gg \mathrm{str})$ is the identity too. The algebras of $F$ are the inserter of $F$ and the identity functor of Chapter 2, so the forgetful functor creates all limits.
 
 The free group monad is `GrpCat.adj.toMonad`, and the free monoid monad is `MonCat.adj.toMonad`. A common error is to read `≫` in the order of $\circ$: `T.μ.app A ≫ a = T.map a ≫ a` is $a \circ \mu_A = a \circ Ta$.
 
