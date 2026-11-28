@@ -1,7 +1,20 @@
 ---
 title: field_simp, positivity and gcongr
 kind: tactic
-modules: [Mathlib.Tactic.FieldSimp.Discharger, Mathlib.Tactic.Positivity.Core, Mathlib.Tactic.GCongr.Core]
+modules:
+  - Mathlib.Tactic.FieldSimp.Discharger
+  - Mathlib.Tactic.Positivity.Core
+  - Mathlib.Tactic.GCongr.Core
+  - Mathlib.Tactic.Bound
+  - Mathlib.Tactic.Bound.Attribute
+  - Mathlib.Tactic.Bound.Init
+  - Mathlib.Tactic.Positivity
+  - Mathlib.Tactic.Positivity.Basic
+  - Mathlib.Tactic.Positivity.Finset
+  - Mathlib.Tactic.Monotonicity
+  - Mathlib.Tactic.Monotonicity.Attr
+  - Mathlib.Tactic.Monotonicity.Basic
+  - Mathlib.Tactic.Monotonicity.Lemmas
 explains:
   E2: [Mathlib.Tactic.FieldSimp.discharge, Mathlib.Meta.Positivity.core, Mathlib.Tactic.GCongr.gcongrExt]
   E1: [mul_le_mul_of_nonneg_right]
@@ -192,6 +205,14 @@ example (x : ℝ) (hx : 0 < x) : x / (x + 1) < 1 := by
   calc x / (x + 1) < (x + 1) / (x + 1) := by gcongr; linarith
     _ = 1 := by field_simp
 ```
+
+### The library around it
+
+The module `Mathlib.Tactic.Bound` defines `bound`, a tactic built on `aesop` that proves an inequality by recursion on the structure of the two sides, like `gcongr`, and proves the conditions of positivity on the way. Its rules are the lemmas with the attribute `@[bound]`. The module `Mathlib.Tactic.Bound.Attribute` gives each such lemma a score with `Mathlib.Tactic.Bound.declPriority`: a lemma with no hypotheses gets the score $0$ and becomes a rule of normalization, and the other lemmas become safe rules whose priority grows with the number of hypotheses, where a hypothesis $a \leq b$ with $a$ or $b$ zero costs $1$, another inequality costs $10$, and a disjunction costs at least $100$. A disjunction is a guess: for example, `Mathlib.Tactic.Bound.le_max_of_le_left_or_le_right` proves $a \leq \max(b, c)$ from $a \leq b \lor a \leq c$, and `bound` tries it only after the other rules. The attribute `@[bound_forward]` adds rules that derive inequalities from the hypotheses, such as `le_of_lt`. When no rule applies, `bound` closes a goal with `Mathlib.Tactic.Bound.boundNormNum` or `Mathlib.Tactic.Bound.boundLinarith`. A call `bound [h₁, h₂]` adds terms as extra facts. The module `Mathlib.Tactic.Bound.Init` only declares the rule set.
+
+The module `Mathlib.Tactic.Positivity.Basic` holds the extensions of `positivity` for the basic operations. Each extension has the attribute `@[positivity]` with a pattern, and it tells the sign of a term of this form from the signs of its parts. There are extensions for the sum, the product, the power, the subtraction of `ℕ`, the absolute value, `min` and `max`, the casts from `ℕ` and `ℤ`, `if then else`, the factorial, `Nat.sqrt`, the greatest common divisor and the least common multiple, and the numerator and the denominator of a rational number. For example, `Mathlib.Meta.Positivity.evalPow` proves `0 < a ^ n` from `0 < a`, and `0 ≤ a ^ n` for an even numeral $n$ with no condition on $a$. The theorems of the module, such as `Mathlib.Meta.Positivity.ite_pos` and `Mathlib.Meta.Positivity.int_div_nonneg_of_pos_of_nonneg`, are the small steps that these extensions use. The module `Mathlib.Tactic.Positivity.Finset` adds the cardinality of a finite set, which is positive when the set is nonempty, and the sum over a finite set, which is nonnegative when each term is. Here `positivity` must find the sign of the general term by itself: it does not use a hypothesis such as `∀ n, 0 ≤ f n`. The module `Mathlib.Tactic.Positivity` imports them all.
+
+The tactic `mono` of the modules `Mathlib.Tactic.Monotonicity.Basic` and `Mathlib.Tactic.Monotonicity.Attr` is an older tool for the goals of `gcongr`. It applies the lemmas with the attribute `@[mono]`, the hypotheses and `rfl` again and again, until no rule applies. It does not use a pattern, so the user cannot tell it which parts of the two sides vary. The module `Mathlib.Tactic.Monotonicity.Lemmas` puts the attribute on some basic lemmas of ordered groups and rings. In a new proof, use `gcongr`.
 
 ### Exercises
 

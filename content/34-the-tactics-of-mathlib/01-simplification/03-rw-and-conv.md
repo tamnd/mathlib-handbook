@@ -1,7 +1,13 @@
 ---
 title: rw, nth_rw and conv
 kind: tactic
-modules: []
+modules:
+  - Mathlib.Tactic.Conv
+  - Mathlib.Tactic.ApplyCongr
+  - Mathlib.Tactic.DefEqTransformations
+  - Mathlib.Tactic.Change
+  - Mathlib.Tactic.DepRewrite
+  - Mathlib.Tactic.NthRewrite
 explains:
   E1: [mul_add, add_comm, add_assoc, Finset.sum_range_succ]
 families: []
@@ -170,6 +176,24 @@ example (n : ℕ) (h : n = 2) (x : Fin n) : (x : ℕ) < 2 := by
 ```
 
 After `subst h`, the context has `x : Fin 2`, and `x.isLt : ↑x < 2` is the goal.
+
+### The library around it
+
+#### More forms of conv
+
+The module `Mathlib.Tactic.Conv` holds the forms of `conv` that this section uses. The tactic `conv_lhs => cs` enters the second to last argument of the target, and `conv_rhs => cs` enters the last argument, so for an equation they enter the two sides. The form `conv in pat => cs` is short for `conv => pattern pat; cs`. Inside `conv`, the step `discharge => tac` rewrites a proposition to the true proposition when `tac` proves it, `refine e` acts as in tactic mode, and `run_conv` runs a program of the meta level. The command `#conv tac => e` runs a `conv` step on a term and shows the result without a proof, and the commands `#whnf e`, `#whnfR e` and `#simp => e` are short forms of it. The module `Mathlib.Tactic.ApplyCongr` adds the `conv` step `apply_congr`, which applies a lemma tagged `@[congr]`, or a given lemma, and makes one `conv` goal for each part; it rewrites under a binder, such as the body of a sum over a `Finset`, where `rw` cannot go.
+
+#### Changes up to definitional equality
+
+The module `Mathlib.Tactic.DefEqTransformations` holds tactics that replace the goal or a hypothesis by a definitionally equal term. They are `whnf`, `beta_reduce`, `reduce`, `unfold_projs`, `eta_reduce`, `eta_expand`, `eta_struct` and `refold_let`, each with a clause `at h` and each also a step of `conv`. All of them are built on `Mathlib.Tactic.runDefEqTactic`, which computes the new term and then calls `change`, so they add no new proof term. For example, `unfold_projs` replaces a projection of a structure instance by its value, with `Mathlib.Tactic.unfoldProjs`, and `eta_struct` replaces `⟨p.1, p.2⟩` by `p`, with `Mathlib.Tactic.etaStruct?`. The module `Mathlib.Tactic.Change` adds `change? e`: it unifies `e`, which can have holes `_`, with the goal, and suggests the call of `change` with the holes filled. Without an argument it suggests the current goal, so that a `dsimp` before it can be replaced by a stable `change`.
+
+#### Rewriting with casts
+
+The module `Mathlib.Tactic.DepRewrite` holds `rw!` and `rewrite!`, which rewrite where `rw` fails with "motive is not type correct". The tactic `rw` abstracts each occurrence of the left side to a variable $x$ and needs the result to type check as a function of $x$. When a term $e$ of the goal has a type that mentions the left side, this test fails. The function `Mathlib.Tactic.DepRewrite.dabstract` abstracts the occurrences anyway and inserts a cast `h ▸ e` at each such term, so the motive type checks. The proof uses the theorems `Mathlib.Tactic.DepRewrite.dcongrArg` and `Mathlib.Tactic.DepRewrite.hdcongrArg`, which are a dependent form of the rule $a = a' \Rightarrow f(a) = f(a')$. The record `Mathlib.Tactic.DepRewrite.Config` holds the options, such as the occurrences and the field `Mathlib.Tactic.DepRewrite.Config.castMode` of type `Mathlib.Tactic.DepRewrite.CastMode`. The default mode `.proofs` puts casts only on proofs, which change nothing in the statement. The mode `.all`, given as `rw! (castMode := .all) [h]`, also puts casts on data, and then the goal can contain terms of the form `h ▸ x`, which are often hard to use. After the rewrite, `Mathlib.Tactic.DepRewrite.cleanupCasts` removes the casts whose two types are equal. The function `Lean.MVarId.depRewrite` is the form for programs, and the module also gives `rw!` as a step of `conv`.
+
+#### Rewriting one occurrence
+
+The module `Mathlib.Tactic.NthRewrite` holds `nth_rewrite` and `nth_rw`. The form `nth_rw 2 3 [h]` rewrites the second and the third occurrences of the left side of `h`, with the occurrences counted from 1 in the order of the term, where an outer term comes before the terms inside it. Thus `nth_rw 2 [Nat.add_comm]` on `(a + b) + c = (b + a) + c` rewrites `a + b`, because the first occurrence of the pattern is the outer sum. For a list of rules, each rule counts again on the goal that the rule before it made, so a rule that adds a new occurrence changes the count for the next rules. The tactic `nth_rw` then tries `rfl`, as `rw` does, and `nth_rewrite` does not.
 
 ### Exercises
 

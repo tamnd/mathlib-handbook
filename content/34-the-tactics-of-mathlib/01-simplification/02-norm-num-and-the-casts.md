@@ -1,7 +1,12 @@
 ---
 title: norm_num and the casts
 kind: tactic
-modules: [Mathlib.Tactic.NormNum.Prime]
+modules:
+  - Mathlib.Tactic.NormNum.Prime
+  - Mathlib.Tactic.Coe
+  - Mathlib.Tactic.Zify
+  - Mathlib.Tactic.Qify
+  - Mathlib.Tactic.Rify
 explains:
   E2: [Mathlib.Meta.NormNum.evalNatPrime]
   E1: [Nat.cast_add, Nat.cast_lt]
@@ -169,6 +174,12 @@ example (n : ℕ) (hn : (n : ℝ) ^ 2 = 9) : n = 3 := by
   have : n ^ 2 = 9 := by exact_mod_cast hn
   nlinarith
 ```
+
+### The library around it
+
+The module `Mathlib.Tactic.Coe` adds the notations `(↑)`, `(⇑)` and `(↥)` for a coercion used as a function, so that `((↑) : ℕ → ℤ)` is the cast map itself and not the lambda term `fun n => ↑n`; the elaborator `Lean.Elab.Term.CoeImpl.elabPartiallyAppliedCoe` reads the expected function type to find the coercion.
+
+The modules `Mathlib.Tactic.Zify`, `Mathlib.Tactic.Qify` and `Mathlib.Tactic.Rify` give the first step of the pattern above as one tactic. The tactic `zify` changes a statement about `ℕ` into a statement about `ℤ`, `qify` changes a statement about `ℕ` or `ℤ` into one about `ℚ`, and `rify` changes a statement about `ℕ`, `ℤ` or `ℚ` into one about `ℝ`. None of them changes the type of a variable: they cast the two sides of each relation with lemmas such as `Mathlib.Tactic.Zify.natCast_ne` and `Mathlib.Tactic.Rify.ratCast_le`, and then they call `push_cast`. Each one takes the form `zify [h₁, h₂] at h ⊢`, where the extra facts help `push_cast`. For example, with `hab : b ≤ a`, the tactic `zify [hab] at h` changes `h : a - b < c` into `h : (a : ℤ) - b < c`, by the lemma `Nat.cast_sub`. With a fact `b ∣ a`, the tactic `qify` moves a cast through the division of `ℤ`. The usual next step is `linarith` or `ring`.
 
 ### Exercises
 

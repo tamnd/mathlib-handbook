@@ -1,7 +1,15 @@
 ---
 title: fun_prop, continuity and grind
 kind: tactic
-modules: [Mathlib.Tactic.FunProp.Core]
+modules:
+  - Mathlib.Tactic.FunProp.Core
+  - Mathlib.Tactic.Continuity
+  - Mathlib.Tactic.Continuity.Init
+  - Mathlib.Tactic.ArithMult
+  - Mathlib.Tactic.ArithMult.Init
+  - Mathlib.Tactic.ContinuousFunctionalCalculus
+  - Mathlib.Tactic.Measurability
+  - Mathlib.Tactic.Measurability.Init
 explains:
   E2: [Mathlib.Meta.FunProp.funProp]
   E1: [Continuous.add, Continuous.div₀]
@@ -155,6 +163,12 @@ In the second example, the side condition is `∀ x ∈ Set.Ioi 0, x ≠ 0`, and
 example (x : ℝ) (h : (x - 2) * (x - 3) = 0) : x = 2 ∨ x = 3 := by
   grind [mul_eq_zero]
 ```
+
+### The library around it
+
+The tactic `continuity` comes from the module `Mathlib.Tactic.Continuity`, with its rule set declared in `Mathlib.Tactic.Continuity.Init`: it is a call of `aesop` with the lemmas tagged `@[continuity]`, used as safe rules without backtracking, and `continuity?` shows the proof that it finds; `fun_prop` usually proves the same goals faster. The module `Mathlib.Tactic.ArithMult`, with its rule set in `Mathlib.Tactic.ArithMult.Init`, defines `arith_mult` in the same way: it proves goals `ArithmeticFunction.IsMultiplicative f` from the lemmas tagged `@[arith_mult]`. The module `Mathlib.Tactic.ContinuousFunctionalCalculus` defines `cfc_tac`, `cfc_cont_tac` and `cfc_zero_tac`, the default proofs of the side conditions of the continuous functional calculus: that an element satisfies the predicate of the calculus, that a function is continuous on the spectrum (by `fun_prop`), and that $f(0) = 0$.
+
+The tactic `measurability` of the module `Mathlib.Tactic.Measurability` is a call of `aesop` with the rule set `Measurable`, which the module `Mathlib.Tactic.Measurability.Init` declares. It proves goals of the form `Measurable f`, `AEMeasurable f`, `StronglyMeasurable f`, `AEStronglyMeasurable f μ` and `MeasurableSet s`, and `measurability?` prints the proof that it finds. The attribute `@[measurability]` sends a lemma about the measurability of a function to `fun_prop`, with a warning to write `@[fun_prop]`, and sends a lemma about a measurable set to the rule set of `aesop`. So for a goal `Measurable f`, `fun_prop` is the tool to use, and `measurability` is mainly for the goals `MeasurableSet s`. The forms `measurability!` and `measurability!?` are the same as `measurability` and `measurability?`.
 
 ### Exercises
 

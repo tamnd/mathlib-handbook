@@ -1,7 +1,11 @@
 ---
 title: choose, lift and filter_upwards
 kind: tactic
-modules: [Mathlib.Tactic.Lift, Mathlib.Tactic.Choose]
+modules:
+  - Mathlib.Tactic.Lift
+  - Mathlib.Tactic.Choose
+  - Mathlib.Tactic.Basify
+  - Mathlib.Tactic.Basify.Attr
 explains:
   E2: [CanLift, Mathlib.Tactic.Lift.main, Mathlib.Tactic.Choose.choose1]
   E1: [Filter.mp_mem, Filter.Eventually.mono]
@@ -174,6 +178,10 @@ example (f : ℕ → ℝ) (hf : ∀ᶠ n in atTop, f n ≤ 1) : ∀ᶠ n in atTo
   have : (1 : ℝ) ≤ n := by exact_mod_cast h2
   linarith
 ```
+
+### The library around it
+
+The module `Mathlib.Tactic.Basify` defines `basify`, which acts like `lift` on all variables at once. Many types of Mathlib are a base type with a point at infinity added, such as `ℕ∞`, or a subtype cut out by an inequality, such as `ℝ≥0`; in them subtraction is truncated or addition is partial, and `linarith` or `grind` cannot work. The tactic `basify` collects the atoms of these types in the goal and in the hypotheses (`Mathlib.Tactic.Basify.collectAtoms`), and splits each atom by cases with the eliminator of its type (`Mathlib.Tactic.Basify.casesAtom`). A variable $a$ of `ℝ≥0∞` gives the case $a = \top$ and the case $a = \uparrow r$ with $r$ real and $0 \leq r$. After each split the simp set `basify_simp` closes the cases with an infinity that are trivial, so the number of cases stays small; the main loop is `Mathlib.Tactic.Basify.basifyLoop`. The result is a goal about the base type, such as $\mathbb{R}$, with the facts $0 \leq r$ as hypotheses. The module `Mathlib.Tactic.Basify.Attr` holds the three attributes that make the tactic work for a new type: `@[basify_elim]` marks the eliminator, read by `Mathlib.Tactic.Basify.analyzeElim` into a `Mathlib.Tactic.Basify.ElimEntry`; `@[basify_op]` marks a lemma that moves an operation to the base type, such as `ENNReal.coe_add`; and `@[basify_simp]` adds the other lemmas, such as `ENNReal.coe_inj`. Unlike `zify` and `rify`, which keep the types of the variables and add casts, `basify` replaces each variable by a variable of the base type.
 
 ### Exercises
 

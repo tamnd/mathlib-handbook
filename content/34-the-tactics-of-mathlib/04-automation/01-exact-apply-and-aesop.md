@@ -1,7 +1,11 @@
 ---
 title: exact?, apply? and aesop
 kind: tactic
-modules: []
+modules:
+  - Mathlib.Tactic.Observe
+  - Mathlib.Tactic.Tauto
+  - Mathlib.Tactic.TautoSet
+  - Mathlib.Tactic.SetLike
 explains:
   E1: [Order.lt_add_one_iff, Set.mem_of_subset_of_mem]
 families: []
@@ -77,6 +81,14 @@ From $s \subseteq t$ and $x \in s$, $x \in t$. The term `h hx` proves the same g
 Write `exact?` at the place of a step that is a lemma of the library. Wait for the message `Try this: exact …`, and replace `exact?` by the suggestion. If `exact?` fails, write `apply?` and read the partial suggestions: the goals that remain show which lemma is close. To guide the search, state the step in the form of the library: `0 ≤ x * y`, not `x * y ≥ 0`, since the library uses `≤` in its conclusions.
 
 Write `aesop` on a goal of logic or of sets: a goal with `∧`, `∨`, `∃`, `→`, `∈`, `∪`, `∩` and `⊆`, where each step is an introduction, a split or a rewrite with a lemma of `simp`. Add a lemma as a rule for one call: `aesop (add safe apply h)` for a rule that loses no proof, or `aesop (add unsafe 50% apply Set.Subset.trans)` for a rule that can lose it. Write `aesop?` to get the proof script that the search found.
+
+#### The library around it
+
+The tactic `observe h : p` of the module `Mathlib.Tactic.Observe` is the same as `have h : p := by exact?`: it adds the hypothesis and fails if the search finds no proof. The form `observe? h : p` also prints the `have` step with the proof term, so that the slow search can be replaced by the term.
+
+The tactic `tauto` of the module `Mathlib.Tactic.Tauto` proves the tautologies of classical propositional logic. It takes apart the hypotheses with `∧`, `∨`, `↔` and `∃`, moves each `¬` inside with the laws of De Morgan in `Mathlib.Tactic.Tauto.distribNot`, splits the goals with `∧`, `↔` and `∃`, and closes the leaves with `rfl`, `contradiction` and `solve_by_elim`. It either closes the goal or fails. It uses classical logic with no attempt to avoid it. The module also has the passes `linter.tacticAnalysis.tautoToGrind` and `linter.tacticAnalysis.regressions.tautoToGrind`, which compare `tauto` with `grind`. The tactic `tauto_set` of the module `Mathlib.Tactic.TautoSet` proves the same tautologies in the language of sets, such as `C \ B ⊆ D \ A` from `A ⊆ B` and `C ⊆ D`: it rewrites each `⊆`, `∪`, `∩`, complement and difference into a statement about the elements with `simp_all`, and then calls `tauto`.
+
+The module `Mathlib.Tactic.SetLike` declares the rule sets `SetLike` and `SetLike!` of `aesop`. The lemmas about membership in a subgroup, a subring or another substructure, such as the membership of a product, are rules of the set `SetLike`, which `aesop` uses by default. So `aesop` proves `x * y⁻¹ ∈ H` from `x ∈ H` and `y ∈ H` for a subgroup $H$.
 
 ### What it cannot do
 

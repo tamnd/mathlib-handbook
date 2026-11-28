@@ -1,7 +1,10 @@
 ---
 title: induction and cases
 kind: tactic
-modules: []
+modules:
+  - Mathlib.Tactic.Cases
+  - Mathlib.Tactic.CasesM
+  - Mathlib.Tactic.SplitIfs
 explains:
   E1: [Nat.le_induction, Nat.strong_induction_on, Nat.even_or_odd]
 families: []
@@ -203,6 +206,14 @@ example (n : ℕ) (h : n < 2) : n ^ 2 = n := by
   interval_cases n
   all_goals rfl
 ```
+
+### The library around it
+
+The module `Mathlib.Tactic.Cases` defines `cases'` and `induction'`, forms of `cases` and `induction` that take the new names in a list after `with`, as in `induction' n with n ih`. They keep old proofs working; a new proof uses `cases`, `rcases`, `obtain` or `induction`, which give a structured proof.
+
+The module `Mathlib.Tactic.CasesM` splits many hypotheses at once. The tactic `casesm p` finds a hypothesis whose type matches the pattern `p`, with holes `_`, and calls `cases` on it, so `casesm _ ∧ _` splits a conjunction. The form `casesm* p` repeats this on all new goals until no hypothesis matches. The tactic `cases_type I` does the same for each hypothesis whose type has the head `I`, and `cases_type! I` skips the hypotheses where `cases` gives more than one goal. The tactic `constructorm p` applies `constructor` to each goal that matches `p`. The common parts are `Lean.MVarId.casesMatching` and `Mathlib.Tactic.constructorMatching`, which take a test on types, and `Mathlib.Tactic.matchPatterns`, which tests a type against the patterns.
+
+The module `Mathlib.Tactic.SplitIfs` defines `split_ifs`, a case split on the condition of each `if then else` in the goal. On a goal `g (if p then x else y)` it gives the goals `g x` with `h : p` and `g y` with `h : ¬p`, by the law of the excluded middle. With several conditions, it splits all of them, first an outer one whose condition has no `if` inside. The form `split_ifs with h₁ h₂` names the new hypotheses, and `split_ifs at h` splits in a hypothesis. A name is not used again in another branch: on `(if p then 1 else 2) + (if q then 3 else 4)`, write `split_ifs with hp hq hq` to name the four hypotheses of the four goals.
 
 ### Exercises
 
