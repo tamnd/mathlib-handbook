@@ -3,6 +3,12 @@ title: Preadditive, additive and abelian categories
 kind: theory
 modules:
   - Mathlib.CategoryTheory.Limits.Shapes.Images
+  - Mathlib.CategoryTheory.Adjunction.Additive
+  - Mathlib.CategoryTheory.Center.Basic
+  - Mathlib.CategoryTheory.Center.Preadditive
+  - Mathlib.CategoryTheory.Center.Linear
+  - Mathlib.CategoryTheory.Center.Localization
+  - Mathlib.CategoryTheory.Center.NegOnePow
 explains:
   E3: [CategoryTheory.Limits.MonoFactorisation, CategoryTheory.Limits.IsImage, CategoryTheory.Limits.HasImage, CategoryTheory.Limits.image]
   E2: [CategoryTheory.Limits.image.ι, CategoryTheory.Limits.factorThruImage, CategoryTheory.Limits.image.fac, CategoryTheory.Limits.image.lift, CategoryTheory.Limits.image.lift_fac, CategoryTheory.Limits.ImageFactorisation, CategoryTheory.Limits.HasImages, CategoryTheory.Limits.StrongEpiMonoFactorisation]
@@ -149,6 +155,10 @@ The instance `Abelian (ModuleCat R)`. For abelian groups the instance is `AddCom
 ### The library around it
 
 Images in `Mathlib.CategoryTheory.Limits.Shapes.Images` are defined in any category; `HasImages` asks for all of them, and `StrongEpiMonoFactorisation` records factorizations whose first map is a strong epimorphism. An abelian category has images, and its strong epi and mono factorizations come from the coimage and the image. The preadditive part of the library is in `Mathlib.CategoryTheory.Preadditive`, and the abelian part in `Mathlib.CategoryTheory.Abelian`: pseudoelements, the five lemma and the snake lemma, exact functors and Grothendieck abelian categories. These are treated in Volume 25. Short complexes, homology, the long exact sequence and derived functors, in `Mathlib.Algebra.Homology`, are the subject of Volume 26.
+
+For an adjunction $F \dashv G$ between preadditive categories, the lemmas `Adjunction.right_adjoint_additive` and `Adjunction.left_adjoint_additive` say that if one of the two functors is additive, then the other is additive too. With an additive $F$, the bijection of Hom sets is an isomorphism of abelian groups, `Adjunction.homAddEquiv`, and `Adjunction.compPreadditiveYonedaIso` states the same fact for the functors to abelian groups of the preadditive Yoneda embedding.
+
+The *center* `CatCenter C` of a category is the monoid `End (𝟭 C)` of natural endomorphisms of the identity functor, and `CatCenter.naturality` makes it commutative, `CatCenter.instIsMulCommutative`. It acts on each Hom set by `CatCenter.smul_eq`. When $C$ is preadditive the center is a commutative ring, with `CatCenter.app_add` and `CatCenter.app_neg`, and `CatCenter.app_neg_one_zpow` computes the action of the signs $(-1)^n$. A ring homomorphism $R \to Z(C)$ makes $C$ an $R$-linear category, `Linear.ofRingMorphism`, and conversely `Linear.toCatCenter` sends $a$ to multiplication by $a$. The center passes to a localization: `CatCenter.localization` and `CatCenter.localizationRingHom` move an element of the center of $C$ to the center of $C[W^{-1}]$.
 
 ### Exercises
 

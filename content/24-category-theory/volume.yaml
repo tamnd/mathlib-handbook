@@ -1,6 +1,6 @@
 number: 24
 title: Category theory
-subtitle: Categories, functors, the Yoneda lemma, limits, adjunctions, equivalences, monads, monoidal and abelian categories in Mathlib
+subtitle: Categories, functors, the Yoneda lemma, limits, adjunctions, monads, monoidal and abelian categories, subobjects, bicategories, Kan extensions and fibered categories in Mathlib
 level: graduate
 prefixes:
 - Mathlib/CategoryTheory

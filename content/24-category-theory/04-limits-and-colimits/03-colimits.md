@@ -8,6 +8,8 @@ modules:
   - Mathlib.CategoryTheory.Limits.Types.Colimits
   - Mathlib.CategoryTheory.Filtered.Basic
   - Mathlib.CategoryTheory.Limits.Types.Filtered
+  - Mathlib.CategoryTheory.CofilteredSystem
+  - Mathlib.CategoryTheory.Category.Pairwise
 explains:
   E3: [CategoryTheory.Limits.Cocone, CategoryTheory.Limits.IsColimit, CategoryTheory.Limits.colimit, CategoryTheory.IsFiltered, CategoryTheory.Limits.Types.FilteredColimit.colimit_eq_iff]
   E2: [CategoryTheory.Limits.Cocone.ι, CategoryTheory.Limits.Cocone.op, CategoryTheory.Limits.IsColimit.desc, CategoryTheory.Limits.IsColimit.fac, CategoryTheory.Limits.IsColimit.uniq, CategoryTheory.Limits.isLimitEquivIsColimitOp, CategoryTheory.Limits.HasColimit, CategoryTheory.Limits.HasColimitsOfShape, CategoryTheory.Limits.HasColimits, CategoryTheory.Limits.colimit.ι, CategoryTheory.Limits.colimit.desc, CategoryTheory.Limits.colimit.ι_desc, CategoryTheory.Limits.IsInitial, CategoryTheory.Limits.sigmaObj, CategoryTheory.Limits.coprod, CategoryTheory.Limits.coprod.inl, CategoryTheory.Limits.coprod.desc, CategoryTheory.Limits.Cofork, CategoryTheory.Limits.coequalizer, CategoryTheory.Limits.coequalizer.π, CategoryTheory.Limits.pushout, CategoryTheory.Limits.PushoutCocone, CategoryTheory.Limits.Types.colimit_eq, CategoryTheory.Limits.Types.jointly_surjective, CategoryTheory.Functor.ColimitType, CategoryTheory.IsFilteredOrEmpty, CategoryTheory.IsFiltered.max, CategoryTheory.IsFiltered.coeq, CategoryTheory.isFiltered_of_semilatticeSup_nonempty]
@@ -111,6 +113,10 @@ The statement is: under `[IsFilteredOrEmpty J]`, `colimit.ι F i xi = colimit.ι
 ### The library around it
 
 For colimits in `Type`, `Mathlib.CategoryTheory.Limits.Types.Colimits` gives `Types.jointly_surjective`, every element of a colimit comes from some `F.obj j`, and `Types.colimit_eq`, which turns an equation in the colimit into `Relation.EqvGen` of the generating relation. The quotient is `Functor.ColimitType`. Duality is `isLimitEquivIsColimitOp`, with the cone `Cocone.op`.
+
+The module `Mathlib.CategoryTheory.CofilteredSystem` is about limits of cofiltered diagrams of sets, the dual of the filtered colimits above. The theorem `nonempty_sections_of_finite_cofiltered_system` says that a cofiltered diagram of nonempty finite sets has a nonempty limit, a form of König's lemma, and `nonempty_sections_of_finite_inverse_system` states it for diagrams on $J^{\mathrm{op}}$. The *eventual range* `Functor.eventualRange F j` is the intersection of the images of all maps into $F(j)$, and `Functor.IsMittagLeffler F` says that this intersection is attained by one map, as for an inverse system of finite sets, `Functor.isMittagLeffler_of_exists_finite_range`. For a Mittag-Leffler diagram, `Functor.toEventualRanges` restricts each set to its eventual range, the new maps are surjective (`Functor.surjective_toEventualRanges`), and the limit does not change (`Functor.toEventualRangesSectionsEquiv`).
+
+The category `Pairwise ι` has an object `Pairwise.single i` for each index and an object `Pairwise.pair i j` for each pair, with the two maps `Pairwise.Hom.left` and `Pairwise.Hom.right` from the pair to the singles. A family $U$ in a complete lattice gives the diagram `Pairwise.diagram U` of the elements $U_i$ and the meets $U_i \sqcap U_j$, and `Pairwise.coconeIsColimit` says that its colimit is the supremum $\bigsqcup_i U_i$. The sheaf condition for open covers uses this diagram.
 
 Common errors of a learner:
 

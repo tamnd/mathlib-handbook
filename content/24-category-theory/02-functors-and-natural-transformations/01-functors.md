@@ -5,9 +5,20 @@ modules:
   - Mathlib.CategoryTheory.Functor.Basic
   - Mathlib.CategoryTheory.Functor.FullyFaithful
   - Mathlib.CategoryTheory.Functor.ReflectsIso.Basic
+  - Mathlib.CategoryTheory.Functor.EpiMono
+  - Mathlib.CategoryTheory.Functor.ReflectsIso.Balanced
+  - Mathlib.CategoryTheory.Functor.ReflectsIso.Jointly
+  - Mathlib.CategoryTheory.Functor.ReflectsIso.Limits
+  - Mathlib.CategoryTheory.Functor.ReflectsIso.Exact
   - Mathlib.CategoryTheory.ConcreteCategory.Basic
   - Mathlib.CategoryTheory.ConcreteCategory.Forget
   - Mathlib.CategoryTheory.Category.Cat
+  - Mathlib.CategoryTheory.ConcreteCategory.Bundled
+  - Mathlib.CategoryTheory.ConcreteCategory.Notation
+  - Mathlib.CategoryTheory.ConcreteCategory.Elementwise
+  - Mathlib.CategoryTheory.ConcreteCategory.EpiMono
+  - Mathlib.CategoryTheory.ConcreteCategory.ReflectsIso
+  - Mathlib.CategoryTheory.ConcreteCategory.Representable
 explains:
   E3: [CategoryTheory.Functor, CategoryTheory.Functor.Faithful, CategoryTheory.Functor.Full, CategoryTheory.Functor.FullyFaithful, CategoryTheory.Functor.ReflectsIsomorphisms, CategoryTheory.ConcreteCategory]
   E2: [CategoryTheory.Functor.obj, CategoryTheory.Functor.map, CategoryTheory.Functor.map_id, CategoryTheory.Functor.map_comp, CategoryTheory.Functor.comp, CategoryTheory.Functor.id, CategoryTheory.Functor.mapIso, CategoryTheory.Functor.map_isIso, CategoryTheory.Functor.FullyFaithful.preimage, CategoryTheory.Functor.FullyFaithful.ofFullyFaithful, CategoryTheory.Functor.FullyFaithful.isIso_of_isIso_map, CategoryTheory.Functor.map_injective, CategoryTheory.Functor.Full.map_surjective, CategoryTheory.isIso_of_reflects_iso, CategoryTheory.Functor.FullyFaithful.reflectsIsomorphisms, CategoryTheory.forget, CategoryTheory.forget₂, CategoryTheory.Cat, CategoryTheory.Cat.of, CategoryTheory.Functor.monotone, Monotone.functor, OrderHom.equivFunctor, CategoryTheory.SingleObj.mapHom, CategoryTheory.Functor.op]
@@ -145,6 +156,14 @@ The equivalence `(M →* N) ≃ SingleObj M ⥤ SingleObj N`. With it, `MonCat.t
 ### The library around it
 
 The file `Mathlib.CategoryTheory.Functor.Basic` has `Functor`, `Functor.comp` and `Functor.id`. The simp lemmas `Functor.map_id` and `Functor.map_comp` rewrite the images of composites. The file `Mathlib.CategoryTheory.Category.Cat` defines `Cat`, the category of categories with functors as morphisms. An object `Cat.of C` bundles a type with a category instance. A morphism of `Cat` is a structure that wraps a functor.
+
+Several small modules extend the concrete categories of `Mathlib.CategoryTheory.ConcreteCategory.Basic`. The structure `Bundled c` packs a type with an instance of the class `c`, and `Bundled.of` builds it; many categories of algebraic structures are built on it. The notation `↧X` of `Mathlib.CategoryTheory.ConcreteCategory.Notation` stands for `FooCat.of X`, where the category `FooCat` comes from the expected type, so `(↧R : CommRingCat)` is `CommRingCat.of R`. The module `Mathlib.CategoryTheory.ConcreteCategory.Elementwise` gives the elementwise forms of the main limit lemmas, such as `Limits.limit.lift_π_apply` and `Limits.cokernel.condition_apply`, which state the equations after application to an element.
+
+In a concrete category, injective maps are monomorphisms and surjective maps are epimorphisms: `ConcreteCategory.mono_of_injective` and `ConcreteCategory.epi_of_surjective`. The converses need that the forgetful functor preserves pullbacks or pushouts: `ConcreteCategory.mono_iff_injective_of_preservesPullback` and `ConcreteCategory.epi_iff_surjective_of_preservesPushout`. If the forgetful functor reflects isomorphisms, `ConcreteCategory.isIso_iff_bijective` says that the isomorphisms are the bijective maps. The forgetful functor of topological spaces does not reflect isomorphisms, and there a continuous bijection need not be a homeomorphism. The instance `reflectsIsomorphisms_forget₂` passes this property along a functor `forget₂ C D` that commutes with the forgetful functors, and `Functor.RepresentableBy.homEquiv'` rewrites a representation of `F ⋙ forget D` as a bijection with the elements of the underlying types.
+
+The file `Mathlib.CategoryTheory.Functor.EpiMono` has the classes `Functor.PreservesMonomorphisms`, `Functor.PreservesEpimorphisms`, `Functor.ReflectsMonomorphisms` and `Functor.ReflectsEpimorphisms`. The instance `Functor.map_mono` applies the first class to a given monomorphism. A faithful functor reflects both kinds, by `Functor.reflectsMonomorphisms_of_faithful` and `Functor.reflectsEpimorphisms_of_faithful`. A right adjoint preserves monomorphisms and a left adjoint preserves epimorphisms, by `Functor.preservesMonomorphisms_of_isRightAdjoint` and `Functor.preservesEpimorphisms_of_isLeftAdjoint`, because a monomorphism is a morphism whose kernel pair is trivial, a limit condition (Chapter 5). The classes are stable under composition and under natural isomorphism, by `Functor.preservesMonomorphisms_comp` and `Functor.PreservesMonomorphisms.of_iso`. A fully faithful functor preserves and reflects split monomorphisms, by `Functor.isSplitMono_iff`, and `Functor.splitMonoEquiv` identifies the splittings.
+
+The file `Mathlib.CategoryTheory.Functor.ReflectsIso.Balanced` relates reflection of isomorphisms to balanced categories, where a morphism that is mono and epi is an isomorphism. If $C$ is balanced and $F$ reflects monomorphisms and epimorphisms, then $F$ reflects isomorphisms: this is `reflectsIsomorphisms_of_reflectsMonomorphisms_of_reflectsEpimorphisms`. Conversely, `Functor.balanced_of_preserves` transfers balance from $D$ to $C$. The file `Mathlib.CategoryTheory.Functor.ReflectsIso.Jointly` treats a family of functors $F_i : C \to D_i$. The family jointly reflects isomorphisms, `JointlyReflectIsomorphisms F`, when a morphism $f$ is an isomorphism as soon as each $F_i(f)$ is one, and `JointlyReflectIsomorphisms.isIso_iff` states the equivalence. The stalk functors of a sheaf on a space are the main example. The structures `JointlyFaithful`, `JointlyReflectMonomorphisms` and `JointlyReflectEpimorphisms` are the analogues for the other properties, and `JointlyReflectIsomorphisms.jointlyFaithful` derives faithfulness when $C$ has equalizers that each $F_i$ preserves. The file `Mathlib.CategoryTheory.Functor.ReflectsIso.Limits` shows that such a family also reflects limits and colimits that each $F_i$ preserves, by `JointlyReflectIsomorphisms.jointlyReflectsLimit` and `JointlyReflectIsomorphisms.jointlyReflectsColimit`. The file `Mathlib.CategoryTheory.Functor.ReflectsIso.Exact` applies the same idea to the homological algebra of Volume 26: `JointlyReflectIsomorphisms.exact_iff` says that a short complex is exact when its images under all $F_i$ are exact, and `JointlyReflectIsomorphisms.isZero_iff` does the same for zero objects.
 
 Common errors of a learner:
 

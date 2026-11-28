@@ -6,6 +6,10 @@ modules:
   - Mathlib.CategoryTheory.EpiMono
   - Mathlib.CategoryTheory.Groupoid
   - Mathlib.CategoryTheory.Balanced
+  - Mathlib.CategoryTheory.Conj
+  - Mathlib.CategoryTheory.Types.Epimorphisms
+  - Mathlib.CategoryTheory.Types.Monomorphisms
+  - Mathlib.CategoryTheory.Types.Set
 explains:
   E3: [CategoryTheory.Iso, CategoryTheory.IsIso, CategoryTheory.Mono, CategoryTheory.Epi, CategoryTheory.SplitMono, CategoryTheory.Balanced]
   E2: [CategoryTheory.Iso.symm, CategoryTheory.Iso.trans, CategoryTheory.Iso.ext, CategoryTheory.asIso, CategoryTheory.inv, CategoryTheory.IsIso.mono_of_iso, CategoryTheory.IsIso.epi_of_iso, CategoryTheory.cancel_mono, CategoryTheory.cancel_epi, CategoryTheory.mono_comp, CategoryTheory.mono_of_mono, CategoryTheory.SplitEpi, CategoryTheory.IsSplitMono, CategoryTheory.IsSplitEpi, CategoryTheory.retraction, CategoryTheory.section_, CategoryTheory.isIso_of_epi_of_isSplitMono, CategoryTheory.op_mono_iff, CategoryTheory.op_epi_iff, CategoryTheory.Groupoid, CategoryTheory.IsGroupoid, CategoryTheory.isIso_of_mono_of_epi, CategoryTheory.mono_iff_injective, CategoryTheory.epi_iff_surjective, CategoryTheory.isIso_iff_bijective, CategoryTheory.isSplitEpi_iff_surjective, PartialOrder.isIso_iff_eq]
@@ -169,11 +173,15 @@ For each localization `S` of a commutative ring `R` at a submonoid `M`, the map 
 
 The file `Mathlib.CategoryTheory.Iso` has the API of `Iso` and `IsIso`, with `IsIso.mono_of_iso` and `IsIso.epi_of_iso`. The concrete facts are in the volumes of each structure, such as `ModuleCat.epi_iff_surjective` for modules. The index of this edition has no declaration for the fact that a continuous map with dense image is an epimorphism of Hausdorff spaces.
 
+In the category of types, the classes of monomorphisms and epimorphisms are stable under the constructions of Chapter 4. The epimorphisms, which are the surjections, are stable under base change, by `CategoryTheory.Types.instIsStableUnderBaseChangeEpimorphismsType`: the pullback of a surjection is a surjection. The monomorphisms, which are the injections, are stable under cobase change, by `CategoryTheory.Types.instIsStableUnderCobaseChangeMonomorphismsType`, under coproducts, by `CategoryTheory.Types.instIsStableUnderCoproductsMonomorphismsType`, and under filtered colimits, by `CategoryTheory.Types.instIsStableUnderFilteredColimitsMonomorphismsType`. The functor `Set.functorToTypes` sends a subset $S$ of a type $X$, as an object of the preorder category `Set X`, to the subtype $S$, and an inclusion $S \subseteq T$ to the inclusion map of subtypes.
+
 Common errors of a learner:
 
 - `Mono f` cancels on the left in the textbook order $f \circ g$, which is on the right in `g ≫ f`. The field names `right_cancellation` and `left_cancellation` refer to the diagram order.
 - `X ≅ Y` is data, and two terms with the same `hom` are equal by `Iso.ext`. `IsIso f` is a proposition, and `inv f` is chosen from it.
 - A morphism that is mono and epi need not be an isomorphism, as rings, spaces and preorders show.
+
+An isomorphism $\alpha : X \cong Y$ moves endomorphisms by conjugation: `Iso.conj α` is the isomorphism of monoids `End X ≃* End Y` that sends $f$ to $\alpha^{-1} f \alpha$, written `α.inv ≫ f ≫ α.hom` (`Iso.conj_apply`), and `Iso.conjAut α` is the isomorphism of groups `Aut X ≃* Aut Y`. The lemmas `Iso.trans_conj`, `Iso.refl_conj` and `Functor.map_conj` say that conjugation respects composition of isomorphisms, identities and functors.
 
 ### Exercises
 

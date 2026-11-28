@@ -7,6 +7,7 @@ modules:
   - Mathlib.CategoryTheory.NatIso
   - Mathlib.CategoryTheory.Whiskering
   - Mathlib.CategoryTheory.Functor.Const
+  - Mathlib.CategoryTheory.DinatTrans
 explains:
   E3: [CategoryTheory.NatTrans, CategoryTheory.Functor.category, CategoryTheory.NatIso.isIso_of_isIso_app, CategoryTheory.NatTrans.hcomp, CategoryTheory.Functor.whiskerLeft]
   E2: [CategoryTheory.NatTrans.app, CategoryTheory.NatTrans.naturality, CategoryTheory.NatTrans.ext, CategoryTheory.NatTrans.id, CategoryTheory.NatTrans.vcomp, CategoryTheory.NatTrans.comp_app, CategoryTheory.NatTrans.id_app, CategoryTheory.NatTrans.hcomp_app, CategoryTheory.NatTrans.exchange, CategoryTheory.NatIso.ofComponents, CategoryTheory.Iso.app, CategoryTheory.NatIso.isIso_app_of_isIso, CategoryTheory.Functor.whiskerRight, CategoryTheory.Functor.NatTrans.hcomp_eq_whiskerLeft_comp_whiskerRight, CategoryTheory.Functor.const]
@@ -130,6 +131,8 @@ The linear map `V →ₗ[R] Dual R (Dual R V)` with `eval R V v f = f v`. `Modul
 ### The library around it
 
 The files `Mathlib.CategoryTheory.NatTrans` and `Mathlib.CategoryTheory.Functor.Category` define natural transformations and the functor category. The file `Mathlib.CategoryTheory.Whiskering` has the whiskering functors `Functor.whiskeringLeft` and `Functor.whiskeringRight`, and `Mathlib.CategoryTheory.NatIso` has the natural isomorphisms. The unitors and the associator of functor composition, `Functor.leftUnitor` and `Functor.associator`, are natural isomorphisms whose components are identities.
+
+The file `Mathlib.CategoryTheory.DinatTrans` has the dinatural transformations between two functors $F, G : C^{op} \times C \to D$, written in curried form as `Cᵒᵖ ⥤ C ⥤ D`. A dinatural transformation `DinatTrans F G` has one component `DinatTrans.app X : F(X, X) ⟶ G(X, X)` for each object, on the diagonal only. The axiom `DinatTrans.dinaturality` says that for each $f : X \to Y$ the two paths from $F(Y, X)$ to $G(X, Y)$ through $F(X, X)$ and through $F(Y, Y)$ agree. The evaluation $V^* \otimes V \to k$ of a vector space is the standard example: it is dinatural but not natural, because $V$ appears in both variances. Dinatural transformations do not compose with each other in general, but they compose with natural transformations on both sides, by `DinatTrans.compNatTrans` and `DinatTrans.precompNatTrans`. An end of a functor $C^{op} \times C \to D$ is a universal dinatural transformation from a constant functor.
 
 Common errors of a learner:
 
