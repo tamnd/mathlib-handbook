@@ -9,7 +9,7 @@ modules:
   - Mathlib.Algebra.AddTorsor.Basic
   - Mathlib.Algebra.AddTorsor.Defs
 explains:
-  E3: [Affine.termAffineSpace, midpoint, midpoint_eq_iff, AddMonoidHom.ofMapMidpoint, IsOrderedVAdd, IsOrderedCancelVAdd]
+  E3: [Affine.termAffineSpace, midpoint, midpoint_eq_iff, midpoint_midpoint_midpoint_rotate, AddMonoidHom.ofMapMidpoint, IsOrderedVAdd, IsOrderedCancelVAdd]
   E2: [midpoint_vsub_left, midpoint_vsub_midpoint, midpoint_eq_midpoint_iff_vsub_eq_vsub, AffineMap.map_midpoint, lineMap_one_half, homothety_one_half, IsOrderedSMul]
   E1: auto
 families: []
@@ -94,6 +94,25 @@ After `open Affine`, the scoped notation `AffineSpace V P` stands for `AddTorsor
 
 Part (3) is the parallelogram rule: the diagonals of the quadrilateral $x, y', y, x'$ bisect each other if and only if $x -_v x' = y' -_v y$, that is, if and only if two opposite sides are equal and parallel. In Mathlib the parts are `midpoint_vsub_left`, `midpoint_vsub_midpoint` and `midpoint_eq_midpoint_iff_vsub_eq_vsub`.
 
+**Theorem (the bimedians of a quadrilateral).** Let $2$ be invertible in $k$, and $p_1, p_2, p_3, p_4 \in P$. Then
+$$\operatorname{mid}\big(\operatorname{mid}(p_1, p_2), \operatorname{mid}(p_3, p_4)\big) = \operatorname{mid}\big(\operatorname{mid}(p_2, p_3), \operatorname{mid}(p_4, p_1)\big).$$
+
+The segment from $\operatorname{mid}(p_1, p_2)$ to $\operatorname{mid}(p_3, p_4)$ joins the midpoints of two opposite sides of the quadrilateral $p_1 p_2 p_3 p_4$, and the other segment joins the midpoints of the other two sides. The theorem says that these two segments, the *bimedians*, bisect each other. The idea of the proof is that both sides are the centroid of the four points.
+
+*Proof.* Fix a point $o \in P$ and put $u_i = p_i -_v o$. First, for all $x, y \in P$,
+$$\operatorname{mid}(x, y) -_v o = \tfrac12\big((x -_v o) + (y -_v o)\big).$$
+Indeed, $\operatorname{mid}(o, o) = \tfrac12 (o -_v o) +_v o = o$ by rule (1), and part (2) of the theorem on midpoints and vectors with $x' = y' = o$ gives the formula. Apply the formula twice. Then $\operatorname{mid}(p_1, p_2) -_v o = \tfrac12(u_1 + u_2)$ and $\operatorname{mid}(p_3, p_4) -_v o = \tfrac12(u_3 + u_4)$, so the left side $L$ of the theorem satisfies
+$$L -_v o = \tfrac12\big(\tfrac12(u_1 + u_2) + \tfrac12(u_3 + u_4)\big) = \tfrac14(u_1 + u_2 + u_3 + u_4).$$
+In the same way the right side $M$ satisfies $M -_v o = \tfrac14(u_2 + u_3 + u_4 + u_1)$. Addition in $V$ is commutative, so $L -_v o = M -_v o$. Then $L = (L -_v o) +_v o = (M -_v o) +_v o = M$ by the first axiom of a torsor. $\square$
+
+::: mathlib
+`midpoint_midpoint_midpoint_rotate` · `Mathlib.LinearAlgebra.AffineSpace.Midpoint`
+
+`midpoint_midpoint_midpoint_rotate R p₁ p₂ p₃ p₄` states the theorem with the ring `R` as an explicit argument, under `[Ring R] [Invertible (2 : R)]` and `[AddTorsor V P]`. The name says that the second side is the first side with the four points rotated by one place.
+
+<?decl midpoint_midpoint_midpoint_rotate?>
+:::
+
 **Theorem (maps that preserve midpoints).** Let $E$ and $F$ be additive groups in which $2$ is invertible, for example modules over $\mathbb{Q}$. Let $f : E \to F$ satisfy $f(0) = 0$ and $f(\operatorname{mid}(x, y)) = \operatorname{mid}(f x, f y)$ for all $x, y$. Then $f$ is additive.
 
 *Proof.* In a group, $\operatorname{mid}(x, y) = \tfrac12(x + y)$. With $y = 0$, $f(\tfrac12 x) = \tfrac12 f(x)$. For general $x, y$, $\tfrac12 f(x + y) = f(\tfrac12(x + y)) = f(\operatorname{mid}(x, y)) = \tfrac12(f x + f y)$. Multiply by $2$. $\square$
@@ -113,6 +132,8 @@ Affine maps preserve midpoints, by `AffineMap.map_midpoint`.
 **Example (a group is a torsor over itself).** Each additive group $V$ is a torsor over itself, by addition and subtraction. In Lean this is the instance `AddGroup.instAddTorsor`. So in $\mathbb{R}^2$ the midpoint of $(1, 4)$ and $(5, 0)$ is $\tfrac12((5, 0) - (1, 4)) + (1, 4) = (3, 2)$.
 
 **Example (an affine hyperplane).** Let $P = \{(x, y, z) \in \mathbb{R}^3 : x + y + z = 1\}$ and $V = \{v : v_1 + v_2 + v_3 = 0\}$. Then $V$ acts on $P$ by addition, and $p - q \in V$ for $p, q \in P$. So $P$ is an affine space over $V$. It is not a vector space, since $0 \notin P$. The midpoint of $(1, 0, 0)$ and $(0, 1, 0)$ is $(\tfrac12, \tfrac12, 0) \in P$.
+
+**Example (the bimedians of a quadrilateral).** In $\mathbb{R}^2$ let $p_1 = (0, 0)$, $p_2 = (4, 0)$, $p_3 = (4, 2)$ and $p_4 = (0, 6)$. Then $\operatorname{mid}(p_1, p_2) = (2, 0)$ and $\operatorname{mid}(p_3, p_4) = (2, 4)$, with midpoint $(2, 2)$. Also $\operatorname{mid}(p_2, p_3) = (4, 1)$ and $\operatorname{mid}(p_4, p_1) = (0, 3)$, with midpoint $(2, 2)$. The point $(2, 2)$ is the centroid $\tfrac14(p_1 + p_2 + p_3 + p_4) = \tfrac14(8, 8)$, as the proof says.
 
 **Counterexample (the hypothesis on 2 is needed).** Let $k = \mathbb{F}_2$ and $P = V = \mathbb{F}_2$. If a midpoint $m$ of $0$ and $1$ existed with $2(m -_v 0) = 1 -_v 0$, then $2m = 1$. But $2m = 0$ in $\mathbb{F}_2$. So no point of $\mathbb{F}_2$ has the defining property, and the definition of `midpoint` needs `Invertible (2 : R)`.
 
@@ -140,6 +161,7 @@ The file `Mathlib.Algebra.Order.AddTorsor` has order classes for actions. `IsOrd
 4. (B) Prove the medial law $\operatorname{mid}(\operatorname{mid}(a, b), \operatorname{mid}(c, d)) = \operatorname{mid}(\operatorname{mid}(a, c), \operatorname{mid}(b, d))$. Hint: subtract $a$ from both sides.
 5. (B) Let $a, b, c, d \in P$. Show that the midpoints of $ab$, $bc$, $cd$ and $da$ form a parallelogram (Varignon). Hint: use part (3) of the theorem on midpoints and vectors.
 6. (C) Let $f : \mathbb{R} \to \mathbb{R}$ preserve midpoints and be bounded on $[0, 1]$. Show that $f$ is affine. Hint: $g = f - f(0)$ is additive, and an additive function bounded on an interval is linear.
+7. (B) Show that the point of the theorem on bimedians is also $\operatorname{mid}(\operatorname{mid}(p_1, p_3), \operatorname{mid}(p_2, p_4))$. This is the midpoint of the segment that joins the midpoints of the two diagonals $p_1 p_3$ and $p_2 p_4$.
 
 ### Notes and history
 

@@ -8,8 +8,8 @@ modules:
   - Mathlib.Geometry.Euclidean.BritishFlag
   - Mathlib.Geometry.Euclidean.Angle.Unoriented.RightAngle
 explains:
-  E3: [EuclideanGeometry.law_cos, EuclideanGeometry.angle_add_angle_add_angle_eq_pi, EuclideanGeometry.angle_eq_angle_of_dist_eq, EuclideanGeometry.law_sin, EuclideanGeometry.side_angle_side, EuclideanGeometry.angle_side_angle, EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two]
-  E2: [EuclideanGeometry.angle_eq_of_congruent, EuclideanGeometry.similar_of_angle_angle, EuclideanGeometry.dist_eq_of_angle_eq_angle_of_angle_ne_pi, EuclideanGeometry.exterior_angle_eq_angle_add_angle, EuclideanGeometry.dist_sq_add_dist_sq_eq_two_mul_dist_midpoint_sq_add_half_dist_sq, EuclideanGeometry.angle_lt_iff_dist_lt]
+  E3: [EuclideanGeometry.law_cos, EuclideanGeometry.angle_add_angle_add_angle_eq_pi, EuclideanGeometry.angle_eq_angle_of_dist_eq, EuclideanGeometry.law_sin, EuclideanGeometry.side_angle_side, EuclideanGeometry.angle_side_angle, EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two, EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_sub_two_mul_dist_mul_dist_mul_cos_angle, EuclideanGeometry.triangle_congruent_iff_dist_eq, EuclideanGeometry.angle_eq_of_congruent]
+  E2: [EuclideanGeometry.similar_of_angle_angle, EuclideanGeometry.dist_eq_of_angle_eq_angle_of_angle_ne_pi, EuclideanGeometry.angle_lt_iff_dist_lt]
   E1: auto
 families: []
 requires: [V07, V13, V15.C06, V16.C06, V22.C01, V22.C02]
@@ -56,9 +56,10 @@ A triangle here is an ordered triple of points, not necessarily distinct.
 ::: mathlib
 `EuclideanGeometry.law_cos` · `Mathlib.Geometry.Euclidean.Triangle`
 
-`law_cos p₁ p₂ p₃ : dist p₁ p₃ * dist p₁ p₃ = dist p₁ p₂ * dist p₁ p₂ + dist p₃ p₂ * dist p₃ p₂ - 2 * dist p₁ p₂ * dist p₃ p₂ * Real.cos (∠ p₁ p₂ p₃)` has no hypothesis. The vertex is `p₂`. Pythagoras with its converse is `dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two`.
+`law_cos p₁ p₂ p₃ : dist p₁ p₃ * dist p₁ p₃ = dist p₁ p₂ * dist p₁ p₂ + dist p₃ p₂ * dist p₃ p₂ - 2 * dist p₁ p₂ * dist p₃ p₂ * Real.cos (∠ p₁ p₂ p₃)` has no hypothesis. The vertex is `p₂`. The proof is in `dist_sq_eq_dist_sq_add_dist_sq_sub_two_mul_dist_mul_dist_mul_cos_angle`, with the same statement, and `law_cos` is an alias of it. Pythagoras with its converse is `dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two`.
 
 <?decl EuclideanGeometry.law_cos?>
+<?decl EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_sub_two_mul_dist_mul_dist_mul_cos_angle?>
 <?decl EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two?>
 :::
 
@@ -93,6 +94,18 @@ Now the degenerate cases with $A \ne B$. If $C = A$, then $\beta = \angle ABA = 
 <?decl EuclideanGeometry.angle_eq_angle_of_dist_eq?>
 :::
 
+**Theorem (congruence by distances).** Let $t, t'$ be triangles, that is, families $\{0, 1, 2\} \to P$ and $\{0, 1, 2\} \to P'$. Then $t$ and $t'$ are congruent if and only if $d(t_i, t_j) = d(t'_i, t'_j)$ for all $i, j$.
+
+*Proof.* In a metric space the extended distance is $\operatorname{edist}(p, q) = d(p, q)$, seen as an element of $[0, \infty]$. This map from $[0, \infty)$ to $[0, \infty]$ is injective. So equal extended distances for all pairs is the same as equal distances for all pairs. For the three-side form of the definition: the pairs with $i = j$ give $0 = 0$, and $d(t_j, t_i) = d(t_i, t_j)$. So the nine equations follow from the three equations for the pairs $(0, 1)$, $(1, 2)$, $(2, 0)$. $\square$
+
+::: mathlib
+`EuclideanGeometry.triangle_congruent_iff_dist_eq` · `Mathlib.Geometry.Euclidean.Congruence`
+
+`triangle_congruent_iff_dist_eq : Congruent t₁ t₂ ↔ ∀ i j : Fin 3, dist (t₁ i) (t₁ j) = dist (t₂ i) (t₂ j)` for `t₁ : Fin 3 → P₁` and `t₂ : Fin 3 → P₂`. It is `congruent_iff_dist_eq` for the index type `Fin 3`. The three-side form is `side_side_side`.
+
+<?decl EuclideanGeometry.triangle_congruent_iff_dist_eq?>
+:::
+
 **Theorem (Congruence criteria).** The triangles $(A, B, C)$ and $(A', B', C')$ are congruent in each of these cases.
 
 1. (SSS) $c = c'$, $a = a'$, $b = b'$.
@@ -102,7 +115,7 @@ Now the degenerate cases with $A \ne B$. If $C = A$, then $\beta = \angle ABA = 
 
 *Proof.* (1) This is the definition. (2) The law of cosines at $B$ gives $b^2 = c^2 + a^2 - 2ca\cos\beta$, and the same expression for $b'^2$. So $b = b'$, and (1) applies. (3) First, $A', B', C'$ are not collinear. Indeed $a' = a > 0$, so $B' \ne C'$. If $A' = B'$, then $\gamma' = \angle B'C'B' = 0$, but $\gamma \in (0, \pi)$. If $A' = C'$, then $\beta' = 0$ in the same way. If the three primed points are distinct and collinear, one of $\beta', \gamma'$ is $0$ or $\pi$. Now the angle sum gives $\alpha' = \pi - \beta' - \gamma' = \alpha$, and $\sin\alpha > 0$. The law of sines gives $b = a\sin\beta/\sin\alpha = b'$. Then (2) applies to $(B, C, A)$. (4) Here $C' \ne A'$, and the same case study as in (3) shows that the primed points are not collinear; for $B' = C'$ it gives $\beta' = \gamma' = \pi/2$, which is impossible as $\alpha > 0$. So $\alpha' = \alpha$. Then (3) applies to $(B, C, A)$, with the side $b$ between the angles $\gamma$ and $\alpha$. $\square$
 
-SAS needs no non-degeneracy, but ASA and AAS do. Congruent triangles have equal angles, `angle_eq_of_congruent`. For similarity Mathlib has AA for a non-collinear triangle (`similar_of_angle_angle`), and SSS similarity is the definition.
+SAS needs no non-degeneracy, but ASA and AAS do. For similarity Mathlib has AA for a non-collinear triangle (`similar_of_angle_angle`), and SSS similarity is the definition.
 
 ::: mathlib
 `EuclideanGeometry.side_angle_side` · `Mathlib.Geometry.Euclidean.Congruence`
@@ -113,15 +126,29 @@ SAS needs no non-degeneracy, but ASA and AAS do. Congruent triangles have equal 
 <?decl EuclideanGeometry.angle_side_angle?>
 :::
 
+**Theorem (congruent families have equal angles).** Let $v : \iota \to P$ and $v' : \iota \to P'$ be congruent families of points of two Euclidean affine spaces. Then $\angle v_i v_j v_k = \angle v'_i v'_j v'_k$ for all $i, j, k \in \iota$.
+
+*Proof.* Put $x = v_i - v_j$ and $y = v_k - v_j$, and $x', y'$ in the same way. By the proof of the law of cosines, $2\langle x, y\rangle = d(v_i, v_j)^2 + d(v_k, v_j)^2 - d(v_i, v_k)^2$, and the same formula holds for $x', y'$. The distances are equal, so $\langle x, y\rangle = \langle x', y'\rangle$. Also $\|x\| = d(v_i, v_j) = \|x'\|$ and $\|y\| = \|y'\|$. The angle is $\arccos(\langle x, y\rangle / (\|x\|\,\|y\|))$, so the two angles are equal. This is also true when a norm is $0$: then the two quotients are $0$ by the convention of Section 1, and the two angles are $\pi/2$. $\square$
+
+::: mathlib
+`EuclideanGeometry.angle_eq_of_congruent` · `Mathlib.Geometry.Euclidean.Congruence`
+
+`angle_eq_of_congruent (h : v₁ ≅ v₂) (i j k : ι) : ∠ (v₁ i) (v₁ j) (v₁ k) = ∠ (v₂ i) (v₂ j) (v₂ k)`. The two families can be in different Euclidean affine spaces, and `ι` is any index type. For a triangle, `ι = Fin 3`.
+
+<?decl EuclideanGeometry.angle_eq_of_congruent?>
+:::
+
 ### Examples
 
 **Example (A 3-4-5 triangle).** Let $A = (0, 0)$, $B = (4, 0)$, $C = (0, 3)$. Then $c = 4$, $b = 3$, $a = 5$, and $\alpha = \pi/2$ since $25 = 16 + 9$. The law of cosines gives $\cos\beta = (c^2 + a^2 - b^2)/(2ca) = 4/5$.
 
 **Counterexample (ASA for a degenerate triangle).** On the line $\mathbb{R}$ let $B = 0$, $C = 2$, $A = 1$, and $B' = 0$, $C' = 2$, $A' = 1/2$. Then $\beta = \beta' = 0$, $\gamma = \gamma' = 0$ and $a = a' = 2$. But $c = 1 \ne 1/2 = c'$. The hypothesis $\neg\operatorname{Collinear}$ of `angle_side_angle` excludes this.
 
+**Example (congruent triangles in different spaces).** Let $t = ((0, 0), (4, 0), (0, 3))$ in $\mathbb{R}^2$ and $t' = ((1, 1, 1), (1, 5, 1), (1, 1, 4))$ in $\mathbb{R}^3$. The sides are $4$, $5$, $3$ for both, so $t \cong t'$ by the theorem on congruence by distances. The angle at the vertex $1$ of $t$ is $\arccos(4/5)$, by the 3-4-5 example. For $t'$ the vectors at the vertex $1$ are $(0, -4, 0)$ and $(0, -4, 3)$, with inner product $16$ and norms $4$ and $5$, so the angle is $\arccos(16/20) = \arccos(4/5)$, as the theorem on equal angles says.
+
 ### The library around it
 
-`exterior_angle_eq_angle_add_angle` is the exterior angle theorem, and `angle_lt_iff_dist_lt` puts the larger angle opposite the larger side. `Triangle` and `BritishFlag` also hold the theorems of Apollonius (`dist_sq_add_dist_sq_eq_two_mul_dist_midpoint_sq_add_half_dist_sq`), Stewart and the British flag. The converse of pons asinorum, `dist_eq_of_angle_eq_angle_of_angle_ne_pi`, needs $\alpha \ne \pi$: on a line with $B = 0$, $A = 1$, $C = 3$, $\beta = \gamma = 0$ but $b \ne c$. Heron's formula is in `Mathlib.Geometry.Euclidean.Volume.Triangle`, with the area of a triangle, and Chapter 5 proves it.
+`angle_lt_iff_dist_lt` puts the larger angle opposite the larger side. Section 4 of this chapter proves the exterior angle theorem (`exterior_angle_eq_angle_add_angle`) and the theorems of Stewart, Apollonius (`dist_sq_add_dist_sq_eq_two_mul_dist_midpoint_sq_add_half_dist_sq`) and the British flag, which are in `Triangle` and `BritishFlag`. The converse of pons asinorum, `dist_eq_of_angle_eq_angle_of_angle_ne_pi`, needs $\alpha \ne \pi$: on a line with $B = 0$, $A = 1$, $C = 3$, $\beta = \gamma = 0$ but $b \ne c$. Heron's formula is in `Mathlib.Geometry.Euclidean.Volume.Triangle`, with the area of a triangle, and Chapter 5 proves it.
 
 ### Exercises
 
@@ -131,6 +158,7 @@ SAS needs no non-degeneracy, but ASA and AAS do. Congruent triangles have equal 
 4. (B) Show that $\gamma > \pi/2$ if and only if $c^2 > a^2 + b^2$.
 5. (C) Prove that $\beta < \gamma$ implies $b < c$ for a non-collinear triangle. Hint: the law of sines and $\sin\gamma - \sin\beta = 2\cos\frac{\beta+\gamma}{2}\sin\frac{\gamma-\beta}{2}$.
 6. (C) Show that SSA fails: give two non-congruent triangles with $c = c'$, $a = a'$ and $\gamma = \gamma'$.
+7. (B) Let $v, v'$ be congruent families indexed by $\iota$. Show that $v$ is injective if and only if $v'$ is injective.
 
 ### Notes and history
 
