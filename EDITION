@@ -1,6 +1,6 @@
-version 0.8.2
-mathlib 2536b25611ba1be8697f65dffc8e98e3e9715dfe
-mathlib-lean ac01613a960a5f30267d36e34a184a8f84055c7d
+version 0.8.3
+mathlib 9f5e8a15a206e460ffbfc65d60c7ae7c9e8da8b3
+mathlib-lean c95f85eac158f086e8fa5dd427dba8e3d250000a
 mathlib-commit e54979a532247ae4eb9d5578a8fd40a1bc332101
-mathlib-agent 6ebbeae44e06ad9dd8b214e333c953a03bb4dc92
+mathlib-agent b2236eecb9f344f14dcfd8e109483d0f5733d3d2
 catalogue V00 V01 V02 V03 V04 V05 V06 V07 V08 V09 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34
