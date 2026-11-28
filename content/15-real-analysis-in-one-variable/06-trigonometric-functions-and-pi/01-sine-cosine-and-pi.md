@@ -4,12 +4,13 @@ kind: theory
 modules:
   - Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
   - Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+  - Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 explains:
-  E3: [Real.pi, Real.sin_eq_zero_iff, Real.hasDerivAt_sin]
+  E3: [Real.pi, Real.sin_eq_zero_iff, Real.hasDerivAt_sin, Complex.hasSum_cos, Complex.hasSum_sin]
   E2: [Real.exists_cos_eq_zero, Real.cos_pi_div_two, Real.sin_pi, Real.sin_periodic, Real.sin_antiperiodic, Real.sin_pos_of_pos_of_lt_pi, Real.pi_pos, Real.hasDerivAt_cos, Real.tendsto_sin_div_nhdsNE_zero, Real.strictAntiOn_cos, Real.cos_eq_one_iff]
   E1: auto
 families: []
-requires: [V02, V13, V15.C02, V15.C03, V15.C05]
+requires: [V02, V13, V15.C01, V15.C02, V15.C03, V15.C05]
 reads_with: ["MIL"]
 lean: []
 mathlib: e54979a532247ae4eb9d5578a8fd40a1bc332101
@@ -142,6 +143,33 @@ $$\frac{\cos(x + h) - \cos x}{h} = \cos x \cdot \frac{\cos h - 1}{h} - \sin x \c
 
 In Mathlib this is `Real.strictAntiOn_cos` on `Icc 0 π` and `Real.strictMonoOn_sin`.
 
+**Theorem (The power series of cosine and sine).** For every $z \in \mathbb{C}$ the series below converge, in the sense of the unconditional sums of Chapter 1, with the sums
+$$\sum_{k \ge 0} \frac{(-1)^k z^{2k}}{(2k)!} = \cos z, \qquad \sum_{k \ge 0} \frac{(-1)^k z^{2k+1}}{(2k+1)!} = \sin z.$$
+
+::: mathlib
+`Complex.hasSum_cos` · `Mathlib.Analysis.SpecialFunctions.Trigonometric.Series`
+
+The cosine part as `HasSum (fun n ↦ (-1) ^ n * z ^ (2 * n) / (2 * n)!) (Complex.cos z)`. The form `Complex.hasSum_cos'` keeps the power $(z i)^{2n}$, and `Real.hasSum_cos` is the real form.
+
+<?decl Complex.hasSum_cos?>
+:::
+
+::: mathlib
+`Complex.hasSum_sin` · `Mathlib.Analysis.SpecialFunctions.Trigonometric.Series`
+
+The sine part, with the odd powers `z ^ (2 * n + 1)` and the factorials `(2 * n + 1)!`.
+
+<?decl Complex.hasSum_sin?>
+:::
+
+*Proof.* For each $w \in \mathbb{C}$ the exponential series has the sum $e^w$: $\sum_{n \ge 0} w^n/n! = e^w$ unconditionally (Chapter 5, Section 1, with `NormedSpace.expSeries_div_hasSum_exp` and `Complex.exp_eq_exp_ℂ`). Apply this to $w = iz$ and $w = -iz$. Sums and constant multiples of convergent series converge to the sums and multiples of the limits, so
+$$\sum_{n \ge 0} \frac{(iz)^n + (-iz)^n}{2 \cdot n!} = \cos z, \qquad \sum_{n \ge 0} \frac{(iz)^n - (-iz)^n}{2i \cdot n!} = \sin z.$$
+Since $(-iz)^n = (-1)^n (iz)^n$, the term of the first series is $0$ for odd $n$, and for $n = 2k$ it is $\frac{(iz)^{2k}}{(2k)!} = \frac{(-1)^k z^{2k}}{(2k)!}$, because $i^{2k} = (-1)^k$. A series whose terms vanish outside the range of an injective map $g$ has the same sum as the series over the range: $\sum_n a_n = \sum_k a_{g(k)}$ (`Function.Injective.hasSum_iff`). With $g(k) = 2k$ this gives the series of $\cos z$. In the second series the term is $0$ for even $n$, and for $n = 2k + 1$ it is $\frac{2(iz)^{2k+1}}{2i \cdot (2k+1)!} = \frac{i^{2k} z^{2k+1}}{(2k+1)!} = \frac{(-1)^k z^{2k+1}}{(2k+1)!}$. With $g(k) = 2k + 1$ this gives the series of $\sin z$. $\square$
+
+**Example.** At $z = i$ the terms of the cosine series are $\frac{(-1)^k i^{2k}}{(2k)!} = \frac{1}{(2k)!}$, so $\cos i = \sum_{k \ge 0} \frac{1}{(2k)!} = \cosh 1 \approx 1.5431$, a real number larger than $1$. So $|\cos z| \le 1$ fails off the real line. In Mathlib, `Complex.cos_mul_I` states $\cos(xi) = \cosh x$.
+
+**Example.** At $z = \pi$ the sine series gives $\pi - \frac{\pi^3}{6} + \frac{\pi^5}{120} - \cdots = \sin \pi = 0$. The first three partial sums are about $3.1416$, $-2.0261$ and $0.5240$: the terms grow at first, since $\pi^3/6 > \pi$, and the series converges only after the factorials dominate the powers.
+
 ### Examples
 
 **Example (Values at the special angles).** Put $y = \pi/4$. By part 1 of the periodicity theorem, $\sin(\pi/4) = \cos(\pi/2 - \pi/4) = \cos(\pi/4)$, and both are positive. By Pythagoras, $2\cos^2(\pi/4) = 1$, so $\cos(\pi/4) = \sqrt2/2$. Next put $t = \pi/6$. The addition formulas give $\sin 3t = 3\sin t - 4\sin^3 t$, and $\sin 3t = \sin(\pi/2) = 1$. So $s = \sin t$ solves $4s^3 - 3s + 1 = 0$, that is $(s + 1)(2s - 1)^2 = 0$. Since $s > 0$, $\sin(\pi/6) = 1/2$. Mathlib has `Real.cos_pi_div_four` and `Real.sin_pi_div_six`.
@@ -167,6 +195,7 @@ Common errors of a learner:
 4. (B) Prove $1 - x^2/2 \le \cos x$ for all real $x$. Hint: first prove $\sin x \le x$ for $x \ge 0$ by a derivative, then study $g(x) = \cos x - 1 + x^2/2$ on $[0, \infty)$ and use evenness.
 5. (B) Let $f$ be twice differentiable with $f'' = -f$, $f(0) = 0$, $f'(0) = 1$. Prove $f = \sin$. Hint: for $g = f - \sin$, the function $g^2 + (g')^2$ has derivative $0$.
 6. (C) Show that $t \mapsto (\cos t, \sin t)$ is a bijection from $[0, 2\pi)$ onto the unit circle. Hint: for $b \ge 0$ find $t \in [0, \pi]$ with $\cos t = a$ by the intermediate value theorem, and use the monotonicity of $\cos$.
+7. (B) Use the power series to show that $\cos(iy) = \cosh y$ and $\sin(iy) = i \sinh y$ for real $y$, with $\cosh y = \sum_{k \ge 0} y^{2k}/(2k)!$ and $\sinh y = \sum_{k \ge 0} y^{2k+1}/(2k+1)!$.
 
 ### Notes and history
 

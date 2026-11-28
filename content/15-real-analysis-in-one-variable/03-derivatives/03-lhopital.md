@@ -4,8 +4,8 @@ kind: theory
 modules:
   - Mathlib.Analysis.Calculus.LHopital
 explains:
-  E3: [HasDerivAt.lhopital_zero_right_on_Ioo, HasDerivAt.lhopital_zero_nhds, HasDerivAt.lhopital_zero_atTop]
-  E2: [HasDerivAt.lhopital_zero_nhdsNE, deriv.lhopital_zero_nhds]
+  E3: [HasDerivAt.lhopital_zero_right_on_Ioo, HasDerivAt.lhopital_zero_nhds, HasDerivAt.lhopital_zero_atTop, deriv.lhopital_zero_nhds]
+  E2: [HasDerivAt.lhopital_zero_nhdsNE]
   E1: auto
 families: []
 requires: [V02, V13, V15.C01, V15.C02]
@@ -92,6 +92,20 @@ The rule along `atTop` with eventual hypotheses. The proof is the substitution a
 <?decl HasDerivAt.lhopital_zero_atTop?>
 :::
 
+**Theorem (L'Hôpital for the derivative function).** Let $f$ be differentiable at each point near $a$, let $\operatorname{deriv} g\,x \neq 0$ for each $x$ near $a$, let $f(x) \to 0$ and $g(x) \to 0$ as $x \to a$, and let $\frac{\operatorname{deriv} f\,x}{\operatorname{deriv} g\,x} \to L$ as $x \to a$. Then $\frac{f(x)}{g(x)} \to L$ as $x \to a$ with $x \neq a$.
+
+::: mathlib
+`deriv.lhopital_zero_nhds` · `Mathlib.Analysis.Calculus.LHopital`
+
+The two-sided `deriv` form. It needs `DifferentiableAt ℝ f x` near `a` but not the same for `g`: the hypothesis `deriv g x ≠ 0` already implies that `g` is differentiable at `x`, because the junk value is `0`.
+
+<?decl deriv.lhopital_zero_nhds?>
+:::
+
+*Proof.* Let $x$ be near $a$. If $g$ were not differentiable at $x$, then $\operatorname{deriv} g\,x$ would be the junk value $0$, which is false. So $g$ is differentiable at $x$, and $g$ has the derivative $\operatorname{deriv} g\,x$ at $x$. In the same way $f$ has the derivative $\operatorname{deriv} f\,x$ at $x$. So the hypotheses of `HasDerivAt.lhopital_zero_nhds` hold with $f' = \operatorname{deriv} f$ and $g' = \operatorname{deriv} g$, and that form, which is the two-sided corollary above, gives the conclusion. $\square$
+
+**Example.** For $\lim_{x \to 0} \frac{e^x - 1}{\sin x}$, take $f(x) = e^x - 1$ and $g(x) = \sin x$ (Chapters 5 and 6). Then $\operatorname{deriv} g\,x = \cos x \neq 0$ for $|x| < 1$, both functions tend to $0$ at $0$ by continuity, and $\frac{e^x}{\cos x} \to 1$. So the limit is $1$. For $g(x) = x^2$ the theorem does not apply at $0$, because $\operatorname{deriv} g\,0 = 0$ and the hypothesis includes the point $a$. There the form `deriv.lhopital_zero_nhdsNE`, with every hypothesis for $x \neq a$, applies.
+
 The rule for $\infty/\infty$ is also true (Exercise 6), but Mathlib, at the commit of this book, has only the $0/0$ forms in this file.
 
 ### Examples
@@ -114,13 +128,7 @@ but $f/g = e^{-\sin x}$ has no limit. The rule fails because $g'$ vanishes at $\
 
 Each form of the rule exists in the namespace `HasDerivAt`, with the derivatives as functions `f'` and `g'`, and in the namespace `deriv`. The suffixes give the approach: `right_on_Ioo`, `left_on_Ioo`, `nhdsGT`, `nhdsLT`, `nhdsNE`, `nhds`, `atTop`, `atBot`, and `nhdsWithin_convex`.
 
-::: mathlib
-`deriv.lhopital_zero_nhds` · `Mathlib.Analysis.Calculus.LHopital`
-
-The two-sided `deriv` form. It needs `DifferentiableAt ℝ f x` near `a` but not the same for `g`: the hypothesis `deriv g x ≠ 0` already implies that `g` is differentiable at `x`, because the junk value is `0`.
-
-<?decl deriv.lhopital_zero_nhds?>
-:::
+The two-sided `deriv` form `deriv.lhopital_zero_nhds` is proved with its box in the theorems above.
 
 In Mathlib many such limits follow faster from the asymptotics of Chapter 7, such as `Real.isLittleO_pow_exp_atTop`, or from a derivative: $\frac{\sin x}{x} \to 1$ is the derivative of $\sin$ at $0$, by `hasDerivAt_iff_tendsto_slope`.
 
@@ -140,6 +148,7 @@ Common errors of a learner:
 4. (B) Let $f, g$ be differentiable at $a$ with $f(a) = g(a) = 0$ and $g'(a) \neq 0$. Show that $f/g \to f'(a)/g'(a)$, with no hypothesis on $f', g'$ near $a$. Hint: divide by $x - a$.
 5. (B) Show that $\frac{e^{-1/x}}{x^n} \to 0$ as $x \to 0^+$ for each $n \ge 1$. Hint: substitute $t = 1/x$.
 6. (C) Prove the rule for $\infty/\infty$ at $a^+$ with $L$ finite: if $g' \neq 0$ on $(a, b)$, $|g(x)| \to \infty$ and $f'/g' \to L$, then $f/g \to L$. Hint: fix $y$ with $|f'/g' - L| < \varepsilon$ on $(a, y)$, write $\frac{f(x)}{g(x)} = \frac{f(x) - f(y)}{g(x) - g(y)} \cdot \frac{g(x) - g(y)}{g(x)} + \frac{f(y)}{g(x)}$, apply Cauchy on $[x, y]$, and let $x \to a^+$.
+7. (A) Use the theorem for the derivative function to compute $\lim_{x \to 0} \frac{\log(1 + x)}{x}$. Check each hypothesis, and give the value of $\operatorname{deriv} g\,0$ for $g(x) = x$.
 
 ### Notes and history
 
