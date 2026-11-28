@@ -6,8 +6,8 @@ modules:
   - Mathlib.Topology.UnitInterval
   - Mathlib.Topology.IsClosedRestrict
 explains:
-  E3: [CompactIccSpace]
-  E2: [CompactIccSpace.isCompact_Icc, ConditionallyCompleteLinearOrder.toCompactIccSpace, unitInterval, isCompact_iff_ultrafilter_le_nhds, Ultrafilter.le_nhds_lim, nhds_pi, tendsto_pi_nhds, isCompact_univ_pi, isCompact_pi_infinite, Pi.compactSpace, IsCompact.prod]
+  E3: [CompactIccSpace, isCompact_pi_infinite, ContinuousOn.image_Icc]
+  E2: [CompactIccSpace.isCompact_Icc, ConditionallyCompleteLinearOrder.toCompactIccSpace, unitInterval, isCompact_iff_ultrafilter_le_nhds, Ultrafilter.le_nhds_lim, nhds_pi, isCompact_univ_pi, Pi.compactSpace, IsCompact.prod]
   E1: auto
 families: []
 requires: [V04, V13.C01, V13.C02, V13.C04]
@@ -23,7 +23,7 @@ reviewed_by: []
 
 ### Overview
 
-This section proves the two main compactness theorems of general topology. The first says that a closed bounded interval $[a, b]$ of $\mathbb{R}$ is compact. The proof uses the filter definition and the least upper bound property, and it works in each conditionally complete linear order. The second, the Tychonoff theorem, says that each product of compact spaces is compact. The proof uses ultrafilters: in a product, an ultrafilter converges if each of its projections converges, and each projection converges by compactness of the factor.
+This section proves the two main compactness theorems of general topology. The first says that a closed bounded interval $[a, b]$ of $\mathbb{R}$ is compact. As a consequence, a continuous image of $[a, b]$ in $\mathbb{R}$ is again a closed bounded interval. The proof uses the filter definition and the least upper bound property, and it works in each conditionally complete linear order. The second, the Tychonoff theorem, says that each product of compact spaces is compact. The proof uses ultrafilters: in a product, an ultrafilter converges if each of its projections converges, and each projection converges by compactness of the factor.
 
 ### Definitions
 
@@ -75,6 +75,26 @@ The theorem, as an instance: a conditionally complete linear order with the orde
 <?decl ConditionallyCompleteLinearOrder.toCompactIccSpace?>
 :::
 
+**Theorem (Image of a closed interval).** Let $a \le b$ be real numbers and let $f : [a, b] \to \mathbb{R}$ be continuous. Let $m = \inf f([a, b])$ and $M = \sup f([a, b])$. Then $f([a, b]) = [m, M]$.
+
+The theorem has two parts: the image is bounded and attains its bounds, by compactness, and the image has no gaps, by the intermediate value property. Chapter 6, Section 1 proves the intermediate value theorem with connectedness. The proof below needs only the special case of the lemma, with a direct proof by the least upper bound property.
+
+*Lemma (Intermediate values).* Let $c \le d$ and let $g : [c, d] \to \mathbb{R}$ be continuous. Each $y$ between $g(c)$ and $g(d)$ is a value $g(x)$ with $x \in [c, d]$.
+
+*Proof.* First let $g(c) \le y \le g(d)$. Let $S = \{x \in [c, d] : g(x) \le y\}$. Then $c \in S$, and $S$ is bounded above by $d$, so $x_0 = \sup S$ exists and $c \le x_0 \le d$. Suppose $g(x_0) > y$. By continuity there is a $\delta > 0$ with $g(x) > y$ for each $x \in [c, d]$ with $|x - x_0| < \delta$. Since $x_0 = \sup S$, there is an $x \in S$ with $x_0 - \delta < x \le x_0$. Then $g(x) > y$, against $x \in S$. Suppose $g(x_0) < y$. Then $x_0 \ne d$, since $g(d) \ge y$. By continuity there is a $\delta > 0$ with $g(x) < y$ for each $x \in [c, d]$ with $|x - x_0| < \delta$. A point $x$ with $x_0 < x < \min(x_0 + \delta, d)$ is then in $S$, against $x_0 = \sup S$. So $g(x_0) = y$. If $g(c) \ge y \ge g(d)$, apply this case to $-g$ and $-y$. $\square$
+
+*Proof of the theorem.* The interval $[a, b]$ is compact by the theorem on the compactness of $[a, b]$, and it is nonempty. By the extreme value theorem of Section 1, there are $x_1, x_2 \in [a, b]$ with $f(x_1) \le f(x) \le f(x_2)$ for each $x \in [a, b]$. So $f(x_1) = m$, $f(x_2) = M$, and $f([a, b]) \subseteq [m, M]$. Conversely, let $y \in [m, M]$. Let $c = \min(x_1, x_2)$ and $d = \max(x_1, x_2)$. The restriction of $f$ to $[c, d]$ is continuous, and $y$ is between $f(c)$ and $f(d)$, since $\{f(c), f(d)\} = \{m, M\}$. The lemma gives an $x \in [c, d] \subseteq [a, b]$ with $f(x) = y$. So $[m, M] \subseteq f([a, b])$. $\square$
+
+Each hypothesis is needed. On the interval $(0, 1)$, which is not compact, the image of $f(x) = x$ is $(0, 1)$, which is not closed. On $[-1, 1]$, the function equal to $-1$ on $[-1, 0)$ and to $1$ on $[0, 1]$ is not continuous, and its image $\{-1, 1\}$ is not an interval.
+
+::: mathlib
+`ContinuousOn.image_Icc` · `Mathlib.Topology.Order.Compact`
+
+The theorem, for `a ≤ b` and `ContinuousOn f (Icc a b)`: `f '' Icc a b = Icc (sInf (f '' Icc a b)) (sSup (f '' Icc a b))`. The source is any densely ordered conditionally complete linear order and the target is any conditionally complete linear order, both with the order topology. The lemma is `intermediate_value_Icc` of Chapter 6.
+
+<?decl ContinuousOn.image_Icc?>
+:::
+
 **Theorem (Compactness by ultrafilters).** A set $K$ is compact if and only if each ultrafilter $U$ with $K \in U$ converges to a point of $K$, that is, $U \le \mathcal{N}(x)$ for some $x \in K$.
 
 *Proof.* Assume $K$ is compact, and let $U$ be an ultrafilter with $K \in U$. By compactness it has a cluster point $x \in K$. A cluster point of an ultrafilter is a limit (Chapter 2), so $U \le \mathcal{N}(x)$.
@@ -104,7 +124,7 @@ In a compact space each ultrafilter converges to its chosen limit.
 ::: mathlib
 `tendsto_pi_nhds` · `Mathlib.Topology.Constructions`
 
-The theorem. It comes from `nhds_pi`, which says that the neighbourhood filter of `a` is the product filter of the filters `𝓝 (a i)`.
+The theorem. It comes from `nhds_pi`, which says that the neighbourhood filter of `a` is the product filter of the filters `𝓝 (a i)`. Chapter 1, Section 3 proves it in full, with examples.
 
 <?decl tendsto_pi_nhds?>
 :::
@@ -136,7 +156,7 @@ The theorem for `Set.univ.pi s`, the product of the sets `s i`. The version `isC
 ::: mathlib
 `isCompact_pi_infinite` · `Mathlib.Topology.Compactness.Compact`
 
-The Tychonoff theorem for a set of functions with values in compact sets.
+The Tychonoff theorem in the form of the statement above: the set `{x | ∀ i, x i ∈ s i}` of the functions with values in the compact sets `s i` is compact. The index type `ι` can be infinite, and no Hausdorff hypothesis is needed, as in the proof.
 
 <?decl isCompact_pi_infinite?>
 :::
@@ -159,11 +179,15 @@ The case of two factors: `s ×ˢ t` is compact.
 
 ### Examples
 
+**Example (The image of an interval under a polynomial).** Let $f(x) = x^3 - 3x$ on $[-2, 2]$. Then $f'(x) = 3(x^2 - 1)$, so $f$ increases on $[-2, -1]$, decreases on $[-1, 1]$ and increases on $[1, 2]$. The values at the turning points and the end points are $f(-2) = -2$, $f(-1) = 2$, $f(1) = -2$ and $f(2) = 2$. So $m = -2$ and $M = 2$, and the theorem on the image of a closed interval gives $f([-2, 2]) = [-2, 2]$. The same theorem gives $\sin([0, \pi]) = [0, 1]$, since $\sin$ is continuous, $0 \le \sin x \le 1$ on $[0, \pi]$, and $\sin 0 = 0$, $\sin(\pi/2) = 1$.
+
 **Example (Closed boxes).** By the Tychonoff theorem for finitely many factors, each box $[a_1, b_1] \times \dots \times [a_n, b_n]$ is compact in $\mathbb{R}^n$. A closed subset of a box is compact. Section 3 shows the converse in $\mathbb{R}^n$: a compact set is closed and bounded.
 
 **Example (The Hilbert cube and the Cantor space).** The product $[0, 1]^{\mathbb{N}}$ is compact. So is $\{0, 1\}^{\mathbb{N}}$, with $\{0, 1\}$ discrete. The map $(\varepsilon_n) \mapsto \sum_n 2 \varepsilon_n 3^{-n-1}$ is a continuous injection of $\{0, 1\}^{\mathbb{N}}$ into $[0, 1]$, so a homeomorphism onto its image by the compact to Hausdorff criterion of Section 1. The image is the Cantor set.
 
 **Counterexample (The box topology).** With the box topology, $[0, 1]^{\mathbb{N}}$ is not compact. The sets $\prod_n U_n^{\varepsilon_n}$, where $\varepsilon \in \{0, 1\}^{\mathbb{N}}$, $U^0 = [0, 2/3)$ and $U^1 = (1/3, 1]$, are open in the box topology and cover the space. Each point $(x_n)$ with $x_n \in \{0, 1\}$ lies in exactly one of them, and there are uncountably many such points. So no finite subfamily covers. The Tychonoff theorem is a theorem about the product topology.
+
+**Example (A compact set of sequences).** Let $K = \{x \in \mathbb{R}^{\mathbb{N}} : |x_n| \le 1/(n+1) \text{ for each } n\}$, with the product topology. Here $K = \prod_n K_n$ with $K_n = [-1/(n+1), 1/(n+1)]$, and each $K_n$ is compact by the theorem on $[a, b]$. The Tychonoff theorem gives that $K$ is compact. A consequence: each sequence $(x^{(k)})_k$ of points of $K$ has a cluster point $x \in K$ along $\mathrm{atTop}$, since the image filter of $\mathrm{atTop}$ is proper and contains $K$. The set $\{x \in \mathbb{R}^{\mathbb{N}} : |x_n| \le 1 \text{ for each } n\}$ is compact for the same reason. The set $\{x : |x_n| \le n \text{ for each } n\}$ is compact as well, but $\mathbb{R}^{\mathbb{N}}$ is not, since its image $\mathbb{R}$ under $\pi_0$ is not compact.
 
 ### The library around it
 
@@ -182,6 +206,8 @@ The reference table at the end of the section lists the declarations of the modu
 5. (B) Show that a set $K \subseteq \prod_i X_i$ is contained in a compact set if and only if each projection $\pi_i(K)$ is contained in a compact set.
 6. (B) Give an open cover proof of the compactness of $[a, b]$, with the set of $x$ such that $[a, x]$ has a finite subcover.
 7. (C) Prove the Tychonoff theorem for two factors with open covers only, by the tube lemma: if $K$ is compact and $\{y\} \times K \subseteq W$ with $W$ open, then $V \times K \subseteq W$ for some open $V \ni y$.
+8. (B) Let $K \subseteq \mathbb{R}^{\mathbb{N}}$ be the set of sequences $x$ with $0 \le x_n \le x_{n+1} \le 1$ for each $n$. Show that $K$ is closed in $[0, 1]^{\mathbb{N}}$, and deduce from the Tychonoff theorem that $K$ is compact.
+9. (A) Let $f : [a, b] \to \mathbb{R}$ be continuous with $f(a) < 0 < f(b)$. Show with the theorem on the image of a closed interval that $f$ has a zero in $[a, b]$, and deduce that $x^5 + x - 1$ has a real root in $[0, 1]$.
 
 ### Notes and history
 

@@ -54,7 +54,7 @@ This is `Monotone.countable_not_continuousAt`. *Proof sketch.* At a point of dis
 
 The module `Mathlib.Topology.Order.MonotoneContinuity` proves continuity from properties of the image. If $f$ is monotone, the target is densely ordered, and $f$ is surjective, then $f$ is continuous (`Monotone.continuous_of_surjective`). *Proof.* By Section 2 it is enough to prove continuity from the right and from the left at each point $a$. Let $b > f(a)$. By density there is $c$ with $f(a) < c < b$, and by surjectivity $c = f(x)$ for some $x$, with $x > a$ by monotony. Then $f$ maps $[a, x)$ into $[f(a), c)$, which lies below $b$. The form `Monotone.continuous_of_denseRange` asks only for a dense range.
 
-The local forms are a family with long names. The lemma `continuousWithinAt_right_of_monotoneOn_of_exists_between` proves continuity from the right at $a$ when each interval $(f(a), b)$ contains a value of $f$. The lemma `StrictMonoOn.continuousAt_of_image_mem_nhds` proves continuity at $a$ when the image of a neighbourhood is a neighbourhood. Each order isomorphism between order topologies is a homeomorphism (`OrderIso.toHomeomorph`).
+The local forms are a family with long names. The lemma `continuousWithinAt_right_of_monotoneOn_of_exists_between` proves continuity from the right at $a$ when each interval $(f(a), b)$ contains a value of $f$. The lemma `StrictMonoOn.continuousAt_of_image_mem_nhds` proves continuity at $a$ when the image of a neighbourhood is a neighbourhood. Each order isomorphism between order topologies is a homeomorphism (`OrderIso.toHomeomorph`). Section 8 of this chapter proves it in full.
 
 #### Monotone convergence
 

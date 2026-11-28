@@ -13,7 +13,7 @@ modules:
   - Mathlib.Topology.UniformSpace.Ascoli
   - Mathlib.Topology.UniformSpace.Path
 explains:
-  E2: [TendstoUniformly, TendstoUniformlyOnFilter, UniformCauchySeqOn.tendstoUniformlyOn_of_tendsto, TendstoUniformly.continuous, tendstoLocallyUniformly_iff_tendstoUniformly_of_compactSpace, UniformFun.tendsto_iff_tendstoUniformly, UniformOnFun.tendsto_iff_tendstoUniformlyOn, EquicontinuousAt, Filter.Tendsto.continuous_of_equicontinuous, ArzelaAscoli.isCompact_of_equicontinuous]
+  E2: [TendstoUniformlyOnFilter, UniformCauchySeqOn.tendstoUniformlyOn_of_tendsto, TendstoUniformly.continuous, tendstoLocallyUniformly_iff_tendstoUniformly_of_compactSpace, UniformFun.tendsto_iff_tendstoUniformly, UniformOnFun.tendsto_iff_tendstoUniformlyOn, EquicontinuousAt, Filter.Tendsto.continuous_of_equicontinuous, ArzelaAscoli.isCompact_of_equicontinuous]
   E1: auto
 families: []
 requires: [V13.C02, V13.C05, V13.C06]
@@ -56,7 +56,7 @@ The module `Mathlib.Topology.UniformSpace.LocallyUniformConvergence` defines `Te
 
 #### Continuity of the limit
 
-The module `Mathlib.Topology.UniformSpace.UniformApproximation` proves that a uniform limit of continuous functions is continuous: `TendstoUniformly.continuous`, `TendstoUniformlyOn.continuousOn` and `TendstoLocallyUniformly.continuous`. The hypothesis is weak: it is enough that $F_i$ is continuous for frequently many $i$. The base result is `continuous_of_uniform_approx_of_continuous`. If for each entourage $V$ there is a continuous $F$ with $(f(y), F(y)) \in V$ for all $y$, then $f$ is continuous. The proof is the $\varepsilon/3$ argument with entourages: for $V$, take a symmetric $W$ with $W \circ W \circ W \subseteq V$, and a continuous $F$ that is $W$-close to $f$. Near $x$, $F(y)$ is $W$-close to $F(x)$, so $f(y)$ is $V$-close to $f(x)$. The same module proves that a uniform limit of uniformly continuous functions is uniformly continuous, `TendstoUniformly.uniformContinuous`.
+The module `Mathlib.Topology.UniformSpace.UniformApproximation` proves that a uniform limit of continuous functions is continuous: `TendstoUniformly.continuous`, `TendstoUniformlyOn.continuousOn` and `TendstoLocallyUniformly.continuous`. The hypothesis is weak: it is enough that $F_i$ is continuous for frequently many $i$. The base result is `continuous_of_uniform_approx_of_continuous`. If for each entourage $V$ there is a continuous $F$ with $(f(y), F(y)) \in V$ for all $y$, then $f$ is continuous. The proof is the $\varepsilon/3$ argument with entourages: for $V$, take a symmetric $W$ with $W \circ W \circ W \subseteq V$, and a continuous $F$ that is $W$-close to $f$. Near $x$, $F(y)$ is $W$-close to $F(x)$, so $f(y)$ is $V$-close to $f(x)$. The same module proves that a uniform limit of uniformly continuous functions is uniformly continuous, `TendstoUniformly.uniformContinuous`. Section 6 of this chapter proves uniform convergence, the continuity of uniform limits and the theorem of Dini in full.
 
 #### Dini's theorem
 

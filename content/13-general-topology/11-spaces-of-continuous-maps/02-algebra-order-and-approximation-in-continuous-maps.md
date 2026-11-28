@@ -16,7 +16,7 @@ modules:
   - Mathlib.Topology.ContinuousMap.Periodic
   - Mathlib.Topology.ContinuousMap.LocallyConvex
 explains:
-  E2: [ContinuousMap.isUnit_iff_forall_ne_zero, polynomialFunctions_closure_eq_top, ContinuousMap.abs_mem_subalgebra_closure, ContinuousMap.sublattice_closure_eq_top, ContinuousMap.subalgebra_topologicalClosure_eq_top_of_separatesPoints, ContinuousMap.idealOf_compl_singleton_isMaximal, ContinuousMap.ideal_isMaximal_iff]
+  E2: [ContinuousMap.isUnit_iff_forall_ne_zero, ContinuousMap.abs_mem_subalgebra_closure, ContinuousMap.sublattice_closure_eq_top, ContinuousMap.idealOf_compl_singleton_isMaximal, ContinuousMap.ideal_isMaximal_iff]
   E1: auto
 families: []
 requires: [V04, V05, V06, V13.C01, V13.C04, V13.C05]
@@ -76,7 +76,7 @@ The module `Mathlib.Topology.ContinuousMap.Polynomial` sees a polynomial as a co
 
 **Theorem (Weierstrass).** For real numbers $a$ and $b$, the polynomial functions are dense in `C([a, b], ℝ)`.
 
-This is `polynomialFunctions_closure_eq_top`, in `Mathlib.Topology.ContinuousMap.Weierstrass`. The library first proves the case $[0, 1]$ (`polynomialFunctions_closure_eq_top'`) with the Bernstein polynomials. The general case follows by an affine change of variable. The map $t \mapsto a + t (b - a)$ is a homeomorphism $[0, 1] \cong [a, b]$, and the composition with it sends polynomials to polynomials. The $\varepsilon$ form is `exists_polynomial_near_continuousMap`: for each $f$ and each $\varepsilon > 0$ there is a polynomial $p$ with $\lVert p - f \rVert < \varepsilon$ on $[a, b]$.
+This is `polynomialFunctions_closure_eq_top`, in `Mathlib.Topology.ContinuousMap.Weierstrass`. The library first proves the case $[0, 1]$ (`polynomialFunctions_closure_eq_top'`) with the Bernstein polynomials. The general case follows by an affine change of variable. The map $t \mapsto a + t (b - a)$ is a homeomorphism $[0, 1] \cong [a, b]$, and the composition with it sends polynomials to polynomials. The $\varepsilon$ form is `exists_polynomial_near_continuousMap`: for each $f$ and each $\varepsilon > 0$ there is a polynomial $p$ with $\lVert p - f \rVert < \varepsilon$ on $[a, b]$. Section 6 of this chapter proves the theorem in full.
 
 #### The Stone-Weierstrass theorem
 
@@ -84,7 +84,7 @@ A subalgebra $A$ of `C(X, ℝ)` separates points if for $x \ne y$ some $f \in A$
 
 **Theorem (Stone-Weierstrass).** Let $X$ be compact, and let $A$ be a subalgebra of `C(X, ℝ)` that separates points. Then $A$ is dense in `C(X, ℝ)`.
 
-This is `ContinuousMap.subalgebra_topologicalClosure_eq_top_of_separatesPoints`, in `Mathlib.Topology.ContinuousMap.StoneWeierstrass`. The proof has three steps, and each step is a lemma of the module.
+This is `ContinuousMap.subalgebra_topologicalClosure_eq_top_of_separatesPoints`, in `Mathlib.Topology.ContinuousMap.StoneWeierstrass`. The proof has three steps, and each step is a lemma of the module. Section 6 of this chapter proves the theorem in full, without the theorem of Weierstrass.
 
 *Step 1.* If $f \in A$, then $|f|$ is in the closure $\bar A$. The values of $f$ lie in $[-\lVert f \rVert, \lVert f \rVert]$. By the theorem of Weierstrass, polynomials $p_n$ tend to the absolute value uniformly on this interval. Then $p_n \circ f \in A$, and $p_n \circ f$ tends to $|f|$. This is `ContinuousMap.abs_mem_subalgebra_closure`.
 

@@ -4,6 +4,10 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+### Changed
+
+- V13 gives an E3 treatment to each of its 55 curated names (spec 04.4). 9 new theory sections treat Lipschitz and Hölder maps, the Stone-Čech compactification, uniform limits and the theorem of Dini, the metrization theorem of Urysohn, the Hausdorff distance and dimension, the contraction principle of Banach, the order topology, the Banach space of bounded continuous functions, and the theorems of Stone and Weierstrass and of Arzelà and Ascoli. 16 existing sections get full proofs, examples and exercises for the other names (#79).
+
 ## v0.8.3 - 2026-11-28
 
 ### Added

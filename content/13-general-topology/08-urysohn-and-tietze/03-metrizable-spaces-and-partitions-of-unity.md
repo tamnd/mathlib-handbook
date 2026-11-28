@@ -11,7 +11,7 @@ modules:
   - Mathlib.Topology.ShrinkingLemma
   - Mathlib.Topology.PartitionOfUnity
 explains:
-  E2: [TopologicalSpace.MetrizableSpace, TopologicalSpace.PseudoMetrizableSpace, UniformSpace.metrizable_uniformity, PseudoMetricSpace.le_two_mul_dist_ofPreNNDist, TopologicalSpace.metrizableSpace_of_t3_secondCountable, TopologicalSpace.IsCompletelyMetrizableSpace, exists_iUnion_eq_closure_subset, PartitionOfUnity, BumpCovering.toPartitionOfUnity, PartitionOfUnity.exists_isSubordinate]
+  E2: [TopologicalSpace.MetrizableSpace, TopologicalSpace.PseudoMetrizableSpace, UniformSpace.metrizable_uniformity, PseudoMetricSpace.le_two_mul_dist_ofPreNNDist, TopologicalSpace.IsCompletelyMetrizableSpace, exists_iUnion_eq_closure_subset, PartitionOfUnity, BumpCovering.toPartitionOfUnity, PartitionOfUnity.exists_isSubordinate]
   E1: auto
 families: []
 requires: [V13.C03, V13.C04, V13.C05, V13.C07]
@@ -68,7 +68,7 @@ An extended metric space has the countable basis $\{\mathrm{edist} < 1/n\}$, so 
 
 #### The Urysohn metrization theorem
 
-The module `Mathlib.Topology.Metrizable.Urysohn` proves the metrization theorem of Urysohn: a regular second countable space is pseudometrizable, `TopologicalSpace.PseudoMetrizableSpace.of_regularSpace_secondCountableTopology`, and a $T_3$ second countable space is metrizable, `TopologicalSpace.metrizableSpace_of_t3_secondCountable`. The proof embeds the space in the Banach space $\ell^\infty$ of bounded real sequences, `TopologicalSpace.exists_embedding_l_infty`. A regular second countable space is normal. Take a countable basis $B$. For each pair $(U, V)$ of basic sets with $\overline{U} \subseteq V$, the lemma of Urysohn gives a function $f_{U,V}$ that is $1$ on $\overline{U}$ and $0$ outside $V$. Enumerate the pairs and scale the $n$-th function by a factor that tends to $0$. The resulting map to $\ell^\infty$ is continuous, and the functions separate points from closed sets, so it is an embedding.
+The module `Mathlib.Topology.Metrizable.Urysohn` proves the metrization theorem of Urysohn: a regular second countable space is pseudometrizable, `TopologicalSpace.PseudoMetrizableSpace.of_regularSpace_secondCountableTopology`, and a $T_3$ second countable space is metrizable, `TopologicalSpace.metrizableSpace_of_t3_secondCountable`. The proof embeds the space in the Banach space $\ell^\infty$ of bounded real sequences, `TopologicalSpace.exists_embedding_l_infty`. A regular second countable space is normal. Take a countable basis $B$. For each pair $(U, V)$ of basic sets with $\overline{U} \subseteq V$, the lemma of Urysohn gives a function $f_{U,V}$ that is $1$ on $\overline{U}$ and $0$ outside $V$. Enumerate the pairs and scale the $n$-th function by a factor that tends to $0$. The resulting map to $\ell^\infty$ is continuous, and the functions separate points from closed sets, so it is an embedding. Section 4 of this chapter proves the theorem in full.
 
 #### Completely metrizable spaces
 

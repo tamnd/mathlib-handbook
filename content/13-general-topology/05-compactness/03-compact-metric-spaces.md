@@ -5,8 +5,8 @@ modules:
   - Mathlib.Topology.MetricSpace.ProperSpace
   - Mathlib.Topology.MetricSpace.Bounded
 explains:
-  E3: [TotallyBounded, IsSeqCompact, ProperSpace]
-  E2: [Metric.totallyBounded_iff, isCompact_iff_isSeqCompact, IsCompact.isSeqCompact, IsSeqCompact.isCompact, IsCompact.tendsto_subseq, IsSeqCompact.totallyBounded, IsSeqCompact.isComplete, IsCompact.totallyBounded, IsCompact.isComplete, isCompact_iff_totallyBounded_isComplete, Ultrafilter.union_mem_iff, Ultrafilter.finite_biUnion_mem_iff, IsCompact.isBounded, ProperSpace.isCompact_closedBall, proper_of_compact, Metric.isCompact_of_isClosed_isBounded, Metric.isCompact_iff_isClosed_bounded, tendsto_subseq_of_bounded, lebesgue_number_lemma_of_metric]
+  E3: [TotallyBounded, IsSeqCompact, ProperSpace, isCompact_iff_isSeqCompact, Metric.isCompact_iff_isClosed_bounded, tendsto_subseq_of_bounded, tendsto_subseq_of_frequently_bounded]
+  E2: [Metric.totallyBounded_iff, IsCompact.isSeqCompact, IsSeqCompact.isCompact, IsCompact.tendsto_subseq, IsSeqCompact.totallyBounded, IsSeqCompact.isComplete, IsCompact.totallyBounded, IsCompact.isComplete, isCompact_iff_totallyBounded_isComplete, Ultrafilter.union_mem_iff, Ultrafilter.finite_biUnion_mem_iff, IsCompact.isBounded, ProperSpace.isCompact_closedBall, proper_of_compact, Metric.isCompact_of_isClosed_isBounded, lebesgue_number_lemma_of_metric]
   E1: auto
 families: []
 requires: [V13.C02, V13.C03, V13.C04]
@@ -22,7 +22,7 @@ reviewed_by: []
 
 ### Overview
 
-In a metric space, compactness has two more descriptions. A set is sequentially compact if each sequence in it has a subsequence that converges in it. A set is complete and totally bounded if its Cauchy sequences converge in it and, for each $\varepsilon > 0$, it is covered by finitely many balls of radius $\varepsilon$. The main theorem of this section says that compact, sequentially compact, and complete and totally bounded are the same in a metric space. The Heine-Borel theorem follows: in $\mathbb{R}^n$ a set is compact if and only if it is closed and bounded.
+In a metric space, compactness has two more descriptions. A set is sequentially compact if each sequence in it has a subsequence that converges in it. A set is complete and totally bounded if its Cauchy sequences converge in it and, for each $\varepsilon > 0$, it is covered by finitely many balls of radius $\varepsilon$. The main theorem of this section says that compact, sequentially compact, and complete and totally bounded are the same in a metric space. The Heine-Borel theorem follows: in $\mathbb{R}^n$ a set is compact if and only if it is closed and bounded. With it comes the Bolzano-Weierstrass theorem: a bounded sequence in $\mathbb{R}^n$ has a convergent subsequence.
 
 ### Definitions
 
@@ -148,12 +148,33 @@ A closed bounded set in a proper space is compact.
 <?decl Metric.isCompact_of_isClosed_isBounded?>
 :::
 
+**Theorem (Bolzano-Weierstrass).** Let $X$ be a proper pseudometric space, $s \subseteq X$ a bounded set and $(x_n)$ a sequence in $X$.
+
+1. If $x_n \in s$ for each $n$, then some subsequence of $(x_n)$ converges to a point of $\overline{s}$.
+2. More generally, if $x_n \in s$ for infinitely many $n$, then some subsequence of $(x_n)$ converges to a point of $\overline{s}$.
+
+In particular, each bounded sequence in $\mathbb{R}^n$ has a convergent subsequence.
+
+*Proof.* Part 1 is the case of part 2 in which each $n$ qualifies, so it suffices to prove part 2. Then $s$ is nonempty. Since $s$ is bounded, $s \subseteq \bar B(z, r)$ for some $z$ and $r$. The closed ball is closed, so $\overline{s} \subseteq \bar B(z, r)$. The closed ball is compact, since $X$ is proper. So $\overline{s}$ is a closed subset of a compact set, and it is compact (Section 1).
+
+The set $N = \{n : x_n \in s\}$ is infinite. Enumerate it in increasing order: let $\psi(0)$ be the least element of $N$ and $\psi(k + 1)$ the least element of $N$ larger than $\psi(k)$. Then $\psi$ is strictly increasing and $x_{\psi(k)} \in s \subseteq \overline{s}$ for each $k$. By the theorem on compact metric spaces, $\overline{s}$ is sequentially compact. Its proof of 1 ⇒ 2 uses only the balls, so it holds in a pseudometric space. So there is a strictly increasing $\chi$ such that $x_{\psi(\chi(k))}$ converges to some $a \in \overline{s}$. The map $\psi \circ \chi$ is strictly increasing, so this is a subsequence of $(x_n)$.
+
+For $\mathbb{R}^n$ with the max distance, the closed balls are closed boxes, which are compact (Section 2), so $\mathbb{R}^n$ is proper. $\square$
+
 ::: mathlib
 `tendsto_subseq_of_bounded` · `Mathlib.Topology.MetricSpace.Sequences`
 
-The Bolzano-Weierstrass theorem: a bounded sequence in a proper space has a subsequence that converges to a point of the closure of the set.
+Part 1, in a `PseudoMetricSpace` with `[ProperSpace X]`: it gives `a ∈ closure s` and a `StrictMono φ` with `Tendsto (x ∘ φ) atTop (𝓝 a)`. The boundedness is `Bornology.IsBounded s`.
 
 <?decl tendsto_subseq_of_bounded?>
+:::
+
+::: mathlib
+`tendsto_subseq_of_frequently_bounded` · `Mathlib.Topology.MetricSpace.Sequences`
+
+Part 2. The hypothesis "for infinitely many $n$" is `∃ᶠ n in atTop, x n ∈ s`, the filter form of Chapter 2.
+
+<?decl tendsto_subseq_of_frequently_bounded?>
 :::
 
 **Theorem (Lebesgue number).** Let $K$ be compact in a metric space and $(U_i)$ an open cover of $K$. There is a $\delta > 0$ such that each ball $B(x, \delta)$ with $x \in K$ lies in some $U_i$.
@@ -176,6 +197,14 @@ The theorem.
 
 **Example (Uniform continuity on compact sets).** Let $f : K \to Y$ be continuous with $K$ a compact metric space. Then $f$ is uniformly continuous. Given $\varepsilon > 0$, the sets $U_x = f^{-1}(B(f(x), \varepsilon/2))$ form an open cover of $K$. Let $\delta$ be a Lebesgue number. If $d(x, y) < \delta$, then $x, y \in B(x, \delta) \subseteq U_z$ for some $z$, so $d(f(x), f(y)) < \varepsilon$. Chapter 7 states this theorem of Heine for uniform spaces.
 
+**Example (Compactness by sequences).** The set $K = \{0\} \cup \{1/n : n \ge 1\}$ is compact in $\mathbb{R}$. Let $(y_k)$ be a sequence in $K$. If some point of $K$ occurs as $y_k$ for infinitely many $k$, those terms form a constant subsequence. Otherwise each point occurs only finitely often, so for each $m$ only finitely many $k$ have $y_k \ge 1/m$. Then $y_k \to 0 \in K$, and the whole sequence converges. So $K$ is sequentially compact, and compact by the theorem. The set $(0, 1]$ is not compact: the sequence $1/n$ converges to $0 \notin (0, 1]$, so each subsequence converges to $0$, and none converges in $(0, 1]$.
+
+**Example (Heine-Borel in $\mathbb{R}^2$).** Let $K = \{(x, y) \in \mathbb{R}^2 : x^4 + y^2 \le 1\}$. It is closed, as the preimage of the closed set $(-\infty, 1]$ under a continuous map. It is bounded: $x^4 \le 1$ and $y^2 \le 1$ give $|x|, |y| \le 1$, so $K$ lies in the closed ball of radius $1$ about $0$ for the max distance. By the Heine-Borel theorem, $K$ is compact. So each continuous function on $K$, such as $x + y$, has a maximum on $K$ (Section 1). The set $\{(x, y) : x y = 1\}$ is closed and not bounded, so it is not compact.
+
+**Example (Bolzano-Weierstrass).** Let $x_n = (-1)^n (1 + 1/(n + 1))$ in $\mathbb{R}$. The sequence lies in the bounded set $s = [-2, 2]$. It does not converge, but its even terms converge to $1$, as part 1 of the theorem predicts. Now let $y_n = n$ for odd $n$ and $y_n = 1/(n + 1)$ for even $n$. The sequence is not bounded, so part 1 does not apply. It lies in $s = [0, 1]$ for infinitely many $n$, and part 2 gives a convergent subsequence: the even terms converge to $0 \in \overline{s}$.
+
+**Counterexample (Bolzano-Weierstrass needs a proper space).** In $\mathbb{Q}$ with the distance $|x - y|$, let $q_n$ be the decimal expansion of $\sqrt{2}$ cut after $n$ digits. The sequence is bounded. Each subsequence converges to $\sqrt{2}$ in $\mathbb{R}$, so by uniqueness of limits none converges in $\mathbb{Q}$. The space $\mathbb{Q}$ is not proper: the closed ball $\bar B(1, 1) = [0, 2] \cap \mathbb{Q}$ is not compact.
+
 ### The library around it
 
 The proper spaces are in `Mathlib.Topology.MetricSpace.ProperSpace`, and the Heine-Borel theorem in `Mathlib.Topology.MetricSpace.Bounded`. Sequential compactness is in `Mathlib.Topology.Sequences`, total boundedness and complete sets in `Mathlib.Topology.UniformSpace.Cauchy`. The proofs of Mathlib run in uniform spaces, and the metric statements are special cases. The finite dimensional normed spaces are proper by an instance in the volume on normed spaces, so the Heine-Borel theorem applies to `EuclideanSpace ℝ (Fin n)` and to `Fin n → ℝ`.
@@ -191,10 +220,13 @@ The reference table at the end of the section lists the declarations of the modu
 5. (B) Let $K$ be compact and $f : K \to K$ with $d(f(x), f(y)) < d(x, y)$ for $x \ne y$. Show that $f$ has exactly one fixed point. Hint: minimise $x \mapsto d(x, f(x))$.
 6. (B) Show that $\mathbb{R}$ with the metric $\min(|x - y|, 1)$ is not proper, although it has the same topology as $\mathbb{R}$.
 7. (C) Show that a metric space is compact if and only if each continuous function to $\mathbb{R}$ is bounded.
+8. (A) Use the Bolzano-Weierstrass theorem to show that the sequence $(\sin n, \cos n)$ in $\mathbb{R}^2$ has a convergent subsequence.
+9. (B) Let $(x_n)$ be a real sequence with $\liminf |x_n| < \infty$, that is, with $|x_n| \le M$ for some $M$ and infinitely many $n$. Show that $(x_n)$ has a convergent subsequence, and give such a sequence that is not bounded.
+10. (B) Use sequences to show that the image of a compact set under a continuous map between metric spaces is compact.
 
 ### Notes and history
 
-The equivalence of the three forms of compactness for metric spaces is due to Fréchet (1906), who defined "compact" as sequentially compact. Heine (1872) proved the uniform continuity of continuous functions on $[a, b]$ with a covering argument, and Borel (1895) isolated the covering lemma. The name Heine-Borel theorem is due to Schoenflies. The Lebesgue number lemma appears in Lebesgue's *Leçons sur l'intégration* (1904).
+The theorem that the three forms of compactness agree for metric spaces is a standard result of every textbook of general topology. The name Heine-Borel theorem comes from the covering argument for the closed interval $[a, b]$, which the textbooks give to Heine and Borel. The Lebesgue number lemma has the name of Lebesgue.
 
 ### Reference
 
