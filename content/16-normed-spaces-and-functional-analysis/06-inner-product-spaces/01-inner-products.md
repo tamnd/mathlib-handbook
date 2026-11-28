@@ -10,7 +10,7 @@ modules:
   - Mathlib.Analysis.InnerProductSpace.Continuous
   - Mathlib.Analysis.InnerProductSpace.ConformalLinearMap
 explains:
-  E3: [InnerProductSpace, norm_inner_le_norm, parallelogram_law_with_norm, InnerProductSpace.ofNorm]
+  E3: [InnerProductSpace, norm_inner_le_norm, parallelogram_law_with_norm, InnerProductSpace.ofNorm, InnerProductSpace.Core.toNorm, inner_mul_inner_self_le]
   E2: [Inner, inner_conj_symm, inner_smul_left, inner_smul_right, inner_add_left, inner_self_eq_zero, real_inner_self_eq_norm_sq, inner_self_eq_norm_sq_to_K, real_inner_le_norm, abs_real_inner_le_norm, norm_inner_eq_norm_iff, inner_eq_sum_norm_sq_div_four, real_inner_eq_norm_add_mul_self_sub_norm_mul_self_sub_norm_mul_self_div_two, norm_add_sq_real, InnerProductSpace.ofCore, EuclideanSpace, PiLp.inner_apply, innerSL, innerSL_apply_norm]
   E1: auto
 families: []
@@ -49,6 +49,22 @@ From the first two conditions, $\langle x, cy \rangle = c\langle x, y \rangle$. 
 
 To build an inner product space from an inner product alone, Mathlib has the class `InnerProductSpace.Core`, with the axioms of the text. The norm comes first, from `InnerProductSpace.Core.toNormedAddCommGroup`, and then `InnerProductSpace.ofCore` gives the instance from the underlying `PreInnerProductSpace.Core`. This is the route for a new example.
 
+**Definition (the norm of a pre-inner product).** A *pre-inner product* on $E$ is a map $\langle \cdot, \cdot \rangle$ with the first two axioms of an inner product and with $\operatorname{Re}\langle x, x \rangle \ge 0$, but without the condition that $\langle x, x \rangle = 0$ only for $x = 0$. Its *norm* is $\|x\| = \sqrt{\operatorname{Re}\langle x, x \rangle}$.
+
+The definition gives a norm function before any normed group exists on $E$. The proofs of the norm axioms then use only the algebra of the form. The first properties are these. The symmetry $\langle x, x \rangle = \overline{\langle x, x \rangle}$ shows that $\langle x, x \rangle$ is real, so $\|x\|^2 = \langle x, x \rangle$. From $\langle cx, cx \rangle = \bar{c}c\langle x, x \rangle$ follows $\|cx\| = |c|\,\|x\|$. The triangle inequality follows from the theorem of Cauchy-Schwarz without definiteness below, by the computation of the corollary on the norm. So $\|\cdot\|$ is a seminorm, and it is a norm if and only if the form is definite.
+
+::: mathlib
+`InnerProductSpace.Core.toNorm` · `Mathlib.Analysis.InnerProductSpace.Defs`
+
+A `def`, not an instance: `[c : PreInnerProductSpace.Core 𝕜 F] → Norm F`, with `‖x‖ = √(re (inner 𝕜 x x))`. The file makes it a local instance and proves the axioms with it. `InnerProductSpace.Core.toNormedAddCommGroup` needs the definite `InnerProductSpace.Core`, and `InnerProductSpace.Core.toNormedSpace` adds the scalar action.
+
+<?decl InnerProductSpace.Core.toNorm?>
+:::
+
+**Example (a degenerate form on $\mathbb{R}^2$).** Let $\langle x, y \rangle = x_1 y_1$ on $\mathbb{R}^2$. It is bilinear, symmetric and $\langle x, x \rangle = x_1^2 \ge 0$, but $\langle (0, 1), (0, 1) \rangle = 0$. Its norm is $\|(a, b)\| = |a|$, a seminorm that vanishes on the line $a = 0$.
+
+**Example (the scalar field).** On $\mathbb{K}$ let $\langle a, b \rangle = \bar{a}b$. Then $\operatorname{Re}\langle a, a \rangle = |a|^2$ and the norm of the definition is $|a|$, the norm of $\mathbb{K}$.
+
 **Definition (Euclidean space).** For a finite type $\iota$, the *Euclidean space* $\mathbb{K}^\iota$ has $\langle x, y \rangle = \sum_i \overline{x_i}\, y_i$ and $\|x\| = (\sum_i |x_i|^2)^{1/2}$.
 
 ::: mathlib
@@ -66,6 +82,28 @@ To build an inner product space from an inner product alone, Mathlib has the cla
 *Proof.* If $y = 0$ both sides are $0$ and the pair is dependent. Let $y \ne 0$ and $t = \langle y, x \rangle / \|y\|^2$. By the axioms,
 $$0 \le \|x - ty\|^2 = \|x\|^2 - t\langle x, y \rangle - \bar{t}\langle y, x \rangle + |t|^2\|y\|^2.$$
 Since $\langle y, x \rangle\langle x, y \rangle = |\langle x, y \rangle|^2$, each of the last three terms equals $|\langle x, y \rangle|^2 / \|y\|^2$, with the signs shown. So $0 \le \|x\|^2 - |\langle x, y \rangle|^2/\|y\|^2$, which is the inequality. Equality holds if and only if $\|x - ty\| = 0$, that is $x = ty$. Conversely, if $x = sy$ then $|\langle x, y \rangle| = |s|\,\|y\|^2 = \|x\|\,\|y\|$. $\square$
+
+The proof above divides by $\|y\|^2$ and uses $x - ty = 0$ in the equality case, so it needs a definite form. The inequality itself holds without definiteness, in a form that Mathlib uses before the norm exists.
+
+**Theorem (Cauchy-Schwarz without definiteness).** For a pre-inner product and all $x, y \in E$,
+$$|\langle x, y \rangle|\,|\langle y, x \rangle| \le \operatorname{Re}\langle x, x \rangle \operatorname{Re}\langle y, y \rangle.$$
+
+*Proof.* By the symmetry axiom, $|\langle y, x \rangle| = |\langle x, y \rangle|$, and $\langle x, x \rangle$ and $\langle y, y \rangle$ are real. Put $a = \langle x, x \rangle \ge 0$, $b = \langle y, y \rangle \ge 0$ and $m = |\langle x, y \rangle|^2$. It is to show that $m \le ab$. For $t \in \mathbb{K}$ the axioms give
+$$0 \le \langle x - ty, x - ty \rangle = a - t\langle x, y \rangle - \bar{t}\langle y, x \rangle + |t|^2 b.$$
+
+*Case $b > 0$.* Take $t = \langle y, x \rangle / b$. Each of the last three terms is $m / b$, with the signs shown, so $0 \le a - m/b$ and $m \le ab$.
+
+*Case $b = 0$.* Take $t = s\langle y, x \rangle$ with real $s > 0$. Then $0 \le a - 2sm$ for all $s > 0$, so $m \le a/(2s)$ for all $s$, and $m = 0 = ab$. $\square$
+
+::: mathlib
+`inner_mul_inner_self_le` · `Mathlib.Analysis.InnerProductSpace.Basic`
+
+`inner_mul_inner_self_le x y : ‖inner 𝕜 x y‖ * ‖inner 𝕜 y x‖ ≤ re (inner 𝕜 x x) * re (inner 𝕜 y y)` for `[SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E]`. The form for a core is `InnerProductSpace.Core.inner_mul_inner_self_le`, and the real form is `real_inner_mul_inner_self_le`. The norm form `norm_inner_le_norm` follows by a square root.
+
+<?decl inner_mul_inner_self_le?>
+:::
+
+**Example (equality in the degenerate case).** For the form $x_1 y_1$ on $\mathbb{R}^2$ and $x = (1, 2)$, $y = (0, 1)$: $\langle x, y \rangle = 0$ and $\langle y, y \rangle = 0$, so both sides are $0$. The case $b = 0$ of the proof is the only one that applies. For $x = (1, 2)$ and $y = (3, 1)$ the sides are $9$ and $1 \cdot 9 = 9$, an equality, although $x$ and $y$ are independent.
 
 **Corollary (the norm).** The map $x \mapsto \sqrt{\langle x, x \rangle}$ is a norm.
 
@@ -153,6 +191,9 @@ Common errors:
 5. (B) Show that in a real inner product space $\langle x, y \rangle = 0$ if and only if $\|x + ty\| \ge \|x\|$ for all $t \in \mathbb{R}$.
 6. (B) Let $E$ be a complex normed space with the parallelogram law, and $\varphi$ the real inner product of the theorem. Show that $\langle x, y \rangle = \varphi(x, y) + i\varphi(x, iy)$ satisfies $\langle x, iy \rangle = i\langle x, y \rangle$.
 7. (C) Show that a normed space is an inner product space if each subspace of dimension $2$ is one.
+
+8. (A) For a pre-inner product, use the theorem of Cauchy-Schwarz without definiteness to show that $N = \{x : \langle x, x \rangle = 0\}$ is a subspace, and that $\langle x, y \rangle = 0$ for $x \in N$ and all $y$.
+9. (B) Show that a pre-inner product on $E$ induces an inner product on the quotient $E / N$, with $N$ as in Exercise 8.
 
 ### Notes and history
 

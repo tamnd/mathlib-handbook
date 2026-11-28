@@ -7,8 +7,8 @@ modules:
   - Mathlib.Analysis.InnerProductSpace.PiL2
   - Mathlib.Analysis.InnerProductSpace.Orthogonal
 explains:
-  E3: [Orthonormal, Orthonormal.sum_inner_products_le, InnerProductSpace.gramSchmidt, OrthonormalBasis]
-  E2: [orthonormal_iff_ite, Orthonormal.linearIndependent, Orthonormal.norm_eq_one, Orthonormal.inner_eq_zero, Orthonormal.tsum_inner_products_le, norm_add_sq_eq_norm_sq_add_norm_sq_real, norm_add_sq_eq_norm_sq_add_norm_sq_iff_real_inner_eq_zero, InnerProductSpace.gramSchmidt_def, InnerProductSpace.gramSchmidt_orthogonal, InnerProductSpace.span_gramSchmidt, InnerProductSpace.gramSchmidt_ne_zero, InnerProductSpace.gramSchmidtNormed, InnerProductSpace.gramSchmidtNormed_orthonormal, InnerProductSpace.gramSchmidtOrthonormalBasis, stdOrthonormalBasis, OrthonormalBasis.repr, OrthonormalBasis.repr_apply_apply, OrthonormalBasis.sum_repr', OrthonormalBasis.sum_sq_norm_inner_right, Orthonormal.exists_orthonormalBasis_extension, Submodule.orthogonal, Submodule.mem_orthogonal, Submodule.isClosed_orthogonal, Submodule.inf_orthogonal_eq_bot, Submodule.le_orthogonal_orthogonal]
+  E3: [Orthonormal, Orthonormal.sum_inner_products_le, InnerProductSpace.gramSchmidt, OrthonormalBasis, InnerProductSpace.gramSchmidt_orthogonal, Submodule.orthogonal]
+  E2: [orthonormal_iff_ite, Orthonormal.linearIndependent, Orthonormal.norm_eq_one, Orthonormal.inner_eq_zero, Orthonormal.tsum_inner_products_le, norm_add_sq_eq_norm_sq_add_norm_sq_real, norm_add_sq_eq_norm_sq_add_norm_sq_iff_real_inner_eq_zero, InnerProductSpace.gramSchmidt_def, InnerProductSpace.span_gramSchmidt, InnerProductSpace.gramSchmidt_ne_zero, InnerProductSpace.gramSchmidtNormed, InnerProductSpace.gramSchmidtNormed_orthonormal, InnerProductSpace.gramSchmidtOrthonormalBasis, stdOrthonormalBasis, OrthonormalBasis.repr, OrthonormalBasis.repr_apply_apply, OrthonormalBasis.sum_repr', OrthonormalBasis.sum_sq_norm_inner_right, Orthonormal.exists_orthonormalBasis_extension, Submodule.mem_orthogonal, Submodule.isClosed_orthogonal, Submodule.inf_orthogonal_eq_bot, Submodule.le_orthogonal_orthogonal]
   E1: auto
 families: []
 requires: [V07, V16.C01, V16.C02, V16.C03]
@@ -42,7 +42,7 @@ In this section $E$ is an inner product space over $\mathbb{K}$.
 
 **Definition (orthonormal basis).** If $E$ is finite dimensional, an *orthonormal basis* of $E$ is an orthonormal family that spans $E$.
 
-**Definition (orthogonal complement).** For a subspace $K$ of $E$, $K^\perp = \{y \in E : \langle x, y \rangle = 0 \text{ for all } x \in K\}$.
+**Definition (orthogonal complement).** For a subspace $K$ of $E$, $K^\perp = \{y \in E : \langle x, y \rangle = 0 \text{ for all } x \in K\}$. The complement collects the directions that $K$ does not see: a vector $y \in K^\perp$ has no component along any vector of $K$. Its first properties are the theorem on the orthogonal complement below: $K^\perp$ is a closed subspace, it meets $K$ only in $0$, and it does not change when $K$ is replaced by its closure. Also $K \subseteq L$ implies $L^\perp \subseteq K^\perp$, since a condition for each $x \in L$ is a condition for each $x \in K$.
 
 ::: mathlib
 `Submodule.orthogonal` · `Mathlib.Analysis.InnerProductSpace.Orthogonal`
@@ -94,6 +94,22 @@ since the other terms of the sum are orthogonal to $u_j$. If $u_j = 0$, $\langle
 <?decl InnerProductSpace.gramSchmidt?>
 :::
 
+Mathlib indexes the family by any linear order in which each element has finitely many predecessors, and it states the orthogonality for two different indices.
+
+**Theorem (Gram-Schmidt vectors are orthogonal).** Let $\iota$ be a linear order in which each $\{i : i < b\}$ is finite, $f : \iota \to E$, and $u_b = f_b - \sum_{i < b} P_i f_b$, where $P_i$ is the orthogonal projection onto the line $\mathbb{K}u_i$ ($P_i = 0$ if $u_i = 0$). If $a \ne b$, then $\langle u_a, u_b \rangle = 0$.
+
+*Proof.* By symmetry of the condition, since $\langle u_b, u_a \rangle = \overline{\langle u_a, u_b \rangle}$, it suffices to take $a < b$. The proof is by strong induction on $b$: assume $\langle u_i, u_j \rangle = 0$ for all $i \ne j$ with $i, j < b$. Then
+$$\langle u_a, u_b \rangle = \langle u_a, f_b \rangle - \sum_{i < b} \langle u_a, P_i f_b \rangle.$$
+For $i \ne a$, $P_i f_b$ is a multiple of $u_i$, so $\langle u_a, P_i f_b \rangle = 0$ by the induction hypothesis, since $a, i < b$. For $i = a$, $P_a f_b = f_b - (f_b - P_a f_b)$ and $f_b - P_a f_b \perp u_a$, so $\langle u_a, P_a f_b \rangle = \langle u_a, f_b \rangle$. This also holds for $u_a = 0$, where both sides are $0$. So $\langle u_a, u_b \rangle = 0$. Each $b$ has finitely many predecessors, so the induction runs along the order. $\square$
+
+::: mathlib
+`InnerProductSpace.gramSchmidt_orthogonal` · `Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho`
+
+`gramSchmidt_orthogonal 𝕜 f (h₀ : a ≠ b) : ⟪gramSchmidt 𝕜 f a, gramSchmidt 𝕜 f b⟫_𝕜 = 0` under `[LinearOrder ι] [LocallyFiniteOrderBot ι]`. The `Pairwise` form is `gramSchmidt_pairwise_orthogonal`, and `gramSchmidt_inv_triangular` says that $u_j \perp f_i$ for $i < j$.
+
+<?decl InnerProductSpace.gramSchmidt_orthogonal?>
+:::
+
 **Corollary (orthonormal bases).** A finite dimensional inner product space has an orthonormal basis, and each orthonormal family extends to one. In an orthonormal basis $(e_i)$, $x = \sum_i \langle e_i, x \rangle e_i$ and $\|x\|^2 = \sum_i |\langle e_i, x \rangle|^2$. The map $x \mapsto (\langle e_i, x \rangle)_i$ is a linear isometry of $E$ onto the Euclidean space $\mathbb{K}^\iota$.
 
 *Proof.* Extend the orthonormal family to a basis $f_1, \dots, f_n$ of $E$ by linear algebra, with the given vectors first, and apply Gram-Schmidt. The first vectors are unchanged, since they are already orthonormal, and the result is orthonormal and spans $E$. The expansion and the norm follow from the theorem on independence, and the last statement is a restatement of the norm formula. $\square$
@@ -118,6 +134,14 @@ since the other terms of the sum are orthogonal to $u_j$. If $u_j = 0$, $\langle
 
 **Example (the trigonometric system).** In $C[0, 2\pi]$ with complex values and $\langle f, g \rangle = \frac{1}{2\pi}\int_0^{2\pi} \bar{f} g$, the functions $e_n(t) = e^{int}$, $n \in \mathbb{Z}$, are orthonormal, since $\int_0^{2\pi} e^{i(m - n)t}\,dt = 0$ for $m \ne n$. Bessel's inequality gives $\sum_n |\hat{f}(n)|^2 \le \frac{1}{2\pi}\int_0^{2\pi}|f|^2$ for the Fourier coefficients $\hat{f}(n) = \langle e_n, f \rangle$.
 
+**Example (a dependent family).** In $\mathbb{R}^2$ let $f_1 = (1, 0)$, $f_2 = (2, 0)$, $f_3 = (1, 1)$. Then $u_1 = (1, 0)$, and $u_2 = f_2 - 2u_1 = 0$. The zero vector adds nothing: $u_3 = f_3 - u_1 = (0, 1)$. The family $u_1, u_2, u_3$ is orthogonal, as the theorem says for any family, and it spans the same subspaces as $f_1, f_2, f_3$.
+
+**Example (complements in $\mathbb{R}^3$).** Let $K$ be the plane $x_1 + x_2 + x_3 = 0$. A vector $y$ is in $K^\perp$ if and only if it is orthogonal to $(1, -1, 0)$ and $(0, 1, -1)$, which span $K$, that is $y_1 = y_2 = y_3$. So $K^\perp$ is the line spanned by $(1, 1, 1)$, and $K^{\perp\perp} = K$.
+
+**Example (even and odd functions).** On $C[-1, 1]$ with $\langle f, g \rangle = \int_{-1}^1 fg$, let $K$ be the even functions. For $g$ odd and $f$ even, $fg$ is odd and $\langle f, g \rangle = 0$. Conversely, if $g \in K^\perp$, write $g = g_e + g_o$ with $g_e(t) = \tfrac12(g(t) + g(-t))$; then $0 = \langle g_e, g \rangle = \langle g_e, g_e \rangle$, so $g_e = 0$. So $K^\perp$ is the set of odd functions.
+
+**Example (a dense subspace).** In $\ell^2$ let $K$ be the finitely supported sequences. If $y \in K^\perp$, then $y_n = \langle e_n, y \rangle = 0$ for each $n$, so $K^\perp = \{0\}$ and $K^{\perp\perp} = \ell^2$. Here $K \ne K^{\perp\perp}$, since $K$ is not closed.
+
 ### The library around it
 
 The vocabulary of this section is split over four files: `Orthonormal` for families, `GramSchmidtOrtho` for the process, `PiL2` for `EuclideanSpace` and `OrthonormalBasis`, and `Orthogonal` for `K.orthogonal`. An `OrthonormalBasis` is not a `Module.Basis`, but `OrthonormalBasis.toBasis` converts it, and `Module.Basis.toOrthonormalBasis` goes back when the basis is orthonormal.
@@ -137,6 +161,9 @@ Common errors:
 5. (B) Show that $K^\perp = K^{\perp\perp\perp}$ for each subspace $K$.
 6. (B) Show that the Gram-Schmidt process applied to an orthogonal family returns it unchanged.
 7. (C) Let $A$ be an invertible real $n \times n$ matrix. Show that $A = QR$ with $Q$ orthogonal and $R$ upper triangular with positive diagonal, and that this factorization is unique.
+
+8. (A) Let $K \subseteq L$ be subspaces of $E$. Show that $L^\perp \subseteq K^\perp$ and that $(K + L)^\perp = K^\perp \cap L^\perp$.
+9. (B) Show that the Gram-Schmidt vector $u_b$ is orthogonal to each $f_a$ with $a < b$.
 
 ### Notes and history
 

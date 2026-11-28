@@ -8,7 +8,7 @@ modules:
   - Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
   - Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 explains:
-  E3: [exists_norm_eq_iInf_of_complete_convex, norm_eq_iInf_iff_real_inner_le_zero, Submodule.HasOrthogonalProjection, Submodule.orthogonalProjectionOnto]
+  E3: [exists_norm_eq_iInf_of_complete_convex, norm_eq_iInf_iff_real_inner_le_zero, Submodule.HasOrthogonalProjection, Submodule.orthogonalProjectionOnto, Submodule.reflection, maximal_orthonormal_iff_basis_of_finiteDimensional, LinearIsometryEquiv.reflections_generate]
   E2: [Submodule.exists_norm_eq_iInf_of_complete_subspace, Submodule.norm_eq_iInf_iff_inner_eq_zero, Submodule.HasOrthogonalProjection.ofCompleteSpace, Submodule.instHasOrthogonalProjectionOfCompleteSpace, Submodule.starProjection, Submodule.starProjection_apply, Submodule.sub_starProjection_mem_orthogonal, Submodule.starProjection_minimal, Submodule.orthogonalProjectionOnto_norm_le, Submodule.starProjection_norm_le, Submodule.norm_sq_eq_add_norm_sq_starProjection, Submodule.isCompl_orthogonal, Submodule.exists_add_mem_mem_orthogonal, Submodule.orthogonal_orthogonal, Submodule.orthogonal_orthogonal_eq_closure, Submodule.orthogonal_eq_bot_iff]
   E1: auto
 families: []
@@ -87,11 +87,51 @@ If $v$ is nearest, the left side is at least $\|u - v\|^2$, so $2\langle u - v, 
 <?decl Submodule.orthogonalProjectionOnto?>
 :::
 
+**Definition (reflection).** Let $K$ be a complete subspace of $E$ with orthogonal projection $P_K$. The *reflection* in $K$ is $R_K = 2P_K - I$.
+
+The reflection keeps the component of $v$ in $K$ and changes the sign of the component in $K^\perp$: for $v = k + k'$ with $k \in K$ and $k' \in K^\perp$, $R_K v = k - k'$. The first properties follow from this form. $R_K$ is linear, and $\|R_K v\|^2 = \|k\|^2 + \|k'\|^2 = \|v\|^2$ by Pythagoras, so $R_K$ is an isometry. $R_K R_K v = v$, so $R_K$ is its own inverse. $R_K v = v$ if and only if $k' = 0$, that is $v \in K$, and $R_K = -I$ on $K^\perp$. For a hyperplane $K = u^\perp$ in a real space, $R_K v = v - 2\frac{\langle u, v \rangle}{\|u\|^2}u$.
+
+::: mathlib
+`Submodule.reflection` · `Mathlib.Analysis.InnerProductSpace.Projection.Reflection`
+
+`K.reflection : E ≃ₗᵢ[𝕜] E` under `[K.HasOrthogonalProjection]`, a linear isometric equivalence. The formula is `Submodule.reflection_apply : K.reflection p = 2 • K.starProjection p - p`. The properties are `Submodule.reflection_reflection` and `Submodule.reflection_mem_subspace_eq_self`. The hyperplane reflection that sends `v` to `w` for `‖v‖ = ‖w‖` is the lemma `Submodule.reflection_sub`.
+
+<?decl Submodule.reflection?>
+:::
+
+**Theorem (maximal orthonormal sets in finite dimension).** Let $E$ be finite dimensional and $v \subseteq E$ an orthonormal set. Then $v$ is maximal among orthonormal sets if and only if $v$ is a basis of $E$.
+
+*Proof.* The set $v$ is linearly independent by Chapter 6, Section 2, so it is finite. Let $K = \operatorname{span} v$, a finite dimensional and so complete subspace. Let $v$ be maximal. If $K \ne E$, then $K^\perp \ne \{0\}$ by the theorem on the orthogonal projection, and a unit vector $w \in K^\perp$ gives a larger orthonormal set $v \cup \{w\}$. So $K = E$, and $v$ is a basis. Conversely, let $v$ be a basis and $u \supseteq v$ orthonormal. A vector $w \in u \setminus v$ is orthogonal to each element of $v$, so $w \in K^\perp = E^\perp = \{0\}$, which contradicts $\|w\| = 1$. So $u = v$. $\square$
+
+::: mathlib
+`maximal_orthonormal_iff_basis_of_finiteDimensional` · `Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional`
+
+For `v : Set E` with `Orthonormal 𝕜 ((↑) : v → E)` and `[FiniteDimensional 𝕜 E]`: `(∀ u ⊇ v, Orthonormal 𝕜 ((↑) : u → E) → u = v) ↔ ∃ b : Module.Basis v 𝕜 E, ⇑b = (↑)`. The first step of the proof, without finite dimension, is `maximal_orthonormal_iff_orthogonalComplement_eq_bot`: maximal if and only if `(span 𝕜 v)ᗮ = ⊥`.
+
+<?decl maximal_orthonormal_iff_basis_of_finiteDimensional?>
+:::
+
+**Theorem (Cartan-Dieudonné).** Let $F$ be a real inner product space of finite dimension $n$. Each linear isometry $\varphi$ of $F$ onto $F$ is a product of at most $n$ reflections in hyperplanes. So these reflections generate the group of linear isometries of $F$.
+
+*Proof.* Let $V = \{x : \varphi x = x\}$, a subspace. The claim is that $\varphi$ is a product of at most $c = n - \dim V$ hyperplane reflections, by induction on $c$. If $c = 0$, then $\varphi = I$, the empty product. If $c > 0$, choose $v$ with $w = \varphi v \ne v$, and let $\rho$ be the reflection in $(v - w)^\perp$. Since $\|v\| = \|w\|$, the formula for a hyperplane gives $\rho w = v$. For $x \in V$, $\langle x, v \rangle = \langle \varphi x, \varphi v \rangle = \langle x, w \rangle$, so $x \perp v - w$ and $\rho x = x$. So $\psi = \rho\varphi$ fixes each point of $V$ and also $v \notin V$. Its fixed space contains $V + \mathbb{R}v$, so its $c$ is at most $c - 1$, and $\psi$ is a product of at most $c - 1$ reflections by induction. Then $\varphi = \rho\psi$, since $\rho\rho = I$, is a product of at most $c \le n$ reflections. $\square$
+
+::: mathlib
+`LinearIsometryEquiv.reflections_generate` · `Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional`
+
+`Subgroup.closure (Set.range fun v : F ↦ (ℝ ∙ v)ᗮ.reflection) = ⊤` for `[FiniteDimensional ℝ F]`. The count of at most $n$ factors is `LinearIsometryEquiv.reflections_generate_dim`, with a list `l` of vectors, `l.length ≤ finrank ℝ F`.
+
+<?decl LinearIsometryEquiv.reflections_generate?>
+:::
+
 ### Examples
 
 **Example (projection onto a line).** For a unit vector $e$, the projection onto $\mathbb{K}e$ is $Pv = \langle e, v \rangle e$, since $\langle e, v - \langle e, v \rangle e \rangle = 0$. For a finite orthonormal family $e_1, \dots, e_n$ spanning $K$, $Pv = \sum_k \langle e_k, v \rangle e_k$. In $\mathbb{R}^3$ with $e = (1, 1, 1)/\sqrt3$ and $v = (1, 2, 6)$, $Pv = 3(1, 1, 1)$ and $v - Pv = (-2, -1, 3)$, with sum of coordinates $0$.
 
 **Example (least squares).** Let $A$ be a real $m \times n$ matrix of rank $n$ and $b \in \mathbb{R}^m$. The nearest point of the column space $K$ to $b$ is $Ax$ with $b - Ax \perp K$, that is $A^{\mathsf T}(b - Ax) = 0$. So $x = (A^{\mathsf T}A)^{-1}A^{\mathsf T}b$, the solution of the normal equations.
+
+**Example (reflections in the plane).** In $\mathbb{R}^2$, the reflection in the line $K = \mathbb{R}(1, 0)$ is $R_K(a, b) = (a, -b)$. For the line $K = u^\perp$ with $u = (1, 1)$, the hyperplane formula gives $R_K(a, b) = (a, b) - (a + b)(1, 1) = (-b, -a)$. The composite $(a, b) \mapsto (b, -a)$ of the two is the rotation by a right angle, a product of two reflections as in the theorem of Cartan-Dieudonné.
+
+**Example (a maximal orthonormal set).** In $\mathbb{R}^3$ the set $\{e_1, e_2\}$ is orthonormal but not maximal, since $e_3 \perp e_1, e_2$. The set $\{e_1, e_2, e_3\}$ is maximal and a basis. In $\ell^2$ the set $\{e_n\}$ is maximal, but its span, the finitely supported sequences, is not all of $\ell^2$, so finite dimension is needed.
 
 **Counterexample (no nearest point in a Banach space).** In $c_0$ with the sup norm, let $f(x) = \sum_{n \ge 1} 2^{-n}x_n$ and $C = \{x : f(x) = 1\}$, a closed convex set. For $x \in C$, $1 = |f(x)| < \|x\|_\infty$, since $|x_n| < \|x\|_\infty$ for all large $n$. But $d(0, C) = 1$: the vector $(1, 1, \dots, 1, 0, \dots)$ with $N$ ones, divided by $1 - 2^{-N}$, is in $C$ with norm $1/(1 - 2^{-N})$. So $C$ has no point nearest to $0$.
 
@@ -116,6 +156,10 @@ Common errors:
 4. (B) Let $P$ be a bounded operator on a Hilbert space with $P^2 = P$ and $\|P\| \le 1$. Show that $P$ is the orthogonal projection onto its range.
 5. (B) Show that the nearest point map onto a closed convex set is Lipschitz with constant $1$.
 6. (C) Let $K_1 \subseteq K_2 \subseteq \dots$ be closed subspaces of a Hilbert space with $\bigcup_n K_n$ dense. Show that $P_{K_n}v \to v$ for each $v$.
+
+7. (A) Show that $R_{K^\perp} = -R_K$ and that $\det R_K = (-1)^{\dim K^\perp}$ in finite dimension.
+8. (B) Show that $-I$ on $\mathbb{R}^n$ is not a product of fewer than $n$ hyperplane reflections. Hint: a product of $m$ such reflections fixes a subspace of dimension at least $n - m$.
+9. (B) Show that the rotation of $\mathbb{R}^2$ by the angle $\theta$ is $R_{L_2}R_{L_1}$ for two lines $L_1, L_2$ at the angle $\theta / 2$.
 
 ### Notes and history
 
