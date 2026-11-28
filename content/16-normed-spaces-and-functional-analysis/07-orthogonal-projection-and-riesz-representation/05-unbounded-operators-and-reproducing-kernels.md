@@ -7,7 +7,7 @@ modules:
   - Mathlib.Analysis.InnerProductSpace.Reproducing.Operations
   - Mathlib.Analysis.InnerProductSpace.StandardSubspace
 explains:
-  E2: [LinearPMap.adjoint, LinearPMap.IsFormalAdjoint.le_adjoint, LinearPMap.adjoint_isClosed, RKHS, RKHS.kerFun, RKHS.kernel, RKHS.OfKernel, RKHS.mem_topologicalClosure_span_kerFun, "RKHS.Add'.kernel_sum_eq_sum_of_kernel", StandardSubspace.symplComp]
+  E2: [LinearPMap.IsFormalAdjoint.le_adjoint, LinearPMap.adjoint_isClosed, RKHS, RKHS.kerFun, RKHS.kernel, RKHS.OfKernel, RKHS.mem_topologicalClosure_span_kerFun, "RKHS.Add'.kernel_sum_eq_sum_of_kernel", StandardSubspace.symplComp]
   E1: auto
 families: []
 requires: [V07, V13, V16.C01, V16.C02, V16.C03, V16.C06]
@@ -31,7 +31,7 @@ A reproducing kernel Hilbert space, or RKHS, is a Hilbert space $H$ of functions
 
 ### The library around it
 
-The file `Mathlib.Analysis.InnerProductSpace.LinearPMap` works with the type `E →ₗ.[𝕜] F` of partial linear maps from the linear algebra library, with `E` and `F` inner product spaces. The predicate `LinearPMap.IsFormalAdjoint T S` says that $\langle T x, y \rangle = \langle x, S y \rangle$ for all $x$ in the domain of $T$ and $y$ in the domain of $S$. The definition `LinearPMap.adjoint T` needs `CompleteSpace E`. The lemma `LinearPMap.mem_adjoint_domain_iff` says that `y` is in the domain of the adjoint if and only if the map $x \mapsto \langle y, T x \rangle$ is continuous.
+The file `Mathlib.Analysis.InnerProductSpace.LinearPMap` works with the type `E →ₗ.[𝕜] F` of partial linear maps from the linear algebra library, with `E` and `F` inner product spaces. The predicate `LinearPMap.IsFormalAdjoint T S` says that $\langle T x, y \rangle = \langle x, S y \rangle$ for all $x$ in the domain of $T$ and $y$ in the domain of $S$. The definition `LinearPMap.adjoint T` needs `CompleteSpace E`. Section 2 of this chapter defines the adjoint in full and proves its first properties. The lemma `LinearPMap.mem_adjoint_domain_iff` says that `y` is in the domain of the adjoint if and only if the map $x \mapsto \langle y, T x \rangle$ is continuous.
 
 The main facts all assume that the domain of `T` is dense. Under this hypothesis, `LinearPMap.adjoint_isFormalAdjoint` says that the adjoint is a formal adjoint, and `LinearPMap.IsFormalAdjoint.le_adjoint` says that each formal adjoint `S` satisfies `S ≤ T.adjoint`. So the adjoint is the largest formal adjoint, in the order of extension on partial maps. The lemma `LinearPMap.adjoint_isClosed` says that the adjoint is closed, with `LinearPMap.IsClosed` from the topology library. If the domain is not dense, the definition still gives a value, but `LinearPMap.adjoint_apply_of_not_dense` says that this value is zero. This is a junk value, and a statement about it is not a statement about an adjoint in the usual sense.
 

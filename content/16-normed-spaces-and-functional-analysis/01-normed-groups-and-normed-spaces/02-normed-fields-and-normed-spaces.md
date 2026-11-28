@@ -9,7 +9,7 @@ modules:
   - Mathlib.Analysis.Normed.Lp.WithLp
   - Mathlib.Analysis.Normed.Lp.PiLp
 explains:
-  E3: [NormedField, NontriviallyNormedField, NormedSpace, norm_smul, PiLp]
+  E3: [NormedField, NontriviallyNormedField, NormedSpace, norm_smul, PiLp, NormSMulClass.toIsBoundedSMul, PiLp.normedSpace]
   E2: [norm_smul_le, NormedField.exists_one_lt_norm, NormedSpace.exists_lt_norm, NormedSpace.unbounded_univ, norm_smul_of_nonneg, closure_ball, WithLp, PiLp.norm_eq_sum, PiLp.norm_eq_of_L1, PiLp.norm_eq_of_L2, PiLp.norm_eq_ciSup]
   E1: auto
 families: []
@@ -87,6 +87,23 @@ The axiom is an inequality, and the equality follows. Let $c \neq 0$. Then $x = 
 <?decl norm_smul?>
 :::
 
+The class `IsBoundedSMul` of the metric library asks for two inequalities between distances, and the next theorem derives them from the equality $\|rx\| = \|r\|\,\|x\|$. The theorem holds over a seminormed ring, where the scalars need not be invertible.
+
+**Theorem (A multiplicative scalar norm gives a bounded action).** Let $R$ be a seminormed ring and $E$ a seminormed group that is a module over $R$, with $\|rx\| = \|r\|\,\|x\|$ for all $r \in R$ and $x \in E$. Then for all $r, s \in R$ and $x, y \in E$,
+$$d(rx, ry) \le \|r\|\, d(x, y), \qquad d(rx, sx) \le d(r, s)\,\|x\|.$$
+
+*Proof.* By the module axioms, $rx - ry = r(x - y)$ and $rx - sx = (r - s)x$. So $d(rx, ry) = \|r(x - y)\| = \|r\|\,\|x - y\| = \|r\|\,d(x, y)$, and $d(rx, sx) = \|(r - s)x\| = \|r - s\|\,\|x\| = d(r, s)\,\|x\|$. Here $\|r\| = d(r, 0)$ and $\|x\| = d(x, 0)$. Both inequalities hold with equality. $\square$
+
+The two inequalities give the continuity of $(r, x) \mapsto rx$, since $d(rx, sy) \le d(rx, ry) + d(ry, sy) \le \|r\|\,d(x, y) + d(r, s)\,\|y\|$. So each lemma on bounded actions applies to a normed space.
+
+::: mathlib
+`NormSMulClass.toIsBoundedSMul` · `Mathlib.Analysis.Normed.MulAction`
+
+An instance: `[SeminormedRing α] [SeminormedAddCommGroup β] [Module α β] [NormSMulClass α β] : IsBoundedSMul α β`. The class `IsBoundedSMul α β` has the fields `dist_smul_pair'` and `dist_pair_smul'`, the two inequalities of the theorem with `dist x 0` for the norm. The converse direction holds only in part: `IsBoundedSMul.of_norm_smul_le` builds the bounded action from `‖r • x‖ ≤ ‖r‖ * ‖x‖`, and over a normed field this inequality gives the equality, as after the definition of a normed space.
+
+<?decl NormSMulClass.toIsBoundedSMul?>
+:::
+
 **Theorem (Geometry of balls).** Let $E$ be a real or complex normed space and $r > 0$.
 
 1. The scalar multiplication $K \times E \to E$ is continuous.
@@ -154,6 +171,22 @@ So the three norms define the same open sets, the same convergent sequences and 
 <?decl WithLp?>
 :::
 
+**Theorem (The $p$-norm on a finite product is a normed space).** Let $K$ be a normed field, $\iota$ a finite set, $E_i$ normed spaces over $K$ for $i \in \iota$, and $1 \le p \le \infty$. Put $\|f\|_p = \bigl(\sum_i \|f_i\|^p\bigr)^{1/p}$ for $p < \infty$ and $\|f\|_\infty = \max_i \|f_i\|$ on $\prod_i E_i$. With this norm and the scalar multiplication $(cf)_i = cf_i$, the product is a normed space over $K$.
+
+*Proof.* The product is a vector space with the componentwise operations, and $\|\cdot\|_p$ is a seminorm on its additive group: the triangle inequality is the inequality of Minkowski for $p < \infty$, cited in the definition of the $p$-norms above, and a term by term bound for $p = \infty$. It remains to check the axiom $\|cf\|_p \le |c|\,\|f\|_p$. For $p < \infty$, the homogeneity of the norm of $E_i$ gives
+$$\|cf\|_p = \Bigl(\sum_i |c|^p \|f_i\|^p\Bigr)^{1/p} = \bigl(|c|^p\bigr)^{1/p}\Bigl(\sum_i \|f_i\|^p\Bigr)^{1/p} = |c|\,\|f\|_p.$$
+For $p = \infty$, $\|cf\|_\infty = \max_i |c|\,\|f_i\| = |c| \max_i \|f_i\|$, since multiplication by $|c| \ge 0$ keeps the order. $\square$
+
+The hypothesis $p \ge 1$ is needed only for the triangle inequality. The homogeneity holds for each $p > 0$.
+
+::: mathlib
+`PiLp.normedSpace` · `Mathlib.Analysis.Normed.Lp.PiLp`
+
+The instance `NormedSpace 𝕜 (PiLp p β)` for `[Fact (1 ≤ p)] [Fintype ι] [NormedField 𝕜]` and normed spaces `β i`. The seminorm comes from `PiLp.seminormedAddCommGroup`, and the bound on the scalar action from `PiLp.instIsBoundedSMul`, which holds over a seminormed ring. The type class argument `Fact (1 ≤ p)` lets Lean find the instance for a fixed `p` such as `2`.
+
+<?decl PiLp.normedSpace?>
+:::
+
 ### Examples
 
 **Example (Three norms of one vector).** Let $x = (3, -4, 12) \in \mathbb{R}^3$. Then $\|x\|_\infty = 12$, $\|x\|_2 = \sqrt{9 + 16 + 144} = 13$ and $\|x\|_1 = 19$. The chain of the theorem reads $12 \le 13 \le 19 \le 13\sqrt3 \approx 22.5 \le 36$.
@@ -163,6 +196,10 @@ So the three norms define the same open sets, the same convergent sequences and 
 **Example (The complex numbers as a real space).** The field $\mathbb{C}$ is a normed space over $\mathbb{C}$ and over $\mathbb{R}$, with the same norm $|z|$. As a real space it is $\mathbb{R}^2$ with $\|\cdot\|_2$, since $|a + bi| = \sqrt{a^2 + b^2}$. In Mathlib both instances exist on the type `ℂ`, so a lemma about real normed spaces applies to `ℂ` directly.
 
 **Counterexample (A field with the trivial norm).** Give $\mathbb{Q}$ the trivial norm and $E = \mathbb{Q}$ the norm $\|x\| = 1$ for $x \neq 0$. This is a normed space over the trivially normed field, since $\|cx\| = |c|\,\|x\|$ holds in all cases. The space is bounded: every vector has norm at most $1$. So part 4 of the theorem on balls needs a field with an element of norm $> 1$. The closure of the ball $B(0, 1) = \{0\}$ is $\{0\}$, not the closed ball $\mathbb{Q}$, so part 3 needs the real scalars of the segment.
+
+**Example (The integers acting on the reals).** The ring $\mathbb{Z}$ with $|n|$ is a seminormed ring, and $\mathbb{R}$ is a module over it with $\|nx\| = |n|\,|x|$. The theorem on bounded actions gives $d(nx, mx) = |n - m|\,|x|$, for example $d(3 \cdot \tfrac12, -1 \cdot \tfrac12) = 4 \cdot \tfrac12 = 2$. Here the scalars $n \neq \pm 1$ have no inverse in $\mathbb{Z}$, and the theorem still applies.
+
+**Example (A complex scalar in $\ell^1_2$).** In `PiLp 1 (fun _ : Fin 2 ↦ ℂ)` let $f = (1, i)$ and $c = 2 - i$. Then $\|f\|_1 = 2$ and $cf = (2 - i, 1 + 2i)$, so $\|cf\|_1 = \sqrt5 + \sqrt5 = 2\sqrt5 = |c|\,\|f\|_1$, as the theorem on the $p$-norm says.
 
 ### The library around it
 
@@ -184,6 +221,9 @@ Common errors of a learner:
 5. (B) Show that $(c, x) \mapsto cx$ is continuous for any normed space over any normed field, with the estimate of the proof.
 6. (B) Show that $\|x\|_p \to \|x\|_\infty$ as $p \to \infty$ for a fixed $x \in \mathbb{R}^n$. Hint: $m \le \|x\|_p \le n^{1/p} m$.
 7. (C) Let $E$ be a real normed space. Show that the closed unit ball $\bar B$ is convex, symmetric, and that each line through $0$ meets it in a bounded segment. Conversely, let $C \subseteq \mathbb{R}^n$ be closed, convex, symmetric, bounded, with $0$ in its interior. Show that $\|x\| = \inf\{t > 0 : x \in tC\}$ is a norm with closed unit ball $C$.
+
+8. (A) Let $E$ be a real normed space. Use the theorem on bounded actions to show that $d(tx, ty) = |t|\,d(x, y)$ and that $x \mapsto tx$ is Lipschitz with constant $|t|$.
+9. (B) Show that $\|cf\|_p = |c|\,\|f\|_p$ on $\prod_i E_i$ also for $0 < p < 1$, and show with $\mathbb{R}^2$ that the product is still not a normed space for such $p$.
 
 ### Notes and history
 

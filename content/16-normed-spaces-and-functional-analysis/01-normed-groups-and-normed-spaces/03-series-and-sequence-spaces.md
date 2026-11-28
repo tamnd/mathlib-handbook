@@ -6,8 +6,9 @@ modules:
   - Mathlib.Analysis.Normed.Group.Completeness
   - Mathlib.Analysis.Normed.Lp.lpSpace
   - Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn
+  - Mathlib.Analysis.Normed.Group.FunctionSeries
 explains:
-  E3: [Summable.of_norm, NormedAddCommGroup.completeSpace_of_summable_imp_tendsto, Memℓp, lp, lp.completeSpace]
+  E3: [Summable.of_norm, NormedAddCommGroup.completeSpace_of_summable_imp_tendsto, Memℓp, lp, lp.completeSpace, continuous_tsum]
   E2: [Summable.of_norm_bounded, norm_tsum_le_tsum_norm, NormedAddCommGroup.summable_imp_tendsto_iff_completeSpace, memℓp_infty_iff, memℓp_gen_iff, lp.norm_eq_tsum_rpow, lp.norm_eq_ciSup, lp.norm_apply_le_norm, lp.single]
   E1: auto
 families: []
@@ -123,6 +124,30 @@ The instance `CompleteSpace (lp E p)` under `[Fact (1 ≤ p)]` and `[∀ a, Comp
 <?decl lp.completeSpace?>
 :::
 
+The criterion of absolute convergence also applies to series of functions, with the supremum norm. This gives the test of Weierstrass.
+
+**Theorem (Test of Weierstrass).** Let $\beta$ be a topological space, $F$ a complete normed group, and $f_n : \beta \to F$ continuous functions for $n$ in an index set $A$. Let $u : A \to \mathbb{R}$ be summable with $\|f_n(x)\| \le u_n$ for all $n$ and $x$. Then the series $\sum_n f_n(x)$ converges for each $x$, and its sum $S(x) = \sum_n f_n(x)$ is a continuous function of $x$.
+
+*Proof.* For each $x$, the series $\sum_n \|f_n(x)\|$ is bounded term by term by the summable family $u$, so it converges, and the theorem on absolute convergence, in the form for an index set of the box after it, gives the sum $S(x)$. For a finite set $T \subseteq A$ put $S_T(x) = \sum_{n \in T} f_n(x)$. Then $S_T$ is continuous, as a finite sum of continuous functions.
+
+*Step 1: uniform convergence.* Let $\varepsilon > 0$. Since $u$ is summable, there is a finite set $T_0$ with $\sum_{n \notin T} u_n < \varepsilon$ for each finite $T \supseteq T_0$. For such $T$ and each $x$, the bound of the theorem on absolute convergence gives
+$$\|S(x) - S_T(x)\| = \Bigl\|\sum_{n \notin T} f_n(x)\Bigr\| \le \sum_{n \notin T} u_n < \varepsilon.$$
+The set $T_0$ does not depend on $x$.
+
+*Step 2: continuity.* Fix $x_0 \in \beta$ and $\varepsilon > 0$, and take $T$ as in Step 1 for $\varepsilon / 3$. Since $S_T$ is continuous, there is a neighbourhood $U$ of $x_0$ with $\|S_T(x) - S_T(x_0)\| < \varepsilon / 3$ for $x \in U$. For $x \in U$,
+$$\|S(x) - S(x_0)\| \le \|S(x) - S_T(x)\| + \|S_T(x) - S_T(x_0)\| + \|S_T(x_0) - S(x_0)\| < \varepsilon.$$
+So $S$ is continuous at $x_0$. $\square$
+
+The bound $u_n$ must be the same for all $x$. Step 1 uses it to choose one finite set $T_0$ for all points at once.
+
+::: mathlib
+`continuous_tsum` · `Mathlib.Analysis.Normed.Group.FunctionSeries`
+
+`continuous_tsum (hf : ∀ i, Continuous (f i)) (hu : Summable u) (hfu : ∀ n x, ‖f n x‖ ≤ u n) : Continuous fun x ↦ ∑' n, f n x`, with `[CompleteSpace F]`. Step 1 is `tendstoUniformly_tsum`, the uniform convergence of the finite partial sums along `Filter.atTop` on `Finset α`.
+
+<?decl continuous_tsum?>
+:::
+
 ### Examples
 
 **Example (A series in $\ell^1$).** Let $e_n \in \ell^1$ be the sequence with $1$ at place $n$ and $0$ elsewhere. The series $\sum_n 2^{-n} e_n$ converges absolutely, since $\|2^{-n} e_n\|_1 = 2^{-n}$. Its sum is the sequence $f = (1, \tfrac12, \tfrac14, \dots)$, with $\|f\|_1 = 2$. Here the bound of the theorem is an equality.
@@ -132,6 +157,8 @@ $$\|f_l - f_k\|_2^2 = \sum_{n = k+1}^{l} \frac{1}{n^2} \le \sum_{n > k} \frac{1}
 so $(f_k)$ is Cauchy, and its limit in $\ell^2$ is $f = (1/n)_{n \ge 1}$, with $\|f\|_2^2 = \pi^2/6$. The same sequence is not Cauchy in $\ell^1$: $\|f_l - f_k\|_1 = \sum_{n=k+1}^l 1/n$, which is unbounded in $l$, and $f \notin \ell^1$.
 
 **Example (Unconditional but not absolute convergence).** In $\ell^2$ the series $\sum_{n \ge 1} e_n / n$ converges to $f = (1/n)$ in any order of its terms, by the last computation applied to a rearrangement: the tail of any rearrangement has norm squared at most $\sum_{n > k} 1/n^2$ once it contains $e_1, \dots, e_k$. But $\sum \|e_n / n\|_2 = \sum 1/n = \infty$. In $\mathbb{R}^n$ this cannot happen.
+
+**Example (A continuous function from a series).** Let $f_n(x) = \cos(3^n x) / 2^n$ on $\mathbb{R}$, for $n \ge 0$. Each $f_n$ is continuous and $|f_n(x)| \le 2^{-n}$, with $\sum_n 2^{-n} = 2$. So the test of Weierstrass gives a continuous function $S(x) = \sum_n \cos(3^n x)/2^n$ with $|S(x)| \le 2$ and $S(0) = 2$. The series of derivatives $\sum_n -(3/2)^n \sin(3^n x)$ has no summable bound, and the test says nothing about it.
 
 **Counterexample (The finitely supported sequences).** Let $c_{00} \subseteq \ell^\infty$ be the subspace of sequences with finitely many nonzero terms, with the norm $\|\cdot\|_\infty$. The series $\sum_n 2^{-n} e_n$ converges absolutely in $c_{00}$, since $\|2^{-n} e_n\|_\infty = 2^{-n}$. Its partial sums $s_N = (1, \tfrac12, \dots, 2^{-(N-1)}, 0, \dots)$ converge in $\ell^\infty$ to $(2^{-n})_n$, which is not finitely supported. A limit in $c_{00}$ would also be a limit in $\ell^\infty$, so it would be this sequence, which is not in $c_{00}$. So the series does not converge in $c_{00}$, and by the criterion $c_{00}$ is not complete. Its closure in $\ell^\infty$ is the space $c_0$ of sequences that tend to $0$ (Exercise 5). In Mathlib, $c_{00}$ is `lp E 0`, whose elements have finite support.
 
@@ -157,6 +184,8 @@ Common errors of a learner:
 5. (B) Let $c_0 \subseteq \ell^\infty$ be the sequences with limit $0$. Show that $c_0$ is closed in $\ell^\infty$, so complete, and that $c_{00}$ is dense in $c_0$.
 6. (B) Show that the space of continuous functions $[0, 1] \to \mathbb{R}$ with the norm $\|f\|_1 = \int_0^1 |f|$ is not complete. Hint: functions that rise from $0$ to $1$ on $[\tfrac12, \tfrac12 + \tfrac1n]$.
 7. (C) Let $E$ be a normed space in which each series with $\|x_n\| \le 2^{-n}$ converges. Show that $E$ is complete.
+
+8. (B) Show that $\sum_{n \ge 1} x^n / n^2$ is continuous on $[-1, 1]$, and that the test of Weierstrass does not apply to $\sum_{n \ge 1} x^n$ on $(-1, 1)$, although this sum is continuous there.
 
 ### Notes and history
 

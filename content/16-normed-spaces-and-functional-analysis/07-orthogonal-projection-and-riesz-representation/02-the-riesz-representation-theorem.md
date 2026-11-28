@@ -5,8 +5,9 @@ modules:
   - Mathlib.Analysis.InnerProductSpace.Dual
   - Mathlib.Analysis.InnerProductSpace.LaxMilgram
   - Mathlib.Analysis.Normed.Operator.NormedSpace
+  - Mathlib.Analysis.InnerProductSpace.LinearPMap
 explains:
-  E3: [InnerProductSpace.toDualMap, InnerProductSpace.toDual, IsCoercive.continuousLinearEquivOfBilin]
+  E3: [InnerProductSpace.toDualMap, InnerProductSpace.toDual, IsCoercive.continuousLinearEquivOfBilin, LinearPMap.adjoint]
   E2: [InnerProductSpace.toDualMap_apply_apply, InnerProductSpace.toDual_apply_apply, InnerProductSpace.toDual_symm_apply, InnerProductSpace.continuousLinearMapOfBilin, InnerProductSpace.continuousLinearMapOfBilin_apply, IsCoercive, IsCoercive.bounded_below, IsCoercive.ker_eq_bot, IsCoercive.isClosed_range, IsCoercive.range_eq_top, IsCoercive.continuousLinearEquivOfBilin_apply, IsCoercive.unique_continuousLinearEquivOfBilin]
   E1: auto
 families: []
@@ -83,11 +84,30 @@ In Mathlib this is `InnerProductSpace.continuousLinearMapOfBilin B : E →L[𝕜
 <?decl IsCoercive.continuousLinearEquivOfBilin?>
 :::
 
+The Riesz representation also gives the adjoint of a map that is defined only on a subspace. Such maps are the differential operators of analysis, which are not bounded.
+
+**Definition (adjoint of a densely defined map).** Let $E$ be a Hilbert space, $F$ an inner product space, $D \subseteq E$ a dense subspace and $T : D \to F$ linear. The *domain of the adjoint* is the set $D^*$ of $y \in F$ for which $x \mapsto \langle y, Tx \rangle$ is bounded on $D$. For $y \in D^*$, the *adjoint* $T^*y \in E$ is the unique vector with
+$$\langle T^*y, x \rangle = \langle y, Tx \rangle \quad \text{for each } x \in D.$$
+
+The definition is correct, by these steps. For $y \in D^*$, the functional $x \mapsto \langle y, Tx \rangle$ is bounded on the dense subspace $D$, so it extends to a unique bounded functional on $E$, by uniform continuity. The theorem of Riesz represents this extension by a vector $z$, conjugate linear in the functional, so $\langle z, x \rangle = \langle y, Tx \rangle$. Two such vectors $z, z'$ have $z - z' \perp D$, so $z - z' \perp \overline{D} = E$ and $z = z'$. The first properties follow. $D^*$ is a subspace and $T^*$ is linear, by uniqueness. $T^*$ is a *formal adjoint*: $\langle T^*y, x \rangle = \langle y, Tx \rangle$ on $D \times D^*$. Each formal adjoint $S$ with domain $D_S$ has $D_S \subseteq D^*$ and $S = T^*$ on $D_S$, since $|\langle y, Tx \rangle| = |\langle Sy, x \rangle| \le \|Sy\|\,\|x\|$. The graph of $T^*$ is closed: if $y_n \to y$ and $T^*y_n \to z$, then $\langle z, x \rangle = \langle y, Tx \rangle$ for each $x \in D$, so $y \in D^*$ and $T^*y = z$.
+
+::: mathlib
+`LinearPMap.adjoint` · `Mathlib.Analysis.InnerProductSpace.LinearPMap`
+
+`T.adjoint : F →ₗ.[𝕜] E` for a partial linear map `T : E →ₗ.[𝕜] F` with `[CompleteSpace E]`. The domain is described by `LinearPMap.mem_adjoint_domain_iff`, and `LinearPMap.adjoint_apply_eq` is the uniqueness for `Dense (T.domain : Set E)`. The properties are `LinearPMap.adjoint_isFormalAdjoint`, `LinearPMap.IsFormalAdjoint.le_adjoint` and `LinearPMap.adjoint_isClosed`, all with the density hypothesis. Without it the definition returns $0$.
+
+<?decl LinearPMap.adjoint?>
+:::
+
 ### Examples
 
 **Example (Euclidean space).** On $\mathbb{R}^n$ each linear functional is $f(x) = \sum_k a_kx_k = \langle a, x \rangle$ with $a_k = f(e_k)$, and $\|f\| = \|a\|_2$ by Cauchy-Schwarz with equality at $x = a$. On $\mathbb{C}^n$, $f(x) = \sum_k a_kx_k = \langle \bar{a}, x \rangle$, and the conjugation shows up in the representing vector.
 
 **Example (the functional $\sum x_n/n$ on $\ell^2$).** On $\ell^2$, $f(x) = \sum_n x_n/n$ is bounded, and it is represented by $y = (1/n)_n \in \ell^2$. So $\|f\| = \|y\|_2 = (\sum_n 1/n^2)^{1/2} = \pi/\sqrt6$.
+
+**Example (the adjoint of a restricted bounded map).** Let $A : E \to F$ be a bounded operator between Hilbert spaces and $T$ its restriction to a dense subspace $D$. For each $y \in F$, $|\langle y, Tx \rangle| \le \|y\|\,\|A\|\,\|x\|$, so $D^* = F$, and $\langle A^*y, x \rangle = \langle y, Ax \rangle$ shows $T^* = A^*$, the bounded adjoint of Section 3. Restriction to a dense subspace does not change the adjoint.
+
+**Example (a diagonal operator on $\ell^2$).** Let $D$ be the finitely supported sequences in $\ell^2$ and $(Tx)_n = nx_n$. Then $\langle y, Tx \rangle = \sum_n n\bar y_nx_n$. This is bounded in $x \in D$ if and only if $(ny_n)_n \in \ell^2$, and then $(T^*y)_n = ny_n$. So $T^*$ is the same formula on the larger domain $\{y : \sum_n n^2|y_n|^2 < \infty\}$. It extends $T$, it is closed, and $T^* \ne T$, since $(1/n^2)_n$ is in $D^*$ and not in $D$.
 
 **Counterexample (no representing vector without completeness).** On $c_{00}$ with the $\ell^2$ inner product, the same $f(x) = \sum_n x_n/n$ is bounded. If $f(x) = \langle y, x \rangle$ with $y \in c_{00}$, then $y_n = f(\delta_n) = 1/n$ for each $n$, which is not finitely supported. So the Riesz map of $c_{00}$ is not onto, and `toDual` needs `CompleteSpace E`.
 
@@ -109,6 +129,9 @@ Common errors:
 4. (B) Let $E$ be a Hilbert space. Show that each $f \in E^*$ attains its norm on the closed unit ball.
 5. (B) Show that a Hilbert space is reflexive: the canonical map $E \to E^{**}$ of Chapter 5 is onto.
 6. (C) Let $B(u, w) = \int_0^1 (u'w' + uw)$ on the space $H$ of the completion of $C^1[0, 1]$ for the norm $B(u, u)^{1/2}$. Show that for each $g \in C[0, 1]$ there is a unique $u \in H$ with $B(u, w) = \int_0^1 gw$ for each $w$.
+
+7. (A) Let $S$ and $T$ be densely defined, with $T$ an extension of $S$. Show that $S^*$ is an extension of $T^*$.
+8. (B) In the diagonal example, show directly that the graph of $T^*$ is closed in $\ell^2 \times \ell^2$, and that the closure of the graph of $T$ is the graph of $T^*$.
 
 ### Notes and history
 

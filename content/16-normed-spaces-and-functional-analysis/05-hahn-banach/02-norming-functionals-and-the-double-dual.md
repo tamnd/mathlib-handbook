@@ -7,7 +7,7 @@ modules:
   - Mathlib.Analysis.LocallyConvex.SeparatingDual
   - Mathlib.Analysis.Normed.Module.WeakDual
 explains:
-  E3: [exists_dual_vector, NormedSpace.inclusionInDoubleDualLi, NormedSpace.norm_le_dual_bound]
+  E3: [exists_dual_vector, NormedSpace.inclusionInDoubleDualLi, NormedSpace.norm_le_dual_bound, WeakDual.isCompact_polar]
   E2: [exists_dual_vector', exists_dual_vector'', NormedSpace.double_dual_bound, NormedSpace.inclusionInDoubleDual, SeparatingDual, instSeparatingDual, SeparatingDual.exists_separating_of_ne, WeakDual.isCompact_closedBall]
   E1: auto
 families: []
@@ -112,11 +112,39 @@ and for $t = 0$ both sides of $|f| \le \|\cdot\|$ hold trivially. So $\|f\| \le 
 
 The same argument, without the double dual, shows that a subset of $E^*$ that is bounded at each point of a Banach space $E$ is bounded in norm. Mathlib states this second form as `WeakDual.isBounded_iff_isVonNBounded` for the weak-* topology on the dual of a complete space.
 
+The last theorem of this section is the theorem of Banach-Alaoglu. The *polar* of a set $s \subseteq E$ is $s^\circ = \{f \in E^* : |f(x)| \le 1 \text{ for all } x \in s\}$. The *weak-* topology* on $E^*$ is the coarsest topology for which each evaluation $f \mapsto f(x)$ is continuous.
+
+**Theorem (Banach-Alaoglu).** Let $\mathbb{K}$ be a nontrivially normed field in which closed balls are compact, such as $\mathbb{R}$ or $\mathbb{C}$. Let $E$ be a normed space over $\mathbb{K}$ and $s$ a neighbourhood of $0$ in $E$. Then $s^\circ$ is compact for the weak-* topology.
+
+*Proof.* The proof has three steps.
+
+*Step 1: $s^\circ$ is bounded in norm.* Choose $\delta > 0$ with $\|x\| < \delta \Rightarrow x \in s$, and $c \in \mathbb{K}$ with $|c| > 1$. Let $f \in s^\circ$ and $x \ne 0$. Some power $d = c^n$ with $n \in \mathbb{Z}$ has $\delta / |c| \le \|dx\| < \delta$, since the numbers $|c|^n \|x\|$ form a geometric sequence with ratio $|c|$ in both directions. Then $dx \in s$, so $|f(dx)| \le 1$, and
+$$|f(x)| \le |d|^{-1} = \frac{\|x\|}{\|dx\|} \le \frac{|c|}{\delta}\,\|x\|.$$
+So $\|f\| \le R$ with $R = |c| / \delta$, for each $f \in s^\circ$.
+
+*Step 2: an embedding into a compact product.* Let $\Phi : E^* \to \mathbb{K}^E$ be $\Phi(f) = (f(x))_{x \in E}$, with the product topology on $\mathbb{K}^E$. The map $\Phi$ is injective, and by the definition of the two topologies the weak-* topology is the topology that $\Phi$ induces. So $\Phi$ is a homeomorphism of $E^*$ onto its image. By Step 1, $\Phi(s^\circ)$ lies in $K = \prod_{x \in E} \{a \in \mathbb{K} : |a| \le R\|x\|\}$. Each factor is a closed ball of $\mathbb{K}$, so it is compact, and $K$ is compact by the theorem of Tychonoff (Volume 13, Chapter 5, Section 2).
+
+*Step 3: the image is closed.* Let $C$ be the set of $g \in K$ with $g(x + y) = g(x) + g(y)$ and $g(ax) = a\,g(x)$ for all $x, y \in E$ and $a \in \mathbb{K}$, and with $|g(x)| \le 1$ for all $x \in s$. Each of these conditions involves at most three coordinates, and each coordinate map is continuous, so each condition defines a closed set. So $C$ is closed in $K$, and it is compact. An element $g \in C$ is linear with $|g(x)| \le R\|x\|$, so $g = \Phi(f)$ for a bounded functional $f$, and $f \in s^\circ$. Conversely $\Phi(s^\circ) \subseteq C$ by Step 1. So $\Phi(s^\circ) = C$ is compact, and $s^\circ$ is weak-* compact, since $\Phi$ is a homeomorphism onto its image. $\square$
+
+For $s$ the closed unit ball of $E$, the polar $s^\circ$ is the closed unit ball of $E^*$. So the closed unit ball of $E^*$ is weak-* compact. It is compact in norm only if $E$ is finite dimensional, by the theorem of Riesz in Chapter 3, Section 2.
+
+::: mathlib
+`WeakDual.isCompact_polar` · `Mathlib.Analysis.Normed.Module.WeakDual`
+
+`WeakDual.isCompact_polar 𝕜 (hs : s ∈ 𝓝 0) : IsCompact (WeakDual.polar 𝕜 s)` under `[ProperSpace 𝕜]`. Step 1 is the lemma `rescale_to_shell`. Step 3 uses `WeakDual.isClosed_polar`, and Steps 2 and 3 together are `WeakDual.isCompact_of_bounded_of_closed`, whose proof goes through `isCompact_univ_pi`.
+
+<?decl WeakDual.isCompact_polar?>
+:::
+
 ### Examples
 
 **Example (norming functionals in $\ell^1$).** Let $x \in \ell^1$ and define $g(y) = \sum_n \overline{\operatorname{sgn}(x_n)}\, y_n$, where $\operatorname{sgn}(z) = z/|z|$ for $z \ne 0$ and $\operatorname{sgn}(0) = 0$. Then $|g(y)| \le \|y\|_1$, so $\|g\| \le 1$, and $g(x) = \sum_n |x_n| = \|x\|_1$. Here the norming functional is given by an element of $\ell^\infty$, and no extension theorem is needed. If some $x_n = 0$, the coefficient at $n$ can be any number of modulus at most $1$, so the norming functional is not unique.
 
 **Example (non-unique norming functional).** In $\mathbb{R}^2$ with $\|(a, b)\|_\infty = \max(|a|, |b|)$ let $x = (1, 1)$. Each $g_t(a, b) = ta + (1 - t)b$ with $t \in [0, 1]$ has $\|g_t\| = |t| + |1 - t| = 1$ and $g_t(x) = 1 = \|x\|_\infty$. The norming functional is unique at a point exactly when the unit ball has one supporting line there, and $x$ is a corner of the square.
+
+**Example (a weak-* limit in the dual of $c_0$).** Let $c_0$ be the space of sequences with limit $0$, with the norm $\|\cdot\|_\infty$, and let $f_n(x) = x_n$. Each $f_n$ lies in the closed unit ball of $c_0^*$, with $\|f_n\| = 1$. For each $x \in c_0$, $f_n(x) = x_n \to 0$, so $f_n \to 0$ in the weak-* topology. But $\|f_n - f_m\| \ge |f_n(e_n) - f_m(e_n)| = 1$ for $n \ne m$, so no subsequence converges in norm. The ball is weak-* compact and not norm compact.
+
+**Example (a polar in the plane).** In $\mathbb{R}^2$ with $\|\cdot\|_\infty$, let $s$ be the closed square $\{x : \|x\|_\infty \le 2\}$. A functional $f(a, b) = ua + vb$ has $\sup_{x \in s} |f(x)| = 2(|u| + |v|)$. So $s^\circ = \{(u, v) : |u| + |v| \le \tfrac12\}$, a compact square turned through half a right angle.
 
 **Example (the double dual of a finite dimensional space).** Let $E$ be a finite dimensional normed space. Then $\dim E^* = \dim E$, since each linear functional on $E$ is bounded by Chapter 3, and so $\dim E^{**} = \dim E$. The map $J$ is injective because it is an isometry, so it is onto, and $E$ is reflexive. The norm on $E^{**}$ that $J$ carries back to $E$ is the norm of $E$, by the theorem on the canonical map.
 
@@ -149,6 +177,9 @@ Common errors with these statements:
 6. (B) Show that a finite dimensional subspace $F$ of a normed space $E$ has a closed complement. Hint: extend the coordinate functionals of a basis of $F$.
 7. (B) Show that a sequence $(x_n)$ with $f(x_n) \to 0$ for each $f \in E^*$ is bounded.
 8. (C) Show that $E^*$ separable implies $E$ separable. Hint: pick $x_n$ with $\|x_n\| = 1$ and $|f_n(x_n)| \ge \|f_n\|/2$ for a dense sequence $(f_n)$, and use the corollary on the closure of a subspace.
+
+9. (A) Let $r > 0$ and let $s$ be the closed ball of radius $r$ about $0$ in $E$. Show that $s^\circ$ is the closed ball of radius $1/r$ about $0$ in $E^*$.
+10. (B) Show that the polar of any set $s \subseteq E$ is convex and weak-* closed, and that $s \subseteq t$ implies $t^\circ \subseteq s^\circ$.
 
 ### Notes and history
 

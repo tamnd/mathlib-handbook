@@ -14,7 +14,7 @@ modules:
   - Mathlib.Analysis.Normed.Group.CocompactMap
   - Mathlib.Analysis.Normed.Group.RadialFunction
 explains:
-  E2: [AddMonoidHomClass.isometry_iff_norm, AntilipschitzWith.add_lipschitzWith, add_ball_zero, isBounded_iff_forall_norm_le, comap_norm_atTop, continuous_tsum, tendsto_tsum_of_dominated_convergence, Function.isRadial_def]
+  E2: [AddMonoidHomClass.isometry_iff_norm, AntilipschitzWith.add_lipschitzWith, add_ball_zero, isBounded_iff_forall_norm_le, comap_norm_atTop, tendsto_tsum_of_dominated_convergence, Function.isRadial_def]
   E1: auto
 families: []
 requires: [V07, V13, V15]
@@ -91,7 +91,7 @@ The module `Mathlib.Analysis.Normed.Group.Lemmas` holds `eventually_norm_sub_lt`
 
 For a set $s$ and a function $f$, the indicator $\mathbf{1}_s f$ is $f$ on $s$ and $0$ outside. The module `Mathlib.Analysis.Normed.Group.Indicator` states that $\|\mathbf{1}_s f(a)\| = \mathbf{1}_s \|f\|(a)$, by `norm_indicator_eq_indicator_norm`, and that $\|\mathbf{1}_s f(a)\| \le \|f(a)\|$, by `norm_indicator_le_norm_self`. The forms for the nonnegative norm and the extended norm are `nnNorm_indicator_eq_indicator_nnNorm` and `eNorm_indicator_eq_indicator_eNorm`.
 
-The module `Mathlib.Analysis.Normed.Group.FunctionSeries` is the Weierstrass test. Let $f_n : \beta \to F$ with $F$ complete and $\|f_n(x)\| \le u_n$ with $\sum u_n < \infty$. Then the series $\sum f_n$ converges uniformly, by `tendstoUniformly_tsum`, and its sum is continuous when each $f_n$ is continuous, by `continuous_tsum`. *Proof of continuity.* The partial sums are continuous and converge uniformly, and a uniform limit of continuous functions is continuous. $\square$ The forms `tendstoUniformlyOn_tsum` and `continuousOn_tsum` work on a set, and `tendstoUniformlyOn_tsum_nat` uses the partial sums over `Finset.range N`.
+The module `Mathlib.Analysis.Normed.Group.FunctionSeries` is the Weierstrass test. Let $f_n : \beta \to F$ with $F$ complete and $\|f_n(x)\| \le u_n$ with $\sum u_n < \infty$. Then the series $\sum f_n$ converges uniformly, by `tendstoUniformly_tsum`, and its sum is continuous when each $f_n$ is continuous, by `continuous_tsum`. Section 3 of this chapter proves it in full. The forms `tendstoUniformlyOn_tsum` and `continuousOn_tsum` work on a set, and `tendstoUniformlyOn_tsum_nat` uses the partial sums over `Finset.range N`.
 
 The module `Mathlib.Analysis.Normed.Group.Tannery` has one theorem, the theorem of Tannery, `tendsto_tsum_of_dominated_convergence`. Let $f_n(k) \to g(k)$ for each $k$, and let $\|f_n(k)\| \le b_k$ for all large $n$ with $\sum_k b_k < \infty$. Then $\sum_k f_n(k) \to \sum_k g(k)$. *Proof sketch.* Fix $\varepsilon > 0$ and choose a finite set $T$ with $\sum_{k \notin T} b_k < \varepsilon$. On $T$ the sum converges term by term. Outside $T$ both tails have norm at most $\varepsilon$, since $\|g(k)\| \le b_k$ in the limit. $\square$ It is the dominated convergence theorem for the counting measure, with a direct proof.
 
