@@ -28,8 +28,11 @@ modules:
   - Mathlib.Topology.Sheaves.SheafOfFunctions
 explains:
   E3: [TopCat.Presheaf, TopCat.Presheaf.IsSheaf, TopCat.Sheaf, TopCat.Presheaf.IsSheafEqualizerProducts, TopCat.Presheaf.isSheaf_iff_isSheafEqualizerProducts, TopCat.Presheaf.isSheaf_iff_isSheafPairwiseIntersections, TopCat.Presheaf.isSheaf_iff_isSheafOpensLeCover, TopCat.Presheaf.IsSheafUniqueGluing, TopCat.Presheaf.isSheaf_iff_isSheafUniqueGluing, TopCat.Sheaf.existsUnique_gluing, TopCat.Presheaf.toTypes_isSheaf, TopCat.LocalPredicate, TopCat.subsheafToTypes, TopCat.sheafToTop, TopCat.Presheaf.pushforward, TopCat.Presheaf.pullback, TopCat.Sheaf.pushforward, TopCat.Sheaf.pullbackPushforwardAdjunction, TopCat.Presheaf.isSheaf_iff_isSheaf_comp, TopCat.isSheaf_of_isLimit]
-  E2: [TopCat.presheafToTypes, TopCat.presheafToTop, TopCat.PrelocalPredicate, TopCat.continuousLocal, TopCat.Sheaf.forget, TopCat.Presheaf.IsSheafPairwiseIntersections, TopCat.Presheaf.IsSheafOpensLeCover, TopCat.Presheaf.IsCompatible, TopCat.Presheaf.IsGluing, TopCat.Presheaf.SheafConditionEqualizerProducts.res, TopCat.Presheaf.SheafConditionEqualizerProducts.leftRes, TopCat.Presheaf.SheafConditionEqualizerProducts.rightRes, TopCat.Presheaf.SheafConditionEqualizerProducts.piOpens, TopCat.Presheaf.SheafConditionEqualizerProducts.piInters, TopCat.presheafToTopCommRing, TopCat.Sheaf.objSupIsoProdEqLocus, Opens.mayerVietorisSquare, Alexandrov.principalsKanExtension, Alexandrov.isSheaf_principalsKanExtension, TopCat.KPresheaf, TopCat.KPresheaf.IsKSheaf, TopCat.KSheaf, TopCat.Presheaf.isSheaf_on_punit_iff_isTerminal, TopCat.Presheaf.isSheaf_iff_isTerminal_of_indiscrete, TopCat.Sheaf.exact_iff_stalkFunctor_map_exact, TopCat.Sheaf.sections_exact_of_left_exact, TopologicalSpace.Opens.sheafOfModulesEquivOver, TopologicalSpace.Opens.overEquivalence, TopCat.Presheaf.isSheaf_of_isOpenEmbedding, TopCat.Sheaf.isIso_iff_isIso_basis, TopCat.limit_isSheaf, TopCat.Presheaf.pullbackPushforwardAdjunction, TopCat.Presheaf.isSheaf_unit]
+  E2: [TopCat.presheafToTypes, TopCat.presheafToTop, TopCat.PrelocalPredicate, TopCat.continuousLocal, TopCat.Sheaf.forget, TopCat.Presheaf.IsSheafPairwiseIntersections, TopCat.Presheaf.IsSheafOpensLeCover, TopCat.Presheaf.SheafCondition.OpensLeCover, TopCat.Sheaf.pullback, TopCat.Presheaf.IsCompatible, TopCat.Presheaf.IsGluing, TopCat.Presheaf.SheafConditionEqualizerProducts.res, TopCat.Presheaf.SheafConditionEqualizerProducts.leftRes, TopCat.Presheaf.SheafConditionEqualizerProducts.rightRes, TopCat.Presheaf.SheafConditionEqualizerProducts.piOpens, TopCat.Presheaf.SheafConditionEqualizerProducts.piInters, TopCat.presheafToTopCommRing, TopCat.Sheaf.objSupIsoProdEqLocus, Opens.mayerVietorisSquare, Alexandrov.principalsKanExtension, Alexandrov.isSheaf_principalsKanExtension, TopCat.KPresheaf, TopCat.KPresheaf.IsKSheaf, TopCat.KSheaf, TopCat.Presheaf.isSheaf_on_punit_iff_isTerminal, TopCat.Presheaf.isSheaf_iff_isTerminal_of_indiscrete, TopCat.Sheaf.exact_iff_stalkFunctor_map_exact, TopCat.Sheaf.sections_exact_of_left_exact, TopologicalSpace.Opens.sheafOfModulesEquivOver, TopologicalSpace.Opens.overEquivalence, TopCat.Presheaf.isSheaf_of_isOpenEmbedding, TopCat.Sheaf.isIso_iff_isIso_basis, TopCat.limit_isSheaf, TopCat.Presheaf.pullbackPushforwardAdjunction, TopCat.Presheaf.isSheaf_unit]
   E1: auto
+lower:
+  TopCat.Presheaf.SheafCondition.OpensLeCover: "an index category for a form of the sheaf condition, given in the Definition (Opens below a cover)"
+  TopCat.Sheaf.pullback: "the sheafification of the presheaf pullback, given in the Definition (Pushforward and pullback)"
 families: []
 requires: [V13.C01, V24.C04, V24.C05, V25.C06]
 reads_with: []
@@ -64,6 +67,8 @@ For a general category $C$ the elements of $F(U)$ are not available, and the def
 $$F(U) \xrightarrow{\ e\ } \prod_i F(U_i) \underset{q}{\overset{p}{\rightrightarrows}} \prod_{i,j} F(U_i \cap U_j),$$
 where $e$ has components $\rho_{U U_i}$, the component $(i, j)$ of $p$ is $\rho_{U_i, U_i \cap U_j} \circ \mathrm{pr}_i$, and that of $q$ is $\rho_{U_j, U_i \cap U_j} \circ \mathrm{pr}_j$. The presheaf satisfies the *equalizer condition* when, for each family, $e$ is an equalizer of $p$ and $q$.
 
+**Definition (Opens below a cover).** For a family $(U_i)$ of opens with union $U$, let $L$ be the full subcategory of $\mathcal{O}(X)$ of the opens $V$ with $V \subseteq U_i$ for some $i$. The presheaf $F$ satisfies the *cover condition* when, for each family, $F(U)$ with the restrictions is a limit of $F$ on $L^{\mathrm{op}}$.
+
 **Definition (Sheaf, official form).** The opens of $X$ carry a Grothendieck topology: a sieve $S$ on $U$ covers $U$ when each point of $U$ lies in some $V \in S$. A presheaf $F$ with values in $C$ is a *sheaf* when, for each object $A$ of $C$, the presheaf of sets $U \mapsto \mathrm{Hom}_C(A, F(U))$ is a sheaf for this topology. A morphism of sheaves is a morphism of the underlying presheaves.
 
 **Definition (Prelocal and local predicate).** Let $T$ assign a type $T_x$ to each point $x \in X$. A *prelocal predicate* $P$ is a property of functions $f : \prod_{x \in U} T_x$ for each open $U$, stable under restriction. It is *local* when it also satisfies: if each $x \in U$ has an open $V \ni x$, $V \subseteq U$, with $P(f|_V)$, then $P(f)$.
@@ -85,6 +90,10 @@ For sheaves the pullback is the sheafification of this presheaf.
 (a) $\Rightarrow$ (c). For a set $A$, the presheaf $\mathrm{Hom}(A, F(-)) = F(-)^A$ is a product of copies of $F$, and a product of sheaves of sets is a sheaf, since a family glues in each coordinate. So it suffices to treat a one point set $A$, where $\mathrm{Hom}(A, F(-)) = F$. Let $S$ be a covering sieve on $U$ and $(t_V)_{V \in S}$ a family with $t_V|_W = t_W$ for $W \subseteq V$ in $S$. Since $S$ covers, $\bigcup_{V \in S} V = U$. A sieve is closed under shrinking, so $V \cap V' \in S$ and $t_V|_{V \cap V'} = t_{V \cap V'} = t_{V'}|_{V \cap V'}$: the family is compatible in the sense of (a). By (a) it has one gluing $t$. A second $t'$ with $t'|_V = t_V$ for all $V \in S$ is also a gluing, so $t' = t$.
 
 (c) $\Rightarrow$ (a). Let $(s_i)$ be compatible with union $U$. Let $S$ be the sieve of opens $W$ contained in some $U_i$; it covers $U$. For $W \subseteq U_i$ put $t_W = s_i|_W$. This does not depend on $i$: if also $W \subseteq U_j$, then $W \subseteq U_i \cap U_j$ and compatibility gives $s_i|_W = s_j|_W$. The family $(t_W)$ is compatible on $S$, so (c) gives exactly one $t$ with $t|_W = t_W$ for all $W \in S$. In particular $t|_{U_i} = s_i$. A second gluing $t'$ satisfies $t'|_W = (t'|_{U_i})|_W = s_i|_W = t_W$, so $t' = t$. $\square$
+
+**Proposition (The cover condition).** A presheaf $F$ with values in $C$ is a sheaf if and only if it satisfies the cover condition.
+
+*Proof idea.* For a family $(U_i)$ with union $U$, the category $L$ is the sieve on $U$ generated by the $U_i$. Each covering sieve on $U$ is the sieve generated by the family of its members, whose union is $U$. A cone from $A$ over $F$ on $L^{\mathrm{op}}$ is a compatible family of $\mathrm{Hom}_C(A, F(-))$ on this sieve. So for each $A$ the limit condition is the official sheaf condition for the sieve. $\square$
 
 **Theorem (Change of target).** Let $G : C \to D$ be a functor that reflects isomorphisms and preserves limits, and let $C$ have all limits. Then a presheaf $F$ with values in $C$ is a sheaf if and only if $G \circ F$ is a sheaf.
 
@@ -144,7 +153,7 @@ For sheaves, compose this adjunction with the adjunction between sheafification 
 ::: mathlib
 `TopCat.Presheaf.isSheaf_iff_isSheafEqualizerProducts` · `Mathlib.Topology.Sheaves.SheafCondition.EqualizerProducts`
 
-With products in `C`, the sheaf condition is equivalent to `IsSheafEqualizerProducts`: for each family `U : ι → Opens X`, the fork built from `res`, `leftRes` and `rightRes` between `piOpens` and `piInters` is a limit.
+With products in `C`, the sheaf condition is equivalent to `IsSheafEqualizerProducts`: for each family `U : ι → Opens X`, the fork built from `res`, `leftRes` and `rightRes` between `piOpens` and `piInters` is a limit. The cover condition is `IsSheafOpensLeCover`, with index category `SheafCondition.OpensLeCover U`, and `isSheaf_iff_isSheafOpensLeCover` is the proposition above.
 
 <?decl TopCat.Presheaf.isSheaf_iff_isSheafEqualizerProducts?>
 :::
@@ -168,7 +177,7 @@ A `TopCat.LocalPredicate T` gives the subsheaf `subsheafToTypes P` of `presheafT
 ::: mathlib
 `TopCat.Sheaf.pullbackPushforwardAdjunction` · `Mathlib.Topology.Sheaves.Functors`
 
-For `f : X ⟶ Y` this is `pullback A f ⊣ pushforward A f` on sheaves. The presheaf version `TopCat.Presheaf.pullbackPushforwardAdjunction` uses `TopCat.Presheaf.pullback`, the left Kan extension `CategoryTheory.Functor.lan` along `(Opens.map f).op`.
+For `f : X ⟶ Y` this is `pullback A f ⊣ pushforward A f` on sheaves. The functor `TopCat.Sheaf.pullback` is the presheaf pullback followed by sheafification, by `TopCat.Sheaf.pullbackIso`. The presheaf version `TopCat.Presheaf.pullbackPushforwardAdjunction` uses `TopCat.Presheaf.pullback`, the left Kan extension `CategoryTheory.Functor.lan` along `(Opens.map f).op`.
 
 <?decl TopCat.Sheaf.pullbackPushforwardAdjunction?>
 :::

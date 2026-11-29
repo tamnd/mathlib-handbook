@@ -16,8 +16,22 @@ modules:
   - Mathlib.AlgebraicGeometry.QuasiAffine
 explains:
   E3: [AlgebraicGeometry.IsReduced, AlgebraicGeometry.IsIntegral, AlgebraicGeometry.isIntegral_iff_irreducibleSpace_and_isReduced, AlgebraicGeometry.Scheme.functionField, AlgebraicGeometry.IsLocallyNoetherian, AlgebraicGeometry.IsNoetherian, AlgebraicGeometry.isNoetherianRing_of_away, AlgebraicGeometry.IsLocallyArtinian, AlgebraicGeometry.IsArtinianScheme, AlgebraicGeometry.Scheme.IsQuasiAffine, AlgebraicGeometry.pointEquivClosedPoint, AlgebraicGeometry.geometrically, AlgebraicGeometry.Scheme.Hom.normalization]
-  E2: [AlgebraicGeometry.isReduced_of_isReduced_stalk, AlgebraicGeometry.affine_isReduced_iff, AlgebraicGeometry.basicOpen_eq_bot_iff, AlgebraicGeometry.affine_isIntegral_iff, AlgebraicGeometry.map_injective_of_isIntegral, AlgebraicGeometry.isField_stalk_of_closure_mem_irreducibleComponents, AlgebraicGeometry.genericPoint_eq_bot_of_affine, AlgebraicGeometry.functionField_isFractionRing_of_affine, AlgebraicGeometry.Scheme.germToFunctionField_injective, AlgebraicGeometry.isLocallyNoetherian_iff_of_affine_openCover, AlgebraicGeometry.isNoetherian_iff_of_finite_affine_openCover, AlgebraicGeometry.IsNoetherian.noetherianSpace, AlgebraicGeometry.finite_irreducibleComponents_of_isNoetherian, AlgebraicGeometry.IsLocallyArtinian.iff_isLocallyNoetherian_and_discreteTopology, AlgebraicGeometry.IsArtinianScheme.iff_isNoetherian_and_discreteTopology, AlgebraicGeometry.Scheme.IsQuasiAffine.of_isImmersion, AlgebraicGeometry.residueFieldIsoBase, AlgebraicGeometry.pointOfClosedPoint, AlgebraicGeometry.GeometricallyReduced, AlgebraicGeometry.GeometricallyIrreducible, AlgebraicGeometry.GeometricallyConnected, AlgebraicGeometry.GeometricallyIntegral, AlgebraicGeometry.GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible, AlgebraicGeometry.Scheme.Hom.toNormalization, AlgebraicGeometry.Scheme.Hom.fromNormalization, AlgebraicGeometry.Scheme.Hom.normalizationDesc, AlgebraicGeometry.Scheme.Hom.normalizationObjIso]
+  E2: [AlgebraicGeometry.IsLocallyNoetherian.quasiSeparatedSpace, AlgebraicGeometry.isReduced_of_isReduced_stalk, AlgebraicGeometry.affine_isReduced_iff, AlgebraicGeometry.basicOpen_eq_bot_iff, AlgebraicGeometry.affine_isIntegral_iff, AlgebraicGeometry.map_injective_of_isIntegral, AlgebraicGeometry.isField_stalk_of_closure_mem_irreducibleComponents, AlgebraicGeometry.genericPoint_eq_bot_of_affine, AlgebraicGeometry.functionField_isFractionRing_of_affine, AlgebraicGeometry.Scheme.germToFunctionField_injective, AlgebraicGeometry.isLocallyNoetherian_iff_of_affine_openCover, AlgebraicGeometry.isNoetherian_iff_of_finite_affine_openCover, AlgebraicGeometry.IsNoetherian.noetherianSpace, AlgebraicGeometry.finite_irreducibleComponents_of_isNoetherian, AlgebraicGeometry.IsLocallyArtinian.iff_isLocallyNoetherian_and_discreteTopology, AlgebraicGeometry.IsArtinianScheme.iff_isNoetherian_and_discreteTopology, AlgebraicGeometry.IsArtinianScheme.finite, AlgebraicGeometry.Scheme.isArtinianScheme_Spec, AlgebraicGeometry.Scheme.IsQuasiAffine.of_isImmersion, AlgebraicGeometry.residueFieldIsoBase, AlgebraicGeometry.pointOfClosedPoint, AlgebraicGeometry.GeometricallyReduced, AlgebraicGeometry.GeometricallyIrreducible, AlgebraicGeometry.GeometricallyConnected, AlgebraicGeometry.GeometricallyIntegral, AlgebraicGeometry.GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible, AlgebraicGeometry.Scheme.Hom.toNormalization, AlgebraicGeometry.Scheme.Hom.fromNormalization, AlgebraicGeometry.Scheme.Hom.normalizationDesc, AlgebraicGeometry.Scheme.Hom.normalizationObjIso]
   E1: auto
+lower:
+  AlgebraicGeometry.IsLocallyArtinian.iff_isLocallyNoetherian_and_discreteTopology: "a short consequence of the ring fact that Artinian is Noetherian of dimension 0"
+  AlgebraicGeometry.IsArtinianScheme.iff_isNoetherian_and_discreteTopology: "the local criterion plus quasi-compactness"
+  AlgebraicGeometry.IsArtinianScheme.finite: "a compact discrete space is finite"
+  AlgebraicGeometry.Scheme.isArtinianScheme_Spec: "the affine case of the criterion, through the global sections of Spec R"
+  AlgebraicGeometry.isLocallyNoetherian_iff_of_affine_openCover: "a part of the Noetherian theorem"
+  AlgebraicGeometry.isNoetherian_iff_of_finite_affine_openCover: "a part of the Noetherian theorem"
+  AlgebraicGeometry.IsNoetherian.noetherianSpace: "a part of the Noetherian theorem"
+  AlgebraicGeometry.IsLocallyNoetherian.quasiSeparatedSpace: "a short topological consequence"
+  AlgebraicGeometry.Scheme.IsQuasiAffine.of_isImmersion: "a stability lemma"
+  AlgebraicGeometry.GeometricallyReduced: "the instance of AlgebraicGeometry.geometrically for the property reduced, and Section 4 of this chapter gives its criteria on fibers"
+  AlgebraicGeometry.GeometricallyIrreducible: "the instance of AlgebraicGeometry.geometrically for the property irreducible, and Section 4 of this chapter gives its criteria on fibers"
+  AlgebraicGeometry.GeometricallyConnected: "the instance of AlgebraicGeometry.geometrically for the property connected, and Section 4 of this chapter gives its criteria on fibers"
+  AlgebraicGeometry.GeometricallyIntegral: "the instance of AlgebraicGeometry.geometrically for the property integral, and Section 4 of this chapter gives its criteria on fibers"
 families: []
 requires: [V09.C02, V09.C03, V09.C04, V09.C06, V10.C01, V11.C04, V28.C03]
 reads_with: []
@@ -92,7 +106,17 @@ Conversely, let $X$ be irreducible and reduced, and let $U$ be a nonempty open. 
 
 *Proof.* Let $V \cong \operatorname{Spec} A$ be an affine open. Each point of $V \cap U_i$ has a neighbourhood that is a basic open both in $V$ and in $U_i$. So $V$ is covered by basic opens $D(g)$, $g \in A$, with $A_g \cong \Gamma(X, D(g))$ a localization of the Noetherian ring $\Gamma(X, U_i)$, hence Noetherian. The space $V$ is quasi-compact, so finitely many $g_1, \dots, g_n$ suffice, and they generate the unit ideal of $A$. The lemma shows that $A$ is Noetherian. If the cover is finite, $X$ is quasi-compact. The spectrum of a Noetherian ring is a Noetherian space, since closed sets correspond to radical ideals. A finite union of Noetherian subspaces is Noetherian, and a Noetherian space has finitely many irreducible components. $\square$
 
-**Remark (Artinian schemes).** A scheme is locally Artinian if and only if it is locally Noetherian with discrete topology, so an Artinian scheme is finite. This follows from the ring fact that Artinian means Noetherian of Krull dimension $0$.
+**Proposition.** A locally Noetherian scheme is quasi-separated.
+
+*Proof.* For affine opens $U, V$, the space $U$ is Noetherian, so its open subset $U \cap V$ is quasi-compact. $\square$
+
+**Proposition (Artinian schemes).** A scheme is locally Artinian if and only if it is locally Noetherian with discrete topology. A scheme is Artinian if and only if it is Noetherian with discrete topology, and then it is finite. For a ring $R$, $\operatorname{Spec} R$ is Artinian if and only if $R$ is Artinian.
+
+*Proof.* A ring is Artinian if and only if it is Noetherian of Krull dimension $0$. Then it has finitely many primes, all maximal, so its spectrum is finite with closed points, hence discrete. This gives the first direction, by affine opens. Conversely, an affine open $U$ of a discrete space has dimension $0$, so $\Gamma(X, U)$ is Noetherian of Krull dimension $0$. The second claim adds quasi-compactness, and a compact discrete space is finite. For the last claim, $\operatorname{Spec} R$ is quasi-compact with global sections $R$. $\square$
+
+**Proposition (Subschemes of quasi-affine schemes).** Let $Y$ be quasi-affine and $f : X \to Y$ an immersion with $X$ quasi-compact. Then $X$ is quasi-affine.
+
+*Proof.* By naturality, $X \to \operatorname{Spec} \Gamma(X, X) \to \operatorname{Spec} \Gamma(Y, Y)$ equals the immersion $X \to Y \to \operatorname{Spec} \Gamma(Y, Y)$. If $h \circ g$ is an immersion, so is $g$, the graph of $g$ followed by a base change of $h \circ g$. $\square$
 
 **Theorem (Closed points and rational points).** Let $k$ be algebraically closed and $f : X \to \operatorname{Spec} k$ locally of finite type. For each closed point $x$, the residue field $\kappa(x)$ is isomorphic to $k$ over $k$. Sending a section of $f$ to its image point is a bijection from the sections of $f$ to the closed points of $X$.
 
@@ -147,7 +171,7 @@ An abbreviation for `X.presheaf.stalk (genericPoint X)` when `[IrreducibleSpace 
 ::: mathlib
 `AlgebraicGeometry.IsLocallyNoetherian` · `Mathlib.AlgebraicGeometry.Noetherian`
 
-`IsNoetherian X` extends it with `CompactSpace X`. The ring lemma is `isNoetherianRing_of_away`, after Hartshorne II.3.2, and the cover criteria are `isLocallyNoetherian_iff_of_affine_openCover` and `isNoetherian_iff_of_finite_affine_openCover`. The topology comes from the instance `IsNoetherian.noetherianSpace` and `finite_irreducibleComponents_of_isNoetherian`.
+`IsNoetherian X` extends it with `CompactSpace X`. The ring lemma is `isNoetherianRing_of_away`, after Hartshorne II.3.2, and the cover criteria are `isLocallyNoetherian_iff_of_affine_openCover` and `isNoetherian_iff_of_finite_affine_openCover`. The topology comes from the instance `IsNoetherian.noetherianSpace` and `finite_irreducibleComponents_of_isNoetherian`. `IsLocallyNoetherian.quasiSeparatedSpace` gives `QuasiSeparatedSpace X`.
 
 <?decl AlgebraicGeometry.IsLocallyNoetherian?>
 :::
@@ -155,7 +179,7 @@ An abbreviation for `X.presheaf.stalk (genericPoint X)` when `[IrreducibleSpace 
 ::: mathlib
 `AlgebraicGeometry.IsArtinianScheme` · `Mathlib.AlgebraicGeometry.Artinian`
 
-The remark is `IsLocallyArtinian.iff_isLocallyNoetherian_and_discreteTopology` and `IsArtinianScheme.iff_isNoetherian_and_discreteTopology`.
+The proposition is `IsLocallyArtinian.iff_isLocallyNoetherian_and_discreteTopology`, `IsArtinianScheme.iff_isNoetherian_and_discreteTopology`, the instance `IsArtinianScheme.finite` and `Scheme.isArtinianScheme_Spec`. The ring fact is `isArtinianRing_iff_krullDimLE_zero`.
 
 <?decl AlgebraicGeometry.IsArtinianScheme?>
 :::

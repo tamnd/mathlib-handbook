@@ -15,8 +15,19 @@ modules:
   - Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
 explains:
   E3: [AlgebraicGeometry.LocallyOfFiniteType, AlgebraicGeometry.LocallyOfFinitePresentation, AlgebraicGeometry.IsFinite, AlgebraicGeometry.IsIntegralHom, AlgebraicGeometry.Flat, AlgebraicGeometry.LocallyQuasiFinite, AlgebraicGeometry.IsFinite.iff_isIntegralHom_and_locallyOfFiniteType, AlgebraicGeometry.Flat.iff_flat_stalkMap, AlgebraicGeometry.flat_and_surjective_SpecMap_iff, AlgebraicGeometry.Flat.isIso_of_surjective_of_mono, AlgebraicGeometry.Scheme.Hom.finrank]
-  E2: [AlgebraicGeometry.IsFinite.SpecMap_iff, AlgebraicGeometry.IsClosedImmersion.iff_isFinite_and_mono, AlgebraicGeometry.isFinite_iff_locallyOfFiniteType_of_jacobsonSpace, AlgebraicGeometry.isClosed_singleton_iff_locallyOfFiniteType, AlgebraicGeometry.IsIntegralHom.iff_universallyClosed_and_isAffineHom, AlgebraicGeometry.Flat.isQuotientMap_of_surjective, AlgebraicGeometry.Flat.epi_of_flat_of_surjective, AlgebraicGeometry.IsOpenImmersion.of_flat_of_mono, AlgebraicGeometry.Scheme.Hom.finrank_SpecMap_eq_finrank, AlgebraicGeometry.Scheme.Hom.finrank_of_isPullback, AlgebraicGeometry.Scheme.Hom.one_le_finrank_iff_surjective, AlgebraicGeometry.Scheme.Hom.isLocallyConstant_finrank, AlgebraicGeometry.Scheme.Hom.isIso_iff_finrank_eq, AlgebraicGeometry.locallyQuasiFinite_iff_finite_preimage_singleton, AlgebraicGeometry.locallyQuasiFinite_iff_isFinite_fiber, AlgebraicGeometry.Scheme.Hom.QuasiFiniteAt, AlgebraicGeometry.HasRingHomProperty.descendsAlong_flat, AlgebraicGeometry.HasRingHomProperty.descendsAlong, AlgebraicGeometry.Scheme.Hom.isConstructible_image]
+  E2: [AlgebraicGeometry.IsFinite.SpecMap_iff, AlgebraicGeometry.IsClosedImmersion.iff_isFinite_and_mono, AlgebraicGeometry.isFinite_iff_locallyOfFiniteType_of_jacobsonSpace, AlgebraicGeometry.isClosed_singleton_iff_locallyOfFiniteType, AlgebraicGeometry.IsIntegralHom.iff_universallyClosed_and_isAffineHom, AlgebraicGeometry.Flat.isQuotientMap_of_surjective, AlgebraicGeometry.Flat.epi_of_flat_of_surjective, AlgebraicGeometry.IsOpenImmersion.of_flat_of_mono, AlgebraicGeometry.Scheme.Hom.finrank_SpecMap_eq_finrank, AlgebraicGeometry.Scheme.Hom.finrank_of_isPullback, AlgebraicGeometry.Scheme.Hom.one_le_finrank_iff_surjective, AlgebraicGeometry.Scheme.Hom.isLocallyConstant_finrank, AlgebraicGeometry.Scheme.Hom.isIso_iff_finrank_eq, AlgebraicGeometry.locallyQuasiFinite_iff_finite_preimage_singleton, AlgebraicGeometry.locallyQuasiFinite_iff_isFinite_fiber, AlgebraicGeometry.Scheme.Hom.QuasiFiniteAt, AlgebraicGeometry.HasRingHomProperty.descendsAlong_flat, AlgebraicGeometry.HasRingHomProperty.descendsAlong, AlgebraicGeometry.Scheme.Hom.isConstructible_image, AlgebraicGeometry.Scheme.Hom.isDiscrete_preimage_singleton, AlgebraicGeometry.Scheme.Hom.finite_preimage_singleton, AlgebraicGeometry.Scheme.Hom.finite_preimage, AlgebraicGeometry.locallyQuasiFinite_iff_isDiscrete_preimage_singleton]
   E1: auto
+lower:
+  AlgebraicGeometry.HasRingHomProperty.descendsAlong: "the general step behind HasRingHomProperty.descendsAlong_flat"
+  AlgebraicGeometry.Scheme.Hom.isIso_iff_finrank_eq: "a part of the rank proposition on Scheme.Hom.finrank"
+  AlgebraicGeometry.Scheme.Hom.isLocallyConstant_finrank: "a part of the rank proposition on Scheme.Hom.finrank"
+  AlgebraicGeometry.Scheme.Hom.one_le_finrank_iff_surjective: "a part of the rank proposition on Scheme.Hom.finrank"
+  AlgebraicGeometry.Scheme.Hom.isDiscrete_preimage_singleton: "the API of LocallyQuasiFinite on fibers"
+  AlgebraicGeometry.Scheme.Hom.finite_preimage_singleton: "the API of LocallyQuasiFinite on fibers"
+  AlgebraicGeometry.Scheme.Hom.finite_preimage: "Scheme.Hom.finite_preimage_singleton for a finite set"
+  AlgebraicGeometry.locallyQuasiFinite_iff_isDiscrete_preimage_singleton: "a fiber criterion for LocallyQuasiFinite"
+  AlgebraicGeometry.locallyQuasiFinite_iff_finite_preimage_singleton: "a fiber criterion for LocallyQuasiFinite"
+  AlgebraicGeometry.locallyQuasiFinite_iff_isFinite_fiber: "a fiber criterion for LocallyQuasiFinite"
 families: []
 requires: [V09.C03, V09.C04, V10.C01, V10.C08, V28.C03, V28.C04]
 reads_with: []
@@ -63,6 +74,14 @@ Over a Noetherian $Y$ the two notions agree, since every ideal of a polynomial r
 
 So a finite morphism is locally quasi-finite. The converse fails, as the main example below shows.
 
+**Proposition (Fibers of a locally quasi-finite morphism).** Let $f : X \to Y$ be locally quasi-finite and $y \in Y$. Then the fiber $f^{-1}(y)$ is a discrete subspace of $X$. If $f$ is also quasi-compact, then $f^{-1}(y)$ is finite, and $f^{-1}(S)$ is finite for every finite set $S \subseteq Y$.
+
+*Proof.* The set $f^{-1}(y)$ is homeomorphic to the fiber $X_y$ (Chapter 3), and $X_y \to \operatorname{Spec} \kappa(y)$ is locally quasi-finite. An affine open $\operatorname{Spec} C$ of $X_y$ has $C$ finite-dimensional over $\kappa(y)$, so $C$ is Artinian and $\operatorname{Spec} C$ is finite and discrete. So $X_y$ is discrete. If $f$ is quasi-compact, then $X_y$ is quasi-compact as a base change, and a quasi-compact discrete space is finite. The set $f^{-1}(S)$ is the union of the finitely many fibers over the points of $S$. $\square$
+
+**Theorem (Fiber criteria).** Let $f : X \to Y$ be a morphism. (a) If $f$ is locally of finite type, then $f$ is locally quasi-finite if and only if every fiber $f^{-1}(y)$ is discrete. (b) If $f$ is locally of finite type and quasi-compact, then $f$ is locally quasi-finite if and only if every fiber $f^{-1}(y)$ is finite. (c) If $f$ is quasi-compact, then $f$ is locally quasi-finite if and only if every fiber morphism $X_y \to \operatorname{Spec} \kappa(y)$ is finite.
+
+*Proof idea.* The proposition gives the forward directions of (a) and (b). For (c), $X_y$ is a finite union of spectra of finite-dimensional algebras, so it is the spectrum of one such algebra. The converses are local, so they reduce to $\operatorname{Spec} B \to \operatorname{Spec} A$. In (c), the fiber over $\mathfrak{p}$ is $\operatorname{Spec}(B \otimes_A \kappa(\mathfrak{p}))$, and its finiteness is the definition of quasi-finiteness at $\mathfrak{p}$. In (a) and (b), each fiber ring is of finite type over $\kappa(\mathfrak{p})$, so its spectrum is quasi-compact, and a discrete fiber is finite. An algebra of finite type over a field with finitely many primes is finite-dimensional, by Zariski's lemma, a standard result of commutative algebra.
+
 **Theorem (Flatness on stalks).** A morphism $f$ is flat if and only if every stalk map $\mathcal{O}_{Y, f(x)} \to \mathcal{O}_{X, x}$ is flat.
 
 *Proof.* Both sides are local on the target and the source, so let $f$ come from $\varphi : A \to B$. Let $\mathfrak{q} \subseteq B$ be prime and $\mathfrak{p} = \varphi^{-1}(\mathfrak{q})$. Suppose $\varphi$ is flat. Then $B_{\mathfrak{p}} = B \otimes_A A_{\mathfrak{p}}$ is flat over $A_{\mathfrak{p}}$, since flatness is stable under base change. The ring $B_{\mathfrak{q}}$ is a localization of $B_{\mathfrak{p}}$, and a localization is flat, so $B_{\mathfrak{q}}$ is flat over $A_{\mathfrak{p}}$. Conversely, suppose every $A_{\mathfrak{p}} \to B_{\mathfrak{q}}$ is flat. Let $N \to N'$ be an injective map of $A$-modules and $K$ the kernel of $N \otimes_A B \to N' \otimes_A B$. For every prime $\mathfrak{q}$ of $B$, localization at $\mathfrak{q}$ is exact and $(N \otimes_A B)_{\mathfrak{q}} = N_{\mathfrak{p}} \otimes_{A_{\mathfrak{p}}} B_{\mathfrak{q}}$. So $K_{\mathfrak{q}}$ is the kernel of $N_{\mathfrak{p}} \otimes B_{\mathfrak{q}} \to N'_{\mathfrak{p}} \otimes B_{\mathfrak{q}}$, which is $0$ because $N_{\mathfrak{p}} \to N'_{\mathfrak{p}}$ is injective and $B_{\mathfrak{q}}$ is flat. A $B$-module with all localizations at primes equal to $0$ is $0$, so $K = 0$. $\square$
@@ -75,7 +94,13 @@ So a finite morphism is locally quasi-finite. The converse fails, as the main ex
 
 *Proof.* Let $K = \ker \psi$ and $C = \operatorname{coker} \psi$. The sequence $0 \to K \to M \to N \to C \to 0$ is exact. Tensor with $A'$; flatness keeps it exact, so $K \otimes_A A'$ and $C \otimes_A A'$ are the kernel and cokernel of $\psi \otimes_A A'$. Both are $0$. Faithful flatness gives $K = 0$ and $C = 0$. $\square$
 
-The index turns such lemmas into scheme statements. If a property $Q$ of ring maps codescends along faithfully flat maps, then the corresponding $P$ descends along morphisms that are surjective, flat and quasi-compact. With the lemma for $Q$ = bijective, this gives descent of isomorphisms.
+A property $Q$ of ring maps *codescends along* $Q'$ when, for $A \to A'$ with $Q'$ and any $A \to B$, the property $Q$ of $A' \to B \otimes_A A'$ implies $Q$ of $A \to B$. A property $P$ of morphisms *descends along* $P'$ when, for $g : Y' \to Y$ with $P'$ and any $f : X \to Y$, the property $P$ of the base change $X \times_Y Y' \to Y'$ implies $P(f)$.
+
+**Theorem (Descent from rings).** Let $P$ have the ring homomorphism property $Q$ and be stable under base change. Let $P'$ be stable under base change and composition, and let it hold for every surjective local isomorphism. Suppose that $P'(\operatorname{Spec} \varphi)$ implies $Q'(\varphi)$ for ring maps $\varphi$, and that $Q$ codescends along $Q'$. Then $P$ descends along the quasi-compact morphisms with $P'$.
+
+*Proof idea.* The index reduces to an affine base $\operatorname{Spec} A$. A finite affine cover of $Y'$ gives a surjective local isomorphism $\operatorname{Spec} A' \to Y'$, so $Y'$ can be replaced by $\operatorname{Spec} A'$. Cover the source of $f$ by affines $\operatorname{Spec} B$. The base change of $\operatorname{Spec} B \to \operatorname{Spec} A$ is $\operatorname{Spec}(B \otimes_A A') \to \operatorname{Spec} A'$, and codescent of $Q$ along $A \to A'$ gives $Q(A \to B)$.
+
+Section 5 treats the variant for properties of the form $\operatorname{affineAnd}(Q)$. With $P'$ flat and surjective, $Q'$ faithfully flat and the lemma for $Q$ = bijective, the theorem gives descent of isomorphisms.
 
 **Theorem (Flat monomorphisms).** Let $f : X \to Y$ be flat, quasi-compact, surjective and a monomorphism. Then $f$ is an isomorphism.
 
@@ -140,7 +165,7 @@ The instance arguments are `[Flat f] [QuasiCompact f] [Surjective f] [Mono f]`. 
 ::: mathlib
 `AlgebraicGeometry.HasRingHomProperty.descendsAlong_flat` · `Mathlib.AlgebraicGeometry.Morphisms.FlatDescent`
 
-If `Q` codescends along `RingHom.FaithfullyFlat`, then `P` satisfies `MorphismProperty.DescendsAlong` for `@Surjective ⊓ @Flat ⊓ @QuasiCompact`. The general form `HasRingHomProperty.descendsAlong` is in `Morphisms.Descent`. The files `Morphisms.FlatDescent` and `Morphisms.LocalFlatDescent` hold instances: isomorphisms, universally closed, universally open and universally injective morphisms descend, and so do morphisms locally of finite type, locally of finite presentation, smooth and étale morphisms.
+If `Q` codescends along `RingHom.FaithfullyFlat`, then `P` satisfies `MorphismProperty.DescendsAlong` for `@Surjective ⊓ @Flat ⊓ @QuasiCompact`. The general form `HasRingHomProperty.descendsAlong` is in `Morphisms.Descent`, with `RingHom.CodescendsAlong`. The files `Morphisms.FlatDescent` and `Morphisms.LocalFlatDescent` hold instances: isomorphisms, universally closed, universally open and universally injective morphisms descend, and so do morphisms locally of finite type, locally of finite presentation, smooth and étale morphisms.
 
 <?decl AlgebraicGeometry.HasRingHomProperty.descendsAlong_flat?>
 :::
@@ -156,7 +181,7 @@ If `Q` codescends along `RingHom.FaithfullyFlat`, then `P` satisfies `MorphismPr
 ::: mathlib
 `AlgebraicGeometry.LocallyQuasiFinite` · `Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite`
 
-The field is `quasiFinite_appLE`, with `RingHom.QuasiFinite`. For `f` locally of finite type, `locallyQuasiFinite_iff_finite_preimage_singleton` and its relatives say that the fibers are finite or discrete; with `f` quasi-compact, `locallyQuasiFinite_iff_isFinite_fiber` asks the fiber morphisms to be finite. `Scheme.Hom.QuasiFiniteAt` is the pointwise notion, and Section 3 uses its open locus.
+The field is `quasiFinite_appLE`, with `RingHom.QuasiFinite`. The proposition is `Scheme.Hom.isDiscrete_preimage_singleton`, `Scheme.Hom.finite_preimage_singleton` and `Scheme.Hom.finite_preimage`, with `IsDiscrete` and `Set.Finite`. The three fiber criteria are `locallyQuasiFinite_iff_isDiscrete_preimage_singleton`, `locallyQuasiFinite_iff_finite_preimage_singleton` and `locallyQuasiFinite_iff_isFinite_fiber`; the last one uses `Scheme.Hom.fiberToSpecResidueField`. `Scheme.Hom.QuasiFiniteAt` is the pointwise notion, and Section 3 uses its open locus.
 
 <?decl AlgebraicGeometry.LocallyQuasiFinite?>
 :::

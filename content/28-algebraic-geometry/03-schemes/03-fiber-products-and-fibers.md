@@ -14,8 +14,11 @@ modules:
   - Mathlib.AlgebraicGeometry.SpreadingOut
 explains:
   E3: [AlgebraicGeometry.pullbackSpecIso, AlgebraicGeometry.Scheme.Pullback.hasPullback_of_cover, AlgebraicGeometry.Scheme.Pullback.carrierEquiv, AlgebraicGeometry.Scheme.Hom.fiber, AlgebraicGeometry.Scheme.Hom.fiberHomeo, AlgebraicGeometry.specZIsTerminal, AlgebraicGeometry.Scheme.Over, AlgebraicGeometry.Scheme.nonempty_of_isLimit, AlgebraicGeometry.spread_out_of_isGermInjective]
-  E2: [AlgebraicGeometry.Scheme.Pullback.gluing, AlgebraicGeometry.Scheme.Pullback.gluedLift, AlgebraicGeometry.Scheme.Pullback.gluedIsLimit, AlgebraicGeometry.Scheme.Pullback.affine_affine_hasPullback, AlgebraicGeometry.Scheme.Pullback.openCoverOfLeft, AlgebraicGeometry.Scheme.Pullback.openCoverOfBase, AlgebraicGeometry.Scheme.Pullback.Triplet, AlgebraicGeometry.Scheme.Pullback.Triplet.tensor, AlgebraicGeometry.Scheme.Pullback.range_fst, AlgebraicGeometry.Scheme.isEmpty_pullback_iff, AlgebraicGeometry.Scheme.Hom.fiberι, AlgebraicGeometry.Scheme.Hom.fiberToSpecResidueField, AlgebraicGeometry.Scheme.Hom.range_fiberι, AlgebraicGeometry.Spec.fiberToSpecResidueFieldIso, AlgebraicGeometry.emptyIsInitial, AlgebraicGeometry.isInitial_iff_isEmpty, AlgebraicGeometry.coprodSpec, AlgebraicGeometry.sigmaOpenCover, AlgebraicGeometry.Scheme.Hom.IsOver, AlgebraicGeometry.Scheme.CanonicallyOver, AlgebraicGeometry.Scheme.compactSpace_of_isLimit, AlgebraicGeometry.exists_appTop_π_eq_of_isLimit, AlgebraicGeometry.Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation, AlgebraicGeometry.Scheme.IsGermInjectiveAt, AlgebraicGeometry.Scheme.IsGermInjective, AlgebraicGeometry.spread_out_unique_of_isGermInjective, AlgebraicGeometry.isRegularEpi_of_flat_of_surjective_of_isAffine, AlgebraicGeometry.Scheme.Cover.hasColimit_of_locallyDirected]
+  E2: [AlgebraicGeometry.Scheme.Pullback.gluing, AlgebraicGeometry.Scheme.Pullback.gluedLift, AlgebraicGeometry.Scheme.Pullback.gluedIsLimit, AlgebraicGeometry.Scheme.Pullback.affine_affine_hasPullback, AlgebraicGeometry.Scheme.Pullback.openCoverOfLeft, AlgebraicGeometry.Scheme.Pullback.openCoverOfBase, AlgebraicGeometry.Scheme.Pullback.Triplet, AlgebraicGeometry.Scheme.Pullback.Triplet.tensor, AlgebraicGeometry.Scheme.Pullback.range_fst, AlgebraicGeometry.Scheme.isEmpty_pullback_iff, AlgebraicGeometry.Scheme.Hom.fiberι, AlgebraicGeometry.Scheme.Hom.fiberToSpecResidueField, AlgebraicGeometry.Scheme.Hom.range_fiberι, AlgebraicGeometry.Spec.fiberToSpecResidueFieldIso, AlgebraicGeometry.emptyIsInitial, AlgebraicGeometry.isInitial_iff_isEmpty, AlgebraicGeometry.coprodSpec, AlgebraicGeometry.sigmaOpenCover, AlgebraicGeometry.Scheme.Hom.IsOver, AlgebraicGeometry.Scheme.CanonicallyOver, AlgebraicGeometry.Scheme.compactSpace_of_isLimit, AlgebraicGeometry.exists_appTop_π_eq_of_isLimit, AlgebraicGeometry.Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation, AlgebraicGeometry.Scheme.IsGermInjectiveAt, AlgebraicGeometry.Scheme.IsGermInjective, AlgebraicGeometry.isRegularEpi_of_flat_of_surjective_of_isAffine, AlgebraicGeometry.Scheme.Cover.hasColimit_of_locallyDirected]
   E1: auto
+lower:
+  AlgebraicGeometry.isRegularEpi_of_flat_of_surjective_of_isAffine: "the affine case of descent of morphisms; the general fpqc case is in the module Sites.Fpqc"
+  AlgebraicGeometry.Scheme.Hom.IsOver: "the condition of a morphism of S-schemes, from the definition"
 families: []
 requires: [V08.C02, V09.C02, V13.C01, V24.C03, V24.C04, V24.C05, V28.C02]
 reads_with: []
@@ -89,6 +92,10 @@ So the product $X \times Y$ in the category of schemes is $X \times_{\operatorna
 **Remark (Limits with affine transition maps).** Let $(X_i)$ be a cofiltered diagram of schemes in which each transition map is affine. Mathlib follows EGA IV, Section 8, and the Stacks project. If each $X_i$ is nonempty and quasi-compact, then the limit is nonempty and quasi-compact. If in addition each $X_i$ is quasi-separated, each global section of the limit comes from some $X_i$, and a morphism from the limit to a scheme $X$ that is locally of finite presentation over a base $S$ factors through some $X_j$.
 
 **Remark (Spreading out).** Let $X$ and $Y$ be $S$-schemes, $x \in X$ and $y \in Y$ over the same point of $S$, and $\varphi : \mathcal{O}_{Y,y} \to \mathcal{O}_{X,x}$ a local map over $\mathcal{O}_{S,s}$. When $Y$ is locally of finite type over $S$ and the germ map $\mathcal{O}_X(U) \to \mathcal{O}_{X,x}$ is injective for some affine $U \ni x$, the morphism $\operatorname{Spec}\varphi$ extends to an $S$-morphism from an open neighbourhood of $x$ to $Y$. The germ condition holds for integral schemes and for locally Noetherian schemes.
+
+**Proposition (Flat surjective morphisms of affine schemes).** Let $\pi : X \to Y$ be a flat surjective morphism of affine schemes. Then $\pi$ is a regular epimorphism of schemes: each morphism $f : X \to S$ whose two pullbacks to $X \times_Y X$ agree is $u \circ \pi$ for exactly one $u : Y \to S$.
+
+*Proof idea.* The ring map $\mathcal{O}(Y) \to \mathcal{O}(X)$ is faithfully flat, so $\pi$ is an epimorphism, and descent for faithfully flat ring maps gives $u$ when $S$ is affine. For general $S$, the map of spaces descends, since $\pi$ is a quotient map. Then cover $Y$ by affine opens that map into affine opens of $S$, descend on each of them, and glue.
 
 ### Examples
 
@@ -174,7 +181,7 @@ For a cofiltered `D : I ⥤ Scheme` with `IsAffineHom (D.map f)`, nonempty and c
 ::: mathlib
 `AlgebraicGeometry.spread_out_of_isGermInjective` · `Mathlib.AlgebraicGeometry.SpreadingOut`
 
-The existence of the spread out morphism, under `LocallyOfFiniteType sY` and `X.IsGermInjectiveAt x`. The class `Scheme.IsGermInjective` asks it at all points, and it has instances for `IsIntegral` and for `IsLocallyNoetherian`. Uniqueness is `spread_out_unique_of_isGermInjective`. In a related file, `isRegularEpi_of_flat_of_surjective_of_isAffine` says that a flat surjective morphism of affine schemes is a regular epimorphism.
+The existence of the spread out morphism, under `LocallyOfFiniteType sY` and `X.IsGermInjectiveAt x`. The class `Scheme.IsGermInjective` asks it at all points, and it has instances for `IsIntegral` and for `IsLocallyNoetherian`. Uniqueness, `spread_out_unique_of_isGermInjective`, is in Section 4. In a related file, `isRegularEpi_of_flat_of_surjective_of_isAffine` is the proposition on flat surjective morphisms, with the conclusion `IsRegularEpi π`; it uses `Flat.epi_of_flat_of_surjective` and `Flat.isQuotientMap_of_surjective`.
 
 <?decl AlgebraicGeometry.spread_out_of_isGermInjective?>
 :::

@@ -6,8 +6,21 @@ modules:
   - Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
 explains:
   E3: [WeierstrassCurve.ψ₂, WeierstrassCurve.Ψ₃, WeierstrassCurve.preΨ₄, WeierstrassCurve.ψ, WeierstrassCurve.preΨ, WeierstrassCurve.φ, WeierstrassCurve.Φ, WeierstrassCurve.natDegree_ΨSq, WeierstrassCurve.leadingCoeff_Φ]
-  E2: [WeierstrassCurve.Ψ₂Sq, WeierstrassCurve.ψ₂_sq, WeierstrassCurve.Ψ₂Sq_eq, WeierstrassCurve.ψ_even, WeierstrassCurve.ψ_odd, WeierstrassCurve.ψ_four, WeierstrassCurve.preΨ_even, WeierstrassCurve.preΨ_odd, WeierstrassCurve.ΨSq, WeierstrassCurve.Ψ, WeierstrassCurve.Φ_two, WeierstrassCurve.Φ_three, WeierstrassCurve.φ_two, WeierstrassCurve.Affine.CoordinateRing.mk_ψ, WeierstrassCurve.Affine.CoordinateRing.mk_φ, WeierstrassCurve.map_ψ, WeierstrassCurve.coeff_preΨ, WeierstrassCurve.natDegree_preΨ, WeierstrassCurve.leadingCoeff_preΨ, WeierstrassCurve.leadingCoeff_ΨSq, WeierstrassCurve.natDegree_Φ, WeierstrassCurve.natDegree_Ψ₃, WeierstrassCurve.natDegree_Ψ₂Sq]
+  E2: [WeierstrassCurve.Ψ₂Sq, WeierstrassCurve.ψ₂_sq, WeierstrassCurve.Ψ₂Sq_eq, WeierstrassCurve.ψ_even, WeierstrassCurve.ψ_odd, WeierstrassCurve.ψ_four, WeierstrassCurve.preΨ_even, WeierstrassCurve.preΨ_odd, WeierstrassCurve.ΨSq, WeierstrassCurve.Ψ, WeierstrassCurve.Φ_two, WeierstrassCurve.Φ_three, WeierstrassCurve.φ_two, WeierstrassCurve.Affine.CoordinateRing.mk_ψ, WeierstrassCurve.Affine.CoordinateRing.mk_φ, WeierstrassCurve.map_ψ, WeierstrassCurve.coeff_preΨ, WeierstrassCurve.natDegree_preΨ, WeierstrassCurve.leadingCoeff_preΨ, WeierstrassCurve.leadingCoeff_ΨSq, WeierstrassCurve.natDegree_Φ, WeierstrassCurve.natDegree_Ψ₃, WeierstrassCurve.natDegree_Ψ₂Sq, WeierstrassCurve.coeff_Φ, WeierstrassCurve.coeff_ΨSq, WeierstrassCurve.natDegree_preΨ_le, WeierstrassCurve.natDegree_Φ_le, WeierstrassCurve.natDegree_ΨSq_le]
   E1: auto
+lower:
+  WeierstrassCurve.Ψ: "the univariate form of ψ, a step to the degree theorem, which has E3"
+  WeierstrassCurve.ΨSq: "the univariate form of the square of ψ, a step to natDegree_ΨSq, which has E3"
+  WeierstrassCurve.coeff_preΨ: "the coefficient part of the degree theorem, which has E3 at natDegree_ΨSq"
+  WeierstrassCurve.coeff_Φ: "the coefficient part of leadingCoeff_Φ, with no hypothesis on R"
+  WeierstrassCurve.coeff_ΨSq: "the coefficient part of natDegree_ΨSq, with no hypothesis on R"
+  WeierstrassCurve.leadingCoeff_preΨ: "a consequence of coeff_preΨ when n is not zero in R"
+  WeierstrassCurve.leadingCoeff_ΨSq: "a consequence of coeff_ΨSq when R has no zero divisors"
+  WeierstrassCurve.natDegree_preΨ: "a consequence of natDegree_preΨ_le and coeff_preΨ"
+  WeierstrassCurve.natDegree_preΨ_le: "the bound part of the degree theorem, by strong induction"
+  WeierstrassCurve.natDegree_Φ: "a consequence of natDegree_Φ_le and coeff_Φ"
+  WeierstrassCurve.natDegree_Φ_le: "the bound part of the degree theorem for Φ"
+  WeierstrassCurve.natDegree_ΨSq_le: "the bound part of natDegree_ΨSq, with no hypothesis on R"
 families: []
 requires: [V06.C05, V09.C06]
 reads_with: []
@@ -77,7 +90,7 @@ $$x(2P) = \ell^2 - 2x = \frac{(3x^2 + A)^2 - 8x y^2}{4y^2} = \frac{x^4 - 2Ax^2 -
 
 For $3$-torsion, $3P = O$ means $2P = -P$. Since $2P \neq O$, the point $2P$ is affine, and $2P = \pm P$ if and only if $x(2P) = x$. The case $2P = P$ gives $P = O$, which is excluded. So $3P = O$ if and only if $\Phi_2(x) = x \Psi_2^{[2]}(x)$, that is $\Psi_3(x) = 0$ by the last proposition. $\square$
 
-**Theorem (Degrees and leading coefficients).** Let $n \ge 0$ and put $d(n) = (n^2 - 4)/2$ for even $n \ge 2$, $d(n) = (n^2 - 1)/2$ for odd $n$, and $c(n) = n/2$ for even $n$, $c(n) = n$ for odd $n$. Then $\deg \tilde\Psi_n \le d(n)$ and the coefficient of $X^{d(n)}$ in $\tilde\Psi_n$ is $c(n)$. As a consequence, $\Phi_n$ is monic of degree $n^2$ when $R \neq 0$, and $\Psi_n^{[2]}$ has degree $n^2 - 1$ and leading coefficient $n^2$ when $R$ has no zero divisors and $n \neq 0$ in $R$.
+**Theorem (Degrees and leading coefficients).** Let $n \ge 0$ and put $d(n) = (n^2 - 4)/2$ for even $n \ge 2$, $d(n) = (n^2 - 1)/2$ for odd $n$, and $c(n) = n/2$ for even $n$, $c(n) = n$ for odd $n$. Then $\deg \tilde\Psi_n \le d(n)$ and the coefficient of $X^{d(n)}$ in $\tilde\Psi_n$ is $c(n)$. As a consequence, $\Phi_n$ is monic of degree $n^2$ when $R \neq 0$, and $\Psi_n^{[2]}$ has degree $n^2 - 1$ and leading coefficient $n^2$ when $R$ has no zero divisors and $n \neq 0$ in $R$. With no hypothesis on $R$, $\deg \Psi_n^{[2]} \le n^2 - 1$ with coefficient $n^2$ at $X^{n^2 - 1}$, and $\deg \Phi_n \le n^2$ with coefficient $1$ at $X^{n^2}$. The same holds for $n < 0$ with $|n|$ in the degrees, since $\tilde\Psi_{-n} = -\tilde\Psi_n$, $\Psi_{-n}^{[2]} = \Psi_n^{[2]}$ and $\Phi_{-n} = \Phi_n$.
 
 *Proof.* Put $d(0) = 0$. Note that the coefficient of $X^{a+b}$ in $fg$ is the product of the coefficients of $X^a$ in $f$ and $X^b$ in $g$ when $\deg f \le a$ and $\deg g \le b$. The cases $n \le 4$ are $0, 1, 1, \Psi_3, \tilde\Psi_4$, with $(d, c) = (0, 0), (0, 1), (0, 1), (4, 3), (6, 2)$. For $n \ge 5$ use strong induction and the recursion
 $$\tilde\Psi_{2m+1} = \tilde\Psi_{m+2} \tilde\Psi_m^3 \cdot \varepsilon - \tilde\Psi_{m-1} \tilde\Psi_{m+1}^3 \cdot \varepsilon', \qquad \tilde\Psi_{2m} = \tilde\Psi_{m-1}^2 \tilde\Psi_m \tilde\Psi_{m+2} - \tilde\Psi_{m-2} \tilde\Psi_m \tilde\Psi_{m+1}^2,$$
@@ -137,7 +150,7 @@ The general sequence, with `preNormEDS` as the auxiliary sequence. The file also
 ::: mathlib
 `WeierstrassCurve.natDegree_ΨSq` · `Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree`
 
-`coeff_preΨ` and `natDegree_preΨ_le` are the first part of the theorem, with natural number division as in $d(n)$ and $c(n)$. `natDegree_preΨ` and `leadingCoeff_preΨ` need `(n : R) ≠ 0`. `natDegree_ΨSq` and `leadingCoeff_ΨSq` need `[NoZeroDivisors R]`, and `natDegree_Φ` and `leadingCoeff_Φ` need only `[Nontrivial R]`. `natDegree_Ψ₂Sq` and `natDegree_Ψ₃` need $4 \neq 0$ and $3 \neq 0$.
+`coeff_preΨ` and `natDegree_preΨ_le` are the first part of the theorem, with natural number division as in $d(n)$ and $c(n)$. `natDegree_preΨ` and `leadingCoeff_preΨ` need `(n : R) ≠ 0`. `natDegree_ΨSq` and `leadingCoeff_ΨSq` need `[NoZeroDivisors R]`, and `natDegree_Φ` and `leadingCoeff_Φ` need only `[Nontrivial R]`. `natDegree_Ψ₂Sq` and `natDegree_Ψ₃` need $4 \neq 0$ and $3 \neq 0$. The bounds `natDegree_ΨSq_le` and `natDegree_Φ_le` and the coefficients `coeff_ΨSq` and `coeff_Φ` need no hypothesis. All these lemmas take `n : ℤ` and use `n.natAbs`.
 
 <?decl WeierstrassCurve.natDegree_ΨSq?>
 :::

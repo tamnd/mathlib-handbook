@@ -11,8 +11,17 @@ modules:
   - Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Topology
 explains:
   E3: [ProjectiveSpectrum, AlgebraicGeometry.Proj, AlgebraicGeometry.ProjectiveSpectrum.Proj.structureSheaf, AlgebraicGeometry.Proj.basicOpenIsoSpec, AlgebraicGeometry.Proj.map, AlgebraicGeometry.AffineSpace, AlgebraicGeometry.AffineSpace.homOverEquiv]
-  E2: [ProjectiveSpectrum.zeroLocus, ProjectiveSpectrum.vanishingIdeal, ProjectiveSpectrum.basicOpen, ProjectiveSpectrum.isTopologicalBasis_basic_opens, ProjectiveSpectrum.gc_ideal, ProjectiveSpectrum.basicOpen_mul, AlgebraicGeometry.ProjectiveSpectrum.StructureSheaf.IsFraction, AlgebraicGeometry.Proj.stalkIso', AlgebraicGeometry.projIsoSpecTopComponent, AlgebraicGeometry.ProjIsoSpecTopComponent.toSpec, AlgebraicGeometry.ProjIsoSpecTopComponent.fromSpec, AlgebraicGeometry.Proj.basicOpen, AlgebraicGeometry.Proj.toSpecZero, AlgebraicGeometry.Proj.isAffineOpen_basicOpen, AlgebraicGeometry.Proj.iSup_basicOpen_eq_top, AlgebraicGeometry.Proj.affineOpenCover, AlgebraicGeometry.Proj.map_comp, AlgebraicGeometry.Proj.map_id, AlgebraicGeometry.Proj.isSeparated, AlgebraicGeometry.Proj.lift_awayMapₐ_awayMapₐ_surjective, AlgebraicGeometry.Proj.valuativeCriterion_existence, AlgebraicGeometry.AffineSpace.coord, AlgebraicGeometry.AffineSpace.homOfVector, AlgebraicGeometry.AffineSpace.isoOfIsAffine, AlgebraicGeometry.AffineSpace.SpecIso, AlgebraicGeometry.AffineSpace.map, AlgebraicGeometry.AffineSpace.smoothOfRelativeDimension, AlgebraicGeometry.AffineSpace.not_isIntegralHom]
+  E2: [ProjectiveSpectrum.zeroLocus, ProjectiveSpectrum.vanishingIdeal, ProjectiveSpectrum.basicOpen, ProjectiveSpectrum.isTopologicalBasis_basic_opens, ProjectiveSpectrum.gc_ideal, ProjectiveSpectrum.basicOpen_mul, AlgebraicGeometry.ProjectiveSpectrum.StructureSheaf.IsFraction, AlgebraicGeometry.Proj.stalkIso', AlgebraicGeometry.projIsoSpecTopComponent, AlgebraicGeometry.ProjIsoSpecTopComponent.toSpec, AlgebraicGeometry.ProjIsoSpecTopComponent.fromSpec, AlgebraicGeometry.Proj.basicOpen, AlgebraicGeometry.Proj.toSpecZero, AlgebraicGeometry.Proj.isAffineOpen_basicOpen, AlgebraicGeometry.Proj.iSup_basicOpen_eq_top, AlgebraicGeometry.Proj.affineOpenCover, AlgebraicGeometry.Proj.awayι, AlgebraicGeometry.Proj.stalkIso, AlgebraicGeometry.Proj.fromOfGlobalSections, AlgebraicGeometry.Proj.map_comp, AlgebraicGeometry.Proj.map_id, AlgebraicGeometry.Proj.isSeparated, AlgebraicGeometry.Proj.lift_awayMapₐ_awayMapₐ_surjective, AlgebraicGeometry.Proj.valuativeCriterion_existence, AlgebraicGeometry.AffineSpace.coord, AlgebraicGeometry.AffineSpace.homOfVector, AlgebraicGeometry.AffineSpace.isoOfIsAffine, AlgebraicGeometry.AffineSpace.SpecIso, AlgebraicGeometry.AffineSpace.map, AlgebraicGeometry.AffineSpace.smoothOfRelativeDimension, AlgebraicGeometry.AffineSpace.not_isIntegralHom]
   E1: auto
+lower:
+  AlgebraicGeometry.AffineSpace.SpecIso: "the affine case of the universal property, by isoOfIsAffine and the ring of global sections of Spec R"
+  AlgebraicGeometry.AffineSpace.coord: "one direction of the universal property, which has E3 at homOverEquiv"
+  AlgebraicGeometry.AffineSpace.homOfVector: "the other direction of the universal property, which has E3 at homOverEquiv"
+  AlgebraicGeometry.Proj.affineOpenCover: "the cover of the theorem that Proj is a scheme, as a structure"
+  AlgebraicGeometry.Proj.awayι: "the open immersion of the theorem that Proj is a scheme"
+  AlgebraicGeometry.Proj.stalkIso: "the form in CommRingCat of Proj.stalkIso'"
+  AlgebraicGeometry.Proj.fromOfGlobalSections: "a construction of morphisms into Proj by gluing"
+  AlgebraicGeometry.Proj.toSpecZero: "the structure morphism of Proj, a construction"
 families: []
 requires: [V06.C05, V09.C02, V09.C06, V13.C01, V28.C03]
 reads_with: []
@@ -79,6 +88,10 @@ is a homeomorphism. Its inverse sends $\mathfrak q$ to the ideal $\varphi(\mathf
 
 *Proof.* Let $\mathfrak q = \psi(\mathfrak p)$. A degree $0$ fraction $a/h$ with $h \notin \mathfrak p$ equals $(a h^{d-1}/f^i)/(h^d/f^i)$ in $A_{(f)}$, where $a, h \in A_i$. The denominator $h^d/f^i$ lies outside $\mathfrak q$ by Step 2. This gives an isomorphism $A_{(\mathfrak p)} \cong (A_{(f)})_{\mathfrak q}$, and so sends locally fractional functions on $D_+(f)$ to locally fractional functions on $\operatorname{Spec} A_{(f)}$. Both sheaves are defined by the same local condition, so $\psi$ extends to an isomorphism of ringed spaces. By the lemma, these affine opens cover $\operatorname{Proj} A$. $\square$
 
+**Proposition (Charts, stalks and maps into Proj).** (a) For $f \in A_d$ with $d > 0$, the composite $\operatorname{Spec} A_{(f)} \cong D_+(f) \subseteq \operatorname{Proj} A$ is an open immersion, and these open immersions form an affine open cover of $\operatorname{Proj} A$. (b) The stalk of $\mathcal{O}$ at $\mathfrak p$ is $A_{(\mathfrak p)}$. (c) Let $X$ be a scheme and $\varphi : A \to \Gamma(X, X)$ a ring map such that $\varphi(A_+)$ generates the unit ideal. Then $\varphi$ induces a morphism $X \to \operatorname{Proj} A$ that sends $X_{\varphi(f)}$ into $D_+(f)$ for each homogeneous $f$ of positive degree.
+
+*Proof idea.* Part (a) is the theorem and the lemma. For (b), use the isomorphism $A_{(\mathfrak p)} \cong (A_{(f)})_{\mathfrak q}$ of the proof of the theorem and the stalks of $\operatorname{Spec} A_{(f)}$. For (c), the opens $X_{\varphi(f)}$ cover $X$: at a point outside all of them, every $\varphi(f)$ is in the maximal ideal of the stalk, and so is the unit ideal. On $X_{\varphi(f)}$ the ring map $A_{(f)} \to \Gamma(X, X_{\varphi(f)})$, $a/f^n \mapsto \varphi(a)/\varphi(f)^n$, gives a morphism to $\operatorname{Spec} A_{(f)} \cong D_+(f)$. These morphisms agree on the overlaps $X_{\varphi(fg)}$, so they glue. $\square$
+
 **Proposition (The map to Spec of the degree 0 part).** There is a morphism $\operatorname{Proj} A \to \operatorname{Spec} A_0$, given on each $D_+(f)$ by the inclusion $A_0 \to A_{(f)}$, $a \mapsto a/1$. It is separated.
 
 *Proof.* The maps $A_0 \to A_{(f)}$ agree on the overlaps $D_+(fg)$, so they glue. For separatedness use the criterion: a morphism is separated when the target is affine and the source has an affine cover $\{U_\lambda\}$ with each $U_\lambda \cap U_\mu$ affine and $\Gamma(U_\lambda) \otimes \Gamma(U_\mu) \to \Gamma(U_\lambda \cap U_\mu)$ surjective; then the diagonal is a closed immersion on each $U_\lambda \times U_\mu$. Take $f \in A_d$, $g \in A_e$, with $d, e > 0$. The intersection $D_+(f) \cap D_+(g) = D_+(fg)$ is affine. Let $c/(fg)^n \in A_{(fg)}$ with $c \in A_{n(d+e)}$. Then
@@ -93,7 +106,7 @@ The first factor lies in $A_{(f)}$, since $\deg(c\, g^{n(d-1)}) = n(d+e) + ne(d-
 
 **Theorem (Universal property of affine space).** Let $X$ be a scheme over $S$. The map that sends an $S$-morphism $g : X \to \mathbb{A}^n_S$ to the family $(g^* x_i)_{i \in n}$ is a bijection
 $$\operatorname{Hom}_S(X, \mathbb{A}^n_S) \cong \Gamma(X, X)^n.$$
-If $S = \operatorname{Spec} R$, then $\mathbb{A}^n_S \cong \operatorname{Spec} R[x_i : i \in n]$.
+The inverse sends a family $(f_i)$ to the morphism $X \to \mathbb{A}^n_S$ with $x_i \mapsto f_i$. If $S = \operatorname{Spec} R$, then $\mathbb{A}^n_S \cong \operatorname{Spec} R[x_i : i \in n]$.
 
 *Proof.* An $S$-morphism to the fiber product is a pair of a morphism $X \to S$, which is the structure map, and a morphism $X \to \operatorname{Spec} \mathbb{Z}[x_i]$; no compatibility is needed over the terminal object $\operatorname{Spec} \mathbb{Z}$. By the adjunction between $\Gamma$ and $\operatorname{Spec}$, morphisms $X \to \operatorname{Spec} \mathbb{Z}[x_i]$ correspond to ring maps $\mathbb{Z}[x_i] \to \Gamma(X, X)$. A ring map out of a polynomial ring over $\mathbb{Z}$ is the same as the family of images of the $x_i$. For the second claim, $\operatorname{Spec}$ sends tensor products to fiber products, so
 $$\operatorname{Spec} R \times_{\operatorname{Spec} \mathbb{Z}} \operatorname{Spec} \mathbb{Z}[x_i] \cong \operatorname{Spec}(R \otimes_{\mathbb{Z}} \mathbb{Z}[x_i]) \cong \operatorname{Spec} R[x_i]. \quad \square$$
@@ -123,7 +136,7 @@ For `𝒜 : ℕ → Submodule R A` with `[GradedAlgebra 𝒜]`, a point has the 
 ::: mathlib
 `AlgebraicGeometry.ProjectiveSpectrum.Proj.structureSheaf` · `Mathlib.AlgebraicGeometry.ProjectiveSpectrum.StructureSheaf`
 
-Sections are dependent functions into `HomogeneousLocalization.AtPrime`, locally of the form `IsFraction`. The stalk isomorphism is `Proj.stalkIso'`.
+Sections are dependent functions into `HomogeneousLocalization.AtPrime`, locally of the form `IsFraction`. The stalk isomorphism is `Proj.stalkIso'`, and `Proj.stalkIso` is the same isomorphism in `CommRingCat`.
 
 <?decl AlgebraicGeometry.ProjectiveSpectrum.Proj.structureSheaf?>
 :::
@@ -139,7 +152,7 @@ The scheme `Proj 𝒜`. The homeomorphism of the theorem is `projIsoSpecTopCompo
 ::: mathlib
 `AlgebraicGeometry.Proj.basicOpenIsoSpec` · `Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Basic`
 
-For `f ∈ 𝒜 m` with `0 < m`, an isomorphism from `Proj.basicOpen 𝒜 f` to `Spec` of `HomogeneousLocalization.Away 𝒜 f`. Related names are `isAffineOpen_basicOpen`, the covering lemma `iSup_basicOpen_eq_top`, `affineOpenCover` and `toSpecZero`.
+For `f ∈ 𝒜 m` with `0 < m`, an isomorphism from `Proj.basicOpen 𝒜 f` to `Spec` of `HomogeneousLocalization.Away 𝒜 f`. Related names are `isAffineOpen_basicOpen`, the covering lemma `iSup_basicOpen_eq_top`, `affineOpenCover` and `toSpecZero`. `Proj.awayι` is the open immersion of part (a) of the proposition, and `Proj.fromOfGlobalSections` is the morphism of part (c).
 
 <?decl AlgebraicGeometry.Proj.basicOpenIsoSpec?>
 :::
