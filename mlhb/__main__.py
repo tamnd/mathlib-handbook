@@ -3,8 +3,8 @@
     python -m mlhb check    [--volume ID,...|all]
     python -m mlhb number   [--write]
     python -m mlhb resolve  [--volume ID,...|all]
-    python -m mlhb build    [--volume ID,...|all] [--formats html,tex,pdf,epub] [--out build]
-    python -m mlhb catalogue --data catalogue [--volume ID,...|all] [--formats pdf,epub] [--out build]
+    python -m mlhb build    [--volume ID,...|all] [--formats html,tex,pdf,epub] [--out build] [--jobs N]
+    python -m mlhb catalogue --data catalogue [--volume ID,...|all] [--formats pdf,epub] [--out build] [--jobs N]
     python -m mlhb new volume V13
     python -m mlhb new section V13/C05 compact-metric
 
@@ -12,7 +12,8 @@ A volume is named by its id or its number: V13 or 13. Each command takes --map P
 environment variable MLHB_MAP), --lean PATH (default ../mathlib-lean, or MLHB_LEAN), --index PATH (or
 MLHB_INDEX; no default), --highlight PATH (the SubVerso JSON files of the companion, or MLHB_HIGHLIGHT; no
 default) and --content PATH (default content/). The command catalogue reads the files C<NN>.jsonl.gz of mlib catalogue
-from --data (or MLHB_CATALOGUE).
+from --data (or MLHB_CATALOGUE). The commands build and catalogue build --jobs volumes at the same time (default: the
+number of CPUs).
 """
 
 from __future__ import annotations
@@ -23,6 +24,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 
 import yaml
@@ -110,6 +112,30 @@ def cmd_resolve(args):
     return 1 if bad else 0
 
 
+def run_jobs(fn, items, jobs):
+    """Run fn on each item, with at most jobs items at the same time, and give the results in the order of items.
+
+    The work is mostly pandoc and tectonic in subprocesses, so threads are sufficient. The books do not depend on the
+    number of jobs: each item writes only to its own folder."""
+    jobs = max(1, jobs or os.cpu_count() or 1)
+    if jobs == 1 or len(items) < 2:
+        return [fn(x) for x in items]
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=jobs) as ex:
+        return list(ex.map(fn, items))
+
+
+def warm():
+    """Run tectonic one time before the jobs start, so that the jobs do not fetch the bundle and write the format file
+    at the same time."""
+    from . import fonts
+    fonts.ensure_fonts()
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        open(os.path.join(d, "w.tex"), "w").write(r"\documentclass{article}\begin{document}x\end{document}")
+        subprocess.run(["tectonic", "w.tex"], cwd=d, capture_output=True)
+
+
 def cmd_build(args):
     from . import epub, html, latex
     from .resolve import ResolveError
@@ -120,13 +146,13 @@ def cmd_build(args):
     fmts = set(args.formats.split(","))
     os.makedirs(args.out, exist_ok=True)
     report = {}
-    for v in pick(book, args.volume):
+
+    def one(v):
         try:
             md, st = book.markdown(v)
         except ResolveError as e:
             print(f"volume {v.id}: {e}", file=sys.stderr)
-            report[v.id] = {"ok": False, "error": str(e)}
-            continue
+            return {"ok": False, "error": str(e)}
         d = os.path.join(args.out, v.dirname)
         os.makedirs(d, exist_ok=True)
         info = dict(st)
@@ -144,11 +170,17 @@ def cmd_build(args):
                 shutil.copy(src, dst)
                 info[ext] = dst
         err = info.pop("error", None)
-        report[v.id] = info
         print(f"volume {v.id} {v.title}: " + json.dumps({k: x for k, x in info.items() if k != "lean"}),
               file=sys.stderr)
         if err:
             print(err, file=sys.stderr)
+        return info
+
+    vols = pick(book, args.volume)
+    if fmts & {"tex", "pdf"}:
+        warm()
+    for v, info in zip(vols, run_jobs(one, vols, args.jobs)):
+        report[v.id] = info
     if "html" in fmts:
         html.index(book, os.path.join(args.out, "html"), version, date)
     with open(os.path.join(args.out, "report.json"), "w", encoding="utf-8") as f:
@@ -174,8 +206,8 @@ def cmd_catalogue(args):
     version, date = ed["version"], args.date or datetime.date.today().isoformat()
     fmts = set(args.formats.split(","))
     os.makedirs(args.out, exist_ok=True)
-    report, bad = {}, 0
-    for f in files:
+
+    def one(f):
         h, rows = catalogue.load(os.path.join(args.data, f))
         d = os.path.join(args.out, h["catalogue"])
         info = {}
@@ -190,10 +222,16 @@ def cmd_catalogue(args):
                 shutil.copy(src, os.path.join(args.out, f"{name}.{ext}"))
                 info[ext] = os.path.join(args.out, f"{name}.{ext}")
         err = info.pop("error", None)
-        report[h["catalogue"]] = info
         print(f"{h['catalogue']} {catalogue.title(h)}: " + json.dumps(info), file=sys.stderr)
         if err:
             print(err, file=sys.stderr)
+        return h["catalogue"], info
+
+    if "pdf" in fmts:
+        warm()
+    report, bad = {}, 0
+    for key, info in run_jobs(one, files, args.jobs):
+        report[key] = info
         if info.get("ok") is False or info.get("epub_ok") is False:
             bad += 1
     with open(os.path.join(args.out, "catalogue.json"), "w", encoding="utf-8") as fh:
@@ -281,6 +319,7 @@ def main(argv=None):
     b.add_argument("--formats", default="html,pdf,epub")
     b.add_argument("--out", default=os.path.join(ROOT, "build"))
     b.add_argument("--date", default="")
+    b.add_argument("--jobs", type=int, default=0, help="the number of volumes to build at the same time (default: the number of CPUs)")
     cg = sub.add_parser("catalogue", parents=[common])
     cg.add_argument("--data", default=os.environ.get("MLHB_CATALOGUE", ""),
                     help="the folder of the files C<NN>.jsonl.gz of mlib catalogue (default $MLHB_CATALOGUE)")
@@ -288,6 +327,7 @@ def main(argv=None):
     cg.add_argument("--formats", default="pdf,epub")
     cg.add_argument("--out", default=os.path.join(ROOT, "build"))
     cg.add_argument("--date", default="")
+    cg.add_argument("--jobs", type=int, default=0, help="the number of volumes to build at the same time (default: the number of CPUs)")
     n = sub.add_parser("new", parents=[common])
     n.add_argument("what", choices=["volume", "section"])
     n.add_argument("target", help="V13 for a volume, V13/C05 for a section")
