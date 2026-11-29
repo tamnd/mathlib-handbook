@@ -63,7 +63,7 @@ The module `Mathlib.Tactic.Hint` keeps a list of tactics with priorities in the 
 
 #### finiteness
 
-The tactic `finiteness` proves goals $x < \infty$ and $x \ne \infty$ in `ℝ≥0∞`. It is a call of `aesop` with the rule set `finiteness`, declared in the module `Mathlib.Tactic.Finiteness.Attr`, and with the rules of `simp` turned off. It also uses `assumption`, `intros` and `positivity`. A lemma joins the rule set with the attribute `@[aesop (rule_sets := [finiteness]) safe]`, as `MeasureTheory.measure_union_ne_top` does. A lemma should state $x \ne \infty$, not $x < \infty$: the step from $\ne$ to $<$ is the safe rule `Ne.lt_top`, and the converse step is not safe. The variant `finiteness?` shows the proof, `finiteness [h]` adds $h$ to the context first, and `finiteness_nonterminal` may leave goals.
+The tactic `finiteness` proves goals $x < \infty$ and $x \ne \infty$ in `ℝ≥0∞`. It is a call of `aesop` with the rule set `finiteness`, declared in the module `Mathlib.Tactic.Finiteness.Attr`, and with the rules of `simp` turned off. It also uses `assumption`, `intros` and `positivity`. A lemma joins the rule set with the attribute `@[aesop (rule_sets := [finiteness]) safe]`, as `MeasureTheory.measure_union_ne_top` does. A lemma should state $x \ne \infty$, not $x < \infty$: the step from $\ne$ to $<$ is the safe rule `Ne.lt_top`, and the converse step is not safe. The variant `finiteness?` shows the proof, `finiteness [h]` adds $h$ to the context first, and `finiteness_nonterminal` may leave goals. Section 7 of this chapter treats `finiteness` in full, with the arithmetic of `ℝ≥0∞` behind its rules.
 
 #### Special sets of grind lemmas
 
