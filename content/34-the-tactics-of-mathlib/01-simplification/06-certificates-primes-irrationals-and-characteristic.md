@@ -106,7 +106,7 @@ The positive factors do not change the signs, so the counts of sign changes stay
 | `Mathlib.Tactic.RealRootCount.realRootCountIoo?` | the same in an open interval with rational ends |
 | `Mathlib.Tactic.RealRootCount.SturmCertificate.fromCoeffList` | makes a certificate for a list of rational coefficients |
 
-The definitions are exposed, so that the kernel can evaluate `realRootCount? d = some n` by computation. The certificate is made outside the kernel by `Mathlib.Tactic.RealRootCount.SturmCertificate.fromCoeffList`, and only the check runs inside.
+The definitions are exposed, so that the kernel can evaluate `realRootCount? d = some n` by computation. The certificate is made outside the kernel by `Mathlib.Tactic.RealRootCount.SturmCertificate.fromCoeffList`, and only the check runs inside. Section 8 of this chapter proves that the count is right.
 
 #### Common errors
 

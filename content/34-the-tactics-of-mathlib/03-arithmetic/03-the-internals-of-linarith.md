@@ -17,8 +17,10 @@ modules:
   - Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm.SimplexAlgorithm
   - Mathlib.Tactic.Linarith.Verification
 explains:
-  E2: [Mathlib.Tactic.Linarith.mul_neg, Mathlib.Tactic.Linarith.add_neg, Mathlib.Tactic.Linarith.without_one_mul, Mathlib.Tactic.Linarith.SimplexAlgorithm.findPositiveVector]
+  E2: [Mathlib.Tactic.Linarith.mul_neg, Mathlib.Tactic.Linarith.add_neg, Mathlib.Tactic.Linarith.without_one_mul, Mathlib.Tactic.Linarith.SimplexAlgorithm.findPositiveVector, Mathlib.Tactic.Linarith.proveFalseByLinarith]
   E1: auto
+lower:
+  Mathlib.Tactic.Linarith.proveFalseByLinarith: "the meta program that calls the oracle and builds the proof of False from Mathlib.Tactic.Linarith.mkLTZeroProof and Mathlib.Tactic.Linarith.proveEqZeroUsing"
 families: []
 requires: [V00]
 reads_with: []
@@ -103,6 +105,12 @@ The module `Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm.Gauss` finds a first
 #### Verification
 
 The module `Mathlib.Tactic.Linarith.Verification` makes the proof term. The function `Mathlib.Tactic.Linarith.proveFalseByLinarith` runs the whole chain on one list of facts. With the coefficients, `Mathlib.Tactic.Linarith.mkLTZeroProof` builds a proof of $\sum_i c_i t_i \mathrel{R} 0$ from the facts, with `Mathlib.Tactic.Linarith.mul_neg` and its relatives for each scaled fact, and `Mathlib.Tactic.Linarith.add_neg` and its relatives for each sum. The function `Mathlib.Tactic.Linarith.addIneq` gives the name of the right addition lemma for two kinds, and the kind of the result. Then `Mathlib.Tactic.Linarith.proveEqZeroUsing` proves $\sum_i c_i t_i = 0$ with `ring`. The two proofs together give $0 < 0$.
+
+**Lemma.** Let $t_1, \dots, t_k$ be terms of an ordered field with facts $t_i \mathrel{R_i} 0$, where each $R_i$ is $<$, $\le$ or $=$. Let $m_1, \dots, m_k \ge 0$ be natural numbers with $\sum_i m_i t_i = 0$ as an identity of polynomials, and with $m_i > 0$ for some $i$ with $R_i$ strict. Then the facts are contradictory.
+
+*Proof.* Each $m_i t_i$ is $\le 0$, and it is $< 0$ for the strict index with $m_i > 0$. So the sum $\sum_i m_i t_i$ is $< 0$. But the sum is $0$, and $0 < 0$ is false. $\square$
+
+The function `Mathlib.Tactic.Linarith.proveFalseByLinarith` builds this proof. It first adds the fact $-1 < 0$ and the negations of the equalities to the list, so that the oracle can use them. It then asks the oracle for the coefficients $m_i$, and it proves the identity with the discharger, which is usually `ring`.
 
 The coefficients are natural numbers at this stage. The oracle returns rationals, and the tactic multiplies them by a common denominator. So the proof term uses only `Mathlib.Tactic.Linarith.mul_neg` with a numeral factor $b > 0$, and the side condition $0 < b$ is a `norm_num` goal.
 

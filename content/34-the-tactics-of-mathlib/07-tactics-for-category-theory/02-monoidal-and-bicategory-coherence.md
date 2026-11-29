@@ -21,6 +21,8 @@ modules:
 explains:
   E2: [CategoryTheory.monoidalComp, CategoryTheory.MonoidalCoherence, CategoryTheory.bicategoricalComp, Mathlib.Tactic.BicategoryLike.main, Mathlib.Tactic.BicategoryLike.NormalExpr, Mathlib.Tactic.BicategoryLike.eval, Mathlib.Tactic.BicategoryLike.pureCoherence, Mathlib.Tactic.Monoidal.of_normalize_eq, Mathlib.Tactic.Monoidal.naturality_associator, Mathlib.Tactic.Coherence.LiftHom]
   E1: auto
+lower:
+  Mathlib.Tactic.BicategoryLike.eval: "the normalization step of Mathlib.Tactic.BicategoryLike.main, which returns a Mathlib.Tactic.BicategoryLike.NormalExpr with a proof"
 families: []
 requires: [V00, V24.C07, V24.C10]
 reads_with: []
@@ -55,7 +57,9 @@ The modules `Mathlib.Tactic.CategoryTheory.Coherence.Datatypes` and `Mathlib.Tac
 
 A 2-morphism is in normal form when it has the shape
 $$\alpha_0 ≫ \eta_0 ≫ \alpha_1 ≫ \eta_1 ≫ \dots ≫ \alpha_m ≫ \eta_m ≫ \alpha_{m+1},$$
-where each $\alpha_i$ is structural and each $\eta_i$ is a non-structural layer. A layer is one non-structural piece, whiskered on the left and on the right by 1-morphisms. The type `Mathlib.Tactic.BicategoryLike.NormalExpr` has two constructors for this list: `nil` for the last structural part and `cons` for a structural part, a layer and the rest. The function `Mathlib.Tactic.BicategoryLike.eval` computes the normal form of a term and a proof that the term equals it. It uses one lemma for each form of term. For example, `Mathlib.Tactic.Monoidal.evalWhiskerLeft_comp` states that $(f \otimes g) \triangleleft \eta$ is the composite of an associator, $f \triangleleft (g \triangleleft \eta)$ and an inverse associator. So the whiskerings go to the inside, and the structural morphisms that this creates go to the parts $\alpha_i$. The modules `Mathlib.Tactic.CategoryTheory.Monoidal.Normalize` and `Mathlib.Tactic.CategoryTheory.Bicategory.Normalize` hold these lemmas for the two cases, and `Mathlib.Tactic.CategoryTheory.Monoidal.Datatypes` and `Mathlib.Tactic.CategoryTheory.Bicategory.Datatypes` read the terms of Lean into the data.
+where each $\alpha_i$ is structural and each $\eta_i$ is a non-structural layer. A layer is one non-structural piece, whiskered on the left and on the right by 1-morphisms. The type `Mathlib.Tactic.BicategoryLike.NormalExpr` has two constructors for this list: `nil` for the last structural part and `cons` for a structural part, a layer and the rest.
+
+**Definition (Normalization).** The function `Mathlib.Tactic.BicategoryLike.eval` computes the normal form of a term and a proof that the term equals it. It uses one lemma for each form of term. For example, `Mathlib.Tactic.Monoidal.evalWhiskerLeft_comp` states that $(f \otimes g) \triangleleft \eta$ is the composite of an associator, $f \triangleleft (g \triangleleft \eta)$ and an inverse associator. So the whiskerings go to the inside, and the structural morphisms that this creates go to the parts $\alpha_i$. The modules `Mathlib.Tactic.CategoryTheory.Monoidal.Normalize` and `Mathlib.Tactic.CategoryTheory.Bicategory.Normalize` hold these lemmas for the two cases, and `Mathlib.Tactic.CategoryTheory.Monoidal.Datatypes` and `Mathlib.Tactic.CategoryTheory.Bicategory.Datatypes` read the terms of Lean into the data.
 
 #### The main function
 

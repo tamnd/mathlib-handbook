@@ -9,6 +9,14 @@ modules:
 explains:
   E2: [Mathlib.Tactic.Determinant.certBirdDet, Mathlib.Tactic.Determinant.reifyBirdDet, Mathlib.Tactic.Determinant.Cert, Mathlib.Tactic.Determinant.CertCache, Mathlib.Tactic.Determinant.proveEchelonDet, Mathlib.Tactic.Determinant.detValue, Mathlib.Tactic.Determinant.diagProd, Mathlib.Tactic.Determinant.det_eq_of_decomposition, Mathlib.Tactic.Determinant.prod_diag_ofLists]
   E1: auto
+lower:
+  Mathlib.Tactic.Determinant.certBirdDet: "the top step of the certificate chain of the tactic for BirdDet.det_eq_birdDet"
+  Mathlib.Tactic.Determinant.reifyBirdDet: "a parser of the call BirdDet.birdDet n A for the evaluator Mathlib.Tactic.Determinant.certBirdDet"
+  Mathlib.Tactic.Determinant.proveEchelonDet: "the meta program that applies Mathlib.Tactic.Determinant.det_eq_of_decomposition"
+  Mathlib.Tactic.Determinant.detValue: "a helper of Mathlib.Tactic.Determinant.proveEchelonDet that guesses the value v of the determinant"
+  Mathlib.Tactic.Determinant.diagProd: "a list form of the product of a diagonal, for kernel computation in Mathlib.Tactic.Determinant.det_eq_of_decomposition"
+  Mathlib.Tactic.Determinant.det_eq_of_decomposition: "the soundness lemma of the tactic eval_det; the mathematics is the product rule for determinants"
+  Mathlib.Tactic.Determinant.prod_diag_ofLists: "a bridge between Mathlib.Tactic.Determinant.diagProd and the product over Fin m"
 families: []
 requires: [V00]
 reads_with: []
@@ -90,7 +98,7 @@ The module `Mathlib.Tactic.Determinant.Echelon.Reflection` holds the theorems of
 
 *Proof.* The matrices $L$ and $U$ are triangular, so $\det L = l$ and $\det U = u$. By the product rule and the rule for a permutation of rows, $l \cdot s \cdot \det A = \det(L \cdot A_\sigma) = u = l \cdot s \cdot v$. The sign $s$ is a unit, and $l \neq 0$ because each diagonal entry of $L$ is nonzero and $R$ is a domain. So both factors cancel, and $\det A = v$. $\square$
 
-The product of a diagonal is `Mathlib.Tactic.Determinant.diagProd k c rows`, the product of the entries at the positions $(i, k + i)$ for $i < c$, where a missing entry counts as $0$. It works on lists of rows, so the kernel computes it by a short recursion and not by a product over `Fin m`. The theorem `Mathlib.Tactic.Determinant.prod_diag_ofLists` connects the two: the product over $i$ of the entries $(i, i)$ of `Mathlib.Tactic.Matrix.ofLists m m rows` is `Mathlib.Tactic.Determinant.diagProd 0 m rows`. The lemmas `Mathlib.Tactic.Determinant.diagProd_zero`, `Mathlib.Tactic.Determinant.diagProd_add_one_cons` and `Mathlib.Tactic.Determinant.diagProd_eq` give the recursion and the closed form.
+The product of a diagonal is `Mathlib.Tactic.Determinant.diagProd k c rows`, the product of the entries at the positions $(i, k + i)$ for $i < c$, where a missing entry counts as $0$. It works on lists of rows, so the kernel computes it by a short recursion and not by a product over `Fin m`. The theorem `Mathlib.Tactic.Determinant.prod_diag_ofLists` connects the two: the product over $i$ of the entries $(i, i)$ of `Mathlib.Tactic.Matrix.ofLists m m rows` is `Mathlib.Tactic.Determinant.diagProd 0 m rows`. Its proof is short: the closed form `Mathlib.Tactic.Determinant.diagProd_eq` with $k = 0$ writes the right side as the product of the entries at the positions $(i, i)$, with $0$ for a missing entry, and these are the diagonal entries of `Mathlib.Tactic.Matrix.ofLists m m rows`. The lemmas `Mathlib.Tactic.Determinant.diagProd_zero`, `Mathlib.Tactic.Determinant.diagProd_add_one_cons` and `Mathlib.Tactic.Determinant.diagProd_eq` give the recursion and the closed form.
 
 The module `Mathlib.Tactic.Determinant.Echelon.Cert` builds the certificate. The function `Mathlib.Tactic.Determinant.proveEchelonDet` asks the fraction-free elimination of `Mathlib.Tactic.Echelon.mkBareissDecomposition` for $L$, $U$, the row swaps and the pivots. Then it proves the five hypotheses of the theorem: the decomposition, the product $L \cdot A_\sigma = U$, the two diagonal products by `Mathlib.Tactic.Determinant.certifyDiagProd`, the sign of the permutation, and the last equation $l \cdot (s \cdot v) = u$. The value $v$ comes from `Mathlib.Tactic.Determinant.detValue`:
 

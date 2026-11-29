@@ -18,6 +18,8 @@ modules:
 explains:
   E2: [Mathlib.Tactic.FieldSimp.discharge, Mathlib.Meta.Positivity.core, Mathlib.Tactic.GCongr.gcongrExt]
   E1: [mul_le_mul_of_nonneg_right]
+lower:
+  Mathlib.Tactic.FieldSimp.discharge: "the side-goal prover of field_simp for b ≠ 0, which calls norm_num and Mathlib.Meta.Positivity.core"
 families: []
 requires: [V00]
 reads_with: ["MIL"]
