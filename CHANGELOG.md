@@ -4,8 +4,11 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+## v0.8.7 - 2026-11-29
+
 ### Changed
 
+- `EDITION` pins mathlib at `02a3831683`, mathlib-lean at `9b401d066d` and mathlib-agent at `36c1588767`, the commits of their release v0.8.7.
 - Volume 23 gives each open docstring candidate an E3 treatment or E2 text with a reason in `lower`: 6 names at E3 and 109 lowered, with 5 new theory sections (#128).
 - Volume 22 gives each open docstring candidate an E3 treatment or E2 text with a reason in `lower`: 4 names at E3 and 95 lowered, with 3 new theory sections (#127).
 - Volume 19 gives each open docstring candidate an E3 treatment or E2 text with a reason in `lower`: 3 names at E3 and 104 lowered, with 4 new theory sections (#126).
