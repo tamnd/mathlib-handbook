@@ -12,7 +12,7 @@ modules:
   - Mathlib.Algebra.Ring.GrindInstances
 explains:
   E3: [Semiring, Ring, CommRing, BooleanRing]
-  E2: [CommSemiring, neg_mul_neg, neg_mul, mul_sub, sub_mul, BooleanRing.mul_self, BooleanRing.add_self, BooleanRing.toCommRing, Prod.instRing, Pi.ring]
+  E2: [neg_mul_neg, neg_mul, mul_sub, sub_mul, BooleanRing.mul_self, BooleanRing.add_self, BooleanRing.toCommRing, Prod.instRing]
   E1: auto
 families: []
 requires: [V05.C01, V05.C02]
@@ -68,7 +68,7 @@ A ring is a `Semiring` with `Neg` and `Sub` and the axiom `neg_add_cancel`. It a
 ::: mathlib
 `CommRing` · `Mathlib.Algebra.Ring.Defs`
 
-The class `CommRing R` extends `Ring R` and `CommMonoid R`. The matching class for semirings is `CommSemiring`, with `ℕ` as the main instance. The tactic `ring` proves each identity that holds in every commutative semiring, so the reader never needs to apply the axioms one by one.
+The class `CommRing R` extends `Ring R` and `CommMonoid R`. The matching class for semirings is `CommSemiring`, with `ℕ` as the main instance. The tactic `ring` proves each identity that holds in every commutative semiring, so the reader never needs to apply the axioms one by one. Section 8 of this chapter treats `CommSemiring` in full.
 
 <?decl CommRing?>
 :::
@@ -172,13 +172,7 @@ The instance `Ring (R × S)` from `[Ring R] [Ring S]`. It is a `CommRing` when b
 <?decl Prod.instRing?>
 :::
 
-::: mathlib
-`Pi.ring` · `Mathlib.Algebra.Ring.Pi`
-
-The ring structure on a dependent function type `∀ i, f i` when each `f i` is a ring. The operations are pointwise: `Pi.mul_apply` says `(f * g) x = f x * g x`.
-
-<?decl Pi.ring?>
-:::
+The ring structure on a dependent function type `∀ i, f i`, when each `f i` is a ring, is the instance `Pi.ring`, with pointwise operations. Section 8 of this chapter proves it in full.
 
 ### Examples
 

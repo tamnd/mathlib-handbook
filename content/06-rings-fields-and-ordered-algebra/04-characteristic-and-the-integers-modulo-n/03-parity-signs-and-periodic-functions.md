@@ -7,7 +7,7 @@ modules:
   - Mathlib.Algebra.Ring.NegOnePow
   - Mathlib.Algebra.Ring.Periodic
 explains:
-  E2: [Odd, neg_one_pow_eq_ite, Odd.neg_pow, isUnit_two_iff_forall_even, Int.negOnePow, Int.negOnePow_add, Function.Periodic, Function.Antiperiodic, Function.Antiperiodic.periodic_two_mul, Function.Periodic.lift]
+  E2: [neg_one_pow_eq_ite, Odd.neg_pow, isUnit_two_iff_forall_even, Int.negOnePow, Int.negOnePow_add, Function.Periodic, Function.Antiperiodic, Function.Antiperiodic.periodic_two_mul, Function.Periodic.lift]
   E1: auto
 families: []
 requires: [V05.C01, V06.C01, V06.C02]
@@ -31,7 +31,7 @@ Parity controls the sign $(-1)^n$, and the section treats this sign as a functio
 
 #### Even and odd elements of a semiring
 
-The predicate `Odd a` holds when $a = 2 k + 1$ for some $k$, and `odd_iff_exists_bit1` restates this. For even elements, `even_iff_two_dvd` gives $\mathrm{Even}\, a \iff 2 \mid a$ in a semiring, and `even_iff_exists_two_mul` gives the form $a = 2 r$. The module `Mathlib.Algebra.Ring.Parity` collects the arithmetic: `Even.add_odd`, `Odd.add_even` and `Odd.add_odd` for sums, `Even.mul_left`, `Even.mul_right` and `Odd.mul` for products, and `Odd.pow` for powers. The constants have their own lemmas, such as `even_two`, `odd_one`, `odd_neg_one` and `even_neg_two`.
+The predicate `Odd a` holds when $a = 2 k + 1$ for some $k$, and `odd_iff_exists_bit1` restates this. Section 5 of this chapter treats `Odd` in full. For even elements, `even_iff_two_dvd` gives $\mathrm{Even}\, a \iff 2 \mid a$ in a semiring, and `even_iff_exists_two_mul` gives the form $a = 2 r$. The module `Mathlib.Algebra.Ring.Parity` collects the arithmetic: `Even.add_odd`, `Odd.add_even` and `Odd.add_odd` for sums, `Even.mul_left`, `Even.mul_right` and `Odd.mul` for products, and `Odd.pow` for powers. The constants have their own lemmas, such as `even_two`, `odd_one`, `odd_neg_one` and `even_neg_two`.
 
 A ring homomorphism preserves parity, by `Odd.map`, since it sends $2k + 1$ to $2 f(k) + 1$. In a ring of characteristic $2$, where $2 = 0$, each natural number cast is $0$ or $1$: `natCast_eq_zero_or_one_of_two_eq_zero`, with `natCast_eq_zero_of_even_of_two_eq_zero` and `natCast_eq_one_of_odd_of_two_eq_zero` for the two cases.
 
