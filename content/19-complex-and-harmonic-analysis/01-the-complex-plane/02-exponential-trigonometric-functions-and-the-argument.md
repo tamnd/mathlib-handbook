@@ -10,8 +10,13 @@ modules:
   - Mathlib.Analysis.Complex.ExponentialBounds
 explains:
   E3: [Complex.exp, Complex.exp_add, Complex.exp_mul_I, Complex.norm_add_eq_iff, Circle]
-  E2: [Complex.exp_def, Complex.isCauSeq_exp, Complex.exp_zero, Complex.exp_ne_zero, Complex.exp_neg, Complex.exp_conj, Complex.exp_bound, Complex.expMonoidHom, Complex.ofReal_exp, Complex.norm_exp, Complex.exp_re, Complex.cosh, Complex.sinh, Complex.two_cos, Complex.two_sin, Complex.cos_mul_I, Complex.cos_add, Complex.sin_add, Complex.cos_sq_add_sin_sq, Complex.cosh_sq_sub_sinh_sq, Real.cos, Complex.sameRay_iff, Complex.angle_eq_abs_arg, Complex.norm_sub_le_angle, Complex.mul_angle_le_norm_sub, Circle.exp, Circle.coe_exp, Circle.exp_add, Circle.instCompactSpace, Circle.coe_inv_eq_conj]
+  E2: [Complex.exp_def, Complex.isCauSeq_exp, Complex.exp_zero, Complex.exp_ne_zero, Complex.exp_neg, Complex.exp_conj, Complex.exp_bound, Complex.expMonoidHom, Complex.ofReal_exp, Complex.norm_exp, Complex.exp_re, Complex.cosh, Complex.sinh, Complex.two_cos, Complex.two_sin, Complex.cos_mul_I, Complex.cos_add, Complex.sin_add, Complex.cos_sq_add_sin_sq, Complex.cosh_sq_sub_sinh_sq, Real.cos, Real.cosh, Real.tanh, Complex.sameRay_iff, Complex.angle_eq_abs_arg, Complex.norm_sub_le_angle, Complex.mul_angle_le_norm_sub, Circle.exp, Circle.coe_exp, Circle.exp_add, Circle.instCompactSpace, Circle.coe_inv_eq_conj]
   E1: auto
+lower:
+  Real.cos: "the restriction of Complex.cos to the real line; Volume 15 treats the real cosine, and Complex.ofReal_cos links the two"
+  Real.cosh: "the restriction of Complex.cosh to the real line, linked to it by Complex.ofReal_cosh"
+  Real.tanh: "the restriction of Complex.tanh to the real line, linked to it by Complex.ofReal_tanh"
+  Circle.exp: "the parametrization of Circle in the theorem on the circle group, the bundled form of t to exp (t * I)"
 families: []
 requires: [V15.C01, V15.C05, V15.C06, V16.C01]
 reads_with: ["MIL"]
@@ -39,6 +44,11 @@ The series converges absolutely by the ratio test, and $\mathbb{C}$ is complete.
 
 **Definition (Trigonometric and hyperbolic functions).** For $z \in \mathbb{C}$,
 $$\cos z = \frac{e^{iz} + e^{-iz}}{2}, \quad \sin z = \frac{e^{iz} - e^{-iz}}{2i}, \quad \cosh z = \frac{e^{z} + e^{-z}}{2}, \quad \sinh z = \frac{e^{z} - e^{-z}}{2}.$$
+
+**Definition (Real trigonometric and hyperbolic functions).** For real $x$, put $\cos x = \operatorname{Re} \cos x$, $\cosh x = \operatorname{Re} \cosh x$ and $\tanh x = \operatorname{Re} \tanh x$. On the left are the real functions, and on the right are the complex functions at the real point $x$, with $\tanh z = \sinh z / \cosh z$. The complex values at a real point are real, so
+$$\cos x = \frac{e^{ix} + e^{-ix}}{2}, \qquad \cosh x = \frac{e^{x} + e^{-x}}{2}, \qquad \tanh x = \frac{e^{x} - e^{-x}}{e^{x} + e^{-x}}.$$
+
+With these definitions, each identity of the complex functions at real points gives the same identity for the real functions. The values are real because $\overline{e^{w}} = e^{\bar w}$, by the addition formula below: for real $x$ the conjugate of $e^{ix} + e^{-ix}$ is $e^{-ix} + e^{ix}$, and the conjugate of $e^{x} \pm e^{-x}$ is itself. Since $e^{x} e^{-x} = 1$, the inequality of the arithmetic and geometric means gives $\cosh x \ge 1$. Since $e^{x}$ and $e^{-x}$ are positive, $|e^{x} - e^{-x}| < e^{x} + e^{-x}$, so $|\tanh x| < 1$.
 
 **Definition (Unit circle).** The *unit circle* is $\mathbb{T} = \{z \in \mathbb{C} : |z| = 1\}$. It is a subgroup of the multiplicative group $\mathbb{C}^\times$, since $|zw| = |z||w|$ and $|z^{-1}| = |z|^{-1}$.
 
@@ -138,6 +148,13 @@ The statement is `‖x + y‖ = ‖x‖ + ‖y‖ ↔ x = 0 ∨ y = 0 ∨ x.arg 
 ### The library around it
 
 The module `Mathlib.Analysis.Complex.ExponentialBounds` gives numerical bounds for $e$ and for some logarithms. The theorems `Real.exp_one_gt_d9` and `Real.exp_one_lt_d9` put $e$ between $2.7182818283$ and $2.7182818286$, and `Real.exp_one_near_20` gives $e$ to $20$ digits. The consequences `Real.exp_one_gt_two`, `Real.exp_one_lt_three` and `Real.floor_exp_one_eq_two` are the bounds that a proof uses most often, and `Real.exp_neg_one_lt_half` bounds $1/e$. The same module bounds $\log 2$, $\log 3$ and $\log 5$ to ten digits, with `Real.log_two_gt_d9`, `Real.log_two_lt_d9`, `Real.log_three_near_10` and `Real.log_five_near_10`. The proofs evaluate a partial sum of a series with an explicit bound on the remainder, and `norm_num` checks the rational arithmetic.
+
+The real functions and the parametrization of the circle have these entries:
+
+- `Real.cos`: the real cosine, defined as `(Complex.cos x).re`. `Complex.ofReal_cos` says that its cast is `Complex.cos ↑x`, and `Real.cos_sq_add_sin_sq` gives $\cos^2 x + \sin^2 x = 1$.
+- `Real.cosh`: the real hyperbolic cosine, defined as `(Complex.cosh x).re`, with `Real.cosh_eq : cosh x = (exp x + exp (-x)) / 2`, `Real.cosh_pos` and `Real.cosh_sq_sub_sinh_sq`.
+- `Real.tanh`: the real hyperbolic tangent, defined as `(Complex.tanh x).re`, with `Real.tanh_eq_sinh_div_cosh`, `Real.tanh_eq` and `Real.abs_tanh_lt_one : |tanh x| < 1`.
+- `Circle.exp`: the continuous map $t \mapsto e^{it}$ from $\mathbb{R}$ to the circle, with `Circle.coe_exp`, `Circle.exp_add`, `Circle.exp_neg` and the period `Circle.periodic_exp`.
 
 Common errors of a learner:
 

@@ -5,8 +5,12 @@ modules:
   - Mathlib.Analysis.Fourier.Convolution
 explains:
   E3: [SchwartzMap.convolution]
-  E2: [SchwartzMap.convolution_flip, SchwartzMap.convolution_continuous_left, SchwartzMap.fourier_convolution, SchwartzMap.convolution_apply, SchwartzMap.fourier_convolution_apply]
+  E2: [SchwartzMap.convolution_flip, SchwartzMap.convolution_continuous_left, SchwartzMap.fourier_convolution, SchwartzMap.convolution_apply, SchwartzMap.fourier_convolution_apply, Real.fourier_smul_convolution_eq]
   E1: auto
+lower:
+  SchwartzMap.fourier_convolution: "the convolution theorem Real.fourier_bilin_convolution_eq for SchwartzMap.convolution, immediate from its definition by the transform"
+  SchwartzMap.convolution_apply: "the compatibility of SchwartzMap.convolution with the convolution integral MeasureTheory.convolution"
+  Real.fourier_smul_convolution_eq: "the case of Real.fourier_bilin_convolution_eq where B is the scalar multiplication"
 families: []
 requires: [V16.C06, V18.C05, V18.C06, V18.C07]
 reads_with: ["MIL"]
@@ -98,6 +102,12 @@ For `B : F₁ →L[ℂ] F₂ →L[ℂ] F₃` with complete spaces, `convolution 
 <?decl MeasureTheory.Integrable.integrable_convolution?>
 :::
 
+**Corollary (A scalar factor).** Let $f_1 : V \to \mathbb{C}$ and $f_2 : V \to E$ be integrable, with $E$ a complex Banach space. Then $\mathcal{F}(f_1 \star f_2)(\xi) = \mathcal{F}f_1(\xi)\,\mathcal{F}f_2(\xi)$ for every $\xi$, where $(f_1 \star f_2)(x) = \int f_1(y)f_2(x - y)\,dy$.
+
+*Proof.* This is the convolution theorem of Section 1 for the bilinear map $B(c, v) = cv$ of $\mathbb{C} \times E$ into $E$. Step 2 of the last proof shows that the proof holds word for word for a bilinear $B$. $\square$
+
+The corollary needs no Schwartz hypothesis. It is the form for a mollifier, as in the third example below.
+
 ### Examples
 
 **Example (Two Gaussians).** Let $a, b > 0$ and $\gamma_a(x) = e^{-\pi a x^2}$ on $\mathbb{R}$, with $B$ the multiplication of $\mathbb{C}$. By Section 2, $\mathcal{F}\gamma_a(\xi) = a^{-1/2}e^{-\pi\xi^2/a}$. Put $c = \frac{ab}{a + b}$, so $\frac1c = \frac1a + \frac1b$. Then
@@ -122,7 +132,7 @@ Common errors of a learner:
 ::: mathlib
 `Real.fourier_smul_convolution_eq` · `Mathlib.Analysis.Fourier.Convolution`
 
-The transform of the convolution of a scalar function with a vector-valued function is the product of the transforms, with the scalar multiplication as `B`.
+This is the corollary on a scalar factor, with `B = ContinuousLinearMap.lsmul ℂ ℂ` and integrable `f₁` and `f₂`. The conclusion is `𝓕 (f₁ ⋆[lsmul ℂ ℂ] f₂) ξ = 𝓕 f₁ ξ • 𝓕 f₂ ξ`.
 
 <?decl Real.fourier_smul_convolution_eq?>
 <?decl Real.integrable_prod_sub?>

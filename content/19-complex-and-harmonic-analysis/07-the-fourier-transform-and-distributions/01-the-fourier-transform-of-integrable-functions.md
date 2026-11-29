@@ -9,8 +9,16 @@ modules:
   - Mathlib.Analysis.Fourier.BoundedContinuousFunctionChar
 explains:
   E3: [FourierTransform.fourier, Real.fourier_eq, VectorFourier.fourierIntegral, Real.zero_at_infty_fourier, Real.fourier_bilin_convolution_eq, tendsto_integral_exp_inner_smul_cocompact, tendsto_integral_exp_smul_cocompact, FourierTransform.fourierCLM, FourierTransform.fourierInvCLM]
-  E2: [Real.fourier_eq', Real.fourier_real_eq, Real.norm_fourier_le_integral_norm, VectorFourier.norm_fourierIntegral_le_integral_norm, VectorFourier.fourierIntegral_continuous, Real.Lp.fourierTransformCLM, Fourier.fourierIntegral, FourierTransformInv.fourierInv, Real.fourierInv_eq', FourierAdd, FourierSMul, VectorFourier.fourierIntegral_comp_add_right, Real.fourier_comp_linearIsometry, Real.fourier_congr_ae, VectorFourier.integral_fourierIntegral_smul_eq_flip, fourierIntegral_half_period_translate, tendsto_integral_exp_inner_smul_cocompact_of_continuous_compact_support, Real.fourier_mul_convolution_eq, BoundedContinuousFunction.char, BoundedContinuousFunction.charPoly, BoundedContinuousFunction.ext_of_char_eq]
+  E2: [Real.fourier_eq', Real.fourier_real_eq, Real.norm_fourier_le_integral_norm, VectorFourier.norm_fourierIntegral_le_integral_norm, VectorFourier.fourierIntegral_continuous, Real.Lp.fourierTransformCLM, Fourier.fourierIntegral, FourierTransformInv.fourierInv, Real.fourierInv_eq', FourierAdd, FourierSMul, VectorFourier.fourierIntegral_comp_add_right, Real.fourier_comp_linearIsometry, Real.fourier_congr_ae, VectorFourier.integral_fourierIntegral_smul_eq_flip, fourierIntegral_half_period_translate, tendsto_integral_exp_inner_smul_cocompact_of_continuous_compact_support, Real.fourier_mul_convolution_eq, BoundedContinuousFunction.char, BoundedContinuousFunction.charPoly, BoundedContinuousFunction.ext_of_char_eq, Real.tendsto_integral_exp_smul_cocompact, Real.zero_at_infty_vector_fourierIntegral, BoundedContinuousFunction.separatesPoints_charPoly, BoundedContinuousFunction.star_mem_range_charAlgHom]
   E1: auto
+lower:
+  VectorFourier.fourierIntegral_continuous: "the continuity part of the theorem on the bound, for VectorFourier.fourierIntegral"
+  Real.fourier_mul_convolution_eq: "the case B = multiplication of Real.fourier_bilin_convolution_eq"
+  Real.tendsto_integral_exp_smul_cocompact: "the case V = R of tendsto_integral_exp_inner_smul_cocompact"
+  Real.zero_at_infty_vector_fourierIntegral: "tendsto_integral_exp_smul_cocompact written with VectorFourier.fourierIntegral"
+  BoundedContinuousFunction.ext_of_char_eq: "a technical step for the uniqueness of characteristic functions"
+  BoundedContinuousFunction.separatesPoints_charPoly: "a direct consequence of BoundedContinuousFunction.ext_of_char_eq"
+  BoundedContinuousFunction.star_mem_range_charAlgHom: "the closure of BoundedContinuousFunction.charPoly under conjugation"
 families: []
 requires: [V13, V14.C02, V15, V16.C06, V18.C03, V18.C05, V18.C06, V18.C07, V19.C01, V19.C06]
 reads_with: ["MIL"]
@@ -173,8 +181,20 @@ Step 4: the limit. By Steps 2 and 3 the integral is $c\,\mathcal{F}f(\xi_w)$, an
 For `μ` with `μ.IsAddHaarMeasure` on a finite-dimensional real topological vector space `V`, the statement is `Tendsto (fun w : StrongDual ℝ V ↦ ∫ v, fourierChar (-w v) • f v ∂μ) (cocompact (StrongDual ℝ V)) (𝓝 0)`. As in the theorem, there is no integrability hypothesis. The case `V = ℝ` with the Lebesgue measure and `w` a real number is `Real.tendsto_integral_exp_smul_cocompact`.
 
 <?decl tendsto_integral_exp_smul_cocompact?>
-<?decl Real.tendsto_integral_exp_smul_cocompact?>
 <?decl MeasureTheory.Measure.IsAddHaarMeasure?>
+:::
+
+**Corollary (Two special forms).** Let $f$ be integrable. (a) For $f : \mathbb{R} \to E$, $\int e^{-2\pi i v w}f(v)\,dv \to 0$ as $|w| \to \infty$. (b) In the setting of the corollary, let $e(t) = e^{2\pi i t}$ and $L(v, w) = w(v)$ on $W \times W^*$. Then the Fourier integral $\mathcal{F}_{e, \mu, L}f(w)$ tends to $0$ as $w \to \infty$ in $W^*$.
+
+*Proof.* (a) This is the theorem for $V = \mathbb{R}$, where $\langle v, w\rangle = vw$. (b) By the definition of the Fourier integral, $\mathcal{F}_{e, \mu, L}f(w) = \int e^{-2\pi i\,w(v)}f(v)\,d\mu(v)$. This is the integral of the corollary. $\square$
+
+::: mathlib
+`Real.zero_at_infty_vector_fourierIntegral` · `Mathlib.Analysis.Fourier.RiemannLebesgueLemma`
+
+Part (a) is `Real.tendsto_integral_exp_smul_cocompact`, with `fourierChar (-(v * w))` in the integrand. Part (b) is `Real.zero_at_infty_vector_fourierIntegral`: `Tendsto (VectorFourier.fourierIntegral fourierChar μ (topDualPairing ℝ V).flip f) (cocompact (StrongDual ℝ V)) (𝓝 0)`.
+
+<?decl Real.tendsto_integral_exp_smul_cocompact?>
+<?decl Real.zero_at_infty_vector_fourierIntegral?>
 :::
 
 **Theorem (Convolution theorem).** Let $f, g : V \to \mathbb{C}$ be integrable, and $(f * g)(x) = \int f(y)g(x - y)\,dy$. Then $f * g$ is integrable and $\mathcal{F}(f * g) = \mathcal{F}f \cdot \mathcal{F}g$.
@@ -193,6 +213,21 @@ Mathlib's convolution `MeasureTheory.convolution f₁ f₂ B μ` takes a continu
 <?decl Real.fourier_bilin_convolution_eq?>
 <?decl Real.fourier_mul_convolution_eq?>
 <?decl MeasureTheory.convolution?>
+:::
+
+**Proposition (Characters separate points).** Let $e : \mathbb{R} \to \mathbb{C}$ be a continuous character into the unit circle, $e \ne 1$. Let $L : V \times W \to \mathbb{R}$ be a continuous bilinear form with $L(v, \cdot) \ne 0$ for every $v \ne 0$. Put $\chi_w(v) = e(L(v, w))$, a bounded continuous function on $V$. (a) If $\chi_w(v) = \chi_w(v')$ for every $w \in W$, then $v = v'$. (b) The linear span $A$ of the $\chi_w$ is a subalgebra of the bounded continuous functions, and it is closed under complex conjugation. (c) The algebra $A$ separates the points of $V$.
+
+*Proof.* (a) Suppose $v \ne v'$. Then $u = v - v' \ne 0$, so there is a $w$ with $c = L(u, w) \ne 0$. Since $e \ne 1$, there is an $a \in \mathbb{R}$ with $e(a) \ne 1$. Put $w' = (a/c)w$. Then $L(u, w') = a$, and $\chi_{w'}(v)\,\overline{\chi_{w'}(v')} = e(L(u, w')) = e(a) \ne 1$. So $\chi_{w'}(v) \ne \chi_{w'}(v')$. (b) The form $L$ is linear in $w$ and $e$ is a homomorphism, so $\chi_w\chi_{w'} = \chi_{w + w'}$ and $\chi_0 = 1$. Since $|e| = 1$, $\overline{\chi_w} = \chi_{-w}$. So $A$ is closed under products and under conjugation. (c) Each $\chi_w$ is in $A$, so (c) follows from (a). $\square$
+
+::: mathlib
+`BoundedContinuousFunction.ext_of_char_eq` · `Mathlib.Analysis.Fourier.BoundedContinuousFunctionChar`
+
+Part (a) is `ext_of_char_eq`. The span is the range of `BoundedContinuousFunction.charAlgHom`, and part (b) is `star_mem_range_charAlgHom`. This range is the star subalgebra `charPoly`, and part (c) is `separatesPoints_charPoly`, for its image in `C(V, ℂ)`.
+
+<?decl BoundedContinuousFunction.ext_of_char_eq?>
+<?decl BoundedContinuousFunction.star_mem_range_charAlgHom?>
+<?decl BoundedContinuousFunction.separatesPoints_charPoly?>
+<?decl BoundedContinuousFunction.charAlgHom?>
 :::
 
 ### Examples
@@ -215,7 +250,7 @@ and a factor is $1$ when its variable is $0$. Each factor is an integral of a fu
 
 ### The library around it
 
-`Mathlib.Analysis.Fourier.BoundedContinuousFunctionChar` packages the characters $v \mapsto e(L(v, w))$ as bounded continuous functions, `BoundedContinuousFunction.char`. Their span `charPoly` is a star subalgebra. `ext_of_char_eq` shows that the characters separate points when $e \ne 1$ and $L$ is nondegenerate. The index of this edition has no declaration for the Hausdorff-Young inequality on $L^p$ with $1 < p < 2$.
+`Mathlib.Analysis.Fourier.BoundedContinuousFunctionChar` packages the characters $v \mapsto e(L(v, w))$ as bounded continuous functions, `BoundedContinuousFunction.char`. Their span `charPoly` is a star subalgebra. The index of this edition has no declaration for the Hausdorff-Young inequality on $L^p$ with $1 < p < 2$.
 
 Common errors of a learner:
 
@@ -230,7 +265,6 @@ Common errors of a learner:
 
 <?decl BoundedContinuousFunction.char?>
 <?decl BoundedContinuousFunction.charPoly?>
-<?decl BoundedContinuousFunction.ext_of_char_eq?>
 :::
 
 ### Exercises

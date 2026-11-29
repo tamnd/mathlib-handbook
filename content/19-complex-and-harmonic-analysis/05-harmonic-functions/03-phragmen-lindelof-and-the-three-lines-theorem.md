@@ -6,8 +6,17 @@ modules:
   - Mathlib.Analysis.Complex.Hadamard
 explains:
   E3: [PhragmenLindelof.vertical_strip, PhragmenLindelof.eqOn_vertical_strip, "Complex.HadamardThreeLines.norm_le_interp_of_mem_verticalClosedStrip₀₁'", PhragmenLindelof.horizontal_strip, Complex.HadamardThreeLines.norm_le_interpStrip_of_mem_verticalClosedStrip]
-  E2: [PhragmenLindelof.eqOn_horizontal_strip, PhragmenLindelof.quadrant_I, PhragmenLindelof.right_half_plane_of_tendsto_zero_on_real, PhragmenLindelof.right_half_plane_of_bounded_on_real, PhragmenLindelof.isBigO_sub_exp_exp, Complex.HadamardThreeLines.verticalStrip, Complex.HadamardThreeLines.verticalClosedStrip, Complex.HadamardThreeLines.sSupNormIm, Complex.HadamardThreeLines.interpStrip, Complex.HadamardThreeLines.norm_le_interpStrip_of_mem_verticalClosedStrip₀₁, "Complex.HadamardThreeLines.norm_le_interp_of_mem_verticalClosedStrip'"]
+  E2: [PhragmenLindelof.eqOn_horizontal_strip, PhragmenLindelof.isBigO_sub_exp_exp, Complex.HadamardThreeLines.verticalStrip, Complex.HadamardThreeLines.verticalClosedStrip, Complex.HadamardThreeLines.sSupNormIm, Complex.HadamardThreeLines.interpStrip, Complex.HadamardThreeLines.norm_le_interpStrip_of_mem_verticalClosedStrip₀₁, "Complex.HadamardThreeLines.norm_le_interp_of_mem_verticalClosedStrip'", Complex.HadamardThreeLines.invInterpStrip, Complex.HadamardThreeLines.F]
   E1: auto
+lower:
+  PhragmenLindelof.eqOn_horizontal_strip: "the uniqueness form of PhragmenLindelof.horizontal_strip, as PhragmenLindelof.eqOn_vertical_strip is for the vertical strip"
+  Complex.HadamardThreeLines.verticalStrip: "the open strip of the statement of Complex.HadamardThreeLines.norm_le_interpStrip_of_mem_verticalClosedStrip"
+  Complex.HadamardThreeLines.verticalClosedStrip: "the closed strip of the statement of Complex.HadamardThreeLines.norm_le_interpStrip_of_mem_verticalClosedStrip"
+  Complex.HadamardThreeLines.sSupNormIm: "the function M of the statement of Complex.HadamardThreeLines.norm_le_interpStrip_of_mem_verticalClosedStrip"
+  Complex.HadamardThreeLines.interpStrip: "the bound of Complex.HadamardThreeLines.norm_le_interpStrip_of_mem_verticalClosedStrip₀₁, with the case of a zero supremum"
+  Complex.HadamardThreeLines.invInterpStrip: "an auxiliary function of the proof of the three lines theorem, the inverse of the bound shifted by a positive number"
+  Complex.HadamardThreeLines.F: "an auxiliary function of the proof of the three lines theorem: f times Complex.HadamardThreeLines.invInterpStrip"
+  "Complex.HadamardThreeLines.norm_le_interp_of_mem_verticalClosedStrip'": "the form of Complex.HadamardThreeLines.norm_le_interp_of_mem_verticalClosedStrip₀₁' for a general strip, by an affine change of variable"
 families: []
 requires: [V19.C02, V19.C03, V15.C06]
 reads_with: ["MIL"]
@@ -22,7 +31,7 @@ reviewed_by: []
 
 ### Overview
 
-The maximum modulus principle of Chapter 3, Section 2 says: on a bounded domain, a holomorphic function that is continuous up to the boundary takes the maximum of $|f|$ on the boundary. On an unbounded domain this fails. The Phragmen-Lindelof principle restores it under a growth condition at infinity. The allowed growth depends on the domain. This section proves the principle in a vertical strip, gives its forms for half planes and quadrants, and deduces Hadamard's three lines theorem: on a strip, the logarithm of the maximum of $|f|$ on the vertical line $\operatorname{Re} z = x$ is a convex function of $x$.
+The maximum modulus principle of Chapter 3, Section 2 says: on a bounded domain, a holomorphic function that is continuous up to the boundary takes the maximum of $|f|$ on the boundary. On an unbounded domain this fails. The Phragmen-Lindelof principle restores it under a growth condition at infinity. The allowed growth depends on the domain. This section proves the principle in a vertical strip and in a horizontal strip, and deduces Hadamard's three lines theorem: on a strip, the logarithm of the maximum of $|f|$ on the vertical line $\operatorname{Re} z = x$ is a convex function of $x$.
 
 ### Definitions
 
@@ -31,6 +40,11 @@ The maximum modulus principle of Chapter 3, Section 2 says: on a bounded domain,
 **Definition (Holomorphic up to the boundary).** A function $f$ is holomorphic up to the boundary on an open set $U$ when it is complex differentiable on $U$ and continuous on the closure $\overline{U}$.
 
 **Definition (Supremum on a line).** For $f$ bounded on the closed strip and $a \le x \le b$, let $M(x) = \sup_{y \in \mathbb{R}} |f(x + iy)|$.
+
+**Definition (Interpolating functions).** Let $f$ be bounded on $\overline{S}(0, 1)$. The *interpolation* of $M$ is $I(z) = M(0)^{1 - z} M(1)^{z}$ if $M(0) > 0$ and $M(1) > 0$, and $I(z) = 0$ otherwise, where $M^w = e^{w \log M}$. For $\varepsilon > 0$ put
+$$J_\varepsilon(z) = (\varepsilon + M(0))^{z - 1} (\varepsilon + M(1))^{-z}, \qquad F_\varepsilon(z) = J_\varepsilon(z) f(z).$$
+
+The function $I$ is the bound of the three lines theorem, since $|I(z)| = M(0)^{1 - x} M(1)^{x}$ for $\operatorname{Re} z = x$. The function $J_\varepsilon$ is entire with no zero, and $|J_\varepsilon(z)| = (\varepsilon + M(0))^{x - 1} (\varepsilon + M(1))^{-x}$. The shift by $\varepsilon$ makes both bases positive, so $F_\varepsilon$ is defined even when a supremum is $0$. The proof in Mathlib shows $|F_\varepsilon| \le 1$ on the closed strip and lets $\varepsilon \to 0$.
 
 ::: mathlib
 `Complex.HadamardThreeLines.sSupNormIm` · `Mathlib.Analysis.Complex.Hadamard`
@@ -67,7 +81,7 @@ Step 5, the limit. For each $z$ in the closed strip, $|f(z)| \le C'/|g_\varepsil
 ::: mathlib
 `PhragmenLindelof.vertical_strip` · `Mathlib.Analysis.Complex.PhragmenLindelof`
 
-The growth condition is `∃ c < π / (b - a), ∃ B, f =O[comap (abs ∘ im) atTop ⊓ 𝓟 (re ⁻¹' Ioo a b)] fun z ↦ exp (B * exp (c * |z.im|))`. The filter means "large $|\operatorname{Im} z|$ inside the strip", and the constant $A$ is the constant of `IsBigO`. The growth of a difference is `PhragmenLindelof.isBigO_sub_exp_exp`, and the uniqueness is `PhragmenLindelof.eqOn_vertical_strip`.
+The growth condition is `∃ c < π / (b - a), ∃ B, f =O[comap (abs ∘ im) atTop ⊓ 𝓟 (re ⁻¹' Ioo a b)] fun z ↦ exp (B * exp (c * |z.im|))`. The filter means "large $|\operatorname{Im} z|$ inside the strip", and the constant $A$ is the constant of `IsBigO`. The growth of a difference is `PhragmenLindelof.isBigO_sub_exp_exp`, and the uniqueness is `PhragmenLindelof.eqOn_vertical_strip`. The functions of the last definition are `Complex.HadamardThreeLines.interpStrip`, `Complex.HadamardThreeLines.invInterpStrip` and `Complex.HadamardThreeLines.F`.
 
 <?decl PhragmenLindelof.vertical_strip?>
 <?decl PhragmenLindelof.eqOn_vertical_strip?>
@@ -87,15 +101,11 @@ The domain is `im ⁻¹' Ioo a b` and the growth filter is `comap (abs ∘ re) a
 <?decl PhragmenLindelof.horizontal_strip?>
 :::
 
-The same method works on other domains. On a sector of opening $\pi/\alpha$ the allowed growth is $\exp(B|z|^c)$ with $c < \alpha$, and the auxiliary function is $\exp(-\varepsilon z^{d})$ with $c < d < \alpha$. For a quadrant, $\alpha = 2$. For the right half plane, $\alpha = 1$, but Mathlib allows $c < 2$ by asking a little more on the real axis: the function must be bounded there, or tend to $0$. One proof splits the half plane into two quadrants.
+**Corollary.** Let $f$ and $g$ satisfy the hypotheses of the corollary on $H(a, b)$, with their own constants, and let $f = g$ on the two lines $\operatorname{Im} z = a$ and $\operatorname{Im} z = b$. Then $f = g$ on the closed strip $a \le \operatorname{Im} z \le b$.
 
-::: mathlib
-`PhragmenLindelof.quadrant_I` · `Mathlib.Analysis.Complex.PhragmenLindelof`
+*Proof.* As for the vertical strip: $f - g$ satisfies the growth condition with the larger constants, it vanishes on both lines, and the corollary with $C = 0$ gives $f - g = 0$. $\square$
 
-The growth is `exp (B * ‖z‖ ^ c)` with `c < 2`, and the bounds are on the two half axes. There are versions `quadrant_II` to `quadrant_IV`. The half plane forms are `PhragmenLindelof.right_half_plane_of_bounded_on_real` and `PhragmenLindelof.right_half_plane_of_tendsto_zero_on_real`, and the horizontal strip is `PhragmenLindelof.horizontal_strip`.
-
-<?decl PhragmenLindelof.quadrant_I?>
-:::
+The same method works on other domains. On a sector of opening $\pi/\alpha$ the allowed growth is $\exp(B|z|^c)$ with $c < \alpha$. For a quadrant, $\alpha = 2$. Section 4 of this chapter proves the principle in the four quadrants and in the right half plane.
 
 **Theorem (Hadamard three lines).** Let $f$ be holomorphic up to the boundary on $S(0, 1)$ and bounded on $\overline{S}(0, 1)$. Let $|f| \le M_0$ on $\operatorname{Re} z = 0$ and $|f| \le M_1$ on $\operatorname{Re} z = 1$, with $M_0, M_1 > 0$. Then for $0 \le \operatorname{Re} z = x \le 1$,
 $$|f(z)| \le M_0^{1 - x} M_1^{x}.$$
@@ -133,6 +143,12 @@ The bound is `‖f z‖ ≤ ‖interpStrip' f l u z‖`, where `interpStrip' f l
 
 <?decl Complex.HadamardThreeLines.norm_le_interpStrip_of_mem_verticalClosedStrip?>
 :::
+
+**Corollary (Three lines on any strip).** Let $l < u$ and let $f$ be holomorphic up to the boundary on $S(l, u)$ and bounded on $\overline{S}(l, u)$. Let $|f| \le a$ on the line $\operatorname{Re} z = l$ and $|f| \le b$ on the line $\operatorname{Re} z = u$, with $a, b \ge 0$. Then $|f(z)| \le a^{1 - t} b^{t}$ for $z \in \overline{S}(l, u)$ and $t = (\operatorname{Re} z - l)/(u - l)$, with $0^0 = 1$.
+
+*Proof.* Step 1 of the last proof moves the problem to $g$ on $S(0, 1)$, with $|g| \le a$ on $\operatorname{Re} w = 0$ and $|g| \le b$ on $\operatorname{Re} w = 1$. If $a, b > 0$, the theorem of Hadamard gives the bound. If $a = 0$, then $M_g(0) = 0$, so $g = 0$ by Step 3 of the last proof, and the bound holds. The case $b = 0$ is the same. $\square$
+
+In Mathlib this is `Complex.HadamardThreeLines.norm_le_interp_of_mem_verticalClosedStrip'`, with the real power `a ^ (1 - (z.re - l) / (u - l))`.
 
 ### Examples
 
