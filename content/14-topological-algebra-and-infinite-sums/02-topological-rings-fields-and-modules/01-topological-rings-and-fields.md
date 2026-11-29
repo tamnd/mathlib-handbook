@@ -22,8 +22,19 @@ modules:
   - Mathlib.Topology.Algebra.IntermediateField
 explains:
   E3: [IsTopologicalRing, ContinuousInv₀, IsTopologicalDivisionRing]
-  E2: [IsTopologicalSemiring, IsSemitopologicalRing, IsTopologicalRing.of_addGroup_of_nhds_zero, RingTopology, Subring.topologicalClosure, Ideal.closure, Ideal.closure_eq_of_isClosed, topologicalRing_quotient, QuotientRing.isOpenMap_coe, DivisionRing.finite_of_compactSpace_of_t2Space, IsArtinianRing.finite_of_compactSpace_of_t2Space, Ideal.isOpen_of_isMaximal, Continuous.inv₀, Filter.Tendsto.div, Units.isEmbedding_val₀, Subfield.topologicalClosure, instIsTopologicalDivisionRingReal, Rat.isDenseEmbedding_coe_real, Rat.instTotallyDisconnectedSpace, Complex.subfield_eq_of_closed, Matrix.topologicalRing, Continuous.matrix_det, continuousAt_matrix_inv, Polynomial.continuous, Polynomial.continuous_aeval, MvPolynomial.continuous_eval, ZMod.instDiscreteTopology]
+  E2: [IsTopologicalSemiring, IsSemitopologicalRing, IsTopologicalRing.of_addGroup_of_nhds_zero, RingTopology, Subring.topologicalClosure, Subsemiring.topologicalClosure, Ideal.closure, Ideal.closure_eq_of_isClosed, topologicalRing_quotient, QuotientRing.isOpenMap_coe, DivisionRing.finite_of_compactSpace_of_t2Space, IsArtinianRing.finite_of_compactSpace_of_t2Space, Ideal.isOpen_of_isMaximal, IsLocalRing.isOpen_iff_finite_quotient, IsDedekindDomain.isOpen_iff, Continuous.inv₀, Filter.Tendsto.div, Units.isEmbedding_val₀, Subfield.topologicalClosure, instIsTopologicalDivisionRingReal, Rat.isDenseEmbedding_coe_real, Rat.instTotallyDisconnectedSpace, Rat.not_countably_generated_nhds_infty_opc, Complex.subfield_eq_of_closed, Matrix.topologicalRing, Continuous.matrix_det, continuousAt_matrix_inv, Polynomial.continuous, Polynomial.continuous_aeval, MvPolynomial.continuous_eval, ZMod.instDiscreteTopology, Localization.ringTopology]
   E1: auto
+lower:
+  Subring.topologicalClosure: "the subring of Proposition (Closures), a construction that comes with its proof"
+  Subsemiring.topologicalClosure: "the semiring form of Subring.topologicalClosure, with the same proof"
+  Ideal.isOpen_of_isMaximal: "item 1 of Proposition (Compact commutative rings), a step to the finite quotients of a compact ring"
+  IsArtinianRing.finite_of_compactSpace_of_t2Space: "item 2 of Proposition (Compact commutative rings), an extension of DivisionRing.finite_of_compactSpace_of_t2Space"
+  IsLocalRing.isOpen_iff_finite_quotient: "item 3 of Proposition (Compact commutative rings), a description of the open ideals of a compact local ring"
+  IsDedekindDomain.isOpen_iff: "item 4 of Proposition (Compact commutative rings), a description of the open ideals of a compact Dedekind domain"
+  Rat.not_countably_generated_nhds_infty_opc: "a property of one space, the one point compactification of the rationals, for use as a counterexample"
+  Matrix.topologicalRing: "the first part of Theorem (Matrices), an instance that follows from Proposition (Polynomials)"
+  Continuous.matrix_det: "the second part of Theorem (Matrices), the continuity of a polynomial in the entries"
+  Localization.ringTopology: "a construction from RingTopology.coinduced that applies the coinduced ring topology to the map from R to its localization"
 families: []
 requires: [V06, V13.C01, V13.C04, V13.C05, V14.C01]
 reads_with: ["MIL"]
@@ -72,13 +83,17 @@ A class that extends `IsTopologicalRing K` and `ContinuousInv₀ K`. There is no
 <?decl IsTopologicalDivisionRing?>
 :::
 
+**Definition (Topology of a localization).** Let $R$ be a topological commutative ring and $M$ a submonoid of $R$. The topology of the localization $M^{-1}R$ is the finest ring topology on $M^{-1}R$ for which the map $R \to M^{-1}R$, $r \mapsto r/1$, is continuous. It makes $M^{-1}R$ a topological ring, so a construction that passes to fractions stays inside topological algebra.
+
 ### Theorems and proofs
 
 **Proposition (Closures).** Let $R$ be a topological ring. The closure of a subring is a subring, and the closure of a left ideal is a left ideal. If $K$ is a topological division ring, the closure of a subfield is a subfield.
 
 *Proof.* By Chapter 1, Section 2, the closure $\overline{S}$ of an additive subgroup is an additive subgroup. Let $S$ be a subring. The multiplication $m$ is continuous and $m(S \times S) \subseteq S$, so $m(\overline{S} \times \overline{S}) = m(\overline{S \times S}) \subseteq \overline{S}$. Also $1 \in \overline{S}$. Let $I$ be a left ideal and $r \in R$. The map $x \mapsto rx$ is continuous and maps $I$ into $I$, so it maps $\overline{I}$ into $\overline{I}$. Let $F$ be a subfield of $K$ and $x \in \overline{F}$ with $x \ne 0$. The inversion is continuous at $x$ and maps $F \setminus \{0\}$ into $F$. Each neighbourhood of $x$ that misses $0$ meets $F \setminus \{0\}$, so $x$ is in the closure of $F \setminus \{0\}$ in $K \setminus \{0\}$, and $x^{-1} \in \overline{F}$. $\square$
 
-In Mathlib these closures are `Subring.topologicalClosure`, `Ideal.closure` and `Subfield.topologicalClosure`. A closed ideal is its own closure, `Ideal.closure_eq_of_isClosed`.
+The proof for subrings needs only that the multiplication is separately continuous, and it applies to a subsemiring of a semiring. Let $s \in S$. The map $x \mapsto sx$ maps $S$ into $S$, so it maps $\overline{S}$ into $\overline{S}$. Then let $y \in \overline{S}$. The map $x \mapsto xy$ maps $S$ into the closed set $\overline{S}$, so it maps $\overline{S}$ into $\overline{S}$.
+
+In Mathlib these closures are `Subring.topologicalClosure`, `Subsemiring.topologicalClosure`, `Ideal.closure` and `Subfield.topologicalClosure`. The first two ask only for `IsSemitopologicalRing` or `IsSemitopologicalSemiring`, in accordance with the argument above. A closed ideal is its own closure, `Ideal.closure_eq_of_isClosed`.
 
 **Proposition (Quotients).** Let $I$ be a two sided ideal of a topological ring $R$. The ring $R/I$ with the quotient topology is a topological ring, and the map $R \to R/I$ is open.
 
@@ -101,10 +116,29 @@ The proof does not use the continuity of the inversion. So the theorem holds for
 ::: mathlib
 `DivisionRing.finite_of_compactSpace_of_t2Space` · `Mathlib.Topology.Algebra.Field`
 
-For `[DivisionRing K] [IsTopologicalRing K] [CompactSpace K] [T2Space K]`, the result `Finite K`. The module `Mathlib.Topology.Algebra.Ring.Compact` extends it: `IsArtinianRing.finite_of_compactSpace_of_t2Space` for artinian commutative rings, and `Ideal.isOpen_of_isMaximal`, which states that a maximal ideal of a compact Hausdorff noetherian ring is open.
+For `[DivisionRing K] [IsTopologicalRing K] [CompactSpace K] [T2Space K]`, the result `Finite K`. The module `Mathlib.Topology.Algebra.Ring.Compact` extends it to commutative rings in the proposition below.
 
 <?decl DivisionRing.finite_of_compactSpace_of_t2Space?>
 :::
+
+**Proposition (Compact commutative rings).** Let $R$ be a compact Hausdorff commutative topological ring.
+
+1. If $R$ is noetherian, each maximal ideal of $R$ is open.
+2. If $R$ is artinian, $R$ is finite.
+3. If $R$ is local and noetherian, an ideal $I$ is open if and only if $R/I$ is finite.
+4. If $R$ is a Dedekind domain and not a field, an ideal $I$ is open if and only if $I \ne 0$.
+
+*Proof.* Three facts start the proof. First, an ideal $(a_1, \dots, a_k)$ is the image of the compact space $R^k$ under the continuous map $(r_i) \mapsto \sum_i r_i a_i$, so it is compact and thus closed. Second, by Theorem (Open subgroups) of Chapter 1, Section 2, a closed subgroup of finite index is open, and a subgroup that contains an open subgroup is open. An open subgroup $U$ has finite index, because the cosets of $U$ are a disjoint open cover of the compact space $R$. Third, let $\mathfrak{a}$ and $\mathfrak{b}$ be ideals with $R/\mathfrak{a}$ and $R/\mathfrak{b}$ finite and $\mathfrak{a}$ finitely generated. Then $\mathfrak{a}/\mathfrak{a}\mathfrak{b}$ is a finitely generated module over the finite ring $R/\mathfrak{b}$, so $R/\mathfrak{a}\mathfrak{b}$ is finite.
+
+(1) A maximal ideal $\mathfrak{m}$ is finitely generated, so it is closed. Then $R/\mathfrak{m}$ is a compact Hausdorff field, so it is finite by the theorem on compact division rings. So $\mathfrak{m}$ is closed of finite index, and it is open.
+
+(2) An artinian ring is noetherian, it has finitely many maximal ideals $\mathfrak{m}_1, \dots, \mathfrak{m}_k$, and its Jacobson radical $J = \mathfrak{m}_1 \cap \dots \cap \mathfrak{m}_k$ satisfies $J^n = 0$ for an $n$. By (1) and the Chinese remainder theorem, $R/J \cong \prod_i R/\mathfrak{m}_i$ is finite. By the third fact, $R/J^n = R$ is finite.
+
+(3) If $I$ is open, $R/I$ is finite by the second fact. Conversely, let $R/I$ be finite and let $\mathfrak{m}$ be the maximal ideal. The finite local ring $R/I$ is artinian, so its maximal ideal $\mathfrak{m}/I$ is nilpotent, and $\mathfrak{m}^n \subseteq I$ for an $n$. By the first and third facts, $\mathfrak{m}^n$ is closed of finite index, so it is open, and $I$ is open.
+
+(4) Let $I \ne 0$. Then $I$ is a product of maximal ideals, so it is closed of finite index by (1) and the third fact, and it is open. Conversely, if $0$ is open, then $R$ is discrete and compact, so it is finite. A finite domain is a field, which is false. $\square$
+
+In Mathlib the four items are `Ideal.isOpen_of_isMaximal`, `IsArtinianRing.finite_of_compactSpace_of_t2Space`, `IsLocalRing.isOpen_iff_finite_quotient` and `IsDedekindDomain.isOpen_iff`. The last one takes the hypothesis `¬IsField R`. The finite quotients of the third fact come from `Ideal.finite_quotient_pow`, and the open powers of item 3 are `IsLocalRing.isOpen_maximalIdeal_pow`. The ring $\mathbb{Z}_p$ of Chapter 3 is an example for items 3 and 4.
 
 ### Examples
 
@@ -113,6 +147,12 @@ For `[DivisionRing K] [IsTopologicalRing K] [CompactSpace K] [T2Space K]`, the r
 **Example (The $p$-adic topology on $\mathbb{Z}$).** Fix a prime $p$ and give $\mathbb{Z}$ the topology in which the sets $a + p^n\mathbb{Z}$ form a basis. The ideals $p^n\mathbb{Z}$ are open subgroups, so addition and negation are continuous. For multiplication, $(x + p^n a)(y + p^n b) - xy = p^n(ay + xb + p^n ab) \in p^n\mathbb{Z}$. So $\mathbb{Z}$ is a topological ring. It is Hausdorff, since $\bigcap_n p^n\mathbb{Z} = \{0\}$. In this topology $p^n \to 0$, and the sequence $s_n = (p^n - 1)/(p - 1)$ is Cauchy, since $s_m - s_n \in p^n\mathbb{Z}$ for $m \ge n$. If $s_n \to z \in \mathbb{Z}$, then $(p - 1)z = \lim (p^n - 1) = -1$, which is impossible for $p \ne 2$. So the ring is not complete. Its completion is the ring $\mathbb{Z}_p$ of Chapter 3. Each $\mathbb{Z}/p^n\mathbb{Z}$ is the quotient by an open ideal, and it is discrete, in accordance with `ZMod.instDiscreteTopology`.
 
 **Counterexample (A ring topology on a field that is not a field topology).** Give $\mathbb{Q}$ the topology in which the sets $a + n!\mathbb{Z}$, for $a \in \mathbb{Q}$ and $n \ge 1$, form a basis. Use the criterion of `IsTopologicalRing.of_addGroup_of_nhds_zero`. The sets $n!\mathbb{Z}$ are subgroups, so $\mathbb{Q}$ is a topological group. Also $n!\mathbb{Z} \cdot n!\mathbb{Z} \subseteq n!\mathbb{Z}$. For $x_0 = a/b$ with $b \ge 1$ and $n \ge m + b$, the integer $n!/b$ is a multiple of $m!$, so $x_0 \cdot n!\mathbb{Z} \subseteq m!\mathbb{Z}$. So $\mathbb{Q}$ is a Hausdorff topological ring. The inversion is not continuous at $1$: $x_n = 1 + n! \to 1$, but $x_n^{-1} - 1 = -n!/(1 + n!)$ is not an integer, so it is not in $1!\mathbb{Z} = \mathbb{Z}$. So a field with a ring topology need not be a topological field, and the class `ContinuousInv₀` is a real extra condition.
+
+**Proposition (The one-point compactification of $\mathbb{Q}$).** In the one-point compactification $\mathbb{Q} \cup \{\infty\}$, the point $\infty$ has no countable basis of neighbourhoods.
+
+*Proof.* The neighbourhoods of $\infty$ are the sets that contain a set $\{\infty\} \cup (\mathbb{Q} \setminus K)$ with $K$ compact. A countable basis would give compact sets $K_1 \subseteq K_2 \subseteq \dots$ such that each compact set is in some $K_n$. A compact subset of $\mathbb{Q}$ has empty interior, so there is $x_n \notin K_n$ with $|x_n| < 1/n$. The set $K = \{0\} \cup \{x_n : n \ge 1\}$ is compact, since $x_n \to 0$, but $x_n \in K \setminus K_n$ for each $n$. $\square$
+
+So $\mathbb{Q} \cup \{\infty\}$ is a compact space that is not first countable, and it is not metrizable. In Mathlib the result is `Rat.not_countably_generated_nhds_infty_opc`. Its proof pulls the filter back along $\mathbb{Q} \to \mathbb{Q} \cup \{\infty\}$ with `OnePoint.comap_coe_nhds_infty` and uses `Rat.not_countably_generated_cocompact` and `Rat.interior_compact_eq_empty`.
 
 **Remark (Common errors).** A learner often asks that the inversion of a topological field is continuous on all of $K$. With the junk value $0^{-1} = 0$ this fails in $\mathbb{R}$: $1/x$ has no limit at $0$. A second error is to forget the nonzero hypothesis when a proof uses `Continuous.inv₀` or `Filter.Tendsto.div`. A third error is to think that a ring with a Hausdorff ring topology is a topological field once it is a field. The counterexample on $\mathbb{Q}$ shows that this is false.
 
@@ -123,6 +163,8 @@ The classes are in `Mathlib.Topology.Algebra.Ring.Basic`, `Mathlib.Topology.Alge
 Matrix groups are in `Mathlib.Topology.Algebra.Group.Matrix`. The general linear group $GL_n(R)$ is the group of units of the matrix ring, and the special linear group $SL_n(R)$ has the topology of a subspace of the matrices. For a topological commutative ring $R$, $SL_n(R)$ is a topological group (`Matrix.SpecialLinearGroup.isTopologicalGroup`) and the determinant $GL_n(R) \to R^\times$ is continuous (`Matrix.GeneralLinearGroup.continuous_det`). The inclusion $SL_n(R) \to GL_n(R)$ is an embedding (`Matrix.SpecialLinearGroup.isEmbedding_toGL`), and a closed embedding when $R$ is $T_0$ (`Matrix.SpecialLinearGroup.isClosedEmbedding_toGL`). A continuous ring hom $f : R \to S$ induces continuous maps of these groups (`Continuous.generalLinearGroup_map`, `Continuous.specialLinearGroup_map`). The same pattern holds for inducing maps and embeddings, with names such as `Topology.IsEmbedding.specialLinearGroup_map` and `Topology.IsClosedEmbedding.generalLinearGroup_map`. If $R$ is discrete, then $SL_n(R)$ is discrete (`Matrix.SpecialLinearGroup.instDiscreteTopology`), so $SL_2(\mathbb{Z})$ is a discrete group.
 
 The module `Mathlib.Topology.Algebra.Localization` gives the localization $M^{-1}R$ of a topological commutative ring at a submonoid $M$ the finest ring topology that makes $R \to M^{-1}R$ continuous (`Localization.ringTopology`). With it, $M^{-1}R$ is a topological ring (`instIsTopologicalRingLocalization`).
+
+- `Localization.ringTopology`: the ring topology `RingTopology.coinduced` of the map `(Localization.monoidOf M).toFun` from $R$ to `Localization M`.
 
 The module `Mathlib.Topology.Instances.TrivSqZeroExt` treats the trivial square zero extension $R \oplus M$ of a ring $R$ by a bimodule $M$, with the product $(r, m)(r', m') = (rr', rm' + mr')$. Its topology and its uniformity are those of the product $R \times M$ (`TrivSqZeroExt.nhds_def`, `TrivSqZeroExt.uniformity_def`). So the projections and the inclusions are continuous (`TrivSqZeroExt.continuous_fst`, `TrivSqZeroExt.continuous_snd`, `TrivSqZeroExt.continuous_inl`, `TrivSqZeroExt.continuous_inr`), and over a commutative ring they are bundled as continuous linear maps (`TrivSqZeroExt.fstCLM`, `TrivSqZeroExt.sndCLM`, `TrivSqZeroExt.inlCLM`, `TrivSqZeroExt.inrCLM`). The extension is a topological semiring when $R$ is one, addition on $M$ is continuous and the two actions of $R$ on $M$ are continuous (`TrivSqZeroExt.topologicalSemiring`). Sums are computed in each component (`TrivSqZeroExt.hasSum_fst`, `TrivSqZeroExt.hasSum_snd`, `TrivSqZeroExt.hasSum_inl`, `TrivSqZeroExt.hasSum_inr`), and the extension of complete spaces is complete (`TrivSqZeroExt.instCompleteSpace`). The dual numbers $R[\varepsilon]$ with $\varepsilon^2 = 0$ are the case $M = R$.
 
@@ -136,7 +178,8 @@ Two small modules concern fields. In `Mathlib.Topology.Algebra.Algebra.Rat`, the
 4. (B) Show that the closure of an ideal in a commutative topological ring is an ideal, and that a maximal ideal is either closed or dense.
 5. (B) Let $K$ be a topological field and $f, g : X \to K$ continuous with $g(x) \ne 0$ for all $x$. Show that $f/g$ is continuous.
 6. (B) Show that $GL_n(\mathbb{R})$ is dense in $M_n(\mathbb{R})$. *Hint:* $\det(A + tI)$ is a nonzero polynomial in $t$.
-7. (C) Let $R$ be a topological ring with unit group $R^\times$. Show that $R^\times$ is open if it contains a neighbourhood of $1$. Show that if also the inversion $R^\times \to R^\times$ is continuous at $1$ for the subspace topology, then it is continuous. *Hint:* $x = x_0(x_0^{-1}x)$ and $x^{-1} = (x_0^{-1}x)^{-1}x_0^{-1}$.
+7. (B) Let $R$ be a compact Hausdorff commutative ring and $I$ an open ideal. Show that $I$ is closed and that $R/I$ is a finite discrete ring.
+8. (C) Let $R$ be a topological ring with unit group $R^\times$. Show that $R^\times$ is open if it contains a neighbourhood of $1$. Show that if also the inversion $R^\times \to R^\times$ is continuous at $1$ for the subspace topology, then it is continuous. *Hint:* $x = x_0(x_0^{-1}x)$ and $x^{-1} = (x_0^{-1}x)^{-1}x_0^{-1}$.
 
 ### Notes and history
 

@@ -15,8 +15,12 @@ modules:
   - Mathlib.Topology.Algebra.Semigroup
 explains:
   E3: [ContinuousMul, IsTopologicalGroup, ContinuousSMul]
-  E2: [ContinuousAdd, SeparatelyContinuousMul, ContinuousInv, ContinuousNeg, IsTopologicalAddGroup, ContinuousDiv, continuous_mul, Continuous.mul, Filter.Tendsto.mul, Continuous.inv, Filter.Tendsto.inv, Continuous.div', continuous_pow, Continuous.zpow, Homeomorph.inv, Homeomorph.mulLeft, Homeomorph.mulRight, isOpenMap_mul_left, Prod.continuousMul, Prod.instIsTopologicalGroup, Pi.isTopologicalGroup, Units.instTopologicalSpaceUnits, Units.isEmbedding_embedProduct, Units.topology_eq_inf, Units.isEmbedding_val_mk', Units.instIsTopologicalGroupOfContinuousMul, isTopologicalGroup_of_discreteTopology, ContinuousConstSMul]
+  E2: [ContinuousAdd, SeparatelyContinuousMul, ContinuousInv, ContinuousNeg, IsTopologicalAddGroup, ContinuousDiv, continuous_mul, Continuous.mul, Filter.Tendsto.mul, Continuous.inv, Filter.Tendsto.inv, Continuous.div', continuous_pow, Continuous.zpow, Homeomorph.inv, Homeomorph.mulLeft, Homeomorph.mulRight, isOpenMap_mul_left, Prod.continuousMul, Prod.instIsTopologicalGroup, Pi.isTopologicalGroup, Units.instTopologicalSpaceUnits, Units.isEmbedding_embedProduct, Units.topology_eq_inf, Units.isEmbedding_val_mk', Units.instIsTopologicalGroupOfContinuousMul, isTopologicalGroup_of_discreteTopology, ContinuousConstSMul, Continuous.smul, Filter.Tendsto.smul, Units.continuousSMul]
   E1: auto
+lower:
+  Continuous.smul: "the form for maps of the class ContinuousSMul: composition of the action with a pair of continuous maps"
+  Filter.Tendsto.smul: "the form of Continuous.smul for limits along a filter"
+  Units.continuousSMul: "a consequence of ContinuousSMul and Units.continuous_val: the action of the units is the action of M composed with the inclusion"
 families: []
 requires: [V05, V13.C01, V13.C02, V13.C04]
 reads_with: ["MIL"]
@@ -127,6 +131,10 @@ The topology on `Mˣ`, induced by `Units.embedProduct M : Mˣ →* M × Mᵐᵒ�
 
 The converse of (a) is false: the counterexample below has continuous translations and an action that is not continuous. Part (b) is `Continuous.smul`, and its form for limits is `Filter.Tendsto.smul`.
 
+**Proposition.** Let a monoid $M$ act continuously on $X$. (a) If $f : A \to M$ tends to $c$ and $g : A \to X$ tends to $a$ along a filter $F$ on $A$, then $t \mapsto f(t) \cdot g(t)$ tends to $c \cdot a$ along $F$. (b) The group $M^\times$ acts continuously on $X$ by $u \cdot x = \alpha(u) \cdot x$.
+
+*Proof.* (a) The map $t \mapsto (f(t), g(t))$ tends to $(c, a)$ in $M \times X$, because its two components do. The action is continuous at $(c, a)$, so the composite tends to $c \cdot a$. (b) The action of $M^\times$ is the action of $M$ composed with $\alpha \times \mathrm{id} : M^\times \times X \to M \times X$. The map $\alpha$ is continuous by the theorem on units, so the composite is continuous. $\square$
+
 ### Examples
 
 **Example (The circle).** Let $S^1 = \{z \in \mathbb{C} : |z| = 1\}$ with the multiplication of $\mathbb{C}$ and the subspace topology. The multiplication $(z, w) \mapsto zw$ is the restriction of a polynomial map $\mathbb{R}^4 \to \mathbb{R}^2$, so it is continuous. On $S^1$ the inverse is $z^{-1} = \bar z$, the restriction of a linear map. So $S^1$ is a topological group. Section 3 builds the same group as the quotient $\mathbb{R}/\mathbb{Z}$.
@@ -148,6 +156,10 @@ The units theorem repairs this. Each element of $(\mathbb{R}, +)$ is an additive
 The classes form a small hierarchy. `SeparatelyContinuousMul` is below `ContinuousMul`, and `IsTopologicalGroup` extends `ContinuousMul` and `ContinuousInv`. Each lemma has an additive twin, made by the attribute `to_additive`: `Continuous.add` for `Continuous.mul`, `Homeomorph.addLeft` for `Homeomorph.mulLeft`, `IsTopologicalAddGroup` for `IsTopologicalGroup`. The lemmas `Continuous.mul`, `Filter.Tendsto.mul`, `Continuous.inv` and `Continuous.zpow` have forms for each kind of continuity (`ContinuousAt`, `ContinuousOn`). The power $x \mapsto x^n$ is continuous by induction on $n$ (`continuous_pow`). The prime in `Continuous.div'` separates the group form from the form `Continuous.div` for division in a field, which needs a nonzero denominator.
 
 Actions have their own classes. `ContinuousConstSMul Γ X` says that each map $x \mapsto \gamma \cdot x$ is continuous, and `ContinuousSMul M X` says that $(m, x) \mapsto m \cdot x$ is continuous on $M \times X$. A topological monoid acts continuously on itself by multiplication. A group with the discrete topology is a topological group, `isTopologicalGroup_of_discreteTopology`.
+
+- `Continuous.smul`: if `f : Y → M` and `g : Y → X` are continuous, then `f • g` is continuous.
+- `Filter.Tendsto.smul`: if `f` tends to `c` and `g` tends to `a` along a filter `l`, then `fun x ↦ f x • g x` tends to `c • a`.
+- `Units.continuousSMul`: the instance `ContinuousSMul Mˣ X` from `ContinuousSMul M X`.
 
 ### Exercises
 

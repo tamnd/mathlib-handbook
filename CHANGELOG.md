@@ -6,6 +6,7 @@ Each release has a section. The newest release is first.
 
 ### Changed
 
+- V14: the docstring pass of M8 gives 17 names E3 and lowers 157 names with a reason. It adds 11 new theory sections (#136).
 - V28: the docstring pass of M8 gives 2 names E3 and lowers 183 names with a reason. It adds 5 new theory sections (#135).
 - V24: the docstring pass of M8 gives 3 names E3 and lowers 156 names with a reason. It adds 1 new theory section (#134).
 

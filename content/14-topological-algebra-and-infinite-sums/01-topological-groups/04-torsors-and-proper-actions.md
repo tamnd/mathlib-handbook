@@ -12,8 +12,10 @@ modules:
   - Mathlib.Topology.Algebra.Constructions.DomMulAct
   - Mathlib.Topology.Algebra.AsymptoticCone
 explains:
-  E2: [IsTopologicalAddTorsor, Homeomorph.vaddConst, ProperSMul, properSMul_iff, t2Space_quotient_mulAction_of_properSMul, properlyDiscontinuousSMul_iff_properSMul, ProperConstSMul, DomMulAct.mkHomeomorph, asymptoticCone, mem_asymptoticCone_iff]
+  E2: [IsTopologicalAddTorsor, Homeomorph.vaddConst, properSMul_iff, properlyDiscontinuousSMul_iff_properSMul, ProperConstSMul, DomMulAct.mkHomeomorph, mem_asymptoticCone_iff]
   E1: auto
+lower:
+  properlyDiscontinuousSMul_iff_properSMul: "the case of a discrete group of MulAction.properSMul_iff_isCompact_setOfPred_inter_nonempty of Section 13, where compact return sets are finite"
 families: []
 requires: [V05, V13.C01, V13.C04, V13.C05]
 reads_with: []
@@ -61,7 +63,7 @@ $$G \times X \to X \times X, \qquad (g, x) \mapsto (g \cdot x, x)$$
 
 is a proper map in the sense of `IsProperMap`. The definition is `properSMul_iff`, and the field is `ProperSMul.isProperMap_smul_pair`. A proper map is continuous, so a proper action is continuous: this is the instance `ProperSMul.toContinuousSMul`. The additive form is `ProperVAdd`, and each result below has a `VAdd` twin.
 
-The main use of the class is the orbit space. The lemma `t2Space_quotient_mulAction_of_properSMul` says that the quotient of $X$ by the orbit relation `MulAction.orbitRel G X` is Hausdorff. The proof is short. The orbit relation is the image of the proper map above, and a proper map has a closed image. The quotient map of a group action is open. A space whose quotient map is open and whose relation is closed has a Hausdorff quotient. The lemma `t2Space_of_properSMul_of_t1Group` gives the second consequence: if $G$ is $T_1$ and acts properly, then $X$ is Hausdorff.
+The main use of the class is the orbit space. The lemma `t2Space_quotient_mulAction_of_properSMul` says that the quotient of $X$ by the orbit relation `MulAction.orbitRel G X` is Hausdorff. The proof is short. The orbit relation is the image of the proper map above, and a proper map has a closed image. The quotient map of a group action is open. A space whose quotient map is open and whose relation is closed has a Hausdorff quotient. The lemma `t2Space_of_properSMul_of_t1Group` gives the second consequence: if $G$ is $T_1$ and acts properly, then $X$ is Hausdorff. Section 12 of this chapter treats the class `ProperSMul` and these two results in full, with proofs and examples.
 
 The library has these instances and constructors.
 
@@ -76,7 +78,11 @@ A test with filters is often easier than the definition. The lemma `properSMul_i
 
 #### Discrete groups and compactly generated spaces
 
-For a discrete group the classical notion is a properly discontinuous action: for compact $K$ and $L$, only finitely many $g$ satisfy $g K \cap L \ne \emptyset$. The module `Mathlib.Topology.Algebra.ProperAction.CompactlyGenerated` compares the two notions. The lemma `properlyDiscontinuousSMul_iff_properSMul` says that `ProperlyDiscontinuousSMul G X` and `ProperSMul G X` are equivalent when $G$ is discrete, $X$ is Hausdorff, each $x \mapsto g \cdot x$ is continuous, and $X \times X$ is a `CompactlyCoherentSpace`. A locally compact Hausdorff space satisfies the last condition. The lemma `MulAction.properSMul_iff_isCompact_setOfPred_inter_nonempty` is the general form for a continuous action: under the same condition on $X \times X$, the action is proper if and only if the set of $g$ with $g K \cap L \ne \emptyset$ is compact for each pair of compact sets.
+For a discrete group the classical notion is a properly discontinuous action: for compact $K$ and $L$, only finitely many $g$ satisfy $g K \cap L \ne \emptyset$. The module `Mathlib.Topology.Algebra.ProperAction.CompactlyGenerated` compares the two notions. The lemma `properlyDiscontinuousSMul_iff_properSMul` says that `ProperlyDiscontinuousSMul G X` and `ProperSMul G X` are equivalent when $G$ is discrete, $X$ is Hausdorff, each $x \mapsto g \cdot x$ is continuous, and $X \times X$ is a `CompactlyCoherentSpace`. A locally compact Hausdorff space satisfies the last condition. The lemma `MulAction.properSMul_iff_isCompact_setOfPred_inter_nonempty` is the general form for a continuous action: under the same condition on $X \times X$, the action is proper if and only if the set of $g$ with $g K \cap L \ne \emptyset$ is compact for each pair of compact sets. Section 13 of this chapter proves this lemma in full.
+
+**Proposition (Discrete groups).** Let a discrete group $G$ act on a Hausdorff space $X$ with each map $x \mapsto g \cdot x$ continuous, and let $X \times X$ be compactly coherent. Then the action is properly discontinuous if and only if it is proper.
+
+*Proof idea.* The action is continuous, since $G \times X$ is the union of the open sets $\{g\} \times X$. A compact subset of the discrete space $G$ is finite. So the test of Section 13 by compact sets $\{g : g K \cap L \ne \emptyset\}$ is the definition of proper discontinuity. $\square$
 
 #### Proper scalar maps
 
@@ -89,6 +95,8 @@ The instances cover the usual cases. A group action with continuous scalar maps 
 The type `Mᵈᵐᵃ` (the structure `DomMulAct M`) is a copy of `M` that acts on functions $f : \alpha \to \beta$ by $(c \cdot f)(a) = f(m \cdot a)$, where $m$ is the element of `M` behind $c$, that is `DomMulAct.mk.symm c`. The module `Mathlib.Topology.Algebra.Constructions.DomMulAct` gives `Mᵈᵐᵃ` the topology of `M`. The main declaration is `DomMulAct.mkHomeomorph : M ≃ₜ Mᵈᵐᵃ`, and the simp lemma `DomMulAct.coe_mkHomeomorph` says that its function is `DomMulAct.mk`. The module transfers each separation and countability axiom by an instance, for example `DomMulAct.instT2Space`, `DomMulAct.instLocallyCompactSpace` and `DomMulAct.instSecondCountableTopology`. It also states the embedding facts `DomMulAct.isEmbedding_mk`, `DomMulAct.isOpenEmbedding_mk` and `DomMulAct.isClosedEmbedding_mk`, and the neighbourhood identity `DomMulAct.map_mk_nhds`.
 
 #### Asymptotic cones
+
+Section 8 of this chapter treats the asymptotic cone in full. It proves that a closed convex set contains each ray from one of its points in a direction of its cone. The summary below lists the library.
 
 Let $k$ be an ordered field and let $P$ be an affine space over a topological vector space $V$. The filter `AffineSpace.asymptoticNhds k P v` describes the points that go to infinity in the direction $v$. The lemma `AffineSpace.asymptoticNhds_eq_smul_vadd` gives the formula
 

@@ -4,9 +4,19 @@ kind: theory
 modules:
   - Mathlib.Topology.Algebra.Module.Spaces.WeakBilin
   - Mathlib.Topology.Algebra.Module.LocallyConvex
+  - Mathlib.Topology.Algebra.Module.IsWeak
 explains:
   E3: [WeakBilin.instTopologicalSpace, LocallyConvexSpace]
+  E2: [LinearMap.IsWeak.continuous_eval, LinearMap.IsWeak.continuous_of_continuous_eval, LinearMap.IsWeak.tendsto_iff_forall_eval_tendsto, WeakBilin.continuous_of_continuous_eval, WeakBilin.isWeak, WeakBilin.instContinuousAdd, WeakBilin.instContinuousSMul]
   E1: auto
+lower:
+  LinearMap.IsWeak.continuous_eval: "part (a) of the universal property of the weak topology WeakBilin.instTopologicalSpace, for a topology with the class LinearMap.IsWeak"
+  LinearMap.IsWeak.continuous_of_continuous_eval: "part (b) of the universal property of WeakBilin.instTopologicalSpace, for a topology with the class LinearMap.IsWeak"
+  LinearMap.IsWeak.tendsto_iff_forall_eval_tendsto: "the form for limits of part (b) of the universal property of WeakBilin.instTopologicalSpace"
+  WeakBilin.continuous_of_continuous_eval: "part (b) of the universal property of WeakBilin.instTopologicalSpace, for the type copy WeakBilin"
+  WeakBilin.isWeak: "the link between the type copy WeakBilin and the class LinearMap.IsWeak: true by the definition WeakBilin.instTopologicalSpace"
+  WeakBilin.instContinuousAdd: "the additive part of the theorem that WeakBilin.instTopologicalSpace is a vector topology"
+  WeakBilin.instContinuousSMul: "the scalar part of the theorem that WeakBilin.instTopologicalSpace is a vector topology"
 families: []
 requires: [V07, V13.C01, V13.C03, V13.C04, V14.C01]
 reads_with: []
@@ -67,6 +77,18 @@ A class for `[Semiring 𝕜] [PartialOrder 𝕜] [AddCommMonoid E] [Module 𝕜 
 
 In Mathlib part (b) is `WeakBilin.continuous_of_continuous_eval` for one direction, and part (a) is `LinearMap.IsWeak.continuous_eval`.
 
+**Corollary (Weak limits).** Let $\mathcal{L}$ be a filter on a set $A$, $f : A \to E$ and $x \in E$. For $\sigma(E, F)$, $f$ tends to $x$ along $\mathcal{L}$ if and only if $B(f(t), y)$ tends to $B(x, y)$ along $\mathcal{L}$ for each $y \in F$.
+
+*Proof.* For the topology induced by $\beta$, the neighbourhoods of $x$ are the sets $\beta^{-1}(W)$ with $W$ a neighbourhood of $\beta(x)$. So $f$ tends to $x$ if and only if $\beta \circ f$ tends to $\beta(x)$ in $\Bbbk^F$. A map into a product tends to a point if and only if each component tends to the component of the point. The component $y$ of $\beta \circ f$ is $t \mapsto B(f(t), y)$. $\square$
+
+The Mathlib form of the corollary also asks that $x \mapsto B(x, \cdot)$ is injective. The proof above does not use this hypothesis.
+
+**Proposition.** Let $E_\sigma$ be the module $E$ with the topology $\sigma(E, F)$, and $B_\sigma : E_\sigma \times F \to \Bbbk$ the same pairing. Then the topology of $E_\sigma$ is the weak topology of $B_\sigma$.
+
+*Proof.* Both topologies are induced by the same map $\beta$ into $\Bbbk^F$. $\square$
+
+The proposition lets each result on a topology that is weak for a pairing (the class `LinearMap.IsWeak` of Section 7) apply to the type copy `WeakBilin B`.
+
 **Theorem (The weak topology is a vector topology).** Let $\Bbbk$ be a commutative topological ring. With $\sigma(E, F)$, the module $E$ is a topological module over $\Bbbk$: the addition $E \times E \to E$, the negation and the scalar multiplication $\Bbbk \times E \to E$ are continuous.
 
 *Proof.* Apply part (b) of the universal property. For the addition, $X = E \times E$ and $g(x, x') = x + x'$. For each $y$, $B(x + x', y) = B(x, y) + B(x', y)$. This is the composite of the continuous map $(x, x') \mapsto (B(x, y), B(x', y))$ into $\Bbbk \times \Bbbk$ and of the addition of $\Bbbk$, so it is continuous. For the negation, $B(-x, y) = -B(x, y)$ is continuous in $x$ by (a). For the scalar multiplication, $X = \Bbbk \times E$ and $B(cx, y) = cB(x, y)$. This is the composite of $(c, x) \mapsto (c, B(x, y))$ and of the multiplication of $\Bbbk$, so it is continuous. $\square$
@@ -112,6 +134,14 @@ For a complex pairing the same proof works over the real scalars, with the discs
 ### The library around it
 
 Section 7 lists the library around both notions. The predicate `LinearMap.IsWeak` separates the weak topology from the type, so that a space can have its weak topology as its own topology. The type copies `WeakSpace` and `WeakDual` are the two main cases of `WeakBilin`, for the pairing of a topological vector space with its dual, read in the two directions. Over a field such as $\mathbb{R}$ with its order, `LinearOrderedSemiring.toLocallyConvexSpace` gives the local convexity of the field over itself, the first step of the corollary. The separation result `Disjoint.exists_open_convexes` puts a compact convex set and a disjoint closed convex set into disjoint open convex sets of a locally convex space. It is the first step of the geometric form of the Hahn and Banach theorem.
+
+- `LinearMap.IsWeak.continuous_eval`: for a topology with `LinearMap.IsWeak B`, each map `fun x ↦ B x y` is continuous, part (a) of the universal property.
+- `LinearMap.IsWeak.continuous_of_continuous_eval`: for such a topology, a map `f : α → E` is continuous if each map `fun x ↦ B (f x) y` is continuous, part (b).
+- `WeakBilin.continuous_of_continuous_eval`: the same criterion for a map `g : α → WeakBilin B`, with the pairing `WeakBilin.pairing B`.
+- `LinearMap.IsWeak.tendsto_iff_forall_eval_tendsto`: the corollary on weak limits, with the hypothesis `Function.Injective B`.
+- `WeakBilin.isWeak`: the instance `LinearMap.IsWeak (WeakBilin.pairing B)`, the proposition above.
+- `WeakBilin.instContinuousAdd`: the instance `ContinuousAdd (WeakBilin B)` from `ContinuousAdd 𝕜`.
+- `WeakBilin.instContinuousSMul`: the instance `ContinuousSMul 𝕜 (WeakBilin B)` from `ContinuousSMul 𝕜 𝕜`.
 
 ### Exercises
 

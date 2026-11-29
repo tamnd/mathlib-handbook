@@ -11,8 +11,19 @@ modules:
   - Mathlib.Topology.Algebra.Monoid.FunOnFinite
 explains:
   E3: [ContinuousLinearMap, ContinuousLinearEquiv, Submodule.topologicalClosure, StrongDual]
-  E2: [ContinuousLinearMap.toLinearMap, ContinuousLinearMap.continuous, ContinuousLinearMap.comp, ContinuousLinearMap.isClosed_ker, ContinuousLinearMap.smulRight, ContinuousLinearEquiv.toHomeomorph, Submodule.isClosed_topologicalClosure, Submodule.le_topologicalClosure, Submodule.topologicalClosure_minimal, Submodule.dense_iff_topologicalClosure_eq_top, LinearMap.continuous_on_pi, Submodule.isOpenMap_mkQ, Submodule.continuous_mkQ, ContinuousSMul.of_nhds_zero, ClosedSubmodule, ClosedSubmodule.isClosed, Submodule.closure, ContinuousAlgHom, ContinuousAlgHom.continuous, Subalgebra.topologicalClosure, continuous_algebraMap, algebraMapCLM]
+  E2: [ContinuousLinearMap.toLinearMap, ContinuousLinearMap.continuous, ContinuousLinearMap.comp, ContinuousLinearMap.isClosed_ker, ContinuousLinearMap.smulRight, ContinuousLinearEquiv.toHomeomorph, Submodule.isClosed_topologicalClosure, Submodule.le_topologicalClosure, Submodule.topologicalClosure_minimal, Submodule.dense_iff_topologicalClosure_eq_top, LinearMap.continuous_on_pi, Submodule.isOpenMap_mkQ, Submodule.continuous_mkQ, ContinuousSMul.of_nhds_zero, ClosedSubmodule, ClosedSubmodule.isClosed, Submodule.closure, ContinuousAlgHom, ContinuousAlgHom.continuous, Subalgebra.topologicalClosure, continuous_algebraMap, algebraMapCLM, ContinuousLinearEquiv.symm, ContinuousLinearEquiv.ofIsHomeomorph, LinearEquiv.isHomeomorph_iff, ContinuousLinearEquiv.toUnit, ContinuousLinearEquiv.ofUnit, ContinuousLinearMap.addCommMonoid, ContinuousLinearMap.module, ContinuousLinearMap.prodEquiv, ContinuousLinearMap.coprodEquiv]
   E1: auto
+lower:
+  ContinuousLinearEquiv.symm: "the API of the structure ContinuousLinearEquiv: the inverse equivalence"
+  ContinuousLinearEquiv.toHomeomorph: "the API of ContinuousLinearEquiv: it forgets the linear structure and keeps the homeomorphism"
+  ContinuousLinearEquiv.ofIsHomeomorph: "the converse of ContinuousLinearEquiv.toHomeomorph: a LinearEquiv whose map is a homeomorphism"
+  LinearEquiv.isHomeomorph_iff: "a restatement of the definition of IsHomeomorph for a LinearEquiv, used by ContinuousLinearEquiv.ofIsHomeomorph"
+  ContinuousLinearEquiv.toUnit: "the API of ContinuousLinearEquiv: one half of ContinuousLinearEquiv.unitsEquiv"
+  ContinuousLinearEquiv.ofUnit: "the API of ContinuousLinearEquiv: the inverse of ContinuousLinearEquiv.toUnit in ContinuousLinearEquiv.unitsEquiv"
+  ContinuousLinearMap.addCommMonoid: "the API of ContinuousLinearMap: the pointwise sum of continuous linear maps, the additive part of ContinuousLinearMap.module"
+  ContinuousLinearMap.module: "the API of ContinuousLinearMap: the pointwise scalar action that makes the type of continuous linear maps a module"
+  ContinuousLinearMap.prodEquiv: "the universal property of ContinuousLinearMap.prod as a bijection"
+  ContinuousLinearMap.coprodEquiv: "the universal property of ContinuousLinearMap.coprod as a linear equivalence"
 families: []
 requires: [V07, V13.C01, V13.C04, V14.C01]
 reads_with: ["MIL"]
@@ -53,6 +64,8 @@ The type `M ≃L[R] M₂` of linear equivalences with both directions continuous
 <?decl ContinuousLinearEquiv?>
 :::
 
+**Definition (Inverse, homeomorphism and units).** Let $e : M \to N$ be a continuous linear equivalence. Its inverse $e^{-1} : N \to M$ is a continuous linear equivalence. If the linear structure is forgotten, $e$ is a homeomorphism $M \to N$. Conversely, a linear bijection that is a homeomorphism is a continuous linear equivalence. For $N = M$, the continuous linear equivalences $M \to M$ are the units of the monoid of continuous linear maps $M \to M$ under composition: a unit $u$ with inverse $v$ is a bijection, with the continuous linear inverse $v$. These constructions move a statement between linear algebra, topology and the monoid of operators.
+
 **Definition (Dual space).** Let $R$ be a topological ring and $M$ a topological $R$-module. The dual space $M'$ of $M$ is the set of continuous linear maps $M \to R$. Its elements are the continuous linear functionals on $M$.
 
 A linear functional measures a vector by one number, such as a coordinate, a value $f(t)$ or an integral. The algebraic dual contains all linear functionals, and on an infinite-dimensional space many of them are not continuous. The dual space keeps the continuous ones, which are the functionals that respect the topology. The first properties are the proposition on the dual below: $M'$ is a module when $R$ is commutative, and the map $(f, x) \mapsto f(x)$ is bilinear.
@@ -85,6 +98,14 @@ A linear functional measures a vector by one number, such as a coordinate, a val
 
 The commutativity is needed for $rf$ to be linear. In Mathlib the module structure is the instance `ContinuousLinearMap.module`, which asks for `ContinuousConstSMul` and `ContinuousAdd` on the target `R`.
 
+**Proposition (The module of continuous linear maps).** Let $M$ and $N$ be topological modules over a semiring $R$, and assume that addition on $N$ is continuous. Then the continuous linear maps $M \to N$ form a commutative monoid under pointwise addition. If a semiring $S$ acts on $N$ by continuous maps $y \mapsto sy$ that commute with the action of $R$, they form an $S$-module under $(sf)(x) = s f(x)$.
+
+*Proof.* The sum $f + g$ is the composite of $x \mapsto (f(x), g(x))$ and of the addition of $N$, so it is continuous and linear. The map $sf$ is the composite of $f$ and $y \mapsto sy$, so it is continuous; also $(sf)(rx) = r(sf(x))$. The axioms hold at each point, so they hold for the maps. $\square$
+
+**Proposition (Maps and products).** Let $M$, $M_1$, $M_2$, $N$ be topological $R$-modules. The map $(f, g) \mapsto (x \mapsto (f(x), g(x)))$ is a bijection from pairs of continuous linear maps $M \to M_1$, $M \to M_2$ to continuous linear maps $M \to M_1 \times M_2$. If addition on $N$ is continuous, the map $(f, g) \mapsto ((x, y) \mapsto f(x) + g(y))$ is a linear bijection from pairs of continuous linear maps $M_1 \to N$, $M_2 \to N$ to continuous linear maps $M_1 \times M_2 \to N$.
+
+*Proof.* A map into a product is continuous if and only if its components are, so the first inverse is $h \mapsto (p_1 \circ h, p_2 \circ h)$. The second inverse is $h \mapsto (h(\cdot, 0), h(0, \cdot))$, since $h(x, y) = h(x, 0) + h(0, y)$. The second map is linear, since the operations are pointwise. $\square$
+
 **Proposition (Continuity at zero).** Let $f : M \to N$ be a linear map between topological modules. If $f$ is continuous at $0$, then $f$ is continuous.
 
 *Proof.* The map $f$ is a homomorphism of additive topological groups. Apply the proposition on continuity at the identity of Chapter 1, Section 2. $\square$
@@ -106,6 +127,10 @@ The kernel lemma is `ContinuousLinearMap.isClosed_ker`, and the quotient lemmas 
 *Proof.* Let $(r, x) \to (r_0, x_0)$ and write $r = r_0 + s$, $x = x_0 + y$ with $s \to 0$ and $y \to 0$. Then $rx - r_0x_0 = r_0 y + s x_0 + s y$. The three terms tend to $0$ by the three hypotheses, and addition is continuous. $\square$
 
 In Mathlib this is `ContinuousSMul.of_nhds_zero`. It is the usual way to put a topological module structure on a space defined by a basis of neighbourhoods of $0$.
+
+**Proposition.** A linear bijection $f : M \to N$ is a homeomorphism if and only if $f$ and $f^{-1}$ are continuous.
+
+*Proof.* A homeomorphism is a continuous bijection whose inverse map is continuous. The inverse map of $f$ is the inverse linear bijection $f^{-1}$. $\square$
 
 ### Examples
 
@@ -136,6 +161,17 @@ The structure `A →A[R] B`, an algebra hom `A →ₐ[R] B` with a field `cont`.
 ### The library around it
 
 The module `Mathlib.Topology.Algebra.Module.Basic` holds the closures, the quotients and the criteria for continuity. The type `M →L[R] N` and its operations are in `Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic`, and equivalences in `Mathlib.Topology.Algebra.Module.Equiv.Basic`. The map `ContinuousLinearMap.smulRight c f` is $x \mapsto c(x) \cdot f$; with $c$ the identity of $R$ it gives the map $t \mapsto tf$ from $R$ to $M$. Algebras are in `Mathlib.Topology.Algebra.Algebra`.
+
+- `ContinuousLinearEquiv.symm`: the inverse `M₂ ≃SL[σ₂₁] M₁` of `e : M₁ ≃SL[σ₁₂] M₂`.
+- `ContinuousLinearEquiv.toHomeomorph`: the homeomorphism `M₁ ≃ₜ M₂` that underlies `e`.
+- `ContinuousLinearEquiv.ofIsHomeomorph`: a linear equivalence `f` with `IsHomeomorph f` as a continuous linear equivalence.
+- `LinearEquiv.isHomeomorph_iff`: `IsHomeomorph e` holds if and only if `e` and `e.symm` are continuous.
+- `ContinuousLinearEquiv.toUnit`: an equivalence `M ≃L[R] M` as a unit of `M →L[R] M`.
+- `ContinuousLinearEquiv.ofUnit`: a unit of `M →L[R] M` as an equivalence `M ≃L[R] M`, the inverse of `ContinuousLinearEquiv.toUnit` in `ContinuousLinearEquiv.unitsEquiv`.
+- `ContinuousLinearMap.prodEquiv`: the bijection of pairs of maps into `M₁` and `M₂` with maps into `M₁ × M₂`, given by `ContinuousLinearMap.prod`.
+- `ContinuousLinearMap.coprodEquiv`: the linear equivalence of pairs of maps out of `M₁` and `M₂` with maps out of `M₁ × M₂`, given by `ContinuousLinearMap.coprod`.
+- `ContinuousLinearMap.addCommMonoid`: for a target with `ContinuousAdd`, the maps `M₁ →SL[σ₁₂] M₂` form a commutative additive monoid.
+- `ContinuousLinearMap.module`: for a target `N` with `ContinuousConstSMul S N`, `ContinuousAdd N` and `SMulCommClass R S N`, the maps `M →L[R] N` form an `S`-module.
 
 The module `Mathlib.Topology.Algebra.Projectivization` gives the projective space $\mathbb{P}(V)$ of a topological vector space $V$ the quotient topology of the map $V \setminus \{0\} \to \mathbb{P}(V)$, $v \mapsto [v]$ (`Projectivization.mk'`). A map out of $\mathbb{P}(V)$ is continuous if and only if its composite with this map is continuous (`Projectivization.continuous_iff`). When each map $v \mapsto cv$ with $c$ a unit is continuous, the map $v \mapsto [v]$ is open, so it is an open quotient map (`Projectivization.isOpenQuotientMap_mk'`). The module `Mathlib.Topology.Algebra.Monoid.FunOnFinite` shows that for a map $f : X \to Y$ of finite types the map $M^X \to M^Y$ that sums over the fibres of $f$ is continuous (`FunOnFinite.continuous_map`, `FunOnFinite.continuous_linearMap`).
 

@@ -14,8 +14,12 @@ modules:
   - Mathlib.Topology.Algebra.Group.DiscontinuousSubgroup
 explains:
   E3: [OpenSubgroup, Subgroup.topologicalClosure, IsTopologicalGroup.t2Space_iff_one_closed]
-  E2: [exists_nhds_split_inv, exists_closed_nhds_one_inv_eq_mul_subset, inv_mem_nhds_one, map_mul_left_nhds_one, mem_closure_iff_nhds_one, IsTopologicalGroup.t1Space, IsTopologicalGroup.t2Space_of_one_sep, IsTopologicalGroup.regularSpace, Subgroup.isClosed_topologicalClosure, Subgroup.is_normal_topologicalClosure, Subgroup.connectedComponentOfOne, mul_mem_connectedComponent_one, OpenSubgroup.isOpen, OpenSubgroup.isClosed, Subgroup.isOpen_of_mem_nhds, Subgroup.isClosed_of_isOpen, Subgroup.isOpen_mono, Subgroup.isOpen_of_isClosed_of_finiteIndex, continuous_of_continuousAt_one, compact_open_separated_mul_right, IsClosed.mul_left_of_isCompact]
+  E2: [exists_nhds_split_inv, exists_closed_nhds_one_inv_eq_mul_subset, inv_mem_nhds_one, map_mul_left_nhds_one, mem_closure_iff_nhds_one, IsTopologicalGroup.t1Space, IsTopologicalGroup.t2Space_of_one_sep, IsTopologicalGroup.regularSpace, Subgroup.isClosed_topologicalClosure, Subgroup.is_normal_topologicalClosure, Subgroup.connectedComponentOfOne, mul_mem_connectedComponent_one, OpenSubgroup.isOpen, OpenSubgroup.isClosed, Subgroup.isOpen_of_mem_nhds, Subgroup.isClosed_of_isOpen, Subgroup.isOpen_mono, Subgroup.isOpen_of_isClosed_of_finiteIndex, continuous_of_continuousAt_one, compact_open_separated_mul_right, IsClosed.mul_left_of_isCompact, OpenSubgroup.comap]
   E1: auto
+lower:
+  OpenSubgroup.isClosed: "part (b) of the theorem on the structure OpenSubgroup: the complement is a union of open cosets"
+  Subgroup.isOpen_mono: "part (c) of the theorem on OpenSubgroup, a direct consequence of Subgroup.isOpen_of_mem_nhds"
+  OpenSubgroup.comap: "the API of the structure OpenSubgroup: the preimage under a continuous homomorphism"
 families: []
 requires: [V05, V13.C01, V13.C02, V13.C04, V13.C05, V13.C06]
 reads_with: ["MIL"]
@@ -116,6 +120,10 @@ This is `compact_open_separated_mul_right`. Chapter 2 uses it to show that a com
 
 *Proof.* The subgroup $\langle U\rangle$ contains $U$, so it is open by (a) and closed by (b). It is not empty. A connected space has no clopen subset except $\emptyset$ and itself. So $\langle U\rangle = G$. $\square$
 
+**Proposition.** Let $f : G \to N$ be a continuous homomorphism of topological groups and $V$ an open subgroup of $N$. Then $f^{-1}(V)$ is an open subgroup of $G$.
+
+*Proof.* The preimage of a subgroup under a homomorphism is a subgroup. The preimage of an open set under a continuous map is open. $\square$
+
 **Theorem (Identity component).** $G_0$ is a closed normal subgroup of $G$.
 
 *Proof.* A connected component is closed (Volume 13, Chapter 6). The product $G_0 \times G_0$ is connected, and $f(x, y) = xy^{-1}$ maps it onto a connected set that contains $1$. So $f(G_0 \times G_0) \subseteq G_0$, and $G_0$ is a subgroup. For $g \in G$ the homeomorphism $c_g$ maps $G_0$ onto a connected set that contains $c_g(1) = 1$, so $c_g(G_0) \subseteq G_0$. $\square$
@@ -135,6 +143,10 @@ In Mathlib the subgroup is `Subgroup.connectedComponentOfOne`, and `mul_mem_conn
 ### The library around it
 
 Most lemmas of this section live in `Mathlib.Topology.Algebra.Group.Pointwise` and `Mathlib.Topology.Algebra.Group.Neighborhood`, stated with the pointwise products `s * t` and `s⁻¹` of sets. Open subgroups have their own module, `Mathlib.Topology.Algebra.OpenSubgroup`, and closed subgroups are bundled as `ClosedSubgroup` in `Mathlib.Topology.Algebra.Group.ClosedSubgroup`. Each lemma has an additive twin, for example `AddSubgroup.topologicalClosure`.
+
+- `OpenSubgroup.isClosed`: an open subgroup `U : OpenSubgroup G` is a closed set, part (b) of the theorem on open subgroups.
+- `Subgroup.isOpen_mono`: if `H₁ ≤ H₂` and `H₁` is open, then `H₂` is open, part (c).
+- `OpenSubgroup.comap`: the open subgroup `f ⁻¹' V` of `G`, for a monoid hom `f : G →* N`, a proof of `Continuous f` and `V : OpenSubgroup N`.
 
 ### Exercises
 

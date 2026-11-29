@@ -11,8 +11,13 @@ modules:
   - Mathlib.Topology.Algebra.Module.Simple
   - Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
 explains:
-  E2: [Submodule.IsTopCompl, Submodule.ClosedComplemented, Submodule.closedComplemented_iff_exists_isTopCompl, Submodule.projectionL, Submodule.prodEquivOfIsTopCompl, LinearPMap.IsClosed, LinearPMap.IsClosable, LinearPMap.closure, cardinal_eq_of_mem_nhds_zero, LinearMap.isClosed_or_dense_ker]
+  E2: [Submodule.closedComplemented_iff_exists_isTopCompl, Submodule.projectionL, Submodule.prodEquivOfIsTopCompl, LinearPMap.IsClosable, LinearPMap.closure, cardinal_eq_of_mem_nhds_zero, LinearMap.isClosed_or_dense_ker]
   E1: auto
+lower:
+  LinearPMap.IsClosable: "the condition of LinearPMap.isClosable_iff_exists_closed_extension, which proves it equal to the existence of an extension with LinearPMap.IsClosed"
+  LinearPMap.closure: "the construction in LinearPMap.isClosable_iff_exists_closed_extension: the smallest closed extension, unique by LinearPMap.IsClosable.existsUnique"
+  Submodule.projectionL: "the API of Submodule.IsTopCompl: the continuous projection onto p along q with values in M, the composite of Submodule.projectionOntoL with the inclusion"
+  Submodule.prodEquivOfIsTopCompl: "the API of Submodule.IsTopCompl: the identification of the product of p and q with M, whose inverse is built from the two projections"
 families: []
 requires: [V07, V13.C01, V13.C04, V14.C01]
 reads_with: []
@@ -34,6 +39,8 @@ This section first describes the library of topological complements and continuo
 ### The library around it
 
 #### Topological complements
+
+Section 13 of this chapter treats `Submodule.IsTopCompl` and `Submodule.ClosedComplemented` in full. It proves that a submodule is complemented if and only if it has a topological complement. The summary below lists the library.
 
 Let $p$ and $q$ be submodules of a topological module $M$ over a ring $R$. The predicate `Submodule.IsTopCompl p q` says that $p$ and $q$ are complements and that the linear projection onto $p$ along $q$ is continuous. The constructor `Submodule.IsTopCompl.mk` takes a proof of `IsCompl p q` and the continuity of the linear projection `Submodule.projection`. The lemma `Submodule.IsCompl.isTopCompl_iff` states the definition as an equivalence. The relation is symmetric (`Submodule.IsTopCompl.symm` and `Submodule.isTopCompl_comm`), and the projection onto $q$ is $\mathrm{id}$ minus the projection onto $p$.
 
@@ -57,6 +64,10 @@ When the conditions hold, the library gives the continuous objects.
 | `Submodule.ker_projectionL` | its kernel is $q$ |
 | `ContinuousLinearMap.ofIsTopCompl` | maps on $p$ and on $q$ give one map on $M$ |
 
+**Definition (Continuous projection).** Let $p$ and $q$ be topological complements in $M$, and write each $x \in M$ as $x = x_p + x_q$ with $x_p \in p$ and $x_q \in q$. The continuous projection onto $p$ along $q$ is the map $M \to M$, $x \mapsto x_p$. It is the projection of Section 13 with values in $M$, so a proof can compose it with other endomorphisms of $M$.
+
+**Definition (Product equivalence).** Let $M$ be a topological additive group, and let $p$ and $q$ be topological complements. The product equivalence is the continuous linear isomorphism $p \times q \to M$, $(y, z) \mapsto y + z$, with the continuous inverse $x \mapsto (x_p, x_q)$. It identifies $M$ with the topological direct sum of $p$ and $q$. Section 13 of this chapter proves that its inverse is continuous.
+
 The projections and idempotents carry the same information. The lemma `ContinuousLinearMap.isIdempotentElem_iff_eq_projectionL_range_ker` says that a continuous endomorphism $f$ is idempotent if and only if its range and kernel are topological complements and $f$ is the projection onto the range along the kernel. The form `ContinuousLinearMap.IsIdempotentElem.isTopCompl` gives the first half.
 
 A topological complement is closed under a mild condition: $p$ is the kernel of the continuous projection onto $q$, so $p$ is closed when $q$ is $T_1$. The lemma `Submodule.IsTopCompl.isClosed` records the fact. The lemma `Submodule.IsTopCompl.t2Space` says that $p$ is Hausdorff when $q$ is closed.
@@ -72,9 +83,13 @@ The basic cases are `Submodule.closedComplemented_bot` and `Submodule.closedComp
 A partial linear map `E →ₗ.[R] F` (the type `LinearPMap`) is a linear map from a submodule `LinearPMap.domain f` of $E$ to $F$. Its graph is a submodule of $E \times F$. The module `Mathlib.Topology.Algebra.Module.LinearPMap` gives the topological notions for these maps, the setting of unbounded operators on Hilbert spaces.
 
 1. `LinearPMap.IsClosed f` says that the graph of $f$ is closed in $E \times F$.
-2. `LinearPMap.IsClosable f` says that $f$ has a closed extension. By `LinearPMap.isClosable_iff_exists_closed_extension`, this is the same as the existence of a closed $g$ with $f \le g$.
+2. `LinearPMap.IsClosable f` says that the closure of the graph of $f$ is the graph of a partial map. By `LinearPMap.isClosable_iff_exists_closed_extension`, this is the same as the existence of a closed $g$ with $f \le g$.
 3. `LinearPMap.closure f` is the smallest closed extension when $f$ is closable, and $f$ itself otherwise.
-4. `LinearPMap.HasCore f S` says that $S$ is a core: the closure of the restriction of $f$ to $S$ is the closure of $f$.
+4. `LinearPMap.HasCore f S` says that $S$ is a core: the closure of the restriction of $f$ to $S$ is $f$.
+
+**Definition (Closable map and closure).** A partial linear map $f$ is closable if the closure of its graph in $E \times F$ is the graph of a partial linear map $\overline{f}$, the closure of $f$. If $f$ is not closable, Mathlib sets $\overline{f} = f$. The closure turns an operator given on a small domain, such as the derivative on the polynomials, into a closed operator.
+
+Section 12 of this chapter treats `LinearPMap.IsClosed` and `LinearPMap.HasCore` in full. It proves that $f$ is closable if and only if it has a closed extension, and that $\overline{f}$ is then the smallest closed extension.
 
 The main lemma is `LinearPMap.IsClosable.graph_closure_eq_closure_graph`: for a closable $f$, the closure of the graph is the graph of the closure. The lemmas `LinearPMap.le_closure`, `LinearPMap.IsClosable.closure_isClosed` and `LinearPMap.IsClosable.closure_mono` give the order properties. For an injective $f$, the inverse is closed if and only if $f$ is closed (`LinearPMap.inverse_closed_iff`), because the graph of the inverse is the image of the graph under the swap $E \times F \simeq F \times E$. The same argument gives `LinearPMap.inverse_isClosable_iff` and `LinearPMap.inverse_closure`.
 
