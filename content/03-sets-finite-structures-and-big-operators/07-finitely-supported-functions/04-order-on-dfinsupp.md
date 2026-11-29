@@ -9,8 +9,10 @@ modules:
   - Mathlib.Data.DFinsupp.Multiset
   - Mathlib.Data.DFinsupp.NeLocus
 explains:
-  E2: [DFinsupp.le_def, DFinsupp.single_le_iff, DFinsupp.lex_lt_of_lt, DFinsupp.Lex.wellFounded, DFinsupp.wellFoundedLT, Finset.mem_dfinsupp_iff, DFinsupp.card_Icc, DFinsupp.toMultiset_toDFinsupp, DFinsupp.mem_neLocus, DFinsupp.neLocus_eq_support_sub]
+  E2: [DFinsupp.le_def, DFinsupp.single_le_iff, DFinsupp.lex_lt_of_lt, DFinsupp.Lex.wellFounded, DFinsupp.wellFoundedLT, Finset.mem_dfinsupp_iff, DFinsupp.card_Icc, DFinsupp.toMultiset_toDFinsupp, DFinsupp.mem_neLocus, DFinsupp.neLocus_eq_support_sub, DFinsupp.orderEmbeddingToFun]
   E1: auto
+lower:
+  DFinsupp.orderEmbeddingToFun: "the coercion to functions bundled as an order embedding; its content is DFinsupp.le_def, which this section states"
 families: []
 requires: [V03.C03, V03.C06]
 reads_with: []
@@ -33,7 +35,15 @@ Both orders appear in algebra. The pointwise order on $\Pi_0\, i,\ \mathbb{N}$ i
 
 #### The pointwise order
 
-The module `Mathlib.Data.DFinsupp.Order` gives the instances. The order is defined pointwise, and `DFinsupp.le_def` states $f \leq g \leftrightarrow \forall i,\ f\,i \leq g\,i$. The lemma `DFinsupp.coe_le_coe` states the same with the coercions to functions, and `DFinsupp.orderEmbeddingToFun` is the order embedding into $\prod_i \alpha\, i$. The coercion is monotone (`DFinsupp.coe_mono`) and strictly monotone (`DFinsupp.coe_strictMono`). The lattice operations are pointwise too: `DFinsupp.sup_apply` and `DFinsupp.inf_apply` give $(f \sqcup g)\,i = f\,i \sqcup g\,i$ and $(f \sqcap g)\,i = f\,i \sqcap g\,i$, and `DFinsupp.lattice` is the lattice instance.
+The module `Mathlib.Data.DFinsupp.Order` gives the instances. The order is defined pointwise, and `DFinsupp.le_def` states $f \leq g \leftrightarrow \forall i,\ f\,i \leq g\,i$. The lemma `DFinsupp.coe_le_coe` states the same with the coercions to functions.
+
+**Proposition.** The map $f \mapsto (i \mapsto f\,i)$ from $\Pi_0\, i,\ \alpha\, i$ to $\prod_i \alpha\, i$ is an order embedding: it is injective, and $f \leq g$ if and only if $f\,i \leq g\,i$ for each $i$.
+
+*Proof.* The map is injective by `DFinsupp.ext`. The order on $\Pi_0\, i,\ \alpha\, i$ is defined pointwise, so the second claim is the definition of the order, which `DFinsupp.le_def` states. $\square$
+
+- `DFinsupp.orderEmbeddingToFun`: the order embedding of the proposition, with the values `DFinsupp.orderEmbeddingToFun_apply`.
+
+The coercion is monotone (`DFinsupp.coe_mono`) and strictly monotone (`DFinsupp.coe_strictMono`). The lattice operations are pointwise too: `DFinsupp.sup_apply` and `DFinsupp.inf_apply` give $(f \sqcup g)\,i = f\,i \sqcup g\,i$ and $(f \sqcap g)\,i = f\,i \sqcap g\,i$, and `DFinsupp.lattice` is the lattice instance.
 
 Most of the module assumes that each $\alpha\, i$ is a canonically ordered additive monoid, such as $\mathbb{N}$. In this case $0$ is the least element, and the support controls the order.
 

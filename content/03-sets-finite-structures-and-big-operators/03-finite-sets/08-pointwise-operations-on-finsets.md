@@ -9,8 +9,13 @@ modules:
   - Mathlib.Data.Finset.Interval
   - Mathlib.Data.Finset.Sym
 explains:
-  E2: [Finset.image₂, Finset.card_image₂_le, Finset.compls_sups, Set.Sized.card_le, Finset.sum_card_slice, Finset.card_Icc_finset, Finset.covBy_iff_card_sdiff_eq_one, Finset.card_sym2]
+  E2: [Finset.image₂, Finset.card_image₂_le, Finset.compls_sups, Set.Sized.card_le, Finset.sum_card_slice, Finset.card_Icc_finset, Finset.covBy_iff_card_sdiff_eq_one, Finset.card_sym2, Finset.compls, Finset.diffs, Set.Sized, Finset.slice]
   E1: auto
+lower:
+  Finset.compls: "the map of a family along the complement; its main property is the De Morgan rule Finset.compls_sups"
+  Finset.diffs: "the binary image Finset.image₂ of the difference, with the card bound Finset.card_diffs_le"
+  Set.Sized: "a predicate on set families, the hypothesis of the bound Set.Sized.card_le"
+  Finset.slice: "the filter of a family by the card of its members; its main property is the sum rule Finset.sum_card_slice"
 families: []
 requires: [V03.C01, V03.C02]
 reads_with: []
@@ -72,6 +77,11 @@ Let $\alpha$ be a lattice. The module `Mathlib.Data.Finset.Sups` defines five op
 
 The first two are instances of the classes `HasSups` and `HasInfs`, given by `Finset.hasSups` and `Finset.hasInfs`. They are binary images of $\sqcup$ and $\sqcap$, so the card bounds `Finset.card_sups_le` and `Finset.card_infs_le` come from the theorem above. The operations are commutative and associative: `Finset.sups_comm`, `Finset.sups_assoc`, `Finset.infs_comm` and `Finset.infs_assoc`, with `Finset.disjSups_comm` and `Finset.disjSups_assoc` for the disjoint sups in a distributive lattice. A family is closed under unions exactly when $s \mathbin{\underline{\vee}} s = s$, by `Finset.sups_eq_self`, and the power set is such a family: `Finset.powerset_sups_powerset_self`. For two lower sets, the infs is the intersection, by `Finset.infs_eq_inter`. The concrete forms for families of finsets are `Finset.union_mem_sups` and `Finset.inter_mem_infs`.
 
+**Definition (Complements and differences of a family).** Let $s$ and $t$ be finsets of $\alpha$. In a Boolean algebra, the family $s^{c\mathrm{s}}$ holds the complements $a^c$ of the members $a \in s$. In a generalized Boolean algebra with decidable equality, the family `s.diffs t` holds the differences $a \setminus b$ with $a \in s$ and $b \in t$. For a family of finsets of a finite type, these are the family of the complements of the members and the family of the differences of two members. The theorem below relates them to the sups and the infs.
+
+- `Finset.compls`: the map of `s` along the injective map `compl`; `Finset.mem_compls` states $a \in s^{c\mathrm{s}} \iff a^c \in s$, and `Finset.card_compls` gives the card $|s|$.
+- `Finset.diffs`: the binary image `Finset.image₂` of `\` on `s` and `t`; `Finset.mem_diffs` gives its members and `Finset.card_diffs_le` the bound $|s| \cdot |t|$.
+
 The complements turn sups into infs.
 
 **Theorem (De Morgan for families).** In a Boolean algebra, $(s \mathbin{\underline{\vee}} t)^{c\mathrm{s}} = s^{c\mathrm{s}} \mathbin{\overline{\wedge}} t^{c\mathrm{s}}$.
@@ -83,6 +93,11 @@ This is `Finset.compls_sups`. The map $a \mapsto a^c$ is injective, so `Finset.c
 #### Slices and families of a given size
 
 A family $\mathcal{A}$ of finsets is *$r$-sized* when each member has $r$ elements. The module `Mathlib.Data.Finset.Slice` writes this as `Set.Sized r A` for a set `A` of finsets. The *slice* `Finset.slice 𝒜 r`, with the notation `𝒜 # r` in the scope `Finset`, is the family of the members of $\mathcal{A}$ with $r$ elements: `Finset.mem_slice` says $A \in \mathcal{A}_r \iff A \in \mathcal{A} \land |A| = r$, and `Finset.sized_slice` says that the slice is $r$-sized.
+
+**Definition (Sized family and slice).** A set $\mathcal{A}$ of finsets is $r$-sized when $|A| = r$ for each $A \in \mathcal{A}$. The slice $\mathcal{A}_r$ of a finset $\mathcal{A}$ of finsets is the filter $\{A \in \mathcal{A} \mid |A| = r\}$. The slices cut a family into layers by the size of the members. The theorem below counts a family layer by layer, and the inequalities of extremal combinatorics on antichains, such as the theorem of Sperner, compare each layer with $\binom{n}{r}$.
+
+- `Set.Sized`: the predicate `Set.Sized r A`, that is, `∀ x ∈ A, #x = r`.
+- `Finset.slice`: the family `𝒜.slice r`, a filter of `𝒜` by the card.
 
 **Theorem (Bounds for sized families).** Let $\alpha$ be finite with $n$ elements. An $r$-sized family has at most $\binom{n}{r}$ members, and it is an antichain for $\subseteq$. Each family $\mathcal{A}$ satisfies $|\mathcal{A}| = \sum_{r \le n} |\mathcal{A}_r|$.
 

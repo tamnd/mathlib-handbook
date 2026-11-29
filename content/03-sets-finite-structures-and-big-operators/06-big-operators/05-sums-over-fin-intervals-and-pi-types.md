@@ -15,8 +15,10 @@ modules:
   - Mathlib.Algebra.BigOperators.Pi
   - Mathlib.Algebra.Order.BigOperators.Group.LocallyFinite
 explains:
-  E2: [Fin.prod_univ_succ, Fin.prod_univ_castSucc, Fin.prod_const, Fin.prod_univ_add, finFunctionFinEquiv_apply, Finset.prod_Ico_mul_eq_prod_Icc, Finset.prod_insertNone, Finset.prod_mulIndicator_subset, Finset.prod_apply]
+  E2: [Fin.prod_univ_succ, Fin.prod_univ_castSucc, Fin.prod_const, Fin.prod_univ_add, finFunctionFinEquiv_apply, Finset.prod_Ico_mul_eq_prod_Icc, Finset.prod_insertNone, Finset.prod_mulIndicator_subset, Finset.prod_apply, finFunctionFinEquiv]
   E1: auto
+lower:
+  finFunctionFinEquiv: "the expansion in base m of the numbers below m ^ n, a concrete form of the card rule Fintype.card_fun for Fin"
 families: []
 requires: [V03.C03, V03.C04]
 reads_with: []
@@ -67,7 +69,15 @@ The file `Mathlib.Algebra.BigOperators.Fin` also counts. Three equivalences make
 2. `finPiFinEquiv` is an equivalence between the dependent functions $\prod_i \mathrm{Fin}(n_i)$ and $\mathrm{Fin}(\prod_i n_i)$.
 3. `finSigmaFinEquiv` is an equivalence between the dependent pairs $\Sigma_i \mathrm{Fin}(n_i)$ and $\mathrm{Fin}(\sum_i n_i)$.
 
-The first one is the expansion in base $m$: by `finFunctionFinEquiv_apply`, the tuple $(d_0, \ldots, d_{n-1})$ goes to $\sum_{i < n} d_i m^i$. So each number below $m^n$ has exactly one expansion with $n$ digits in base $m$. The map is injective because two expansions with a first difference at the digit $i$ differ by a nonzero multiple of $m^i$ plus a smaller term. It is surjective because the two sides have the same card $m^n$. The tuple $(1, 0, 1)$ in base $2$ goes to $1 + 0 \cdot 2 + 1 \cdot 4 = 5$.
+The first one is the expansion in base $m$: by `finFunctionFinEquiv_apply`, the tuple $(d_0, \ldots, d_{n-1})$ goes to $\sum_{i < n} d_i m^i$.
+
+**Proposition (Expansion in base $m$).** For $m, n \in \mathbb{N}$, the map $(d_0, \ldots, d_{n-1}) \mapsto \sum_{i < n} d_i m^i$ is a bijection from the tuples of digits $d_i < m$ onto $\{0, 1, \ldots, m^n - 1\}$. So each number below $m^n$ has exactly one expansion with $n$ digits in base $m$.
+
+*Proof.* The value is at most $\sum_{i < n} (m - 1) m^i = m^n - 1$, so the map lands in $\{0, \ldots, m^n - 1\}$. Let two tuples differ, and let $i$ be the largest index where they differ. The difference of the values is $(d_i - e_i) m^i$ plus a sum over $j < i$ of absolute value at most $\sum_{j < i} (m - 1) m^j = m^i - 1$. Since $|d_i - e_i| m^i \geq m^i$, the difference is not $0$, and the map is injective. The two finite sets have the same card $m^n$, so the map is also surjective. $\square$
+
+The tuple $(1, 0, 1)$ in base $2$ goes to $1 + 0 \cdot 2 + 1 \cdot 4 = 5$. The inverse reads off the digits: by `finFunctionFinEquiv_symm_apply_val`, the digit $i$ of $a$ is $\lfloor a / m^i \rfloor \bmod m$.
+
+- `finFunctionFinEquiv`: the equivalence `(Fin n → Fin m) ≃ Fin (m ^ n)` of the proposition.
 
 The file `Mathlib.Algebra.BigOperators.Finsupp.Fin` gives the rule `Finsupp.sum_cons` for the finitely supported functions on $\mathrm{Fin}(n + 1)$, and the equivalence `finTwoArrowEquiv'` of the finitely supported functions on $\mathrm{Fin}\ 2$ with $M \times M$.
 

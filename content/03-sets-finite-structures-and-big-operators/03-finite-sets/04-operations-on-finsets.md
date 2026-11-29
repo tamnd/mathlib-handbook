@@ -10,9 +10,20 @@ modules:
   - Mathlib.Data.Finset.Attach
   - Mathlib.Data.Finset.Dedup
   - Mathlib.Data.Finset.Lattice.Basic
+  - Mathlib.Data.Finset.Prod
 explains:
-  E2: [Finset.ext, Finset.mem_insert, Finset.cons_induction, Finset.Nonempty.cons_induction, Finset.mem_erase, Finset.inter_union_distrib_left, Finset.toList_toFinset]
+  E2: [Finset.ext, Finset.mem_insert, Finset.cons_induction, Finset.Nonempty.cons_induction, Finset.mem_erase, Finset.inter_union_distrib_left, Finset.toList_toFinset, Finset.val, Finset.nodup, Finset.empty, Finset.Nonempty, Finset.cons, Finset.erase, Finset.attach, Finset.diag, Finset.offDiag]
   E1: auto
+lower:
+  Finset.val: "the first field of the structure Finset, which Section 1 treats at E3: the underlying multiset"
+  Finset.nodup: "the second field of the structure Finset, which Section 1 treats at E3: the proof that Finset.val has no repetition"
+  Finset.empty: "the API of the definition Finset: the bottom of its order and the base case of Finset.induction_on"
+  Finset.Nonempty: "the positive form of s ≠ ∅ for Finset, equivalent to it by Finset.ne_empty_iff_nonempty"
+  Finset.cons: "the form of insert with a proof of a ∉ s in place of DecidableEq; equal to insert by Finset.cons_eq_insert"
+  Finset.erase: "the operation that removes one point, the finset form of s minus a singleton, with the card rule Finset.card_erase_of_mem"
+  Finset.attach: "a technical device: the finset of the subtype of s, for a function that needs the proof of membership"
+  Finset.diag: "a part of the product s ×ˢ s of Section 3; its card rule Finset.diag_card is a case of the card of an image"
+  Finset.offDiag: "the complement of Finset.diag in s ×ˢ s, with the card rule Finset.offDiag_card from the rules of sum and product of Section 3"
 families: []
 requires: [V03.C01, V03.C02]
 reads_with: []
@@ -37,6 +48,11 @@ Each operation is defined on the underlying multiset of Chapter 2, and each one 
 
 The module `Mathlib.Data.Finset.Defs` defines the structure `Finset` with the two fields `Finset.val`, a multiset, and `Finset.nodup`, a proof that the multiset has no repetition. The constructor is `Finset.mk`, and the lemmas `Finset.mem_def` and `Finset.mem_mk` say that membership is membership in the multiset. The map `Finset.val` is injective: `Finset.val_inj` states $s.\mathrm{val} = t.\mathrm{val} \iff s = t$.
 
+**Definition (The fields of a finset).** A finset $s$ of $\alpha$ is the pair of a multiset $s.\mathrm{val}$ of elements of $\alpha$ and a proof $s.\mathrm{nodup}$ that no element occurs twice in $s.\mathrm{val}$. The first field lets each operation of finsets be computed on the multiset of Chapter 2. The second field is the invariant that each such operation must keep.
+
+- `Finset.val`: the multiset of a finset; by `Finset.val_inj` it determines the finset.
+- `Finset.nodup`: the statement that `s.val` has no repetition, for each finset `s`.
+
 **Theorem (Extensionality).** If $a \in s \iff a \in t$ for each $a$, then $s = t$. This is `Finset.ext`, and `Finset.ext_iff` is the form with an iff.
 
 *Proof sketch.* A multiset with no repetition gives each element the count $0$ or $1$, and the count $1$ exactly to its members. So $s.\mathrm{val}$ and $t.\mathrm{val}$ have the same count function, and they are equal. Then `Finset.val_inj` gives $s = t$. $\square$
@@ -49,11 +65,24 @@ The module also gives the decidability instances. Membership `a ∈ s` is decida
 
 The module `Mathlib.Data.Finset.Empty` gives `Finset.empty`, written `∅`, with `Finset.empty_val` (its multiset is $0$) and `Finset.notMem_empty`. The empty finset is the bottom of the order: `Finset.bot_eq_empty` and `Finset.empty_subset`. The predicate `Finset.Nonempty s` is `∃ x, x ∈ s`, by `Finset.nonempty_def`. It is the positive form of $s \ne \emptyset$, and `Finset.ne_empty_iff_nonempty` connects the two. Mathlib prefers `s.Nonempty` in hypotheses, because it gives a witness at once with `Finset.Nonempty.exists_mem`. The lemma `Finset.Nonempty.mono` says that a superset of a nonempty finset is nonempty, and `Finset.coe_nonempty` moves the predicate to sets.
 
+**Definition (Empty and nonempty finsets).** The empty finset $\emptyset$ is the finset whose multiset is $0$. A finset $s$ is nonempty when some $x$ satisfies $x \in s$. The empty finset is the base case of each induction on finsets. The predicate nonempty is the hypothesis of each statement about a maximum, a minimum or an average of a finset.
+
+**Proposition.** A finset $s$ is nonempty if and only if $s \ne \emptyset$, and if and only if $0 < |s|$.
+
+*Proof.* If $x \in s$, then $s \ne \emptyset$, because $\emptyset$ has no member. If $s$ has no member, then $s$ and $\emptyset$ have the same members, and $s = \emptyset$ by extensionality. The card $|s|$ is $0$ exactly when the multiset of $s$ is $0$, that is, when $s = \emptyset$. $\square$
+
+- `Finset.empty`: the finset with the multiset $0$, written `∅`; `Finset.notMem_empty` says that it has no member.
+- `Finset.Nonempty`: the predicate `∃ x, x ∈ s`; `Finset.ne_empty_iff_nonempty` and `Finset.card_pos` give the two other forms of the proposition.
+
 The module `Mathlib.Data.Finset.Attr` has no declaration. It declares the Aesop rule set `finsetNonempty`. The function `Mathlib.Meta.proveFinsetNonempty` of `Mathlib.Data.Finset.Empty` runs these rules, and the extension of the tactic `positivity` for finsets uses it, for example to prove that the card of a finset is positive.
 
 #### Singletons, insert and cons
 
 The module `Mathlib.Data.Finset.Insert` adds one element to a finset. There are two forms. The function `insert a s` needs `DecidableEq α`, because it tests whether $a$ is already in $s$. Its multiset is `Multiset.ndinsert a s.val` (`Finset.insert_def`). The function `Finset.cons a s h` takes a proof `h : a ∉ s` instead, so it needs no equality test, and its multiset is `a ::ₘ s.val` (`Finset.cons_val`). The two agree: `Finset.cons_eq_insert`. The notation `{a, b, c}` is `insert a (insert b {c})`.
+
+**Definition (Cons).** Let $s$ be a finset, let $a \in \alpha$ and let $h$ be a proof of $a \notin s$. Then $\operatorname{cons} a\, s\, h$ is the finset with the multiset $a ::ₘ s.\mathrm{val}$. Its members are $a$ and the members of $s$. It is the form of the insert for a general proof on a type with no decidable equality, and it is the step of the induction by cons below.
+
+- `Finset.cons`: the finset `cons a s h`; `Finset.mem_cons` gives its members and `Finset.card_cons` gives its card $|s| + 1$.
 
 **Theorem (Membership in an insert).** $b \in \operatorname{insert} a\, s \iff b = a \lor b \in s$. This is `Finset.mem_insert`, and `Finset.mem_cons` is the same rule for `cons`.
 
@@ -95,6 +124,10 @@ The principle for nonempty finsets is the right tool for the maximum and the min
 
 The module `Mathlib.Data.Finset.Erase` defines `Finset.erase s a`, the finset $s \setminus \{a\}$. It needs `DecidableEq α`, and its multiset is the erase of the multiset.
 
+**Definition (Erase).** For a finset $s$ and $a \in \alpha$, $\operatorname{erase} s\, a$ is the finset of the members of $s$ other than $a$. It is the step down in an argument by induction on the card, and it removes one point in the proofs of counting. If $a \in s$, then $|\operatorname{erase} s\, a| + 1 = |s|$, because $s$ is the disjoint union of $\operatorname{erase} s\, a$ and $\{a\}$.
+
+- `Finset.erase`: the finset `s.erase a`, with the multiset `s.val.erase a` (`Finset.erase_val`); `Finset.card_erase_of_mem` and `Finset.card_erase_add_one` give its card.
+
 **Theorem (Membership in an erase).** $b \in \operatorname{erase} s\, a \iff b \ne a \land b \in s$. This is `Finset.mem_erase`.
 
 *Proof sketch.* The multiset $s.\mathrm{val}$ has at most one copy of $a$. Erasing one copy of $a$ removes $a$ and keeps every other element. $\square$
@@ -104,6 +137,10 @@ The other lemmas are the expected ones: `Finset.erase_subset`, `Finset.erase_eq_
 #### Attach
 
 The module `Mathlib.Data.Finset.Attach` defines `Finset.attach s`, a finset of the subtype `{x // x ∈ s}`. It has every element of the subtype, by `Finset.mem_attach`, and its coercion is `Set.univ` (`Finset.coe_attach`). It serves when a function needs the proof $x \in s$, for example a sum $\sum_{x \in s} f(x, h_x)$ where $f$ uses the membership proof.
+
+**Definition (Attach).** For a finset $s$ of $\alpha$, $\operatorname{attach} s$ is the finset of all the pairs $\langle x, h \rangle$ of an element $x \in s$ and a proof $h$ of $x \in s$. Its multiset is the attach of the multiset $s.\mathrm{val}$, so it has no repetition. It has the same card as $s$, and a sum over it is a sum over $s$.
+
+- `Finset.attach`: the finset `s.attach` of the subtype; `Finset.card_attach` gives its card and `Finset.sum_attach` turns a sum over it into a sum over `s`.
 
 #### From lists and multisets to finsets
 
@@ -126,6 +163,17 @@ The module `Mathlib.Data.Finset.Lattice.Basic` defines the union $s \cup t$ and 
 *Proof sketch.* By `Finset.ext`, take an element $a$. By the membership lemmas, the claim is $p \land (q \lor r) \iff (p \land q) \lor (p \land r)$ for the three propositions $a \in s$, $a \in t$, $a \in u$. This is a law of logic. $\square$
 
 The proof is the model for the whole module. Each identity has a name that describes its shape, as for sets: `Finset.union_comm`, `Finset.union_assoc`, `Finset.union_self`, `Finset.inter_comm`, `Finset.inter_assoc`, `Finset.inter_self`, and the four distributive laws `Finset.inter_union_distrib_left`, `Finset.inter_union_distrib_right`, `Finset.union_inter_distrib_left` and `Finset.union_inter_distrib_right`. The order rules are `Finset.subset_union_left`, `Finset.inter_subset_left`, `Finset.union_subset_iff`, `Finset.subset_inter_iff`, `Finset.union_eq_left` ($s \cup t = s \iff t \subseteq s$) and `Finset.inter_eq_left` ($s \cap t = s \iff s \subseteq t$). The coercion lemmas `Finset.coe_union` and `Finset.coe_inter` move the operations to sets. A general lattice lemma also applies to finsets, because `⊔` is `∪` by definition.
+
+#### Diagonal and off-diagonal
+
+**Definition (Diagonal and off-diagonal).** For a finset $s$ of $\alpha$, the diagonal of $s$ is $\{(a, a) : a \in s\}$, and the off-diagonal of $s$ is $\{(a, b) \in s \times s : a \ne b\}$. A count of the ordered pairs of distinct elements of $s$ is a count of the off-diagonal.
+
+**Proposition.** $|\operatorname{diag} s| = |s|$ and $|\operatorname{offDiag} s| = |s| \cdot |s| - |s|$.
+
+*Proof.* The map $a \mapsto (a, a)$ is injective and its image is the diagonal, so the first claim follows. Each pair $(a, b)$ of $s \times s$ has $a = b$ or $a \ne b$, so the two finsets split $s \times s$ into two disjoint parts. The rules of sum and of product of Section 3 give the second claim. $\square$
+
+- `Finset.diag`: the diagonal, with `Finset.diag_card` for its card.
+- `Finset.offDiag`: the off-diagonal, with `Finset.offDiag_card` for its card and `Finset.diag_union_offDiag` for the split of `s ×ˢ s`.
 
 #### Common errors
 

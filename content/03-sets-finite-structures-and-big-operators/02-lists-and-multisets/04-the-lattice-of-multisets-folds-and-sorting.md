@@ -12,7 +12,7 @@ modules:
   - Mathlib.Data.Multiset.Interval
   - Mathlib.Data.Multiset.DershowitzManna
 explains:
-  E2: [Multiset.count_union, Multiset.union_add_inter, Multiset.add_eq_union_iff_disjoint, Multiset.ndinsert, Multiset.ndunion_eq_union, Multiset.sup_le, Multiset.fold_cons_left, Multiset.sort_eq, Multiset.card_Icc, Multiset.wellFounded_isDershowitzMannaLT]
+  E2: [Multiset.count_union, Multiset.union_add_inter, Multiset.add_eq_union_iff_disjoint, Multiset.ndinsert, Multiset.ndunion_eq_union, Multiset.sup_le, Multiset.fold_cons_left, Multiset.sort_eq, Multiset.card_Icc]
   E1: auto
 families: []
 requires: [V01.C02, V03.C01]
@@ -110,7 +110,7 @@ So $M < N$ when $M$ comes from $N$ by the removal of at least one element and th
 
 $$\operatorname{WellFoundedLT}(\alpha) \implies \operatorname{WellFounded}(\operatorname{IsDershowitzMannaLT}).$$
 
-This is `Multiset.wellFounded_isDershowitzMannaLT`, and the instance `Multiset.instWellFoundedIsDershowitzMannaLT` makes it available to the termination proofs of recursive definitions. The rule `Multiset.IsDershowitzMannaLT.trans` gives transitivity. A termination proof assigns to each state a multiset of natural numbers and shows that each step goes down in this order; for example, a step that replaces one number $n$ by any finite number of numbers less than $n$.
+This is `Multiset.wellFounded_isDershowitzMannaLT`, and Section 7 of this chapter proves it. The instance `Multiset.instWellFoundedIsDershowitzMannaLT` makes it available to the termination proofs of recursive definitions. The rule `Multiset.IsDershowitzMannaLT.trans` gives transitivity. A termination proof assigns to each state a multiset of natural numbers and shows that each step goes down in this order; for example, a step that replaces one number $n$ by any finite number of numbers less than $n$.
 
 #### Common errors
 

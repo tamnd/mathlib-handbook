@@ -20,6 +20,9 @@ explains:
   E3: [Set.Finite, Nat.card]
   E2: [Set.Infinite, Finite, Set.ncard, Set.Finite.subset, Set.Finite.toFinset, Set.Finite.union, Set.Finite.image, Set.encard, Set.ncard_union_add_ncard_inter, Finite.of_injective, Finite.of_surjective, Set.finite_coe_iff, Fintype.ofFinite, Set.Finite.induction_on]
   E1: auto
+lower:
+  Finite: "the type form of Set.Finite, which this section treats at E3: Set.Finite s is Finite of the subtype s"
+  Set.Finite.toFinset: "the finset of a finite set, described by Set.Finite.mem_toFinset and Set.Finite.coe_toFinset"
 families: []
 requires: [V03.C03, V03.C04]
 reads_with: ["MIL"]
@@ -50,7 +53,7 @@ The number $n$ is unique: two bijections $\alpha \to \mathrm{Fin}\ n$ and $\alph
 ::: mathlib
 `Finite` · `Mathlib.Basic.Finite.Defs`
 
-`Finite α` is a class with one constructor, `Finite.intro`, that takes an equivalence `α ≃ Fin n`. The class is a proposition, so two proofs of it are equal by definition. This is the main difference with `Fintype α`, which is data and has instances that can differ as terms. The class is stated for any `Sort`, so it applies to propositions too. `Finite.exists_equiv_fin` gives back the `n` and the equivalence, in a `Nonempty`, because a proposition does not hold data.
+`Finite α` is a class with one constructor, `Finite.intro`, that takes an equivalence `α ≃ Fin n`. The class is a proposition, so two proofs of it are equal. `Fintype α` is data, and two of its instances can differ. The class applies to any `Sort`. `Finite.exists_equiv_fin` gives back `n` and the equivalence in a `Nonempty`.
 
 <?decl Finite?>
 :::
@@ -100,7 +103,7 @@ The two directions are `Finite.of_fintype`, an instance, and `Fintype.ofFinite`,
 ::: mathlib
 `Set.Finite.toFinset` · `Mathlib.Data.Set.Finite.Basic`
 
-`hs.toFinset` is the finset of the theorem, for a proof `hs : s.Finite`. Its two main lemmas are `Set.Finite.mem_toFinset`, the membership, and `Set.Finite.coe_toFinset`, which says that the coercion back to a set is `s`. With it, a proof that starts with a finite set can use the finset tools of Chapter 3: the card, the induction and the sums. In the other direction, a finset `t` gives the finite set `(t : Set α)` with the proof `t.finite_toSet`.
+`hs.toFinset` is the finset of the theorem, for a proof `hs : s.Finite`. Its main lemmas are `Set.Finite.mem_toFinset`, the membership, and `Set.Finite.coe_toFinset`, which says that the coercion back to a set is `s`. With it, a proof about a finite set can use the finset tools of Chapter 3. In the other direction, a finset `t` gives the finite set `(t : Set α)` with the proof `t.finite_toSet`.
 
 <?decl Set.Finite.toFinset?>
 :::
@@ -226,7 +229,7 @@ The file `Mathlib.Basic.Finite.Prod` gives the finiteness of products of sets. T
 
 The definition of a finite set by a bijection with $\{1, \ldots, n\}$ is the one of Cantor and of the textbooks. Dedekind, in *Was sind und was sollen die Zahlen?* (1888), took the other route: a set is infinite when it is in bijection with a proper subset of itself. The two definitions agree under the axiom of countable choice, and Section 2 proves this. The extended card $\operatorname{encard}$ is the cardinal number of Cantor, cut at the first infinite cardinal.
 
-In the Lean 3 library, `Set.Finite` was first an inductive predicate with a `Fintype` instance as its field. Kyle Miller added the class `Finite` in 2022, and later `Set.Finite s` became the statement `Finite s`. So the class `Finite`, in the file `Mathlib.Basic.Finite.Defs`, is now the base of the theory. The file `Mathlib.Data.Set.Card` with `encard` and `ncard` is by Peter Nelson, who wrote it for the theory of matroids, where infinite sets are common and a total count with good lemmas helps. MIL uses `Set.Finite` in its chapter on sets and functions.
+Mathlib defines `Set.Finite s` as the statement `Finite s`, so the class `Finite` of `Mathlib.Basic.Finite.Defs` is the base of the theory. The file `Mathlib.Data.Set.Card` with `encard` and `ncard` is by Peter Nelson, who wrote it for the theory of matroids, where infinite sets are common and a total count with good lemmas helps. MIL uses `Set.Finite` in its chapter on sets and functions.
 
 ### Reference
 

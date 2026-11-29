@@ -5,9 +5,11 @@ modules:
   - Mathlib.Data.Finset.Card
   - Mathlib.Data.Finset.Powerset
 explains:
-  E3: [Finset, Finset.card_union_add_card_inter, Finset.card_powerset]
-  E2: [Finset.card, Finset.card_insert_of_notMem, Finset.filter, Finset.card_image_of_injective, Finset.induction_on, Finset.card_le_card]
+  E3: [Finset, Finset.card_union_add_card_inter, Finset.card_powerset, Finset.card, Finset.induction_on]
+  E2: [Finset.card_insert_of_notMem, Finset.filter, Finset.card_image_of_injective, Finset.card_le_card]
   E1: auto
+lower:
+  Finset.filter: "an operation of finsets, the finset form of the set builder notation; its card bound is Finset.card_filter_le"
 families: []
 requires: [V03.C01, V03.C02]
 reads_with: ["MIL", "MSG"]
@@ -53,7 +55,7 @@ A term `s : Finset α` is a structure with the two fields `s.val : Multiset α` 
 
 **Definition (Card).** The card $|s|$ of a finset $s = (m, h)$ is the number of entries of $m$, that is, the length of any list that represents $m$.
 
-Two lists that represent $m$ are permutations of each other, so they have the same length. Thus the card is well defined. Mathlib writes `s.card` or `#s`.
+Two lists that represent $m$ are permutations of each other, so they have the same length. Thus the card is well defined. Mathlib writes `s.card` or `#s`. The first properties come at once from the multiset: $|\emptyset| = 0$, $|\{a\}| = 1$, and $|s| = 0$ only for $s = \emptyset$, because only the empty multiset has no entry. The theorems below compute the card of each operation.
 
 ::: mathlib
 `Finset.card` · `Mathlib.Data.Finset.Card`
@@ -197,7 +199,7 @@ The statement is `#s.powerset = 2 ^ #s`. The proof in Mathlib goes through the m
 
 <?lean MathlibHandbook/V03/C03/Examples.lean#powerset?>
 
-**Example (Induction).** The tactic `induction s using Finset.induction_on` gives a case for $\emptyset$ and a case for `insert a s` with `a ∉ s`.
+**Example (Induction).** For a finset $s$ of $\mathbb{N}$, let $P(s)$ say: $s = \emptyset$, or $s$ has a member $m$ with $x \leq m$ for each $x \in s$. Then $P(\emptyset)$ holds. Let $a \notin s$ and assume $P(s)$. If $s = \emptyset$, take $m = a$. Otherwise put $m' = \max(a, m)$. Each member of $s \cup \{a\}$ is at most $m'$, and $m'$ is a member. So induction on finsets shows that each nonempty finset of $\mathbb{N}$ has a largest member. In Lean, the tactic `induction s using Finset.induction_on` gives a case for $\emptyset$ and a case for `insert a s` with `a ∉ s`.
 
 <?lean MathlibHandbook/V03/C03/Examples.lean#induction?>
 

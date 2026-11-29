@@ -20,6 +20,8 @@ modules:
 explains:
   E2: [Fintype.piFinset, Fintype.mem_piFinset, Fintype.card_finset, Fintype.card_finset_len, Set.toFinset, Set.mem_toFinset, Fintype.ofInjective, Fintype.ofSurjective, Quotient.finChoice, Fin.univ_succ]
   E1: auto
+lower:
+  Set.toFinset: "the bridge from a set with a Fintype instance on its type to Finset; its API is Set.mem_toFinset"
 families: []
 requires: [V03.C02, V03.C03]
 reads_with: []

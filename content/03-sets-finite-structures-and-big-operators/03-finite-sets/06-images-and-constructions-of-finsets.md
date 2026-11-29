@@ -16,8 +16,14 @@ modules:
   - Mathlib.Data.Finset.Piecewise
   - Mathlib.Data.Finset.Update
 explains:
-  E2: [Finset.mem_image, Finset.map_eq_image, Finset.image_subset_iff_subset_preimage, Finset.insertNone_eraseNone, Finset.card_disjSum, Finset.card_toLeft_add_card_toRight, Finset.pi_insert, Finset.card_finsupp, Finset.piecewise_insert]
+  E2: [Finset.mem_image, Finset.map_eq_image, Finset.image_subset_iff_subset_preimage, Finset.insertNone_eraseNone, Finset.card_disjSum, Finset.card_toLeft_add_card_toRight, Finset.pi_insert, Finset.card_finsupp, Finset.piecewise_insert, Finset.image, Finset.map, Finset.subtype, Finset.filterMap, Finset.pi]
   E1: auto
+lower:
+  Finset.image: "the finset form of Set.image of Chapter 1; its main property Finset.card_image_of_injective is in Section 1"
+  Finset.map: "the form of Finset.image for an embedding, with no DecidableEq; equal to it by Finset.map_eq_image"
+  Finset.subtype: "the form of Finset.filter with values in the subtype; Finset.subtype_map maps it back to the filter"
+  Finset.filterMap: "the form of Finset.image for a partial map with values in Option that is injective where it is defined"
+  Finset.pi: "the finset form of Set.pi for functions on a finset, with the card rule Finset.card_pi"
 families: []
 requires: [V03.C01, V03.C02]
 reads_with: []
@@ -41,6 +47,11 @@ The section also gives two operations on functions that a finset controls: `Fins
 #### Image and map
 
 For $f : \alpha \to \beta$ and a finset $s$ of $\alpha$, the image `Finset.image f s` is the finset of the values $f(a)$ with $a \in s$. Its multiset is `(Multiset.map f s.val).dedup`, by `Finset.image_val`, so it needs `DecidableEq β` to remove the repeated values. The map `Finset.map f s` takes an embedding `f : α ↪ β`. An embedding is injective, so the values are already distinct, and `Finset.map` needs no decidable equality. The two operations have the same elements.
+
+**Definition (Image and map).** Let $f : \alpha \to \beta$ and let $s$ be a finset of $\alpha$. The image $f(s)$ is the finset of the values $f(a)$ with $a \in s$. When $f$ is an embedding, the map of $s$ along $f$ is the same finset, computed with no test of equality. The image is the finset form of the image of a set in Chapter 1. It is the main tool of a count by a change of variable: Section 1 proved $|f(s)| = |s|$ for an injective $f$.
+
+- `Finset.image`: the finset `s.image f`, with the multiset `(s.val.map f).dedup` (`Finset.image_val`).
+- `Finset.map`: the finset `s.map f` for `f : α ↪ β`, with the multiset `s.val.map f` (`Finset.map_val`) and the card `#s` (`Finset.card_map`).
 
 **Theorem.** $b \in f(s) \iff \exists a \in s,\ f(a) = b$ (`Finset.mem_image`), and for an embedding $f$, `Finset.map f s = Finset.image f s` (`Finset.map_eq_image`).
 
@@ -66,6 +77,11 @@ The names follow one pattern, as in `Finset.image_union` and `Finset.map_union`:
 The bridge to the language of sets is in `Finset.mapsTo_iff_image_subset` and `Finset.surjOn_iff_subset_image`. The lemma `Finset.fiber_nonempty_iff_mem_image` says that the fiber $\{x \in s : f(x) = y\}$ is nonempty exactly when $y \in f(s)$. For the card, `Finset.card_map` gives $|f(s)| = |s|$ for an embedding, and `Finset.card_image_of_injOn` gives the same for a map that is injective on $s$. These two are in the module of Section 1.
 
 Two other operations go from a finset of $\alpha$ to a finset of a related type. `Finset.subtype p s` is the finset of the elements of $s$ that satisfy $p$, seen in the subtype `{x // p x}`, and `Finset.subtype_map` maps it back to the filter of $s$. `Finset.filterMap f s` applies $f : \alpha \to \mathrm{Option}\ \beta$ and keeps the values `some b`. The equivalences `Equiv.finsetCongr` and `Finset.equivMap` transport finsets along an equivalence of types.
+
+**Definition (Subtype and partial image).** Let $s$ be a finset of $\alpha$. For a decidable predicate $p$, the finset $\operatorname{subtype} p\, s$ of the subtype $\{x \in \alpha : p(x)\}$ holds the elements whose value is in $s$. For $f : \alpha \to \mathrm{Option}\ \beta$ such that $f(a) = \mathrm{some}\ b$ and $f(a') = \mathrm{some}\ b$ imply $a = a'$, the finset $\operatorname{filterMap} f\, s$ holds the $b$ with $f(a) = \mathrm{some}\ b$ for some $a \in s$. The first one moves a filter into the subtype, where a function can use the property $p$. The second one applies a partial function and drops the points where it has no value. The hypothesis on $f$ guarantees that no value occurs twice, so no equality test is needed.
+
+- `Finset.subtype`: the finset `s.subtype p`; `Finset.mem_subtype` gives its members and `Finset.card_subtype` says that its card is the card of the filter.
+- `Finset.filterMap`: the finset `s.filterMap f h`; `Finset.mem_filterMap` states $b \in \operatorname{filterMap} f\, s \iff \exists a \in s,\ f(a) = \mathrm{some}\ b$.
 
 #### Partial images and preimages
 
@@ -102,6 +118,10 @@ For a finset $s$ of $\iota$ and finsets $t_i$ of $\alpha_i$, `s.sigma t` is the 
 #### Finsets of functions
 
 For a finset $s$ of $\alpha$ and a finset $t_a$ for each $a$, the finset `s.pi t` holds the dependent functions $f$ with $f(a) \in t_a$ for each $a \in s$. The functions are defined only on $s$: their type is `(a : α) → a ∈ s → β a`. The membership rule is `Finset.mem_pi`. For the empty finset there is one function, `Finset.Pi.empty`, and `Finset.pi_empty` states this. The step of an induction adds one point.
+
+**Definition (Finset of functions).** Let $s$ be a finset of $\alpha$, and let $t_a$ be a finset of $\beta(a)$ for each $a$. The finset $s.\mathrm{pi}\ t$ holds the functions $f$ defined on the members of $s$ with $f(a) \in t_a$ for each $a \in s$. It is the finset form of the product $\prod_{a \in s} t_a$, and it is the set of choices of one element in each $t_a$. Its card is $\prod_{a \in s} |t_a|$.
+
+- `Finset.pi`: the finset `s.pi t` of functions of type `(a : α) → a ∈ s → β a`; `Finset.mem_pi` gives its members and `Finset.card_pi` gives its card.
 
 **Theorem.** For $a \notin s$, `(insert a s).pi t` is the union over $b \in t_a$ of the images of `s.pi t` under the map that extends a function by the value $b$ at $a$ (`Finset.pi_insert`).
 

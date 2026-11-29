@@ -10,6 +10,9 @@ explains:
   E3: [Multiset.map, Multiset.sum, Multiset.dedup]
   E2: [Multiset.prod, Multiset.sum_cons, Multiset.card_map, Multiset.count_map, Multiset.filter, Multiset.count_filter, Multiset.filter_add_not, Multiset.Nodup, Multiset.nodup_iff_count_le_one, Multiset.count_dedup, Multiset.nodup_dedup]
   E1: auto
+lower:
+  Multiset.filter: "an operation of the API with no new idea; its counts are Multiset.count_filter and Multiset.filter_add_not splits a multiset by a predicate"
+  Multiset.Nodup: "the predicate behind the finsets of Chapter 3; Multiset.nodup_iff_count_le_one gives it in terms of counts"
 families: []
 requires: [V01.C02, V03.C01]
 reads_with: ["MIL", "TPIL"]

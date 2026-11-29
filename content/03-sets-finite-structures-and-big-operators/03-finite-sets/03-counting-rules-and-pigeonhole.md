@@ -8,6 +8,9 @@ explains:
   E3: [Finset.exists_ne_map_eq_of_card_lt_of_maps_to, Finset.card_product]
   E2: [Finset.product, Finset.biUnion, Finset.card_union_of_disjoint, Finset.card_sdiff, Finset.card_inter_add_card_sdiff, Finset.card_le_card_of_injOn, Finset.card_nbij]
   E1: auto
+lower:
+  Finset.product: "the finset form of Set.prod; its main property, the rule of product Finset.card_product, is at E3 in this section"
+  Finset.biUnion: "the finset form of an indexed union of sets, with the counting rule Finset.card_biUnion for a disjoint family"
 families: []
 requires: [V03.C02, V04]
 reads_with: ["MIL"]
@@ -208,9 +211,9 @@ The pattern of names is `Finset.card_<op>`: `Finset.card_product`, `Finset.card_
 
 ### Notes and history
 
-The rules of sum and product are the base of combinatorics and have no single author. The pigeonhole principle is named after Dirichlet, who used it in 1834 under the name *Schubfachprinzip*, the principle of drawers, for his theorem on rational approximation. It appears earlier in a book of Jean Leurechon of 1622. The method of inclusion and exclusion appears in the work of de Moivre on probability (1718), and Sylvester gave the general form in 1883. The theorem of Exercise 7 is due to Erdős and Szekeres (1935).
+The rules of sum and product are the base of combinatorics. The pigeonhole principle has the name *Schubfachprinzip*, the principle of drawers, in the work of Dirichlet, who used it for his theorem on rational approximation. The method of inclusion and exclusion has its first uses in probability. The theorem of Exercise 7 is the theorem of Erdős and Szekeres on monotone subsequences.
 
-In Mathlib, the basic pigeonhole lemma is part of `Mathlib.Data.Finset.Card`, whose authors line names Leonardo de Moura and Jeremy Avigad. The strong forms with fibres and weights are in `Mathlib.Combinatorics.Pigeonhole`, by Kyle Miller and Yury Kudryashov. In the names `Finset.card_nbij` and `Finset.card_bij`, the letter `n` marks the form whose map takes no proof of membership.
+In Mathlib, the basic pigeonhole lemma is part of `Mathlib.Data.Finset.Card`. The strong forms with fibres and weights are in `Mathlib.Combinatorics.Pigeonhole`. In the names `Finset.card_nbij` and `Finset.card_bij`, the letter `n` marks the form whose map takes no proof of membership.
 
 ### Reference
 

@@ -5,10 +5,13 @@ modules:
   - Mathlib.Algebra.BigOperators.Finsupp.Basic
   - Mathlib.Data.Finsupp.Basic
   - Mathlib.Data.Finsupp.Multiset
+  - Mathlib.Data.Finsupp.Single
 explains:
   E3: [Finsupp.sum, Finsupp.mapDomain, Finsupp.sum_add_index']
-  E2: [Finsupp.prod, Finsupp.sum_single_index, Finsupp.sum_of_support_subset, Finsupp.sum_fintype, Finsupp.sum_single, Finsupp.prod_add_index, Finsupp.mapDomain_single, Finsupp.mapDomain_add, Finsupp.mapDomain_comp, Finsupp.mapDomain_injective, Finsupp.sum_mapDomain_index, Finsupp.toMultiset, Finsupp.count_toMultiset, Finsupp.card_toMultiset, Multiset.toFinsupp]
+  E2: [Finsupp.prod, Finsupp.sum_single_index, Finsupp.sum_of_support_subset, Finsupp.sum_fintype, Finsupp.sum_single, Finsupp.prod_add_index, Finsupp.mapDomain_single, Finsupp.mapDomain_add, Finsupp.mapDomain_comp, Finsupp.mapDomain_injective, Finsupp.sum_mapDomain_index, Finsupp.toMultiset, Finsupp.count_toMultiset, Finsupp.card_toMultiset, Multiset.toFinsupp, Finsupp.update]
   E1: auto
+lower:
+  Finsupp.update: "the function with one value changed, equal to Finsupp.erase plus Finsupp.single by Finsupp.update_eq_erase_add_single"
 families: []
 requires: [V03.C02, V03.C06]
 reads_with: ["MIL"]
@@ -118,6 +121,10 @@ The theorem with the hypotheses for all points: `(∀ a, h a 0 = 0) → (∀ a b
 <?decl Finsupp.sum_add_index'?>
 :::
 
+**Proposition (Sum of an update).** Let $g$ be as in the theorem (Additivity of the sum), and let $\operatorname{update}(f, a, b)$ be the function with the value $b$ at $a$ and the value $f(x)$ at each $x \ne a$. Then $$\operatorname{update}(f, a, b).\mathrm{sum}(g) + g(a, f(a)) = f.\mathrm{sum}(g) + g(a, b).$$
+
+*Proof.* Let $e = \operatorname{erase}(a, f)$ of Section 1. Then $\operatorname{update}(f, a, b) = e + \operatorname{single}(a, b)$ and $f = e + \operatorname{single}(a, f(a))$, because the two sides have the same value at each point. By the theorem (Additivity of the sum) and the theorem (Sum over a single), both sides of the claim are equal to $e.\mathrm{sum}(g) + g(a, f(a)) + g(a, b)$. $\square$
+
 **Theorem (Properties of the map of the domain).** Let $M$ be an additive commutative monoid, $\varphi : X \to Y$ and $\psi : Y \to Z$.
 
 1. $\varphi_* \operatorname{single}(a, b) = \operatorname{single}(\varphi(a), b)$.
@@ -178,6 +185,8 @@ The statement `Multiset.count a (toMultiset f) = f a`. The size is `Finsupp.card
 ### The library around it
 
 The file `Mathlib.Algebra.BigOperators.Finsupp.Basic` has the API of `Finsupp.sum` and `Finsupp.prod`, made in pairs by `to_additive`. The rules on the left argument are `Finsupp.sum_zero_index`, `Finsupp.sum_single_index`, `Finsupp.sum_add_index'` and `Finsupp.sum_neg_index`. The rules on the right argument are `Finsupp.sum_add` (a sum of two functions $g_1 + g_2$) and `Finsupp.sum_comm` (two sums exchanged). The bridges to the sums over a fixed finset are `Finsupp.sum_of_support_subset` and `Finsupp.sum_fintype`. The rule `Finsupp.sum_single` is the decomposition of Section 1, and `Finsupp.univ_sum_single` is the same over a finite type. The rule `Finsupp.sum_ite_eq` picks the term at one point. The file `Mathlib.Data.Finsupp.Basic` has `Finsupp.mapDomain` with the rules `_single`, `_add`, `_zero`, `_id`, `_comp`, `_injective`, `_support` and `sum_mapDomain_index`, and it has the other constructions on the domain, for example `Finsupp.comapDomain` along an injective map and `Finsupp.subtypeDomain`. The file `Mathlib.Data.Finsupp.Multiset` has `Finsupp.toMultiset` and `Multiset.toFinsupp` with `Finsupp.toMultiset_single`, `Finsupp.toMultiset_add` and `Finsupp.toMultiset_sum_single`. The scalar multiplication `b • f` and its rule `Finsupp.sum_smul_index` are in `Mathlib.Data.Finsupp.SMul`. The linear forms of these maps, `Finsupp.lsum`, `Finsupp.lmapDomain` and `Finsupp.linearCombination`, are in the volume on linear algebra.
+
+- `Finsupp.update`: the function `f.update a b`, equal to `Function.update` of `f` by `Finsupp.coe_update`, with the support `Finsupp.support_update` and the sum `Finsupp.sum_update_add`.
 
 ### Exercises
 
