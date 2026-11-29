@@ -5,8 +5,8 @@ modules:
   - Mathlib.Probability.Independence.Basic
   - Mathlib.Probability.Independence.Kernel.Indep
 explains:
-  E3: [ProbabilityTheory.IndepSet, ProbabilityTheory.Indep, ProbabilityTheory.iIndep, ProbabilityTheory.IndepSets.indep, ProbabilityTheory.indep_iSup_of_disjoint]
-  E2: [ProbabilityTheory.IndepSets, ProbabilityTheory.iIndepSet, ProbabilityTheory.iIndepSets, ProbabilityTheory.Indep_iff, ProbabilityTheory.IndepSets_iff, ProbabilityTheory.iIndep_iff, ProbabilityTheory.iIndepSet_iff, ProbabilityTheory.iIndepSet_iff_meas_biInter, ProbabilityTheory.indepSet_iff_measure_inter_eq_mul, ProbabilityTheory.IndepSet_iff_Indep, ProbabilityTheory.Indep.symm, ProbabilityTheory.iIndep.indep, ProbabilityTheory.iIndepSets.iIndep, ProbabilityTheory.Kernel.Indep]
+  E3: [ProbabilityTheory.IndepSet, ProbabilityTheory.iIndepSet, ProbabilityTheory.Indep, ProbabilityTheory.iIndep, ProbabilityTheory.IndepSets.indep, ProbabilityTheory.indep_iSup_of_disjoint]
+  E2: [ProbabilityTheory.IndepSets, ProbabilityTheory.iIndepSets, ProbabilityTheory.Indep_iff, ProbabilityTheory.IndepSets_iff, ProbabilityTheory.iIndep_iff, ProbabilityTheory.iIndepSet_iff, ProbabilityTheory.iIndepSet_iff_meas_biInter, ProbabilityTheory.indepSet_iff_measure_inter_eq_mul, ProbabilityTheory.IndepSet_iff_Indep, ProbabilityTheory.Indep.symm, ProbabilityTheory.iIndep.indep, ProbabilityTheory.iIndepSets.iIndep, ProbabilityTheory.Kernel.Indep]
   E1: auto
 families: []
 requires: [V03, V13, V15, V20.C01]
@@ -37,6 +37,16 @@ If $P(A) > 0$, independence says $P(B \mid A) = P(B)$. The product form is prefe
 **Definition (Independent classes and σ-algebras).** Let $\mathcal{C}_1, \mathcal{C}_2$ be families of events. They are *independent* if $P(A_1 \cap A_2) = P(A_1) P(A_2)$ for all $A_1 \in \mathcal{C}_1$ and $A_2 \in \mathcal{C}_2$. A family $(\mathcal{C}_i)_{i \in I}$ is *independent* if for each finite $J \subseteq I$ and each choice $A_i \in \mathcal{C}_i$ ($i \in J$), $P(\bigcap_{i \in J} A_i) = \prod_{i \in J} P(A_i)$. When the $\mathcal{C}_i$ are sub-σ-algebras of $\mathcal{F}$, this is the *independence of σ-algebras*.
 
 Independence of events is a special case: the events $(A_i)$ are independent if and only if the σ-algebras $\sigma(A_i) = \{\emptyset, A_i, A_i^c, \Omega\}$ are independent. One direction is clear. For the other, the product formula for a choice that uses $A_i^c$ follows from the formula for $A_i$ by subtraction: $P(A_i^c \cap B) = P(B) - P(A_i \cap B) = (1 - P(A_i)) P(B)$ when $B$ is an intersection of the other chosen events. Induction on the number of complements gives all cases.
+
+::: mathlib
+`ProbabilityTheory.iIndepSet` · `Mathlib.Probability.Independence.Basic`
+
+`iIndepSet s μ` for `s : ι → Set Ω` is defined as the independence of the σ-algebras `generateFrom {s i}`, by the remark above (`iIndepSet_iff_iIndep`). So the definition does not ask the sets to be measurable. `iIndepSet_iff` unfolds it to the product formula over each `Finset ι` for sets of the σ-algebras `generateFrom {s i}`. For measurable sets, `iIndepSet_iff_meas_biInter` gives the textbook form `μ (⋂ i ∈ S, s i) = ∏ i ∈ S, μ (s i)` for each finset `S`, and `iIndepSet.meas_biInter` is its direction from left to right. The index type is arbitrary, and the measure is an `autoParam` with default `volume`.
+
+<?decl ProbabilityTheory.iIndepSet?>
+:::
+
+The first properties of an independent family $(A_i)_{i \in I}$ follow from the definition and the remark. A subfamily $(A_i)_{i \in K}$, $K \subseteq I$, is independent, because each finite $J \subseteq K$ is a finite subset of $I$. The family is pairwise independent: take $J = \{i, j\}$. If $B_i \in \{A_i, A_i^c\}$ for each $i$, the family $(B_i)$ is independent, because $\sigma(B_i) = \sigma(A_i)$. The indicators $\mathbf{1}_{A_i}$ are independent random variables, in the sense of Section 2, because $\sigma(\mathbf{1}_{A_i}) = \sigma(A_i)$. In Mathlib the last property is `iIndepSet.iIndepFun_indicator`. By the grouping theorem below, events built from disjoint blocks of the family are independent, which is `iIndepSet.indep_generateFrom_of_disjoint`.
 
 ::: mathlib
 `ProbabilityTheory.Indep` · `Mathlib.Probability.Independence.Basic`
@@ -108,6 +118,8 @@ From `∀ i, m i ≤ _mΩ`, `iIndep m μ` and `Disjoint S T` it gives `Indep (�
 
 **Example (The digits of a uniform number).** Let $\Omega = [0, 1)$ with the Lebesgue measure and let $d_n(\omega) \in \{0, 1\}$ be the $n$-th binary digit of $\omega$ (with the expansion that does not end in $1, 1, 1, \ldots$). The event $\{d_1 = a_1, \ldots, d_n = a_n\}$ is an interval of length $2^{-n}$, so $P(d_1 = a_1, \ldots, d_n = a_n) = 2^{-n}$. Summing over the digits that are not fixed shows $P(d_i = a_i \text{ for } i \in J) = 2^{-|J|}$ for each finite $J$. So the events $A_n = \{d_n = 1\}$ are mutually independent, each with probability $1/2$. The interval $[0, 1)$ with its length measure is a model of an infinite sequence of fair coin tosses.
 
+**Example (Divisibility of a random integer).** Let $\Omega = \{1, \ldots, 30\}$ with the uniform probability, and let $A_p$ be the event "$p$ divides $\omega$" for $p = 2, 3, 5$. Then $P(A_2) = 15/30 = 1/2$, $P(A_3) = 10/30 = 1/3$ and $P(A_5) = 6/30 = 1/5$. Distinct primes divide $\omega$ together if and only if their product divides $\omega$. So $P(A_2 \cap A_3) = 5/30 = 1/6$, $P(A_2 \cap A_5) = 3/30 = 1/10$, $P(A_3 \cap A_5) = 2/30 = 1/15$ and $P(A_2 \cap A_3 \cap A_5) = 1/30$. Each value is the product of the probabilities, so the family $(A_2, A_3, A_5)$ is independent. On $\{1, \ldots, 20\}$ the same events are not independent: $P(A_3) = 6/20$, $P(A_5) = 4/20$ and $P(A_3 \cap A_5) = 1/20 \ne 6/100$.
+
 **Example (Two dice).** With two dice, let $A$ = "the first die is even" and $B$ = "the sum is $7$". Then $P(A) = 1/2$, $P(B) = 6/36 = 1/6$, and $A \cap B = \{(2,5), (4,3), (6,1)\}$, so $P(A \cap B) = 3/36 = 1/12 = P(A)P(B)$. The events are independent. With $B'$ = "the sum is $8$", $P(B') = 5/36$ and $A \cap B' = \{(2,6), (4,4), (6,2)\}$, so $P(A \cap B') = 3/36 \ne (1/2)(5/36)$. Independence is a numerical coincidence of the model, not a property that one can see from the description of the events.
 
 **Counterexample (Independence needs a π-system).** Let $\Omega = \{1, 2, 3, 4\}$ with the uniform probability, $\mathcal{C}_1 = \{\{1, 2\}, \{1, 3\}\}$ and $\mathcal{C}_2 = \{\{1, 4\}\}$. Each set has probability $1/2$, and each intersection $\{1\}$ has probability $1/4$, so $\mathcal{C}_1$ and $\mathcal{C}_2$ are independent. But $\{1, 2\} \cap \{1, 3\} = \{1\}$ and $P(\{1\} \cap \{1, 4\}) = 1/4 \ne (1/4)(1/2)$. So $\sigma(\mathcal{C}_1)$ is not independent of $\mathcal{C}_2$. The criterion fails because $\mathcal{C}_1$ is not closed under intersection.
@@ -131,6 +143,8 @@ Common errors of a learner:
 5. (B) Let $p$ be prime and $\Omega = \{1, \ldots, p\}$ with the uniform probability. Show that two events $A, B$ with $0 < P(A), P(B) < 1$ are never independent.
 6. (B) Show that the family $\{d_1 = 1\}, \{d_2 = 1\}, \{d_1 = d_2\}$ of binary digits is pairwise independent but not independent, and identify it with the counterexample with two coins.
 7. (C) Let $(\mathcal{G}_i)_{i \in I}$ be a family of σ-algebras such that for each finite $J$, the family $(\mathcal{G}_i)_{i \in J}$ is independent. Show that $(\mathcal{G}_i)_{i \in I}$ is independent, and explain why the definition was chosen with finite subfamilies.
+
+8. (B) Let $A_1, \ldots, A_n$ be independent events with $P(A_i) = p$. Show that the number $N = \sum_i \mathbf{1}_{A_i}$ of events that occur has the binomial law: $P(N = k) = \binom{n}{k} p^k (1 - p)^{n-k}$. Use the property of complements above.
 
 ### Notes and history
 

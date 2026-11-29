@@ -10,8 +10,8 @@ modules:
   - Mathlib.Probability.Process.PartitionFiltration
   - Mathlib.Probability.Process.LocalProperty
 explains:
-  E3: [MeasureTheory.Filtration, MeasureTheory.StronglyAdapted, MeasureTheory.IsStoppingTime, MeasureTheory.IsStoppingTime.measurableSpace, MeasureTheory.stoppedValue, MeasureTheory.hittingAfter]
-  E2: [MeasureTheory.Filtration.mono, MeasureTheory.Filtration.le, MeasureTheory.Filtration.const, MeasureTheory.Filtration.natural, MeasureTheory.Filtration.stronglyAdapted_natural, MeasureTheory.Adapted, MeasureTheory.stronglyAdapted_iff_adapted, MeasureTheory.IsStronglyProgressive, MeasureTheory.StronglyAdapted.isStronglyProgressive_of_discrete, MeasureTheory.IsStronglyPredictable, MeasureTheory.IsStronglyPredictable.stronglyAdapted, MeasureTheory.IsStronglyPredictable.measurable_add_one, MeasureTheory.isStoppingTime_const, MeasureTheory.isStoppingTime_of_measurableSet_eq, MeasureTheory.IsStoppingTime.measurableSet_le, MeasureTheory.IsStoppingTime.measurableSet_eq, MeasureTheory.IsStoppingTime.min, MeasureTheory.IsStoppingTime.max, MeasureTheory.IsStoppingTime.add_const, MeasureTheory.IsStoppingTime.measurableSpace_mono, MeasureTheory.stoppedProcess, MeasureTheory.stoppedProcess_eq_stoppedValue, MeasureTheory.integrable_stoppedValue, MeasureTheory.hittingAfter_le_iff, MeasureTheory.hittingAfter_eq_top_iff, MeasureTheory.Adapted.isStoppingTime_hittingAfter, MeasureTheory.hittingBtwn, MeasureTheory.hittingBtwn_le, MeasureTheory.Adapted.isStoppingTime_hittingBtwn, MeasureTheory.stoppedValue_hittingBtwn_mem]
+  E3: [MeasureTheory.Filtration, MeasureTheory.StronglyAdapted, MeasureTheory.IsStoppingTime, MeasureTheory.IsStoppingTime.measurableSpace, MeasureTheory.stoppedValue, MeasureTheory.hittingAfter, MeasureTheory.hittingBtwn]
+  E2: [MeasureTheory.Filtration.mono, MeasureTheory.Filtration.le, MeasureTheory.Filtration.const, MeasureTheory.Filtration.natural, MeasureTheory.Filtration.stronglyAdapted_natural, MeasureTheory.Adapted, MeasureTheory.stronglyAdapted_iff_adapted, MeasureTheory.IsStronglyProgressive, MeasureTheory.StronglyAdapted.isStronglyProgressive_of_discrete, MeasureTheory.IsStronglyPredictable, MeasureTheory.IsStronglyPredictable.stronglyAdapted, MeasureTheory.IsStronglyPredictable.measurable_add_one, MeasureTheory.isStoppingTime_const, MeasureTheory.isStoppingTime_of_measurableSet_eq, MeasureTheory.IsStoppingTime.measurableSet_le, MeasureTheory.IsStoppingTime.measurableSet_eq, MeasureTheory.IsStoppingTime.min, MeasureTheory.IsStoppingTime.max, MeasureTheory.IsStoppingTime.add_const, MeasureTheory.IsStoppingTime.measurableSpace_mono, MeasureTheory.stoppedProcess, MeasureTheory.stoppedProcess_eq_stoppedValue, MeasureTheory.integrable_stoppedValue, MeasureTheory.hittingAfter_le_iff, MeasureTheory.hittingAfter_eq_top_iff, MeasureTheory.Adapted.isStoppingTime_hittingAfter, MeasureTheory.hittingBtwn_le, MeasureTheory.Adapted.isStoppingTime_hittingBtwn, MeasureTheory.stoppedValue_hittingBtwn_mem]
   E1: auto
 families: []
 requires: [V03, V13, V15, V20.C01, V20.C02, V20.C03, V20.C04, V20.C05, V20.C06]
@@ -96,6 +96,30 @@ with $\inf \varnothing = \infty$.
 <?decl MeasureTheory.hittingAfter?>
 :::
 
+**Definition (Hitting time in a bounded window).** Let $(X_j)_{j \in \mathbb{N}}$ be a process, let $B$ be a set and let $n \le m$ be times. The *hitting time of $B$ between $n$ and $m$* is
+$$\sigma(\omega) = \min\{j \in [n, m] : X_j(\omega) \in B\}$$
+if this set is not empty, and $\sigma(\omega) = m$ otherwise.
+
+The motivation is a search with a deadline. A player watches the process from time $n$ and acts at the first visit to $B$, but must act at time $m$ at the latest. So $\sigma$ never takes the value $\infty$, and it is a bounded stopping time. The optional stopping theorem of Section 2 needs bounded times, so this form is the one that the proofs of Doob's maximal inequality and of the upcrossing inequality use.
+
+The first properties are as follows, for $n \le m$ and the hitting time $\tau_B$ after $n$ of the definition above.
+
+1. $n \le \sigma \le m$. This is clear from the two cases.
+2. $\sigma = \min(\tau_B, m)$. If $B$ is visited in $[n, m]$, the first visit after $n$ is in $[n, m]$, so $\tau_B = \sigma \le m$. Otherwise $\tau_B > m$, and $\sigma = m$.
+3. If $B$ is visited in $[n, m]$, then $X_\sigma \in B$, because the minimum of a nonempty set of integers is in the set. If $\sigma < m$, then $B$ is visited, since otherwise $\sigma = m$. So $X_\sigma \in B$ on $\{\sigma < m\}$.
+4. For $i < m$, $\sigma \le i$ if and only if $X_j \in B$ for some $j \in [n, i]$. If $X_j \in B$ with $n \le j \le i$, then $\sigma \le j \le i$. Conversely, if $\sigma \le i < m$, then $B$ is visited by property 3, and $X_\sigma \in B$ with $n \le \sigma \le i$.
+5. If $X$ is adapted and $B$ is measurable, then $\sigma$ is a stopping time. For $i < m$, property 4 gives $\{\sigma \le i\} = \bigcup_{j = n}^{i} \{X_j \in B\}$, a finite union of sets of $\mathcal{F}_j \subseteq \mathcal{F}_i$. For $i \ge m$, $\{\sigma \le i\} = \Omega$.
+
+The value $m$ is ambiguous: $\sigma = m$ holds when the first visit is at time $m$ and also when there is no visit. Property 3 only uses the event $\{\sigma < m\}$ for this reason.
+
+::: mathlib
+`MeasureTheory.hittingBtwn` · `Mathlib.Probability.Process.HittingTime`
+
+`hittingBtwn u s n m ω : ι` is `sInf (Set.Icc n m ∩ {i | u i ω ∈ s})` if some `j ∈ Set.Icc n m` has `u j ω ∈ s`, and `m` otherwise (`hittingBtwn_def`). The time set is a conditionally complete linear order, so the infimum exists, and the lemmas that give $X_\sigma \in B$ add `WellFoundedLT ι`, so that the infimum is attained. The lemmas `le_hittingBtwn` and `hittingBtwn_le` are property 1, `hittingBtwn_mem_set` and `hittingBtwn_mem_set_of_hittingBtwn_lt` are property 3, and `hittingBtwn_le_iff_of_exists` and `hittingBtwn_lt_iff` are forms of property 4. `Adapted.isStoppingTime_hittingBtwn` is property 5, for a countable time set, with the value coerced to `WithTop ι`. For $m < n$ the definition gives $m$ (`hittingBtwn_of_lt`), a case that the textbook definition excludes.
+
+<?decl MeasureTheory.hittingBtwn?>
+:::
+
 ### Theorems and proofs
 
 **Theorem (Hitting times are stopping times).** Let $(X_n)_{n \in \mathbb{N}}$ be adapted and let $B$ be measurable. Then $\tau_B$ is a stopping time.
@@ -119,6 +143,10 @@ and each set in the union is in $\mathcal{F}_j \subseteq \mathcal{F}_i$. $\squar
 **Example (A gambler who quits).** Let $X_1, X_2, \ldots$ be i.i.d. signs with $P(X_k = 1) = P(X_k = -1) = 1/2$, let $S_n = X_1 + \cdots + X_n$ be the fortune of a gambler, and let $\mathcal{F}_n = \sigma(X_1, \ldots, X_n)$. The time $\tau = \inf\{n : S_n \in \{-a, b\}\}$, at which the gambler is ruined or reaches the target, is a stopping time by the theorem above. In Lean it is `hittingAfter S {-a, b} 0`, and `Adapted.isStoppingTime_hittingAfter` gives the property. The rule "stop after the third loss" is a stopping time too.
 
 **Counterexample (A last exit is not a stopping time).** In the same game, fix $N$ and let $\lambda = \max\{n \le N : S_n = 0\}$, the last visit to $0$ before time $N$. The event $\{\lambda \le 1\}$ is the event that $S_n \ne 0$ for $2 \le n \le N$. It depends on $X_2, \ldots, X_N$, and it is not in $\mathcal{F}_1$: for $N = 3$, the outcome $X_1 = 1$ is compatible with $S_2 = 0$ and with $S_2 = 2$. A player cannot use $\lambda$ as a rule, because the rule needs knowledge of the future.
+
+**Example (A hitting time with a deadline).** In the same game, take the path with $S_0 = 0$ and the first signs $X_1, \ldots, X_5 = 1, -1, -1, -1, 1$, so that $S_0, \ldots, S_5 = 0, 1, 0, -1, -2, -1$. Let $B = \{-2\}$ and $n = 0$. For $m = 3$, the set $\{j \le 3 : S_j = -2\}$ is empty, so $\sigma = 3$, and $S_\sigma = -1 \notin B$. For $m = 4$, the first visit is at $j = 4$, so $\sigma = 4 = m$, and $S_\sigma = -2 \in B$. For $m = 5$, $\sigma = 4 < m$. The values for $m = 3$ and $m = 4$ both equal $m$, and only the second is a visit: this is the ambiguity of the value $m$. In each case $\sigma = \min(\tau_B, m)$ with $\tau_B = 4$.
+
+**Example (The maximal inequality).** Let $X$ be adapted, let $\varepsilon > 0$, and let $\sigma$ be the hitting time of $[\varepsilon, \infty)$ between $0$ and $n$. By property 3, $X_\sigma \ge \varepsilon$ on the event $\{\max_{k \le n} X_k \ge \varepsilon\}$, and $\sigma = n$ on its complement. Section 2 applies optional stopping to $\sigma \le n$, and this gives Doob's maximal inequality. In Mathlib the step is `smul_le_stoppedValue_hittingBtwn`. The upcrossing times of Section 3 are hitting times of this kind, with alternating sets $(-\infty, a]$ and $[b, \infty)$.
 
 **Example (A predictable strategy).** In the game above, the stake $H_{n+1}$ on toss $n+1$ is chosen from the results of the first $n$ tosses, so $(H_n)$ is predictable. The doubling strategy has $H_1 = 1$, and $H_{n+1} = 2H_n$ after a loss and $H_{n+1} = 0$ after the first win. The gain of a strategy is the discrete stochastic integral $(H \cdot S)_n = \sum_{k \le n} H_k (S_k - S_{k-1})$. Section 2 shows that the gain is a martingale for a bounded predictable $H$.
 
@@ -144,6 +172,8 @@ The module `Mathlib.Probability.Process.LocalProperty` defines the local version
 6. (B) Let $\tau_1$ be the first time the random walk reaches $1$ and let $\tau_2$ be the first time after $\tau_1$ that it reaches $0$. Prove that $\tau_2$ is a stopping time.
 7. (B) Prove that the stopped process $X^\tau$ of an adapted process on $\mathbb{N}$ is adapted. Use $X^\tau_n = \sum_{k < n} X_k \mathbf{1}_{\{\tau = k\}} + X_n \mathbf{1}_{\{\tau \ge n\}}$.
 8. (C) On the time set $[0, \infty)$, let $X$ be continuous and adapted, and let $F$ be closed. Prove that $\inf\{t : X_t \in F\}$ is a stopping time. Explain why the proof fails for an open set, and why it works for an open set with the filtration $\mathcal{F}_{t+} = \bigcap_{s > t} \mathcal{F}_s$.
+
+9. (A) Let $\sigma$ be the hitting time of $B$ between $n$ and $m$. Prove that $\{\sigma = m\}$ is the union of $\{X_j \notin B \text{ for all } j \in [n, m]\}$ and $\{X_j \notin B \text{ for } j \in [n, m - 1], X_m \in B\}$, and that $\sigma$ is the hitting time of $B$ between $n$ and $m'$ on the event $\{\sigma < m\}$ for each $m' \ge m$.
 
 ### Notes and history
 

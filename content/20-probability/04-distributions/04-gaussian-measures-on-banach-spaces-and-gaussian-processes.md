@@ -9,7 +9,7 @@ modules:
   - Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Independence
   - Mathlib.Probability.Independence.Process.HasIndepIncrements.IsGaussianProcess
 explains:
-  E2: [ProbabilityTheory.covarianceBilinDual, ProbabilityTheory.covarianceBilinDual_apply, ProbabilityTheory.isPosSemidef_covarianceBilinDual, ContinuousLinearMap.rotation, ProbabilityTheory.exists_integrable_exp_sq_of_map_rotation_eq_self, ProbabilityTheory.IsGaussian.exists_integrable_exp_sq, ProbabilityTheory.IsGaussian.memLp_id, ProbabilityTheory.IsGaussianProcess.of_isGaussianProcess, ProbabilityTheory.IsGaussianProcess.iIndepFun_of_covariance_eq_zero, ProbabilityTheory.HasIndepIncrements.isGaussianProcess]
+  E2: [ProbabilityTheory.covarianceBilinDual, ProbabilityTheory.covarianceBilinDual_apply, ProbabilityTheory.isPosSemidef_covarianceBilinDual, ContinuousLinearMap.rotation, ProbabilityTheory.exists_integrable_exp_sq_of_map_rotation_eq_self, ProbabilityTheory.IsGaussian.memLp_id, ProbabilityTheory.IsGaussianProcess.of_isGaussianProcess, ProbabilityTheory.IsGaussianProcess.iIndepFun_of_covariance_eq_zero, ProbabilityTheory.HasIndepIncrements.isGaussianProcess]
   E1: auto
 families: []
 requires: [V18, V20.C02, V20.C03]
@@ -57,7 +57,7 @@ Its proof rotates the product of two bands in the plane. Iterated along a sequen
 
 The module `Mathlib.Probability.Distributions.Gaussian.Fernique` applies this to Gaussian measures. The theorem `ProbabilityTheory.IsGaussian.map_rotation_eq_self` says that a centered Gaussian measure $\mu$ on a separable Banach space has a product $\mu \otimes \mu$ that is invariant under each rotation. The proof compares characteristic functions on the dual: for a centered Gaussian measure, the characteristic function at $L$ is $\exp(-\mathrm{Var}(L)/2)$, and the rotation preserves this expression. A general Gaussian measure is not centered, so the proof applies the result to the convolution of $\mu$ with its image under $x \mapsto -x$, which is centered and Gaussian.
 
-The result is `ProbabilityTheory.IsGaussian.exists_integrable_exp_sq`: for a Gaussian measure on a second countable Banach space, there is $C > 0$ such that $x \mapsto \exp(C \|x\|^2)$ is integrable. The consequence `ProbabilityTheory.IsGaussian.memLp_id` says that the identity is in $L^p(\mu)$ for each finite $p$. So a Gaussian measure has a mean and a covariance, and `ProbabilityTheory.IsGaussian.integral_dual` gives $\mu[L] = L(\int x \, d\mu)$ for each form $L$. A Gaussian measure that is not a Dirac mass has no atoms, by the instance `ProbabilityTheory.IsGaussian.nullSingletonClass`.
+The result is `ProbabilityTheory.IsGaussian.exists_integrable_exp_sq`: for a Gaussian measure on a second countable Banach space, there is $C > 0$ such that $x \mapsto \exp(C \|x\|^2)$ is integrable. Section 5 of this chapter proves it in full. The consequence `ProbabilityTheory.IsGaussian.memLp_id` says that the identity is in $L^p(\mu)$ for each finite $p$. So a Gaussian measure has a mean and a covariance, and `ProbabilityTheory.IsGaussian.integral_dual` gives $\mu[L] = L(\int x \, d\mu)$ for each form $L$. A Gaussian measure that is not a Dirac mass has no atoms, by the instance `ProbabilityTheory.IsGaussian.nullSingletonClass`.
 
 #### Gaussian processes
 
