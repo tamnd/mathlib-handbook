@@ -6,6 +6,7 @@ Each release has a section. The newest release is first.
 
 ### Changed
 
+- V24 gives an E3 treatment to each of its 2 curated names (spec 04.4): small categories and discrete categories, with full proofs, examples and exercises (#99).
 - V14 gives an E3 treatment to each of its 8 curated names (spec 04.4). A new theory section treats the weak topology of a pairing and local convexity. Existing sections get full treatments of continuous actions, dense or cyclic subgroups of the reals, the dual space, finite-dimensional spaces and the completion of a group (#98).
 - V03 gives an E3 treatment to each of its 5 curated names (spec 04.4). 2 new theory sections treat the type of sets and the infinite pigeonhole principle. Existing sections get full treatments of the powerset, the subsets of a given size and the sum of the first natural numbers (#97).
 - V30 gives an E3 treatment to each of its 19 curated names (spec 04.4). 7 new theory sections treat strongly regular graphs, the theorem of Hindman, covering and small tripling, Freiman homomorphisms and the theorem of Roth, the pentagonal product, inclusion and exclusion with weights and graphs with edges. Existing sections get full proofs for perfect matchings, the identity of Ahlswede and Zhang and intersecting families (#96).
