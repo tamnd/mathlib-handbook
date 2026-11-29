@@ -12,6 +12,9 @@ modules:
 explains:
   E2: [AbsoluteValue, AbsoluteValue.map_mul, AbsoluteValue.add_le, AbsoluteValue.abs, IsAbsoluteValue, AbsoluteValue.IsEuclidean, IsNonarchimedean.add_eq_max_of_ne, IsOrderedRing.ofSubsemiring, Subsemiring.IsPreordering, Subsemiring.IsOrdering]
   E1: auto
+lower:
+  AbsoluteValue.abs: "the usual absolute value as an instance of the structure; its axioms are lemmas of Section 1"
+  IsAbsoluteValue: "the unbundled form of AbsoluteValue, with the same axioms"
 families: []
 requires: [V06.C01, V06.C02, V06.C03, V06.C06, V04]
 reads_with: []
@@ -46,7 +49,7 @@ The first consequences are in the list below.
 - `AbsoluteValue.abs_abv_sub_le_abv_sub` is the reverse triangle inequality $|v(a) - v(b)| \le v(a - b)$.
 - `AbsoluteValue.apply_nat_le_self` says $v(n) \le n$ for a natural number $n$, by induction with the triangle inequality.
 
-With these conditions, `AbsoluteValue.toMonoidWithZeroHom` makes an absolute value into a map of monoids with zero, and the instance `AbsoluteValue.addGroupSeminormClass` makes it a seminorm on the additive group. The trivial absolute value `AbsoluteValue.trivial` takes the value $1$ at each nonzero element; it is defined on a ring without zero divisors, and `AbsoluteValue.trivial_apply` gives its values. The predicate `AbsoluteValue.IsNontrivial` says that some nonzero element has a value different from $1$, and `AbsoluteValue.IsNontrivial.exists_abv_gt_one` gives an element of value greater than $1$ in a field.
+With these conditions, `AbsoluteValue.toMonoidWithZeroHom` makes an absolute value into a map of monoids with zero, as Section 12 proves, and the instance `AbsoluteValue.addGroupSeminormClass` makes it a seminorm on the additive group. The trivial absolute value `AbsoluteValue.trivial` takes the value $1$ at each nonzero element; it is defined on a ring without zero divisors, and `AbsoluteValue.trivial_apply` gives its values. The predicate `AbsoluteValue.IsNontrivial` says that some nonzero element has a value different from $1$, and `AbsoluteValue.IsNontrivial.exists_abv_gt_one` gives an element of value greater than $1$ in a field.
 
 #### The usual absolute value and the unbundled class
 

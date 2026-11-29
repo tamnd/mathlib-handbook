@@ -10,6 +10,9 @@ modules:
 explains:
   E2: [IsStarProjection.two_mul_sub_one_mem_unitary, Unitary.conjStarAlgAut_trans_conjStarAlgAut, Unitary.conjStarAlgAut_ext_iff, IsStarProjection.add, IsStarProjection.add_iff_isStarOrtho, IsStarOrtho.star_add_mul_add, Set.Pairwise.star_sum_mul_sum_of_isStarOrtho, CHSH_id, CHSH_inequality_of_comm, tsirelson_inequality]
   E1: auto
+lower:
+  IsStarOrtho.star_add_mul_add: "the two-term case of the Pythagoras identity Set.Pairwise.star_sum_mul_sum_of_isStarOrtho"
+  IsStarProjection.add_iff_isStarOrtho: "the two-term case of the criterion for sums of star projections; IsStarProjection.sum gives one direction for finite sums"
 families: []
 requires: [V06.C01, V06.C07, V06.C08]
 reads_with: []

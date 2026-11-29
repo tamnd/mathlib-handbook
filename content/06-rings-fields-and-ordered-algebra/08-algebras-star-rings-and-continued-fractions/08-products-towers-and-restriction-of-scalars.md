@@ -12,6 +12,8 @@ modules:
 explains:
   E2: [Pi.algebra, AlgHom.prodEquiv, AlgHom.fromOpposite, AlgEquiv.moduleEndSelf, IsScalarTower.algebraMap_eq, AlgHom.restrictScalars, RestrictScalars.algebra, Algebra.lmul_isUnit_iff, Algebra.isEpi_iff_forall_one_tmul_eq, Algebra.isEpi_iff_surjective_algebraMap_of_finite]
   E1: auto
+lower:
+  Pi.algebra: "the instance that makes a product of algebras an algebra, the base of Pi.evalAlgHom and AlgHom.pi"
 families: []
 requires: [V06.C01, V06.C03, V05]
 reads_with: []

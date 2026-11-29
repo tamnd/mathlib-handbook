@@ -7,8 +7,10 @@ modules:
   - Mathlib.Algebra.Ring.CompTypeclasses
 explains:
   E3: [RingHom, RingEquiv]
-  E2: [RingHomClass, RingHom.comp, RingHom.id, RingHom.ext, RingEquiv.symm, RingEquiv.trans, RingEquiv.ofBijective, RingEquiv.toRingHom]
+  E2: [RingHomClass, RingHom.comp, RingHom.id, RingHom.ext, RingEquiv.symm, RingEquiv.trans, RingEquiv.ofBijective, RingEquiv.toRingHom, NonUnitalRingHom]
   E1: auto
+lower:
+  NonUnitalRingHom: "the form of RingHom without the unit, for non-unital rings; RingHom.toNonUnitalRingHom forgets the unit"
 families: []
 requires: [V05.C02]
 reads_with: ["MIL"]
@@ -49,6 +51,16 @@ The type `R →+* S` of the ring homomorphisms. It is a structure that extends `
 The class of the types `F` of maps that behave as ring homomorphisms. `RingHom` is one instance, `RingEquiv` is another, and the algebra homomorphisms of Chapter 8 are a third. A lemma stated with `[RingHomClass F R S] (f : F)` applies to all of them. This is why `map_mul f a b` works for an isomorphism as well as for a homomorphism, with no conversion.
 
 <?decl RingHomClass?>
+:::
+
+**Definition (Non-unital ring homomorphism).** Let $R$ and $S$ be non-unital rings. A non-unital ring homomorphism is a map $f : R \to S$ with $f(a + b) = f(a) + f(b)$, $f(a b) = f(a) f(b)$ and $f(0) = 0$. It is the right notion for rings without a unit, such as $2\mathbb{Z}$, and for maps that do not keep the unit, such as $\mathbb{Z} \to \mathbb{Z} \times \mathbb{Z}$, $a \mapsto (a, 0)$.
+
+::: mathlib
+`NonUnitalRingHom` · `Mathlib.Algebra.Ring.Hom.Defs`
+
+The type `R →ₙ+* S`, for `NonUnitalNonAssocSemiring`. It extends `R →ₙ* S` and `R →+ S`, so it has no field for the unit. Each ring homomorphism gives one by `RingHom.toNonUnitalRingHom`, and the composite is `NonUnitalRingHom.comp`.
+
+<?decl NonUnitalRingHom?>
 :::
 
 **Definition (Isomorphism).** A ring isomorphism is a bijective ring homomorphism. Two rings $R$ and $S$ are isomorphic, $R \cong S$, if there is an isomorphism $R \to S$. An automorphism of $R$ is an isomorphism $R \to R$.
@@ -201,7 +213,7 @@ Common errors of a learner:
 
 The idea of a homomorphism of rings grew out of the work of Dedekind and Kronecker on number fields, where the embeddings of a number field into $\mathbb{C}$ are the main objects. Noether and her school made homomorphisms and isomorphisms the central tool of algebra in the 1920s, and van der Waerden's *Moderne Algebra* (1930) fixed the modern vocabulary. That every ring has exactly one homomorphism from $\mathbb{Z}$ is the statement that $\mathbb{Z}$ is an initial object in the category of rings (Volume 24). The standard references are Dummit-Foote, Section 7.3, and Jacobson, *Basic Algebra I*, Section 2.7.
 
-In Mathlib the bundled homomorphisms replaced unbundled predicates such as `is_ring_hom` in 2019 and 2020. The classes `RingHomClass` and `FunLike` came with the port to Lean 4, so that one lemma `map_mul` serves every kind of homomorphism.
+In Mathlib the bundled homomorphisms replaced unbundled predicates such as `is_ring_hom`. The classes `RingHomClass` and `FunLike` came with the port to Lean 4, so that one lemma `map_mul` serves every kind of homomorphism.
 
 ### Reference
 

@@ -6,10 +6,15 @@ modules:
   - Mathlib.Algebra.Order.Archimedean.Basic
   - Mathlib.Algebra.Order.Floor.Defs
   - Mathlib.Algebra.Order.CompleteField
+  - Mathlib.Algebra.Order.Floor.Div
 explains:
   E3: [Archimedean, FloorRing, exists_rat_btwn]
-  E2: [exists_nat_gt, archimedean_iff_nat_lt, exists_nat_one_div_lt, instArchimedeanRat, Real.instArchimedean, Archimedean.floorRing, Int.floor, Int.floor_le, Int.lt_floor_add_one, Int.floor_eq_iff, ConditionallyCompleteLinearOrderedField.inducedOrderRingHom, ConditionallyCompleteLinearOrderedField.inducedOrderRingIso]
+  E2: [exists_nat_gt, archimedean_iff_nat_lt, exists_nat_one_div_lt, instArchimedeanRat, Real.instArchimedean, Archimedean.floorRing, Int.floor, Int.floor_le, Int.lt_floor_add_one, Int.floor_eq_iff, ConditionallyCompleteLinearOrderedField.inducedOrderRingHom, ConditionallyCompleteLinearOrderedField.inducedOrderRingIso, FloorSemiring, FloorDiv, CeilDiv]
   E1: auto
+lower:
+  FloorSemiring: "the form of FloorRing for semirings, with values in the natural numbers; FloorRing.toFloorSemiring gives it on each floor ring"
+  FloorDiv: "the division form of the Galois connection of FloorRing for a scalar action; its main instance is the division of natural numbers, Nat.floorDiv_eq_div"
+  CeilDiv: "the dual of FloorDiv, with the left adjoint of the scalar action in place of the right adjoint"
 families: []
 requires: [V06.C03, V04]
 reads_with: ["MIL"]
@@ -52,6 +57,40 @@ In the language of Volume 4, the floor is the right adjoint of the inclusion $\m
 `FloorRing R` is a class over `[Ring R] [LinearOrder R]`. It is data, not a `Prop`: it holds the functions `floor` and `ceil` and the two Galois connections. The user writes `Int.floor x` or `⌊x⌋` and `Int.ceil x` or `⌈x⌉`. The class is data so that a type can carry a floor function that computes. The instance on `ℚ` computes with numerators and denominators, and `norm_num` evaluates the floor of an explicit rational number.
 
 <?decl FloorRing?>
+:::
+
+**Definition (Floor semiring).** Let $R$ be an ordered semiring. A floor semiring structure on $R$ is a pair of functions $\lfloor \cdot \rfloor_+ , \lceil \cdot \rceil_+ : R \to \mathbb{N}$ such that $\lfloor x \rfloor_+ = 0$ for $x < 0$, and for all $n \in \mathbb{N}$,
+$$n \le \lfloor x \rfloor_+ \iff n \le x \quad (x \ge 0), \qquad \lceil x \rceil_+ \le n \iff x \le n.$$
+
+This is the floor function for a semiring with no negative elements, such as $\mathbb{N}$ or the nonnegative reals. The values are natural numbers, so the condition on the floor holds only for $x \ge 0$, and the negative elements get the value $0$. A floor ring is a floor semiring: put $\lfloor x \rfloor_+ = \max(\lfloor x \rfloor, 0)$ and $\lceil x \rceil_+ = \max(\lceil x \rceil, 0)$.
+
+::: mathlib
+`FloorSemiring` · `Mathlib.Algebra.Order.Floor.Defs`
+
+A class over `[Semiring R] [PartialOrder R]` with the fields `floor`, `ceil`, `floor_of_neg`, `gc_floor` and `gc_ceil`. The user writes `Nat.floor x` or `⌊x⌋₊` and `Nat.ceil x` or `⌈x⌉₊`, with the rules `Nat.le_floor_iff` and `Nat.ceil_le`. The instance `FloorRing.toFloorSemiring` gives the structure on each floor ring.
+
+<?decl FloorSemiring?>
+:::
+
+**Definition (Flooring and ceiling division).** Let $\alpha$ and $\beta$ be ordered additive monoids with a scalar action of $\alpha$ on $\beta$ that keeps $0$, and let $a > 0$ in $\alpha$. The flooring division $b \lfloor/\rfloor a$ is the greatest $c \in \beta$ with $a \cdot c \le b$, and the ceiling division $b \lceil/\rceil a$ is the least $c$ with $b \le a \cdot c$. As for the floor function above, the class states this as a pair of equivalences: for all $b, c \in \beta$,
+$$c \le b \lfloor/\rfloor a \iff a \cdot c \le b, \qquad b \lceil/\rceil a \le c \iff b \le a \cdot c.$$
+
+These two operations give the division with rounding in a structure that has no division. In the language of Volume 4, the flooring division is the right adjoint of $c \mapsto a \cdot c$, and the ceiling division is its left adjoint. In $\mathbb{N}$, $b \lfloor/\rfloor a$ is the quotient $\lfloor b / a \rfloor$ and $b \lceil/\rceil a = \lfloor (b + a - 1)/a \rfloor$. On functions and on finitely supported functions both operations act on each value.
+
+::: mathlib
+`FloorDiv` · `Mathlib.Algebra.Order.Floor.Div`
+
+A class `FloorDiv α β` over `[SMulZeroClass α β]` with the operation `b ⌊/⌋ a`. The Galois connection is `gc_floorDiv_smul`. For $a \le 0$ the value is $0$ by convention. In `ℕ` the operation is the usual division, by `Nat.floorDiv_eq_div`.
+
+<?decl FloorDiv?>
+:::
+
+::: mathlib
+`CeilDiv` · `Mathlib.Algebra.Order.Floor.Div`
+
+A class `CeilDiv α β` with the operation `b ⌈/⌉ a` and the Galois connection `gc_smul_ceilDiv`. In `ℕ`, `Nat.ceilDiv_eq_add_pred_div` gives the formula with $b + a - 1$. The lemma `floorDiv_le_ceilDiv` compares the two roundings.
+
+<?decl CeilDiv?>
 :::
 
 ### Theorems and proofs
@@ -141,7 +180,7 @@ The same element gives a failure of density: no rational number lies between $x$
 
 **Theorem (Embedding in $\mathbb{R}$).** Let $K$ be an archimedean ordered field. There is a unique ring homomorphism $\iota : K \to \mathbb{R}$ that preserves the order. It is injective. If $K$ is also conditionally complete, then $\iota$ is an isomorphism.
 
-The map sends $a \in K$ to the real number $\sup \{ q \in \mathbb{Q} : q < a \}$. The density theorem shows that the set is nonempty and bounded above, and that $\iota$ determines $a$. The proof that $\iota$ respects sums and products is a computation with rationals on both sides of $a$ and $b$. This section does not give it. The second claim says that $\mathbb{R}$ is the unique complete ordered field, up to a unique isomorphism.
+The map sends $a \in K$ to the real number $\sup \{ q \in \mathbb{Q} : q < a \}$. The density theorem shows that the set is nonempty and bounded above, and that $\iota$ determines $a$. The proof that $\iota$ respects sums and products is a computation with rationals on both sides of $a$ and $b$. This section does not give it, and Section 14 gives it in full. The second claim says that $\mathbb{R}$ is the unique complete ordered field, up to a unique isomorphism.
 
 ::: mathlib
 `ConditionallyCompleteLinearOrderedField.inducedOrderRingHom` · `Mathlib.Algebra.Order.CompleteField`

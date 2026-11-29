@@ -15,8 +15,10 @@ modules:
   - Mathlib.Algebra.QuadraticAlgebra.Rat
   - Mathlib.Algebra.QuadraticDiscriminant
 explains:
-  E2: [QuadraticAlgebra.omega_mul_omega_eq_add, QuadraticAlgebra.algebraMap_norm_eq_mul_star, QuadraticAlgebra.sq_sub_trace_smul_add_norm_eq_zero, QuadraticAlgebra.isUnit_iff_norm_isUnit, QuadraticAlgebra.lift, QuadraticAlgebra.discr_changeGenerator, QuadraticAlgebra.four_mul_norm_eq, quadratic_eq_zero_iff, discrim_le_zero]
+  E2: [QuadraticAlgebra.omega_mul_omega_eq_add, QuadraticAlgebra.algebraMap_norm_eq_mul_star, QuadraticAlgebra.sq_sub_trace_smul_add_norm_eq_zero, QuadraticAlgebra.isUnit_iff_norm_isUnit, QuadraticAlgebra.lift, QuadraticAlgebra.discr_changeGenerator, QuadraticAlgebra.four_mul_norm_eq, discrim_le_zero]
   E1: auto
+lower:
+  discrim_le_zero: "the ordered field form of the completed square behind quadratic_eq_zero_iff; discrim_lt_zero is its strict form"
 families: []
 requires: [V06.C01, V06.C03, V06.C07]
 reads_with: []
@@ -128,7 +130,7 @@ The basic identity is $4a(a x^2 + b x + c) = (2ax + b)^2 - (b^2 - 4ac)$. So in a
 
 $$a x^2 + b x + c = 0 \iff x = \frac{-b + s}{2a} \ \text{or}\ x = \frac{-b - s}{2a}.$$
 
-The proof: $(2ax + b)^2 = s^2$ means $(2ax + b - s)(2ax + b + s) = 0$, and $2a$ is invertible. The companions are listed here.
+The proof: $(2ax + b)^2 = s^2$ means $(2ax + b - s)(2ax + b + s) = 0$, and $2a$ is invertible. The companions are listed here. Section 19 of this chapter proves the quadratic formula in full, with the results on the sign of the discriminant.
 
 | Lean name | Statement |
 |---|---|

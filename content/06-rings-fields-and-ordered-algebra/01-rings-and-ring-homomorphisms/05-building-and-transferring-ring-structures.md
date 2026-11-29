@@ -17,6 +17,8 @@ modules:
 explains:
   E2: [Ring.ofMinimalAxioms, Function.Injective.ring, Function.Surjective.ring, Equiv.ring, Equiv.ringEquiv, Ring.ext, MulOpposite.instRing, RingHom.toOpposite]
   E1: auto
+lower:
+  Ring.ofMinimalAxioms: "a constructor of the class Ring from eight of its laws; the only mathematics in it is the proof of commutativity of addition given here"
 families: []
 requires: [V05.C01, V05.C02]
 reads_with: []

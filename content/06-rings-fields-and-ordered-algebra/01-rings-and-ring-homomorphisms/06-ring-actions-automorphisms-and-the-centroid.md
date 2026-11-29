@@ -17,6 +17,8 @@ modules:
 explains:
   E2: [MulSemiringAction, MulSemiringAction.toRingHom, MulSemiringAction.toRingAut, RingAut, IsInvariantSubring, CentroidHom, CentroidHom.comp_mul_comm, CentroidHom.centerIsoCentroid]
   E1: auto
+lower:
+  MulSemiringAction: "the ring case of the class DistribMulAction of Volume 5; its uses go through the bundled form MulSemiringAction.toRingHom"
 families: []
 requires: [V05.C01, V05.C02, V05.C03]
 reads_with: []

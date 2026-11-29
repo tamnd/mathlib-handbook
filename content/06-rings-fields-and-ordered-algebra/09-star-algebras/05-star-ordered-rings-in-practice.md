@@ -17,6 +17,11 @@ modules:
 explains:
   E2: [StarOrderedRing.conjOrderHom, IsUnit.star_left_conjugate_le_conjugate, StarOrderedRing.conjUnitsOrderIso, isStarOrtho_iff_of_nonneg, IsStarOrtho.add_left_iff, IsStarProjection.le_iff_mul_eq_left, IsStarProjection.le_tfae, IsStrictlyPositive, IsStrictlyPositive.spectrum_pos, Unitization.inr_nonneg_iff]
   E1: auto
+lower:
+  StarOrderedRing.conjOrderHom: "the conjugation x to r x r* as a bundled monotone map; its content is the lemma monotone_conjugate_star_right"
+  StarOrderedRing.conjUnitsOrderIso: "the form of StarOrderedRing.conjOrderHom for a unit, as an order isomorphism; it repackages IsUnit.star_right_conjugate_le_conjugate"
+  isStarOrtho_iff_of_nonneg: "a technical criterion for IsStarOrtho of a nonnegative element; it is the main step of the proof of IsStarOrtho.add_left_iff"
+  IsStarProjection.le_tfae: "a list of the equivalent forms of the order on star projections; each form is also its own lemma, such as IsStarProjection.le_iff_mul_eq_left"
 families: []
 requires: [V06.C07, V06.C08]
 reads_with: []
@@ -59,6 +64,8 @@ For matrices, the first rule says that $A \preceq B$ exactly when $P^* A P \prec
 #### Orthogonality of nonnegative elements
 
 Section 3 defines `IsStarOrtho a b` by the two equations $a b^* = 0$ and $b^* a = 0$. The module `Mathlib.Algebra.Order.Star.Orthogonal` proves that for nonnegative elements this is an order property. It needs the class `IsProperStar`, which says $x^* x = 0 \Rightarrow x = 0$. The theorem `isStarOrtho_iff_of_nonneg` says that for $0 \le a$, $a$ and $b$ are orthogonal exactly when $b^* a b = 0$ and $b a b^* = 0$. The form `isStarOrtho_iff_of_nonneg_of_isSelfAdjoint` uses the one condition $b a b = 0$ for a self-adjoint $b$.
+
+*Proof of `isStarOrtho_iff_of_nonneg`.* If $a b^* = 0$ and $b^* a = 0$, then $b a b^* = b (a b^*) = 0$ and $b^* a b = (b^* a) b = 0$. Conversely, write $a = \sum_i s_i^* s_i$, which is possible because $0 \le a$. Then $b^* a b = \sum_i (s_i b)^* (s_i b)$ is a sum of nonnegative terms. A sum of nonnegative terms is $0$ only when each term is $0$, so $(s_i b)^* (s_i b) = 0$, and $s_i b = 0$ by the proper star. So $a b = \sum_i s_i^* (s_i b) = 0$, and $b^* a = (a b)^* = 0$ because $a$ is self-adjoint. The same argument with $b^*$ in place of $b$ turns $b a b^* = 0$ into $a b^* = 0$. These two steps are `star_left_conjugate_eq_zero_iff` and `star_right_conjugate_eq_zero_iff`. $\square$
 
 Orthogonality to a sum of nonnegative elements splits. `IsStarOrtho.add_left_iff` says that for $0 \le a$ and $0 \le b$, $a + b$ is orthogonal to $c$ exactly when $a$ and $b$ are. Proof sketch: $c^* (a + b) c = c^* a c + c^* b c$ is a sum of two nonnegative terms, and it is $0$ exactly when both terms are $0$. The lemmas `IsStarOrtho.sum_left_iff` and `IsStarOrtho.sum_right_iff` extend this to finite sums. Orthogonality is also antitone: `IsStarOrtho.anti_left` says that $0 \le a \le b$ and $b \perp c$ give $a \perp c$. For star projections, `isStarProjection_add_iff` says that $p + q$ is a projection exactly when $p \perp q$, and `isStarProjection_sum_iff` gives the version for finite sums.
 

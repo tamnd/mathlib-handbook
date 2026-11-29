@@ -11,7 +11,7 @@ modules:
   - Mathlib.Algebra.Order.Ring.Archimedean
   - Mathlib.Algebra.Order.Ring.StandardPart
 explains:
-  E2: [ArchimedeanClass, ArchimedeanClass.mk, ArchimedeanClass.mk_le_mk, ArchimedeanClass.min_le_mk_add, ArchimedeanClass.mk_mul, ArchimedeanClass.addValuation, ArchimedeanClass.FiniteElement, ArchimedeanClass.stdPart, ArchimedeanClass.stdPart_mul, OrderRingHom.subsingleton]
+  E2: [ArchimedeanClass.mk, ArchimedeanClass.mk_le_mk, ArchimedeanClass.min_le_mk_add, ArchimedeanClass.mk_mul, ArchimedeanClass.addValuation, ArchimedeanClass.FiniteElement, ArchimedeanClass.stdPart, ArchimedeanClass.stdPart_mul, OrderRingHom.subsingleton]
   E1: auto
 families: []
 requires: [V06.C01, V06.C03, V04, V05]
@@ -37,7 +37,7 @@ The section also gives the other side of the picture. An archimedean ordered fie
 
 For a linearly ordered additive commutative group $M$, the type `ArchimedeanClass M` is the quotient of $M$ by the relation "each of $|a|, |b|$ is bounded by a natural multiple of the other". The class of $a$ is `ArchimedeanClass.mk a`. The order on the classes is the reverse of the order of the sizes: `ArchimedeanClass.mk_le_mk` says
 $$\operatorname{mk} a \le \operatorname{mk} b \iff \exists n, \ |b| \le n \cdot |a|.$$
-So a large element has a small class. The zero element is alone in its class, and its class is the top element: `ArchimedeanClass.mk_eq_top_iff` says $\operatorname{mk} a = \top \iff a = 0$. The strict form is `ArchimedeanClass.mk_lt_mk`: $\operatorname{mk} a < \operatorname{mk} b$ exactly when $n \cdot |b| < |a|$ for all $n$, that is, when $b$ is infinitely small compared with $a$.
+So a large element has a small class. Section 12 defines the classes with full proofs. The zero element is alone in its class, and its class is the top element: `ArchimedeanClass.mk_eq_top_iff` says $\operatorname{mk} a = \top \iff a = 0$. The strict form is `ArchimedeanClass.mk_lt_mk`: $\operatorname{mk} a < \operatorname{mk} b$ exactly when $n \cdot |b| < |a|$ for all $n$, that is, when $b$ is infinitely small compared with $a$.
 
 The class does not see the sign: `ArchimedeanClass.mk_neg` and `ArchimedeanClass.mk_abs` say $\operatorname{mk}(-a) = \operatorname{mk} |a| = \operatorname{mk} a$. For a sum, `ArchimedeanClass.min_le_mk_add` says $\min(\operatorname{mk} a, \operatorname{mk} b) \le \operatorname{mk}(a + b)$. This is the ultrametric inequality of a valuation. When the classes are different, the smaller class wins: `ArchimedeanClass.mk_add_eq_mk_right` says that $\operatorname{mk} b < \operatorname{mk} a$ gives $\operatorname{mk}(a + b) = \operatorname{mk} b$. In words, adding an element that is infinitely smaller does not change the class.
 
@@ -45,7 +45,7 @@ If $M$ is archimedean, all nonzero elements are in one class, by `ArchimedeanCla
 
 #### Subgroups from classes
 
-An upper set $s$ of classes gives a subgroup `ArchimedeanClass.addSubgroup s`: the elements whose class is in $s$. It is closed under addition by `ArchimedeanClass.min_le_mk_add`, since an upper set contains everything above the minimum. The special cases `ArchimedeanClass.ballAddSubgroup c` and `ArchimedeanClass.closedBallAddSubgroup c` are the elements of class greater than $c$, and of class at least $c$. These subgroups are convex: an element between two elements of the subgroup is in it. A monotone group map $f : M \to N$ gives a monotone map of classes, `ArchimedeanClass.orderHom f`.
+An upper set $s$ of classes gives a subgroup `ArchimedeanClass.addSubgroup s`: the elements whose class is in $s$. It is closed under addition by `ArchimedeanClass.min_le_mk_add`, since an upper set contains everything above the minimum. The special cases `ArchimedeanClass.ballAddSubgroup c` and `ArchimedeanClass.closedBallAddSubgroup c` are the elements of class greater than $c$, and of class at least $c$. These subgroups are convex: an element between two elements of the subgroup is in it. A monotone group map $f : M \to N$ gives a monotone map of classes, `ArchimedeanClass.orderHom f`. Section 12 proves these facts.
 
 #### The class as a valuation
 

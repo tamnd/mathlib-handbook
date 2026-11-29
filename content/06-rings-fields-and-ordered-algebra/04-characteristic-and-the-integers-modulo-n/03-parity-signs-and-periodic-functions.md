@@ -9,6 +9,9 @@ modules:
 explains:
   E2: [neg_one_pow_eq_ite, Odd.neg_pow, isUnit_two_iff_forall_even, Int.negOnePow, Int.negOnePow_add, Function.Periodic, Function.Antiperiodic, Function.Antiperiodic.periodic_two_mul, Function.Periodic.lift]
   E1: auto
+lower:
+  Function.Periodic: "a one-line predicate on functions; the ring content of the module is its API, such as Function.Periodic.add_period and Function.Periodic.int_mul"
+  Function.Antiperiodic: "the variant of Function.Periodic with a change of sign; it reduces to Function.Periodic by Function.Antiperiodic.periodic_two_mul"
 families: []
 requires: [V05.C01, V06.C01, V06.C02]
 reads_with: []

@@ -10,8 +10,11 @@ modules:
   - Mathlib.Algebra.Ring.CharZero
 explains:
   E3: [CharP, ringChar, CharZero, CharP.char_is_prime_or_zero, frobenius, add_pow_char]
-  E2: [CharP.cast_eq_zero_iff, CharP.cast_eq_zero, CharP.eq, CharP.exists, ringChar.spec, ringChar.eq, CharP.char_ne_one, CharP.char_is_prime, CharP.char_is_prime_of_pos, CharP.intCast_eq_zero_iff, CharP.ringChar_zero_iff_CharZero, ExpChar, sub_pow_char, add_pow_expChar, frobenius_def, frobenius_inj, charZero_of_inj_zero, Nat.cast_injective]
+  E2: [CharP.cast_eq_zero_iff, CharP.cast_eq_zero, CharP.eq, CharP.exists, ringChar.spec, ringChar.eq, CharP.char_ne_one, CharP.char_is_prime, CharP.char_is_prime_of_pos, CharP.intCast_eq_zero_iff, CharP.ringChar_zero_iff_CharZero, ExpChar, iterateFrobenius, sub_pow_char, add_pow_expChar, frobenius_def, frobenius_inj, charZero_of_inj_zero, Nat.cast_injective]
   E1: auto
+lower:
+  ExpChar: "the variant of CharP with 1 in place of 0, used to state the Frobenius in all characteristics"
+  iterateFrobenius: "the n-th iterate of the definition frobenius, with the same proof"
 families: []
 requires: [V06.C01, V06.C02, V06.C03, V02.C02]
 reads_with: ["MIL"]
@@ -158,6 +161,18 @@ The bundled map `frobenius R p : R →+* R` for `[CommSemiring R] [ExpChar R p]`
 <?decl frobenius?>
 :::
 
+**Definition (Iterated Frobenius).** Let $R$ be a commutative ring of exponential characteristic $p$ and let $n \in \mathbb{N}$. The *$n$-th iterated Frobenius* is the ring homomorphism $R \to R$, $x \mapsto x^{p^n}$.
+
+*Proof idea.* The map is the $n$-th power of the Frobenius under composition, since $(x^{p})^{p^{n-1}} = x^{p^n}$, so it is a ring homomorphism. For $n = 1$ it is the Frobenius.
+
+::: mathlib
+`iterateFrobenius` · `Mathlib.Algebra.CharP.Lemmas`
+
+`iterateFrobenius R p n : R →+* R` with `iterateFrobenius_def` for the value $x^{p^n}$. The lemma `iterateFrobenius_eq_pow` identifies it with `frobenius R p ^ n`.
+
+<?decl iterateFrobenius?>
+:::
+
 ### Examples
 
 **Example (Characteristics of the standard rings).** The rings $\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{R}$, $\mathbb{C}$ have characteristic $0$, since they contain $\mathbb{N}$ with its usual sums. The ring $\mathbb{Z}/n$ has characteristic $n$, since $m \cdot [1] = [m] = 0$ if and only if $n \mid m$. The field $\mathbb{F}_4$ of Chapter 3 has characteristic $2$, and its prime field is $\{0, 1\}$. The polynomial ring $(\mathbb{Z}/2)[X]$ is an infinite ring of characteristic $2$, so the converse of the theorem on finite rings fails. The zero ring has characteristic $1$, the only ring with this characteristic.
@@ -211,7 +226,7 @@ Common errors of a learner:
 
 The characteristic appears in Steinitz's *Algebraische Theorie der Körper* (1910), which divided fields by their prime field into those of characteristic $0$ and those of characteristic $p$. Galois had constructed the finite fields of order $p^n$ in 1830, and the identity $(a + b)^p = a^p + b^p$ is implicit there and in Gauss's work on congruences. Frobenius used the $p$-th power map in 1896 in his work on the density of primes with a given splitting, and the map now bears his name. The name *freshman's dream* comes from the error of a beginner who expands $(a + b)^n$ as $a^n + b^n$ in the real numbers.
 
-In Mathlib, `CharP` dates from the Lean 3 library. The `outParam` on the characteristic makes `p` an output of instance search, so that a ring has at most one `CharP` instance in practice. The class `ExpChar` and the redefinition of `frobenius` under it came later, to unify the statements in characteristic $0$ and $p$.
+In Mathlib, `CharP` is a class with the characteristic as a parameter. The `outParam` on the characteristic makes `p` an output of instance search, so that a ring has at most one `CharP` instance in practice. The class `ExpChar` and the redefinition of `frobenius` under it unify the statements in characteristic $0$ and $p$.
 
 ### Reference
 

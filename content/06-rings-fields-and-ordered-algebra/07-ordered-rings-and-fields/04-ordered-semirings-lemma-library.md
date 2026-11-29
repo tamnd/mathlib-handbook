@@ -30,6 +30,8 @@ modules:
 explains:
   E2: [mul_nonneg_iff, mul_le_mul_of_nonpos_left, two_mul_le_add_sq, one_add_mul_le_pow, Odd.strictMono_pow, geom_sum_pos_iff, geom_sum_eq_zero_iff_neg_one, sq_sum_le_card_mul_sum_sq, Monovary.sum_mul_sum_le_card_mul_sum, isOrderedModule_iff_algebraMap_mono]
   E1: auto
+lower:
+  sq_sum_le_card_mul_sum_sq: "a special case of the sum inequality of Chebyshev, which Section 13 proves"
 families: []
 requires: [V06.C01, V06.C03, V04]
 reads_with: []
@@ -90,7 +92,7 @@ In a canonically ordered semifield such as $\mathbb{Q}_{\ge 0}$, the module `Mat
 
 Two functions $f, g : \iota \to \alpha$ are monovarying, `Monovary f g`, when $g(i) < g(j)$ implies $f(i) \le f(j)$. The module `Mathlib.Algebra.Order.Chebyshev` proves the sum inequality of Chebyshev, `Monovary.sum_mul_sum_le_card_mul_sum`:
 $$\Big(\sum_i f(i)\Big)\Big(\sum_i g(i)\Big) \le |\iota| \sum_i f(i) g(i).$$
-Proof: $\sum_{i,j} (f(i) - f(j))(g(i) - g(j)) \ge 0$, since each term is nonnegative for monovarying functions, and the left side expands to $2|\iota| \sum f g - 2 \sum f \sum g$. For antivarying functions the inequality reverses, by `Antivary.card_mul_sum_le_sum_mul_sum`.
+Proof: $\sum_{i,j} (f(i) - f(j))(g(i) - g(j)) \ge 0$, since each term is nonnegative for monovarying functions, and the left side expands to $2|\iota| \sum f g - 2 \sum f \sum g$. For antivarying functions the inequality reverses, by `Antivary.card_mul_sum_le_sum_mul_sum`. Section 13 gives the full proof, with Abel's inequality.
 
 With $g = f$ the inequality becomes `sq_sum_le_card_mul_sum_sq`: $(\sum_{i \in s} f(i))^2 \le |s| \sum_{i \in s} f(i)^2$. This is the Cauchy-Schwarz inequality for the vectors $f$ and $(1, \dots, 1)$. The form `sum_div_card_sq_le_sum_sq_div_card` says that the square of the mean is at most the mean of the squares. The power version `pow_sum_le_card_mul_sum_pow` is $(\sum f)^{n+1} \le |s|^n \sum f^{n+1}$ for nonnegative $f$.
 
