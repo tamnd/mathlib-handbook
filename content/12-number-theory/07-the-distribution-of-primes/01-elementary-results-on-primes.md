@@ -9,8 +9,8 @@ modules:
   - Mathlib.NumberTheory.SmoothNumbers
   - Mathlib.NumberTheory.SelbergSieve
 explains:
-  E3: [Nat.Primes.not_summable_one_div, primorial_le_four_pow, Nat.bertrand, Nat.exists_prime_gt_modEq_one]
-  E2: [not_summable_one_div_on_primes, one_half_le_sum_primes_ge_one_div, Nat.roughNumbersUpTo_card_le', Nat.Primes.summable_rpow, primorial, primorial_add_le, Nat.Prime.dvd_primorial_iff, bertrand_main_inequality, centralBinom_le_of_no_bertrand_prime, Nat.exists_prime_lt_and_le_two_mul, Nat.infinite_setOfPred_prime_modEq_one, Nat.frequently_atTop_modEq_one]
+  E3: [Nat.Primes.not_summable_one_div, primorial_le_four_pow, Nat.bertrand, Nat.exists_prime_gt_modEq_one, not_summable_one_div_on_primes]
+  E2: [one_half_le_sum_primes_ge_one_div, Nat.roughNumbersUpTo_card_le', Nat.Primes.summable_rpow, primorial, primorial_add_le, Nat.Prime.dvd_primorial_iff, bertrand_main_inequality, centralBinom_le_of_no_bertrand_prime, Nat.exists_prime_lt_and_le_two_mul, Nat.infinite_setOfPred_prime_modEq_one, Nat.frequently_atTop_modEq_one]
   E1: auto
 families: [primorial_*, Nat.Primes.*]
 requires: [V12.C01, V02.C02, V05.C04, V15.C01]
@@ -72,6 +72,18 @@ The two classes contain all $N$ integers, but have fewer than $N$ elements toget
 <?decl Nat.Primes.not_summable_one_div?>
 :::
 
+**Corollary (Euler, form on ℕ).** Let $f : \mathbb{N} \to \mathbb{R}$ be $f(n) = 1/n$ for $n$ prime and $f(n) = 0$ otherwise. Then $\sum_{n \ge 0} f(n)$ diverges.
+
+*Proof.* The function $f$ is $0$ outside the set $P$ of primes. A series of real numbers that vanishes outside a set $P$ converges if and only if its restriction to $P$ converges, since the partial sums over finite subsets of $\mathbb{N}$ and over finite subsets of $P$ differ only by zero terms. The restriction of $f$ to $P$ is $p \mapsto 1/p$, and its sum diverges by the theorem of Euler above. So $\sum f$ diverges. $\square$
+
+::: mathlib
+`not_summable_one_div_on_primes` · `Mathlib.NumberTheory.SumPrimeReciprocals`
+
+`¬Summable ({p | Nat.Prime p}.indicator fun n ↦ 1 / (n : ℝ))`. The passage between the sum on `ℕ` and the sum on the subtype `Nat.Primes` is `Nat.Primes.summable_iff_summable_ite`. This form fits the sums over residue classes of Section 3.
+
+<?decl not_summable_one_div_on_primes?>
+:::
+
 **Theorem (Primorial bound).** $n\# \le 4^n$ for all $n \ge 0$.
 
 *Proof.* Strong induction on $n$. For $n \le 2$ check directly: $1 \le 1$, $1 \le 4$, $2 \le 16$. Let $n \ge 3$. If $n$ is even, $n$ is not prime, so $n\# = (n - 1)\# \le 4^{n-1}$. Let $n = 2m + 1$ be odd with $m \ge 1$. Each prime $p$ with $m + 2 \le p \le 2m + 1$ divides $(2m + 1)!$ but not $m!\,(m + 1)!$, so it divides $\binom{2m+1}{m}$. These primes are distinct, so their product divides $\binom{2m+1}{m}$. The two binomial coefficients $\binom{2m+1}{m}$ and $\binom{2m+1}{m+1}$ are equal and occur in $\sum_k\binom{2m+1}{k} = 2^{2m+1}$, so $\binom{2m+1}{m} \le 4^m$. Then
@@ -131,6 +143,8 @@ The order of $b$ modulo $p$ is $k$. First $b^k \equiv 1$, since $\Phi_k(b) \mid 
 
 **Example (Bertrand for $n = 10$ and $n = 100$).** The interval $(10, 20]$ contains $11, 13, 17, 19$. For $n = 100$, the central binomial coefficient $\binom{200}{100} \approx 9.05 \cdot 10^{58}$ has the prime factors $101, 103, \dots, 199$ with exponent $1$, and no prime factor in $(66, 100]$, as part (3) of the lemma predicts: for example $v_{67}\binom{200}{100} = \lfloor 200/67\rfloor - 2\lfloor 100/67\rfloor = 2 - 2 = 0$.
 
+**Example (Slow divergence).** The partial sums of the corollary grow very slowly. Up to $10$ the sum is $\frac12 + \frac13 + \frac15 + \frac17 = \frac{247}{210} \approx 1.176$. Up to $100$ it is about $1.803$, up to $1000$ about $2.198$, and up to $10^6$ about $2.887$. In each case the sum exceeds $\log\log N$ by about $0.26$: the values of $\log\log N$ are $0.834$, $1.527$, $1.933$ and $2.626$. The terms $f(n)$ with $n$ composite are $0$ and add nothing.
+
 **Counterexample (Primes $\equiv 1 \bmod k$ do not settle other classes).** The argument with $\Phi_k$ gives primes $\equiv 1 \pmod k$ only. Euclid-style arguments with a polynomial are known for some other classes, such as $3 \bmod 4$ in Exercise 4, but not for a class such as $2 \bmod 5$. For that class the proof needs the L-series of Section 3.
 
 ### The library around it
@@ -154,7 +168,8 @@ Common errors of a learner:
 4. (B) Prove directly that there are infinitely many primes $p \equiv 3 \pmod 4$ and infinitely many primes $p \equiv 5 \pmod 6$.
 5. (B) Prove that there are infinitely many primes $p \equiv 1 \pmod 4$, from the fact that a prime factor of $n^2 + 1$ is $2$ or $\equiv 1 \pmod 4$.
 6. (B) Show that $\sum_{p \le x}1/p \ge \log\log x - 1$ for $x \ge 3$, from $\prod_{p \le x}(1 - 1/p)^{-1} \ge \sum_{n \le x}1/n \ge \log x$.
-7. (C) Show that for $n \ge 2$ the number $n!$ is never a perfect power $m^k$ with $k \ge 2$. Hint: Bertrand's postulate gives a prime $p$ with $n/2 < p \le n$.
+7. (A) Deduce from the corollary on $\mathbb{N}$ that $\sum_p 1/(p + 1)$ diverges, by the comparison $1/(p + 1) \ge 1/(2p)$.
+8. (C) Show that for $n \ge 2$ the number $n!$ is never a perfect power $m^k$ with $k \ge 2$. Hint: Bertrand's postulate gives a prime $p$ with $n/2 < p \le n$.
 
 ### Notes and history
 

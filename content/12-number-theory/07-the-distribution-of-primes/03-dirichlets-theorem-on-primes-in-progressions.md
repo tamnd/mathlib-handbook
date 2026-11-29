@@ -8,8 +8,8 @@ modules:
   - Mathlib.NumberTheory.LSeries.WeakPNT
   - Mathlib.NumberTheory.NumberField.DirichletDensity
 explains:
-  E3: [ArithmeticFunction.vonMangoldt.residueClass, ArithmeticFunction.vonMangoldt.not_summable_residueClass_prime_div, Nat.infinite_setOfPred_prime_and_modEq, summable_indicator_mod_iff]
-  E2: [ArithmeticFunction.vonMangoldt.residueClass_eq, ArithmeticFunction.vonMangoldt.residueClass_le, ArithmeticFunction.vonMangoldt.LSeries_residueClass_eq, ArithmeticFunction.vonMangoldt.LSeries_residueClass_lower_bound, ArithmeticFunction.vonMangoldt.LFunctionResidueClassAux, ArithmeticFunction.vonMangoldt.continuousOn_LFunctionResidueClassAux, ArithmeticFunction.vonMangoldt.summable_residueClass_non_primes_div, DirichletCharacter.LSeries_twist_vonMangoldt_eq, ArithmeticFunction.LSeries_vonMangoldt_eq_deriv_riemannZeta_div, Nat.infinite_setOfPred_prime_and_eq_mod, Nat.forall_exists_prime_gt_and_modEq, Nat.frequently_atTop_prime_and_modEq, Nat.isEquivalent_card_prime_modEq, Chebyshev.tendsto_sum_log_prime_modEq_div_atTop, not_summable_of_antitone_of_neg, not_summable_indicator_mod_of_antitone_of_neg, summable_indicator_mod_iff_summable_indicator_mod, Finset.sum_indicator_mod]
+  E3: [ArithmeticFunction.vonMangoldt.residueClass, ArithmeticFunction.vonMangoldt.not_summable_residueClass_prime_div, Nat.infinite_setOfPred_prime_and_modEq, summable_indicator_mod_iff, Nat.infinite_setOfPred_prime_and_eq_mod]
+  E2: [ArithmeticFunction.vonMangoldt.residueClass_eq, ArithmeticFunction.vonMangoldt.residueClass_le, ArithmeticFunction.vonMangoldt.LSeries_residueClass_eq, ArithmeticFunction.vonMangoldt.LSeries_residueClass_lower_bound, ArithmeticFunction.vonMangoldt.LFunctionResidueClassAux, ArithmeticFunction.vonMangoldt.continuousOn_LFunctionResidueClassAux, ArithmeticFunction.vonMangoldt.summable_residueClass_non_primes_div, DirichletCharacter.LSeries_twist_vonMangoldt_eq, ArithmeticFunction.LSeries_vonMangoldt_eq_deriv_riemannZeta_div, Nat.forall_exists_prime_gt_and_modEq, Nat.frequently_atTop_prime_and_modEq, Nat.isEquivalent_card_prime_modEq, Chebyshev.tendsto_sum_log_prime_modEq_div_atTop, not_summable_of_antitone_of_neg, not_summable_indicator_mod_of_antitone_of_neg, summable_indicator_mod_iff_summable_indicator_mod, Finset.sum_indicator_mod]
   E1: auto
 families: [ArithmeticFunction.vonMangoldt.residueClass_*]
 requires: [V12.C02, V12.C06, V15.C01, V15.C05, V15.C07]
@@ -129,6 +129,18 @@ Suppose that $\sum_{p\equiv a}\log p/p = S$ converges. Then $\sum_n\Lambda_a(n)/
 <?decl Nat.infinite_setOfPred_prime_and_modEq?>
 :::
 
+**Corollary (Dirichlet, form in ℤ/q).** Let $q \ge 1$ and let $a$ be a unit of $\mathbb{Z}/q$. Then the set of primes $p$ whose class in $\mathbb{Z}/q$ is $a$ is infinite.
+
+*Proof.* Let $b \in \{0, \dots, q - 1\}$ be the representative of $a$. Since $a$ is a unit, there is $c$ with $bc \equiv 1 \pmod q$, so every common divisor of $b$ and $q$ divides $1$, and $\gcd(b, q) = 1$. For a natural number $p$, the class of $p$ is $a$ if and only if $p \equiv b \pmod q$. So the set of the corollary is the set $\{p \text{ prime} : p \equiv b \pmod q\}$, which is infinite by the theorem of Dirichlet above. $\square$
+
+::: mathlib
+`Nat.infinite_setOfPred_prime_and_eq_mod` · `Mathlib.NumberTheory.LSeries.PrimesInAP`
+
+`[NeZero q] → IsUnit a → {p | p.Prime ∧ (p : ZMod q) = a}.Infinite`, with `a : ZMod q`. The class `NeZero q` replaces the hypothesis `q ≠ 0`. This is the form that the proof in Mathlib reaches first, since `residueClass` takes its argument in `ZMod q`; the form in `ℕ` follows from it.
+
+<?decl Nat.infinite_setOfPred_prime_and_eq_mod?>
+:::
+
 **Theorem (Prime number theorem in progressions, by citation).** For $\gcd(a, q) = 1$,
 $$\#\{p \le x : p \equiv a \pmod q\} \sim \frac{1}{\varphi(q)}\,\frac{x}{\log x}.$$
 
@@ -149,6 +161,8 @@ $$\Lambda_1 = \tfrac12(\chi_0 + \chi_{-4})\Lambda, \qquad \Lambda_3 = \tfrac12(\
 For $n = 9$, $\Lambda(9) = \log 3$, $\chi_0(9) = \chi_{-4}(9) = 1$, so $\Lambda_1(9) = \log 3$ and $\Lambda_3(9) = 0$, as $9 \equiv 1 \pmod 4$. Here $L(\chi_{-4}, 1) = 1 - \frac13 + \frac15 - \cdots = \frac\pi4 \ne 0$, the series of Leibniz.
 
 **Example (Counting by class).** Up to $1000$ there are $168$ primes. Without $2$ and $5$, the $166$ others split mod $10$ into $40$ primes $\equiv 1$, $42$ primes $\equiv 3$, $46$ primes $\equiv 7$ and $38$ primes $\equiv 9$, all near $166/4 = 41.5$, as the theorem in progressions predicts with $\varphi(10) = 4$.
+
+**Example (A unit of ℤ/12).** In $\mathbb{Z}/12$ the units are the classes of $1, 5, 7, 11$. For $a = 7$, the inverse is $7$, since $49 = 4 \cdot 12 + 1$. The corollary gives infinitely many primes in the class of $7$. The first ones are $7, 19, 31, 43, 67, 79$. The class of $9$ is not a unit, since $\gcd(9, 12) = 3$, and no prime lies in it: a number $\equiv 9 \pmod{12}$ is divisible by $3$ and is larger than $3$.
 
 **Counterexample (The unit hypothesis).** For $q = 4$ and $a = 2$, the only prime $p \equiv 2 \pmod 4$ is $2$. The lemma fails here: for $n = 2$ the right side is $0$, since $\chi(2) = 0$ for all $\chi$ mod $4$, but the left side $\Lambda_2(2) = \log 2$.
 
@@ -173,7 +187,8 @@ Common errors of a learner:
 4. (B) Prove that $\sum_p\sum_{k \ge 2}\log p/p^k$ converges, and bound it by $\sum_{n\ge2}\log n/(n(n-1))$.
 5. (B) Show that for each $q \ge 3$ and each $N$ there is a prime $p \equiv -1 \pmod q$ with $p > N$, and that for $q = 3, 4, 6$ this case has a proof in the style of Euclid.
 6. (B) For $q = 8$, list the four characters and show that $L(\chi, 1) \ne 0$ for the character $\chi(n) = (-1)^{(n^2-1)/8}$ by grouping the terms of the series in blocks of $8$.
-7. (C) Let $\ell$ be a prime. Show that there are infinitely many primes $p$ with $p \equiv 1 \pmod \ell$ and $p \not\equiv 1 \pmod{\ell^2}$, using Dirichlet's theorem with the modulus $\ell^2$.
+7. (A) Let $a$ be a unit of $\mathbb{Z}/q$. Show from the corollary in $\mathbb{Z}/q$ that for each $N$ there is a prime $p > N$ in the class $a$.
+8. (C) Let $\ell$ be a prime. Show that there are infinitely many primes $p$ with $p \equiv 1 \pmod \ell$ and $p \not\equiv 1 \pmod{\ell^2}$, using Dirichlet's theorem with the modulus $\ell^2$.
 
 ### Notes and history
 

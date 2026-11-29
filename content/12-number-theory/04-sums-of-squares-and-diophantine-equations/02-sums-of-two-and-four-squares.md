@@ -6,8 +6,8 @@ modules:
   - Mathlib.NumberTheory.SumFourSquares
   - Mathlib.NumberTheory.Zsqrtd.GaussianInt
 explains:
-  E3: [Nat.sq_add_sq_mul, ZMod.isSquare_neg_one_iff', Nat.Prime.sum_four_squares, Nat.sum_four_squares]
-  E2: [sq_add_sq_mul, Nat.Prime.sq_add_sq, ZMod.isSquare_neg_one_of_eq_sq_add_sq_of_coprime, ZMod.isSquare_neg_one_of_eq_sq_add_sq_of_isCoprime, Nat.mod_four_ne_three_of_mem_primeFactors_of_isSquare_neg_one, ZMod.isSquare_neg_one_iff_forall_mem_primeFactors_mod_four_ne_three, ZMod.isSquare_neg_one_mul, euler_four_squares, Nat.euler_four_squares, Int.exists_sq_add_sq_add_one_eq_mul, Int.sq_add_sq_of_two_mul_sq_add_sq, Int.lt_of_sum_four_squares_eq_mul]
+  E3: [Nat.sq_add_sq_mul, ZMod.isSquare_neg_one_iff', Nat.Prime.sum_four_squares, Nat.sum_four_squares, Nat.Prime.sq_add_sq]
+  E2: [sq_add_sq_mul, ZMod.isSquare_neg_one_of_eq_sq_add_sq_of_coprime, ZMod.isSquare_neg_one_of_eq_sq_add_sq_of_isCoprime, Nat.mod_four_ne_three_of_mem_primeFactors_of_isSquare_neg_one, ZMod.isSquare_neg_one_iff_forall_mem_primeFactors_mod_four_ne_three, ZMod.isSquare_neg_one_mul, euler_four_squares, Nat.euler_four_squares, Int.exists_sq_add_sq_add_one_eq_mul, Int.sq_add_sq_of_two_mul_sq_add_sq, Int.lt_of_sum_four_squares_eq_mul]
   E1: auto
 families: [ZMod.isSquare_neg_one_*]
 requires: [V02.C02, V06.C06, V12.C03]
@@ -75,21 +75,35 @@ The first claim, for natural numbers. The integer form with `IsCoprime` is `ZMod
 <?decl ZMod.isSquare_neg_one_of_eq_sq_add_sq_of_coprime?>
 :::
 
+**Theorem (Fermat, two squares for primes).** Let $p$ be a prime with $p \not\equiv 3 \pmod 4$. Then $p = a^2 + b^2$ for some natural numbers $a, b$.
+
+*Proof.* Volume 6, Chapter 6 proves this with the Gaussian integers. Here is a direct proof by the pigeonhole principle, due to Thue. For $p = 2$, take $2 = 1^2 + 1^2$. Let $p$ be odd, so $p \equiv 1 \pmod 4$.
+
+Step 1: $-1$ is a square modulo $p$. By Euler's criterion (Chapter 3, Section 1), $-1$ is a square modulo $p$ if and only if $(-1)^{(p-1)/2} \equiv 1$, and $(p - 1)/2$ is even. So there is an integer $c$ with $c^2 \equiv -1 \pmod p$.
+
+Step 2: a short solution of $x \equiv cy$. Let $m = \lfloor\sqrt p\rfloor$. Since $p$ is not a square, $m < \sqrt p < m + 1$. Consider the $(m + 1)^2 > p$ numbers $x - cy$ with $0 \le x, y \le m$. Two of them have the same class modulo $p$, say for $(x_1, y_1) \ne (x_2, y_2)$. Put $x = x_1 - x_2$ and $y = y_1 - y_2$. Then $x \equiv cy \pmod p$, $(x, y) \ne (0, 0)$ and $|x|, |y| \le m < \sqrt p$.
+
+Step 3: the conclusion. Now $x^2 + y^2 \equiv c^2y^2 + y^2 = (c^2 + 1)y^2 \equiv 0 \pmod p$. Also $0 < x^2 + y^2 < 2p$. The only multiple of $p$ in this range is $p$, so $p = x^2 + y^2$. Take $a = |x|$ and $b = |y|$. $\square$
+
+The hypothesis is needed: a square is $0$ or $1$ modulo $4$, so a sum of two squares is never $3$ modulo $4$.
+
+::: mathlib
+`Nat.Prime.sq_add_sq` · `Mathlib.NumberTheory.SumTwoSquares`
+
+`[Fact p.Prime] → p % 4 ≠ 3 → ∃ a b : ℕ, a ^ 2 + b ^ 2 = p`. The proof in Mathlib takes the route of Volume 6: it shows that $p$ is not irreducible in the Gaussian integers and applies `GaussianInt.sq_add_sq_of_nat_prime_of_not_irreducible`. The step that uses $p \bmod 4$ is `GaussianInt.prime_iff_mod_four_eq_three_of_nat_prime`.
+
+<?decl Nat.Prime.sq_add_sq?>
+:::
+
 **Theorem (Sums of two squares).** Let $n \ge 1$. Then $n$ is a sum of two squares if and only if, for each prime $q \equiv 3 \pmod 4$, the exponent of $q$ in $n$ is even.
 
-*Proof.* Suppose first the condition on the exponents. Write $n = a^2 b$ with $b$ squarefree: put the even part of each exponent into $a^2$ and the remaining exponent $0$ or $1$ into $b$. By the condition, no prime $q \equiv 3 \pmod 4$ divides $b$. So $b$ is a product of distinct primes $p$ with $p = 2$ or $p \equiv 1 \pmod 4$. Each of them is a sum of two squares: $2 = 1^2 + 1^2$, and Fermat's theorem of Volume 6, Chapter 6 covers the others. By the identity of Diophantus and induction on the number of factors, $b = u^2 + v^2$. Then $n = (au)^2 + (av)^2$.
+*Proof.* Suppose first the condition on the exponents. Write $n = a^2 b$ with $b$ squarefree: put the even part of each exponent into $a^2$ and the remaining exponent $0$ or $1$ into $b$. By the condition, no prime $q \equiv 3 \pmod 4$ divides $b$. So $b$ is a product of distinct primes $p$ with $p = 2$ or $p \equiv 1 \pmod 4$. Each of them is a sum of two squares: $2 = 1^2 + 1^2$, and the theorem of Fermat above covers the others. By the identity of Diophantus and induction on the number of factors, $b = u^2 + v^2$. Then $n = (au)^2 + (av)^2$.
 
 Conversely, suppose $n = x^2 + y^2$, and let $q \equiv 3 \pmod 4$ be prime. Put $d = \gcd(x, y)$, which is not $0$ since $n \ge 1$. Write $x = dx'$ and $y = dy'$ with $\gcd(x', y') = 1$. Then
 $$n = d^2 (x'^2 + y'^2).$$
 By the last lemma, $q$ does not divide $x'^2 + y'^2$. So the exponent of $q$ in $n$ is its exponent in $d^2$, which is even. $\square$
 
-::: mathlib
-`Nat.Prime.sq_add_sq` · `Mathlib.NumberTheory.SumTwoSquares`
-
-The prime case of Volume 6, Chapter 6, with the hypothesis `p % 4 ≠ 3`. The index of this edition has no declaration for the characterization of all $n$ by the exponents. The pieces are in the index, and a Lean proof assembles them as the paper proof does.
-
-<?decl Nat.Prime.sq_add_sq?>
-:::
+The index of this edition has no declaration for the characterization of all $n$ by the exponents. The pieces are in the index, and a Lean proof assembles them as the paper proof does.
 
 **Lemma (Euler's four squares identity).** In a commutative ring,
 $$(a^2 + b^2 + c^2 + d^2)(x^2 + y^2 + z^2 + w^2) = z_1^2 + z_2^2 + z_3^2 + z_4^2,$$
@@ -166,6 +180,8 @@ The theorem of Lagrange for every `n : ℕ`, by induction on the prime factoriza
 
 **Example (Two squares by factorization).** Take $n = 1105 = 5 \cdot 13 \cdot 17$. All three primes are $\equiv 1 \pmod 4$: $5 = 2^2 + 1^2$, $13 = 3^2 + 2^2$, $17 = 4^2 + 1^2$. The identity of Diophantus gives $5 \cdot 13 = (2 \cdot 3 - 1 \cdot 2)^2 + (2 \cdot 2 + 1 \cdot 3)^2 = 4^2 + 7^2 = 65$. Then $65 \cdot 17 = (4 \cdot 4 - 7 \cdot 1)^2 + (4 \cdot 1 + 7 \cdot 4)^2 = 9^2 + 32^2 = 81 + 1024 = 1105$. Other choices of signs give other representations, for example $1105 = 33^2 + 4^2$.
 
+**Example (Thue's argument for $p = 13$).** Here $c = 5$, since $25 = 2 \cdot 13 - 1$, and $m = 3$. The pair $(x, y) = (2, 3)$ gives $2 - 5 \cdot 3 = -13 \equiv 0$, the same class as the pair $(0, 0)$. So $x = 2$, $y = 3$, and indeed $2 \equiv 5 \cdot 3 \pmod{13}$ and $13 = 2^2 + 3^2$.
+
 **Counterexample (An odd exponent).** The number $21 = 3 \cdot 7$ is not a sum of two squares: the candidates $21 - 0, 21 - 1, 21 - 4, 21 - 9, 21 - 16$ are $21, 20, 17, 12, 5$, and none is a square. The theorem predicts this from the odd exponent of $3$.
 
 **Counterexample (Three squares are not enough).** A square is $0$, $1$ or $4$ modulo $8$. A sum of three of these values is never $7$ modulo $8$. So $7 = 2^2 + 1^2 + 1^2 + 1^2$ needs four squares, and so does every $n \equiv 7 \pmod 8$. Gauss proved that $n$ is a sum of three squares if and only if $n$ is not of the form $4^a(8b + 7)$. The index of this edition has no declaration for this theorem of the three squares.
@@ -193,7 +209,8 @@ Common errors of a learner:
 6. (B) Let $r_2(n)$ be the number of pairs $(x, y) \in \mathbb{Z}^2$ with $x^2 + y^2 = n$. Compute $r_2(5)$, $r_2(25)$ and $r_2(65)$, and guess a formula in terms of the divisors of $n$.
 7. (B) Show that every $n \ge 169$ is a sum of five positive squares. Hint: write $n - 169$ as a sum of $k \le 4$ positive squares, and use $169 = 13^2 = 12^2 + 5^2 = 12^2 + 4^2 + 3^2 = 10^2 + 8^2 + 2^2 + 1^2 = 12^2 + 4^2 + 2^2 + 2^2 + 1^2$.
 8. (B) Show that no number of the form $4^a(8b + 7)$ is a sum of three squares. Hint: if $4n = x^2 + y^2 + z^2$, then $x, y, z$ are even.
-9. (C) Show that $n \ge 1$ is a sum of two squares if and only if $n = a^2 b$ for some $a, b \ge 1$ such that $-1$ is a square modulo $b$. Hint: one direction is the lemma on primitive sums; for the other use `ZMod.isSquare_neg_one_iff'` on the squarefree part.
+9. (A) Run the proof of Fermat's theorem for $p = 29$ with $c = 12$, and find $a, b$ with $a^2 + b^2 = 29$.
+10. (C) Show that $n \ge 1$ is a sum of two squares if and only if $n = a^2 b$ for some $a, b \ge 1$ such that $-1$ is a square modulo $b$. Hint: one direction is the lemma on primitive sums; for the other use `ZMod.isSquare_neg_one_iff'` on the squarefree part.
 
 ### Notes and history
 

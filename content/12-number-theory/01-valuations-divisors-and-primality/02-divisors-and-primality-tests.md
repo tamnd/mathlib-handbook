@@ -13,7 +13,7 @@ modules:
   - Mathlib.NumberTheory.PowModTotient
   - Mathlib.NumberTheory.TsumDivisorsAntidiagonal
 explains:
-  E3: [Nat.divisors, Nat.Perfect, Nat.fermatNumber, Nat.FermatPsp, Nat.IsCarmichael, lucas_primality, lucas_lehmer_sufficiency]
+  E3: [Nat.divisors, Nat.Perfect, Nat.fermatNumber, Nat.FermatPsp, Nat.IsCarmichael, lucas_primality, lucas_lehmer_sufficiency, ZMod.wilsons_lemma]
   E2: [Nat.properDivisors, Nat.mem_divisors, Nat.perfect_iff_sum_divisors_eq_two_mul, Nat.sum_divisors_prime_pow, Nat.prod_fermatNumber, Nat.coprime_fermatNumber_fermatNumber, Nat.pepin_primality, Nat.ProbablePrime, Nat.exists_infinite_pseudoprimes, Nat.isCarmichael_iff_korselt, Nat.isCarmichael_561, Nat.prime_of_pow_sub_one_prime, LucasLehmer.LucasLehmerTest, lucas_lehmer_necessity]
   E1: auto
 families: []
@@ -148,6 +148,20 @@ The proof of necessity uses Chapter 3 and is not given here.
 <?decl lucas_lehmer_sufficiency?>
 :::
 
+**Theorem (Wilson).** For a prime $p$, $(p - 1)! \equiv -1 \pmod p$.
+
+*Proof.* The idea is to pair each factor of $(p - 1)!$ with its inverse modulo $p$. Work in the field $\mathbb{Z}/p$. Each $x \in \{1, \dots, p - 1\}$ has an inverse $x^{-1}$ in the same set, since $\gcd(x, p) = 1$. The equation $x = x^{-1}$ means $x^2 = 1$, that is, $(x - 1)(x + 1) = 0$. A field has no zero divisors, so $x = 1$ or $x = -1 = p - 1$. All the other factors fall into pairs $\{x, x^{-1}\}$ with $x \ne x^{-1}$, and the product of each pair is $1$. So $(p - 1)! = 1 \cdot (p - 1) \cdot 1 = -1$ in $\mathbb{Z}/p$. For $p = 2$ the two special factors coincide, and $1! = 1 = -1$ in $\mathbb{Z}/2$. $\square$
+
+::: mathlib
+`ZMod.wilsons_lemma` · `Mathlib.NumberTheory.Wilson`
+
+`((p - 1)! : ZMod p) = -1` for `p : ℕ` with `[Fact p.Prime]`, as an equation in `ZMod p` and not a congruence in `ℕ`. The proof in Mathlib does not pair the factors by hand: it identifies the factors with the units of `ZMod p` and uses `FiniteField.prod_univ_units_id_eq_neg_one`, which says that the product of all units of a finite field is $-1$. The converse is `Nat.prime_of_fac_equiv_neg_one`.
+
+<?decl ZMod.wilsons_lemma?>
+:::
+
+The converse also holds: if $n > 1$ is composite, then $n$ has a divisor $d$ with $1 < d < n$, and $d$ divides $(n - 1)!$. So $(n - 1)! \equiv -1 \pmod d$ is false, and $(n - 1)! \not\equiv -1 \pmod n$.
+
 ### Examples
 
 **Example (A perfect number).** For $k = 3$, $n = 4 \cdot 7 = 28$, and $1 + 2 + 4 + 7 + 14 = 28$.
@@ -155,6 +169,8 @@ The proof of necessity uses Chapter 3 and is not given here.
 **Example (The fifth Fermat number).** Fermat's numbers $F_0, \dots, F_4 = 3, 5, 17, 257, 65537$ are prime. For $F_5$, a prime factor has the form $k \cdot 128 + 1$. The first primes of this form are $257 = F_3$, which is prime to $F_5$, and $641 = 5 \cdot 128 + 1$. Indeed $641 \mid F_5$: from $641 = 5 \cdot 2^7 + 1 = 5^4 + 2^4$, $5 \cdot 2^7 \equiv -1$, so $5^4 2^{28} \equiv 1$, and $5^4 \equiv -2^4$ gives $-2^{32} \equiv 1 \pmod{641}$.
 
 **Example (Lucas-Lehmer for $p = 7$).** Modulo $M_7 = 127$: $s_0 = 4$, $s_1 = 14$, $s_2 = 194 \equiv 67$, $s_3 \equiv 67^2 - 2 = 4487 \equiv 42$, $s_4 \equiv 42^2 - 2 = 1762 \equiv 111$, $s_5 \equiv 111^2 - 2 = 12319 = 97 \cdot 127 \equiv 0$. So $127$ is prime.
+
+**Example (Wilson for $p = 7$ and $n = 8$).** The pairing modulo $7$ is $\{2, 4\}$ and $\{3, 5\}$, since $2 \cdot 4 = 8 \equiv 1$ and $3 \cdot 5 = 15 \equiv 1$. So $6! \equiv 1 \cdot 6 \cdot 1 \cdot 1 = 6 \equiv -1 \pmod 7$, and indeed $6! = 720 = 103 \cdot 7 - 1$. For the composite $n = 8$, $7! = 5040 = 630 \cdot 8$, so $7! \equiv 0 \not\equiv -1 \pmod 8$.
 
 **Counterexample (Fermat's test is not a proof).** $341 = 11 \cdot 31$ is composite, but $2^{10} = 1024 = 3 \cdot 341 + 1$, so $2^{340} = (2^{10})^{34} \equiv 1 \pmod{341}$. So $341$ is a pseudoprime to the base $2$. The base $3$ detects it: $3^{15} \equiv -1 \pmod{31}$, so $3$ has order $30$ modulo $31$ and $3^{340} \equiv 3^{10} \equiv 25 \pmod{31}$. No base detects $561 = 3 \cdot 11 \cdot 17$: it is squarefree, and $2$, $10$ and $16$ divide $560$, so it is a Carmichael number by Korselt.
 
@@ -185,7 +201,8 @@ Common errors of a learner:
 5. (B) Prove $3^8 \equiv -1 \pmod{17}$ and conclude with Pepin's test that $F_2$ is prime.
 6. (B) Prove with Lucas's test and $a = 2$ that $211$ is prime. Hint: $210 = 2 \cdot 3 \cdot 5 \cdot 7$; check that $2^{105}, 2^{70}, 2^{42}, 2^{30} \not\equiv 1 \pmod{211}$.
 7. (B) Show that a prime factor $q$ of $F_n$ satisfies $q \equiv 1 \pmod{2^{n+1}}$. Hint: the order of $2$ modulo $q$ is $2^{n+1}$.
-8. (C) Show that a Carmichael number has at least three prime factors. Hint: for $n = pq$ with $p < q$, $q - 1 \mid n - 1$ gives $q - 1 \mid p - 1$.
+8. (A) Use Wilson's theorem to compute $10! \bmod 11$ and $15! \bmod 17$. Hint: $16! = 16 \cdot 15!$ and $16 \equiv -1 \pmod{17}$.
+9. (C) Show that a Carmichael number has at least three prime factors. Hint: for $n = pq$ with $p < q$, $q - 1 \mid n - 1$ gives $q - 1 \mid p - 1$.
 
 ### Notes and history
 
