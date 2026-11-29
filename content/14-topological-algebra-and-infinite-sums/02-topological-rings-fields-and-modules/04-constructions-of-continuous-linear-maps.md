@@ -19,8 +19,16 @@ modules:
   - Mathlib.Topology.Algebra.Module.TransferInstance
   - Mathlib.Topology.Instances.Shrink
 explains:
-  E2: [ContinuousLinearMap.prod, ContinuousLinearMap.coprod, ContinuousLinearMap.pi, ContinuousLinearMap.codRestrict, Submodule.mkQL, Submodule.liftQL, ContinuousLinearMap.IsInvertible, ContinuousLinearMap.inverse, ContinuousLinearMap.extend, ContinuousLinearEquiv.prodCongr]
+  E2: [ContinuousLinearMap.prod, ContinuousLinearMap.coprod, ContinuousLinearMap.pi, ContinuousLinearMap.codRestrict, Submodule.mkQL, Submodule.liftQL, ContinuousLinearMap.IsInvertible, ContinuousLinearMap.inverse, ContinuousLinearMap.extend, ContinuousLinearEquiv.prodCongr, ContinuousLinearEquiv.piCongrLeft, ContinuousLinearEquiv.piCongrRight, ContinuousLinearEquiv.piUnique, ContinuousLinearEquiv.sumPiEquivProdPi, Fin.consEquivL, ContinuousLinearMap.finCons]
   E1: auto
+lower:
+  ContinuousLinearEquiv.piCongrLeft: "the topological form of LinearEquiv.piCongrLeft: a reindexing of the product, continuous in both directions by continuous_pi"
+  ContinuousLinearEquiv.piCongrRight: "the topological form of LinearEquiv.piCongrRight: a family of equivalences acting on each factor"
+  ContinuousLinearEquiv.piUnique: "the topological form of LinearEquiv.piUnique: a product over a type with one element"
+  ContinuousLinearEquiv.sumPiEquivProdPi: "the topological form of LinearEquiv.sumPiEquivProdPi: a product over a sum type splits"
+  Fin.consEquivL: "the topological form of Fin.consLinearEquiv: the first factor of a product over Fin (n + 1)"
+  ContinuousLinearMap.finCons: "the map form of Fin.consEquivL: a map into the first factor and a map into the rest"
+  ContinuousLinearMap.extend: "the linear case of the extension of uniformly continuous maps from a dense subspace, with linearity checked by density"
 families: []
 requires: [V07, V13.C01, V13.C04, V14.C01]
 reads_with: []
@@ -103,6 +111,8 @@ An idempotent map $p = p \circ p$ is a projection. The module `Mathlib.Topology.
 
 #### Extension from a dense subspace
 
+**Definition (Extension by continuity).** Let $E$ and $E_l$ be topological vector spaces with their uniform structures, let $F$ be a complete Hausdorff one, and let $e : E \to E_l$ be a continuous linear map that is a uniform embedding with dense range. The extension of a continuous linear map $f : E \to F$ along $e$ is the continuous linear map $\bar f : E_l \to F$ with $\bar f(e(x)) = f(x)$ for each $x \in E$. It turns a map given on a dense subspace into a map on the whole space.
+
 Let $e : E \to E_l$ be a uniform embedding with dense range and let $F$ be complete. A map $f : E \to F$ then extends to $E_l$. The extension is `ContinuousLinearMap.extend f e`. The lemma `ContinuousLinearMap.extend_eq` says that $(\mathrm{extend}\ f\ e)(e x) = f x$, and `ContinuousLinearMap.extend_unique` says that a continuous linear map with this property is the extension. The proof uses the extension of uniformly continuous maps from Chapter 3, and then checks linearity by density. This is how a map on a dense subspace of a Banach space extends to the whole space.
 
 #### Determinant
@@ -125,6 +135,14 @@ The modules `Mathlib.Topology.Algebra.Module.Equiv.Prod`, `Mathlib.Topology.Alge
 | `ContinuousLinearEquiv.funUnique` | functions on a type with one element are the values |
 | `ContinuousLinearEquiv.ofSubmodules` | an equivalence that maps $p$ onto $q$ gives $p \simeq q$ |
 | `Submodule.topContEquiv` | the top submodule is the whole module |
+| `ContinuousLinearEquiv.piUnique` | $\prod_{t \in \alpha} M_t \simeq M_{t_0}$ when $\alpha = \{t_0\}$ has one element |
+| `ContinuousLinearEquiv.sumPiEquivProdPi` | $\prod_{S \sqcup T} M \simeq \prod_S M \times \prod_T M$ |
+| `Fin.consEquivL` | $M_0 \times \prod_{i < n} M_{i+1} \simeq \prod_{i \le n} M_i$ |
+| `ContinuousLinearMap.finCons` | maps $f_0 : N \to M_0$ and $g : N \to \prod_{i < n} M_{i+1}$ give $x \mapsto (f_0(x), g(x)_0, \dots, g(x)_{n-1})$ |
+
+**Proposition (Equivalences of Pi types).** Let $(M_i)_{i \in \iota}$ be topological $R$-modules, and give each product the product topology. (a) For a bijection $e : \iota' \to \iota$, the map $y \mapsto x$ with $x_{e(i')} = y_{i'}$ is a continuous linear equivalence $\prod_{i'} M_{e(i')} \to \prod_i M_i$. (b) Continuous linear equivalences $e_i : M_i \to N_i$ give the continuous linear equivalence $(x_i) \mapsto (e_i(x_i))$. (c) If $\iota = \{i_0\}$, the projection $\prod_i M_i \to M_{i_0}$ is a continuous linear equivalence. (d) For $\iota = S \sqcup T$, the map $x \mapsto ((x_s)_{s \in S}, (x_t)_{t \in T})$ is a continuous linear equivalence. (e) For $\iota = \{0, \dots, n\}$, the map $(x_0, y) \mapsto (x_0, y_0, \dots, y_{n-1})$ is a continuous linear equivalence $M_0 \times \prod_{i < n} M_{i+1} \to \prod_{i \le n} M_i$. (f) In (e), continuous linear maps $f_0 : N \to M_0$ and $g : N \to \prod_{i < n} M_{i+1}$ give a continuous linear map $x \mapsto (f_0(x), g(x)_0, \dots, g(x)_{n-1})$.
+
+*Proof.* Each map is linear and bijective, by linear algebra, and its inverse is a map of the same kind. A map into a product is continuous if and only if each component is continuous (Volume 13, Chapter 1). Each component of each map and of each inverse is a projection, or a projection followed by some $e_i$ or $e_i^{-1}$, so it is continuous. Part (f) is the equivalence of (e) composed with $x \mapsto (f_0(x), g(x))$. $\square$
 
 `ContinuousLinearMap.iInfKerProjEquiv` identifies the joint kernel of the projections $\mathrm{proj}_j$ for $j \in J$ with the product over a complementary set $I$.
 

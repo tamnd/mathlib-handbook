@@ -11,8 +11,11 @@ modules:
   - Mathlib.Topology.Algebra.UniformConvergence
 explains:
   E3: [summable_abs_iff, HasSum.mul, Summable.tsum_mul_tsum_eq_tsum_sum_antidiagonal, NonarchimedeanAddGroup.summable_iff_tendsto_cofinite_zero, HasSumUniformlyOn]
-  E2: [Summable.of_abs, Summable.abs, HasSum.mul_left, HasSum.mul_right, Summable.mul_left, Summable.mul_right, tsum_mul_left, tsum_mul_right, HasSum.mul_eq, Summable.tsum_mul_tsum, summable_sum_mul_antidiagonal_of_summable_mul, Summable.tsum_mul_tsum_eq_tsum_sum_range, Summable.tsum_pow_mul_one_sub, NonarchimedeanAddGroup.summable_of_tendsto_cofinite_zero, NonarchimedeanAddGroup.cauchySeq_sum_of_tendsto_cofinite_zero, Summable.mul_of_nonarchimedean, tsum_mul_tsum_of_nonarchimedean, DiscreteConvolution.addRingConvolution, SummableUniformlyOn, HasSumLocallyUniformlyOn, hasSumUniformlyOn_iff_tendstoUniformlyOn, HasSumUniformlyOn.tendstoUniformlyOn, HasSumUniformlyOn.hasSum, HasSumUniformlyOn.of_norm_le_summable, derivWithin_tsum, summable_apply, tsum_apply]
+  E2: [Summable.of_abs, Summable.abs, HasSum.mul_left, HasSum.mul_right, Summable.mul_left, Summable.mul_right, tsum_mul_left, tsum_mul_right, HasSum.mul_eq, Summable.tsum_mul_tsum, summable_sum_mul_antidiagonal_of_summable_mul, Summable.tsum_mul_tsum_eq_tsum_sum_range, Summable.tsum_pow_mul_one_sub, Summable.one_sub_mul_tsum_pow, NonarchimedeanAddGroup.summable_of_tendsto_cofinite_zero, NonarchimedeanAddGroup.cauchySeq_sum_of_tendsto_cofinite_zero, Summable.mul_of_nonarchimedean, tsum_mul_tsum_of_nonarchimedean, DiscreteConvolution.addRingConvolution, SummableUniformlyOn, HasSumLocallyUniformlyOn, hasSumUniformlyOn_iff_tendstoUniformlyOn, HasSumUniformlyOn.tendstoUniformlyOn, HasSumUniformlyOn.hasSum, HasSumUniformlyOn.of_norm_le_summable, derivWithin_tsum, summable_apply, tsum_apply]
   E1: auto
+lower:
+  Summable.tsum_pow_mul_one_sub: "one side of the geometric series identity in a topological ring; the mirror of Summable.one_sub_mul_tsum_pow"
+  Summable.one_sub_mul_tsum_pow: "one side of the geometric series identity in a topological ring; the mirror of Summable.tsum_pow_mul_one_sub"
 families: []
 requires: [V13.C07, V15.C01, V14.C01, V14.C02, V14.C03, V14.C04]
 reads_with: ["MIL"]
@@ -102,6 +105,12 @@ The statement holds on any type `A` with `Finset.HasAntidiagonal A`. It takes `S
 <?decl Summable.tsum_mul_tsum_eq_tsum_sum_antidiagonal?>
 :::
 
+**Proposition (Geometric series in a topological ring).** Let $R$ be a Hausdorff topological ring, and let $x \in R$ be such that the family $(x^n)_{n \in \mathbb{N}}$ is summable with sum $s$. Then $s(1 - x) = 1$ and $(1 - x)s = 1$.
+
+*Proof.* Let $s_N = \sum_{n < N} x^n$. Then $s_N (1 - x) = 1 - x^N = (1 - x) s_N$ by the telescoping of the finite sum. Since the family is summable, $s_N \to s$ and $x^N \to 0$ (Chapter 4). Multiplication is continuous, so $s_N(1 - x) \to s(1 - x)$ and $(1 - x)s_N \to (1 - x)s$, while $1 - x^N \to 1$. Limits are unique in a Hausdorff space. $\square$
+
+So $1 - x$ is a unit with inverse $s$. In Mathlib the two identities are `Summable.tsum_pow_mul_one_sub` and `Summable.one_sub_mul_tsum_pow`. They need no norm; for a normed ring see `geom_series_mul_neg`.
+
 **Theorem (Nonarchimedean groups).** Let $G$ be a complete commutative nonarchimedean group. A family $f : I \to G$ is summable exactly when $f_i \to 0$ along the cofinite filter, that is, when for each neighbourhood $U$ of $0$ only finitely many $f_i$ lie outside $U$.
 
 *Proof.* In every commutative topological group the terms of a summable family tend to $0$ along the cofinite filter (Chapter 4). Conversely, suppose $f_i \to 0$ along the cofinite filter, and use the Cauchy criterion. Let $U$ be a neighbourhood of $0$. It contains an open subgroup $H$. The set $s = \{i : f_i \notin H\}$ is finite. For $t$ finite and disjoint from $s$, every term $f_i$ with $i \in t$ lies in $H$, and $H$ is closed under addition, so $S_t \in H \subseteq U$. $\square$
@@ -142,7 +151,7 @@ The M-test. The same module proves `derivWithin_tsum`: a sum of differentiable f
 
 ### The library around it
 
-The module `Mathlib.Topology.Algebra.InfiniteSum.Ring` has the rules for multiplication by a constant (`HasSum.mul_left`, `tsum_mul_left` and their twins), the product of two sums and the Cauchy product. In a division semiring `tsum_mul_left` needs no summability. The module `Mathlib.Topology.Algebra.InfiniteSum.DiscreteConvolution` defines the convolution of two functions on a monoid, with the Cauchy product as the convolution on $\mathbb{N}$; `DiscreteConvolution.addRingConvolution` is its form for a ring. The module `Mathlib.Topology.Algebra.InfiniteSum.ContinuousEval` commutes sums with evaluation at a point (`summable_apply`, `tsum_apply`), and `Mathlib.Topology.Algebra.UniformConvergence` makes the spaces of functions with uniform convergence topological groups.
+The module `Mathlib.Topology.Algebra.InfiniteSum.Ring` has the rules for multiplication by a constant (`HasSum.mul_left`, `tsum_mul_left` and their twins), the product of two sums and the Cauchy product. In a division semiring `tsum_mul_left` needs no summability. The module `Mathlib.Topology.Algebra.InfiniteSum.DiscreteConvolution` defines the convolution of two functions on a monoid, with the Cauchy product as the convolution on $\mathbb{N}$; `DiscreteConvolution.addRingConvolution` is its form for a ring. Section 3 treats this module. The module `Mathlib.Topology.Algebra.InfiniteSum.ContinuousEval` commutes sums with evaluation at a point (`summable_apply`, `tsum_apply`), and `Mathlib.Topology.Algebra.UniformConvergence` makes the spaces of functions with uniform convergence topological groups.
 
 ### Exercises
 

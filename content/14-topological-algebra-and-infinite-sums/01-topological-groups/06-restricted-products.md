@@ -6,8 +6,11 @@ modules:
   - Mathlib.Topology.Algebra.RestrictedProduct.TopologicalSpace
   - Mathlib.Topology.Algebra.RestrictedProduct.Units
 explains:
-  E2: [RestrictedProduct, RestrictedProduct.structureMap, RestrictedProduct.inclusion, RestrictedProduct.topologicalSpace, RestrictedProduct.isOpenEmbedding_structureMap, RestrictedProduct.isTopologicalRing, RestrictedProduct.locallyCompactSpace_of_group, RestrictedProduct.unitsEquiv]
+  E2: [RestrictedProduct.structureMap, RestrictedProduct.inclusion, RestrictedProduct.isOpenEmbedding_structureMap, RestrictedProduct.isTopologicalRing, RestrictedProduct.unitsEquiv]
   E1: auto
+lower:
+  RestrictedProduct.structureMap: "the inclusion of the product of the sets A i into the restricted product, the API of the definition RestrictedProduct"
+  RestrictedProduct.isTopologicalRing: "the ring form of RestrictedProduct.isTopologicalGroup of Section 11, with the same open cover argument"
 families: []
 requires: [V05, V13.C01, V13.C04, V13.C05]
 reads_with: []
@@ -24,7 +27,7 @@ reviewed_by: []
 
 Let $(R_i)_{i \in \iota}$ be a family of spaces and let $A_i \subseteq R_i$ be a subset for each $i$. The restricted product is the set of families $x = (x_i)$ with $x_i \in A_i$ for all but finitely many $i$. The adeles of a number field are the main example. There $R_v$ is the completion $K_v$ at a place $v$ and $A_v$ is its ring of integers $\mathcal{O}_v$. The adeles form a locally compact ring, although the full product $\prod_v K_v$ is not locally compact.
 
-Mathlib defines the restricted product for an arbitrary filter $\mathcal{F}$ on $\iota$ in place of the cofinite filter. This section describes the type, its maps, its algebraic structure, its topology and its units.
+Mathlib defines the restricted product for an arbitrary filter $\mathcal{F}$ on $\iota$ in place of the cofinite filter. This section describes the type, its maps, its algebraic structure, its topology and its units. Section 11 gives the theory: the definitions of the type and of its topology, and the proof that the adeles are locally compact.
 
 ### The library around it
 
@@ -44,6 +47,8 @@ The choice of filter gives the two extreme cases. For $\mathcal{F} = \bot$ the c
 | `RestrictedProduct.map` | a family $\varphi_i : G_i \to H_i$ with $\varphi_i(C_i) \subseteq D_i$ along $\mathcal{F}$ gives a map |
 | `RestrictedProduct.mapAlong` | the same along a map $f : \iota_2 \to \iota_1$ of index types |
 | `RestrictedProduct.range_structureMap` | the image of `RestrictedProduct.structureMap` is the set of $x$ with $x_i \in A_i$ for each $i$ |
+
+**Definition (Structure map).** The structure map $\prod_i A_i \to \prod'_{\mathcal{F}}(R_i, A_i)$ sends a family $(a_i)$ with $a_i \in A_i$ for each $i$ to the same family, seen in the restricted product. It is the inclusion of the restricted product for the filter $\top$, which is $\prod_i A_i$, into the restricted product for $\mathcal{F}$. For the cofinite filter and open sets $A_i$ it is an open embedding, so it identifies a neighbourhood of each point of $\prod_i A_i$ with a neighbourhood in a product space.
 
 A larger filter gives a smaller type, so `RestrictedProduct.inclusion` goes from the product over the larger filter to the one over the smaller filter. This order is easy to get wrong. The lemma `RestrictedProduct.inclusion_eq_id` says that `RestrictedProduct.inclusion` for $\mathcal{F} \le \mathcal{F}$ is the identity.
 
@@ -79,7 +84,11 @@ Assume that each $B_i$ is open, given as an instance `Fact (∀ i, IsOpen (B i))
 | `RestrictedProduct.locallyCompactSpace_of_group` | a restricted product of locally compact groups with compact $B_i$ for almost all $i$ is locally compact |
 | `RestrictedProduct.instT2Space` | the restricted product of Hausdorff spaces is Hausdorff |
 
-The locally compact result is the one that the adeles need. The proof is short. The open subgroup $\prod_i B_i$ is a product of compact groups for almost all $i$ and of locally compact groups for the others, so it is locally compact by the theorem of Tychonoff. A topological group with a locally compact open subgroup is locally compact.
+The locally compact result is the one that the adeles need. The proof is short. The open subgroup $\prod_i B_i$ is a product of compact groups for almost all $i$ and of locally compact groups for the others, so it is locally compact by the theorem of Tychonoff. A topological group with a locally compact open subgroup is locally compact. Section 11 proves it in full, together with the definition of the topology.
+
+**Proposition (Topological rings).** Let each $R_i$ be a topological ring and each $B_i$ an open subring. Then the restricted product of the $R_i$ with respect to the $B_i$, for the cofinite filter, is a topological ring.
+
+*Proof idea.* The pieces $P_S$, for $S$ cofinite, are open and carry the topology induced from $\prod_i R_i$. Addition and multiplication map $P_S \times P_S$ into $P_S$ and are continuous there. The sets $P_S \times P_S$ cover the square, so the operations are continuous. Section 11 gives the details for groups. $\square$
 
 #### Units
 

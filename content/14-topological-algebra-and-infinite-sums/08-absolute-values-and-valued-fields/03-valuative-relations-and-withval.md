@@ -11,6 +11,14 @@ modules:
 explains:
   E2: [IsValuativeTopology, IsValuativeTopology.mem_nhds_iff, ValuativeRel.uniformSpace, Valuation.hasBasis_nhds_zero, Valuation.extension, UniformSpace.Completion.valuativeRel, WithVal, WithVal.equiv, Valuation.Completion, Valued.integer.compactSpace_iff_completeSpace_and_isDiscreteValuationRing_and_finite_residueField]
   E1: auto
+lower:
+  IsValuativeTopology: "the class form, for a ValuativeRel, of the topology of a valuation that the class Valued of Section 2 defines"
+  ValuativeRel.uniformSpace: "the construction from a relation of the uniform structure of the valuation topology, which the class Valued of Section 2 holds as data"
+  Valuation.extension: "the form for a compatible valuation of Valued.extension, whose proof is Theorem (Extension to the completion) of Section 2"
+  UniformSpace.Completion.valuativeRel: "the relation of the extension of the canonical valuation on the completion, the valuative form of Valued.valuedCompletion"
+  WithVal: "a type copy that installs the instance Valued of one valuation on a ring, a device of the library and not a new notion"
+  WithVal.equiv: "the ring isomorphism between WithVal v and R, the API of the type copy WithVal"
+  Valuation.Completion: "an abbreviation for the completion of WithVal v, the case of Valued.valuedCompletion for one chosen valuation"
 families: []
 requires: [V06, V13.C01, V13.C04, V14.C01, V14.C03]
 reads_with: []
@@ -35,6 +43,8 @@ This section describes the valuative topology, the extension of the relation and
 
 Let $R$ be a ring with `ValuativeRel R`. The relation $x \le_v y$ has a canonical valuation `ValuativeRel.valuation R` with values in the ordered monoid `ValuativeRel.ValueGroupWithZero R`. The class `IsValuativeTopology R` asks that a set $s$ is a neighbourhood of $x$ if and only if it contains a translate $x + \{z \mid v(z) < \gamma\}$ for a unit $\gamma$ of the value group. This is the field `IsValuativeTopology.mem_nhds_iff`.
 
+**Definition (Valuative topology).** Let $R$ be a ring with a valuative relation and its canonical valuation $v$. A topology on $R$ is *valuative* if, for each $x \in R$, a set $s$ is a neighbourhood of $x$ exactly when $x + \{z : v(z) < \gamma\} \subseteq s$ for some unit $\gamma$ of the value group. This is the topology of the valuation $v$ of Section 2, stated through the relation. A lemma can then use any valuation that is compatible with the relation, since all of them give the same comparisons $v(x) \le v(y)$.
+
 | Lean name | Statement |
 |---|---|
 | `IsValuativeTopology.mem_nhds_zero_iff` | $s \in \mathcal{N}(0)$ if and only if $s$ contains a ball $\{z \mid v(z) < \gamma\}$ |
@@ -50,6 +60,8 @@ Most results are stated for a valuation $v$ that is compatible with the relation
 
 The relation gives the topology and the uniform structure as definitions, not instances: `ValuativeRel.topologicalSpace` and `ValuativeRel.uniformSpace`. To give a ring the topology of a valuation $v$, first build the relation with `ValuativeRel.ofValuation v`, then use `ValuativeRel.uniformSpace`. The lemma `ValuativeRel.isValuativeTopology` says that the result satisfies the class.
 
+**Definition (The uniform structure of a relation).** For a ring $R$ with a valuative relation, `ValuativeRel.uniformSpace R` is the uniform structure of the additive group of $R$ for the topology `ValuativeRel.topologicalSpace R`. A set is an entourage when it contains $\{(x, y) : v(y - x) < \gamma\}$ for some unit $\gamma$. It installs the valuation topology on a ring that has only a relation, and with it the ring is a uniform additive group with a valuative topology, the setting of the completion below.
+
 The module `Mathlib.Topology.Algebra.Valued.ValuativeRel` connects the two interfaces. The instance `IsValuativeTopology.instValuedValueGroupWithZeroOfIsUniformAddGroup` gives a `Valued` structure to a uniform additive group with a valuative topology, and `IsValuativeTopology.v_eq_valuation` says that its valuation is the canonical one. The module also has the notations `𝒪[K]` for the valuation ring, `𝓂[K]` for its maximal ideal and `𝓀[K]` for the residue field.
 
 #### Extension to the completion
@@ -62,6 +74,10 @@ Let $K$ be a field with a valuative topology and a uniform structure, and let $v
 4. `Valuation.compatible_extension` says that the extension of a compatible valuation is compatible with the relation on $\hat{K}$.
 5. `Valuation.isEquiv_extension` says that two compatible valuations have equivalent extensions.
 6. `Valuation.extension_surjective_iff` describes when the extension takes the same values as $v$.
+
+**Definition (Extension of a compatible valuation).** Let $K$ be a field with a valuative relation and a uniform structure for which $K$ is a uniform additive group with a valuative topology, and let $v$ be a valuation compatible with the relation. The *extension* $\hat v$ is the valuation on $\hat K$ that is continuous into the value group of $v$ with $0$ and agrees with $v$ on $K$. The relation of $\hat K$ is $\xi \le \eta$ if and only if $\hat w(\xi) \le \hat w(\eta)$, for the extension $\hat w$ of the canonical valuation $w$. On $K$ it is the relation of $K$, by `UniformSpace.Completion.coe_vle_coe_iff`.
+
+*Proof idea.* The construction is the proof of Theorem (Extension to the completion) of Section 2. The valuation $v$ is locally constant away from $0$ (`Valuation.exists_eventually_map_eq`), so it extends by continuity from the dense subfield $K$, and the rules of a valuation pass to the limit. Section 2 also proves items 2 to 5 of the list. $\square$
 
 The proof of the extension uses `Valuation.extension_locally_const`: the valuation is locally constant away from $0$, so it extends by continuity from the dense subfield $K$. The field structure of $K$ enters through the estimate `Valuation.inversion_estimate`, which controls $v(x^{-1} - y^{-1})$ for $x$ near $y$. The instance `IsValuativeTopology.instCompletableTopFieldOfIsUniformAddGroup` then makes the completion a field.
 
@@ -81,6 +97,8 @@ A ring can carry several valuations, such as the $p$-adic valuations of $\mathbb
 | `Valuation.Completion` | the completion of the copy, the completion of $K$ for $v$ |
 
 The copy keeps the algebra of $R$: it is a ring, a field when $R$ is a field, an algebra, a number field when $R$ is a number field, and a fraction field when $R$ is a fraction field. The completion `Valuation.Completion v` gives the $v$-adic completion of $K$. The completion of the fraction field of a Dedekind domain at a height one prime is built in this way.
+
+**Definition (The type copy of a valuation).** For a ring $R$ and a valuation $v$ on $R$, `WithVal v` is a structure with one field, a term of $R$. It has the ring structure of $R$, carried by the ring isomorphism `WithVal.equiv v`, and the instance `Valued` with the valuation $v$, so it has the topology of $v$. For a field $K$, `Valuation.Completion v` is the completion of `WithVal v`, the field $K_v$. Each copy carries one topology, so a ring with several valuations has a copy for each of them, with no conflict of instances.
 
 #### Locally compact valued fields
 

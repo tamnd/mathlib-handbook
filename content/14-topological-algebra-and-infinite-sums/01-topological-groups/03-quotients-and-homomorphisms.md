@@ -24,6 +24,8 @@ explains:
   E3: [QuotientGroup.isOpenMap_coe, ContinuousMonoidHom, AddCircle, AddSubgroup.dense_or_isCyclic]
   E2: [QuotientGroup.isOpenQuotientMap_mk, QuotientGroup.t1Space_iff, QuotientGroup.discreteTopology_iff, QuotientGroup.instIsTopologicalGroup, QuotientGroup.instT3Space, QuotientGroup.instTopologicalSpace, ContinuousAddMonoidHom, ContinuousMonoidHom.toMonoidHom, ContinuousMonoidHom.comp, ContinuousMulEquiv, ContinuousMulEquiv.toHomeomorph, ContinuousMonoidHom.instIsTopologicalGroup, GroupTopology, GroupTopology.coinduced, MonoidHom.isOpenMap_of_sigmaCompact, PontryaginDual, AddCircle.coe_eq_zero_iff, AddCircle.equivIco, AddCircle.compactSpace, UnitAddCircle, AddCircle.dense_addSubgroup_iff_ne_zmultiples, AddCircle.denseRange_zsmul_coe_iff, dense_addSubgroupClosure_pair_iff, Int.isClosedEmbedding_coe_real]
   E1: auto
+lower:
+  ContinuousMulEquiv: "the invertible case of ContinuousMonoidHom: a MulEquiv whose map and inverse are continuous, so a group isomorphism that is a homeomorphism"
 families: []
 requires: [V05, V13.C01, V13.C04, V13.C05, V13.C10]
 reads_with: ["MIL"]

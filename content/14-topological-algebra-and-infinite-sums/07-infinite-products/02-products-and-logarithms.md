@@ -4,9 +4,12 @@ kind: theory
 modules:
   - Mathlib.Topology.Algebra.Support
 explains:
-  E3: [HasProd.norm, Multipliable.norm_tprod, HasProdUniformlyOn]
-  E2: [Multipliable.norm, Topology.IsInducing.hasProd_iff, Topology.IsClosedEmbedding.map_tprod, Multipliable.hasFiniteMulSupport_of_discreteTopology, MultipliableUniformlyOn, HasProdLocallyUniformlyOn, MultipliableLocallyUniformlyOn, hasProdUniformlyOn_iff_tendstoUniformlyOn, HasProd.tprod_fiberwise]
+  E3: [HasProd.norm, Multipliable.norm_tprod, HasProdUniformlyOn, tsupport, HasCompactSupport]
+  E2: [Multipliable.norm, Topology.IsInducing.hasProd_iff, Topology.IsClosedEmbedding.map_tprod, Multipliable.hasFiniteMulSupport_of_discreteTopology, MultipliableUniformlyOn, HasProdLocallyUniformlyOn, MultipliableLocallyUniformlyOn, hasProdUniformlyOn_iff_tendstoUniformlyOn, HasProd.tprod_fiberwise, mulTSupport, HasCompactMulSupport]
   E1: auto
+lower:
+  mulTSupport: "the multiplicative form of tsupport, the closure of the set where the function differs from 1 in place of 0"
+  HasCompactMulSupport: "the multiplicative form of HasCompactSupport, with 1 in place of 0, for products of functions"
 families: []
 requires: [V13, V14.C04, V14.C05, V15]
 reads_with: ["MIL"]
@@ -21,7 +24,7 @@ reviewed_by: []
 
 ### Overview
 
-The exponential turns sums into products, $e^{a + b} = e^a e^b$, and the logarithm turns positive products into sums. Since both maps are continuous, they carry infinite sums to infinite products and back. This section uses them to prove the main convergence test for products: if $\sum a_i$ is summable in $\mathbb{R}$, then $\prod (1 + a_i)$ is multipliable. It then treats norms of products, products of functions that converge uniformly, and three classical products from the library: the Euler product of the zeta function, the product formula of the sine and the product of Wallis.
+The exponential turns sums into products, $e^{a + b} = e^a e^b$, and the logarithm turns positive products into sums. Since both maps are continuous, they carry infinite sums to infinite products and back. This section uses them to prove the main convergence test for products: if $\sum a_i$ is summable in $\mathbb{R}$, then $\prod (1 + a_i)$ is multipliable. It then treats norms of products, products of functions that converge uniformly, and three classical products from the library: the Euler product of the zeta function, the product formula of the sine and the product of Wallis. The last part defines the topological support and the compact support of a function.
 
 ### Definitions
 
@@ -35,6 +38,44 @@ Let $f : I \to (X \to M)$ be a family of functions with values in a commutative 
 The definition `HasProdUniformlyOn f g s`, the multiplicative twin of `HasSumUniformlyOn` of Section 5.2. The lemma `hasProdUniformlyOn_iff_tendstoUniformlyOn` unfolds it. The module also defines `MultipliableUniformlyOn` and the local forms `HasProdLocallyUniformlyOn` and `MultipliableLocallyUniformlyOn`.
 
 <?decl HasProdUniformlyOn?>
+:::
+
+The *support* of a function $f$, `Function.support f`, is the set $\{f \ne 0\}$. It is not closed in general, and analysis needs a closed set outside of which $f$ is $0$ near each point.
+
+**Definition (Topological support).** Let $X$ be a topological space, $M$ a set with an element $0$ and $f : X \to M$. The *topological support* of $f$ is the closure
+$$\operatorname{tsupp} f = \overline{\{x \in X : f(x) \ne 0\}} .$$
+
+The topological support is the smallest closed set outside of which $f$ is $0$, and a point is outside it exactly when $f$ is $0$ on a neighbourhood of the point. The proposition below gives the first properties.
+
+::: mathlib
+`tsupport` · `Mathlib.Topology.Algebra.Support`
+
+The definition `tsupport f = closure (Function.support f)`, for a function `f : X → α` with `[Zero α]` and `[TopologicalSpace X]`. The first properties are `isClosed_tsupport`, `subset_tsupport`, `tsupport_eq_empty_iff`, `notMem_tsupport_iff_eventuallyEq` and `tsupport_mul_subset_left`.
+
+<?decl tsupport?>
+:::
+
+**Definition (Compact support).** A function $f : X \to M$ *has compact support* when its topological support $\operatorname{tsupp} f$ is compact.
+
+A function with compact support is $0$ outside a compact set, so a question about $f$ on $X$ becomes a question on a compact set. For example, a continuous function with compact support is bounded. The first properties are in the theorem below: every function on a compact space has compact support, and sums and products keep compact support.
+
+::: mathlib
+`HasCompactSupport` · `Mathlib.Topology.Algebra.Support`
+
+The definition `HasCompactSupport f`, which unfolds to `IsCompact (tsupport f)` by `hasCompactSupport_def`. The criterion `HasCompactSupport.intro` asks for `[R1Space α]`, a compact set $K$ and `∀ x ∉ K, f x = 0`.
+
+<?decl HasCompactSupport?>
+:::
+
+**Definition (Multiplicative support).** For $f : X \to M$ with values in a set with an element $1$, the *multiplicative topological support* of $f$ is the closure of $\{x : f(x) \ne 1\}$, and $f$ *has compact multiplicative support* when this closure is compact. Each result below has a multiplicative twin with the same proof.
+
+::: mathlib
+`mulTSupport` · `Mathlib.Topology.Algebra.Support`
+
+The definitions `mulTSupport f = closure (Function.mulSupport f)` and `HasCompactMulSupport f`. Mathlib generates the additive forms from them, so `HasCompactMulSupport.mul` is the twin of `HasCompactSupport.add`.
+
+<?decl mulTSupport?>
+<?decl HasCompactMulSupport?>
 :::
 
 ### Theorems and proofs
@@ -101,6 +142,46 @@ The classes `SeminormedCommRing E`, `NormMulClass E` and `NormOneClass E`. The o
 
 For holomorphic factors the library goes further: a product of holomorphic functions that converges locally uniformly can be differentiated through its logarithmic derivative, `logDeriv_tprod_eq_tsum` in `Mathlib.Analysis.Calculus.LogDerivUniformlyOn`.
 
+**Proposition (Topological support).** Let $X$ be a topological space and $f : X \to M$, where $M$ has an element $0$.
+
+1. The set $\operatorname{tsupp} f$ is closed and contains $\{f \ne 0\}$.
+2. A point $x$ is not in $\operatorname{tsupp} f$ if and only if $f$ is $0$ on a neighbourhood of $x$.
+3. $\operatorname{tsupp} f = \emptyset$ if and only if $f = 0$.
+4. If $M$ has a multiplication with $0 \cdot y = y \cdot 0 = 0$ and $g : X \to M$, then $\operatorname{tsupp}(fg) \subseteq \operatorname{tsupp} f \cap \operatorname{tsupp} g$.
+
+*Proof.* Let $S = \{f \ne 0\}$. Part 1 holds because a closure is closed and contains its set. For part 2, $x \notin \overline{S}$ if and only if some open set $U$ that contains $x$ does not meet $S$, that is, $f = 0$ on $U$. For part 3, $\overline{S}$ is empty if and only if $S$ is empty, that is, $f(x) = 0$ for every $x$. For part 4, if $f(x) g(x) \ne 0$, then $f(x) \ne 0$ and $g(x) \ne 0$, since a product with a factor $0$ is $0$. So the support of $fg$ is in $S$ and in the support of $g$. The closure is monotone, and this gives the two inclusions. $\square$
+
+::: mathlib
+`notMem_tsupport_iff_eventuallyEq` · `Mathlib.Topology.Algebra.Support`
+
+Part 2 is the statement `x ∉ tsupport f ↔ f =ᶠ[𝓝 x] 0`, and `image_eq_zero_of_notMem_tsupport` gives `f x = 0` for such a point. Part 4 is `tsupport_mul_subset_left` and `tsupport_mul_subset_right`, for `[MulZeroClass α]`.
+
+<?decl notMem_tsupport_iff_eventuallyEq?>
+<?decl tsupport_mul_subset_left?>
+:::
+
+**Theorem (Functions with compact support).** Let $X$ be a topological space and $f : X \to M$, where $M$ has an element $0$.
+
+1. If $X$ is compact, then $f$ has compact support.
+2. If $K \subseteq X$ is compact and closed and $f = 0$ outside $K$, then $f$ has compact support. If $X$ is an $R_1$ space, for example a Hausdorff space, the set $K$ need not be closed.
+3. If $f$ has compact support and $f' : X \to N$ has its support in $\operatorname{tsupp} f$, then $f'$ has compact support. In particular, if $f$ and $g$ have compact support, then $f + g$ has compact support. If $f$ has compact support, then so do $f g$, $g f$ for every $g$, and $h \circ f$ for every $h : M \to N$ with $h(0) = 0$.
+4. If $M$ is a topological space, $f$ is continuous and $f$ has compact support, then the range of $f$ is compact.
+
+*Proof.* Part 1: $\operatorname{tsupp} f$ is closed, and a closed subset of a compact space is compact. Part 2: the support of $f$ is in $K$. If $K$ is closed, then $\operatorname{tsupp} f \subseteq K$, and a closed subset of the compact set $K$ is compact. In an $R_1$ space the closure $\overline{K}$ of a compact set is compact (Volume 13), and the same argument applies to $\overline{K}$.
+
+Part 3: the support of $f'$ is in $\operatorname{tsupp} f$, a closed set, so $\operatorname{tsupp} f' \subseteq \operatorname{tsupp} f$. A closed subset of a compact set is compact. For $f + g$, the support is in $\{f \ne 0\} \cup \{g \ne 0\}$, so $\operatorname{tsupp}(f + g)$ is a closed subset of the compact set $\operatorname{tsupp} f \cup \operatorname{tsupp} g$. The supports of $fg$, $gf$ and $h \circ f$ are in the support of $f$, because $0 \cdot y = y \cdot 0 = 0$ and $h(0) = 0$, and the first claim applies.
+
+Part 4: let $K = \operatorname{tsupp} f$. A point $x \notin K$ has $f(x) = 0$. So the range of $f$ is $f(K)$ or $f(K) \cup \{0\}$. The image $f(K)$ of a compact set by a continuous map is compact, and the union of a compact set with one point is compact. $\square$
+
+::: mathlib
+`HasCompactSupport.mono'` · `Mathlib.Topology.Algebra.Support`
+
+Part 1 is `HasCompactSupport.of_compactSpace`, part 2 is `HasCompactSupport.intro'` and, for an $R_1$ space, `HasCompactSupport.intro`, and part 3 is `HasCompactSupport.mono'`, with the special cases `HasCompactSupport.add`, `HasCompactSupport.mul_right`, `HasCompactSupport.mul_left` and `HasCompactSupport.comp_left`. Part 4 is `HasCompactSupport.isCompact_range`.
+
+<?decl HasCompactSupport.mono'?>
+<?decl HasCompactSupport.isCompact_range?>
+:::
+
 ### Examples
 
 **Example (The Euler product).** For $s \in \mathbb{C}$ with $\operatorname{Re} s > 1$,
@@ -133,9 +214,15 @@ The statement is the limit of the partial products, `Tendsto (fun n ↦ π * x *
 
 **Remark (Common errors).** The test of $1 + a$ gives `Multipliable`, and in Mathlib this does not say that the product is nonzero. A factor $1 + a_i = 0$ gives the product $0$. A proof that divides by the product must also show $a_i \ne -1$ for all $i$, and use the positive form $\prod' f = \exp(\sum' \log f_i)$ when $f > 0$. A second error is to use the partial products of `Real.tendsto_euler_sin_prod` as a `tprod`: the statement is a limit along $\mathbb{N}$, and the unconditional product needs the test above as a separate step.
 
+**Example (A tent function).** Let $f : \mathbb{R} \to \mathbb{R}$, $f(x) = \max(0, 1 - |x|)$. Then $f(x) \ne 0$ exactly for $-1 < x < 1$, so the support is the open interval $(-1, 1)$ and $\operatorname{tsupp} f = [-1, 1]$. The points $\pm 1$ are in the topological support, although $f(\pm 1) = 0$, because every neighbourhood of $1$ contains points $x < 1$ with $f(x) > 0$. The interval $[-1, 1]$ is compact, so $f$ has compact support.
+
+**Example (The indicator of the rationals).** Let $f : \mathbb{R} \to \mathbb{R}$ be $1$ on $\mathbb{Q}$ and $0$ elsewhere. The support is $\mathbb{Q}$, and $\mathbb{Q}$ is dense in $\mathbb{R}$, so $\operatorname{tsupp} f = \mathbb{R}$. The function is $0$ at each irrational point, but on no open interval. So $f$ does not have compact support, and the topological support can be much larger than the support.
+
+**Example (The Gaussian).** The function $g(x) = e^{-x^2}$ on $\mathbb{R}$ is never $0$, so $\operatorname{tsupp} g = \mathbb{R}$, which is not compact. So $g$ tends to $0$ at infinity but does not have compact support. The product $f g$ with the tent function $f$ has compact support by part 3 of the theorem, with $\operatorname{tsupp}(fg) = [-1, 1]$.
+
 ### The library around it
 
-The links between products and logarithms live outside this volume, in `Mathlib.Analysis.SpecialFunctions.Log.Summable` for $\mathbb{R}$ and $\mathbb{C}$ and in `Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn` for uniform products of complex functions. Inside the volume, `Mathlib.Topology.Algebra.InfiniteSum.Field` gives the norm of a product, `Mathlib.Topology.Algebra.InfiniteSum.UniformOn` the uniform products, and `Mathlib.Topology.Algebra.InfiniteSum.Constructions` the regrouping of a product along the fibres of a map, `HasProd.tprod_fiberwise`. A multipliable family in a discrete group has only finitely many factors different from $1$ (`Multipliable.hasFiniteMulSupport_of_discreteTopology`). The module `Mathlib.Topology.Algebra.Support` defines the topological support `mulTSupport` of a function, the closure of the set where it differs from $1$, and the property `HasCompactMulSupport`. Its additive forms are `tsupport` and `HasCompactSupport`.
+The links between products and logarithms live outside this volume, in `Mathlib.Analysis.SpecialFunctions.Log.Summable` for $\mathbb{R}$ and $\mathbb{C}$ and in `Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn` for uniform products of complex functions. Inside the volume, `Mathlib.Topology.Algebra.InfiniteSum.Field` gives the norm of a product, `Mathlib.Topology.Algebra.InfiniteSum.UniformOn` the uniform products, and `Mathlib.Topology.Algebra.InfiniteSum.Constructions` the regrouping of a product along the fibres of a map, `HasProd.tprod_fiberwise`. A multipliable family in a discrete group has only finitely many factors different from $1$ (`Multipliable.hasFiniteMulSupport_of_discreteTopology`). The module `Mathlib.Topology.Algebra.Support` defines `tsupport` and `HasCompactSupport` of this section and their multiplicative forms `mulTSupport` and `HasCompactMulSupport`. The condition $f =_{\mathcal{F}} 0$ along the filter of complements of closed compact sets is equivalent to compact support, `hasCompactSupport_iff_eventuallyEq`, and a closed embedding keeps compact support under composition, `HasCompactSupport.comp_isClosedEmbedding`.
 
 ### Exercises
 
@@ -146,6 +233,9 @@ The links between products and logarithms live outside this volume, in `Mathlib.
 5. (B) Show that for $0 < x < 1$ the product $\prod_{n \ge 1} (1 - x^n)$ is multipliable and positive.
 6. (B) Derive the product of Wallis from the sine product at $x = 1/2$.
 7. (C) Let $a : I \to \mathbb{C}$ be summable with $a_i \ne -1$ for every $i$. Show that $\prod' (1 + a_i) \ne 0$. *Hint:* follow the real proof with the complex logarithm on the disc $|z| \le 1/2$, and `Complex.cexp_tsum_eq_tprod`.
+8. (A) Let $f : \mathbb{R} \to \mathbb{R}$ be $x$ on $(0, 1]$ and $0$ elsewhere. Find the support and the topological support of $f$, and show that $f$ has compact support but is not continuous.
+9. (A) Let $X$ be a discrete space. Show that $f : X \to \mathbb{R}$ has compact support if and only if the set $\{f \ne 0\}$ is finite.
+10. (B) Let $X$ be a topological space. Show that the functions $X \to \mathbb{R}$ with compact support form an ideal of the ring of all functions $X \to \mathbb{R}$.
 
 ### Notes and history
 

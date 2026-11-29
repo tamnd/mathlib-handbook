@@ -10,8 +10,16 @@ modules:
   - Mathlib.Topology.Algebra.Module.PerfectPairing
   - Mathlib.Topology.Algebra.Module.LocallyConvex
 explains:
-  E2: [LinearMap.IsWeak, LinearMap.isWeak_iff, WeakBilin, WeakDual, WeakSpace, WeakDual.tendsto_iff_forall_eval_tendsto, WeakDual.characterSpace, LinearMap.IsContPerfPair, locallyConvexSpace_iff_zero]
+  E2: [LinearMap.IsWeak, LinearMap.isWeak_iff, WeakBilin, WeakDual, WeakSpace, WeakDual.tendsto_iff_forall_eval_tendsto, WeakDual.characterSpace, LinearMap.IsContPerfPair, locallyConvexSpace_iff_zero, LinearMap.IsWeak.eval, WeakBilin.pairing, WeakBilin.linearEquiv, StrongDual.toWeakDual, WeakDual.toStrongDual]
   E1: auto
+lower:
+  LinearMap.IsWeak: "the class form of the weak topology WeakBilin.instTopologicalSpace: it says that a given topology is the weak topology"
+  LinearMap.IsWeak.eval: "the API of the class LinearMap.IsWeak: the vectors of F as elements of StrongDual, by LinearMap.IsWeak.continuous_eval"
+  WeakBilin.pairing: "the API of the type copy WeakBilin: the pairing B transported to the copy"
+  WeakBilin.linearEquiv: "the API of the type copy WeakBilin: the identity map back to E"
+  StrongDual.toWeakDual: "the API of the type copy WeakDual: the identity map from StrongDual"
+  WeakDual.toStrongDual: "the API of the type copy WeakDual: the inverse of StrongDual.toWeakDual"
+  locallyConvexSpace_iff_zero: "the criterion at zero for LocallyConvexSpace, a consequence of the definition by translation"
 families: []
 requires: [V07, V13.C01, V13.C04, V14.C01]
 reads_with: []
@@ -36,6 +44,10 @@ This section describes the predicate `LinearMap.IsWeak`, the type copies `WeakBi
 
 Let `B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜` be a bilinear map and let $E$ carry a topology `t`. The predicate `LinearMap.IsWeak B` says that `t` is the topology induced by the map $x \mapsto (y \mapsto B\,x\,y)$ from $E$ to the product $\mathbb{k}^F$. This is `LinearMap.isWeak_iff`. The predicate is a class, so lemmas take it as an instance argument.
 
+**Definition (Weak topology for a pairing).** Let $B : E \times F \to \mathbb{k}$ be a pairing. A topology $\tau$ on $E$ is weak for $B$ if $\tau$ is the topology induced by $x \mapsto (B(x, y))_{y \in F}$ from $E$ to $\mathbb{k}^F$. The definition lets a type keep its own topology and still use the results on weak topologies.
+
+**Definition (Evaluation).** Let the topology of $E$ be weak for $B$. Each $y \in F$ gives the continuous linear functional $B(\cdot, y)$ on $E$, and the map $y \mapsto B(\cdot, y)$ is a linear map from $F$ to the dual $E'$. It makes each vector of $F$ a continuous functional on $E$.
+
 | Lean name | Statement |
 |---|---|
 | `LinearMap.IsWeak.continuous_iff` | $f : \alpha \to E$ is continuous if and only if each $a \mapsto B(f a, y)$ is continuous |
@@ -45,6 +57,7 @@ Let `B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜` be a bilinear map and let $E$ carry
 | `LinearMap.IsWeak.isTopologicalAddGroup` | a weak topology makes $E$ a topological additive group |
 | `LinearMap.IsWeak.continuousSMul` | scalar multiplication is continuous |
 | `LinearMap.IsWeak.congr` | the predicate does not depend on the form of $B$ |
+| `LinearMap.IsWeak.eval` | the linear map $F \to E'$, $y \mapsto B(\cdot, y)$, over a ring with `ContinuousAdd 𝕜` and `ContinuousConstSMul 𝕜 𝕜` |
 
 The proofs are short, because an induced topology inherits the algebraic continuity of the product $\mathbb{k}^F$. The predicate separates the topology from the type, so a space can have its weak topology as its own topology, as the weak dual does.
 
@@ -55,6 +68,13 @@ A type has one topology, so a second topology needs a type copy.
 1. `WeakBilin B` is a copy of $E$ with the weak topology of $B$. The pairing `WeakBilin.pairing B` is $B$ on the copy, and `WeakBilin.isWeak` says that it makes the topology weak. The copy is a module and a topological additive group (`WeakBilin.instIsTopologicalAddGroup`), and `WeakBilin.linearEquiv` is the linear equivalence with $E$.
 2. `WeakSpace 𝕜 E` is a copy of the topological vector space $E$ with the weak topology of the pairing with its dual. The map `toWeakSpaceCLM 𝕜 E : E →L[𝕜] WeakSpace 𝕜 E` is continuous: the weak topology is coarser. Its inverse is not continuous in general, but `WeakSpace.isOpen_of_isOpen` says that a set whose image is weakly open is open. `WeakSpace.map` sends a continuous linear map to a continuous linear map between the weak spaces.
 3. `WeakDual 𝕜 E` is a copy of the dual `StrongDual 𝕜 E` with the weak star topology. The equivalence `StrongDual.toWeakDual` and its inverse `WeakDual.toStrongDual` move between the copies. A functional in the weak dual is still a continuous linear map on $E$, by `instContinuousLinearMapClassWeakDual`.
+
+**Definition (Maps between the copies).** Let $E_\sigma$ be the copy of $E$ with the weak topology of $B$. The pairing on $E_\sigma$ is $B$, read on the copy. The identity of $E$ is a linear equivalence $E_\sigma \to E$, which is in general not continuous. In the same way, the identity of the set $E'$ of continuous functionals is a linear equivalence from the dual with its own topology to the weak dual, and its inverse goes back. These maps change the type and keep the vectors, so that each lemma applies to the topology it is about.
+
+- `WeakBilin.pairing`: the bilinear map `WeakBilin B →ₗ[𝕜] F →ₗ[𝕜] 𝕜`, the map `B` on the copy.
+- `WeakBilin.linearEquiv`: the linear equivalence between `WeakBilin B` and `E` over each ring that acts on `E`.
+- `StrongDual.toWeakDual`: the linear equivalence `StrongDual 𝕜 E ≃ₗ[𝕜] WeakDual 𝕜 E`.
+- `WeakDual.toStrongDual`: the linear equivalence `WeakDual 𝕜 E ≃ₗ[𝕜] StrongDual 𝕜 E`, the inverse of `StrongDual.toWeakDual`.
 
 For the weak dual, convergence is pointwise convergence: `WeakDual.tendsto_iff_forall_eval_tendsto` says that $f_i \to f$ if and only if $f_i(y) \to f(y)$ for each $y \in E$. The predicate `WeakDual.isWeak` records the weak topology, and `WeakDual.instT2Space` says that the weak dual is Hausdorff when $\mathbb{k}$ is. The previous section identifies the weak dual with the space `E →Lₚₜ[𝕜] 𝕜` of pointwise convergence.
 
@@ -83,6 +103,10 @@ The module `Mathlib.Topology.Algebra.Module.TopDualPairing` has one result. In a
 #### Locally convex spaces
 
 The class `LocallyConvexSpace 𝕜 E` says that each point has a basis of convex neighbourhoods. In a topological additive group it is enough to ask this at $0$: `locallyConvexSpace_iff_zero` says that the class holds if and only if the convex neighbourhoods of $0$ form a basis. Normed spaces and weak topologies are locally convex, and Section 11 proves both facts. To prove the class, `LocallyConvexSpace.ofBasisZero` takes a basis of $\mathcal{N}(0)$ by convex sets.
+
+**Proposition.** Let $E$ be a topological additive group with a $\mathbb{k}$-module structure. Then $E$ is locally convex if and only if the convex neighbourhoods of $0$ form a basis of the neighbourhoods of $0$.
+
+*Proof idea.* Translate the convex neighbourhoods of $0$ to each point $x_0$. A translation is a homeomorphism, and it maps convex sets to convex sets. Section 11 of this chapter gives the full proof (Proposition on local convexity at zero).
 
 The class is closed under the usual constructions.
 
