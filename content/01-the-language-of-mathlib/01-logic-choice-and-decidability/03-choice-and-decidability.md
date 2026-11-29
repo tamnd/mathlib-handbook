@@ -3,8 +3,9 @@ title: Choice and decidability
 kind: theory
 modules:
   - Mathlib.Data.Bool.Basic
+  - Mathlib.Basic.Logic.Basic
 explains:
-  E3: [Classical.axiom_of_choice, Classical.dec]
+  E3: [Classical.axiom_of_choice, Classical.dec, Fact]
   E2: [dec_em, Classical.decPred, Classical.decEq, Classical.some_spec₂, Classical.prop_complete, Bool.decide_iff, Classical.existsCases]
   E1: auto
 families: []
@@ -27,6 +28,8 @@ reviewed_by: []
 The first section of this chapter used the law of the excluded middle as a principle. In Lean, the law is not an axiom. It is a theorem, and its proof uses three axioms: propositional extensionality, the soundness of quotients and the axiom of choice. This section states the three axioms, proves the axiom of choice in its usual form, and gives the complete proof of the theorem of Diaconescu, which derives the excluded middle from choice.
 
 The second topic is decidability. A proposition is *decidable* when an algorithm tells whether it is true. In Lean, decidability is data: a term of the type `Decidable p` is either a proof of $p$ or a proof of $\lnot p$, and the program can look at which one it is. An expression `if p then a else b` needs such a term. The section shows how Lean finds it, how `decide` uses it to prove statements by computation, and how Mathlib makes every proposition decidable by the axiom of choice when no algorithm is needed.
+
+The last topic is a second class on propositions. Instance search finds terms of classes, and a hypothesis such as "$p$ is prime" is not a class. The class `Fact p` wraps a proposition $p$ into a class, so that instance search can use a proof of $p$. The section defines it, proves that `Fact p` and $p$ are equivalent, and shows its main use: the field structure on the integers modulo a prime.
 
 ### Definitions
 
@@ -56,6 +59,20 @@ A definition that uses `Classical.choose` has no algorithm, and Lean marks it `n
 `Classical.dec p : Decidable p` holds for every `p`. Its forms for predicates and for equality are `Classical.decPred` and `Classical.decEq`. The command `open Classical` makes them instances with a low priority, so an `if` on any proposition elaborates. Mathlib prefers the tactic `classical` inside a proof to `open Classical` around a definition, because a classical instance in a statement can differ from the instance that a user supplies later.
 
 <?decl Classical.dec?>
+:::
+
+**Definition (Fact).** For a proposition $p$, the class $\mathrm{Fact}(p)$ has one field, a proof of $p$.
+
+The motivation is instance search. The ring $\mathbb{Z}/p\mathbb{Z}$ is a field exactly when $p$ is prime. Lean finds the field structure by instance search, and instance search uses only classes. The proposition "$p$ is prime" is not a class, so a hypothesis $h : p$ prime is invisible to instance search. The class $\mathrm{Fact}(p \text{ prime})$ carries the same proof, and instance search can find it.
+
+The first properties are these. A term of $\mathrm{Fact}(p)$ exists exactly when $p$ holds, by the theorem below. The class $\mathrm{Fact}(p)$ is a proposition, so any two of its terms are equal by proof irrelevance, and two instances never conflict. Instance search does not prove $p$: it finds a term of $\mathrm{Fact}(p)$ only when a declared instance or a local hypothesis gives one.
+
+::: mathlib
+`Fact` · `Mathlib.Basic.Logic.Basic`
+
+The declaration is `class Fact (p : Prop) : Prop` with the one field `Fact.out : p`, and the constructor is `Fact.mk`. A statement takes the hypothesis as `[Fact (Nat.Prime p)]` and gets the proof back as `Fact.out`. A library note of the module, with the title "fact non-instances", asks for few global instances of `Fact`, because each one slows down instance search. Exceptions are small cases such as `Nat.fact_prime_two` and `Nat.fact_prime_three`.
+
+<?decl Fact?>
 :::
 
 ### Theorems and proofs
@@ -117,6 +134,20 @@ The tactic `decide` uses this theorem. It evaluates `decide p` in the kernel. If
 <?decl Bool.decide_iff?>
 :::
 
+**Theorem (Fact is the proposition).** For every proposition $p$, $\mathrm{Fact}(p) \leftrightarrow p$.
+
+*Proof.* Assume $h : \mathrm{Fact}(p)$. The field of $h$ is a proof of $p$. Conversely, let $h : p$. The constructor applied to $h$ gives a term of $\mathrm{Fact}(p)$. $\square$
+
+The theorem shows that $\mathrm{Fact}$ adds no logical content. It only changes how Lean finds the proof: as an explicit argument for $p$, and by instance search for $\mathrm{Fact}(p)$.
+
+::: mathlib
+`fact_iff` · `Mathlib.Basic.Logic.Basic`
+
+The statement is `Fact p ↔ p`. The two directions are `Fact.elim : Fact p → p`, or `Fact.out` for an instance argument, and the constructor `Fact.mk : p → Fact p`. In a proof, `haveI : Fact (Nat.Prime 5) := ⟨by norm_num⟩` adds a local instance.
+
+<?decl fact_iff?>
+:::
+
 ### Examples
 
 **Example (A choice of witness).** Let $f : \mathbb{N} \to \mathbb{N}$ have a zero, so $h : \exists n,\ f(n) = 0$. Then `Classical.choose h` is a natural number, and `Classical.choose_spec h` states that $f$ vanishes at it. Nothing says which zero it is. If $f$ has the zeros $3$ and $7$, the chosen one can be either, and no proof can find out. For the least zero, Mathlib has `Nat.find`, which searches $0, 1, 2, \ldots$ and needs a decidable predicate.
@@ -136,6 +167,12 @@ The tactic `decide` uses this theorem. It evaluates `decide p` in the kernel. If
 <?lean MathlibHandbook/V01/C01/Examples.lean#classical_if?>
 
 **Counterexample (A function that Lean cannot evaluate).** Define $g : \mathbb{N} \to \mathbb{N}$ by $g(n) = 1$ if the Goldbach conjecture holds and $g(n) = 0$ otherwise. In classical mathematics, $g$ is a function: it is constant, and it is one of the two constant functions. In Lean, `if Goldbach then 1 else 0` needs `Classical.dec`, and the definition must be `noncomputable`. Lean cannot evaluate $g(0)$, because that would decide the conjecture. A theorem about $g$, such as $g(0) \leq 1$, still has a proof by cases.
+
+**Example (The field with five elements).** The instance `ZMod.instField` states that `ZMod p` is a field under the hypothesis `[Fact (Nat.Prime p)]`. For $p = 5$, no global instance gives `Fact (Nat.Prime 5)`. A proof adds one with `haveI : Fact (Nat.Prime 5) := ⟨by norm_num⟩`. Then the inverse of $3$ in `ZMod 5` exists by the field structure. It is $2$, because $3 \cdot 2 = 6 = 1 + 5$, so $3 \cdot 2 = 1$ in `ZMod 5`. For $p = 2$ and $p = 3$, the global instances `Nat.fact_prime_two` and `Nat.fact_prime_three` give the hypothesis, and no `haveI` is needed. Volume 2 treats `ZMod`.
+
+**Example (Using the wrapped proof).** Let a statement have the argument `[Fact (1 < n)]` for $n : \mathbb{N}$. Inside the proof, `Fact.out` is a term of type $1 < n$. From it, $n \neq 0$: if $n = 0$, then $1 < 0$, which is false. So the proof gets $n \neq 0$ from the instance, and the statement does not need a separate hypothesis for it.
+
+**Counterexample (A proposition in an instance binder).** The binder `[hp : Nat.Prime p]` is an error: Lean reports that `Nat.Prime p` is not a class. The explicit hypothesis `(hp : Nat.Prime p)` is accepted, but instance search does not use it, so `Field (ZMod p)` is still not found. The class `Fact` is the bridge between the two: `(hp : Nat.Prime p)` gives `Fact (Nat.Prime p)` by `Fact.mk hp`, and instance search uses that.
 
 ### The library around it
 
@@ -159,6 +196,8 @@ The tactic `classical` at the start of a proof adds the classical instances for 
 6. (C) In the proof of Diaconescu, find where each of the three axioms is used. Explain why the proof fails if $c$ may give different values on equal arguments.
 7. (C) Show that if every proposition is decidable by a computable procedure, then the halting problem is solvable. Conclude that `Classical.dec` cannot be computable.
 8. (L) Prove that $3$ divides $123$ by computation. The solution is `three_dvd_example` in `Solutions.lean`.
+9. (A) Prove $\mathrm{Fact}(p) \leftrightarrow p$ in both directions, with `Fact.out` and `Fact.mk`. Then prove that any two terms of $\mathrm{Fact}(p)$ are equal.
+10. (B) Prove that $\mathrm{Fact}(p \land q) \leftrightarrow \mathrm{Fact}(p) \land \mathrm{Fact}(q)$. Explain why a statement with the two arguments `[Fact p] [Fact q]` is easier to use than a statement with `[Fact (p ∧ q)]`.
 
 ### Notes and history
 
