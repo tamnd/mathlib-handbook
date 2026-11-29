@@ -11,7 +11,7 @@ modules:
   - Mathlib.NumberTheory.Zsqrtd.ToReal
 explains:
   E3: [Pell.Solution₁, Pell.exists_of_not_isSquare, Pell.IsFundamental, Pell.existsUnique_pos_generator]
-  E2: [Pell.is_pell_solution_iff_mem_unitary, Pell.Solution₁.x_mul, Pell.Solution₁.y_mul, Pell.Solution₁.x_inv, Pell.Solution₁.y_inv, Pell.exists_iff_not_isSquare, Pell.Solution₁.exists_pos_of_not_isSquare, Pell.IsFundamental.exists_of_not_isSquare, Pell.pos_generator_iff_fundamental, Pell.IsFundamental.subsingleton, Real.exists_int_int_abs_mul_sub_le, Real.infinite_rat_abs_sub_lt_one_div_den_sq_of_irrational, Real.exists_rat_eq_convergent]
+  E2: [Pell.is_pell_solution_iff_mem_unitary, Pell.Solution₁.x_mul, Pell.Solution₁.y_mul, Pell.Solution₁.x_inv, Pell.Solution₁.y_inv, Pell.exists_iff_not_isSquare, Pell.Solution₁.exists_pos_of_not_isSquare, Pell.IsFundamental.exists_of_not_isSquare, Pell.pos_generator_iff_fundamental, Pell.IsFundamental.subsingleton, Real.infinite_rat_abs_sub_lt_one_div_den_sq_of_irrational, Real.exists_rat_eq_convergent]
   E1: auto
 families: [Pell.Solution₁.*, Pell.IsFundamental.*, Zsqrtd.*]
 requires: [V06.C06, V06.C08, V02.C04]
@@ -80,7 +80,7 @@ The equation $x^2 - dy^2 = -1$ is a different problem. Its solutions are the uni
 ::: mathlib
 `Real.exists_int_int_abs_mul_sub_le` · `Mathlib.NumberTheory.DiophantineApproximation.Basic`
 
-The lemma: for `0 < n`, `∃ j k, 0 < k ∧ k ≤ n ∧ |k * ξ - j| ≤ 1 / (n + 1)`. The corollary in the form with rational numbers is `Real.infinite_rat_abs_sub_lt_one_div_den_sq_of_irrational`: the set of `q : ℚ` with `|ξ - q| < 1 / q.den ^ 2` is infinite.
+The lemma: for `0 < n`, `∃ j k, 0 < k ∧ k ≤ n ∧ |k * ξ - j| ≤ 1 / (n + 1)`. Section 7 of this chapter proves it in full, with the forms with the nearest integer and with a rational number. The corollary in the form with rational numbers is `Real.infinite_rat_abs_sub_lt_one_div_den_sq_of_irrational`: the set of `q : ℚ` with `|ξ - q| < 1 / q.den ^ 2` is infinite.
 
 <?decl Real.exists_int_int_abs_mul_sub_le?>
 :::

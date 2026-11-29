@@ -79,7 +79,7 @@ The module has a local notation for these sets and functions, so that a statemen
 
 The proof of Matiyasevic's theorem uses the solutions $(x_n, y_n)$ of $x^2 - (a^2 - 1)y^2 = 1$ for $a > 1$, with $x_n + y_n\sqrt{a^2 - 1} = (a + \sqrt{a^2 - 1})^n$. These are `Pell.xn` and `Pell.yn` of the module `Mathlib.NumberTheory.PellMatiyasevic`. The sequences grow exponentially in $n$, and they satisfy many congruences, so they can express $a^b = c$ by polynomial conditions.
 
-1. `Dioph.pell_dioph`: the set of $(a, n, x, y)$ with $a > 1$, $x = x_n(a)$ and $y = y_n(a)$ is Diophantine. The proof uses the characterization of the solutions in `Mathlib.NumberTheory.PellMatiyasevic`, which is a list of polynomial conditions and congruences in $a, n, x, y$ and some dummies.
+1. `Dioph.pell_dioph`: the set of $(a, n, x, y)$ with $a > 1$, $x = x_n(a)$ and $y = y_n(a)$ is Diophantine. The proof uses the characterization of the solutions in `Mathlib.NumberTheory.PellMatiyasevic`, which is a list of polynomial conditions and congruences in $a, n, x, y$ and some dummies. Section 8 of this chapter proves this characterization, `Pell.matiyasevic`, in full.
 2. `Dioph.xn_dioph`: the partial function $(a, n) \mapsto x_n(a)$, defined for $a > 1$, is Diophantine.
 3. `Dioph.pow_dioph`: if $f$ and $g$ are Diophantine functions, then so is $v \mapsto f(v)^{g(v)}$.
 

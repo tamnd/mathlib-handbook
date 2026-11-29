@@ -7,7 +7,7 @@ modules:
   - Mathlib.NumberTheory.Niven
   - Mathlib.NumberTheory.Rayleigh
 explains:
-  E2: [irrational_nrt_of_notint_nrt, irrational_sqrt_natCast_iff, Real.goldenRatio_irrational, Real.coe_fib_eq, niven, irrational_cos_rat_mul_pi, Irrational.beattySeq_symmDiff_beattySeq_pos]
+  E2: [irrational_nrt_of_notint_nrt, irrational_sqrt_natCast_iff, Real.goldenRatio_irrational, Real.coe_fib_eq, irrational_cos_rat_mul_pi]
   E1: auto
 families: []
 requires: [V02.C04, V15.C06, V11]
@@ -25,7 +25,7 @@ reviewed_by: []
 
 A real number is irrational when it is not a quotient of two integers. Volume 2 defined the predicate `Irrational` and proved that $\sqrt2$ is irrational. This section describes the rest of the library on irrational numbers: the closure rules under the field operations with rational numbers, the criterion for $n$-th roots of integers, and a decision procedure for square roots of numerals.
 
-Three modules then apply the predicate. The golden ratio $\varphi = \frac{1 + \sqrt5}{2}$ and its conjugate $\psi = \frac{1 - \sqrt5}{2}$ are irrational, and they give Binet's formula for the Fibonacci numbers. Niven's theorem says that $\cos(\pi r)$ for rational $r$ is rational only for five values. Rayleigh's theorem says that two Beatty sequences $\lfloor k r \rfloor$ and $\lfloor k s \rfloor$ with $\frac1r + \frac1s = 1$ and $r$ irrational partition the positive integers. The next section of this chapter goes from irrational numbers to transcendental numbers.
+Three modules then apply the predicate. The golden ratio $\varphi = \frac{1 + \sqrt5}{2}$ and its conjugate $\psi = \frac{1 - \sqrt5}{2}$ are irrational, and they give Binet's formula for the Fibonacci numbers. Niven's theorem says that $\cos(\pi r)$ for rational $r$ is rational only for five values. Rayleigh's theorem says that two Beatty sequences $\lfloor k r \rfloor$ and $\lfloor k s \rfloor$ with $\frac1r + \frac1s = 1$ and $r$ irrational partition the positive integers. The next section of this chapter goes from irrational numbers to transcendental numbers, and Section 3 gives the complete proofs for $\sqrt2$, Niven's theorem and Rayleigh's theorem.
 
 ### The library around it
 
@@ -54,7 +54,7 @@ The names without a prefix go forward from $x$. The names with `of_` go backward
 
 *Proof.* Suppose that $x = a/b$ with $b \ge 1$ and $\gcd(a, b) = 1$. Then $a^n = m b^n$, so $b^n \mid a^n$. Since $\gcd(a^n, b^n) = 1$, $b^n = 1$, so $b = 1$ and $x = a$ is an integer. $\square$
 
-This is `irrational_nrt_of_notint_nrt`. The form `irrational_nrt_of_n_not_dvd_multiplicity` replaces the hypothesis on $x$ by a hypothesis on $m$: if $n$ does not divide the multiplicity of a prime $p$ in $m$, then $m$ is not an $n$-th power and $x$ is irrational. For square roots the criterion is an equivalence: `irrational_sqrt_natCast_iff` says that $\sqrt n$ is irrational if and only if $n$ is not a square (`¬IsSquare n`). The forms `irrational_sqrt_intCast_iff` and `irrational_sqrt_ratCast_iff` add the condition $0 \le z$ or $0 \le q$, because `Real.sqrt` of a negative number is $0$. The special cases `irrational_sqrt_two` and `Nat.Prime.irrational_sqrt` are the ones of Volume 2. The lemma `one_lt_natDegree_of_irrational_root` says that an irrational root of a nonzero integer polynomial forces the degree to be at least $2$.
+This is `irrational_nrt_of_notint_nrt`. The form `irrational_nrt_of_n_not_dvd_multiplicity` replaces the hypothesis on $x$ by a hypothesis on $m$: if $n$ does not divide the multiplicity of a prime $p$ in $m$, then $m$ is not an $n$-th power and $x$ is irrational. For square roots the criterion is an equivalence: `irrational_sqrt_natCast_iff` says that $\sqrt n$ is irrational if and only if $n$ is not a square (`¬IsSquare n`). The forms `irrational_sqrt_intCast_iff` and `irrational_sqrt_ratCast_iff` add the condition $0 \le z$ or $0 \le q$, because `Real.sqrt` of a negative number is $0$. The special cases `irrational_sqrt_two` and `Nat.Prime.irrational_sqrt` are the ones of Volume 2, and Section 3 of this chapter proves the first in full. The lemma `one_lt_natDegree_of_irrational_root` says that an irrational root of a nonzero integer polynomial forces the degree to be at least $2$.
 
 The module has `Decidable` instances for `Irrational √n` with `n` a numeral or a cast of a natural number, an integer or a rational number (`instDecidableIrrationalSqrtCastReal`, `instDecidableIrrationalSqrtOfNatReal`). With them `decide` proves a statement such as `Irrational √8` or `¬Irrational √9`. The module docstring warns that the square root function of the natural numbers is sealed for the kernel, so the proof needs a command that unseals it before the theorem.
 
@@ -89,6 +89,8 @@ The module `Mathlib.NumberTheory.Niven` begins with algebraic facts on the value
 
 *Proof.* The number $2\cos\theta$ is an algebraic integer by the facts above. A rational algebraic integer is an integer, since $\mathbb{Z}$ is integrally closed. So $2\cos\theta$ is an integer in $[-2, 2]$, and $2\cos\theta \in \{-2, -1, 0, 1, 2\}$. $\square$
 
+Section 3 of this chapter proves Niven's theorem in full, with the Chebyshev polynomials in place of the algebraic integers.
+
 The Lean statement `niven` takes the hypotheses in the form `∃ r : ℚ, θ = r * π` and `∃ q : ℚ, cos θ = q`. The form `niven_sin` is the same for the sine. The forms `niven_angle_eq` and `niven_angle_div_pi_eq` give the angles: for $\theta \in [0, \pi]$ with a rational cosine, $\theta \in \{0, \frac\pi3, \frac\pi2, \frac{2\pi}3, \pi\}$. The form `niven_fract_angle_div_pi_eq` states it for the fractional part `Int.fract r`. A consequence is `irrational_cos_rat_mul_pi`: if the denominator of $r$ is greater than $3$, then $\cos(\pi r)$ is irrational. For example, $\cos\frac\pi5 = \frac\varphi2$ is irrational, as the previous paragraph also shows.
 
 #### Beatty sequences and Rayleigh's theorem
@@ -98,6 +100,8 @@ For a real number $r$, `beattySeq r k` is $\lfloor k r \rfloor$ and `beattySeq' 
 **Theorem (Rayleigh).** Let $r, s > 0$ with $\frac1r + \frac1s = 1$ and $r$ irrational. Then each positive integer is in exactly one of the sets $\{\lfloor k r \rfloor : k \ge 1\}$ and $\{\lfloor k s \rfloor : k \ge 1\}$.
 
 *Proof.* Here $r, s > 1$, and $s = r/(r - 1)$ is irrational. Both sequences are strictly increasing in $k$, since $r, s > 1$. Fix an integer $n \ge 1$. Then $\lfloor k r \rfloor < n$ if and only if $k r < n$, that is $k < n/r$. Since $n/r$ is irrational, the number of such $k \ge 1$ is $\lfloor n/r \rfloor$. In the same way, $\lfloor n/s \rfloor$ terms of the second sequence are less than $n$. Since $n/r + n/s = n$ and both terms are not integers, $\lfloor n/r \rfloor + \lfloor n/s \rfloor = n - 1$. So, for each $n$, exactly $n - 1$ terms of the two sequences together are less than $n$, and exactly $n$ terms are less than $n + 1$. So exactly one term is equal to $n$. $\square$
+
+Section 3 of this chapter proves Rayleigh's theorem and the general form `compl_beattySeq` in full.
 
 The Lean statement `Irrational.beattySeq_symmDiff_beattySeq_pos` says that the symmetric difference of the two sets of positive terms is the set of positive integers: they are disjoint, and their union is everything. The library proves first the general forms `compl_beattySeq` and `compl_beattySeq'` without irrationality, for all $k \in \mathbb{Z}$: the complement of $\{\lfloor k r \rfloor\}$ is $\{\lceil k s \rceil - 1\}$. The forms `beattySeq_symmDiff_beattySeq'_pos` and `beattySeq'_symmDiff_beattySeq_pos` are the versions for positive terms with one sequence of each kind. For $r = \varphi$, $s = \varphi^2$, and the theorem splits the positive integers into $1, 3, 4, 6, 8, \dots$ and $2, 5, 7, 10, 13, \dots$.
 

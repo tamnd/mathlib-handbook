@@ -5,7 +5,7 @@ modules:
   - Mathlib.NumberTheory.Bernoulli
   - Mathlib.NumberTheory.BernoulliPolynomials
 explains:
-  E2: [bernoulli, "bernoulli'", bernoulli'_eq_bernoulli, bernoulliPowerSeries_mul_exp_sub_one, sum_range_pow, bernoulli_eq_zero_of_odd, Bernoulli.vonStaudt_clausen, Polynomial.bernoulli, Polynomial.bernoulli_generating_function, Polynomial.sum_range_pow_eq_bernoulli_sub]
+  E2: ["bernoulli'", bernoulli'_eq_bernoulli, bernoulliPowerSeries_mul_exp_sub_one, bernoulli_eq_zero_of_odd, Polynomial.bernoulli, Polynomial.bernoulli_generating_function, Polynomial.sum_range_pow_eq_bernoulli_sub]
   E1: auto
 families: []
 requires: [V06, V02.C02]
@@ -25,7 +25,7 @@ The Bernoulli numbers $B_n$ are the rational numbers in the expansion
 $$\frac{t}{e^t - 1} = \sum_{n \geq 0} B_n \frac{t^n}{n!}.$$
 They give the closed formulas for the sums of powers $1^p + 2^p + \cdots + n^p$, the values of the Riemann zeta function at the even positive integers and at the negative integers, and the constant terms of Eisenstein series. The Bernoulli polynomials $B_n(x)$ extend them, with $B_n(0) = B_n$, and they are the values of the Hurwitz zeta function at the negative integers.
 
-The module `Mathlib.NumberTheory.Bernoulli` defines the numbers with two sign conventions, proves the recursion, the generating function, Faulhaber's formula for sums of powers, the vanishing at odd indices, and the theorem of von Staudt and Clausen on the denominators. The module `Mathlib.NumberTheory.BernoulliPolynomials` defines the polynomials over `ℚ` and proves their basic identities. Section 4 uses both modules for the special values of zeta functions. The power series come from Volume 6.
+The module `Mathlib.NumberTheory.Bernoulli` defines the numbers with two sign conventions, proves the recursion, the generating function, Faulhaber's formula for sums of powers, the vanishing at odd indices, and the theorem of von Staudt and Clausen on the denominators. The module `Mathlib.NumberTheory.BernoulliPolynomials` defines the polynomials over `ℚ` and proves their basic identities. Section 4 uses both modules for the special values of zeta functions. The power series come from Volume 6. Section 7 of this chapter defines the Bernoulli numbers by their recursion and proves their first properties in full.
 
 ### The library around it
 
@@ -62,14 +62,14 @@ The statements are `bernoulliPowerSeries_mul_exp_sub_one` and `bernoulli'PowerSe
 **Theorem (Faulhaber).** For $n, p \in \mathbb{N}$,
 $$\sum_{k=0}^{n-1} k^p = \frac{1}{p + 1}\sum_{i=0}^{p}\binom{p + 1}{i}B_i\,n^{p + 1 - i}, \qquad \sum_{k=1}^{n} k^p = \frac{1}{p + 1}\sum_{i=0}^{p}\binom{p + 1}{i}B'_i\,n^{p + 1 - i}.$$
 
-These are `sum_range_pow` and `sum_Ico_pow`. The proof multiplies the geometric series $\sum_{k < n}e^{kt} = \frac{e^{nt} - 1}{e^t - 1}$ by $t$ and compares coefficients with the generating function. The second formula follows from the first with $B'_1 = B_1 + 1$, which adds the term $n^p$. For $p = 1$ it gives $\sum_{k=1}^n k = \frac{1}{2}(n^2 + n)$, and for $p = 2$ it gives $\frac{1}{3}(n^3 + \frac{3}{2}n^2 + \frac{1}{2}n)$.
+These are `sum_range_pow` and `sum_Ico_pow`. Section 7 of this chapter proves them in full. The proof multiplies the geometric series $\sum_{k < n}e^{kt} = \frac{e^{nt} - 1}{e^t - 1}$ by $t$ and compares coefficients with the generating function. The second formula follows from the first with $B'_1 = B_1 + 1$, which adds the term $n^p$. For $p = 1$ it gives $\sum_{k=1}^n k = \frac{1}{2}(n^2 + n)$, and for $p = 2$ it gives $\frac{1}{3}(n^3 + \frac{3}{2}n^2 + \frac{1}{2}n)$.
 
 #### Denominators
 
 **Theorem (von Staudt and Clausen).** For each $k$,
 $$B_{2k} + \sum_{p\ \text{prime},\ (p - 1) \mid 2k}\frac{1}{p} \in \mathbb{Z}.$$
 
-This is `Bernoulli.vonStaudt_clausen`. The sum runs over the primes below $2k + 2$, since $p - 1 \mid 2k$ with $k > 0$ forces $p \leq 2k + 1$. Some consequences for $k > 0$ and a prime $p$ with $p - 1 \mid 2k$:
+This is `Bernoulli.vonStaudt_clausen`. Section 7 of this chapter proves it in full. The sum runs over the primes below $2k + 2$, since $p - 1 \mid 2k$ with $k > 0$ forces $p \leq 2k + 1$. Some consequences for $k > 0$ and a prime $p$ with $p - 1 \mid 2k$:
 
 | Lean name | Statement |
 |---|---|

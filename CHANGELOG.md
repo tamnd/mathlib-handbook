@@ -12,6 +12,7 @@ Each release has a section. The newest release is first.
 
 ### Changed
 
+- Volume 12 gives an E3 treatment to the last 25 curated names, in 9 new theory sections (#111).
 - V11 gives an E3 treatment to each of its 9 curated names (spec 04.4). 3 new theory sections treat the theorems of Fermat, Euler and Ax and Grothendieck, the complex roots of unity and rational functions. Existing sections get full treatments of the perfect closure and the theorem of Chevalley and Warning on solutions (#110).
 - `EDITION` pins mathlib at `e0efb9b0cd`, mathlib-lean at `3c33959b08` and mathlib-agent at `3644727c67`, the commits of their release v0.8.4.
 - V25 gives an E3 treatment to each of its 2 curated names (spec 04.4). A new theory section proves the lemma of Schur over an algebraically closed field. An existing section gets a full treatment of preadditive categories (#108).

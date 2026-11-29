@@ -12,7 +12,7 @@ modules:
   - Mathlib.NumberTheory.NumberField.DedekindZeta
   - Mathlib.NumberTheory.NumberField.HeckeLFunction
 explains:
-  E3: [LSeries, EulerProduct.eulerProduct_completely_multiplicative_tprod, DirichletCharacter.LSeries_eulerProduct_tprod, DirichletCharacter.LFunction_ne_zero_of_one_le_re]
+  E3: [LSeries, EulerProduct.eulerProduct_completely_multiplicative_tprod, DirichletCharacter.LSeries_eulerProduct_tprod, DirichletCharacter.LFunction_ne_zero_of_one_le_re, hasSum_zeta_two]
   E2: [LSeries.term, LSeriesSummable, LSeries.abscissaOfAbsConv, LSeries.abscissaOfAbsConv_le_of_le_const, LSeries_convolution', EulerProduct.eulerProduct_tprod, riemannZeta_eulerProduct_tprod, DirichletCharacter.LSeriesSummable_iff, DirichletCharacter.LSeries_ne_zero_of_one_lt_re, DirichletCharacter.LSeries.mul_mu_eq_one, ArithmeticFunction.LSeries_zeta_eq_riemannZeta, DirichletCharacter.LFunction, DirichletCharacter.LFunction_eq_LSeries, riemannZeta_ne_zero_of_one_le_re, DirichletCharacter.LFunction_apply_one_ne_zero, riemannZeta_residue_one]
   E1: auto
 families: [LSeries.*, EulerProduct.*, DirichletCharacter.LSeries_*, DirichletCharacter.LFunction_*]
@@ -149,6 +149,30 @@ The statement for all Dirichlet characters: `χ ≠ 1 ∨ s ≠ 1 → 1 ≤ s.re
 <?decl DirichletCharacter.LFunction_ne_zero_of_one_le_re?>
 :::
 
+#### The value $\zeta(2)$
+
+**Theorem (Basel problem).** $\sum_{n \ge 1} 1/n^2 = \pi^2/6$.
+
+*Proof.* Let $m \ge 1$, let $N = 2m + 1$, and let $x_k = k\pi/N$ for $k = 1, \dots, m$. These points lie in $(0, \pi/2)$.
+
+First, $\sum_{k=1}^m \cot^2 x_k = m(2m - 1)/3$. For real $x$, de Moivre's formula $(\cos x + i\sin x)^N = \cos Nx + i\sin Nx$ and the binomial theorem give, for the imaginary parts,
+$$\sin Nx = \sum_{j=0}^{m}(-1)^j\binom{N}{2j+1}\cos^{N-2j-1}x\,\sin^{2j+1}x = \sin^N x \cdot P(\cot^2 x),$$
+with the polynomial $P(t) = \sum_{j=0}^{m}(-1)^j\binom{N}{2j+1}t^{m-j}$ of degree $m$. At $x = x_k$, $\sin Nx_k = \sin k\pi = 0$ and $\sin x_k \ne 0$, so $P(\cot^2 x_k) = 0$. The function $\cot$ is strictly decreasing and positive on $(0, \pi/2)$, so the $m$ numbers $\cot^2 x_k$ are distinct. So they are all the roots of $P$. The sum of the roots of $P$ is minus the ratio of its second coefficient to its first coefficient, that is $\binom{N}{3}/\binom{N}{1} = (2m)(2m - 1)/6 = m(2m - 1)/3$.
+
+Next, $\sin x < x < \tan x$ for $0 < x < \pi/2$. So $\cot^2 x < 1/x^2 < 1/\sin^2 x = 1 + \cot^2 x$. Add these inequalities for $x = x_k$, $k = 1, \dots, m$, and use $1/x_k^2 = N^2/(\pi^2k^2)$:
+$$\frac{m(2m - 1)}{3} < \frac{N^2}{\pi^2}\sum_{k=1}^m\frac{1}{k^2} < m + \frac{m(2m - 1)}{3} = \frac{m(2m + 2)}{3}.$$
+Multiply by $\pi^2/N^2 = \pi^2/(2m + 1)^2$. As $m \to \infty$, the two bounds $\pi^2m(2m - 1)/(3(2m + 1)^2)$ and $\pi^2m(2m + 2)/(3(2m + 1)^2)$ both tend to $\pi^2/6$. So the partial sums tend to $\pi^2/6$. The terms are positive, so the series converges to this value. $\square$
+
+**Example.** For $m = 1$, $N = 3$ and $x_1 = \pi/3$, the identity gives $\cot^2(\pi/3) = 1/3$, which is correct. For $m = 2$, $N = 5$, $P(t) = 5t^2 - 10t + 1$, and the roots $\cot^2(\pi/5)$ and $\cot^2(2\pi/5)$ have sum $2 = m(2m - 1)/3$. The bounds for $m = 2$ give $0.78 < 1 + \frac14 = 1.25 < 1.58$, with $\pi^2 \cdot 2 \cdot 3/75$ and $\pi^2 \cdot 2 \cdot 6/75$ as the two bounds.
+
+::: mathlib
+`hasSum_zeta_two` · `Mathlib.NumberTheory.ZetaValues`
+
+The statement is `HasSum (fun n : ℕ ↦ 1 / (n : ℝ) ^ 2) (π ^ 2 / 6)`. The term at $n = 0$ is `1 / 0`, which is $0$ in Lean. Mathlib proves it from the Fourier series of the Bernoulli polynomials, as the case $k = 1$ of `hasSum_zeta_nat`, not with the argument above. The complex form is `riemannZeta_two`.
+
+<?decl hasSum_zeta_two?>
+:::
+
 ### Examples
 
 **Example ($\zeta(2)$).** $\zeta(2) = \sum 1/n^2 = \pi^2/6$, a theorem of Euler that Mathlib has as `riemannZeta_two`. The Euler product gives
@@ -169,11 +193,11 @@ The folder `Mathlib.NumberTheory.LSeries` has the general theory, with holomorph
 
 The module `Mathlib.NumberTheory.ZetaValues` computes $\zeta(2k)$ by Fourier analysis. `bernoulliFun k` is the Bernoulli polynomial $B_k(x)$ as a function `ℝ → ℝ`, with `bernoulliFun_eval_zero` giving the Bernoulli number at $0$, `deriv_bernoulliFun` giving $B_k' = k B_{k-1}$, and `integral_bernoulliFun_eq_zero` giving $\int_0^1 B_k = 0$ for $k \neq 0$. `periodizedBernoulli k` is its periodic extension on the unit circle. Its Fourier coefficients are `bernoulliFourierCoeff k n`, and `bernoulliFourierCoeff_eq` computes them as $-k!/(2\pi i n)^k$ for $n \neq 0$ by integration by parts. For $k \geq 2$ the Fourier series converges absolutely, and evaluation at $x = 0$ gives `hasSum_zeta_nat`:
 $$\sum_{n \geq 1} \frac{1}{n^{2k}} = \frac{(-1)^{k+1} 2^{2k-1} \pi^{2k} B_{2k}}{(2k)!}, \qquad k \geq 1.$$
-The special cases are `hasSum_zeta_two`, with sum $\pi^2/6$, and `hasSum_zeta_four`, with sum $\pi^4/90$. The cosine and sine series `hasSum_one_div_nat_pow_mul_cos` and `hasSum_one_div_nat_pow_mul_sin` give the values at other points $x \in [0, 1]$, and `hasSum_L_function_mod_four_eval_three` is the value $\pi^3/32$ of the L-series of the nontrivial character modulo $4$ at $s = 3$. These are statements with `HasSum` on real series, not values of `riemannZeta`.
+The special cases are `hasSum_zeta_two`, with sum $\pi^2/6$ (proved in full above by an elementary argument), and `hasSum_zeta_four`, with sum $\pi^4/90$. The cosine and sine series `hasSum_one_div_nat_pow_mul_cos` and `hasSum_one_div_nat_pow_mul_sin` give the values at other points $x \in [0, 1]$, and `hasSum_L_function_mod_four_eval_three` is the value $\pi^3/32$ of the L-series of the nontrivial character modulo $4$ at $s = 3$. These are statements with `HasSum` on real series, not values of `riemannZeta`.
 
 For a number field $K$, `Mathlib.NumberTheory.NumberField.DedekindZeta` defines `NumberField.dedekindZeta K` as the L-series of $n \mapsto$ the number of ideals of the ring of integers of norm $n$. Its main result is the residue at $s = 1$, `NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT`: $(s - 1)\zeta_K(s)$ tends to `NumberField.dedekindZeta_residue K` as the real number $s$ tends to $1$ from above. The value is the class number formula, `NumberField.dedekindZeta_residue_def`:
 $$\operatorname{Res}_{s=1} \zeta_K(s) = \frac{2^{r_1}(2\pi)^{r_2} R_K h_K}{w_K \sqrt{\lvert d_K \rvert}},$$
-with $r_1$ and $r_2$ the numbers of real and complex places, $R_K$ the regulator, $h_K$ the class number, $w_K$ the number of roots of unity and $d_K$ the discriminant, all from Chapter 8. `NumberField.dedekindZeta_residue_pos` and `NumberField.dedekindZeta_residue_ne_zero` follow. The proof counts ideals of bounded norm in each ideal class through the lattice points of the mixed space.
+with $r_1$ and $r_2$ the numbers of real and complex places, $R_K$ the regulator, $h_K$ the class number, $w_K$ the number of roots of unity and $d_K$ the discriminant, all from Chapter 8. `NumberField.dedekindZeta_residue_pos` and `NumberField.dedekindZeta_residue_ne_zero` follow. The proof counts ideals of bounded norm in each ideal class through the lattice points of the mixed space. Section 11 of Chapter 8 proves it in full.
 
 The module `Mathlib.NumberTheory.NumberField.HeckeLFunction` defines Hecke characters and their L-functions as formal Dirichlet series. For a Dedekind domain $R$ with fraction field $K$, `NumberField.HeckeCharacter R K` is the type of continuous homomorphisms from the idele class group to `ℂ`. At a finite place $v$, `NumberField.HeckeCharacter.restrict` gives a character of the completion $K_v$, and `NumberField.HeckeCharacter.IsUnramifiedAt` says that it is trivial on the units of the integers of $K_v$, by `NumberField.HeckeCharacter.isUnramifiedAt_iff`. Then `NumberField.HeckeCharacter.localValue` is the value at a uniformizer, which does not depend on the choice at an unramified place, by `NumberField.HeckeCharacter.IsUnramifiedAt.localValue_eq`. The local polynomial `NumberField.HeckeCharacter.localPolynomial` is $1 - \chi_v(\varpi_v) T$ at unramified places and $1$ otherwise, `NumberField.HeckeCharacter.localPowerSeries` is its inverse, and `NumberField.HeckeCharacter.localEulerFactor` turns it into an arithmetic function with `ArithmeticFunction.ofPowerSeries` at the size of the residue field. Finally `NumberField.HeckeCharacter.LFunction` is the Euler product of these factors in the sense of `ArithmeticFunction.eulerProduct` of Section 3, and `NumberField.HeckeCharacter.LSeries` is its L-series. The module has no analytic results on these L-series.
 
@@ -190,7 +214,8 @@ Common errors of a learner:
 4. (B) Show that $\sum_n\lambda(n)n^{-s} = \zeta(2s)/\zeta(s)$ for $\operatorname{Re}s > 1$, with Liouville's function $\lambda(n) = (-1)^{\Omega(n)}$.
 5. (B) Show that $-\zeta'(s)/\zeta(s) = \sum_n\Lambda(n)n^{-s}$ for $\operatorname{Re}s > 1$, with the von Mangoldt function $\Lambda$ of Chapter 2.
 6. (B) Let $r(n)$ be the number of pairs $(x, y) \in \mathbb{Z}^2$ with $x^2 + y^2 = n$. Show that $\sum_{n\ge1} r(n)n^{-s} = 4\zeta(s)L(\chi_{-4}, s)$, from Jacobi's formula $r(n) = 4\sum_{d \mid n}\chi_{-4}(d)$, which this volume does not prove.
-7. (C) Let $\chi$ be a real nontrivial character. Show that $F(s) = \zeta(s)L(\chi, s)$ has an Euler product whose local factors have nonnegative coefficients, and that the coefficient of $n^{-s}$ is at least $1$ when $n$ is a square. Deduce that $\sum_n a_n n^{-1/2}$ diverges, where $F(s) = \sum a_n n^{-s}$.
+7. (B) Use the polynomial $P$ of the proof of the Basel problem with $m = 3$ to compute $\sum_{k=1}^{3}\cot^2(k\pi/7)$, and check the value $5$.
+8. (C) Let $\chi$ be a real nontrivial character. Show that $F(s) = \zeta(s)L(\chi, s)$ has an Euler product whose local factors have nonnegative coefficients, and that the coefficient of $n^{-s}$ is at least $1$ when $n$ is a square. Deduce that $\sum_n a_n n^{-1/2}$ diverges, where $F(s) = \sum a_n n^{-s}$.
 
 ### Notes and history
 
