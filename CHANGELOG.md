@@ -4,6 +4,10 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+### Changed
+
+- Volume 21 gives each open docstring candidate of spec 04.4 an E3 treatment or E2 text with a reason in `lower`: 1 name at E3 and 25 lowered (#115).
+
 ## v0.8.5 - 2026-11-29
 
 ### Added

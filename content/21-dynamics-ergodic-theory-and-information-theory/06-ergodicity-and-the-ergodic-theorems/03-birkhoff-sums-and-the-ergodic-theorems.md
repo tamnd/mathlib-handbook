@@ -9,9 +9,13 @@ modules:
   - Mathlib.Dynamics.BirkhoffSum.NormedSpace
   - Mathlib.Dynamics.Ergodic.EmpiricalMeasure
 explains:
-  E3: [birkhoffSum, birkhoffSum_add_right, birkhoffAverage, birkhoffMax_le_indicator_add_comp, mul_measureReal_lt_birkhoffAverageSup_le_integral, tendsto_birkhoffAverage_apply_sub_birkhoffAverage, MeasureTheory.empiricalMeasure, MeasureTheory.exists_measurePreserving_probabilityMeasure]
-  E2: [birkhoffSum_succ', birkhoffSum_apply_sub_birkhoffSum, birkhoffSum_of_comp_eq, Function.IsFixedPt.birkhoffSum_eq, birkhoffAverage_apply_sub_birkhoffAverage, birkhoffAverage_of_comp_eq, Function.IsFixedPt.tendsto_birkhoffAverage, integrable_birkhoffSum, integrable_birkhoffAverage, birkhoffMax, birkhoffMax_succ, birkhoffSumSup, birkhoffAverageSup, setIntegral_support_birkhoffMax_nonneg, setIntegral_birkhoffSumSup_nonneg, lt_birkhoffAverageSup_iff_lt_birkhoffSumSup, mul_measureReal_lt_birkhoffAverageSup_le_norm, dist_birkhoffAverage_apply_birkhoffAverage, uniformEquicontinuous_birkhoffAverage, isClosed_setOfPred_tendsto_birkhoffAverage, MeasureTheory.integral_empiricalMeasure_eq_birkhoffaverage, MeasureTheory.tendsto_integral_comp_sub_integral_empiricalMeasure_of_isBoundedUnder, MeasureTheory.ProbabilityMeasure.integral_comp_eq_integral_of_mapClusterPt, MeasureTheory.exists_measurePreserving_probabilityMeasure_of_compact_forwardInvariant]
+  E3: [birkhoffSum, birkhoffSum_add_right, birkhoffAverage, birkhoffMax_le_indicator_add_comp, mul_measureReal_lt_birkhoffAverageSup_le_integral, tendsto_birkhoffAverage_apply_sub_birkhoffAverage, MeasureTheory.empiricalMeasure, MeasureTheory.exists_measurePreserving_probabilityMeasure, setIntegral_birkhoffSumSup_nonneg]
+  E2: [birkhoffSum_succ', birkhoffSum_apply_sub_birkhoffSum, birkhoffSum_of_comp_eq, Function.IsFixedPt.birkhoffSum_eq, birkhoffAverage_apply_sub_birkhoffAverage, birkhoffAverage_of_comp_eq, Function.IsFixedPt.tendsto_birkhoffAverage, integrable_birkhoffSum, integrable_birkhoffAverage, birkhoffMax, birkhoffMax_succ, birkhoffSumSup, birkhoffAverageSup, setIntegral_support_birkhoffMax_nonneg, lt_birkhoffAverageSup_iff_lt_birkhoffSumSup, mul_measureReal_lt_birkhoffAverageSup_le_norm, dist_birkhoffAverage_apply_birkhoffAverage, uniformEquicontinuous_birkhoffAverage, isClosed_setOfPred_tendsto_birkhoffAverage, MeasureTheory.integral_empiricalMeasure_eq_birkhoffaverage, MeasureTheory.tendsto_integral_comp_sub_integral_empiricalMeasure_of_isBoundedUnder, MeasureTheory.ProbabilityMeasure.integral_comp_eq_integral_of_mapClusterPt, MeasureTheory.exists_measurePreserving_probabilityMeasure_of_compact_forwardInvariant]
   E1: auto
+lower:
+  birkhoffAverageSup: "the maximal operator in the statement of mul_measureReal_lt_birkhoffAverageSup_le_integral, a supremum of birkhoffAverage with no theory of its own"
+  mul_measureReal_lt_birkhoffAverageSup_le_norm: "a corollary of mul_measureReal_lt_birkhoffAverageSup_le_integral for the norm of a function with values in a normed group"
+  MeasureTheory.exists_measurePreserving_probabilityMeasure_of_compact_forwardInvariant: "the form of MeasureTheory.exists_measurePreserving_probabilityMeasure for a compact forward invariant subset, by restriction of the map"
 families: []
 requires: [V16, V18, V20, V21.C05]
 reads_with: []
@@ -26,7 +30,7 @@ reviewed_by: []
 
 ### Overview
 
-The time average of an observable $g$ along the orbit of $x$ is $\frac1n\sum_{k<n} g(f^k x)$. The ergodic theorems say that these averages converge, in $L^2$ (von Neumann) and almost everywhere (Birkhoff), and that the limit is the space average when $f$ is ergodic. This section defines Birkhoff sums and averages, proves the maximal inequality by the argument of Garsia, proves both ergodic theorems, and constructs invariant measures for continuous maps of compact spaces from averages of Dirac measures.
+The time average of an observable $g$ along the orbit of $x$ is $\frac1n\sum_{k<n} g(f^k x)$. The ergodic theorems say that these averages converge, in $L^2$ (von Neumann) and almost everywhere (Birkhoff), and that the limit is the space average when $f$ is ergodic. This section defines Birkhoff sums and averages, proves the maximal ergodic theorem and the maximal inequality by the argument of Garsia, proves both ergodic theorems, and constructs invariant measures for continuous maps of compact spaces from averages of Dirac measures.
 
 ### Definitions
 
@@ -52,6 +56,8 @@ Let $f : X \to X$ and $g : X \to M$ with $M$ an additive commutative monoid.
 
 For real $g$, the *maximal sums* are $M_n g = \max(0, S_1 g, \dots, S_n g)$, so $M_0 g = 0$ and $M_{n+1}g = \max(0, g + M_n g \circ f)$.
 
+**Definition (Maximal sum and maximal average).** For real $g$, put $S^* g(x) = \sup_{n \ge 0} S_n g(x)$ and $A^* g(x) = \sup_{n \ge 0} A_n g(x)$, with values in $[0, \infty]$ because $S_0 g = A_0 g = 0$. The function $A^* g$ is the *maximal ergodic operator*: the maximal inequality below bounds the measure of the sets where it is large.
+
 ### Theorems and proofs
 
 **Proposition (Cocycle identity).** $S_{m+n}g = S_m g + S_n g \circ f^m$. For $g$ with values in a group, $S_n g \circ f - S_n g = g \circ f^n - g$.
@@ -68,11 +74,31 @@ Each $M_n$ is integrable, since $|M_n| \le \sum_{k<n}|g \circ f^k|$. Integrate t
 $$\int_E M_n \le \int_E g + \int_E M_n \circ f \le \int_E g + \int_X M_n \circ f = \int_E g + \int_X M_n = \int_E g + \int_E M_n.$$
 The second step uses $M_n \ge 0$, the third uses that $f$ preserves $\mu$, and the last uses $M_n = 0$ off $E$. $\square$
 
+The lemma fixes $n$. The classical theorem takes all $n$ at once.
+
+**Theorem (Maximal ergodic theorem).** Let $f$ preserve a measure $\mu$, let $g \in L^1(\mu)$ be real, and let $E = \{x : S^* g(x) > 0\}$, the set of the points $x$ with $S_n g(x) > 0$ for some $n \ge 1$. Then $\int_E g\,d\mu \ge 0$.
+
+::: mathlib
+`setIntegral_birkhoffSumSup_nonneg` · `Mathlib.Dynamics.BirkhoffSum.Maximal`
+
+`MeasurePreserving f μ μ → Integrable g μ → 0 ≤ ∫ x in {x | 0 < birkhoffSumSup f g x}, g x ∂μ`, with no finiteness of `μ`. Here `birkhoffSumSup f g x : EReal` is $S^* g(x)$, and `birkhoffSumSup_eq_iSup_birkhoffMax` writes it as the supremum of the maximal sums. The two steps of the proof are `setOf_birkhoffSumSup_pos_eq_iUnion_birkhoffMax_support` and `tendsto_setIntegral_support_birkhoffMax`.
+
+<?decl setIntegral_birkhoffSumSup_nonneg?>
+:::
+
+*Proof.* Let $E_n = \{M_n g > 0\}$. Since $M_n g = \max(0, S_1 g, \dots, S_n g)$, a point $x$ is in $E_n$ if and only if $S_k g(x) > 0$ for some $1 \le k \le n$. So $E_1 \subseteq E_2 \subseteq \cdots$, and the union of the sets $E_n$ is $E$. Hence $1_{E_n} g \to 1_E\, g$ pointwise, and $|1_{E_n} g| \le |g|$ with $|g|$ integrable. Dominated convergence gives $\int_{E_n} g \to \int_E g$. Each $\int_{E_n} g$ is nonnegative by Garsia's lemma, so the limit is nonnegative. $\square$
+
+The theorem says nothing about $\int_X g$, which can be negative (see the examples). It says that the set where some Birkhoff sum is positive carries a nonnegative part of the integral. The hypothesis that $f$ preserves $\mu$ is needed (Exercise 8).
+
 **Theorem (Maximal inequality).** Let $f$ preserve a finite $\mu$, let $g \in L^1(\mu)$ be real and $a \ge 0$, and let $B = \{x : \sup_n A_n g(x) > a\}$. Then $a\,\mu(B) \le \int_B g\,d\mu$.
 
 *Proof.* Since $a \ge 0$ and $A_0 g = 0$, $x \in B$ if and only if $S_n(g - a)(x) > 0$ for some $n \ge 1$, that is, $M_n(g - a)(x) > 0$ for some $n$. The sets $E_n = \{M_n(g - a) > 0\}$ increase with union $B$. Garsia's lemma gives $a\,\mu(E_n) \le \int_{E_n} g$. Let $n \to \infty$, using dominated convergence with the bound $|g|$. $\square$
 
-Apply the theorem to $|g|$. Since $|A_n g| \le A_n|g|$, the set $\{\sup_n |A_n g| > a\}$ has measure at most $\|g\|_1 / a$.
+**Corollary (Weak type bound).** Let $f$ preserve a finite $\mu$, let $g \in L^1(\mu)$ take values in a normed group, and let $a \in \mathbb{R}$. Then $a\,\mu(\{x : A^*\|g\|(x) > a\}) \le \int \|g\|\,d\mu$.
+
+*Proof.* For $a < 0$ the left side is at most $0$. For $a \ge 0$, apply the theorem to the real function $\|g\|$, and bound the integral over $B$ by the integral over $X$. $\square$
+
+For real $g$, $|A_n g| \le A_n|g|$, so the set $\{\sup_n |A_n g| > a\}$ has measure at most $\|g\|_1 / a$ for $a > 0$.
 
 **Theorem (Mean ergodic theorem).** Let $T$ be a linear operator with $\|T\| \le 1$ on a Hilbert space $H$, and $P$ the orthogonal projection onto $\ker(T - 1)$. For every $v \in H$, $\frac1n\sum_{k<n}T^k v \to Pv$.
 
@@ -98,11 +124,17 @@ For invariant $C$, $\int_C g \circ f^k = \int (1_C\, g) \circ f^k = \int_C g$, s
 $$\Big|\int g \circ f\,d\mu_n - \int g\,d\mu_n\Big| = \frac{|g(f^{n+1}x) - g(x)|}{n+1} \le \frac{2\sup|g|}{n+1}.$$
 By the Riesz theorem and the Banach and Alaoglu theorem (Volume 16), the probability measures on $X$ form a compact set in the weak topology, so $(\mu_n)$ has a cluster point $\mu$. The functions $g$ and $g \circ f$ are continuous, so $\int g \circ f\,d\mu = \int g\,d\mu$. The measures $f_*\mu$ and $\mu$ have the same integrals of continuous functions, so they are equal. $\square$
 
+**Corollary (A compact invariant set).** Let $X$ be a Hausdorff space with its Borel structure, $K \subseteq X$ compact and nonempty, and $f : X \to X$ measurable and continuous on $K$, with $f(K) \subseteq K$. Then $f$ preserves a Borel probability measure $\mu$ with $\mu(X \setminus K) = 0$.
+
+*Proof idea.* The restriction $f|_K : K \to K$ is a continuous map of a nonempty compact space. The theorem, in the form of Mathlib for compact Hausdorff spaces, gives an invariant probability $\nu$ on $K$. Its image $\mu$ under the inclusion $\iota : K \to X$ is a probability on $X$. It is invariant, because $f \circ \iota = \iota \circ f|_K$, and it gives $X \setminus K$ the measure $0$. $\square$
+
 ### Examples
 
 **Example (Weyl equidistribution).** Let $f(x) = x + a$ on $\mathbb{T}$ with $a$ irrational and $e_k(x) = e^{2\pi i k x}$. For $k \ne 0$,
 $$A_n e_k(x) = \frac{e_k(x)}{n}\cdot\frac{e^{2\pi i k n a} - 1}{e^{2\pi i k a} - 1} \to 0.$$
 Trigonometric polynomials are uniformly dense in $C(\mathbb{T})$ and $\|A_n\| \le 1$ for the sup norm, so $A_n g(x) \to \int g$ for every continuous $g$ and every $x$, not only almost every $x$. Every invariant probability then has $\int g\,d\nu = \int g$, so Lebesgue measure is the only one.
+
+**Example (The maximal ergodic theorem on three points).** Let $X = \{0, 1, 2\}$ with $\mu(\{x\}) = \frac13$ for each $x$, and $f(x) = x + 1 \bmod 3$, which preserves $\mu$. Let $g(0) = 2$, $g(1) = -3$ and $g(2) = 0$, so $\int g\,d\mu = -\frac13 < 0$. At $x = 0$, $S_1 g(0) = 2 > 0$. At $x = 2$, $S_2 g(2) = 0 + 2 = 2 > 0$. At $x = 1$, the sums for $n = 1, 2, 3$ are $-3, -3, -1$. The cocycle identity gives $S_{n+3} g(1) = S_3 g(1) + S_n g(1) = S_n g(1) - 1$, so all sums at $1$ are negative. Thus $E = \{0, 2\}$, and $\int_E g\,d\mu = \frac{2 + 0}{3} = \frac23 \ge 0$, as the theorem says.
 
 **Example (Normal numbers).** The doubling map $D$ is ergodic (Section 1). For a binary word $w$ of length $m$, let $I_w$ be the interval of the points whose expansion starts with $w$, of length $2^{-m}$. The pointwise theorem for $1_{I_w}$ shows that for a.e. $x$, the word $w$ occurs in the binary expansion of $x$ with frequency $2^{-m}$. A countable intersection over all $w$ gives this for all $w$ at once.
 
@@ -176,6 +208,7 @@ Common errors of a learner:
 5. (B) Let $a$ be irrational and $I \subseteq \mathbb{T}$ an interval. Show that for every $x$, the frequency of $k < n$ with $x + ka \in I$ tends to the length of $I$. Hint: bound $1_I$ above and below by continuous functions with integrals close to the length.
 6. (C) Show that the proportion of $n < N$ for which the first decimal digit of $2^n$ is $d$ tends to $\log_{10}(1 + 1/d)$. Hint: $\log_{10}2$ is irrational; use Exercise 5.
 7. (C) Show that a continuous map of a compact metric space has an ergodic invariant probability. Hint: the invariant probabilities form a nonempty convex weakly compact set; use the Krein and Milman theorem and the characterization of ergodic measures as extreme points in Section 1.
+8. (A) Let $X = \{0, 1\}$ with $\mu(\{0\}) = \mu(\{1\}) = \frac12$, $f(0) = f(1) = 1$, $g(0) = -2$ and $g(1) = 1$. Show that $S^* g > 0$ on all of $X$ and that $\int_X g\,d\mu < 0$. Which hypothesis of the maximal ergodic theorem fails?
 
 ### Notes and history
 

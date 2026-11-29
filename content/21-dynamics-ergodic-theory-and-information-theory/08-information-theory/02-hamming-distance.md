@@ -7,6 +7,9 @@ explains:
   E3: [hammingDist, hammingNorm, Hamming, hammingDist_triangle, hammingDist_eq_hammingNorm]
   E2: [hammingDist_eq_zero, hammingDist_comm, hammingDist_le_card_fintype, hammingDist_comp_le_hammingDist, hammingDist_comp, hammingDist_smul, hammingNorm_eq_zero, Hamming.toHamming, Hamming.ofHamming, Hamming.dist_eq_hammingDist, Hamming.norm_eq_hammingNorm, Hamming.instMetricSpace, Hamming.instNormedAddCommGroupOfAddCommGroup, Hamming.instDiscreteTopology, Hamming.instModule]
   E1: auto
+lower:
+  Hamming.toHamming: "the API of the type synonym Hamming: the identity map from the product type to Hamming, used to choose the Hamming metric"
+  Hamming.ofHamming: "the API of the type synonym Hamming: the inverse of Hamming.toHamming, the identity map back to the product type"
 families: []
 requires: [V03, V07, V13.C03]
 reads_with: []
@@ -75,10 +78,12 @@ The product $\prod_i \beta_i$ already has a metric in Mathlib when each $\beta_i
 ::: mathlib
 `Hamming` · `Mathlib.InformationTheory.Hamming`
 
-`Hamming β` is a copy of `(i : ι) → β i`. The equivalences `Hamming.toHamming` and `Hamming.ofHamming` move between the two types. On `Hamming β` there are the instances `MetricSpace` with `Hamming.dist_eq_hammingDist`, `DiscreteTopology`, `NormedAddCommGroup` for commutative groups with `Hamming.norm_eq_hammingNorm`, and `Module`. The distance of `Hamming β` is real valued, the cast of the natural number `hammingDist`.
+`Hamming β` is a copy of `(i : ι) → β i`. The equivalences `Hamming.toHamming` and `Hamming.ofHamming` move between the two types, and `Hamming.toHamming_symm_eq` says that they are inverse to each other. On `Hamming β` there are the instances `MetricSpace` with `Hamming.dist_eq_hammingDist`, `DiscreteTopology`, `NormedAddCommGroup` for commutative groups with `Hamming.norm_eq_hammingNorm`, and `Module`. The distance of `Hamming β` is real valued, the cast of the natural number `hammingDist`.
 
 <?decl Hamming?>
 :::
+
+**Definition (Casts of the type synonym).** The map $\mathrm{toHamming}$ sends a function $x \in \prod_i \beta_i$ to the same function, seen as an element of $\mathrm{Hamming}\,\beta$, and $\mathrm{ofHamming}$ is the inverse map. They change only the type. So $d(\mathrm{toHamming}\,x, \mathrm{toHamming}\,y)$ is the Hamming distance of $x$ and $y$, and not the sup distance.
 
 The topology is discrete because distinct words have distance at least $1$.
 
