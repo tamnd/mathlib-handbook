@@ -6,6 +6,7 @@ Each release has a section. The newest release is first.
 
 ### Changed
 
+- V03 gives an E3 treatment to each of its 5 curated names (spec 04.4). 2 new theory sections treat the type of sets and the infinite pigeonhole principle. Existing sections get full treatments of the powerset, the subsets of a given size and the sum of the first natural numbers (#97).
 - V30 gives an E3 treatment to each of its 19 curated names (spec 04.4). 7 new theory sections treat strongly regular graphs, the theorem of Hindman, covering and small tripling, Freiman homomorphisms and the theorem of Roth, the pentagonal product, inclusion and exclusion with weights and graphs with edges. Existing sections get full proofs for perfect matchings, the identity of Ahlswede and Zhang and intersecting families (#96).
 - V01 gives an E3 treatment to each of its 4 curated names (spec 04.4). A new theory section treats the opposite of a type. Existing sections get full treatments of the class Fact, the group of permutations and the theorem of Cantor (#95).
 - V06 gives an E3 treatment to each of its 11 curated names (spec 04.4). 5 new theory sections treat commutative semirings and rings of functions, subfields and the rationals, even and odd elements, regular continued fractions and the unitary group. Existing sections get full proofs for the algebra of endomorphisms and normal elements (#94).

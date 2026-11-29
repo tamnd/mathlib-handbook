@@ -4,8 +4,8 @@ kind: theory
 modules:
   - Mathlib.Data.Finset.Powerset
 explains:
-  E3: [Finset.powersetCard, Finset.card_powersetCard]
-  E2: [Finset.mem_powersetCard, Finset.powersetCard_succ_insert, Finset.powersetCard_eq_empty, Finset.powerset_card_disjiUnion]
+  E3: [Finset.powersetCard, Finset.card_powersetCard, Finset.mem_powersetCard]
+  E2: [Finset.powersetCard_succ_insert, Finset.powersetCard_eq_empty, Finset.powerset_card_disjiUnion]
   E1: auto
 families: []
 requires: [V03.C02, V02]
@@ -54,14 +54,26 @@ So $\mathcal{P}_k(s) = \{u \in \mathcal{P}(s) : |u| = k\}$, a filter of the powe
 ::: mathlib
 `Finset.powersetCard` · `Mathlib.Data.Finset.Powerset`
 
-`Finset.powersetCard k s` is a `Finset (Finset α)`. Mathlib defines it from `Multiset.powersetCard`, which builds the sublists of length $k$ by a recursion that follows the rule of Pascal, so it needs no `DecidableEq α`. The form as a filter is `Finset.powersetCard_eq_filter`, and the membership rule is `Finset.mem_powersetCard`: `u ∈ powersetCard k s ↔ u ⊆ s ∧ #u = k`.
+`Finset.powersetCard k s` is a `Finset (Finset α)`. Mathlib defines it from `Multiset.powersetCard`, which builds the sublists of length $k$ by a recursion that follows the rule of Pascal, so it needs no `DecidableEq α`. The form as a filter is `Finset.powersetCard_eq_filter`, and the membership rule is the first theorem below.
 
 <?decl Finset.powersetCard?>
 :::
 
 ### Theorems and proofs
 
-The first theorem is the analogue for $\mathcal{P}_k$ of the decomposition of the power set in Section 1.
+**Theorem (Members of $\mathcal{P}_k(s)$).** For finsets $u, s$ and $k \in \mathbb{N}$, $u \in \mathcal{P}_k(s)$ if and only if $u \subseteq s$ and $|u| = k$.
+
+*Proof.* By the definition, $\mathcal{P}_k(s)$ is the filter of $\mathcal{P}(s)$ by the property $|u| = k$. So $u \in \mathcal{P}_k(s)$ if and only if $u \in \mathcal{P}(s)$ and $|u| = k$. By the definition of the power set, $u \in \mathcal{P}(s)$ if and only if $u \subseteq s$. $\square$
+
+::: mathlib
+`Finset.mem_powersetCard` · `Mathlib.Data.Finset.Powerset`
+
+The statement is `s ∈ powersetCard n t ↔ s ⊆ t ∧ #s = n`. Mathlib builds the finset from sublists, so this lemma links it to the definition of the text. It is a `simp` lemma.
+
+<?decl Finset.mem_powersetCard?>
+:::
+
+The next theorem is the analogue for $\mathcal{P}_k$ of the decomposition of the power set in Section 1.
 
 **Theorem (Pascal for subsets).** Let $a \notin s$ and $k \in \mathbb{N}$. Then $\mathcal{P}_{k+1}(s \cup \{a\})$ is the disjoint union of $\mathcal{P}_{k+1}(s)$ and of the image of $\mathcal{P}_k(s)$ under the map $v \mapsto v \cup \{a\}$. The map is injective on $\mathcal{P}_k(s)$.
 
@@ -153,6 +165,8 @@ Mathlib sums over the antidiagonal, the pairs $(i, j)$ with $i + j = k$, so no s
 
 ### Examples
 
+**Example (Membership).** Let $s = \{1, 2, 3\}$ and $k = 2$. The finset $\{1, 3\}$ is a subset of $s$ with $2$ members, so it is in $\mathcal{P}_2(s)$. The finset $\{1, 4\}$ has $2$ members, but $4 \notin s$, so it is not. The subset $\{1\}$ of $s$ has card $1$, so it is not either.
+
 **Example (The triangle of Pascal).** The rule of Pascal computes each row from the row before it. Row $n$ lists $\binom{n}{0}, \ldots, \binom{n}{n}$.
 
 | $n$ | row $n$ | sum |
@@ -201,6 +215,7 @@ Besides the power set of Section 1, the file `Mathlib.Data.Finset.Powerset` has 
 7. (B) Prove the identity of the hockey stick $\sum_{i=k}^{n} \binom{i}{k} = \binom{n+1}{k+1}$. Hint: sort the $(k+1)$-subsets of $\{0, \ldots, n\}$ by their largest member $i$.
 8. (C) Prove that $\binom{n}{k} \leq \binom{n}{k+1}$ for $2k + 1 \leq n$. Hint: use the factorial formula to get $\binom{n}{k+1} (k+1) = \binom{n}{k} (n - k)$.
 9. (C) Let $p$ be a prime and $0 < k < p$. Prove that $p$ divides $\binom{p}{k}$. Hint: $p$ divides $p! = \binom{p}{k} k! (p-k)!$, and $p$ divides neither $k!$ nor $(p-k)!$.
+10. (A) Use the membership rule of $\mathcal{P}_k$ to prove that $s \subseteq t$ gives $\mathcal{P}_k(s) \subseteq \mathcal{P}_k(t)$.
 
 ### Notes and history
 

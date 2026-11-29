@@ -8,7 +8,7 @@ modules:
   - Mathlib.Algebra.Order.BigOperators.Group.Finset
   - Mathlib.Algebra.Order.BigOperators.Ring.Finset
 explains:
-  E3: [Finset.sum_bij, Finset.sum_comm, Finset.sum_mul_sq_le_sq_mul_sq]
+  E3: [Finset.sum_bij, Finset.sum_comm, Finset.sum_mul_sq_le_sq_mul_sq, Finset.sum_range_id]
   E2: [Finset.sum_nbij', Finset.sum_equiv, Finset.sum_image, Finset.sum_range_reflect, Finset.sum_union, Finset.sum_filter_add_sum_filter_not, Finset.sum_range_add, Finset.sum_product, Finset.sum_sigma, Finset.sum_comm', Finset.sum_range_sub, Finset.sum_le_sum, Finset.sum_nonneg, Finset.abs_sum_le_sum_abs, Finset.sum_ite, Finset.sum_boole]
   E1: auto
 families: []
@@ -78,6 +78,18 @@ The map in `Finset.sum_bij` is dependent: `i : ∀ a ∈ s, κ`, so it can use t
 The statement is `∑ j ∈ range n, f (n - 1 - j) = ∑ j ∈ range n, f j`, with the truncated subtraction of `ℕ`. The lemma `Finset.prod_range_reflect` is the twin for products.
 
 <?decl Finset.sum_range_reflect?>
+:::
+
+**Theorem (Gauss, with a division).** For each $n \in \mathbb{N}$, $\sum_{i < n} i = n(n - 1)/2$, with the division of $\mathbb{N}$.
+
+*Proof.* Put $S = \sum_{i < n} i$. The theorem of Gauss of Section 1 gives $2S = n(n - 1)$. The division of $\mathbb{N}$ rounds down, but $2S$ is a multiple of $2$, so $2S / 2 = S$ exactly. Thus $n(n - 1)/2 = S$. $\square$
+
+::: mathlib
+`Finset.sum_range_id` · `Mathlib.Algebra.BigOperators.Intervals`
+
+The statement is `∑ i ∈ range n, i = n * (n - 1) / 2`. Mathlib proves it from `Finset.sum_range_id_mul_two`. Prefer that form in proofs, because `omega` and `ring` handle a product better than `/`.
+
+<?decl Finset.sum_range_id?>
 :::
 
 **Theorem (Splitting).** If $s_1$ and $s_2$ are disjoint finsets, then $\sum_{s_1 \cup s_2} f = \sum_{s_1} f + \sum_{s_2} f$. For a decidable predicate $p$, $$\sum_{i \in s,\ p(i)} f(i) + \sum_{i \in s,\ \neg p(i)} f(i) = \sum_{i \in s} f(i).$$ For $n, m \in \mathbb{N}$, $\sum_{x < n + m} f(x) = \sum_{x < n} f(x) + \sum_{x < m} f(n + x)$.
@@ -194,6 +206,8 @@ The split of a sum of an `if`. The special forms `Finset.sum_ite_eq` and `Finset
 
 **Counterexample (Reindexing needs injectivity).** Let $s = \{0, 1\}$, $t = \{0\}$, $i(a) = 0$ and $f = g = 1$. The map $i$ sends $s$ onto $t$, but it is not injective on $s$. The sums are $\sum_s f = 2$ and $\sum_t g = 1$. So the hypothesis of injectivity can not be dropped.
 
+**Example (Gauss with a division).** For $n = 5$, the sum is $0 + 1 + 2 + 3 + 4 = 10$, and $5 \cdot 4 / 2 = 10$. For $n = 1$, the sum is $0$, and $1 \cdot 0 / 2 = 0$.
+
 ### Common errors
 
 - A reindexing map in `ℕ` with a subtraction is a bijection only on the right finset. The proof of each condition of `Finset.sum_nbij'` must use the hypothesis `a ∈ s`, often in the form `a < n`, before `omega` can close it.
@@ -213,6 +227,7 @@ The rules come in families with a fixed naming pattern: reindexing (`sum_bij`, `
 5. (B) Let $a_1, \ldots, a_n > 0$ be real. Prove $\bigl(\sum a_i\bigr)\bigl(\sum 1/a_i\bigr) \ge n^2$. Hint: Cauchy-Schwarz with $f = \sqrt{a}$ and $g = 1/\sqrt{a}$.
 6. (B) Prove that $\prod_{k=2}^{n} \bigl(1 - \frac{1}{k^2}\bigr) = \frac{n + 1}{2n}$ for $n \ge 2$, with the telescope of quotients. Hint: $1 - \frac{1}{k^2} = \frac{k - 1}{k} \cdot \frac{k + 1}{k}$.
 7. (C) Prove the identity of Lagrange: $\bigl(\sum f^2\bigr)\bigl(\sum g^2\bigr) - \bigl(\sum f g\bigr)^2 = \frac{1}{2} \sum_{i, j \in s} \bigl(f(i) g(j) - f(j) g(i)\bigr)^2$, and derive Cauchy-Schwarz from it with no case split.
+8. (A) Prove that $n(n - 1)$ is even for each $n \in \mathbb{N}$, with no sum. Explain why this fact makes the division in `Finset.sum_range_id` exact.
 
 ### Notes and history
 

@@ -3,9 +3,10 @@ title: Finsets and their card
 kind: theory
 modules:
   - Mathlib.Data.Finset.Card
+  - Mathlib.Data.Finset.Powerset
 explains:
-  E3: [Finset, Finset.card_union_add_card_inter]
-  E2: [Finset.card, Finset.card_insert_of_notMem, Finset.filter, Finset.card_image_of_injective, Finset.card_powerset, Finset.induction_on, Finset.card_le_card]
+  E3: [Finset, Finset.card_union_add_card_inter, Finset.card_powerset]
+  E2: [Finset.card, Finset.card_insert_of_notMem, Finset.filter, Finset.card_image_of_injective, Finset.induction_on, Finset.card_le_card]
   E1: auto
 families: []
 requires: [V03.C01, V03.C02]
@@ -224,6 +225,7 @@ The lemmas of `Mathlib.Data.Finset.Card` follow the operations, with names `Fins
 8. (L) Prove that the card of a union is at most the sum of the cards. The solution is `card_union_le_example`.
 9. (L) Prove that a filter does not make a finset larger. The solution is `card_filter_le_example`.
 10. (L) Prove that the card of a product is the product of the cards. The solution is `card_product_example`.
+11. (B) Let $s$ be a finset with $n \geq 1$ members and fix $a \in s$. Prove that $s$ has $2^{n-1}$ subsets that contain $a$, with the map $v \mapsto v \cup \{a\}$ of the proof of the card of the power set. Deduce that the subsets of $\{1, 2, 3, 4\}$ that contain $1$ are $8$ in number.
 
 ### Notes and history
 
