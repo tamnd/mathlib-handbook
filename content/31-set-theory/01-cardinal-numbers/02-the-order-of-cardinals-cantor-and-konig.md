@@ -4,8 +4,8 @@ kind: theory
 modules:
   - Mathlib.SetTheory.Cardinal.Order
 explains:
-  E3: [Cardinal.le_def, Cardinal.lt_wf, Cardinal.cantor, Cardinal.sum_lt_prod, Cardinal.IsStrongLimit]
-  E2: [Cardinal.mk_le_of_injective, Cardinal.mk_le_of_surjective, Cardinal.lift_mk_le', Cardinal.mk_set, Cardinal.commSemiring, Cardinal.sInf_empty, Cardinal.instSuccOrder, Cardinal.add_one_le_of_lt, Cardinal.le_sum, Cardinal.iSup_le_sum, Cardinal.prod_le_prod, Cardinal.IsStrongPrelimit, Cardinal.IsStrongLimit.isSuccLimit, nonempty_embedding_to_cardinal, WellOrderingRel, exists_wellFoundedLT]
+  E3: [Cardinal.le_def, Cardinal.lt_wf, Cardinal.cantor, Cardinal.sum_lt_prod, Cardinal.IsStrongLimit, exists_wellFoundedLT]
+  E2: [Cardinal.mk_le_of_injective, Cardinal.mk_le_of_surjective, Cardinal.lift_mk_le', Cardinal.mk_set, Cardinal.commSemiring, Cardinal.sInf_empty, Cardinal.instSuccOrder, Cardinal.add_one_le_of_lt, Cardinal.le_sum, Cardinal.iSup_le_sum, Cardinal.prod_le_prod, Cardinal.IsStrongPrelimit, Cardinal.IsStrongLimit.isSuccLimit, nonempty_embedding_to_cardinal, WellOrderingRel]
   E1: auto
 families: []
 requires: [V01.C03, V04.C01, V04.C05]
@@ -79,15 +79,31 @@ The proof is a diagonal argument: coordinate $i$ of $C$ avoids the part of $\Sig
 
 *Proof.* Let $x < c$. By Cantor, $x < 2^x$, so $\mathrm{succ}\,x \le 2^x$. Since $c$ is a strong limit, $2^x < c$. $\square$
 
-**Theorem (Well-ordering).** Each type $\alpha$ of universe $u$ has a well-order.
+**Theorem (Well-ordering, Zermelo).** Each type $\alpha$ of universe $u$ has a linear order $\le$ whose strict order $<$ is well-founded. Thus each nonempty subset of $\alpha$ has a least element for $\le$.
 
-*Proof.* First, there is an embedding $\alpha \hookrightarrow \mathrm{Cardinal}_u$. By comparability, otherwise there is an embedding $h : \mathrm{Cardinal}_u \hookrightarrow \alpha$. Since $\mathrm{Cardinal}_u$ is nonempty, $h$ has a surjective left inverse $g : \alpha \to \mathrm{Cardinal}_u$. This contradicts the corollary above, with $\iota = \alpha$. Now take an embedding $e : \alpha \hookrightarrow \mathrm{Cardinal}_u$ and put $x \prec y$ when $e(x) < e(y)$. This relation is a strict linear order, since $e$ is injective. A nonempty $T \subseteq \alpha$ has an element $x$ with $e(x)$ least in $e[T]$, and $x$ is least for $\prec$. $\square$
+::: mathlib
+`exists_wellFoundedLT` · `Mathlib.SetTheory.Cardinal.Order`
 
-The axiom of choice enters through Zorn's lemma in Section 1 and through the left inverse. Zermelo's well-ordering theorem is thus a consequence of the theory of cardinals.
+`exists_wellFoundedLT (α : Type u) : ∃ (_ : LinearOrder α), WellFoundedLT α`. The order is an instance hidden in an existential, so a proof obtains it with `obtain ⟨_, _⟩ := exists_wellFoundedLT α`. The proof takes `embeddingToCardinal`, a choice from `nonempty_embedding_to_cardinal : Nonempty (α ↪ Cardinal.{u})`, and pulls back `<` to the relation `WellOrderingRel`. The dual `exists_wellFoundedGT` gives a linear order in which each nonempty set has a greatest element.
+
+<?decl exists_wellFoundedLT?>
+:::
+
+The idea: the cardinals of universe $u$ are well-ordered and form a type too large to be indexed by $\alpha$. So $\alpha$ embeds in them, and the order of the cardinals pulls back to $\alpha$.
+
+*Proof.* Step 1: there is an embedding $\alpha \hookrightarrow \mathrm{Cardinal}_u$. By comparability (Section 1), otherwise there is an embedding $h : \mathrm{Cardinal}_u \hookrightarrow \alpha$. The type $\mathrm{Cardinal}_u$ is nonempty, so $h$ has a left inverse $g : \alpha \to \mathrm{Cardinal}_u$ with $g(h(c)) = c$ for each $c$. This $g$ is surjective. It contradicts the corollary on no largest cardinal, with $\iota = \alpha$.
+
+Step 2: the order. Fix an embedding $e : \alpha \hookrightarrow \mathrm{Cardinal}_u$, and put $x \le y$ when $e(x) \le e(y)$. This relation is reflexive and transitive, since the order of cardinals is. It is total, since the order of cardinals is total (Section 1). It is antisymmetric: $x \le y$ and $y \le x$ give $e(x) = e(y)$, and $x = y$ since $e$ is injective. So $\le$ is a linear order on $\alpha$, and $x < y$ holds if and only if $e(x) < e(y)$.
+
+Step 3: well-foundedness. Let $T \subseteq \alpha$ be nonempty. The set $e[T]$ of cardinals is nonempty. By the theorem on well-foundedness above, it has a least element $e(x_0)$ with $x_0 \in T$. For each $y \in T$, $e(x_0) \le e(y)$, so $x_0 \le y$. Thus $x_0$ is the least element of $T$. A least element of $T$ is a minimal element of $T$ for $<$. So each nonempty set has a minimal element, and $<$ is well-founded. $\square$
+
+The axiom of choice enters through Zorn's lemma in Section 1, through the left inverse in Step 1 and through the choice of $e$. Zermelo's well-ordering theorem is thus a consequence of the theory of cardinals.
 
 ### Examples
 
 **Example (Sums and products over the natural numbers).** Take $\iota = \mathbb{N}$, $f_n = n$ and $g_n = n + 1$. Then $f_n < g_n$ for each $n$. The sum $\sum_n n$ is the cardinal of $\Sigma n, \mathrm{Fin}\,n$, which is infinite and countable, so it is $\aleph_0$ by Section 3. The factor for $n = 0$ is $1$, so the product $\prod_n (n+1)$ equals $\prod_{n \ge 1} (n+1)$. This lies between $\prod_{n \ge 1} 2 = 2^{\aleph_0}$ and $\prod_{n \ge 1} \aleph_0 = \aleph_0^{\aleph_0} = 2^{\aleph_0}$, so it equals $2^{\aleph_0}$. König's theorem gives $\aleph_0 < 2^{\aleph_0}$ again.
+
+**Example (A well-order on the integers).** The usual order on $\mathbb{Z}$ is linear but not well-founded: the set $\mathbb{Z}$ has no least element, and $0 > -1 > -2 > \cdots$ decreases for ever. Use the embedding $e : \mathbb{Z} \to \mathbb{N}$ with $e(n) = 2n$ for $n \ge 0$ and $e(n) = -2n - 1$ for $n < 0$, in place of the embedding into the cardinals. The pulled back order is $0 < -1 < 1 < -2 < 2 < \cdots$. A nonempty set $T \subseteq \mathbb{Z}$ has the least element $x_0$ with $e(x_0)$ least in $e[T] \subseteq \mathbb{N}$. For $T = \{-3, 2, 5\}$, the values are $e(-3) = 5$, $e(2) = 4$ and $e(5) = 10$, so the least element of $T$ is $2$. For $\mathbb{R}$ no explicit well-order is known, and the theorem gives one through the axiom of choice.
 
 **Counterexample (Strict inequality in each term).** König's theorem fails with $\le$ in place of $<$. Take $\iota = \mathbb{N}$ and $f_n = g_n = 1$. Then $\sum_n 1 = \#\mathbb{N}$, while $\prod_n 1 = \#(\mathbb{N} \to \mathrm{Unit}) = 1$. So the sum is larger than the product. With $\le$ in each term, only $\sum_i f_i \le \sum_i g_i$ and $\prod_i f_i \le \prod_i g_i$ hold.
 
@@ -143,14 +159,6 @@ A structure with the fields `ne_zero : c ≠ 0` and `isStrongPrelimit : IsStrong
 <?decl Cardinal.IsStrongLimit?>
 :::
 
-::: mathlib
-`exists_wellFoundedLT` · `Mathlib.SetTheory.Cardinal.Order`
-
-`exists_wellFoundedLT (α : Type u) : ∃ (_ : LinearOrder α), WellFoundedLT α`. It comes from `nonempty_embedding_to_cardinal : Nonempty (α ↪ Cardinal.{u})` and the pulled back relation `WellOrderingRel`, with the proof above.
-
-<?decl exists_wellFoundedLT?>
-:::
-
 Common errors of a learner:
 
 - `Order.succ c` is not `c + 1` for infinite `c`. For $c = \aleph_0$, $c + 1 = \aleph_0$, but $\mathrm{succ}\,\aleph_0 = \aleph_1$.
@@ -166,7 +174,8 @@ Common errors of a learner:
 4. (B) Show that $\prod_{n \ge 1} n = 2^{\aleph_0}$. Hint: compare with $\prod_n 2$ and $\prod_n \aleph_0$, and use $\aleph_0 \cdot \aleph_0 = \aleph_0$ from Section 3.
 5. (B) Let $(c_i)_{i \in \iota}$ be a family with $\iota$ in universe $u$. Show that $\sup_i c_i \le \sum_i c_i \le \#\iota \cdot \sup_i c_i$. Hint: for the second, embed each $c_i.\mathrm{out}$ in a fixed type of cardinal $\sup_i c_i$.
 6. (B) Show that $\aleph_0 = \#\mathbb{N}$ is a strong limit in the sense of Mathlib, and that $2^{\aleph_0}$ is not. Hint: for the first, $2^n$ is finite for finite $n$.
-7. (C) Let $\kappa$ be an infinite cardinal and $(\kappa_n)$ a strictly increasing sequence with $\sup_n \kappa_n = \kappa$. Use König's theorem with $f_n = \kappa_n$ and $g_n = \kappa$ to show $\kappa < \kappa^{\aleph_0}$. Hint: $\sum_n \kappa_n = \kappa$.
+7. (B) Deduce the axiom of choice from the well-ordering theorem. Let $(A_i)_{i \in \iota}$ be a family of nonempty subsets of a type $\alpha$. Fix a well-order on $\alpha$ and pick the least element of each $A_i$. Explain why this choice needs no axiom of choice once the order is fixed.
+8. (C) Let $\kappa$ be an infinite cardinal and $(\kappa_n)$ a strictly increasing sequence with $\sup_n \kappa_n = \kappa$. Use König's theorem with $f_n = \kappa_n$ and $g_n = \kappa$ to show $\kappa < \kappa^{\aleph_0}$. Hint: $\sum_n \kappa_n = \kappa$.
 
 ### Notes and history
 

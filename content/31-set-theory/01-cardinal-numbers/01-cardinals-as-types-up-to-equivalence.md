@@ -7,8 +7,8 @@ modules:
   - Mathlib.SetTheory.Cardinal.Embedding
   - Mathlib.SetTheory.Cardinal.UnivLE
 explains:
-  E3: [Cardinal, Cardinal.mk, Cardinal.lift, Function.Embedding.min_injective, Function.Embedding.total]
-  E2: [Cardinal.isEquivalent, Cardinal.sum, Cardinal.prod, Cardinal.add_def, Cardinal.mul_def, Cardinal.power_def, Cardinal.mk_congr, Cardinal.inductionOn, Cardinal.lift_mk_eq', Cardinal.lift_umax, Cardinal.power_add, Cardinal.mk_out, Function.Embedding.schroeder_bernstein, Function.Embedding.antisymm, univLE_iff_cardinal_le]
+  E3: [Cardinal, Cardinal.mk, Cardinal.lift, Function.Embedding.min_injective, Function.Embedding.total, Function.Embedding.schroeder_bernstein]
+  E2: [Cardinal.isEquivalent, Cardinal.sum, Cardinal.prod, Cardinal.add_def, Cardinal.mul_def, Cardinal.power_def, Cardinal.mk_congr, Cardinal.inductionOn, Cardinal.lift_mk_eq', Cardinal.lift_umax, Cardinal.power_add, Cardinal.mk_out, Function.Embedding.antisymm, univLE_iff_cardinal_le]
   E1: auto
 families: []
 requires: [V01.C03, V04.C01, V04.C04]
@@ -26,7 +26,7 @@ reviewed_by: []
 
 In ZFC a cardinal is the least ordinal in a class of equinumerous sets, so the ordinals and the axiom of choice come first. Mathlib takes the other classical route. A cardinal is a class of the quotient of a universe of types by the relation "there is an equivalence". Each operation on cardinals comes from an operation on types: disjoint sum, product, function space, dependent sum and dependent product.
 
-This section sets up the quotient, the operations, the semiring laws and the order by embeddings. The Schröder-Bernstein theorem gives antisymmetry. Volume 1, Chapter 3 and Volume 4, Chapter 4, Section 2 prove it, and this section only cites it. Comparability, the fact that one of two types embeds in the other, needs Zorn's lemma. This section proves it in full, in the stronger form that Mathlib proves. Section 2 uses the same form for the well-foundedness of the order. Universes add one point: types of different universes have cardinals in different types, and `Cardinal.lift` moves a cardinal to a larger universe.
+This section sets up the quotient, the operations, the semiring laws and the order by embeddings. The Schröder-Bernstein theorem gives antisymmetry. This section proves it in full with the Knaster-Tarski theorem of Volume 4. Comparability, the fact that one of two types embeds in the other, needs Zorn's lemma. This section proves it in full, in the stronger form that Mathlib proves. Section 2 uses the same form for the well-foundedness of the order. Universes add one point: types of different universes have cardinals in different types, and `Cardinal.lift` moves a cardinal to a larger universe.
 
 ### Definitions
 
@@ -61,9 +61,29 @@ $$a^{b + c} = a^b a^c, \qquad (a^b)^c = a^{bc}, \qquad (ab)^c = a^c b^c, \qquad 
 
 *Proof.* Let $a = \#\alpha$, $b = \#\beta$, $c = \#\gamma$. A map $\beta \oplus \gamma \to \alpha$ is a pair of maps on the two summands, which gives the first law. Currying gives $(\gamma \to (\beta \to \alpha)) \simeq (\beta \times \gamma \to \alpha)$, the second law. A map $\gamma \to \alpha \times \beta$ is a pair of maps, the third. There is one map from the empty type, and evaluation at $\star$ gives $(\mathrm{Unit} \to \alpha) \simeq \alpha$. $\square$
 
-**Theorem (Schröder-Bernstein).** If $\alpha \hookrightarrow \beta$ and $\beta \hookrightarrow \alpha$, then $\alpha \simeq \beta$. Hence $\le$ is antisymmetric on cardinals.
+**Theorem (Schröder-Bernstein).** Let $f : \alpha \to \beta$ and $g : \beta \to \alpha$ be injective maps. Then there is a bijection $h : \alpha \to \beta$. Hence $\#\alpha \le \#\beta$ and $\#\beta \le \#\alpha$ imply $\#\alpha = \#\beta$, and $\le$ is antisymmetric on cardinals.
 
-Volume 4, Chapter 4, Section 2 proves it by the Knaster-Tarski theorem. For embeddings $f : \alpha \to \beta$ and $g : \beta \to \alpha$, the Mathlib proof takes the least fixed point of $s \mapsto (g[(f[s])^c])^c$ on the subsets of $\alpha$. It uses no choice. The next theorem is comparability in a strong form: in each nonempty family of types, one member embeds in all the others.
+::: mathlib
+`Function.Embedding.schroeder_bernstein` · `Mathlib.SetTheory.Cardinal.SchroederBernstein`
+
+`schroeder_bernstein {f : α → β} {g : β → α} (hf : Injective f) (hg : Injective g) : ∃ h, Bijective h`, for types of any two universes. It is the case $R = \top$ of `Function.Embedding.schroeder_bernstein_of_rel`, which also keeps a relation $R(a, f(a))$ along the bijection. The proof takes `OrderHom.lfp` of the map $F$ below and glues $f$ with `Function.invFun g` by `Set.piecewise`. Since `invFun` needs a nonempty domain, the proof first treats an empty $\beta$ apart.
+
+<?decl Function.Embedding.schroeder_bernstein?>
+:::
+
+The idea: split $\alpha$ into a set $s$ and its complement. On $s$ the map $h$ is $f$. On the complement, $h$ is the inverse of $g$. This works when $g$ maps the part of $\beta$ outside $f[s]$ exactly onto the complement of $s$. The Knaster-Tarski theorem gives such a set $s$.
+
+*Proof.* Write $X^c$ for the complement of a set $X$. For $s \subseteq \alpha$ put $F(s) = \big(g[(f[s])^c]\big)^c$. The map $F$ is monotone. If $s \subseteq t$, then $f[s] \subseteq f[t]$, so $(f[t])^c \subseteq (f[s])^c$. Then $g[(f[t])^c] \subseteq g[(f[s])^c]$, and the complements give $F(s) \subseteq F(t)$. The subsets of $\alpha$ form a complete lattice. By the Knaster-Tarski theorem (Volume 4, Chapter 4, Section 2) there is a set $s$ with $F(s) = s$. Thus
+$$\alpha \setminus s = g\big[\beta \setminus f[s]\big]. \qquad (\ast)$$
+Define $h$. For $x \in s$ put $h(x) = f(x)$. For $x \notin s$, $(\ast)$ gives $b \in \beta \setminus f[s]$ with $g(b) = x$. This $b$ is unique, because $g$ is injective. Put $h(x) = b$. So $g(h(x)) = x$ and $h(x) \notin f[s]$ for each $x \notin s$.
+
+The map $h$ is injective. Let $h(x) = h(y)$. If $x, y \in s$, then $f(x) = f(y)$ and $x = y$, since $f$ is injective. If $x, y \notin s$, then $x = g(h(x)) = g(h(y)) = y$. If $x \in s$ and $y \notin s$, then $h(x) = f(x) \in f[s]$ and $h(y) \notin f[s]$. This contradicts $h(x) = h(y)$. The case $x \notin s$, $y \in s$ is the same.
+
+The map $h$ is surjective. Let $b \in \beta$. If $b \in f[s]$, then $b = f(x)$ with $x \in s$, and $h(x) = b$. If $b \notin f[s]$, put $x = g(b)$. By $(\ast)$, $x \notin s$. The unique preimage of $x$ under $g$ is $b$, so $h(x) = b$.
+
+For the cardinals, $\#\alpha \le \#\beta$ and $\#\beta \le \#\alpha$ give injective maps $f$ and $g$. The bijection $h$ is an equivalence $\alpha \simeq \beta$, so $\#\alpha = \#\beta$. $\square$
+
+The proof uses only $F(s) = s$, not the fact that $s$ is the least fixed point. It uses no axiom of choice: each value $h(x)$ is unique. Volume 1, Chapter 3, Section 2 gives a second proof, by chains of images. The next theorem is comparability in a strong form: in each nonempty family of types, one member embeds in all the others.
 
 **Theorem (Minimal injective member).** Let $\iota$ be a nonempty type and let $(\beta_i)_{i \in \iota}$ be a family of types. There is an index $i$ such that for each $j$ there is an embedding $\beta_i \hookrightarrow \beta_j$.
 
@@ -84,6 +104,10 @@ With Schröder-Bernstein, $\le$ is a linear order on $\mathrm{Cardinal}_u$. Sect
 ### Examples
 
 **Example (A finite computation).** Let $\alpha = \mathrm{Fin}\,3$ and $\beta = \mathrm{Fin}\,2$. Then $\#(\beta \to \alpha) = 3^2 = 9$. A map $\mathrm{Fin}\,2 \to \mathrm{Fin}\,3$ is a pair of values, so $(\mathrm{Fin}\,2 \to \mathrm{Fin}\,3) \simeq \mathrm{Fin}\,3 \times \mathrm{Fin}\,3$. The map $(p, q) \mapsto 3p + q$ is a bijection $\mathrm{Fin}\,3 \times \mathrm{Fin}\,3 \to \mathrm{Fin}\,9$. Induction with $\mathrm{Fin}(n+1) \simeq \mathrm{Fin}\,n \oplus \mathrm{Unit}$ gives $\#\mathrm{Fin}\,n = n$ in the semiring, and there the computation reads $3^{1+1} = 3^1 \cdot 3^1 = 9$. In the same way, a subset is a map $\alpha \to \mathrm{Prop}$ and $\mathrm{Prop}$ has two elements, so $\#\,\mathrm{Set}\,\alpha = 2^{\#\alpha}$.
+
+**Example (Schröder-Bernstein on two intervals).** Let $\alpha = [0, 1]$ and $\beta = [0, 1)$. The map $f(x) = x/2$ from $\alpha$ to $\beta$ and the inclusion $g : \beta \to \alpha$ are injective. Here $F(s) = \alpha \setminus \big([0, 1) \setminus f[s]\big)$, that is $F(s) = \{1\} \cup f[s]$. Start from $\emptyset$: $F(\emptyset) = \{1\}$, $F(\{1\}) = \{1, 1/2\}$, and after $n$ steps the set is $\{1, 1/2, \ldots, 2^{-(n-1)}\}$. The union is $s = \{2^{-n} : n \ge 0\}$, and $F(s) = \{1\} \cup \{2^{-n} : n \ge 1\} = s$. So $h(2^{-n}) = 2^{-(n+1)}$, and $h(x) = x$ for each other $x \in [0, 1]$. This $h$ is a bijection $[0, 1] \to [0, 1)$: it moves the points $1, 1/2, 1/4, \ldots$ one place along the sequence and fixes the rest.
+
+**Counterexample (Schröder-Bernstein fails for orders).** The map $x \mapsto (x + 1)/3$ is an order embedding $[0, 1] \to (0, 1)$, and the inclusion is an order embedding $(0, 1) \to [0, 1]$. There is no order isomorphism $[0, 1] \to (0, 1)$, because $[0, 1]$ has a greatest element and $(0, 1)$ has none. The bijection $h$ of the theorem does not respect the order: the proof glues $f$ and $g^{-1}$ on two pieces, and the gluing breaks the order.
 
 **Counterexample (No cancellation).** In the cardinals, $a + c = b + c$ does not imply $a = b$. Take $a = 1$, $b = 0$ and $c = \#\mathbb{N}$. The map $\mathrm{inl}\,\star \mapsto 0$, $\mathrm{inr}\,n \mapsto n + 1$ is a bijection $\mathrm{Unit} \oplus \mathbb{N} \to \mathbb{N}$. So $1 + \#\mathbb{N} = \#\mathbb{N} = 0 + \#\mathbb{N}$, but $1 \ne 0$. The semiring is not a ring: no cardinal $x$ has $x + 1 = 0$.
 
@@ -136,7 +160,7 @@ The `CommSemiring` instance is `Cardinal.commSemiring` in `Mathlib.SetTheory.Car
 ::: mathlib
 `Function.Embedding.total` · `Mathlib.SetTheory.Cardinal.SchroederBernstein`
 
-`total (α : Type u) (β : Type v) : Nonempty (α ↪ β) ∨ Nonempty (β ↪ α)`, for types of any two universes. The proof is the corollary above. Its partner `Function.Embedding.schroeder_bernstein` takes two injective maps and gives a bijection, and `Function.Embedding.antisymm` gives `Nonempty (α ≃ β)` from two embeddings.
+`total (α : Type u) (β : Type v) : Nonempty (α ↪ β) ∨ Nonempty (β ↪ α)`, for types of any two universes. The proof is the corollary above. Its partner `Function.Embedding.antisymm` gives `Nonempty (α ≃ β)` from two embeddings.
 
 <?decl Function.Embedding.total?>
 :::
@@ -164,7 +188,8 @@ Common errors of a learner:
 4. (B) Show that $\#\mathbb{N} \cdot \#\mathbb{N} = \#\mathbb{N}$ implies $\#(\mathbb{N} \to \mathbb{N}) = 2^{\#\mathbb{N}}$. Hint: $2 \le \#\mathbb{N} \le 2^{\#\mathbb{N}}$, and use the second law of exponents.
 5. (B) Let $(\beta_i)$ be a family of types. Show that $\prod_i \#\beta_i = 0$ if and only if some $\beta_i$ is empty. Point out where the proof uses the axiom of choice.
 6. (B) Show that $\mathrm{lift}$ is not surjective onto $\mathrm{Cardinal}_{\max(u,v)}$ when $v > u$. Hint: the cardinals of universe $u$ form a set of universe $u + 1$, and Cantor's theorem of Section 2 gives a cardinal above all of them.
-7. (C) Deduce the well-ordering of cardinals from the theorem on a minimal injective member: every nonempty set $S$ of cardinals of universe $u$ has a least element. Hint: index a family by the subtype $S$ and take $\beta_c = c.\mathrm{out}$.
+7. (B) Use the Schröder-Bernstein theorem with $f(n) = (n, 0)$ and $g(m, n) = 2^m 3^n$ to show $\#(\mathbb{N} \times \mathbb{N}) = \#\mathbb{N}$. Then show that the set $F(\emptyset)$ of the proof is the set of the natural numbers that are not of the form $2^m 3^n$.
+8. (C) Deduce the well-ordering of cardinals from the theorem on a minimal injective member: every nonempty set $S$ of cardinals of universe $u$ has a least element. Hint: index a family by the subtype $S$ and take $\beta_c = c.\mathrm{out}$.
 
 ### Notes and history
 
