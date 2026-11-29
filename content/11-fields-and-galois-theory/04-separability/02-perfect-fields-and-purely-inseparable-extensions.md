@@ -15,8 +15,8 @@ modules:
   - Mathlib.FieldTheory.IsSepClosed
   - Mathlib.FieldTheory.CardinalEmb
 explains:
-  E3: [PerfectRing, PerfectField, IsPurelyInseparable, separableClosure, Field.finSepDegree, Field.finSepDegree_mul_finInsepDegree]
-  E2: [PerfectRing.bijective_frobenius, PerfectField.separable_of_irreducible, PerfectRing.toPerfectField, PerfectField.toPerfectRing, PerfectField.ofCharZero, PerfectField.ofFinite, Algebra.IsAlgebraic.isSeparable_of_perfectField, Algebra.IsAlgebraic.perfectField, PerfectField.separable_iff_squarefree, isPurelyInseparable_iff_pow_mem, IsPurelyInseparable.inseparable, IsPurelyInseparable.trans, mem_separableClosure_iff, separableClosure.isSeparable, separableClosure.isPurelyInseparable, Field.finInsepDegree, Field.Emb, Field.finSepDegree_eq_finrank_iff, Field.finSepDegree_le_finrank, Field.finSepDegree_mul_finSepDegree_of_isAlgebraic, IntermediateField.finSepDegree_adjoin_simple_eq_natSepDegree, Polynomial.natSepDegree, PerfectClosure, perfectClosure, IsSepClosed]
+  E3: [PerfectRing, PerfectField, IsPurelyInseparable, separableClosure, Field.finSepDegree, Field.finSepDegree_mul_finInsepDegree, PerfectClosure]
+  E2: [PerfectRing.bijective_frobenius, PerfectField.separable_of_irreducible, PerfectRing.toPerfectField, PerfectField.toPerfectRing, PerfectField.ofCharZero, PerfectField.ofFinite, Algebra.IsAlgebraic.isSeparable_of_perfectField, Algebra.IsAlgebraic.perfectField, PerfectField.separable_iff_squarefree, isPurelyInseparable_iff_pow_mem, IsPurelyInseparable.inseparable, IsPurelyInseparable.trans, mem_separableClosure_iff, separableClosure.isSeparable, separableClosure.isPurelyInseparable, Field.finInsepDegree, Field.Emb, Field.finSepDegree_eq_finrank_iff, Field.finSepDegree_le_finrank, Field.finSepDegree_mul_finSepDegree_of_isAlgebraic, IntermediateField.finSepDegree_adjoin_simple_eq_natSepDegree, Polynomial.natSepDegree, perfectClosure, IsSepClosed]
   E1: auto
 families: []
 requires: [V11.C03, V06.C04]
@@ -94,6 +94,23 @@ By the uniqueness of the algebraic closure (Chapter 3) the number does not depen
 <?decl separableClosure?>
 :::
 
+**Definition (Perfect closure).** Let $K$ be a field of characteristic $p > 0$. On the set $\mathbb{N} \times K$, let $\equiv$ be the smallest equivalence relation with $(n, x) \equiv (n + 1, x^p)$ for all $n$ and $x$. The perfect closure $K^{\mathrm{perf}}$ is the set of the classes $[n, x]$. The class $[n, x]$ stands for the element $x^{1/p^n}$, and $\iota \colon K \to K^{\mathrm{perf}}$ is the map $x \mapsto [0, x]$.
+
+An imperfect field has elements with no $p$th root, such as $t$ in $\mathbb{F}_p(t)$. The perfect closure adjoins all the iterated $p$th roots of the elements of $K$, and nothing else. Its first properties are these.
+
+1. Two pairs are equivalent, $(m, x) \equiv (n, y)$, if and only if $x^{p^n} = y^{p^m}$. Let $R$ be the relation $x^{p^n} = y^{p^m}$ between $(m, x)$ and $(n, y)$. It holds for the generating pairs, since $x^{p^{n+1}} = (x^p)^{p^n}$, and it is reflexive and symmetric. It is transitive: from $x^{p^n} = y^{p^m}$ and $y^{p^l} = z^{p^n}$ for a third pair $(l, z)$, raise the first equation to the power $p^l$ and the second to the power $p^m$. This gives $(x^{p^l})^{p^n} = (z^{p^m})^{p^n}$, and the Frobenius map of a field is injective, so $x^{p^l} = z^{p^m}$. So $\equiv$ is contained in $R$. Conversely, if $x^{p^n} = y^{p^m}$, then $(m, x) \equiv (m + n, x^{p^n}) = (m + n, y^{p^m}) \equiv (n, y)$.
+2. The operations $[m, x] + [n, y] = [m + n, x^{p^n} + y^{p^m}]$ and $[m, x] \, [n, y] = [m + n, x^{p^n} y^{p^m}]$ do not depend on the representatives, because the Frobenius map is a ring homomorphism. They make $K^{\mathrm{perf}}$ a field, with $[n, x]^{-1} = [n, x^{-1}]$ for $x \neq 0$. By property 1, $\iota$ is an injective ring homomorphism.
+3. The field $K^{\mathrm{perf}}$ is perfect. By the product rule and property 1, $[n, x]^p = [n, x^p]$, and so $[n + 1, x]^p = [n + 1, x^p] = [n, x]$. So each element is a $p$th power.
+4. The extension $K^{\mathrm{perf}}/K$ is purely inseparable: $[n, x]^{p^n} = [n, x^{p^n}] = [0, x] = \iota(x)$.
+
+::: mathlib
+`PerfectClosure` · `Mathlib.FieldTheory.PerfectClosure`
+
+Mathlib defines `PerfectClosure K p` for a commutative ring `K` with `[CharP K p]` and `[Fact (Nat.Prime p)]`, as the quotient of `ℕ × K` by the relation `PerfectClosure.R`, and `PerfectClosure.mk K p (n, x)` is the class $[n, x]$. A ring can have nilpotent elements, so the equality test `PerfectClosure.mk_eq_iff` allows one more power of the Frobenius map than property 1. The instances `PerfectClosure.instPerfectRing` and `PerfectClosure.instField` give properties 2 and 3, and the map $\iota$ is `PerfectClosure.of`.
+
+<?decl PerfectClosure?>
+:::
+
 ### Theorems and proofs
 
 **Theorem (Perfect fields of characteristic $p$).** Let $K$ have characteristic $p > 0$. Then $K$ is perfect if and only if each element of $K$ is a $p$-th power.
@@ -166,11 +183,35 @@ The equality `finSepDegree F E * finInsepDegree F E = finrank F E`, where `Field
 <?decl Field.finSepDegree_mul_finInsepDegree?>
 :::
 
+**Theorem (Universal property of the perfect closure).** Let $K$ be a field of characteristic $p > 0$, $L$ a perfect field of characteristic $p$ and $\varphi \colon K \to L$ a ring homomorphism. Then there is exactly one ring homomorphism $\psi \colon K^{\mathrm{perf}} \to L$ with $\psi \circ \iota = \varphi$. It sends $[n, x]$ to the unique $p^n$th root of $\varphi(x)$ in $L$.
+
+*Proof.* In $L$ the Frobenius map is bijective, so each element $a$ has exactly one $p^n$th root, written $a^{1/p^n}$.
+
+Uniqueness. By property 4 of the definition, $[n, x]^{p^n} = \iota(x)$. So $\psi([n, x])^{p^n} = \varphi(x)$, and $\psi([n, x])$ is the $p^n$th root of $\varphi(x)$.
+
+Existence. Put $\psi([n, x]) = \varphi(x)^{1/p^n}$. The value does not depend on the representative. For the generating pair $(n + 1, x^p)$, the element $r = \varphi(x)^{1/p^n}$ satisfies $r^{p^{n+1}} = \varphi(x)^p = \varphi(x^p)$, so $\varphi(x^p)^{1/p^{n+1}} = r$. Next let $r = \psi([m, x])$ and $s = \psi([n, y])$. In characteristic $p$,
+$$(r + s)^{p^{m+n}} = r^{p^{m+n}} + s^{p^{m+n}} = \varphi(x)^{p^n} + \varphi(y)^{p^m} = \varphi\bigl(x^{p^n} + y^{p^m}\bigr).$$
+So $r + s$ is the $p^{m+n}$th root of $\varphi(x^{p^n} + y^{p^m})$, that is, $\psi$ of the sum $[m, x] + [n, y]$. The same computation without the sum shows that $\psi$ is multiplicative, and $\psi([0, 1]) = 1$. Last, $\psi(\iota(x)) = \psi([0, x]) = \varphi(x)$. $\square$
+
+So $K^{\mathrm{perf}}$ is the smallest perfect field over $K$: each embedding of $K$ into a perfect field extends to $K^{\mathrm{perf}}$ in exactly one way.
+
+::: mathlib
+`PerfectClosure.lift` · `Mathlib.FieldTheory.PerfectClosure`
+
+The equivalence `(K →+* L) ≃ (PerfectClosure K p →+* L)` for a commutative semiring `L` with `[CharP L p]` and `[PerfectRing L p]`. Its inverse composes with `PerfectClosure.of`. The class `IsPerfectClosure` states this universal property for an arbitrary map `K →+* L`.
+
+<?decl PerfectClosure.lift?>
+:::
+
 ### Examples
 
 **Example (An imperfect field).** The field $\mathbb{F}_p(t)$ is not perfect, since $t$ is not a $p$-th power (Section 1). Its subfield $\mathbb{F}_p(t^p)$ is the image of the Frobenius map. The extension $\mathbb{F}_p(t)/\mathbb{F}_p(t^p)$ is purely inseparable of degree $p$, with separable degree $1$. So the hypothesis "perfect" in the theorem on algebraic extensions is needed.
 
 **Example (Both layers).** Let $p$ be odd, $K = \mathbb{F}_p(t)$ and $L = K(u)$ with $u^{2p} = t$. The polynomial $X^{2p} - t$ is Eisenstein at $t$ (Chapter 2), so $[L:K] = 2p$. It is $g(X^p)$ with $g = X^2 - t$ separable, since $p \neq 2$. So $K_s \supseteq K(u^p) = K(\sqrt t)$, and $L/K(u^p)$ is purely inseparable of degree $p$, since $u$ is a root of $X^p - u^p$. So $[L:K]_s = 2$, $[L:K]_i = p$ and $K_s = K(\sqrt t)$. The two $K$-embeddings send $u$ to $u$ and to $-u$, the two distinct roots of $X^{2p} - t = (X^2 - u^2)^p$.
+
+**Example (The perfect closure of a perfect field).** Let $K$ be perfect, for example $K = \mathbb{F}_p$. Then $\iota$ is bijective. Let $[n, x] \in K^{\mathrm{perf}}$, and let $y \in K$ be the $p^n$th root of $x$ in $K$. By property 1, $(n, x) \equiv (0, y)$, since $x^{p^0} = x = y^{p^n}$. So $[n, x] = \iota(y)$, and $K^{\mathrm{perf}} = K$ up to $\iota$.
+
+**Example (The perfect closure of $\mathbb{F}_p(t)$).** Let $K = \mathbb{F}_p(t)$ and $u_n = [n, t]$. Property 4 gives $u_n^{p^n} = \iota(t)$, so $u_n = t^{1/p^n}$. The rules of property 2 compute with these roots. For example $[1, t] + [0, 1] = [1, t + 1^p] = [1, t + 1]$, that is, $t^{1/p} + 1 = (t + 1)^{1/p}$. The product $[1, t] \, [2, t] = [3, t^{p^2} t^p]$ is $t^{(p^2 + p)/p^3} = t^{1/p + 1/p^2}$. Each element $[n, x]$ lies in the subfield $K(u_n)$. For a polynomial $g = \sum_j c_j t^j$ with $c_j \in \mathbb{F}_p$, the identity $c_j^p = c_j$ gives $g(u_n)^{p^n} = \sum_j c_j t^j = g(t)$. So $x = g(t)/h(t)$ gives $[n, x] = g(u_n)/h(u_n)$. So $K^{\mathrm{perf}} = \bigcup_n K(u_n)$. The polynomial $X^{p^n} - t$ is Eisenstein at $t$, so $[K(u_n) : K] = p^n$, and $K^{\mathrm{perf}}/K$ has infinite degree.
 
 ### The library around it
 
@@ -187,6 +228,7 @@ The module `Mathlib.FieldTheory.CardinalEmb` counts the embeddings of an infinit
 5. (B) Compute $[L:K]_s$ and $[L:K]_i$ for $K = \mathbb{F}_p(t)$ and $L = K(t^{1/p^2})$.
 6. (B) Let $L/K$ be finite and purely inseparable of characteristic $p$. Show that $[L:K]$ is a power of $p$.
 7. (C) Let $K = \mathbb{F}_p(s, t)$. Show that $K/K^p$ has degree $p^2$, and that it is not a simple extension: each element $\gamma$ of $K$ has $\gamma^p \in K^p$, so $[K^p(\gamma) : K^p] \le p$.
+8. (B) Let $K$ have characteristic $p > 0$. Show that $\iota \colon K \to K^{\mathrm{perf}}$ is surjective if and only if $K$ is perfect. Then show that $K^{\mathrm{perf}}$ is isomorphic over $K$ to the relative perfect closure of $K$ in an algebraic closure of $K$, the set of the $\alpha$ with $\alpha^{p^n} \in K$ for some $n$.
 
 ### Notes and history
 
