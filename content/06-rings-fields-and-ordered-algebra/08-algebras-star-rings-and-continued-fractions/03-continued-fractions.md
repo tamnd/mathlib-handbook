@@ -17,7 +17,7 @@ modules:
   - Mathlib.Algebra.ContinuedFractions.Translations
 explains:
   E3: [GenContFract, GenContFract.of, GenContFract.of_convergence]
-  E2: [GenContFract.Pair, GenContFract.convs, GenContFract.nums, GenContFract.dens, SimpContFract, ContFract, GenContFract.IntFractPair.stream, SimpContFract.determinant, GenContFract.nums_recurrence, GenContFract.dens_recurrence, GenContFract.terminates_iff_rat, GenContFract.of_correctness_of_terminates, "GenContFract.abs_sub_convergents_le'", GenContFract.succ_nth_fib_le_of_nth_den]
+  E2: [GenContFract.Pair, GenContFract.convs, GenContFract.nums, GenContFract.dens, SimpContFract, GenContFract.IntFractPair.stream, SimpContFract.determinant, GenContFract.nums_recurrence, GenContFract.dens_recurrence, GenContFract.terminates_iff_rat, GenContFract.of_correctness_of_terminates, "GenContFract.abs_sub_convergents_le'", GenContFract.succ_nth_fib_le_of_nth_den]
   E1: auto
 families: []
 requires: [V06.C05, V06.C07]
@@ -190,7 +190,7 @@ For the golden ratio $\varphi = (1 + \sqrt 5)/2$, the equation $\varphi^2 = \var
 
 ### The library around it
 
-The continued fractions of Mathlib live in the folder `Mathlib.Algebra.ContinuedFractions`. The basic file defines `GenContFract`, `SimpContFract` and `ContFract`, the convergents `convs` and the continuants `conts`, which pair `nums` and `dens`. The `Computation` subfolder defines `GenContFract.of` and proves its correctness, the equivalence with rationality, and the approximation results. The library states these results in a general linearly ordered field `K` with `[FloorRing K]`, not only in `ℝ`. Periodic expansions and quadratic irrationals are not part of this library.
+The continued fractions of Mathlib live in the folder `Mathlib.Algebra.ContinuedFractions`. The basic file defines `GenContFract`, `SimpContFract` and `ContFract` (Section 13 of this chapter treats `ContFract` in full), the convergents `convs` and the continuants `conts`, which pair `nums` and `dens`. The `Computation` subfolder defines `GenContFract.of` and proves its correctness, the equivalence with rationality, and the approximation results. The library states these results in a general linearly ordered field `K` with `[FloorRing K]`, not only in `ℝ`. Periodic expansions and quadratic irrationals are not part of this library.
 
 The file `Mathlib.Algebra.ContinuedFractions.Translations` gives the first values and the bookkeeping of the sequences. The convergent is the quotient of the continuants: `GenContFract.conv_eq_num_div_den` says $\mathrm{convs}\ n = \mathrm{nums}\ n / \mathrm{dens}\ n$. The start values are `GenContFract.zeroth_num_eq_h`, `GenContFract.zeroth_den_eq_one` and `GenContFract.zeroth_conv_eq_h`, and for a first pair $(a, b)$ the lemmas `GenContFract.first_num_eq` and `GenContFract.first_den_eq` give $p_1 = b h + a$ and $q_1 = b$. A fraction terminates at $n$ exactly when its $n$-th pair is missing, and `GenContFract.terminatedAt_iff_s_none`, `GenContFract.terminatedAt_iff_partNum_none` and `GenContFract.terminatedAt_iff_partDen_none` state this with the sequence, the partial numerators and the partial denominators. The file `Mathlib.Algebra.ContinuedFractions.TerminatedStable` proves that nothing changes after termination: `GenContFract.terminated_stable` says that a fraction that terminates at $n$ terminates at each $m \ge n$, and `GenContFract.convs_stable_of_terminated` says that the convergents are then constant, with the same lemma for `nums`, `dens` and `conts`.
 

@@ -6,8 +6,8 @@ modules:
   - Mathlib.Algebra.Star.SelfAdjoint
   - Mathlib.Algebra.Order.Star.Basic
 explains:
-  E3: [StarRing, IsSelfAdjoint, StarOrderedRing]
-  E2: [StarMul, StarMul.star_mul, StarAddMonoid, InvolutiveStar, star_star, star_one, star_mul', star_inv₀, starRingEnd, starRingOfComm, TrivialStar, selfAdjoint, skewAdjoint, IsSelfAdjoint.star_mul_self, IsSelfAdjoint.add, IsSelfAdjoint.commute_iff, IsStarNormal, star_mul_self_nonneg, StarOrderedRing.le_iff]
+  E3: [StarRing, IsSelfAdjoint, StarOrderedRing, IsStarNormal]
+  E2: [StarMul, StarMul.star_mul, StarAddMonoid, InvolutiveStar, star_star, star_one, star_mul', star_inv₀, starRingEnd, starRingOfComm, TrivialStar, selfAdjoint, skewAdjoint, IsSelfAdjoint.star_mul_self, IsSelfAdjoint.add, IsSelfAdjoint.commute_iff, IsSelfAdjoint.isStarNormal, Commute.isStarNormal_add, star_mul_self_nonneg, StarOrderedRing.le_iff]
   E1: auto
 families: []
 requires: [V06.C05, V06.C07]
@@ -130,10 +130,21 @@ In $\mathbb{C}$ this is the decomposition $z = \operatorname{Re} z + i \operator
 <?decl IsSelfAdjoint?>
 :::
 
+**Proposition (Normal elements).** Let $R$ be a star ring and $x, y \in R$.
+
+1. A self-adjoint element is normal. If $R$ is commutative, each element is normal.
+2. If $x$ is normal, then $x^*$, $-x$ and $x^n$ for each $n \in \mathbb{N}$ are normal.
+3. If $x$ and $y$ are normal and $x y^* = y^* x$, then $x + y$ is normal.
+4. Let $2$ be a unit in $R$, and let $x = h + k$ with $h$ self-adjoint and $k$ skew-adjoint. Then $x x^* - x^* x = 2 (k h - h k)$. So $x$ is normal if and only if $h k = k h$.
+
+*Proof.* (1) If $x^* = x$, then $x^* x = x x = x x^*$. In a commutative ring $x^* x = x x^*$ for each $x$. (2) $(x^*)^* x^* = x x^* = x^* x = x^* (x^*)^*$, and $(-x)^* (-x) = x^* x = x x^* = (-x)(-x)^*$. Since $x^*$ commutes with $x$, the power $(x^n)^* = (x^*)^n$ commutes with $x^n$. (3) Apply the star to $x y^* = y^* x$: this gives $y x^* = x^* y$. Now $(x + y)(x + y)^* = x x^* + x y^* + y x^* + y y^*$ and $(x + y)^* (x + y) = x^* x + x^* y + y^* x + y^* y$. The terms agree in pairs, by the normality of $x$ and $y$ and the two relations. (4) Here $x^* = h - k$. So $x x^* = h^2 - h k + k h - k^2$ and $x^* x = h^2 + h k - k h - k^2$. The difference is $2 (k h - h k)$, and it is $0$ if and only if $k h = h k$, since $2$ is a unit. $\square$
+
+For $\mathbb{C}$ with conjugation, part (4) says nothing new, since $\mathbb{C}$ is commutative. In $M_n(\mathbb{C})$ it says that a matrix is normal if and only if its Hermitian part and its skew-Hermitian part commute.
+
 ::: mathlib
 `IsStarNormal` · `Mathlib.Algebra.Star.SelfAdjoint`
 
-`IsStarNormal x` is a `Prop` class with one field, `star_comm_self : Commute (star x) x`. It is a class so that instance search finds normality for self-adjoint elements and for elements built from them. The spectral theory of Volume 16 uses it.
+`IsStarNormal x` is a `Prop` class with one field, `star_comm_self : Commute (star x) x`, and `isStarNormal_iff` unfolds it. It is a class so that instance search finds normality for elements built from normal ones: `IsStarNormal.star`, `IsStarNormal.neg` and `IsStarNormal.pow` are instances. Part (1) is `IsSelfAdjoint.isStarNormal` and `IsStarNormal.all`, and part (3) is `Commute.isStarNormal_add`. The spectral theory of Volume 16 uses the class.
 
 <?decl IsStarNormal?>
 :::
@@ -155,6 +166,10 @@ In $\mathbb{C}$ this is the decomposition $z = \operatorname{Re} z + i \operator
 **Example (A matrix that is not normal).** Let $N = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ over $\mathbb{C}$. Then $N^* = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$, and
 $$N N^* = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}, \qquad N^* N = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix}.$$
 So $N$ is not normal. Both products are self-adjoint, as part 2 of the proposition says. The matrix $U = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ satisfies $U^* = -U$ and $U U^* = U^* U = I$. So $U$ is skew-adjoint and normal. The matrix $H = \begin{pmatrix} 2 & i \\ -i & 3 \end{pmatrix}$ is self-adjoint, since $(H^*)_{12} = \overline{H_{21}} = \overline{-i} = i$.
+
+**Counterexample (A sum of normal matrices that is not normal).** Let $x = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ and $y = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$ over $\mathbb{C}$. Then $x$ is self-adjoint and $y^* = -y$, so both are normal. Their sum is $x + y = \begin{pmatrix} 0 & 2 \\ 0 & 0 \end{pmatrix}$, and $(x + y)(x + y)^*$ has $4$ at the top left, but $(x + y)^* (x + y)$ has $4$ at the bottom right. So $x + y$ is not normal. Part (3) of the proposition does not apply: $x y^*$ is the diagonal matrix with entries $1, -1$, and $y^* x$ is its negative.
+
+**Example (Quaternions are normal).** In $\mathbb{H}$, $q + q^* = 2 a$ for $q = a + b i + c j + d k$. So $q^* = 2 a - q$, and a real number commutes with each quaternion. So $q^* q = 2 a q - q^2 = q q^*$, and each quaternion is normal, although $\mathbb{H}$ is not commutative.
 
 **Counterexample (Entrywise conjugation is not a star on matrices).** On $M_2(\mathbb{C})$ the map $A \mapsto \bar A$, conjugation of each entry with no transpose, is additive and involutive. It is multiplicative: $\overline{A B} = \bar A \bar B$. It is not a star. Take
 $$A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}, \quad B = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}, \quad A B = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}, \quad B A = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}.$$
@@ -183,8 +198,9 @@ Star rings in Mathlib start with the notation class `Star R` of Volume 5 and gro
 5. (B) Show that a matrix in $M_n(\mathbb{C})$ with real entries is self-adjoint if and only if it is symmetric.
 6. (B) Show that $x^* x = 0$ implies $x = 0$ in $M_n(\mathbb{C})$. Show that this fails in $\mathbb{C} \times \mathbb{C}$ with the star $(a, b)^* = (\bar b, \bar a)$. Hint: the trace of $x^* x$ is $\sum |x_{i j}|^2$; for the second part take $x = (1, 0)$.
 7. (B) Show that every unitary element and every skew-adjoint element of a star ring is normal.
-8. (C) In a star-ordered ring, show that $x \le y$ implies $z^* x z \le z^* y z$. Hint: $z^* (s^* s) z = (s z)^* (s z)$.
-9. (C) Show that $\mathbb{R}$ with the trivial star and its usual order is star-ordered, using that every nonnegative real is a square.
+8. (B) Let $x$ be normal and invertible in a star ring. Show that $x^{-1}$ is normal.
+9. (C) In a star-ordered ring, show that $x \le y$ implies $z^* x z \le z^* y z$. Hint: $z^* (s^* s) z = (s z)^* (s z)$.
+10. (C) Show that $\mathbb{R}$ with the trivial star and its usual order is star-ordered, using that every nonnegative real is a square.
 
 ### Notes and history
 

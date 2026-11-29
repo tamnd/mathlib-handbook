@@ -11,7 +11,7 @@ modules:
   - Mathlib.Algebra.Algebra.Shrink
   - Mathlib.Algebra.Algebra.TransferInstance
 explains:
-  E2: [faithfulSMul_iff_algebraMap_injective, algebra_compatible_smul, Module.End.instAlgebra, AlgEquiv.ofBijective, MulSemiringAction.toAlgAut, AlgEquiv.autCongr, RingEquiv.toIntAlgEquiv, Rat.algebra_rat_subsingleton, RingHom.equivRatAlgHom, ZMod.algebra]
+  E2: [faithfulSMul_iff_algebraMap_injective, algebra_compatible_smul, AlgEquiv.ofBijective, MulSemiringAction.toAlgAut, AlgEquiv.autCongr, RingEquiv.toIntAlgEquiv, Rat.algebra_rat_subsingleton, RingHom.equivRatAlgHom, ZMod.algebra]
   E1: auto
 families: []
 requires: [V06.C01, V06.C03, V06.C04]
@@ -45,7 +45,7 @@ The coercion of `algebraMap` respects the operations. The lemmas `algebraMap.coe
 
 Let $M$ be an $A$-module that is also an $R$-module, with the tower condition `IsScalarTower R A M`. The theorem `algebra_compatible_smul` says $r \cdot m = \operatorname{algebraMap}(r) \cdot m$. Proof: $\operatorname{algebraMap}(r) \cdot m = (r \cdot 1) \cdot m = r \cdot (1 \cdot m) = r \cdot m$, by the tower condition. The lemma `smul_algebra_smul_comm` deduces that the two actions commute, $a \cdot (r \cdot m) = r \cdot (a \cdot m)$, and the instances `IsScalarTower.to_smulCommClass` and `Algebra.to_smulCommClass` register this fact.
 
-The endomorphisms of a module form an algebra. The instance `Module.End.instAlgebra` makes `Module.End S M` an $R$-algebra when the actions of $R$ and $S$ on $M$ commute. The structure map sends $a$ to the scalar map $a \cdot \mathrm{id}$, by `Module.algebraMap_end_eq_smul_id`. Over a semifield, `Module.ker_algebraMap_end` says that this scalar map has kernel $0$ when $a \neq 0$. The lemmas `LinearMap.map_algebraMap_mul` and `LinearMap.map_mul_algebraMap` say that an $R$-linear map between algebras commutes with multiplication by scalars.
+The endomorphisms of a module form an algebra. The instance `Module.End.instAlgebra` makes `Module.End S M` an $R$-algebra when the actions of $R$ and $S$ on $M$ commute. The structure map sends $a$ to the scalar map $a \cdot \mathrm{id}$. Section 1 of this chapter proves it in full. Over a semifield, `Module.ker_algebraMap_end` says that this scalar map has kernel $0$ when $a \neq 0$. The lemmas `LinearMap.map_algebraMap_mul` and `LinearMap.map_mul_algebraMap` say that an $R$-linear map between algebras commutes with multiplication by scalars.
 
 Some instances build algebras from smaller pieces. `Algebra.ofSubsemiring` makes $A$ an algebra over each subsemiring $S$ of $R$. `ULift.algebra` and `PUnit.algebra` cover the universe lift and the one-element ring. `Algebra.semiringToRing` and `RingHom.commSemiringToCommRing` give the negation on a semiring that is an algebra over a ring, which is useful when the instance of a ring is not found. The submonoid `Algebra.algebraMapSubmonoid S M` is the image of a submonoid $M$ of $R$ in $S$; localization uses it. The identity `Algebra.mul_sub_algebraMap_commutes` says that $x$ commutes with $x - r$, and `Algebra.mul_sub_algebraMap_pow_commutes` extends it to $(x - r)^n$.
 

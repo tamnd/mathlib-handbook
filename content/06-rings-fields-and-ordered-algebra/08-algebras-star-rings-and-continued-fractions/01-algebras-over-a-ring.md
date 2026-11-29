@@ -6,9 +6,10 @@ modules:
   - Mathlib.Algebra.Algebra.Hom
   - Mathlib.Algebra.Algebra.Subalgebra.Basic
   - Mathlib.Algebra.Algebra.Subalgebra.Lattice
+  - Mathlib.Algebra.Algebra.Basic
 explains:
-  E3: [Algebra, AlgHom, Subalgebra]
-  E2: [Algebra.algebraMap, Algebra.smul_def, Algebra.commutes, Algebra.algebraMap_eq_smul_one, Algebra.ofModule, RingHom.toAlgebra, Algebra.id, Ring.toIntAlgebra, algebraMap_int_eq, DivisionRing.toRatAlgebra, AlgHom.commutes, AlgHom.toRingHom, AlgEquiv, Subalgebra.algebraMap_mem, Algebra.adjoin, Algebra.adjoin_le, Algebra.subset_adjoin]
+  E3: [Algebra, AlgHom, Subalgebra, Module.End.instAlgebra]
+  E2: [Algebra.algebraMap, Algebra.smul_def, Algebra.commutes, Algebra.algebraMap_eq_smul_one, Algebra.ofModule, RingHom.toAlgebra, Algebra.id, Ring.toIntAlgebra, algebraMap_int_eq, DivisionRing.toRatAlgebra, AlgHom.commutes, AlgHom.toRingHom, AlgEquiv, Subalgebra.algebraMap_mem, Algebra.adjoin, Algebra.adjoin_le, Algebra.subset_adjoin, Module.algebraMap_end_eq_smul_id]
   E1: auto
 families: []
 requires: [V06.C05, V06.C07]
@@ -106,6 +107,22 @@ The instance `Algebra ℤ R` for each ring `R`. The instance `int_algebra_subsin
 <?decl Ring.toIntAlgebra?>
 :::
 
+**Theorem (Endomorphism algebras).** Let $R$ be a commutative ring, $S$ a ring, and $M$ an $S$-module that is also an $R$-module. Suppose that $s \cdot (a \cdot m) = a \cdot (s \cdot m)$ and $a \cdot m = (a \cdot 1_S) \cdot m$ for all $a \in R$, $s \in S$ and $m \in M$, where $R$ acts on $S$. Then the ring $\operatorname{End}_S(M)$ of $S$-linear maps $M \to M$ is an $R$-algebra with structure map $\varphi(a) = a \cdot \mathrm{id}_M$.
+
+*Proof.* The map $\varphi(a) : m \mapsto a \cdot m$ is additive by the module axioms, and it is $S$-linear by the first hypothesis: $\varphi(a)(s \cdot m) = s \cdot \varphi(a)(m)$. So $\varphi(a) \in \operatorname{End}_S(M)$. The module axioms $(a + b) \cdot m = a \cdot m + b \cdot m$, $(a b) \cdot m = a \cdot (b \cdot m)$ and $1 \cdot m = m$ say that $\varphi(a + b) = \varphi(a) + \varphi(b)$, $\varphi(a b) = \varphi(a) \circ \varphi(b)$ and $\varphi(1) = \mathrm{id}_M$. So $\varphi$ is a ring homomorphism. It is central: for $f \in \operatorname{End}_S(M)$, the second hypothesis and the $S$-linearity of $f$ give
+$$f(a \cdot m) = f\big((a \cdot 1_S) \cdot m\big) = (a \cdot 1_S) \cdot f(m) = a \cdot f(m).$$
+So $f \circ \varphi(a) = \varphi(a) \circ f$. $\square$
+
+The main case is an $R$-algebra $S$ with an $S$-module $M$, on which $R$ acts through the structure map of $S$. The two hypotheses then hold because the structure map of $S$ is central. For $S = R$ the theorem says that $\operatorname{End}_R(M)$ is an $R$-algebra for each $R$-module $M$.
+
+::: mathlib
+`Module.End.instAlgebra` · `Mathlib.Algebra.Algebra.Basic`
+
+The instance `Algebra R (Module.End S M)` for `[CommSemiring R] [Semiring S]`, with the hypotheses `SMulCommClass S R M` and `IsScalarTower R S M` of the theorem. The structure map is given by `Module.algebraMap_end_eq_smul_id : algebraMap R (Module.End S M) a = a • LinearMap.id`, and `Module.algebraMap_end_apply` evaluates it at a point.
+
+<?decl Module.End.instAlgebra?>
+:::
+
 **Theorem (Universal property of $R[X]$).** Let $A$ be an $R$-algebra and $a \in A$. There is exactly one $R$-algebra homomorphism $\operatorname{ev}_a : R[X] \to A$ with $\operatorname{ev}_a(X) = a$. It is
 $$\operatorname{ev}_a\Big(\sum_i c_i X^i\Big) = \sum_i \varphi(c_i) a^i.$$
 
@@ -150,6 +167,10 @@ A computation gives $J^2 = -I$. So $J^3 = -J$ and $J^4 = I$, and each $p(J)$ has
 $$(a I + b J)(c I + d J) = (a c - b d) I + (a d + b c) J.$$
 This is the rule for $(a + b i)(c + d i)$. So $a + b i \mapsto a I + b J$ is an isomorphism of $\mathbb{Q}$-algebras $\mathbb{Q}(i) \to \mathbb{Q}[J]$. The kernel of $\operatorname{ev}_J : \mathbb{Q}[X] \to M_2(\mathbb{Q})$ is the ideal $(X^2 + 1)$. For instance $\operatorname{ev}_J(X^3 + 2X^2 + X) = -J - 2 I + J = -2 I$.
 
+**Example (Endomorphisms of $R^n$ and of $\mathbb{Z}/n$).** For $M = R^n$, the choice of the standard basis identifies $\operatorname{End}_R(R^n)$ with $M_n(R)$, and $\varphi(a)$ becomes the scalar matrix $a I$. So the two algebra structures on $M_n(R)$ agree. For $M = \mathbb{Z}/n$ over $R = S = \mathbb{Z}$, an additive map $f$ is determined by $f(1)$, since $f(k) = k f(1)$. So $f \mapsto f(1)$ is a ring isomorphism $\operatorname{End}_{\mathbb{Z}}(\mathbb{Z}/n) \to \mathbb{Z}/n$, and $\varphi$ becomes the reduction $\mathbb{Z} \to \mathbb{Z}/n$.
+
+**Counterexample (The actions must commute).** Let $S = M = \mathbb{H}$, with $S$ acting by left multiplication, and let $R = \mathbb{C} \subseteq \mathbb{H}$ act by left multiplication too. Then $\varphi(i) : m \mapsto i m$ is not $\mathbb{H}$-linear: $\varphi(i)(j \cdot 1) = i j = k$, but $j \cdot \varphi(i)(1) = j i = -k$. The first hypothesis of the theorem fails, and $\varphi$ does not map into $\operatorname{End}_{\mathbb{H}}(\mathbb{H})$.
+
 **Counterexample (The quaternions are not a $\mathbb{C}$-algebra).** The map $\mathbb{C} \to \mathbb{H}$, $a + b i \mapsto a + b i$, is an injective ring homomorphism. Its image is not central: $i j = k$ and $j i = -k$. So it does not make $\mathbb{H}$ a $\mathbb{C}$-algebra in the sense of this section. Left multiplication still makes $\mathbb{H}$ a $\mathbb{C}$-vector space of dimension $2$, but the condition $x (r \cdot y) = r \cdot (x y)$ fails for $x = j$, $r = i$, $y = 1$: the left side is $j i = -k$ and the right side is $i j = k$. The same failure breaks evaluation. In $\mathbb{C}[X]$ the polynomials $i X$ and $X i$ are equal, but substituting $j$ for $X$ gives $i j = k$ and $j i = -k$.
 
 ::: mathlib
@@ -185,6 +206,7 @@ A second design choice is that `Algebra R A` takes a commutative `R` but a gener
 7. (B) Let $A = \mathbb{R}[X]/(X^2 - 1)$. Show that $A \cong \mathbb{R} \times \mathbb{R}$ as $\mathbb{R}$-algebras. Hint: send $X$ to $(1, -1)$.
 8. (C) Show that the $\mathbb{R}$-subalgebra of $\mathbb{H}$ generated by $i$ and $j$ is all of $\mathbb{H}$, and that the subalgebra generated by $i$ alone is isomorphic to $\mathbb{C}$. Show that $\mathbb{H}$ is not generated by one element.
 9. (C) Show that the $\mathbb{R}$-algebra homomorphisms $\mathbb{R}[X, Y] \to M_2(\mathbb{R})$ correspond to pairs of commuting matrices. Hint: imitate the proof of the universal property.
+10. (B) Let $K$ be a field and $V \neq 0$ a $K$-vector space. Show that the structure map $K \to \operatorname{End}_K(V)$ is injective.
 
 ### Notes and history
 
