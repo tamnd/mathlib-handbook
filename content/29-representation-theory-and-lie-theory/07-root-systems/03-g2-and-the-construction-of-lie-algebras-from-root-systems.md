@@ -15,8 +15,14 @@ modules:
   - Mathlib.Algebra.Lie.Basis.Prod
 explains:
   E3: [RootPairing.EmbeddedG2, RootPairing.IsG2, RootPairing.EmbeddedG2.long_eq_three_mul_short, RootPairing.EmbeddedG2.span_eq_top, RootPairing.EmbeddedG2.card_index_eq_twelve, Matrix.ToLieAlgebra, RootPairing.GeckConstruction.lieAlgebra, RootPairing.GeckConstruction.lie_h_e, RootPairing.GeckConstruction.lie_e_f_same, RootPairing.GeckConstruction.lie_e_f_ne, RootPairing.GeckConstruction.trace_h_eq_zero, RootPairing.GeckConstruction.instHasTrivialRadical, LieAlgebra.Basis, RootPairing.GeckConstruction.equivLieAlgebra]
-  E2: [RootPairing.IsNotG2, RootPairing.not_isG2_iff_isNotG2, RootPairing.EmbeddedG2.isOrthogonal_short_and_long, RootPairing.IsG2.pairingIn_mem_zero_one_three, RootPairing.chainBotCoeff_if_one_zero, RootPairing.chainBotCoeff_mul_chainTopCoeff, LieAlgebra.g₂, RootPairing.GeckConstruction.isSl2Triple, RootPairing.GeckConstruction.trace_toEnd_eq_zero, RootPairing.GeckConstruction.instIsIrreducible, RootPairing.GeckConstruction.basis, RootPairing.GeckConstruction.equivRootSystem, LieAlgebra.Basis.isCartanSubalgebra, LieAlgebra.Basis.iSup_cartan_borelLower_borelUpper_eq_top, LieAlgebra.exists_basis_of_base, LieAlgebra.equivOfRootSystemEquiv, LieAlgebra.Basis.equivOfReindex]
+  E2: [RootPairing.IsNotG2, RootPairing.not_isG2_iff_isNotG2, RootPairing.EmbeddedG2.isOrthogonal_short_and_long, RootPairing.IsG2.pairingIn_mem_zero_one_three, RootPairing.chainBotCoeff_if_one_zero, RootPairing.chainBotCoeff_mul_chainTopCoeff, LieAlgebra.g₂, RootPairing.GeckConstruction.isSl2Triple, RootPairing.GeckConstruction.trace_toEnd_eq_zero, RootPairing.GeckConstruction.lie_h_f, RootPairing.GeckConstruction.instIsIrreducible, RootPairing.GeckConstruction.basis, RootPairing.GeckConstruction.equivRootSystem, LieAlgebra.Basis.isCartanSubalgebra, LieAlgebra.Basis.iSup_cartan_borelLower_borelUpper_eq_top, LieAlgebra.exists_basis_of_base, LieAlgebra.equivOfRootSystemEquiv, LieAlgebra.Basis.equivOfReindex]
   E1: auto
+lower:
+  RootPairing.IsNotG2: "the negation class of RootPairing.IsG2, by RootPairing.not_isG2_iff_isNotG2"
+  RootPairing.GeckConstruction.isSl2Triple: "packages RootPairing.GeckConstruction.lie_e_f_same and the weight relations as an sl2 triple"
+  RootPairing.GeckConstruction.instIsIrreducible: "a step of the proof of RootPairing.GeckConstruction.instHasTrivialRadical"
+  RootPairing.GeckConstruction.trace_toEnd_eq_zero: "a step of the proof of RootPairing.GeckConstruction.instHasTrivialRadical"
+  RootPairing.GeckConstruction.lie_h_f: "the twin of RootPairing.GeckConstruction.lie_h_e for the generators f"
 families: []
 requires: [V29.C04, V29.C05, V29.C06]
 reads_with: []

@@ -11,8 +11,20 @@ modules:
   - Mathlib.Algebra.Lie.NonUnitalNonAssocAlgebra
 explains:
   E3: [LieRing, LieAlgebra, LieRingModule, LieModule, lie_skew, lie_jacobi, LieRing.ofAssociativeRing, LieModule.toEnd, LieAlgebra.ad, LieAlgebra.SpecialLinear.sl, LieAlgebra.matrix_trace_commutator_zero, LieAlgebra.SpecialLinear.sl_non_abelian, LieAlgebra.Orthogonal.mem_so, LieAlgebra.Symplectic.sp, skewAdjointMatricesLieSubalgebra, LinearMap.BilinForm.isSkewAdjoint_bracket, IsLieAbelian]
-  E2: [LieHom, LieEquiv, LieModuleHom, LieModuleEquiv, lie_self, leibniz_lie, lie_lie, LieRing.of_associative_ring_bracket, LieAlgebra.ofAssociativeAlgebra, AlgHom.toLieHom, LieModule.IsFaithful, LieAlgebra.ad_apply, LieRingModule.toEnd, lieEquivMatrix', Matrix.lieConj, Matrix.reindexLieEquiv, LieAlgebra.Orthogonal.so, LieAlgebra.Orthogonal.so', LieAlgebra.Orthogonal.typeB, LieAlgebra.Orthogonal.typeD, LieAlgebra.Orthogonal.soIndefiniteEquiv, LieAlgebra.SpecialLinear.single, LieAlgebra.SpecialLinear.singleSubSingle, skewAdjointLieSubalgebra, Matrix.lie_transpose, LieModule.IsTrivial, LieAlgebra.center, LieModule.ker, LieModule.maxTrivSubmodule, TrivialLieModule, CommutatorRing, LieHom.toNonUnitalAlgHom, LieRing.toNonUnitalNonAssocRing]
+  E2: [LieHom, LieEquiv, LieModuleHom, LieModuleEquiv, lie_self, leibniz_lie, lie_lie, LieRing.of_associative_ring_bracket, LieAlgebra.ofAssociativeAlgebra, AlgHom.toLieHom, LieModule.IsFaithful, LieAlgebra.ad_apply, LieRingModule.toEnd, LieAlgebra.Orthogonal.so, LieAlgebra.SpecialLinear.single, LieAlgebra.SpecialLinear.singleSubSingle, skewAdjointLieSubalgebra, Matrix.lie_transpose, LieModule.IsTrivial, LieAlgebra.center, LieModule.ker, LieModule.maxTrivSubmodule, TrivialLieModule, LieRing.toNonUnitalNonAssocRing]
   E1: auto
+lower:
+  skewAdjointLieSubalgebra: "the form of skewAdjointMatricesLieSubalgebra for the endomorphisms of a module with a bilinear form"
+  LieHom: "the bundled morphisms of Lie algebras, a LinearMap with the extra field LieHom.map_lie' for the bracket"
+  LieEquiv: "the invertible form of LieHom, built on the same pattern as LinearEquiv"
+  LieModuleHom: "the bundled morphisms of Lie modules, a LinearMap with the extra field LieModuleHom.map_lie for the action"
+  LieModuleEquiv: "the invertible form of LieModuleHom, built on the same pattern as LinearEquiv"
+  LieAlgebra.ofAssociativeAlgebra: "the scalar part of LieRing.ofAssociativeRing, proved in the theorem on the commutator bracket"
+  LieModule.IsTrivial: "the class behind IsLieAbelian, which is LieModule.IsTrivial L L"
+  LieAlgebra.center: "the kernel of LieAlgebra.ad, the case M = L of LieModule.maxTrivSubmodule"
+  LieModule.ker: "the kernel of the representation LieModule.toEnd, which is zero exactly under LieModule.IsFaithful"
+  LieModule.maxTrivSubmodule: "the invariants of a module, the largest submodule on which LieModule.IsTrivial holds"
+  LieAlgebra.Orthogonal.so: "the case J = 1 of skewAdjointMatricesLieSubalgebra, described by LieAlgebra.Orthogonal.mem_so"
 families: []
 requires: [V06.C08, V07.C01, V07.C03, V08.C05]
 reads_with: []
@@ -51,7 +63,7 @@ A Lie module is the same as a representation $\rho \colon L \to \operatorname{En
 
 **Definition (Adjoint representation).** The adjoint representation of a Lie algebra $L$ is the Lie module $L$ over itself, with $\operatorname{ad} x(y) = [x, y]$.
 
-**Definition (Abelian, trivial, center).** A Lie algebra is abelian if $[x, y] = 0$ for all $x, y$. A Lie module $M$ is trivial if $[x, m] = 0$ for all $x \in L$ and $m \in M$. The center of $L$ is $Z(L) = \{z \in L : [x, z] = 0 \text{ for all } x\}$. The kernel of a Lie module $M$ is the ideal of the $x$ with $[x, m] = 0$ for all $m$, and $M$ is faithful if the kernel is $0$.
+**Definition (Abelian, trivial, center).** A Lie algebra is abelian if $[x, y] = 0$ for all $x, y$. A Lie module $M$ is trivial if $[x, m] = 0$ for all $x \in L$ and $m \in M$. The center of $L$ is $Z(L) = \{z \in L : [x, z] = 0 \text{ for all } x\}$. The kernel of a Lie module $M$ is the ideal of the $x$ with $[x, m] = 0$ for all $m$, and $M$ is faithful if the kernel is $0$. The invariants of $M$ are $M^L = \{m \in M : [x, m] = 0 \text{ for all } x\}$, the largest trivial submodule; for $M = L$ they form the center.
 
 **Definition (Classical Lie algebras).** Let $n \geq 1$. The special linear Lie algebra is $\mathfrak{sl}_n(R) = \{A \in M_n(R) : \operatorname{tr} A = 0\}$. For a matrix $J \in M_n(R)$, the Lie algebra of $J$-skew-adjoint matrices is $\{A : A^{T} J + J A = 0\}$. The orthogonal Lie algebra $\mathfrak{so}_n(R)$ is the case $J = I$, that is $A^{T} = -A$. The symplectic Lie algebra $\mathfrak{sp}_{2l}(R)$ is the case $$J = \begin{pmatrix} 0 & -I_l \\ I_l & 0 \end{pmatrix}.$$
 
@@ -120,7 +132,7 @@ A Lie module needs two classes. `LieRingModule L M` gives the bracket `⁅x, m�
 ::: mathlib
 `LieRing.ofAssociativeRing` · `Mathlib.Algebra.Lie.OfAssociative`
 
-The bracket `⁅a, b⁆ = a * b - b * a` on any ring is a global instance in `Mathlib.Algebra.Ring.Commute`, with `Ring.lie_def`. The Lie ring structure on a ring is the definition `LieRing.ofAssociativeRing`, not a global instance, and the files of the library switch it on with `attribute [local instance 100] LieRing.ofAssociativeRing`. Its bracket lemma is `LieRing.of_associative_ring_bracket`. On top of it, the instance `LieAlgebra.ofAssociativeAlgebra` gives the Lie algebra over `R`, and `AlgHom.toLieHom` turns an algebra morphism into a Lie morphism. `lieEquivMatrix'` identifies `Module.End R (n → R)` with `Matrix n n R`, and `Matrix.lieConj` and `Matrix.reindexLieEquiv` conjugate and reindex.
+The bracket `⁅a, b⁆ = a * b - b * a` on any ring is a global instance in `Mathlib.Algebra.Ring.Commute`, with `Ring.lie_def`. The Lie ring structure on a ring is the definition `LieRing.ofAssociativeRing`, not a global instance, and the files of the library switch it on with `attribute [local instance 100] LieRing.ofAssociativeRing`. Its bracket lemma is `LieRing.of_associative_ring_bracket`. On top of it, the instance `LieAlgebra.ofAssociativeAlgebra` gives the Lie algebra over `R`, and `AlgHom.toLieHom` turns an algebra morphism into a Lie morphism. Section 4 treats the matrix equivalences `lieEquivMatrix'`, `Matrix.lieConj` and `Matrix.reindexLieEquiv`.
 
 <?decl LieRing.ofAssociativeRing?>
 :::
@@ -128,7 +140,7 @@ The bracket `⁅a, b⁆ = a * b - b * a` on any ring is a global instance in `Ma
 ::: mathlib
 `LieAlgebra.SpecialLinear.sl` · `Mathlib.Algebra.Lie.Classical`
 
-`sl n R : LieSubalgebra R (Matrix n n R)` is the kernel of the trace, made a subalgebra with `matrix_trace_commutator_zero n R X Y : trace ⁅X, Y⁆ = 0`. The basis elements are `single i j h r`, the matrix $r E_{ij}$ for `h : i ≠ j`, and `singleSubSingle i j r`, the matrix $r(E_{ii} - E_{jj})$. `sl_non_abelian` states `¬IsLieAbelian (sl n R)` when `1 < Fintype.card n` and `R` is nontrivial, with the proof of the text. `Symplectic.sp l R` lives in `Matrix (l ⊕ l) (l ⊕ l) R` and uses `Matrix.J l R = fromBlocks 0 (-1) 1 0`, `Orthogonal.so n R` has `mem_so : A ∈ so n R ↔ Aᵀ = -A`, and `so'`, `typeB`, `typeD` use other forms, for which the diagonal matrices form a Cartan subalgebra; `soIndefiniteEquiv` compares two of them when $-1$ is a square.
+`sl n R : LieSubalgebra R (Matrix n n R)` is the kernel of the trace, made a subalgebra with `matrix_trace_commutator_zero n R X Y : trace ⁅X, Y⁆ = 0`. The basis elements are `single i j h r`, the matrix $r E_{ij}$ for `h : i ≠ j`, and `singleSubSingle i j r`, the matrix $r(E_{ii} - E_{jj})$. `sl_non_abelian` states `¬IsLieAbelian (sl n R)` when `1 < Fintype.card n` and `R` is nontrivial, with the proof of the text. `Symplectic.sp l R` lives in `Matrix (l ⊕ l) (l ⊕ l) R` and uses `Matrix.J l R = fromBlocks 0 (-1) 1 0`, `Orthogonal.so n R` has `mem_so : A ∈ so n R ↔ Aᵀ = -A`. Section 4 treats the other orthogonal forms `so'`, `typeB` and `typeD`, and the equivalences between them.
 
 <?decl LieAlgebra.SpecialLinear.sl?>
 :::
@@ -144,7 +156,7 @@ The bracket `⁅a, b⁆ = a * b - b * a` on any ring is a global instance in `Ma
 ::: mathlib
 `IsLieAbelian` · `Mathlib.Algebra.Lie.Abelian`
 
-`IsLieAbelian L` is an abbreviation for `LieModule.IsTrivial L L`, and `LieModule.IsTrivial L M` has the single field `trivial : ∀ x m, ⁅x, m⁆ = 0`. The center `LieAlgebra.center R L` is a Lie ideal, `LieModule.ker R L M` is the kernel of the representation, and `LieModule.maxTrivSubmodule R L M` is the largest trivial submodule, the invariants $M^L$. `TrivialLieModule R L M` is a type synonym of `M` with the zero action. In `Mathlib.Algebra.Lie.NonUnitalNonAssocAlgebra`, the type synonym `CommutatorRing L` turns the bracket into a multiplication, with `LieRing.toNonUnitalNonAssocRing`, and `LieHom.toNonUnitalAlgHom` sends Lie morphisms to morphisms of non-unital non-associative algebras.
+`IsLieAbelian L` is an abbreviation for `LieModule.IsTrivial L L`, and `LieModule.IsTrivial L M` has the single field `trivial : ∀ x m, ⁅x, m⁆ = 0`. The center `LieAlgebra.center R L` is a Lie ideal, `LieModule.ker R L M` is the kernel of the representation, and `LieModule.maxTrivSubmodule R L M` is the largest trivial submodule, the invariants $M^L$. `TrivialLieModule R L M` is a type synonym of `M` with the zero action. `LieRing.toNonUnitalNonAssocRing` reads the bracket as a multiplication, and Section 4 treats `CommutatorRing L` and `LieHom.toNonUnitalAlgHom`.
 
 <?decl IsLieAbelian?>
 :::

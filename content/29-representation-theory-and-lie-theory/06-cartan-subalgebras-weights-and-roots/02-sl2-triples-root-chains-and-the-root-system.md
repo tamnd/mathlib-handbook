@@ -9,8 +9,11 @@ modules:
   - Mathlib.Algebra.Lie.Weights.IsSimple
 explains:
   E3: [IsSl2Triple, IsSl2Triple.HasPrimitiveVectorWith, IsSl2Triple.HasPrimitiveVectorWith.exists_nat, LieModule.exists_forall_mem_corootSpace_smul_add_eq_zero, LieModule.chainTopCoeff, LieAlgebra.killingForm_apply_eq_zero_of_mem_rootSpace_of_add_ne_zero, LieAlgebra.IsKilling.lie_eq_killingForm_smul_of_mem_rootSpace_of_mem_rootSpace_neg, LieAlgebra.IsKilling.coroot, LieAlgebra.IsKilling.exists_isSl2Triple_of_weight_isNonZero, LieAlgebra.IsKilling.finrank_rootSpace_eq_one, LieAlgebra.IsKilling.apply_coroot_eq_cast, LieAlgebra.IsKilling.rootSpace_zsmul_add_ne_bot_iff, LieAlgebra.IsKilling.rootSystem, LieAlgebra.IsKilling.isSimple_iff_isIrreducible]
-  E2: [IsSl2Triple.lie_e_f, IsSl2Triple.lie_h_f_nsmul, IsSl2Triple.symm, IsSl2Triple.HasPrimitiveVectorWith.lie_h_pow_toEnd_f, IsSl2Triple.HasPrimitiveVectorWith.lie_e_pow_succ_toEnd_f, LieModule.chainBotCoeff, LieModule.genWeightSpaceChain, LieModule.trace_toEnd_genWeightSpaceChain_eq_zero, LieAlgebra.IsKilling.instIsLieAbelianOfIsCartanSubalgebra, LieAlgebra.IsKilling.isSemisimple_ad_of_mem_isCartanSubalgebra, LieAlgebra.IsKilling.traceForm_cartan_nondegenerate, LieAlgebra.IsKilling.cartanEquivDual, LieAlgebra.IsKilling.root_apply_coroot, IsSl2Triple.h_eq_coroot, LieAlgebra.IsKilling.span_weight_eq_top, LieSubalgebra.root, LieAlgebra.IsKilling.rootSpace_two_smul, LieAlgebra.IsKilling.rootSystem_pairing_apply, LieAlgebra.IsKilling.lieIdealOrderIso, LieAlgebra.instIsIrreducibleRootSystem_of_isSimple, LieIdeal.rootSet]
+  E2: [IsSl2Triple.lie_e_f, IsSl2Triple.lie_h_f_nsmul, IsSl2Triple.symm, IsSl2Triple.HasPrimitiveVectorWith.lie_h_pow_toEnd_f, IsSl2Triple.HasPrimitiveVectorWith.lie_e_pow_succ_toEnd_f, LieModule.chainBotCoeff, LieModule.genWeightSpaceChain, LieModule.trace_toEnd_genWeightSpaceChain_eq_zero, LieAlgebra.IsKilling.traceForm_cartan_nondegenerate, LieAlgebra.IsKilling.cartanEquivDual, LieAlgebra.IsKilling.root_apply_coroot, IsSl2Triple.h_eq_coroot, LieAlgebra.IsKilling.span_weight_eq_top, LieSubalgebra.root, LieAlgebra.IsKilling.rootSpace_two_smul, LieAlgebra.IsKilling.rootSystem_pairing_apply, LieAlgebra.instIsIrreducibleRootSystem_of_isSimple, LieIdeal.rootSet]
   E1: auto
+lower:
+  LieAlgebra.IsKilling.span_weight_eq_top: "Step 2 of the proof of the theorem on the root system, which shows that the roots span the dual of H"
+  LieIdeal.rootSet: "the root set of the Definition, used in Step 3 of the proof on simple algebras"
 families: []
 requires: [V07.C06, V08.C05, V29.C04, V29.C05]
 reads_with: []
@@ -39,6 +42,8 @@ So the roots form a reduced crystallographic root system in $H^*$, in the sense 
 
 **Definition (Coroot).** Since $\kappa$ restricted to $H$ is nondegenerate (proved below), each $\alpha \in H^*$ has a unique $t_\alpha \in H$ with $\kappa(t_\alpha, h) = \alpha(h)$ for all $h$. For a nonzero root $\alpha$, the *coroot* is $h_\alpha = 2 t_\alpha / \alpha(t_\alpha)$, so $\alpha(h_\alpha) = 2$.
 
+**Definition (Root set of an ideal).** For an ideal $I$ of $L$, the *root set* of $I$ is the set of nonzero roots $\alpha$ with $L_\alpha \subseteq I$. The *root span* of $I$ is the subspace of $H^*$ that the root set spans.
+
 ### Theorems and proofs
 
 **Lemma (The f-string).** Let $m$ be primitive of weight $\mu$ and $\psi_n = f^n m$. Then $[h, \psi_n] = (\mu - 2n)\psi_n$ and $[e, \psi_{n+1}] = (n+1)(\mu - n)\psi_n$.
@@ -59,7 +64,7 @@ From now on $L$ is a Killing algebra over $K$ and $H$ a splitting Cartan subalge
 
 *Proof.* Step 1: by Section 1, $\operatorname{ad} x \operatorname{ad} y$ maps $L_\gamma$ into $L_{\gamma + \alpha + \beta}$. The weights are finite in number and $\alpha + \beta \neq 0$, so a power of this map sends every $L_\gamma$ to $0$. A nilpotent map has trace $0$. Step 2: $L = H \oplus \bigoplus_{\alpha \neq 0} L_\alpha$ and $H = L_0$. By Step 1 with $\beta = 0$, $\kappa(H, L_\alpha) = 0$ for $\alpha \neq 0$. An $h \in H$ orthogonal to $H$ is then orthogonal to $L$, and $h = 0$ since $\kappa$ is nondegenerate. $\square$
 
-Mathlib also proves that $H$ is abelian and that each $\operatorname{ad} h$ with $h \in H$ is semisimple, so $[h, x] = \alpha(h) x$ for $x \in L_\alpha$. The text uses these facts without proof.
+Section 4 proves that $H$ is abelian and that each $\operatorname{ad} h$ with $h \in H$ is semisimple, so $[h, x] = \alpha(h) x$ for $x \in L_\alpha$. The proofs below use these facts.
 
 **Proposition (Bracket of opposite root spaces).** For $e \in L_\alpha$ and $f \in L_{-\alpha}$, $[e, f] = \kappa(e, f)\, t_\alpha$.
 
@@ -118,7 +123,7 @@ This is the trace theorem on a chain. `genWeightSpaceChain M α χ p q` is the s
 ::: mathlib
 `LieAlgebra.IsKilling.exists_isSl2Triple_of_weight_isNonZero` · `Mathlib.Algebra.Lie.Weights.Killing`
 
-`LieAlgebra.killingForm_apply_eq_zero_of_mem_rootSpace_of_add_ne_zero` is orthogonality, `traceForm_cartan_nondegenerate` the nondegeneracy on `H`, and `instIsLieAbelianOfIsCartanSubalgebra` and `isSemisimple_ad_of_mem_isCartanSubalgebra` the two facts used without proof. `cartanEquivDual H : H ≃ₗ[K] Dual K H` is $h \mapsto \kappa(h, \cdot)$, so $t_\alpha$ is `(cartanEquivDual H).symm α`. `lie_eq_killingForm_smul_of_mem_rootSpace_of_mem_rootSpace_neg` is the bracket proposition. `coroot α : H` is $h_\alpha$ and `IsSl2Triple.h_eq_coroot` says that every triple for $\alpha$ has $h = h_\alpha$. `finrank_rootSpace_eq_one` is the theorem on lines, and `span_weight_eq_top` is Step 2 of the root system theorem.
+`LieAlgebra.killingForm_apply_eq_zero_of_mem_rootSpace_of_add_ne_zero` is orthogonality, `traceForm_cartan_nondegenerate` the nondegeneracy on `H`, and `LieAlgebra.IsKilling.instIsLieAbelianOfIsCartanSubalgebra` and `LieAlgebra.IsKilling.isSemisimple_ad_of_mem_isCartanSubalgebra` the two facts that Section 4 proves. `cartanEquivDual H : H ≃ₗ[K] Dual K H` is $h \mapsto \kappa(h, \cdot)$, so $t_\alpha$ is `(cartanEquivDual H).symm α`. `lie_eq_killingForm_smul_of_mem_rootSpace_of_mem_rootSpace_neg` is the bracket proposition. `coroot α : H` is $h_\alpha$ and `IsSl2Triple.h_eq_coroot` says that every triple for $\alpha$ has $h = h_\alpha$. `finrank_rootSpace_eq_one` is the theorem on lines, and `span_weight_eq_top` is Step 2 of the root system theorem.
 
 <?decl LieAlgebra.IsKilling.exists_isSl2Triple_of_weight_isNonZero?>
 :::
@@ -134,7 +139,7 @@ This is the trace theorem on a chain. `genWeightSpaceChain M α χ p q` is the s
 ::: mathlib
 `LieAlgebra.IsKilling.isSimple_iff_isIrreducible` · `Mathlib.Algebra.Lie.Weights.IsSimple`
 
-The proof goes through `lieIdealOrderIso H : LieIdeal K L ≃o (rootSystem H).invtRootSubmodule`, the order isomorphism of the text. `LieIdeal.rootSet` and `` are Step 1, and `invtSubmoduleToLieIdeal` is Step 2. The instance `LieAlgebra.instIsIrreducibleRootSystem_of_isSimple` gives the irreducibility for a simple `L`.
+The proof goes through `LieAlgebra.IsKilling.lieIdealOrderIso H : LieIdeal K L ≃o (rootSystem H).invtRootSubmodule`, which Section 4 proves; it is the correspondence of Steps 2 and 3. `LieIdeal.rootSet` is the root set of an ideal in Step 3, and `LieAlgebra.IsKilling.invtSubmoduleToLieIdeal` builds the ideal $I$ of Step 2. The instance `LieAlgebra.instIsIrreducibleRootSystem_of_isSimple` gives the irreducibility for a simple `L`.
 
 <?decl LieAlgebra.IsKilling.isSimple_iff_isIrreducible?>
 :::

@@ -12,6 +12,10 @@ explains:
   E3: [Representation, Representation.asAlgebraHom, Representation.asModule, Representation.IntertwiningMap, Representation.Equiv, Subrepresentation, Representation.invariants, Representation.tprod, Representation.dual, Representation.linHom, Representation.IntertwiningMap.equivLinearMapAsModule, Subrepresentation.subrepresentationSubmoduleOrderIso, Representation.isProj_averageMap, Representation.invariantsEquivIntertwiningMap, Representation.leftRegularMapEquiv]
   E2: [Representation.trivial, Representation.IsTrivial, Representation.ofMulAction, Representation.leftRegular, Representation.ofDistribMulAction, Representation.asAlgebraHom_single, Representation.asModuleEquiv, Representation.ofModule, Representation.subrepresentation, Representation.quotient, Representation.ofQuotient, Representation.norm, Representation.tprod_apply, Representation.linHom_apply, Representation.dual_apply, Representation.dualTensorHom_comm, Representation.IsIntertwiningMap, Representation.IntertwiningMap.ker, Representation.IntertwiningMap.range, Representation.IntertwiningMap.comp, Representation.IntertwiningMap.equivAlgEnd, Representation.IntertwiningMap.ofBijective, Representation.IntertwiningMap.tensor, Representation.Equiv.mk, Representation.Equiv.symm, Representation.Equiv.conj_apply_self, Representation.Equiv.dualTensorHom, Subrepresentation.toRepresentation, Subrepresentation.quotient, Representation.invtSubmodule, Representation.mapSubmodule, Representation.mem_invariants, GroupAlgebra.average, Representation.averageMap, Representation.averageMap_invariant, Representation.averageMap_id, Representation.mem_linHom_invariants_iff_isIntertwining, Representation.ofMulActionSubsingletonEquivTrivial, Representation.freeLiftLEquiv, Representation.free, Representation.directSum, Representation.prod, Representation.apply_bijective]
   E1: auto
+lower:
+  Representation.directSum: "a construction on representations, the form of Representation.prod for a family indexed by a type"
+  Representation.prod: "a construction on representations, the binary case of Representation.directSum"
+  Representation.free: "the direct sum of copies of Representation.leftRegular; the source of Representation.freeLiftLEquiv"
 families: []
 requires: [V05.C06, V05.C07, V06.C08, V07.C01, V07.C06, V08.C02]
 reads_with: []
@@ -50,7 +54,7 @@ Mathlib takes this definition literally: `Representation k G V` is an abbreviati
 
 **Definition (Constructions).** Let $\rho$ on $V$ and $\sigma$ on $W$ be representations of a group $G$.
 
-1. The direct sum acts on $V \oplus W$ by $g(v, w) = (gv, gw)$.
+1. The direct sum acts on $V \oplus W$ by $g(v, w) = (gv, gw)$. For a family of representations $V_i$, $G$ acts on the direct sum of the $V_i$ in each coordinate. The *free representation* on a set $\alpha$ is the direct sum of $\alpha$ copies of the left regular representation $k[G]$.
 2. The tensor product acts on $V \otimes_k W$ by $g(v \otimes w) = gv \otimes gw$.
 3. The space of linear maps $\mathrm{Hom}_k(V, W)$ carries $g \cdot f = \sigma(g) \circ f \circ \rho(g^{-1})$.
 4. The dual $V^* = \mathrm{Hom}_k(V, k)$ carries $g \cdot \lambda = \lambda \circ \rho(g^{-1})$. This is the third construction with $W = k$ trivial.
@@ -102,7 +106,7 @@ A vector is invariant if and only if its three coordinates are equal, so $V^{S_3
 ::: mathlib
 `Representation` · `Mathlib.RepresentationTheory.Basic`
 
-`Representation k G V` is `G →* (V →ₗ[k] V)`, for a semiring `k`, a monoid `G` and a `k`-module `V`. `Representation.trivial k G V` is the trivial one, and the class `IsTrivial ρ` records that each `ρ g` is the identity. `ofMulAction k G H` is the permutation representation on `k[H]` for a `MulAction G H`, with `ofMulAction_single : ofMulAction k G H g (single x r) = single (g • x) r`, and `leftRegular k G` is the case `H = G`. The constructions are `directSum`, `prod`, `tprod` (notation `ρV ⊗ ρW` in the file, with `tprod_apply`), `linHom` with `linHom_apply : linHom ρV ρW g f = ρW g ∘ₗ f ∘ₗ ρV g⁻¹`, and `dual` with `dual_apply`. The lemma `dualTensorHom_comm` is the proposition on duals, and `Representation.Equiv.dualTensorHom` (in `Intertwining`) packages it as an equivalence. `subrepresentation` and `quotient` restrict to and pass to the quotient by a stable submodule.
+`Representation k G V` is `G →* (V →ₗ[k] V)`, for a semiring `k`, a monoid `G` and a `k`-module `V`. `Representation.trivial k G V` is the trivial one, and the class `IsTrivial ρ` records that each `ρ g` is the identity. `ofMulAction k G H` is the permutation representation on `k[H]` for a `MulAction G H`, with `ofMulAction_single : ofMulAction k G H g (single x r) = single (g • x) r`, and `leftRegular k G` is the case `H = G`. The constructions are `directSum` (on `DirectSum ι V` for a family of representations), `prod` (on `V × W`), `free k G α` (on `α →₀ k[G]`), `tprod` (notation `ρV ⊗ ρW` in the file, with `tprod_apply`), `linHom` with `linHom_apply : linHom ρV ρW g f = ρW g ∘ₗ f ∘ₗ ρV g⁻¹`, and `dual` with `dual_apply`. The lemma `dualTensorHom_comm` is the proposition on duals, and `Representation.Equiv.dualTensorHom` (in `Intertwining`) packages it as an equivalence. `subrepresentation` and `quotient` restrict to and pass to the quotient by a stable submodule.
 
 <?decl Representation?>
 :::

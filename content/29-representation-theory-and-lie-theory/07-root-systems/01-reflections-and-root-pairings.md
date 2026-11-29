@@ -17,6 +17,13 @@ explains:
   E3: [Module.reflection, Module.infinite_range_reflection_reflection_iterate_iff, RootPairing, RootPairing.IsRootSystem, RootPairing.reflection, RootPairing.ext, RootPairing.mk'', RootPairing.Hom, RootPairing.weylGroup, RootPairing.IsReduced, RootPairing.coxeterWeight_eq_four_iff_not_linearIndependent, RootPairing.IsIrreducible, RootPairing.ofBilinear, RootPairing.IsValuedIn, RootPairing.IsCrystallographic]
   E2: [Module.preReflection, Module.reflection_apply, Module.reflection_mul_reflection_pow_apply, Module.injOn_dualMap_subtype_span_range_range, RootPairing.pairing, RootPairing.coroot', RootPairing.coreflection, RootPairing.reflection_dualMap_eq_coreflection, RootPairing.coxeterWeight, RootPairing.flip, RootDatum, RootPairing.reflectionPerm, RootPairing.reflectionPerm_root, RootPairing.Equiv, RootPairing.Aut, RootPairing.Equiv.reflection, RootPairing.weylGroupToPerm, RootPairing.isSimpleModule_weylGroupRootRep_iff, RootPairing.infinite_of_linearIndependent_coxeterWeight_four, RootPairing.pairing_two_two_iff, RootPairing.isRootSystem_mk'', LinearMap.IsReflective, RootPairing.pairingIn, RootPairingCat, RootPairing.restrictScalarsRat, RootPairing.IsBalanced]
   E1: auto
+lower:
+  RootDatum: "the special case of RootPairing with R equal to Z; an abbreviation"
+  RootPairing.pairing: "API of the definition RootPairing: the value of the pairing on a root and a coroot"
+  RootPairing.Aut: "the group RootPairing.Equiv P P; the ambient group of RootPairing.weylGroup"
+  RootPairing.Equiv.reflection: "the reflection RootPairing.reflection as an element of RootPairing.Aut; the generators of RootPairing.weylGroup"
+  RootPairing.weylGroupToPerm: "the restriction of RootPairing.Equiv.indexHom to RootPairing.weylGroup, the action on the index type"
+  RootPairing.pairingIn: "the chosen value in S of RootPairing.pairing, given by the class RootPairing.IsValuedIn"
 families: []
 requires: [V05.C06, V07.C06, V08.C05, V29.C06]
 reads_with: []

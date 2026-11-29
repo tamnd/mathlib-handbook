@@ -10,8 +10,21 @@ modules:
   - Mathlib.Algebra.Lie.Character
 explains:
   E3: [LieAlgebra.derivedSeriesOfIdeal, LieAlgebra.derivedSeries, LieAlgebra.IsSolvable, LieAlgebra.isSolvable_iff, LieAlgebra.isSolvable_of_isSolvable_ideal_quotient, LieAlgebra.radical, LieModule.lowerCentralSeries, LieModule.IsNilpotent, LieModule.isNilpotent_iff, LieRing.IsNilpotent, LieAlgebra.non_trivial_center_of_isNilpotent, LieModule.isNilpotent_toEnd_of_isNilpotent, LieAlgebra.IsEngelian, LieModule.isNilpotent_iff_forall, LieAlgebra.isNilpotent_iff_forall, LieSubalgebra.engel, LieModule.exists_nontrivial_weightSpace_of_isSolvable, LieAlgebra.LieCharacter, LieAlgebra.lieCharacter_apply_of_mem_derived]
-  E2: [LieAlgebra.derivedSeries_def, LieAlgebra.IsSolvable.mk, LieAlgebra.isSolvableAdd, LieAlgebra.radicalIsSolvable, LieAlgebra.LieIdeal.solvable_iff_le_radical, LieAlgebra.center_le_radical, LieAlgebra.derivedLength, LieAlgebra.derivedAbelianOfIdeal, LieAlgebra.abelian_derivedAbelianOfIdeal, Function.Injective.lieAlgebra_isSolvable, Function.Surjective.lieAlgebra_isSolvable, LieAlgebra.ofAbelianIsSolvable, LieAlgebra.isSolvable_of_isNilpotent, LieModule.lowerCentralSeries_succ, LieSubmodule.ucs, LieModule.nontrivial_max_triv_of_isNilpotent, LieModule.exists_forall_pow_toEnd_eq_zero, LieAlgebra.nilpotent_ad_of_nilpotent_algebra, LieAlgebra.isNilpotent_range_ad_iff, LieAlgebra.maxNilpotentIdeal, LieModule.nilpotentOfNilpotentQuotient, LieModule.isNilpotent_quotient_iff, LieAlgebra.isEngelian_of_isNoetherian, LieModule.isNilpotent_iff_forall', LieAlgebra.exists_engelian_lieSubalgebra_of_lt_normalizer, LieSubalgebra.mem_engel_iff, LieSubalgebra.self_mem_engel, LieSubalgebra.normalizer_engel, LieSubalgebra.normalizer_eq_self_of_engel_le, LieSubalgebra.isNilpotent_of_forall_le_engel, LieModule.exists_nontrivial_weightSpace_of_lieIdeal, LieAlgebra.lieCharacter_apply_lie, LieAlgebra.lieCharacterEquivLinearDual]
+  E2: [LieAlgebra.derivedSeries_def, LieAlgebra.IsSolvable.mk, LieAlgebra.isSolvableAdd, LieAlgebra.radicalIsSolvable, LieAlgebra.LieIdeal.solvable_iff_le_radical, LieAlgebra.center_le_radical, LieAlgebra.derivedLength, LieAlgebra.derivedAbelianOfIdeal, LieAlgebra.abelian_derivedAbelianOfIdeal, Function.Injective.lieAlgebra_isSolvable, Function.Surjective.lieAlgebra_isSolvable, LieAlgebra.ofAbelianIsSolvable, LieAlgebra.isSolvable_of_isNilpotent, LieModule.lowerCentralSeries_succ, LieSubmodule.ucs, LieModule.nontrivial_max_triv_of_isNilpotent, LieModule.exists_forall_pow_toEnd_eq_zero, LieAlgebra.nilpotent_ad_of_nilpotent_algebra, LieAlgebra.isNilpotent_range_ad_iff, LieAlgebra.maxNilpotentIdeal, LieModule.nilpotentOfNilpotentQuotient, LieModule.isNilpotent_quotient_iff, LieAlgebra.isEngelian_of_isNoetherian, LieModule.isNilpotent_iff_forall', LieAlgebra.exists_engelian_lieSubalgebra_of_lt_normalizer, LieSubalgebra.mem_engel_iff, LieSubalgebra.self_mem_engel, LieSubalgebra.normalizer_engel, LieSubalgebra.normalizer_eq_self_of_engel_le, LieSubalgebra.isNilpotent_of_forall_le_engel, LieModule.exists_nontrivial_weightSpace_of_lieIdeal, LieAlgebra.lieCharacter_apply_lie, LieAlgebra.lieCharacterEquivLinearDual, LieAlgebra.derivedLengthOfIdeal, LieModule.maxNilpotentSubmodule]
   E1: auto
+lower:
+  LieAlgebra.derivedLengthOfIdeal: "a numerical invariant of a solvable ideal, defined by an infimum, with no theory of its own"
+  LieAlgebra.derivedLength: "the derived length of the ideal of all elements, an abbreviation of derivedLengthOfIdeal"
+  LieAlgebra.derivedAbelianOfIdeal: "the last nonzero term of the derived series, a tool for induction on the derived length"
+  LieAlgebra.isSolvableAdd: "the closure of solvable ideals under sums, a step towards the radical"
+  LieAlgebra.radicalIsSolvable: "the instance form of the solvability of the radical, which the definition of LieAlgebra.radical uses"
+  LieAlgebra.lieCharacterEquivLinearDual: "the second claim of the Proposition on characters, the bijection between the characters and the linear forms of an abelian algebra"
+  LieAlgebra.isEngelian_of_isNoetherian: "Engel's theorem in the language of LieAlgebra.IsEngelian; the section proves it at E3 in the form LieModule.isNilpotent_iff_forall"
+  LieSubalgebra.normalizer_engel: "a one line property of LieSubalgebra.engel, used for the existence of Cartan subalgebras LieAlgebra.exists_isCartanSubalgebra_engel"
+  LieSubalgebra.normalizer_eq_self_of_engel_le: "the extension of LieSubalgebra.normalizer_engel to the subalgebras that contain an Engel subalgebra, a step towards Cartan subalgebras"
+  LieSubalgebra.isNilpotent_of_forall_le_engel: "a consequence of Engel's theorem LieAlgebra.isNilpotent_iff_forall, used in the proof of LieAlgebra.exists_isCartanSubalgebra_engel"
+  LieAlgebra.maxNilpotentIdeal: "the case M = L of LieModule.maxNilpotentSubmodule, the nilradical, contained in LieAlgebra.radical"
+  LieModule.maxNilpotentSubmodule: "the largest nilpotent submodule, the module analogue of LieAlgebra.radical, with LieModule.isNilpotent_iff_le_maxNilpotentSubmodule"
 families: []
 requires: [V07.C05, V09.C03, V29.C04]
 reads_with: []
@@ -36,13 +49,15 @@ In the whole section $R$ is a commutative ring, $L$ is a Lie algebra over $R$ an
 
 **Definition (Derived series).** For an ideal $I$ of $L$, the derived series of $I$ is $D^0 I = I$ and $D^{k+1} I = [D^k I, D^k I]$. The derived series of $L$ is $D^k L$, the series of the ideal $L$.
 
-**Definition (Solvable Lie algebra).** The Lie algebra $L$ is solvable if $D^k L = 0$ for some $k$. The least such $k$ is the derived length.
+**Definition (Solvable Lie algebra).** The Lie algebra $L$ is solvable if $D^k L = 0$ for some $k$. The least such $k$ is the derived length. In the same way, the derived length of an ideal $I$ is the least $k$ with $D^k I = 0$, and it is $0$ by convention when no such $k$ exists.
 
 **Definition (Radical).** The radical of $L$ is the sum of all solvable ideals of $L$.
 
 **Definition (Lower central series).** The lower central series of $M$ is $C^0 M = M$ and $C^{k+1} M = [L, C^k M]$. The module $M$ is nilpotent if $C^k M = 0$ for some $k$, and the Lie algebra $L$ is nilpotent if it is nilpotent as a module over itself.
 
 **Definition (Upper central series).** For a Lie submodule $N$ of $M$, the upper central series is $N_0 = N$ and $N_{k+1} = \{m : [x, m] \in N_k \text{ for all } x \in L\}$, the normalizer of $N_k$.
+
+**Definition (Largest nilpotent submodule).** The largest nilpotent submodule of $M$ is the sum of all Lie submodules of $M$ that are nilpotent as Lie modules over $L$. For $M = L$ it is the largest nilpotent ideal, or nilradical, of $L$. It plays for nilpotency the role that the radical plays for solvability.
 
 **Definition (Engelian Lie algebra).** The Lie algebra $L$ is Engelian if each Lie module $M$ over $L$ in which every $x \in L$ acts by a nilpotent endomorphism is a nilpotent module.
 
@@ -70,6 +85,10 @@ The derived series of an ideal $I$ consists of ideals of $L$ by the same argumen
 
 *Proof.* The ideal $J$ of $I + J$ is solvable, and $(I + J) / J \cong I / (I \cap J)$ is the image of $I$ under a surjective morphism, so it is solvable. The theorem gives the first claim. If $L$ is Noetherian, then the set of solvable ideals has a maximal element $S$. For each solvable ideal $I$, the ideal $S + I$ is solvable and contains $S$, so $S + I = S$ and $I \subseteq S$. So $S$ is the radical. $\square$
 
+**Proposition (The last nonzero term).** Let $I$ be a solvable ideal of $L$ with derived length $k \geq 1$. Then $D^{k-1} I$ is a nonzero abelian ideal of $L$.
+
+*Proof.* The bracket gives $[D^{k-1} I, D^{k-1} I] = D^k I = 0$, so $D^{k-1} I$ is abelian. It is nonzero because $k$ is the least index with $D^k I = 0$. $\square$
+
 **Proposition (Nilpotent algebras).** Let $L$ be nilpotent with $C^k L = 0$.
 
 1. $D^j L \subseteq C^j L$ for all $j$, so $L$ is solvable.
@@ -77,6 +96,10 @@ The derived series of an ideal $I$ consists of ideals of $L$ by the same argumen
 3. For each $x \in L$, $(\operatorname{ad} x)^k = 0$.
 
 *Proof.* For the first claim, induction: $D^{j+1} L = [D^j L, D^j L] \subseteq [L, C^j L] = C^{j+1} L$. For the second claim, let $m$ be the largest index with $C^m L \neq 0$; it exists because $C^0 L = L \neq 0$. Then $[L, C^m L] = C^{m+1} L = 0$, so $C^m L$ lies in the center. For the third claim, $(\operatorname{ad} x)^j y \in C^j L$ by induction on $j$, because $[x, C^j L] \subseteq C^{j+1} L$. $\square$
+
+**Proposition (The largest nilpotent submodule).** Let $M$ be Noetherian over $R$, and let $S$ be the largest nilpotent submodule of $M$. Then $S$ is nilpotent, and a Lie submodule $N$ is nilpotent if and only if $N \subseteq S$. The largest nilpotent ideal of $L$ contains the center and lies in the radical.
+
+*Proof.* For submodules $N_1, N_2$, induction on $k$ gives $C^k(N_1 + N_2) \subseteq C^k N_1 + C^k N_2$, because the bracket is bilinear. So a sum of two nilpotent submodules is nilpotent. Since $M$ is Noetherian, the nilpotent submodules have a maximal element $S'$, and $S' + N = S'$ for each nilpotent $N$, so $S' = S$. A submodule of a nilpotent module is nilpotent, which gives the converse. The center is an abelian ideal, so it is nilpotent, and each nilpotent ideal is solvable by the first claim above. So each nilpotent ideal lies in the radical, and their sum lies in the radical too. $\square$
 
 **Lemma (ad of a nilpotent endomorphism).** Let $V$ be a module over $R$ and $a \in \operatorname{End}(V)$ with $a^n = 0$. Then $(\operatorname{ad} a)^{2n - 1} = 0$ on $\operatorname{End}(V)$.
 
@@ -97,6 +120,18 @@ because $[h, y] \in H$. So $y W \subseteq W$. The restriction of $y$ to $W$ is n
 **Theorem (Engel's theorem).** A finite-dimensional Lie algebra $L$ over $K$ is nilpotent if and only if $\operatorname{ad} x$ is nilpotent for each $x \in L$.
 
 *Proof.* If $L$ is nilpotent, then each $\operatorname{ad} x$ is nilpotent by the proposition on nilpotent algebras. For the converse, use induction on $\dim L$. If $L = 0$ there is nothing to prove. Otherwise, apply the linear form to $\operatorname{ad}(L) \subseteq \mathfrak{gl}(L)$: there is $z \neq 0$ with $[x, z] = 0$ for all $x$, so the center $Z$ of $L$ is nonzero. In $L / Z$ each $\operatorname{ad}(x + Z)$ is nilpotent, because it is induced by $\operatorname{ad} x$, and $\dim L / Z < \dim L$. By induction $C^k(L / Z) = 0$ for some $k$, so $C^k L \subseteq Z$, and $C^{k+1} L = [L, C^k L] \subseteq [L, Z] = 0$. $\square$
+
+**Theorem (Noetherian Lie algebras are Engelian).** If $L$ is Noetherian as an $R$-module, then $L$ is Engelian.
+
+*Proof idea.* This is the general form of Engel's theorem, with any coefficient ring and any module $M$. Replace $L$ by its image in $\operatorname{End}(M)$; by the lemma on $\operatorname{ad}$, each $\operatorname{ad} x$ is then nilpotent. The subalgebra $0$ is Engelian, and $L$ is Noetherian, so there is a maximal Engelian subalgebra $H$. If $H \neq L$, then $H$ acts nilpotently on $L / H$, so $L / H$ is a nilpotent module over $H$ and has a nonzero invariant. A lift of this invariant lies in $N_L(H)$ and not in $H$. A larger Engelian subalgebra then exists, a contradiction. So $H = L$. $\square$
+
+**Proposition (Engel subalgebras).** Let $x \in L$ and let $H$ be a subalgebra of $L$.
+
+1. The normalizer of $E(x)$ is $E(x)$.
+2. If $L$ is Artinian as an $R$-module and $E(x) \subseteq H$, then $N_L(H) = H$.
+3. If $L$ is Noetherian as an $R$-module and $H \subseteq E(y)$ for each $y \in H$, then $H$ is nilpotent.
+
+*Proof.* For the first claim, let $z \in N_L(E(x))$. Then $[x, z] = -[z, x] \in E(x)$, so $(\operatorname{ad} x)^{k+1} z = 0$ for some $k$, and $z \in E(x)$. For the second claim, let $N = N_L(H)$. Since $x \in H$, $[x, n] \in H \subseteq N$ for $n \in N$, so $d = \operatorname{ad} x$ restricts to $N$. By Fitting's lemma for the Artinian module $N$, $N = \ker d^k + d^k(N)$ for a large $k \geq 1$. Here $\ker d^k \subseteq E(x) \subseteq H$ and $d^k(N) \subseteq d(N) \subseteq H$, so $N = H$. For the third claim, let $y \in H$. The kernels of the powers of $\operatorname{ad} y$ on $H$ form an increasing chain of submodules of the Noetherian module $H$, so they are constant from some $n$ on. Each element of $H$ lies in one of them, so $(\operatorname{ad} y)^n = 0$ on $H$. Engel's theorem for $H$ gives the claim. $\square$
 
 **Theorem (Lie's theorem).** Let $K$ be an algebraically closed field of characteristic $0$, let $L$ be a solvable Lie algebra over $K$, and let $V \neq 0$ be a finite-dimensional Lie module over $L$. Then there is a linear form $\chi : L \to K$ and $v \neq 0$ in $V$ with $x v = \chi(x) v$ for all $x \in L$.
 
@@ -121,7 +156,7 @@ The proof uses an ideal $A$ of codimension $1$, which exists because $[L, L] \ne
 ::: mathlib
 `LieAlgebra.IsSolvable` · `Mathlib.Algebra.Lie.Solvable`
 
-`LieAlgebra.derivedSeriesOfIdeal R L k I` is the series of an ideal, and `derivedSeries R L k` is an abbreviation for the series of `⊤`, with `derivedSeries_def`. The class `LieAlgebra.IsSolvable L` takes only `[LieRing L]` and is stated over `ℤ`; `isSolvable_iff R L` gives the form over `R`. The closure facts are `Function.Injective.lieAlgebra_isSolvable`, `Function.Surjective.lieAlgebra_isSolvable` and `isSolvable_of_isSolvable_ideal_quotient`, with the instances `isSolvableAdd`, `ofAbelianIsSolvable` and `isSolvable_of_isNilpotent` (in `Mathlib.Algebra.Lie.Nilpotent`). `derivedLength` is the length, and `derivedAbelianOfIdeal I` is the last nonzero term, abelian by `abelian_derivedAbelianOfIdeal`.
+`LieAlgebra.derivedSeriesOfIdeal R L k I` is the series of an ideal, and `derivedSeries R L k` is an abbreviation for the series of `⊤`, with `derivedSeries_def`. The class `LieAlgebra.IsSolvable L` takes only `[LieRing L]` and is stated over `ℤ`; `isSolvable_iff R L` gives the form over `R`. The closure facts are `Function.Injective.lieAlgebra_isSolvable`, `Function.Surjective.lieAlgebra_isSolvable` and `isSolvable_of_isSolvable_ideal_quotient`, with the instances `isSolvableAdd`, `ofAbelianIsSolvable` and `isSolvable_of_isNilpotent` (in `Mathlib.Algebra.Lie.Nilpotent`). `derivedLengthOfIdeal R L I` is the derived length of an ideal, `derivedLength` is the length of `⊤`, and `derivedAbelianOfIdeal I` is the last nonzero term, abelian by `abelian_derivedAbelianOfIdeal`.
 
 <?decl LieAlgebra.IsSolvable?>
 :::

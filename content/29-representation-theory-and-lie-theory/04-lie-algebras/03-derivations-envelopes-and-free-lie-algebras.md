@@ -14,8 +14,18 @@ modules:
   - Mathlib.Algebra.Lie.Extension
 explains:
   E3: [LieDerivation, LieDerivation.commutator_apply, LieDerivation.ad, LieDerivation.lie_der_ad_eq_ad_der, LieDerivation.ad_ker_eq_center, LieDerivation.ad_isIdealMorphism, LieDerivation.iterate_apply_lie, LieDerivation.exp, UniversalEnvelopingAlgebra, UniversalEnvelopingAlgebra.ι, UniversalEnvelopingAlgebra.lift, FreeLieAlgebra, FreeLieAlgebra.lift, FreeLieAlgebra.universalEnvelopingEquivFreeAlgebra, TensorProduct.LieModule.lie_tmul_right, LieAlgebra.SemiDirectSum, LieAlgebra.SemiDirectSum.lie_eq_mk, LieAlgebra.Extension]
-  E2: [LieDerivation.leibniz', LieDerivation.apply_lie_eq_add, LieDerivation.inner, LieDerivation.toLinearMapLieHom, LieDerivation.coe_ad_apply_eq_ad_apply, LieDerivation.injective_ad_of_center_eq_bot, LieDerivation.mem_ad_idealRange_iff, LieDerivation.exp_apply, UniversalEnvelopingAlgebra.Rel, UniversalEnvelopingAlgebra.ι_comp_lift, UniversalEnvelopingAlgebra.lift_unique, UniversalEnvelopingAlgebra.hom_ext, FreeLieAlgebra.of, FreeLieAlgebra.lift_unique, FreeLieAlgebra.lift_comp_of, FreeLieAlgebra.hom_ext, TensorProduct.LieModule.lift, TensorProduct.LieModule.liftLie, TensorProduct.LieModule.map, LieModule.toModuleHom, LieSubmodule.lieIdeal_oper_eq_tensor_map_range, LieAlgebra.ExtendScalars.bracket_tmul, LieModule.toEnd_baseChange, LieSubmodule.baseChange, Lie.Derivation.ofDerivation, Lie.Derivation.ofLieDerivation, LieAlgebra.SemiDirectSum.inl, LieAlgebra.SemiDirectSum.inr, LieAlgebra.SemiDirectSum.projl, LieAlgebra.SemiDirectSum.projr, LieAlgebra.IsExtension, LieAlgebra.ofTwoCocycle, LieAlgebra.Extension.ofTwoCocycle, LieAlgebra.bracket_ofTwoCocycle, LieAlgebra.Extension.twoCocycleOf, LieAlgebra.Extension.ringModuleOf, LieAlgebra.ad_nilpotent_of_nilpotent, LieAlgebra.ad_isSemisimple_of_isSemisimple, LieAlgebra.commute_ad_of_commute, LieAlgebra.isNilpotent_ad_of_isNilpotent]
+  E2: [LieDerivation.leibniz', LieDerivation.apply_lie_eq_add, LieDerivation.inner, LieDerivation.instLieAlgebra, LieDerivation.eqOn_lieSpan, LieDerivation.toLinearMapLieHom, LieDerivation.coe_ad_apply_eq_ad_apply, LieDerivation.injective_ad_of_center_eq_bot, LieDerivation.mem_ad_idealRange_iff, LieDerivation.exp_apply, UniversalEnvelopingAlgebra.Rel, UniversalEnvelopingAlgebra.ι_comp_lift, UniversalEnvelopingAlgebra.lift_unique, UniversalEnvelopingAlgebra.hom_ext, FreeLieAlgebra.of, FreeLieAlgebra.lift_unique, FreeLieAlgebra.lift_comp_of, FreeLieAlgebra.hom_ext, TensorProduct.LieModule.lift, TensorProduct.LieModule.liftLie, TensorProduct.LieModule.map, LieModule.toModuleHom, LieSubmodule.lieIdeal_oper_eq_tensor_map_range, LieAlgebra.ExtendScalars.bracket_tmul, LieModule.toEnd_baseChange, LieSubmodule.baseChange, Lie.Derivation.ofDerivation, Lie.Derivation.ofLieDerivation, LieAlgebra.SemiDirectSum.inl, LieAlgebra.SemiDirectSum.inr, LieAlgebra.SemiDirectSum.projl, LieAlgebra.SemiDirectSum.projr, LieAlgebra.IsExtension, LieAlgebra.bracket_ofTwoCocycle, LieAlgebra.Extension.twoCocycleOf, LieAlgebra.ad_nilpotent_of_nilpotent, LieAlgebra.ad_isSemisimple_of_isSemisimple, LieAlgebra.commute_ad_of_commute, LieAlgebra.isNilpotent_ad_of_isNilpotent]
   E1: auto
+lower:
+  UniversalEnvelopingAlgebra.hom_ext: "the uniqueness part of the universal property of UniversalEnvelopingAlgebra.lift, stated as an extensionality lemma"
+  UniversalEnvelopingAlgebra.lift_unique: "the uniqueness part of the universal property, a consequence of the equivalence UniversalEnvelopingAlgebra.lift"
+  UniversalEnvelopingAlgebra.ι_comp_lift: "the existence part of the universal property, the defining equation of UniversalEnvelopingAlgebra.lift"
+  LieDerivation.inner: "the inner derivations with values in a module, the analogue for M of LieDerivation.ad"
+  LieDerivation.instLieAlgebra: "the Lie algebra structure on Der(L) given by the commutator, the setting of LieDerivation.ad"
+  LieDerivation.eqOn_lieSpan: "an extensionality step: derivations that agree on a set agree on LieSubalgebra.lieSpan of it"
+  LieDerivation.coe_ad_apply_eq_ad_apply: "a compatibility lemma: the map LieDerivation.ad agrees with LieAlgebra.ad"
+  FreeLieAlgebra.of: "the generating map of FreeLieAlgebra, the input of the universal property FreeLieAlgebra.lift"
+  LieAlgebra.IsExtension: "the unbundled form of LieAlgebra.Extension, a short exact sequence of two morphisms"
 families: []
 requires: [V06.C08, V08.C02, V08.C03]
 reads_with: []
@@ -42,7 +52,7 @@ In the whole section $R$ is a commutative ring, $L$ and $K$ are Lie algebras ove
 $$D[a, b] = [a, D b] - [b, D a] \quad \text{for all } a, b \in L.$$
 For $M = L$ this is $D[a, b] = [D a, b] + [a, D b]$. The derivations of $L$ into itself form the module $\operatorname{Der}(L)$, with the bracket $[D_1, D_2] = D_1 D_2 - D_2 D_1$.
 
-**Definition (Inner derivation).** For $x \in L$, the inner derivation $\operatorname{ad} x$ is $y \mapsto [x, y]$. The map $\operatorname{ad} : L \to \operatorname{Der}(L)$ is the adjoint map with values in the derivations. A derivation that is not of the form $\operatorname{ad} x$ is an outer derivation.
+**Definition (Inner derivation).** For $x \in L$, the inner derivation $\operatorname{ad} x$ is $y \mapsto [x, y]$. The map $\operatorname{ad} : L \to \operatorname{Der}(L)$ is the adjoint map with values in the derivations. A derivation that is not of the form $\operatorname{ad} x$ is an outer derivation. For a module $M$ and $m \in M$, the map $x \mapsto [x, m]$ is a derivation $L \to M$; for $M = L$ it is $-\operatorname{ad} m$.
 
 **Definition (Universal enveloping algebra).** Let $T(L)$ be the tensor algebra of the module $L$, with $\iota_T : L \to T(L)$. The universal enveloping algebra is the quotient
 $$U(L) = T(L) / \big( \iota_T(x)\iota_T(y) - \iota_T(y)\iota_T(x) - \iota_T([x, y]) \big),$$
@@ -67,6 +77,10 @@ $$[(k_1, l_1), (k_2, l_2)] = \big([k_1, k_2] + \psi(l_1) k_2 - \psi(l_2) k_1, \ 
 *Proof.* Apply $D_1$ to $D_2[a, b] = [D_2 a, b] + [a, D_2 b]$:
 $$D_1 D_2 [a, b] = [D_1 D_2 a, b] + [D_2 a, D_1 b] + [D_1 a, D_2 b] + [a, D_1 D_2 b].$$
 Exchange $D_1$ and $D_2$ and subtract. The two middle terms are symmetric in $D_1, D_2$, so they cancel, and what remains is $[D_1, D_2][a, b] = [[D_1, D_2] a, b] + [a, [D_1, D_2] b]$. $\square$
+
+**Lemma (Derivations on a generating set).** If two derivations $D_1, D_2 : L \to M$ agree on a set $S \subseteq L$, then they agree on the subalgebra generated by $S$.
+
+*Proof.* The set of $x$ with $D_1 x = D_2 x$ is the kernel of $D_1 - D_2$, a submodule. If $a$ and $b$ are in it, the derivation rule gives $D_1[a, b] = [a, D_1 b] - [b, D_1 a] = D_2[a, b]$. So it is a subalgebra that contains $S$. $\square$
 
 **Theorem (Inner derivations form an ideal).** Each $\operatorname{ad} x$ is a derivation, and $\operatorname{ad} : L \to \operatorname{Der}(L)$ is a morphism with kernel the center of $L$. For each derivation $D$ and $x \in L$,
 $$[D, \operatorname{ad} x] = \operatorname{ad}(D x).$$
@@ -130,7 +144,7 @@ Exchange $x$ and $y$ and subtract. The two middle terms cancel against their ima
 ::: mathlib
 `LieDerivation` · `Mathlib.Algebra.Lie.Derivation.Basic`
 
-`LieDerivation R L M` extends `L →ₗ[R] M` with the field `leibniz'`, in the form of the definition, and `apply_lie_eq_add` is the form $D[a, b] = [a, D b] + [D a, b]$ for `M = L`. `LieDerivation R L L` carries a Lie algebra instance, with `commutator_apply`, and `toLinearMapLieHom` is the morphism into the linear maps. `LieDerivation.inner R L M` sends `m` to `x ↦ ⁅x, m⁆`. `iterate_apply_lie` is the formula for the powers, and `LieDerivation.exp D h` is the automorphism of the theorem, under `[Module ℚ L]`, with `exp_apply`.
+`LieDerivation R L M` extends `L →ₗ[R] M` with the field `leibniz'`, in the form of the definition, and `apply_lie_eq_add` is the form $D[a, b] = [a, D b] + [D a, b]$ for `M = L`. `LieDerivation R L L` carries the Lie algebra instance `LieDerivation.instLieAlgebra`, with `commutator_apply`, and `toLinearMapLieHom` is the morphism into the linear maps. `LieDerivation.inner R L M` sends `m` to `x ↦ ⁅x, m⁆`, and `eqOn_lieSpan` is the lemma on a generating set. `iterate_apply_lie` is the formula for the powers, and `LieDerivation.exp D h` is the automorphism of the theorem, under `[Module ℚ L]`, with `exp_apply`.
 
 <?decl LieDerivation?>
 :::
@@ -170,7 +184,7 @@ The instance of a Lie module on `M ⊗[R] N` has the bracket of the definition, 
 ::: mathlib
 `LieAlgebra.SemiDirectSum` · `Mathlib.Algebra.Lie.SemiDirect`
 
-`LieAlgebra.SemiDirectSum K L ψ`, with notation `K ⋊⁅ψ⁆ L`, is a structure with fields `left` and `right`, for `ψ : L →ₗ⁅R⁆ LieDerivation R K K`. `lie_eq_mk` is the formula of the definition, and `inl`, `inr`, `projl` and `projr` are the inclusions and projections. In `Mathlib.Algebra.Lie.Extension`, `LieAlgebra.IsExtension i p` is the class of short exact sequences and `LieAlgebra.Extension R N M` bundles the middle algebra. For an abelian `M`, `LieAlgebra.ofTwoCocycle c` is the algebra on `L × M` whose bracket is sheared by a 2-cocycle, with `bracket_ofTwoCocycle`, `Extension.ofTwoCocycle` is the extension it gives, `Extension.twoCocycleOf` recovers a cocycle from a linear section, and `Extension.ringModuleOf` is the action of the quotient on an abelian kernel. The source notes that its sign convention for differentials is opposite to that of Chevalley and Eilenberg, so the signs in the bracket differ from the textbook form.
+`LieAlgebra.SemiDirectSum K L ψ`, with notation `K ⋊⁅ψ⁆ L`, is a structure with fields `left` and `right`, for `ψ : L →ₗ⁅R⁆ LieDerivation R K K`. `lie_eq_mk` is the formula of the definition, and `inl`, `inr`, `projl` and `projr` are the inclusions and projections. In `Mathlib.Algebra.Lie.Extension`, `LieAlgebra.IsExtension i p` is the class of short exact sequences and `LieAlgebra.Extension R N M` bundles the middle algebra. `bracket_ofTwoCocycle` is the bracket of the extension of a two-cocycle, and `Extension.twoCocycleOf` is the cocycle of a linear section; Section 5 treats these extensions.
 
 <?decl LieAlgebra.SemiDirectSum?>
 :::
