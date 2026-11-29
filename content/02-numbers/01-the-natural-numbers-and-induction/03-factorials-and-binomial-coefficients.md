@@ -5,9 +5,10 @@ modules:
   - Mathlib.Data.Nat.Factorial.Basic
   - Mathlib.Data.Nat.Choose.Basic
   - Mathlib.Data.Nat.Choose.Sum
+  - Mathlib.Data.Nat.Choose.Multinomial
 explains:
-  E3: [Nat.factorial, Nat.choose, add_pow]
-  E2: [Nat.factorial_succ, Nat.factorial_pos, Nat.dvd_factorial, Nat.choose_succ_succ, Nat.choose_eq_zero_of_lt, Nat.choose_mul_factorial_mul_factorial, Nat.choose_eq_factorial_div_factorial, Nat.choose_symm, Nat.sum_range_choose]
+  E3: [Nat.factorial, Nat.choose, add_pow, Finset.sum_pow_eq_sum_piAntidiag_of_commute]
+  E2: [Commute.add_pow, Nat.multinomial, Nat.factorial_succ, Nat.factorial_pos, Nat.dvd_factorial, Nat.choose_succ_succ, Nat.choose_eq_zero_of_lt, Nat.choose_mul_factorial_mul_factorial, Nat.choose_eq_factorial_div_factorial, Nat.choose_symm, Nat.sum_range_choose]
   E1: auto
 families: []
 requires: [V01.C05]
@@ -26,7 +27,7 @@ reviewed_by: []
 
 ### Overview
 
-The recursion theorem of the first section defines functions on $\mathbb{N}$ by a value at $0$ and a step. This section uses it for the factorial $n!$ and the binomial coefficient $\binom{n}{k}$. Mathlib defines $\binom{n}{k}$ by the recursion of Pascal's triangle, and the section proves the formula $n! / (k! (n - k)!)$ from it. The main theorem is the binomial theorem: in each commutative ring, $(x + y)^n$ is the sum of the terms $\binom{n}{m} x^m y^{n - m}$.
+The recursion theorem of the first section defines functions on $\mathbb{N}$ by a value at $0$ and a step. This section uses it for the factorial $n!$ and the binomial coefficient $\binom{n}{k}$. Mathlib defines $\binom{n}{k}$ by the recursion of Pascal's triangle, and the section proves the formula $n! / (k! (n - k)!)$ from it. The main theorem is the binomial theorem: in each commutative ring, $(x + y)^n$ is the sum of the terms $\binom{n}{m} x^m y^{n - m}$. Its extension to a sum of several terms is the multinomial theorem, which ends the part on theorems.
 
 ### Definitions
 
@@ -129,6 +130,39 @@ The sum is over `Finset.range (n + 1)`, which is $\{0, \dots, n\}$, and the term
 
 *Proof.* Take $x = y = 1$ in the binomial theorem for $R = \mathbb{N}$: $(1 + 1)^n = 2^n$. Take $x = -1$ and $y = 1$ in $R = \mathbb{Z}$: $(-1 + 1)^n = 0^n = 0$ for $n \geq 1$. $\square$
 
+**Theorem (Multinomial theorem).** Let $R$ be a semiring, $s$ a finite set, $f : s \to R$ a function whose values commute in pairs, and $n \in \mathbb{N}$. Then
+$$\left(\sum_{i \in s} f(i)\right)^n = \sum_{k} \binom{n}{k} \prod_{i \in s} f(i)^{k(i)},$$
+where $k$ runs over the functions $s \to \mathbb{N}$ with $\sum_{i \in s} k(i) = n$, and the multinomial coefficient is
+$$\binom{n}{k} = \frac{n!}{\prod_{i \in s} k(i)!}.$$
+
+The coefficient counts the words of length $n$ with $k(i)$ letters $i$ for each $i \in s$. The theorem says that this coefficient is a natural number. For two letters $a, b$ it is $\binom{n}{k(a)}$. The order of the factors of the product does not matter, because the values commute.
+
+The proof needs the binomial theorem for two elements $x, y$ of a semiring with $x y = y x$. The proof of the binomial theorem above uses commutativity only to move $x$ past the powers of $y$, so it holds word for word for such $x$ and $y$.
+
+*Proof.* Induction on the number of elements of $s$, for all $n$ at once. If $s$ is empty, the left side is $0^n$. The only function $k$ on the empty set has the sum $0$, and its term is $\frac{0!}{1} \cdot 1 = 1$. So the right side is $1$ for $n = 0$ and the empty sum $0$ for $n > 0$, which is $0^n$.
+
+Let $s = t \cup \{a\}$ with $a \notin t$, and suppose the theorem for $t$. Put $x = f(a)$ and $y = \sum_{i \in t} f(i)$. Then $x$ commutes with each $f(i)$, so $x y = y x$. The binomial theorem for $x$ and $y$ and the hypothesis for $t$ and $n - j$ give
+$$\left(\sum_{i \in s} f(i)\right)^n = \sum_{j = 0}^{n} \binom{n}{j} x^j y^{n - j} = \sum_{j = 0}^{n} \sum_{g} \binom{n}{j} \binom{n - j}{g} f(a)^j \prod_{i \in t} f(i)^{g(i)},$$
+where $g$ runs over the functions $t \to \mathbb{N}$ with sum $n - j$. A pair $(j, g)$ gives the function $k$ on $s$ with $k(a) = j$ and $k = g$ on $t$, and $k$ has the sum $n$. Each $k$ on $s$ with sum $n$ comes from exactly one pair, namely $j = k(a)$ and $g$ the restriction of $k$ to $t$. For this pair the coefficient is
+$$\binom{n}{j} \binom{n - j}{g} = \frac{n!}{j! \, (n - j)!} \cdot \frac{(n - j)!}{\prod_{i \in t} g(i)!} = \frac{n!}{\prod_{i \in s} k(i)!} = \binom{n}{k}.$$
+The product $f(a)^j \prod_{i \in t} f(i)^{g(i)}$ is $\prod_{i \in s} f(i)^{k(i)}$. So the double sum is the right side of the theorem for $s$. The same computation shows by induction that $\binom{n}{k}$ is a natural number: it is a product of a binomial coefficient and a multinomial coefficient for $t$. $\square$
+
+::: mathlib
+`Finset.sum_pow_eq_sum_piAntidiag_of_commute` · `Mathlib.Data.Nat.Choose.Multinomial`
+
+The hypothesis `hc` says that the values of `f` on `s` commute in pairs. The functions $k$ form the finite set `s.piAntidiag n` of the `k : α → ℕ` with sum `n` and support in `s`. The coefficient is the cast of `Nat.multinomial s k`, and the product is `Finset.noncommProd`, the product in a monoid of factors that commute. The form for a commutative semiring is `Finset.sum_pow_eq_sum_piAntidiag`. The binomial theorem for two commuting elements is `Commute.add_pow`.
+
+<?decl Finset.sum_pow_eq_sum_piAntidiag_of_commute?>
+:::
+
+::: mathlib
+`Nat.multinomial` · `Mathlib.Data.Nat.Choose.Multinomial`
+
+`Nat.multinomial s f` is $(\sum_{i \in s} f(i))! / \prod_{i \in s} f(i)!$, with the division of `ℕ`. The equation without division is `Nat.multinomial_spec`, and the step of the proof above is `Nat.multinomial_insert`.
+
+<?decl Nat.multinomial?>
+:::
+
 ### Examples
 
 **Example (Values).** $5! = 120$ and $10! = 3628800$. The rows $0$ to $5$ of Pascal's triangle are
@@ -138,6 +172,10 @@ Check one entry with the formula: $\binom{5}{2} \cdot 2! \cdot 3! = 10 \cdot 2 \
 <?lean MathlibHandbook/V02/C01/Examples.lean#factorial?>
 
 **Example (The binomial theorem).** $(a + b)^4 = a^4 + 4a^3 b + 6a^2 b^2 + 4a b^3 + b^4$, from row $4$. With $a = 10$ and $b = 1$: $11^4 = 10000 + 4000 + 600 + 40 + 1 = 14641$, so the digits of $11^4$ are the entries of row $4$. At row $5$ the entries $10$ carry.
+
+**Example (The multinomial theorem).** For three letters and $n = 2$, the functions $k$ with sum $2$ are the three with one value $2$, with coefficient $2!/2! = 1$, and the three with two values $1$, with coefficient $2!/(1! \, 1!) = 2$. So $(x + y + z)^2 = x^2 + y^2 + z^2 + 2xy + 2yz + 2zx$. In $(x + y + z)^4$ the coefficient of $x^2 y z$ is $4!/(2! \, 1! \, 1!) = 12$. Check with $x = y = z = 1$: the sum of all coefficients of $(x + y + z)^4$ is $3^4 = 81$.
+
+**Counterexample (The values must commute).** Let $A$ and $B$ be the real $2 \times 2$ matrices with a single entry $1$, at the place $(1, 2)$ for $A$ and $(2, 1)$ for $B$. Then $A B$ has the single entry $1$ at $(1, 1)$, and $B A$ has it at $(2, 2)$, so $A B \neq B A$. Also $A^2 = B^2 = 0$. So $(A + B)^2 = A B + B A$ is the identity matrix, but the formula would give $A^2 + 2 A B + B^2 = 2 A B$, which is not.
 
 **Counterexample (Symmetry needs its hypothesis).** Take $n = 3$ and $k = 5$. Then $\binom{3}{5} = 0$. But $3 - 5 = 0$ in $\mathbb{N}$, so $\binom{3}{3 - 5} = \binom{3}{0} = 1$. The identity $\binom{n}{n - k} = \binom{n}{k}$ fails, and this is why `Nat.choose_symm` asks for `k ≤ n`.
 
@@ -153,6 +191,7 @@ The file `Mathlib.Data.Nat.Factorial.Basic` also has the order lemmas `Nat.facto
 4. (B) Prove that the product of $k$ consecutive natural numbers is divisible by $k!$. *Hint.* $(m + 1)(m + 2) \cdots (m + k) = k! \binom{m + k}{k}$.
 5. (C) Prove the formula $\sum_{m = k}^{n} \binom{m}{k} = \binom{n + 1}{k + 1}$, and use it with $k = 1$ to get the sum $1 + 2 + \dots + n$. *Hint.* Induction on $n$ with Pascal's rule.
 6. (L) Prove that $2 \leq n!$ for each $n \geq 2$. The solution is `two_le_factorial`.
+7. (B) Show that the number of functions $k$ in the multinomial theorem, for a set $s$ with $r$ elements, is $\binom{n + r - 1}{r - 1}$. Find the coefficient of $x^3 y^2 z$ in $(x + 2y + z)^6$.
 
 ### Notes and history
 

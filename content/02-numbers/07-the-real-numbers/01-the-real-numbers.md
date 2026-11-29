@@ -14,7 +14,7 @@ modules:
   - Mathlib.Data.Real.StarOrdered
   - Mathlib.Data.Real.Sqrt
 explains:
-  E3: [Real, CauSeq]
+  E3: [Real, CauSeq, Real.instField, Real.linearOrder]
   E2: [Real.ofCauchy, Real.mk, Real.mk_le, Real.ind_mk, CauSeq.Pos, CauSeq.LimZero, CauSeq.trichotomy, Real.mk_eq]
   E1: auto
 families: []
@@ -150,6 +150,50 @@ To prove $C(x)$ for each real $x$, it is enough to prove $C([f])$ for each Cauch
 <?decl Real.ind_mk?>
 :::
 
+The proof above treats the inverse and the order in a few lines. The next two theorems give the details.
+
+**Theorem (ℝ is a field).** Put $0^{-1} = 0$, and for $x = [a] \neq 0$ put $x^{-1} = [b]$, with $b_n = 1/a_n$ if $a_n \neq 0$ and $b_n = 0$ otherwise. This inverse is well defined, and with it $\mathbb{R}$ is a field: $0 \neq 1$, and $x x^{-1} = 1$ for each $x \neq 0$.
+
+*Proof.* The ring axioms hold by the theorem on the product. The constant sequence $1$ is not a null sequence, so $[1] \neq [0]$.
+
+Let $x = [a] \neq 0$. Then $a$ is not a null sequence, so the lemma away from zero gives $\delta > 0$ and $N$ with $|a_n| \geq \delta$ for $n \geq N$. In particular $a_n \neq 0$ and $b_n = 1/a_n$ for $n \geq N$. For $m, n \geq N$,
+$$|b_m - b_n| = \frac{|a_n - a_m|}{|a_m| \, |a_n|} \leq \frac{|a_n - a_m|}{\delta^2},$$
+so $b$ is a Cauchy sequence. Also $a_n b_n = 1$ for $n \geq N$, so $a b - 1$ is a null sequence and $[a][b] = 1$.
+
+The inverse does not depend on the representative. Let $a' \approx a$, and let $b'$ be the sequence for $a'$. Since $a'$ is not a null sequence either, there are $\delta' > 0$ and $N' \geq N$ with $|a'_n| \geq \delta'$ for $n \geq N'$. For these $n$,
+$$|b_n - b'_n| = \frac{|a'_n - a_n|}{|a_n| \, |a'_n|} \leq \frac{|a'_n - a_n|}{\delta \delta'},$$
+and the right side is less than each $\varepsilon > 0$ for $n$ large. So $b \approx b'$. $\square$
+
+The value $0^{-1} = 0$ is a junk value, as for the division of `ℚ`. It does not change the field axioms, which only ask for $x x^{-1} = 1$ when $x \neq 0$.
+
+::: mathlib
+`Real.instField` · `Mathlib.Basic.Real.Basic`
+
+The instance adds the inverse to `Real.commRing`. The inverse of `ℝ` comes from `CauSeq.inv` on the quotient `CauSeq.Completion.Cauchy abs`, and the field axiom is `CauSeq.Completion.mul_inv_cancel`. After this instance, `mul_inv_cancel₀` and `inv_zero` apply to real numbers.
+
+<?decl Real.instField?>
+:::
+
+**Theorem (The order of ℝ is linear).** For $x, y \in \mathbb{R}$, put $x \leq y$ if $x < y$ or $x = y$. Then $\leq$ is a linear order: it is reflexive, antisymmetric, transitive and total. Also $x < y$ holds if and only if $x \leq y$ and $x \neq y$.
+
+*Proof.* Recall that $x < y$ means that $y - x = [c]$ with $c$ a positive sequence, and this does not depend on $c$ by the sign lemma.
+
+First, $x < x$ is false: $x - x = [0]$, and the null sequence $0$ is not positive by trichotomy. So $x < y$ implies $x \neq y$. Also $x < y$ and $y < x$ do not hold together. Otherwise $y - x = [c]$ and $x - y = [-c]$ with $c$ and $-c$ positive, which trichotomy forbids.
+
+Reflexivity is the case $x = y$. Antisymmetry: let $x \leq y$ and $y \leq x$. If $x \neq y$, then $x < y$ and $y < x$, which is false. So $x = y$. Transitivity: let $x \leq y$ and $y \leq z$. If one of the two is an equality, the claim is the other one. Otherwise $y - x$ and $z - y$ are classes of positive sequences, and their sum $z - x$ is the class of a positive sequence by the sign lemma. So $x < z$.
+
+Totality: let $y - x = [c]$. By trichotomy, $c$ is positive, or $c$ is a null sequence, or $-c$ is positive. In the first case $x < y$. In the second case $[c] = 0$, so $x = y$. In the third case $x - y = [-c]$ gives $y < x$. So $x \leq y$ or $y \leq x$.
+
+The last claim: $x < y$ gives $x \leq y$ and $x \neq y$ by the first step, and the converse is the definition of $\leq$. $\square$
+
+::: mathlib
+`Real.linearOrder` · `Mathlib.Basic.Real.Basic`
+
+In Mathlib, `x ≤ y` on `ℝ` is defined as `x < y ∨ x = y`, as in the theorem, and `Real.partialOrder` proves the first three properties. The instance is `Lattice.toLinearOrder ℝ`, with totality from `CauSeq.le_total`. The decidability of `<`, `Real.decidableLT`, is classical, so `decide` cannot compare two real numbers.
+
+<?decl Real.linearOrder?>
+:::
+
 ### Examples
 
 **Example (Two sequences for one number).** $a_n = 1/(n+1)$ is a null sequence: for $n \geq N > 1/\varepsilon$, $|a_n| < \varepsilon$. So $[a] = 0$.
@@ -170,6 +214,14 @@ To prove $C(x)$ for each real $x$, it is enough to prove $C([f])$ for each Cauch
 
 <?lean MathlibHandbook/V02/C07/Examples.lean#ratCast_lt?>
 
+**Example (An inverse with a junk term).** The sequence $a = (0, 1, 1, 1, \dots)$ is equivalent to the constant $1$, so $[a] = 1$. The rule of the theorem gives $b = (0, 1, 1, 1, \dots)$, because $a_0 = 0$. Then $a b = (0, 1, 1, \dots)$, and $a b - 1 = (-1, 0, 0, \dots)$ is a null sequence. So $[a]^{-1} = [b] = 1$. One bad term does not matter, since only the terms for large $n$ count.
+
+**Example (The inverse of the square root of 2).** For the sequence $1, 3/2, 17/12, 577/408, \dots$ of the example above, the inverse is the class of $1, 2/3, 12/17, 408/577, \dots$. Here $b_n - a_n/2 = (2 - a_n^2)/(2 a_n)$, and $a_n \geq 1$ and $a_n^2 - 2 \to 0$. So $b \approx a/2$, and $[a]^{-1} = [a]/2$. In the numbers, $1/(17/12) = 12/17$ and $(17/12)/2 = 17/24$ differ by less than $0.003$.
+
+**Counterexample (The Cauchy sequences do not form a field).** The sequences themselves form a commutative ring with the operations term by term. In this ring $a = (0, 1, 1, 1, \dots)$ is not $0$, but for each sequence $b$ the product $a b$ has the first term $0$, so $a b \neq 1$. The quotient by $\approx$ is necessary: it makes $a$ equal to $1$.
+
+**Counterexample (The order term by term is not total).** On sequences, put $a \leq b$ if $a_n \leq b_n$ for each $n$. The sequences $a = (1, 0, 0, \dots)$ and $b = (0, 1, 1, \dots)$ are not comparable in this order. Their classes are $0$ and $1$, and $0 \leq 1$ in $\mathbb{R}$. The order of the theorem compares only the terms for large $n$, and trichotomy makes it total.
+
 ### The library around it
 
 `Mathlib.Algebra.Order.CauSeq.Basic` has `IsCauSeq`, `CauSeq`, `CauSeq.LimZero`, `CauSeq.Pos` and the lemmas of this section, such as `CauSeq.bounded`, `CauSeq.mul_equiv_mul` and `CauSeq.abv_pos_of_not_limZero`. `Mathlib.Algebra.Order.CauSeq.Completion` builds the quotient `CauSeq.Completion.Cauchy` and defines `CauSeq.IsComplete` and `CauSeq.lim`. `Mathlib.Basic.Real.Basic` defines `Real` with `Real.mk_eq`, `Real.mk_lt` and `Real.ratCast_lt`.
@@ -188,6 +240,9 @@ To prove $C(x)$ for each real $x$, it is enough to prove $C([f])$ for each Cauch
 6. (L) Prove that each real number is the class of a Cauchy sequence. The solution is `exists_cauSeq_mk`.
 7. (L) Prove that `Real.mk` keeps the order. The solution is `mk_le_mk_of_le`.
 8. (L) Prove that the cast from `ℚ` to `ℝ` keeps the strict order. The solution is `ratCast_lt_ratCast`.
+9. (B) Let $a_n = 2 + 1/(n + 1)$. Compute the sequence $b$ of the theorem on the inverse, and prove that $[b] = [1/2]$. *Hint.* Bound $|b_n - 1/2|$ by a multiple of $1/(n + 1)$.
+10. (B) Prove from the definitions that $x \leq y$ implies $x + z \leq y + z$, and that $x \leq y$ and $0 \leq z$ imply $x z \leq y z$. *Hint.* Use the cases of $\leq$ and the sign lemma.
+11. (C) Prove that $(x y)^{-1} = x^{-1} y^{-1}$ for all $x, y \in \mathbb{R}$, also when $x = 0$ or $y = 0$. *Hint.* Treat the junk value first.
 
 ### Notes and history
 

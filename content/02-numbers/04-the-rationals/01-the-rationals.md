@@ -17,7 +17,7 @@ modules:
   - Mathlib.Data.Rat.Cardinal
   - Mathlib.Data.Rat.Star
 explains:
-  E3: [NNRat, Rat.den_dvd]
+  E3: [NNRat, Rat.den_dvd, Rat.instDenumerable]
   E2: [Rat.mkRat_eq_divInt, Rat.num_dvd, Rat.den_eq_one_iff, Rat.num_div_eq_of_coprime, Rat.den_div_eq_of_coprime, NNRat.coe_add, Rat.toNNRat]
   E1: auto
 families: []
@@ -135,6 +135,24 @@ The statement is `r.den = 1 ↔ ↑r.num = r`, with the cast `Int.cast : ℤ →
 <?decl Rat.den_eq_one_iff?>
 :::
 
+**Theorem (ℚ is denumerable).** There is a bijection from $\mathbb{Q}$ onto $\mathbb{N}$.
+
+*Proof.* First step: an injection. For $q \in \mathbb{Q}$ with numerator $n$ and denominator $d$, put $c(q) = 2^{\lvert n \rvert} 3^{d} 5^{e}$, with $e = 1$ if $n < 0$ and $e = 0$ otherwise. If $c(q) = c(q')$, then the uniqueness of the prime factorization (Chapter 2, Section 2) gives the same exponents of $2$, $3$ and $5$. So $q$ and $q'$ have the same denominator, the same absolute value of the numerator and the same sign, and the theorem on lowest terms gives $q = q'$. So $c$ is a bijection from $\mathbb{Q}$ onto its image $S \subseteq \mathbb{N}$.
+
+Second step: $S$ is infinite. The integers $m \geq 0$ give the distinct values $c(m) = 2^m \cdot 3$, and they are all in $S$. So $S$ has no greatest element.
+
+Third step: an infinite set $S \subseteq \mathbb{N}$ is in bijection with $\mathbb{N}$. Define $u(0)$ as the least element of $S$, and $u(k + 1)$ as the least element of $S$ greater than $u(k)$. This element exists by the well ordering principle, because $S$ has no greatest element. Then $u(k) < u(k + 1)$, so $u$ is strictly increasing and injective. For surjectivity, let $s \in S$. Since $u$ is strictly increasing, $u(s) \geq s$. Let $j$ be the least number with $u(j) \geq s$. If $j = 0$, then $u(0) \leq s$ because $u(0)$ is the least element of $S$, so $u(0) = s$. If $j > 0$, then $u(j - 1) < s$, so $s$ is an element of $S$ greater than $u(j - 1)$. Thus $u(j) \leq s$ by the choice of $u(j)$, and $u(j) = s$. So $u : \mathbb{N} \to S$ is a bijection.
+
+The composite of $c$ and the inverse of $u$ is a bijection from $\mathbb{Q}$ onto $\mathbb{N}$. $\square$
+
+::: mathlib
+`Rat.instDenumerable` · `Mathlib.Data.Rat.Denumerable`
+
+The class `Denumerable α` gives a bijection `Denumerable.eqv α : α ≃ ℕ`. This instance is `Denumerable.ofEncodableOfInfinite ℚ`. It uses the injection `Rat.instEncodable`, which codes the numerator and the denominator, and the fact that `ℚ` is `Infinite`. The third step of the proof is `Nat.Subtype.denumerable`, the enumeration of an infinite subset of `ℕ` in increasing order.
+
+<?decl Rat.instDenumerable?>
+:::
+
 ### Examples
 
 **Example (Lowest terms).** For $6 / 4$, $\gcd(6, 4) = 2$, so the numerator is $3$ and the denominator is $2$. For $6 / -4$, change the signs first: the numerator is $-3$ and the denominator is $2$.
@@ -161,6 +179,10 @@ The statement is `r.den = 1 ↔ ↑r.num = r`, with the cast `Int.cast : ℤ →
 
 <?lean MathlibHandbook/V02/C04/Examples.lean#nnrat?>
 
+**Example (The first rationals of the enumeration).** The code of $0$ is $c(0) = 3$, the code of $-1$ is $2 \cdot 3 \cdot 5 = 30$, and the code of $\frac{1}{2}$ is $2 \cdot 3^2 = 18$. The numbers $9 = 3^2$ and $36 = 2^2 3^2$ are not codes, because $\frac{0}{2}$ and $\frac{2}{2}$ are not in lowest terms. The elements of $S$ up to $30$ are $3, 6, 12, 18, 24, 30$. So the bijection of the proof sends $0, 1, 2, \frac{1}{2}, 3, -1$ to $0, 1, 2, 3, 4, 5$.
+
+**Counterexample (No bijection keeps the order).** No bijection $f : \mathbb{Q} \to \mathbb{N}$ is increasing. The set $\mathbb{N}$ has a least element $0$. If $f$ were increasing, then $f^{-1}(0)$ would be a least element of $\mathbb{Q}$. But for each $q \in \mathbb{Q}$, the number $q - 1$ is less than $q$. So each bijection, also the one of the proof, mixes up the order.
+
 ### The library around it
 
 The structure `Rat` and the functions `mkRat` and `Rat.divInt` are in the core of Lean. Mathlib adds `Mathlib.Data.Rat.Init` with `NNRat`, `Mathlib.Data.Rat.Defs` with the basic lemmas (`Rat.den_ne_zero`, `Rat.num_ne_zero`, `Rat.add_divInt`), and `Mathlib.Data.Rat.Lemmas` with the divisibility lemmas. The field structure is `Rat.instField`, and `Rat.isFractionRing : IsFractionRing ℤ ℚ` connects `ℚ` to the general field of fractions. The tactic `norm_num` proves equations of rational literals.
@@ -180,6 +202,8 @@ The module `Mathlib.Data.Rat.Encodable` gives the instance `Rat.instEncodable`: 
 5. (L) Prove that $1/2 + 1/3 = 5/6$ in `ℚ`. The solution is `half_add_third`.
 6. (L) Prove that a rational number with denominator $1$ is the cast of an integer. The solution is `den_of_den_eq_one`.
 7. (L) Prove that the product of two terms of `ℚ≥0` is not negative in `ℚ`. The solution is `nnrat_mul_nonneg`.
+8. (B) Find the next three elements of $S$ after $30$, and the rationals that they code. *Hint.* Test the numbers $2^a 3^b 5^e$ with $b \geq 1$ in increasing order.
+9. (B) Prove with the method of the theorem that $\mathbb{Z} \times \mathbb{Z}$ is denumerable. *Hint.* Use four primes, two of them for the signs.
 
 ### Notes and history
 

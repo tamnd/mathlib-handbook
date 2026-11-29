@@ -7,7 +7,7 @@ modules:
   - Mathlib.Data.Complex.Basic
   - Mathlib.Data.Complex.BigOperators
 explains:
-  E2: [Complex, Complex.ext, Complex.mul_re, Complex.I_mul_I, Complex.normSq, Complex.normSq_mul, Complex.mul_conj, Complex.inv_def, Complex.mul_inv_cancel, Complex.re_sum]
+  E2: [Complex.ext, Complex.mul_re, Complex.I_mul_I, Complex.normSq, Complex.normSq_mul, Complex.mul_conj, Complex.inv_def, Complex.mul_inv_cancel, Complex.re_sum]
   E1: auto
 families: []
 requires: [V02.C05, V02.C07]
@@ -33,7 +33,7 @@ The section uses the real numbers of Chapter 7 and the casts of Chapter 5. The n
 
 #### The structure and its projections
 
-`Complex` is a structure with two fields of type `ℝ`: the real part `Complex.re` and the imaginary part `Complex.im`. The constructor is `Complex.mk`, so `⟨x, y⟩ : ℂ` is the number $x + yi$. A complex number is fixed by its two parts. This is the extensionality lemma `Complex.ext`: if `z.re = w.re` and `z.im = w.im`, then `z = w`. The form with an `iff` is `Complex.ext_iff`. The tactic `ext` applies `Complex.ext` and leaves two real goals, one for each part. Most proofs of identities in `ℂ` have this shape: `ext`, then `simp`, then `ring` on each real goal.
+`Complex` is a structure with two fields of type `ℝ`: the real part `Complex.re` and the imaginary part `Complex.im`. The constructor is `Complex.mk`, so `⟨x, y⟩ : ℂ` is the number $x + yi$. A complex number is fixed by its two parts. This is the extensionality lemma `Complex.ext`: if `z.re = w.re` and `z.im = w.im`, then `z = w`. The form with an `iff` is `Complex.ext_iff`. The tactic `ext` applies `Complex.ext` and leaves two real goals, one for each part. Most proofs of identities in `ℂ` have this shape: `ext`, then `simp`, then `ring` on each real goal. Section 2 of this chapter builds `Complex` and proves that it is a field in full.
 
 The lemma `Complex.eta` states `⟨z.re, z.im⟩ = z`. The lemmas `Complex.forall` and `Complex.exists` replace a quantifier over `ℂ` with two quantifiers over `ℝ`. The equivalence `Complex.equivRealProd : ℂ ≃ ℝ × ℝ` sends $z$ to the pair $(\operatorname{re} z, \operatorname{im} z)$, and `Complex.equivRealProdAddHom` is the same map as an additive equivalence. The two projections are surjective: `Complex.re_surjective`, `Complex.im_surjective` and `Complex.range_re`.
 

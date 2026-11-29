@@ -10,7 +10,7 @@ modules:
   - Mathlib.Data.Nat.DvdSequence
   - Mathlib.Data.Nat.Hyperoperation
 explains:
-  E2: [Nat.count_succ, Nat.nth_count, Nat.count_nth_of_infinite, Nat.filter_Ico_card_eq_of_periodic, Nat.fib_add_two, Nat.fib_add, Nat.fib_gcd, Nat.zeckendorfEquiv]
+  E2: [Nat.count_succ, Nat.nth_count, Nat.count_nth_of_infinite, Nat.filter_Ico_card_eq_of_periodic, Nat.fib_add_two, Nat.fib_add, Nat.fib_gcd]
   E1: auto
 families: []
 requires: [V01.C05]
@@ -99,7 +99,7 @@ The module `Mathlib.Data.Nat.DvdSequence` gives the names for this property. A f
 
 Each natural number is a sum of Fibonacci numbers with indices that are at least $2$ apart, and this sum is unique. The module `Mathlib.Data.Nat.Fib.Zeckendorf` states it with lists of indices. The predicate `List.IsZeckendorfRep l` says that the list $l$ decreases by at least $2$ at each step and that its last element is at least $2$. The function `Nat.greatestFib n` is the largest index $k$ with $F_k \leq n$, and `Nat.zeckendorf n` is the greedy list: $n = 0$ gives the empty list, and otherwise the list starts with $k = \mathrm{greatestFib}(n)$ and continues with the list of $n - F_k$ (`Nat.zeckendorf_of_pos`).
 
-**Theorem (`Nat.zeckendorfEquiv`).** The map $l \mapsto \sum_{k \in l} F_k$ is a bijection from the Zeckendorf lists onto $\mathbb{N}$, and its inverse is `Nat.zeckendorf`.
+**Theorem (`Nat.zeckendorfEquiv`).** The map $l \mapsto \sum_{k \in l} F_k$ is a bijection from the Zeckendorf lists onto $\mathbb{N}$, and its inverse is `Nat.zeckendorf`. Section 8 of this chapter proves it in full.
 
 *Proof sketch.* The greedy list is a Zeckendorf list (`Nat.isZeckendorfRep_zeckendorf`): if $k = \mathrm{greatestFib}(n)$, then $n < F_{k + 1}$, so $n - F_k < F_{k + 1} - F_k = F_{k - 1}$, and the next index is at most $k - 2$. Its sum is $n$ (`Nat.sum_zeckendorf_fib`). For uniqueness, a Zeckendorf list with first index $k$ has a sum less than $F_{k + 1}$ (`List.IsZeckendorfRep.sum_fib_lt`), so its first index is the greatest index of its sum, and the rest follows by induction (`Nat.zeckendorf_sum_fib`). $\square$
 
