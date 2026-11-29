@@ -10,8 +10,15 @@ modules:
   - Mathlib.Topology.VectorBundle.Riemannian
 explains:
   E3: [VectorBundle, Bundle.Trivialization.coordChangeL, VectorBundleCore, Bundle.RiemannianMetric]
-  E2: [Bundle.Trivialization.IsLinear, Bundle.Trivialization.linearEquivAt, Bundle.Trivialization.continuousLinearEquivAt, Bundle.Trivialization.continuousLinearEquivAt_apply, Bundle.Trivialization.continuousLinearMapAt, Bundle.Trivialization.symmL, VectorBundle.continuousLinearEquivAt, VectorBundle.continuousOn_coordChange', VectorBundle.trivialization_linear', Bundle.Trivialization.symm_coordChangeL, Bundle.zeroSection, Bundle.Trivialization.continuous_zeroSection, VectorBundle.completeSpace, VectorBundleCore.Fiber, VectorBundleCore.localTriv, VectorBundleCore.localTriv_apply, VectorBundleCore.localTriv_coordChange_eq, VectorBundleCore.coordChange_linear_comp, VectorBundleCore.fiberBundle, VectorBundleCore.vectorBundle, VectorBundleCore.toFiberBundleCore, trivialVectorBundleCore, VectorPrebundle, Bundle.Trivial.vectorBundle, VectorBundle.prod, VectorBundle.pullback, Bundle.Pretrivialization.continuousLinearMapCoordChange, Bundle.Pretrivialization.continuousOn_continuousLinearMapCoordChange, Bundle.ContinuousLinearMap.vectorPrebundle, Bundle.ContinuousLinearMap.vectorBundle, Bundle.Trivialization.continuousLinearMap, Bundle.ContinuousAlternatingMap.instVectorBundle, VectorBundle.finiteDimensional, VectorBundle.finrank_eq, Bundle.RiemannianBundle, Bundle.ContinuousRiemannianMetric, IsContinuousRiemannianBundle, Continuous.inner_bundle]
+  E2: [Bundle.Trivialization.IsLinear, Bundle.Trivialization.linearEquivAt, Bundle.Trivialization.continuousLinearEquivAt, Bundle.Trivialization.continuousLinearEquivAt_apply, Bundle.Trivialization.continuousLinearMapAt, Bundle.Trivialization.symmL, Bundle.Trivialization.linearMapAt, Bundle.Trivialization.symmₗ, VectorBundle.continuousLinearEquivAt, VectorBundle.continuousOn_coordChange', VectorBundle.trivialization_linear', Bundle.Trivialization.symm_coordChangeL, Bundle.zeroSection, Bundle.Trivialization.continuous_zeroSection, VectorBundle.completeSpace, VectorBundleCore.Fiber, VectorBundleCore.localTriv, VectorBundleCore.localTriv_apply, VectorBundleCore.localTriv_coordChange_eq, VectorBundleCore.coordChange_linear_comp, VectorBundleCore.fiberBundle, VectorBundleCore.vectorBundle, VectorBundleCore.toFiberBundleCore, trivialVectorBundleCore, VectorPrebundle, Bundle.Trivial.vectorBundle, VectorBundle.prod, VectorBundle.pullback, Bundle.Pretrivialization.continuousLinearMapCoordChange, Bundle.Pretrivialization.continuousOn_continuousLinearMapCoordChange, Bundle.ContinuousLinearMap.vectorPrebundle, Bundle.ContinuousLinearMap.vectorBundle, Bundle.Trivialization.continuousLinearMap, Bundle.ContinuousAlternatingMap.instVectorBundle, VectorBundle.finiteDimensional, VectorBundle.finrank_eq, Bundle.RiemannianBundle, Bundle.ContinuousRiemannianMetric, IsContinuousRiemannianBundle, Continuous.inner_bundle]
   E1: auto
+lower:
+  Bundle.Trivialization.IsLinear: "the condition on one trivialization in the definition of VectorBundle, asked by its field trivialization_linear'"
+  Bundle.Trivialization.linearEquivAt: "the algebraic part of Bundle.Trivialization.continuousLinearEquivAt, without the topology"
+  Bundle.Trivialization.continuousLinearMapAt: "the form of Bundle.Trivialization.continuousLinearEquivAt for every base point, with the value 0 outside the base set"
+  Bundle.Trivialization.symmL: "the inverse direction of Bundle.Trivialization.continuousLinearMapAt, with the value 0 outside the base set"
+  Bundle.Trivialization.linearMapAt: "the linear map under Bundle.Trivialization.continuousLinearMapAt, without the continuity"
+  Bundle.Trivialization.symmₗ: "the linear map under Bundle.Trivialization.symmL, without the continuity"
 families: []
 requires: [V13.C01, V16.C01, V16.C02, V16.C03, V16.C06]
 reads_with: []
@@ -35,6 +42,8 @@ This section uses Section 1 and the operator norm of Volume 16, Chapter 2. It pr
 Let $\Bbbk$ be a nontrivially normed field, $B$ a topological space, $F$ a normed space over $\Bbbk$, and $E : B \to \mathrm{Type}$ a family of $\Bbbk$-modules with a topology on each $E_b$. Let $E$ be a fiber bundle with fiber $F$, as in Section 1.
 
 **Definition (Linear trivialization).** A trivialization $e$ of $E$ with base set $U$ is linear if for each $b \in U$ the map $e_b : E_b \to F$, $v \mapsto \mathrm{pr}_2(e(b, v))$, is $\Bbbk$-linear.
+
+**Definition (Fiber maps of a linear trivialization).** For $b \in U$, write $e_b^\ast : F \to E_b$ for the map with $e(b, e_b^\ast(w)) = (b, w)$. For $b \notin U$, put $e_b = 0$ and $e_b^\ast = 0$. Then $e_b$ and $e_b^\ast$ are linear for every $b$, and inverse to each other for $b \in U$. The value $0$ makes $b \mapsto e_b$ a map on all of $B$.
 
 **Definition (Coordinate change).** Let $e, e'$ be linear trivializations with base sets $U, U'$. For $b \in U \cap U'$ the coordinate change is $g_{e e'}(b) = e'_b \circ e_b^{-1} : F \to F$. Mathlib extends it by the identity for $b \notin U \cap U'$.
 
@@ -153,6 +162,10 @@ Mathlib makes the norm with `InnerProductSpace.Core.toNormedAddCommGroupOfTopolo
 `Bundle.Trivialization.continuousLinearEquivAt` · `Mathlib.Topology.VectorBundle.Basic`
 
 `Bundle.Trivialization.continuousLinearEquivAt R e b hb : E b ≃L[R] F` is the first theorem above. `Bundle.Trivialization.continuousLinearMapAt` and `Bundle.Trivialization.symmL` are the two directions as maps defined for all `b`, with value `0` outside the base set. `VectorBundle.continuousLinearEquivAt R F E b` uses the trivialization of the atlas at `b`. `Bundle.Trivialization.continuous_zeroSection` is the zero section theorem.
+
+- `Bundle.Trivialization.linearEquivAt`: for $b \in U$, $e_b$ as a linear equivalence `E b ≃ₗ[R] F`.
+- `Bundle.Trivialization.linearMapAt`: $e_b$ as a linear map `E b →ₗ[R] F` for every `b`.
+- `Bundle.Trivialization.symmₗ`: $e_b^\ast$ as a linear map `F →ₗ[R] E b`, zero outside the base set.
 
 <?decl Bundle.Trivialization.continuousLinearEquivAt?>
 <?decl Bundle.Trivialization.continuous_zeroSection?>

@@ -6,8 +6,10 @@ modules:
   - Mathlib.Geometry.Manifold.Instances.UnitsOfNormedAlgebra
 explains:
   E3: [EuclideanSpace.instIsManifoldSphere, Units.instLieGroupModelWithCornersSelf]
-  E2: [stereoToFun, stereoInvFunAux, stereoInvFun, stereoInvFunAux_mem, stereo_left_inv, stereo_right_inv, contDiffOn_stereoToFun, contDiff_stereoInvFunAux, stereographic'_source, stereographic'_target, EuclideanSpace.instChartedSpaceSphere, sphere_ext_iff]
+  E2: [stereoToFun, stereoInvFunAux, stereoInvFun, stereoInvFunAux_mem, stereo_left_inv, stereo_right_inv, contDiffOn_stereoToFun, contDiff_stereoInvFunAux, stereographic'_source, stereographic'_target, EuclideanSpace.instChartedSpaceSphere, sphere_ext_iff, contMDiff_coe_sphere]
   E1: auto
+lower:
+  contMDiff_coe_sphere: "an API lemma of the instance EuclideanSpace.instIsManifoldSphere, the smoothness of the inclusion from contDiff_stereoInvFunAux"
 families: []
 requires: [V23.C01, V16.C02, V16.C06, V16.C07, V17.C04, V17.C07]
 reads_with: []
@@ -85,6 +87,18 @@ Let $v, v' \in S$. The change of charts $\psi_v^{-1} \gg \psi_{v'}$ is the map $
 <?decl sphere_ext_iff?>
 :::
 
+**Proposition (The inclusion of the sphere).** The inclusion $\iota : S \to E$ is $C^m$ for every order $m$, for the model $\mathcal{R}^n$ on $S$ and the trivial model on $E$, in the sense of Chapter 3.
+
+*Proof.* The map $\iota$ is continuous. Let $x \in S$. The chart of $E$ is the identity, and the chart of $S$ at $x$ is $\psi_{-x}$ with the target $\mathbb{R}^n$. Read in these charts, $\iota$ is the map $y \mapsto \tau_{-x}(U_{-x}^{-1}(y))$ on $\mathbb{R}^n$. The map $U_{-x}^{-1}$ is continuous and linear, and $\tau_{-x}$ is analytic on $E$, as in the proof of the theorem. So the composite is $C^m$ on $\mathbb{R}^n$ for every $m$. $\square$
+
+::: mathlib
+`contMDiff_coe_sphere` · `Mathlib.Geometry.Manifold.Instances.Sphere`
+
+`contMDiff_coe_sphere` states `ContMDiff (𝓡 n) 𝓘(ℝ, E) m (Subtype.val : sphere (0 : E) 1 → E)` for every `m`, under `[Fact (finrank ℝ E = n + 1)]`. Its proof uses `contDiff_stereoInvFunAux`, as above.
+
+<?decl contMDiff_coe_sphere?>
+:::
+
 Let $R$ be a complete normed ring and a normed algebra over $\mathbb{K}$. Its group of units $R^\times$ is an open subset of $R$ (`Units.isOpen`, Volume 16, Chapter 2), and the inclusion $R^\times \to R$ is a homeomorphism onto it. Section 3 makes $R^\times$ a manifold with one chart, the inclusion, and the trivial model of $R$.
 
 **Theorem (The units form a Lie group).** For every order $n$, the maps $(a, b) \mapsto ab$ from $R^\times \times R^\times$ to $R^\times$ and $a \mapsto a^{-1}$ from $R^\times$ to $R^\times$ are $C^n$ when read in the chart. So $R^\times$ is a Lie group with the trivial model of $R$.
@@ -116,7 +130,7 @@ The instance `Units.instLieGroupModelWithCornersSelf` gives `LieGroup 𝓘(𝕜,
 
 ### The library around it
 
-The sphere module also proves that the inclusion of the sphere in $E$ is analytic (`contMDiff_coe_sphere`), that the antipodal map is analytic (`contMDiff_neg_sphere`), and that the unit circle of $\mathbb{C}$ is a Lie group with the model $\mathcal{R}^1$. The units module shows that a smooth action of $R$ on a manifold restricts to a smooth action of $R^\times$ (`Units.contMDiffSMul`). Chapter 8, Section 3 studies Lie groups and their Lie algebras.
+The sphere module also proves that the inclusion of the sphere in $E$ is analytic (`contMDiff_coe_sphere`, proved above), that the antipodal map is analytic (`contMDiff_neg_sphere`), and that the unit circle of $\mathbb{C}$ is a Lie group with the model $\mathcal{R}^1$. The units module shows that a smooth action of $R$ on a manifold restricts to a smooth action of $R^\times$ (`Units.contMDiffSMul`). Chapter 8, Section 3 studies Lie groups and their Lie algebras.
 
 Common errors of a learner:
 

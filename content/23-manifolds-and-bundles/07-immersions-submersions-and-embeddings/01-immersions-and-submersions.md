@@ -8,8 +8,18 @@ modules:
   - Mathlib.Geometry.Manifold.Submersion
 explains:
   E3: [Manifold.IsImmersionAt, Manifold.IsSubmersionAt, Manifold.LiftSourceTargetPropertyAt, Manifold.IsImmersion]
-  E2: [Manifold.LocalPresentationAt, Manifold.IsLocalSourceTargetProperty, Manifold.ImmersionAtProp, Manifold.SubmersionAtProp, Manifold.IsImmersionAtOfComplement, Manifold.IsSubmersion, IsOpen.isImmersionAt, isOpen_isSubmersionAt, Manifold.IsImmersionAt.isDiffImmersionAt, Manifold.IsImmersionAt.mfderiv_injective, IsDiffImmersionAt, IsDiffImmersionAt.of_injective_of_finiteDimensional, Manifold.IsImmersionAt.prodMap, ModelWithCorners.isImmersion, Manifold.IsSubmersion.id]
+  E2: [Manifold.LocalPresentationAt, Manifold.IsLocalSourceTargetProperty, Manifold.ImmersionAtProp, Manifold.SubmersionAtProp, Manifold.IsImmersionAtOfComplement, Manifold.IsSubmersion, IsOpen.isImmersionAt, isOpen_isSubmersionAt, Manifold.IsImmersionAt.isDiffImmersionAt, Manifold.IsImmersionAt.mfderiv_injective, IsDiffImmersionAt, IsDiffImmersionAt.of_injective_of_finiteDimensional, Manifold.IsImmersionAt.prodMap, ModelWithCorners.isImmersion, Manifold.IsSubmersion.id, Manifold.IsImmersion.id, Manifold.IsImmersion.of_opens]
   E1: auto
+lower:
+  IsOpen.isImmersionAt: "the case of immersions of IsOpen.liftSourceTargetPropertyAt, the openness of a property of local presentations"
+  Manifold.IsImmersionAt.isDiffImmersionAt: "the differential form of Manifold.IsImmersionAt, a left inverse of mfderiv by the chain rule"
+  Manifold.IsImmersionAt.mfderiv_injective: "the injectivity that follows from Manifold.IsImmersionAt.isDiffImmersionAt"
+  Manifold.IsImmersionAtOfComplement: "the form of Manifold.IsImmersionAt with a fixed complement, the lift of Manifold.ImmersionAtProp"
+  Manifold.IsImmersionAt.prodMap: "the product of two Manifold.IsImmersionAt, from product charts and a reordering of the factors"
+  ModelWithCorners.isImmersion: "the first example of Manifold.IsImmersion, the model itself written as the identity in charts"
+  Manifold.IsImmersion.id: "the first example of Manifold.IsImmersion, with the trivial complement"
+  Manifold.IsImmersion.of_opens: "the inclusion of an open subset as a Manifold.IsImmersion, the case of Manifold.IsImmersion.id for restricted charts"
+  isOpen_isSubmersionAt: "the case of submersions of IsOpen.liftSourceTargetPropertyAt, the openness of a property of local presentations, through isOpen_isSubmersionAtOfComplement"
 families: []
 requires: [V23.C02, V23.C03, V23.C04, V17.C06]
 reads_with: []
@@ -113,6 +123,14 @@ $$\tilde\psi' \circ (\Phi \circ f) \circ \tilde\varphi^{-1} = \tilde\psi \circ f
 on the target of $\tilde\varphi$. $\square$
 
 Mathlib proves (2) with `IsImmersion.of_opens` for `s : TopologicalSpace.Opens M` and the map `Subtype.val`, and (3) with `IsImmersion.comp_diffeomorph`. All three need `IsManifold`. The composite of two immersions is not in the index of this edition.
+
+**Proposition (Products).** If $f : M \to N$ is an immersion at $x$ with complement $F$ and $g : M' \to N'$ is an immersion at $x'$ with complement $F'$, then $f \times g$ is an immersion at $(x, x')$ with complement $F \times F'$.
+
+*Proof.* Take presentations $(\varphi, \psi)$ with $A$ for $f$ and $(\varphi', \psi')$ with $A'$ for $g$. The product charts $\varphi \times \varphi'$ and $\psi \times \psi'$ are in the maximal atlases of the products, and $(f \times g)(\operatorname{dom}\varphi \times \operatorname{dom}\varphi') \subseteq \operatorname{dom}\psi \times \operatorname{dom}\psi'$. In these charts $f \times g$ reads $(u, u') \mapsto (A(u, 0), A'(u', 0))$. Put $C((u, u'), (w, w')) = (A(u, w), A'(u', w'))$. It is $A \times A'$ composed with a reordering of the factors, so it is a continuous linear isomorphism, and the written map is $C((u, u'), 0)$. $\square$
+
+**Proposition (Models).** A model with corners $I : H \to E$, as a map from $H$ with the model $I$ to $E$ with the trivial model, is an immersion with complement $\{0\}$.
+
+*Proof.* The charts of $H$ and of $E$ are identities, so $I$ written in extended charts is $I \circ I^{-1}$ on $\mathrm{range}\, I$, the map $u \mapsto u$. With $A(u, 0) = u$ this is the normal form at every point. $\square$
 
 **Theorem (Differential of an immersion).** Let $n \ge 1$ and let $f$ be an immersion at $x$. Then the differential $df_x : T_xM \to T_{f(x)}N$ has a continuous linear left inverse. In particular, it is injective.
 

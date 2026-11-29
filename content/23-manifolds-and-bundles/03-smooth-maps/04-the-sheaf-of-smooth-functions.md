@@ -3,8 +3,14 @@ title: The sheaf of smooth functions
 kind: api
 modules: [Mathlib.Geometry.Manifold.Sheaf.Basic, Mathlib.Geometry.Manifold.Sheaf.Smooth, Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace]
 explains:
-  E2: [StructureGroupoid.LocalInvariantProp.sheaf, smoothSheaf, smoothSheaf.eval_surjective, smoothSheafCommRing, smoothSheafCommRing.isUnit_stalk_iff, ChartedSpace.locallyRingedSpace, ChartedSpace.locallyRingedSpaceMap]
+  E2: [StructureGroupoid.LocalInvariantProp.sheaf, smoothSheaf, smoothSheaf.eval_surjective, smoothSheafCommRing, ChartedSpace.locallyRingedSpaceMap]
   E1: auto
+lower:
+  StructureGroupoid.LocalInvariantProp.sheaf: "the general construction behind smoothSheaf: the sheaf of types of the local predicate StructureGroupoid.LocalInvariantProp.localPredicate"
+  smoothSheaf: "the special case of StructureGroupoid.LocalInvariantProp.sheaf for smoothness, the sheaf of types under smoothSheafCommRing"
+  smoothSheaf.eval_surjective: "a first property of smoothSheaf.eval, proved with the constant maps"
+  smoothSheafCommRing: "the structure sheaf that ChartedSpace.locallyRingedSpace bundles, treated with it in Section 5 of this chapter"
+  ChartedSpace.locallyRingedSpaceMap: "the functorial part of ChartedSpace.locallyRingedSpace: the morphism that a smooth map gives"
 families: []
 requires: [V23.C01, V23.C02, V28.C01, V28.C02]
 reads_with: []
@@ -67,7 +73,7 @@ For the sheaf of commutative rings, `smoothSheafCommRing.forgetStalk` identifies
 
 #### Manifolds as locally ringed spaces
 
-The structure sheaf of $M$ is `smoothSheafCommRing IM 𝓘(𝕜) M 𝕜`, where `𝓘(𝕜)` is the model `modelWithCornersSelf` of the field $\mathbb{K}$ over itself. The main theorem of the module `Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace` is `smoothSheafCommRing.isUnit_stalk_iff`: a germ $f$ at $x$ is a unit exactly when it is not in the kernel of `smoothSheafCommRing.eval`, that is, when its value at $x$ is not zero.
+The structure sheaf of $M$ is `smoothSheafCommRing IM 𝓘(𝕜) M 𝕜`, where `𝓘(𝕜)` is the model `modelWithCornersSelf` of the field $\mathbb{K}$ over itself. The main theorem of the module `Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace` is `smoothSheafCommRing.isUnit_stalk_iff`: a germ $f$ at $x$ is a unit exactly when it is not in the kernel of `smoothSheafCommRing.eval`, that is, when its value at $x$ is not zero. Section 5 of this chapter proves it in full, with the definition `ChartedSpace.locallyRingedSpace`.
 
 One direction holds in every ring: a ring homomorphism sends units to units, and the units of $\mathbb{K}$ are the nonzero elements. For the other direction, represent the germ by a smooth function $f$ on an open neighbourhood $U$ of $x$ with $f(x) \neq 0$. The set $V \subseteq U$ where $f$ is not zero is open and contains $x$, and $1/f$ is smooth on $V$. The germ of $1/f$ is the inverse of the germ of $f$.
 
@@ -76,7 +82,7 @@ The consequences follow in order.
 1. `smoothSheafCommRing.nonunits_stalk` says that the nonunits of the stalk form the kernel of evaluation.
 2. The instance `smoothSheafCommRing.instLocalRing_stalk` gives `IsLocalRing` for the stalk, because a sum of two germs that vanish at $x$ vanishes at $x$.
 3. `ChartedSpace.locallyRingedSpace` is $M$ as an object of `AlgebraicGeometry.LocallyRingedSpace`, with the structure sheaf.
-4. `ChartedSpace.locallyRingedSpaceMap` is the morphism of locally ringed spaces that a smooth map $f : M \to N$ gives. Its map of spaces is $f$ (the simp lemma `ChartedSpace.locallyRingedSpaceMap_base`), and its map of sheaves is `ContMDiff.smoothSheafCommRingHom`. The lemma `ChartedSpace.stalkMap_locallyRingedSpaceMap_evalHom` says that the map on stalks commutes with evaluation.
+4. `ChartedSpace.locallyRingedSpaceMap` is the morphism of locally ringed spaces that a smooth map $f : M \to N$ gives. Its map of spaces is $f$ (the simp lemma `ChartedSpace.locallyRingedSpaceMap_base`), and its map of sheaves is `ContMDiff.smoothSheafCommRingHom`. It is a morphism of locally ringed spaces because the map on stalks commutes with evaluation, so it sends a germ that vanishes at $f(x)$ to a germ that vanishes at $x$, and a nonunit to a nonunit by the theorem on units. The lemma `ChartedSpace.stalkMap_locallyRingedSpaceMap_evalHom` says that the map on stalks commutes with evaluation.
 5. `ChartedSpace.locallyRingedSpace_id` and `ChartedSpace.locallyRingedSpace_comp` say that the construction respects identities and composition.
 6. For an open set $U$ of $M$, the inclusion of $U$ is an open immersion in the sense of `AlgebraicGeometry.LocallyRingedSpace.IsOpenImmersion`, and `ChartedSpace.restrictLocallyRingedSpaceIso` identifies the locally ringed space of the manifold $U$ with the restriction of the locally ringed space of $M$ to $U$.
 

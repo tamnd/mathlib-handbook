@@ -14,7 +14,7 @@ modules:
   - Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
 explains:
   E3: [VectorField.lieBracket, VectorField.mlieBracket, ContMDiffSection, extDeriv, VectorField.mpullback, VectorField.leibniz_identity_mlieBracket]
-  E2: [VectorField.lieBracket_eq, VectorField.lieBracket_swap, VectorField.leibniz_identity_lieBracket, VectorField.lieBracket_smul_left, VectorField.fderiv_apply_lieBracket, VectorField.pullback, VectorField.pullback_lieBracket, VectorField.mpullback_mlieBracket, ContMDiffAt.mlieBracket_vectorField, extDeriv_extDeriv, extDeriv_apply_vectorField, PointDerivation, IsLocalFrameOn, TensorialAt]
+  E2: [VectorField.lieBracket_eq, VectorField.lieBracket_swap, VectorField.leibniz_identity_lieBracket, VectorField.lieBracket_smul_left, VectorField.fderiv_apply_lieBracket, VectorField.pullback, VectorField.pullback_lieBracket, VectorField.mpullback_mlieBracket, ContMDiffAt.mlieBracket_vectorField, extDeriv_extDeriv, extDeriv_apply_vectorField, PointDerivation, IsLocalFrameOn]
   E1: auto
 families: []
 requires: [V23.C03, V23.C04, V23.C05, V17.C04, V08.C01]
@@ -161,7 +161,7 @@ The Jacobi identity is stated as a Leibniz identity: `leibniz_identity_lieBracke
 
 ### The library around it
 
-Smooth sections of a vector bundle form a module: `ContMDiffSection I F n V`, with notation `Cₛ^n⟮I; F, V⟯`, has instances of additive group and of module over $\mathbb{K}$. Point derivations `PointDerivation I x` are the derivations of the algebra of germs at $x$; the docstring warns that they agree with tangent vectors only for finite-dimensional $C^\infty$ real manifolds. A local frame `IsLocalFrameOn I F n s U` is a family of $C^n$ sections that is a basis at each point of $U$; `Bundle.Trivialization.localFrame` builds one from a trivialization. `TensorialAt` says that an operation on sections respects sums and products by germs of differentiable functions at a point, so that its value depends only on the value of the section there. Section 4 of this chapter uses it for covariant derivatives, the operations $\nabla_X \sigma$ that `CovariantDerivative` bundles.
+Smooth sections of a vector bundle form a module: `ContMDiffSection I F n V`, with notation `Cₛ^n⟮I; F, V⟯`, has instances of additive group and of module over $\mathbb{K}$. Point derivations `PointDerivation I x` are the derivations of the algebra of germs at $x$; the docstring warns that they agree with tangent vectors only for finite-dimensional $C^\infty$ real manifolds. A local frame `IsLocalFrameOn I F n s U` is a family of $C^n$ sections that is a basis at each point of $U$; `Bundle.Trivialization.localFrame` builds one from a trivialization. `TensorialAt` says that an operation on sections respects sums and products by germs of differentiable functions at a point, so that its value depends only on the value of the section there. Section 4 of this chapter uses it for covariant derivatives, the operations $\nabla_X \sigma$ that `CovariantDerivative` bundles. Section 5 of this chapter proves the criterion in full.
 
 ::: mathlib
 `ContMDiffSection` · `Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection`

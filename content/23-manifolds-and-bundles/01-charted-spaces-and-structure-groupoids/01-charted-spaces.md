@@ -7,6 +7,8 @@ explains:
   E3: [ChartedSpace, chartAt, atlas, ChartedSpace.discreteTopology]
   E2: [mem_chart_source, chart_mem_atlas, chart_source_mem_nhds, chartedSpaceSelf, chartAt_self_eq, ModelProd, prodChartedSpace, prodChartedSpace_chartAt, piChartedSpace, ChartedSpace.comp, ChartedSpace.locallyCompactSpace, ChartedSpace.t1Space, ChartedSpace.secondCountable_of_countable_cover, ChartedSpaceCore, ChartedSpaceCore.toChartedSpace]
   E1: auto
+lower:
+  ChartedSpaceCore.toChartedSpace: "the constructor that turns the data of the structure ChartedSpaceCore into a ChartedSpace, the Lean form of the theorem on the topology from charts in this section"
 families: []
 requires: [V13.C01, V13.C04]
 reads_with: []

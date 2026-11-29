@@ -9,8 +9,13 @@ modules:
   - Mathlib.Geometry.Manifold.PoincareConjecture
 explains:
   E3: [Diffeomorph, IsLocalDiffeomorphAt, IsLocalDiffeomorph, IsLocalDiffeomorph.diffeomorphOfBijective]
-  E2: [Diffeomorph.toHomeomorph, Diffeomorph.refl, Diffeomorph.symm, Diffeomorph.trans, Diffeomorph.contMDiff, Diffeomorph.toContMDiffMap, Diffeomorph.prodCongr, Diffeomorph.prodComm, Diffeomorph.contMDiff_comp_diffeomorph_iff, Diffeomorph.contMDiff_diffeomorph_comp_iff, ContinuousLinearEquiv.toDiffeomorph, ModelWithCorners.transContinuousLinearEquiv, ContinuousLinearEquiv.toTransContinuousLinearEquiv, PartialDiffeomorph, IsLocalDiffeomorphOn, isLocalDiffeomorph_iff, Diffeomorph.isLocalDiffeomorph, IsLocalDiffeomorph.isLocalHomeomorph, IsLocalDiffeomorph.isOpenMap, IsLocalDiffeomorph.isOpen_range, IsLocalDiffeomorphAt.comp, IsLocalDiffeomorphAt.contMDiffAt, IsLocalDiffeomorphAt.localInverse, IsLocalDiffeomorphAt.isInvertible_mfderiv, Diffeomorph.isInvertible_mfderiv, DiffeologicalSpace, Diffeology.IsPlot, Diffeology.DSmooth, Diffeology.dTopology, Diffeology.IsContDiffCompatible, NormedSpace.toDiffeology]
+  E2: [Diffeomorph.toHomeomorph, Diffeomorph.refl, Diffeomorph.symm, Diffeomorph.trans, Diffeomorph.contMDiff, Diffeomorph.toContMDiffMap, Diffeomorph.prodCongr, Diffeomorph.prodComm, Diffeomorph.contMDiff_comp_diffeomorph_iff, Diffeomorph.contMDiff_diffeomorph_comp_iff, ContinuousLinearEquiv.toDiffeomorph, ModelWithCorners.transContinuousLinearEquiv, ContinuousLinearEquiv.toTransContinuousLinearEquiv, PartialDiffeomorph, IsLocalDiffeomorphOn, isLocalDiffeomorph_iff, Diffeomorph.isLocalDiffeomorph, IsLocalDiffeomorph.isLocalHomeomorph, IsLocalDiffeomorph.isOpenMap, IsLocalDiffeomorph.isOpen_range, IsLocalDiffeomorphAt.comp, IsLocalDiffeomorphAt.contMDiffAt, IsLocalDiffeomorphAt.localInverse, IsLocalDiffeomorphAt.isInvertible_mfderiv, Diffeomorph.isInvertible_mfderiv, Diffeomorph.mfderivToContinuousLinearEquiv, DiffeologicalSpace, Diffeology.IsPlot, Diffeology.DSmooth, Diffeology.dTopology, Diffeology.IsContDiffCompatible, NormedSpace.toDiffeology]
   E1: auto
+lower:
+  Diffeomorph.mfderivToContinuousLinearEquiv: "the API of the definition Diffeomorph: it packages the invertible derivative of Diffeomorph.isInvertible_mfderiv as a continuous linear equivalence"
+  IsLocalDiffeomorph.isLocalHomeomorph: "a first consequence of the definition IsLocalDiffeomorph, a step towards IsLocalDiffeomorph.diffeomorphOfBijective"
+  IsLocalDiffeomorph.isOpen_range: "a corollary of IsLocalDiffeomorph.isOpenMap applied to the whole space"
+  IsLocalDiffeomorphOn: "the form of IsLocalDiffeomorph for a subset: the predicate IsLocalDiffeomorphAt at every point of the subset"
 families: []
 requires: [V23.C01, V23.C02, V17.C04]
 reads_with: []
@@ -57,6 +62,8 @@ Fix models $I$ and $J$ over $\mathbb{K}$, charted spaces $M$ over $H$ and $N$ ov
 <?decl IsLocalDiffeomorph?>
 :::
 
+**Definition (The derivative of a diffeomorphism as an isomorphism).** Let $h : M \to N$ be a $C^n$ diffeomorphism with $n \ne 0$, and let $x \in M$. The derivative $T_x h : T_x M \to T_{h(x)} N$ of Chapter 4 is an isomorphism of topological vector spaces, with inverse $T_{h(x)} h^{-1}$. It is the tool that transports a tangent vector or a linear structure from $M$ to $N$ along $h$. The isomorphism comes from the chain rule of Chapter 4, Section 1, applied to $h^{-1} \circ h = \mathrm{id}_M$ and $h \circ h^{-1} = \mathrm{id}_N$. Both maps are differentiable because $n \ge 1$. So $T_{h(x)} h^{-1} \circ T_x h$ and $T_x h \circ T_{h(x)} h^{-1}$ are identities.
+
 ### Theorems and proofs
 
 **Theorem (The groupoid of diffeomorphisms).** The identity of $M$ is a $C^n$ diffeomorphism. The inverse of a $C^n$ diffeomorphism is one, and so is the composite of two. Each $C^n$ diffeomorphism is a homeomorphism.
@@ -99,7 +106,7 @@ Fix models $I$ and $J$ over $\mathbb{K}$, charted spaces $M$ over $H$ and $N$ ov
 
 ### The library around it
 
-Chapter 4 defines the derivative $\mathrm{mfderiv}$. With it, `Diffeomorph.isInvertible_mfderiv` and `IsLocalDiffeomorphAt.isInvertible_mfderiv` say that the derivative of a diffeomorphism, or of a local diffeomorphism at $x$, is invertible, under the hypothesis `n ≠ 0`. The converse, the inverse function theorem on manifolds, needs a complete model space. Chapter 2, Section 3 uses diffeomorphisms to show that they preserve interior and boundary.
+Chapter 4 defines the derivative $\mathrm{mfderiv}$. With it, `Diffeomorph.isInvertible_mfderiv` and `IsLocalDiffeomorphAt.isInvertible_mfderiv` say that the derivative of a diffeomorphism, or of a local diffeomorphism at $x$, is invertible, under the hypothesis `n ≠ 0`. The converse, the inverse function theorem on manifolds, needs a complete model space. Chapter 2, Section 3 uses diffeomorphisms to show that they preserve interior and boundary. The definition `Diffeomorph.mfderivToContinuousLinearEquiv Φ hn x` turns this fact into data: it is the derivative of `Φ` at `x` as a continuous linear equivalence `TangentSpace I x ≃L[𝕜] TangentSpace J (Φ x)`, and its coercion is `mfderiv` of `Φ` at `x`.
 
 The module `Mathlib.Geometry.Diffeology.Basic` starts a different approach to smooth spaces. A diffeological space is a type $X$ with, for every $n$, a set of maps $\mathbb{R}^n \to X$, the *plots*. The plots contain the constant maps, are closed under composition with smooth maps $\mathbb{R}^m \to \mathbb{R}^n$, and form a local condition. The class is `DiffeologicalSpace`, and `Diffeology.IsPlot p` says that `p : EuclideanSpace ℝ (Fin n) → X` is a plot. A map is smooth (`Diffeology.DSmooth`) if its composite with every plot is a plot. Every diffeology defines a topology, the D-topology `Diffeology.dTopology`, in which a set is open when its preimage under every plot is open. A finite dimensional real normed space has the diffeology of its $C^\infty$ maps, `NormedSpace.toDiffeology`, and the class `Diffeology.IsContDiffCompatible` says that a diffeology is this one. It is a definition and not an instance, to avoid two instances on spaces such as `Fin n → ℝ`. Diffeological spaces include quotients and spaces of maps, which are not manifolds.
 

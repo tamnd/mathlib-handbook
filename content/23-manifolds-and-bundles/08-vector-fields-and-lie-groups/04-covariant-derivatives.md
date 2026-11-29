@@ -87,7 +87,7 @@ Define $A(x)v = \Phi\sigma_v(x)$, where $\sigma_v$ is a differentiable section w
 ::: mathlib
 `CovariantDerivative.difference` · `Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic`
 
-`CovariantDerivative.difference cov cov'` is the field `Π x, V x →L[𝕜] TangentSpace I x →L[𝕜] V x` of the theorem, under `[CompleteSpace 𝕜] [FiniteDimensional 𝕜 F] [ContMDiffVectorBundle 1 F V I]`, and `IsCovariantDerivativeOn.difference_apply` evaluates it on a differentiable section. The step "the value at $x$ depends only on $\sigma(x)$" is the structure `TensorialAt` of `Mathlib.Geometry.Manifold.VectorBundle.Tensoriality`, with the construction `TensorialAt.mkHom`. The operations are `CovariantDerivative.affineCombination` and `CovariantDerivative.addOneForm`.
+`CovariantDerivative.difference cov cov'` is the field `Π x, V x →L[𝕜] TangentSpace I x →L[𝕜] V x` of the theorem, under `[CompleteSpace 𝕜] [FiniteDimensional 𝕜 F] [ContMDiffVectorBundle 1 F V I]`, and `IsCovariantDerivativeOn.difference_apply` evaluates it on a differentiable section. The step "the value at $x$ depends only on $\sigma(x)$" is the structure `TensorialAt` of `Mathlib.Geometry.Manifold.VectorBundle.Tensoriality`, with the construction `TensorialAt.mkHom`, and Section 5 of this chapter proves it in full. The operations are `CovariantDerivative.affineCombination` and `CovariantDerivative.addOneForm`.
 
 <?decl CovariantDerivative.difference?>
 <?decl IsCovariantDerivativeOn.difference_apply?>
