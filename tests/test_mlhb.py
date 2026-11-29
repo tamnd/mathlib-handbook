@@ -201,3 +201,13 @@ abbrev E₆ : Nat := 6
     scan_file(src, out)
     assert out == {"Set.mem_diff": "mem_sdiff", "Set.mem_or": "mem_union", "Set.foo": "", "Set.bar": "",
                    "E₆": "", "Top.thing": "other"}
+
+
+def test_run_jobs_keeps_the_order():
+    import time
+    from mlhb.__main__ import run_jobs
+    def slow(x):
+        time.sleep(0.05 * (5 - x))
+        return x * x
+    assert run_jobs(slow, [1, 2, 3, 4], 4) == [1, 4, 9, 16]
+    assert run_jobs(slow, [1, 2, 3, 4], 1) == [1, 4, 9, 16]
