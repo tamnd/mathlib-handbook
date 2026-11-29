@@ -6,8 +6,17 @@ modules:
   - Mathlib.Probability.Independence.Kernel.Indep
 explains:
   E3: [ProbabilityTheory.IndepSet, ProbabilityTheory.iIndepSet, ProbabilityTheory.Indep, ProbabilityTheory.iIndep, ProbabilityTheory.IndepSets.indep, ProbabilityTheory.indep_iSup_of_disjoint]
-  E2: [ProbabilityTheory.IndepSets, ProbabilityTheory.iIndepSets, ProbabilityTheory.Indep_iff, ProbabilityTheory.IndepSets_iff, ProbabilityTheory.iIndep_iff, ProbabilityTheory.iIndepSet_iff, ProbabilityTheory.iIndepSet_iff_meas_biInter, ProbabilityTheory.indepSet_iff_measure_inter_eq_mul, ProbabilityTheory.IndepSet_iff_Indep, ProbabilityTheory.Indep.symm, ProbabilityTheory.iIndep.indep, ProbabilityTheory.iIndepSets.iIndep, ProbabilityTheory.Kernel.Indep]
+  E2: [ProbabilityTheory.IndepSets, ProbabilityTheory.iIndepSets, ProbabilityTheory.Indep_iff, ProbabilityTheory.IndepSets_iff, ProbabilityTheory.iIndep_iff, ProbabilityTheory.iIndepSet_iff, ProbabilityTheory.iIndepSet_iff_meas_biInter, ProbabilityTheory.indepSet_iff_measure_inter_eq_mul, ProbabilityTheory.IndepSet_iff_Indep, ProbabilityTheory.Indep.symm, ProbabilityTheory.iIndep.indep, ProbabilityTheory.iIndepSets.iIndep, ProbabilityTheory.Kernel.Indep, ProbabilityTheory.Kernel.IndepSets, ProbabilityTheory.Kernel.IndepSet, ProbabilityTheory.Kernel.iIndepSets, ProbabilityTheory.Kernel.iIndepSet, ProbabilityTheory.Kernel.iIndep, ProbabilityTheory.Kernel.iIndepSets.iIndep]
   E1: auto
+lower:
+  ProbabilityTheory.iIndepSets.iIndep: "the family form of the pi-system criterion IndepSets.indep, with the same proof one class at a time"
+  ProbabilityTheory.Kernel.Indep: "the kernel form of Indep, a common generalization of independence and of conditional independence that the measure version unfolds to"
+  ProbabilityTheory.Kernel.IndepSets: "the kernel form of IndepSets, an implementation layer under IndepSets and CondIndepSets"
+  ProbabilityTheory.Kernel.IndepSet: "the kernel form of IndepSet, an implementation layer under IndepSet and CondIndepSet"
+  ProbabilityTheory.Kernel.iIndepSets: "the kernel form of iIndepSets, the base definition that the other five kernel notions unfold to"
+  ProbabilityTheory.Kernel.iIndepSet: "the kernel form of iIndepSet, an implementation layer under iIndepSet and iCondIndepSet"
+  ProbabilityTheory.Kernel.iIndep: "the kernel form of iIndep, an implementation layer under iIndep and iCondIndep"
+  ProbabilityTheory.Kernel.iIndepSets.iIndep: "the kernel form of the pi-system criterion for families, from which iIndepSets.iIndep and iCondIndepSets.iCondIndep follow in one line"
 families: []
 requires: [V03, V13, V15, V20.C01]
 reads_with: []
@@ -72,6 +81,12 @@ The first properties of an independent family $(A_i)_{i \in I}$ follow from the 
 <?decl ProbabilityTheory.iIndep?>
 :::
 
+**Definition (Independence with respect to a kernel).** Let $\kappa$ be a kernel from a measurable space $\alpha$ to $\Omega$, and let $\mu$ be a measure on $\alpha$. A family $(\mathcal{C}_i)_{i \in I}$ of classes of events is *independent with respect to $\kappa$ and $\mu$* if for each finite $J \subseteq I$ and each choice of $A_i \in \mathcal{C}_i$ for $i \in J$,
+$$\kappa(a)\Big(\bigcap_{i \in J} A_i\Big) = \prod_{i \in J} \kappa(a)(A_i) \quad \text{for } \mu\text{-almost every } a.$$
+Two classes, a family of σ-algebras, two σ-algebras, a family of events and two events are independent with respect to $\kappa$ and $\mu$ in the same way as for a probability measure.
+
+This one definition contains two notions of the book. Independence for $P$ is independence with respect to the constant kernel $a \mapsto P$ on a space with one point $a$, with the Dirac measure at $a$ as $\mu$. Conditional independence of Chapter 6 is independence with respect to the kernel of regular conditional probabilities. The formula for $J = \emptyset$ gives $\kappa(a)(\Omega) = 1$ for $\mu$-almost every $a$.
+
 ### Theorems and proofs
 
 **Counterexample (Pairwise is not mutual).** Toss two fair coins. Let $A$ = "the first coin shows heads", $B$ = "the second coin shows heads", $C$ = "the two coins agree". On the four equally likely outcomes, $P(A) = P(B) = P(C) = 1/2$, and
@@ -90,8 +105,6 @@ So $\mathcal{L}_B$ is a λ-system. It contains $\mathcal{P}_1$ by hypothesis, so
 
 Step 2. Fix $A \in \sigma(\mathcal{P}_1)$ and let $\mathcal{L}'_A = \{B \in \mathcal{F} : P(A \cap B) = P(A) P(B)\}$. The same computation shows that it is a λ-system, and Step 1 shows that it contains $\mathcal{P}_2$. So it contains $\sigma(\mathcal{P}_2)$. $\square$
 
-The proof extends to finite and then to arbitrary families: if $(\mathcal{P}_i)_{i \in I}$ is an independent family of π-systems, then $(\sigma(\mathcal{P}_i))_{i \in I}$ is independent. For a finite $J$ one replaces the classes one at a time, with the intersection of the other chosen events as the fixed set $B$.
-
 ::: mathlib
 `ProbabilityTheory.IndepSets.indep` · `Mathlib.Probability.Independence.Basic`
 
@@ -99,6 +112,14 @@ The hypotheses are: `m1 ≤ _mΩ` and `m2 ≤ _mΩ` (the σ-algebras are sub-σ-
 
 <?decl ProbabilityTheory.IndepSets.indep?>
 :::
+
+**Corollary (Families of π-systems).** Let $(\mathcal{P}_i)_{i \in I}$ be an independent family of π-systems. Then the family $(\sigma(\mathcal{P}_i))_{i \in I}$ is independent.
+
+*Proof.* The definition of an independent family looks only at finite subfamilies, so it is enough to take $I$ finite. Replace the classes one at a time. To replace $\mathcal{P}_j$, fix a finite set $J$ of indices other than $j$ and events $A_i \in \mathcal{P}_i$ for $i \in J$, and let $B = \bigcap_{i \in J} A_i$, so that $P(B) = \prod_{i \in J} P(A_i)$. The events $A$ with $P(A \cap B) = P(A) P(B)$ form a λ-system that contains $\mathcal{P}_j$, as in Step 1, so it contains $\sigma(\mathcal{P}_j)$. Thus the family with $\sigma(\mathcal{P}_j)$ in place of $\mathcal{P}_j$ is independent, and after $|I|$ steps all the classes are σ-algebras. $\square$
+
+**Proposition (π-system criterion for a kernel).** Let $(\mathcal{P}_i)_{i \in I}$ be π-systems that are independent with respect to a kernel $\kappa$ and a measure $\mu$, and let $\sigma(\mathcal{P}_i)$ be sub-σ-algebras of $\mathcal{F}$. Then the family $(\sigma(\mathcal{P}_i))_{i \in I}$ is independent with respect to $\kappa$ and $\mu$.
+
+*Proof idea.* The formula for $J = \emptyset$ shows that $\kappa$ is equal, for $\mu$-almost every $a$, to a Markov kernel, and the change on a $\mu$-null set does not change independence. Then the proof of the corollary applies, with the formula "for $\mu$-almost every $a$" in the definition of the λ-system: the λ-system is closed under countable disjoint unions, because a countable union of $\mu$-null sets is $\mu$-null. $\square$
 
 **Theorem (Grouping).** Let $(\mathcal{G}_i)_{i \in I}$ be independent sub-σ-algebras, and let $S, T \subseteq I$ be disjoint. Then $\mathcal{G}_S = \sigma\big(\bigcup_{i \in S} \mathcal{G}_i\big)$ and $\mathcal{G}_T = \sigma\big(\bigcup_{i \in T} \mathcal{G}_i\big)$ are independent.
 
@@ -127,6 +148,15 @@ From `∀ i, m i ≤ _mΩ`, `iIndep m μ` and `Disjoint S T` it gives `Indep (�
 ### The library around it
 
 The API of the file `Mathlib.Probability.Independence.Basic` follows a pattern. For each of the six notions `IndepSets`, `IndepSet`, `Indep`, `iIndepSets`, `iIndepSet`, `iIndep` there is a characterisation lemma `*_iff` with the product formula, a symmetry lemma `.symm` for the binary forms, monotonicity lemmas `indep_of_indep_of_le_left` and `indep_of_indep_of_le_right`, and the conversions between them: `iIndep.iIndepSets`, `iIndepSet_iff_iIndep`, `Indep.indepSets`. The trivial cases are `indep_bot_left` and `indep_bot_right` for the trivial σ-algebra `⊥`. The file `Mathlib.Probability.Independence.Kernel.Indep` contains the same lemmas for `Kernel.Indep`, and most proofs of the measure version are one line that applies the kernel version.
+
+- `ProbabilityTheory.iIndepSets.iIndep`: Mathlib states that if `π i` are π-systems with `m i = generateFrom (π i)` and `m i ≤ _mΩ`, then `iIndepSets π μ` implies `iIndep m μ`.
+- `ProbabilityTheory.Kernel.iIndepSets`: Mathlib states the product formula `κ a (⋂ i ∈ s, f i) = ∏ i ∈ s, κ a (f i)` for `μ`-almost every `a`, for each `s : Finset ι` and each choice `f i ∈ π i`.
+- `ProbabilityTheory.Kernel.IndepSets`: Mathlib states the product formula `κ a (t1 ∩ t2) = κ a t1 * κ a t2` for `μ`-almost every `a`, for `t1 ∈ s1` and `t2 ∈ s2`.
+- `ProbabilityTheory.Kernel.iIndep`: Mathlib defines it as `Kernel.iIndepSets` for the classes of `m i`-measurable sets.
+- `ProbabilityTheory.Kernel.Indep`: Mathlib defines it as `Kernel.IndepSets` for the classes of `m₁`-measurable and `m₂`-measurable sets, and `Indep m₁ m₂ μ` is `Kernel.Indep m₁ m₂ (Kernel.const Unit μ) (Measure.dirac ())`.
+- `ProbabilityTheory.Kernel.iIndepSet`: Mathlib defines it as `Kernel.iIndep` for the σ-algebras `generateFrom {s i}`.
+- `ProbabilityTheory.Kernel.IndepSet`: Mathlib defines it as `Kernel.Indep (generateFrom {s}) (generateFrom {t})`.
+- `ProbabilityTheory.Kernel.iIndepSets.iIndep`: Mathlib states the π-system criterion for a kernel, with the hypotheses of `iIndepSets.iIndep` and no hypothesis on `κ` or `μ`.
 
 Common errors of a learner:
 

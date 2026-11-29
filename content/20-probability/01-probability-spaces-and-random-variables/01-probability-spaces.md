@@ -9,6 +9,8 @@ explains:
   E3: [ProbabilityTheory.cond, ProbabilityTheory.uniformOn, ProbabilityTheory.cond_add_cond_compl_eq, ProbabilityTheory.cond_eq_inv_mul_cond_mul]
   E2: [ProbabilityTheory.cond_apply, ProbabilityTheory.cond_mul_eq_inter, ProbabilityTheory.cond_isProbabilityMeasure, ProbabilityTheory.cond_cond_eq_cond_inter, ProbabilityTheory.cond_univ, ProbabilityTheory.uniformOn_apply_finset, ProbabilityTheory.isProbabilityMeasure_uniformOn, ProbabilityTheory.uniformOn_univ, ProbabilityTheory.uniformOn_compl, ProbabilityTheory.sum_meas_smul_cond_fiber]
   E1: auto
+lower:
+  ProbabilityTheory.cond_cond_eq_cond_inter: "a rule of computation for cond, a short consequence of cond_apply and not a main result"
 families: []
 requires: [V03, V13, V15]
 reads_with: []
@@ -156,6 +158,8 @@ Bayes' formula gives $P(M \mid T) = 0.0095/0.0293 \approx 0.324$. So two thirds 
 **Counterexample (Conditioning on a null event).** On $[0, 1]$ with the length measure, the event $A = \{1/2\}$ has $P(A) = 0$. The quotient $P(B \cap A)/P(A)$ is $0/0$, and the definition gives nothing. Yet "the law of $Y$ given $X = x$" for a continuous variable $X$ conditions on the null events $\{X = x\}$. Chapter 6 and Chapter 8 solve this problem with the conditional expectation and with the disintegration of measures. In Mathlib the formula `μ[|s]` returns the measure $0$ here, which is a junk value and not a conditional law.
 
 ### The library around it
+
+- `ProbabilityTheory.cond_cond_eq_cond_inter`: Mathlib states `μ[|s][|t] = μ[|s ∩ t]` for measurable `s` and `t` and a finite measure `μ`, with no hypothesis $\mu(s \cap t) > 0$, because both sides are the junk value $0$ when $\mu(s \cap t) = 0$.
 
 The file `Mathlib.Probability.ConditionalProbability` has the API of `cond`: `cond_apply` and `cond_apply'` compute a value, `cond_mul_eq_inter` gives $P(t \mid s) P(s) = P(s \cap t)$, `cond_univ` says that conditioning on $\Omega$ changes nothing, `cond_empty` and `cond_eq_zero` give the junk cases, and `ae_cond_mem` says that `μ[|s]`-almost every point lies in `s`. The file `Mathlib.Probability.UniformOn` gives the same API for the uniform measure: `uniformOn_compl`, `uniformOn_union`, `uniformOn_inter`, and `uniformOn_pi`, which identifies the uniform measure on a product of finite sets with the product of the uniform measures. Chapter 2 uses that lemma for independent coins.
 

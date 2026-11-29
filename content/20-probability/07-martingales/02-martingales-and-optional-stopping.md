@@ -7,9 +7,11 @@ modules:
   - Mathlib.Probability.Martingale.OptionalStopping
   - Mathlib.Probability.Martingale.OptionalSampling
 explains:
-  E3: [MeasureTheory.Martingale, MeasureTheory.Submartingale, MeasureTheory.Submartingale.stoppedProcess, MeasureTheory.Submartingale.expected_stoppedValue_mono, MeasureTheory.submartingale_iff_expected_stoppedValue_mono, MeasureTheory.Martingale.stoppedValue_ae_eq_condExp_of_le, MeasureTheory.maximal_ineq, MeasureTheory.martingalePart, MeasureTheory.predictablePart]
-  E2: [MeasureTheory.Supermartingale, MeasureTheory.martingale_condExp, MeasureTheory.Martingale.condExp_ae_eq, MeasureTheory.Martingale.setIntegral_eq, MeasureTheory.Martingale.integrable, MeasureTheory.Martingale.add, MeasureTheory.Martingale.neg, MeasureTheory.Martingale.smul, MeasureTheory.Martingale.submartingale, MeasureTheory.Martingale.supermartingale, MeasureTheory.martingale_iff, MeasureTheory.martingale_nat, MeasureTheory.submartingale_nat, MeasureTheory.supermartingale_nat, MeasureTheory.Submartingale.sum_mul_sub, MeasureTheory.Martingale.stoppedValue_ae_eq_condExp_of_le_const, MeasureTheory.martingalePart_add_predictablePart, MeasureTheory.martingale_martingalePart, MeasureTheory.isPredictable_predictablePart, MeasureTheory.martingalePart_eq_sum, MeasureTheory.Submartingale.monotone_predictablePart, MeasureTheory.Martingale.predictablePart_eq_zero]
+  E3: [MeasureTheory.Martingale, MeasureTheory.Submartingale, MeasureTheory.Submartingale.stoppedProcess, MeasureTheory.Submartingale.expected_stoppedValue_mono, MeasureTheory.submartingale_iff_expected_stoppedValue_mono, MeasureTheory.Martingale.stoppedValue_ae_eq_condExp_of_le, MeasureTheory.maximal_ineq, MeasureTheory.martingalePart, MeasureTheory.predictablePart, MeasureTheory.martingale_martingalePart]
+  E2: [MeasureTheory.Supermartingale, MeasureTheory.martingale_condExp, MeasureTheory.Martingale.condExp_ae_eq, MeasureTheory.Martingale.setIntegral_eq, MeasureTheory.Martingale.integrable, MeasureTheory.Martingale.add, MeasureTheory.Martingale.neg, MeasureTheory.Martingale.smul, MeasureTheory.Martingale.submartingale, MeasureTheory.Martingale.supermartingale, MeasureTheory.martingale_iff, MeasureTheory.martingale_nat, MeasureTheory.submartingale_nat, MeasureTheory.supermartingale_nat, MeasureTheory.Submartingale.sum_mul_sub, MeasureTheory.Martingale.stoppedValue_ae_eq_condExp_of_le_const, MeasureTheory.martingalePart_add_predictablePart, MeasureTheory.stronglyAdapted_predictablePart, MeasureTheory.isPredictable_predictablePart, MeasureTheory.martingalePart_eq_sum, MeasureTheory.Submartingale.monotone_predictablePart, MeasureTheory.Martingale.predictablePart_eq_zero]
   E1: auto
+lower:
+  MeasureTheory.stronglyAdapted_predictablePart: "A step in the proof of the Doob decomposition: each A at time n + 1 is measurable for the sigma algebra at time n."
 families: []
 requires: [V03, V13, V15, V20.C01, V20.C02, V20.C03, V20.C04, V20.C05, V20.C06]
 reads_with: []
@@ -125,6 +127,24 @@ $$\varepsilon\, P\Big(\max_{k \le n} X_k \ge \varepsilon\Big) \le E\Big[X_n ; \m
 
 In Mathlib this is `maximal_ineq`, with `ε : ℝ≥0` and the measure in `ℝ≥0∞`. For a martingale $M$ with $M_n \in L^2$, apply it to the submartingale $M_n^2$: this gives Kolmogorov's inequality $P(\max_{k \le n} |M_k| \ge \varepsilon) \le E[M_n^2] / \varepsilon^2$.
 
+**Theorem (Doob decomposition).** Let $X$ be an adapted process on $\mathbb{N}$ with each $X_n$ integrable, and let $M$ and $A$ be its martingale part and its predictable part. Then $X = M + A$, $A_0 = 0$, $A_{n+1}$ is $\mathcal{F}_n$-measurable for each $n$, and $M$ is a martingale. If $X$ is a submartingale, then $A$ is a.s. increasing. If $X$ is a martingale, then $A = 0$ a.s.
+
+*Proof.* The identity $X = M + A$ is the definition of $M$, and $A_0$ is an empty sum. Let $D_k = E[X_{k+1} - X_k \mid \mathcal{F}_k]$. It is integrable and $\mathcal{F}_k$-measurable, and $\mathcal{F}_k \subseteq \mathcal{F}_n$ for $k \le n$, so $A_{n+1} = D_0 + \cdots + D_n$ is $\mathcal{F}_n$-measurable and integrable.
+
+Next, $M$ is adapted: $X_n$ is $\mathcal{F}_n$-measurable, and $A_n$ is $\mathcal{F}_{n-1}$-measurable for $n \ge 1$, so it is $\mathcal{F}_n$-measurable. Each $M_n$ is integrable as a difference of integrable variables. The increment is $M_{n+1} - M_n = (X_{n+1} - X_n) - D_n$. The variable $D_n$ is $\mathcal{F}_n$-measurable, so $E[D_n \mid \mathcal{F}_n] = D_n$, and linearity of the conditional expectation gives
+$$E[M_{n+1} - M_n \mid \mathcal{F}_n] = D_n - D_n = 0 \quad \text{a.s.}$$
+Also $E[M_n \mid \mathcal{F}_n] = M_n$, so $E[M_{n+1} \mid \mathcal{F}_n] = M_n$ a.s. A process on $\mathbb{N}$ with this one step property is a martingale, by `martingale_nat` above: for $m > n$, the tower property gives $E[M_m \mid \mathcal{F}_n] = E\big[E[M_m \mid \mathcal{F}_{m-1}] \mid \mathcal{F}_n\big] = E[M_{m-1} \mid \mathcal{F}_n]$, and induction on $m - n$ ends at $M_n$.
+
+If $X$ is a submartingale, then $D_k = E[X_{k+1} \mid \mathcal{F}_k] - X_k \ge 0$ a.s., so $A_{n+1} - A_n = D_n \ge 0$ a.s. for each $n$. A countable union of null sets is null, so $A$ is a.s. increasing. If $X$ is a martingale, then $D_k = 0$ a.s. for each $k$, and $A = 0$ a.s. $\square$
+
+::: mathlib
+`MeasureTheory.martingale_martingalePart` · `Mathlib.Probability.Martingale.Centering`
+
+The process is `f : ℕ → Ω → E` with values in a Banach space `E`, with the hypotheses `StronglyAdapted ℱ f` and `∀ n, Integrable (f n) μ`, and the class `SigmaFiniteFiltration μ ℱ`. The measurability step of the proof is `stronglyAdapted_predictablePart`, which says that `fun n ↦ predictablePart f ℱ μ (n + 1)` is `StronglyAdapted ℱ`.
+
+<?decl MeasureTheory.martingale_martingalePart?>
+:::
+
 ### Examples
 
 **Example (The gambler's ruin).** A gambler starts with $a$ units, $0 < a < N$, and bets one unit on each toss of a fair coin. The fortune is $S_n = a + X_1 + \cdots + X_n$, with i.i.d. signs $X_k$. The gambler stops at $\tau = \inf\{n : S_n \in \{0, N\}\}$, a stopping time by Section 1.
@@ -150,7 +170,9 @@ For $a = 10$ and $N = 20$, the game lasts $100$ tosses on average.
 
 Martingales in Mathlib take values in a Banach space, and submartingales in an ordered Banach space; the optional stopping theorems are stated for real processes. The theorems above use bounded stopping times. The index of this edition has no declaration for the optional stopping theorem with $E[\tau] < \infty$ and bounded increments, which the gambler's ruin uses through dominated convergence.
 
-`Mathlib/Probability/Martingale/OptionalSampling.lean` contains several forms of optional sampling for a general time set, for example `Martingale.stoppedValue_min_ae_eq_condExp`, which conditions the value at $\min(\sigma, \tau)$. `Mathlib/Probability/Martingale/Centering.lean` contains the Doob decomposition and its uniqueness for predictable parts with value $0$ at time $0$. The declaration `smul_le_stoppedValue_hittingBtwn` is the form of the maximal inequality with hitting times that the proof uses.
+`Mathlib/Probability/Martingale/OptionalSampling.lean` contains several forms of optional sampling for a general time set, for example `Martingale.stoppedValue_min_ae_eq_condExp`, which conditions the value at $\min(\sigma, \tau)$. `Mathlib/Probability/Martingale/Centering.lean` contains the Doob decomposition and its uniqueness for predictable parts with value $0$ at time $0$.
+
+- `MeasureTheory.stronglyAdapted_predictablePart`: the predictable part at time $n + 1$ is $\mathcal{F}_n$-measurable. The declaration `smul_le_stoppedValue_hittingBtwn` is the form of the maximal inequality with hitting times that the proof uses.
 
 ### Exercises
 
@@ -164,6 +186,7 @@ Martingales in Mathlib take values in a Banach space, and submartingales in an o
 8. (C) Let $S$ be the simple symmetric walk from $0$ and let $\tau = \inf\{n : S_n = 1\}$. Prove that $\tau < \infty$ a.s. with the gambler's ruin and $N \to \infty$, and that $E[\tau] = \infty$. Use the fact that $E[\tau] < \infty$ and bounded increments imply $E[S_\tau] = E[S_0]$.
 
 9. (B) Let $X$ be an adapted process on $\mathbb{N}$ with each $X_n$ integrable. Prove that $X$ is a martingale if and only if $E[X_\tau] = E[X_0]$ for each bounded stopping time $\tau$. Use two valued stopping times as in the proof of the characterization.
+10. (B) Let $S$ be the simple symmetric walk from $0$. Prove that the Doob decomposition of $|S_n|$ has the predictable part $A_n = \#\{k < n : S_k = 0\}$, the number of visits to $0$ before time $n$.
 
 ### Notes and history
 

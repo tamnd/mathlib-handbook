@@ -7,8 +7,15 @@ modules:
   - Mathlib.Probability.Kernel.Proper
 explains:
   E3: [ProbabilityTheory.condExpKernel, ProbabilityTheory.condExp_ae_eq_integral_condExpKernel, ProbabilityTheory.CondIndep, ProbabilityTheory.CondIndepFun, ProbabilityTheory.condIndepFun_iff_condExp_inter_preimage_eq_mul]
-  E2: [ProbabilityTheory.condExpKernel_ae_eq_condExp, ProbabilityTheory.compProd_trim_condExpKernel, ProbabilityTheory.condExpKernel_singleton_ae_eq_cond, ProbabilityTheory.instIsMarkovKernelCondExpKernel, ProbabilityTheory.CondIndepSet, ProbabilityTheory.condIndepSet_iff, ProbabilityTheory.condIndep_iff, ProbabilityTheory.iCondIndep, ProbabilityTheory.iCondIndepFun, ProbabilityTheory.CondIndepFun.comp, ProbabilityTheory.CondIndepFun.symm, ProbabilityTheory.condIndepFun_iff_map_prod_eq_prod_condDistrib_prod_condDistrib]
+  E2: [ProbabilityTheory.condExpKernel_ae_eq_condExp, ProbabilityTheory.compProd_trim_condExpKernel, ProbabilityTheory.condExpKernel_singleton_ae_eq_cond, ProbabilityTheory.instIsMarkovKernelCondExpKernel, ProbabilityTheory.CondIndepSet, ProbabilityTheory.condIndepSet_iff, ProbabilityTheory.condIndep_iff, ProbabilityTheory.iCondIndep, ProbabilityTheory.iCondIndepFun, ProbabilityTheory.iCondIndepSets, ProbabilityTheory.iCondIndepSet, ProbabilityTheory.iCondIndepSets.iCondIndep, ProbabilityTheory.iCondIndep.iCondIndepSets, ProbabilityTheory.CondIndepFun.comp, ProbabilityTheory.CondIndepFun.symm, ProbabilityTheory.condIndepFun_iff_map_prod_eq_prod_condDistrib_prod_condDistrib]
   E1: auto
+lower:
+  ProbabilityTheory.iCondIndep: "the family form of CondIndep, the kernel notion Kernel.iIndep for condExpKernel with no new proof"
+  ProbabilityTheory.iCondIndepFun: "the family form of CondIndepFun, the kernel notion Kernel.iIndepFun for condExpKernel with no new proof"
+  ProbabilityTheory.iCondIndepSets: "the family form of CondIndepSets for classes of events, the base notion that iCondIndep unfolds to"
+  ProbabilityTheory.iCondIndepSet: "the family form of CondIndepSet for events, defined through the sigma-algebras that the events generate"
+  ProbabilityTheory.iCondIndepSets.iCondIndep: "the pi-system criterion for conditional independence, a one line application of Kernel.iIndepSets.iIndep"
+  ProbabilityTheory.iCondIndep.iCondIndepSets: "the converse of iCondIndepSets.iCondIndep, a restriction to smaller classes of events"
 families: []
 requires: [V03, V13, V15, V20.C01, V20.C02, V20.C03, V20.C04, V20.C05]
 reads_with: []
@@ -62,6 +69,12 @@ Two variables $X$ and $Y$ are conditionally independent given $\mathcal{G}$ if $
 <?decl ProbabilityTheory.CondIndepFun?>
 :::
 
+**Definition (Conditional independence of a family).** Let $\mathcal{G} \subseteq \mathcal{F}$. A family $(\mathcal{C}_i)_{i \in I}$ of classes of events is *conditionally independent given $\mathcal{G}$* if for each finite $J \subseteq I$ and each choice of $A_i \in \mathcal{C}_i$ for $i \in J$,
+$$P\Big(\bigcap_{i \in J} A_i \,\Big|\, \mathcal{G}\Big) = \prod_{i \in J} P(A_i \mid \mathcal{G}) \quad \text{a.s.}$$
+A family of σ-algebras is conditionally independent given $\mathcal{G}$ if it is so as a family of classes of events. A family of events $(A_i)$ is conditionally independent if the σ-algebras $\sigma(A_i)$ are, and a family of variables $(X_i)$ if the σ-algebras $\sigma(X_i)$ are.
+
+These notions are the hypotheses of the conditional forms of the results of Chapter 2. In Mathlib each one is the notion of Chapter 2, Section 1 for the kernel $\kappa$ of regular conditional probabilities and the restriction of $P$ to $\mathcal{G}$.
+
 ### Theorems and proofs
 
 **Theorem (Existence of regular conditional probabilities).** Let $(\Omega, \mathcal{F})$ be a standard Borel space, let $P$ be a finite measure and let $\mathcal{G} \subseteq \mathcal{F}$. Then a regular conditional probability given $\mathcal{G}$ exists, and it is unique up to a $P$-null set of $\omega$.
@@ -96,6 +109,10 @@ For measurable `f` and `g`, `CondIndepFun m' hm' f g μ` is equivalent to `μ[(f
 <?decl ProbabilityTheory.condIndepFun_iff_condExp_inter_preimage_eq_mul?>
 :::
 
+**Proposition (π-systems and conditional independence).** Let $(\mathcal{P}_i)_{i \in I}$ be π-systems with $\sigma(\mathcal{P}_i) \subseteq \mathcal{F}$. Then the family $(\sigma(\mathcal{P}_i))_{i \in I}$ is conditionally independent given $\mathcal{G}$ if and only if the family $(\mathcal{P}_i)_{i \in I}$ is.
+
+*Proof.* Each class $\mathcal{P}_i$ is contained in $\sigma(\mathcal{P}_i)$, and the product formula for a family of classes stays true for smaller classes. This gives the direction "only if". Conversely, conditional independence is independence with respect to the kernel $\kappa$ and the restriction of $P$ to $\mathcal{G}$, so the π-system criterion for a kernel of Chapter 2, Section 1 gives the direction "if". $\square$
+
 ### Examples
 
 **Example (Conditioning on an event).** Let $B$ be an event with $P(B) > 0$ and $\mathcal{G} = \sigma(B)$. Then $\kappa(\omega, \cdot) = P(\cdot \mid B)$ for a.e. $\omega \in B$: the regular conditional probability on $B$ is the conditional measure of Chapter 1. This is `condExpKernel_singleton_ae_eq_cond`. Two events $A_1, A_2$ are conditionally independent given $\sigma(B)$ when they are independent under $P(\cdot \mid B)$ and under $P(\cdot \mid B^c)$.
@@ -106,7 +123,16 @@ For measurable `f` and `g`, `CondIndepFun m' hm' f g μ` is equivalent to `μ[(f
 
 ### The library around it
 
-`Mathlib.Probability.Kernel.Condexp` has the kernel `condExpKernel`, its measurability and integrability lemmas, and the identification with `condExp`. `Mathlib.Probability.Independence.Conditional` repeats the theory of Chapter 2 for conditional independence: π-systems (`CondIndepSets.condIndep`), unions of σ-algebras (`condIndep_iSup_of_disjoint`), finite families (`iCondIndepFun.condIndepFun_finset`) and the algebraic rules (`iCondIndepFun.indepFun_add_left`). The general theory of kernels, which this section uses, is in Chapter 8. The independence of Chapter 2 is the special case where the conditioning σ-algebra is trivial.
+`Mathlib.Probability.Kernel.Condexp` has the kernel `condExpKernel`, its measurability and integrability lemmas, and the identification with `condExp`. `Mathlib.Probability.Independence.Conditional` repeats the theory of Chapter 2 for conditional independence: π-systems (`CondIndepSets.condIndep`), unions of σ-algebras (`condIndep_iSup_of_disjoint`), finite families (`iCondIndepFun.condIndepFun_finset`) and the algebraic rules (`iCondIndepFun.indepFun_add_left`).
+
+- `ProbabilityTheory.iCondIndepSets`: Mathlib defines it as `Kernel.iIndepSets π (condExpKernel μ m') (μ.trim hm')`, and `iCondIndepSets_iff` gives the product formula for the conditional expectations of the indicators.
+- `ProbabilityTheory.iCondIndepSet`: Mathlib defines it as `Kernel.iIndepSet s (condExpKernel μ m') (μ.trim hm')`, and `iCondIndepSet_iff` gives the product formula for measurable sets.
+- `ProbabilityTheory.iCondIndep`: Mathlib defines it as `Kernel.iIndep m (condExpKernel μ m') (μ.trim hm')`, and `iCondIndep_iff` gives the product formula for `m i`-measurable sets.
+- `ProbabilityTheory.iCondIndepFun`: Mathlib defines it as `Kernel.iIndepFun f (condExpKernel μ m') (μ.trim hm')`, and `iCondIndepFun_iff_iCondIndep` reduces it to the σ-algebras `comap (f i)`.
+- `ProbabilityTheory.iCondIndepSets.iCondIndep`: Mathlib states that π-systems `π i` with `m i = generateFrom (π i)` and `m i ≤ mΩ` that are conditionally independent generate conditionally independent σ-algebras `m i`.
+- `ProbabilityTheory.iCondIndep.iCondIndepSets`: Mathlib states that if `m n = generateFrom (s n)` for each `n` and the σ-algebras `m n` are conditionally independent, then so are the classes `s n`.
+
+The general theory of kernels, which this section uses, is in Chapter 8. The independence of Chapter 2 is the special case where the conditioning σ-algebra is trivial.
 
 The module `Mathlib.Probability.Kernel.Proper` defines `ProbabilityTheory.Kernel.IsProper` for a kernel from a space with a $\sigma$-algebra $\mathcal{B}$ to the same space with a finer $\sigma$-algebra $\mathcal{X}$. The kernel $\pi$ is proper if the restriction of $\pi(x)$ to each $B \in \mathcal{B}$ is $1_B(x) \, \pi(x)$, so a $\mathcal{B}$-measurable event is known at the start. The criteria `ProbabilityTheory.Kernel.isProper_iff_restrict_eq_indicator_smul` and `ProbabilityTheory.Kernel.isProper_iff_inter_eq_indicator_mul` give two forms of the definition, and `ProbabilityTheory.Kernel.IsProper.lintegral_mul` gives the integral form $\int g f \, d\pi(x_0) = g(x_0) \int f \, d\pi(x_0)$ for $\mathcal{B}$-measurable $g$. The condition says that a $\mathcal{B}$-measurable factor comes out of the integral, as it comes out of a conditional expectation, and it is the condition under which a kernel can be restricted to an event.
 

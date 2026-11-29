@@ -19,6 +19,9 @@ explains:
   E3: [PMF, PMF.toMeasure, ProbabilityTheory.bernoulliMeasure, ProbabilityTheory.binomial, ProbabilityTheory.geometricMeasure, ProbabilityTheory.poissonMeasure, ProbabilityTheory.tendsto_choose_mul_pow_of_tendsto_mul_atTop]
   E2: [PMF.tsum_coe, PMF.toMeasure_apply, PMF.support, PMF.pure, PMF.bind, PMF.map, PMF.ofFinset, PMF.ofFintype, PMF.integral_eq_tsum, ProbabilityTheory.binomial_singleton, ProbabilityTheory.binomial_one_eq_bernoulliMeasure, ProbabilityTheory.integral_binomial, ProbabilityTheory.geometricMeasure_singleton, ProbabilityTheory.poissonMeasure_singleton, ProbabilityTheory.poissonMeasure_conv_poissonMeasure, ProbabilityTheory.IndepFun.hasLaw_add_poissonMeasure, ProbabilityTheory.hasLaw_indicator_one_bernoulliMeasure, ProbabilityTheory.variance_of_ae_eq_zero_or_one]
   E1: auto
+lower:
+  ProbabilityTheory.poissonMeasure_conv_poissonMeasure: "a closure property of the Poisson law under convolution, proved by the binomial theorem, a step toward the Poisson process rather than a main result"
+  ProbabilityTheory.IndepFun.hasLaw_add_poissonMeasure: "the form of poissonMeasure_conv_poissonMeasure with independent random variables, a direct consequence through IndepFun.hasLaw_add"
 families: []
 requires: [V03, V13, V15, V20.C01, V20.C02, V20.C03]
 reads_with: []
@@ -119,7 +122,7 @@ $$P(X + Y = n) = \sum_{k=0}^n e^{-\lambda}\frac{\lambda^k}{k!} e^{-\mu}\frac{\mu
 ::: mathlib
 `ProbabilityTheory.poissonMeasure_conv_poissonMeasure` · `Mathlib.Probability.Distributions.Poisson.Basic`
 
-`(poissonMeasure r₁).conv (poissonMeasure r₂) = poissonMeasure (r₁ + r₂)`. The form with random variables is `IndepFun.hasLaw_add_poissonMeasure`: from `IndepFun X Y P`, `HasLaw X (poissonMeasure r₁) P` and `HasLaw Y (poissonMeasure r₂) P` it gives `HasLaw (X + Y) (poissonMeasure (r₁ + r₂)) P`.
+`(poissonMeasure r₁).conv (poissonMeasure r₂) = poissonMeasure (r₁ + r₂)`. The form with random variables is `IndepFun.hasLaw_add_poissonMeasure`: from `IndepFun X Y P`, `HasLaw X (poissonMeasure r₁) P` and `HasLaw Y (poissonMeasure r₂) P` it gives `HasLaw (X + Y) (poissonMeasure (r₁ + r₂)) P`. It follows from the form with measures by `ProbabilityTheory.IndepFun.hasLaw_add`, which says that the law of the sum of two independent variables is the convolution of their laws.
 
 <?decl ProbabilityTheory.poissonMeasure_conv_poissonMeasure?>
 :::

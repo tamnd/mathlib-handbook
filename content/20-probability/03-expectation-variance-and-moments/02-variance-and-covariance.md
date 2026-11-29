@@ -7,8 +7,14 @@ modules:
   - Mathlib.Probability.Moments.CovarianceBilin
 explains:
   E3: [ProbabilityTheory.variance, ProbabilityTheory.evariance, ProbabilityTheory.covariance, ProbabilityTheory.meas_ge_le_variance_div_sq, ProbabilityTheory.IndepFun.variance_sum]
-  E2: [ProbabilityTheory.variance_eq_sub, ProbabilityTheory.variance_eq_integral, ProbabilityTheory.variance_nonneg, ProbabilityTheory.variance_const_mul, ProbabilityTheory.variance_add, ProbabilityTheory.variance_sum, ProbabilityTheory.IndepFun.variance_add, ProbabilityTheory.covariance_eq_sub, ProbabilityTheory.covariance_self, ProbabilityTheory.IndepFun.covariance_eq_zero, ProbabilityTheory.evariance_lt_top_iff_memLp, ProbabilityTheory.ae_eq_integral_of_variance_eq_zero, ProbabilityTheory.variance_le_sq_of_bounded, ProbabilityTheory.covarianceBilin, ProbabilityTheory.isPosSemidef_covarianceBilin]
+  E2: [ProbabilityTheory.variance_eq_sub, ProbabilityTheory.variance_eq_integral, ProbabilityTheory.variance_nonneg, ProbabilityTheory.variance_const_mul, ProbabilityTheory.variance_add, ProbabilityTheory.variance_sum, ProbabilityTheory.IndepFun.variance_add, ProbabilityTheory.covariance_eq_sub, ProbabilityTheory.covariance_self, ProbabilityTheory.IndepFun.covariance_eq_zero, ProbabilityTheory.evariance_lt_top_iff_memLp, ProbabilityTheory.ae_eq_integral_of_variance_eq_zero, ProbabilityTheory.variance_le_sq_of_bounded, ProbabilityTheory.covarianceBilin, ProbabilityTheory.isPosSemidef_covarianceBilin, ProbabilityTheory.meas_ge_le_evariance_div_sq, ProbabilityTheory.variance_le_expectation_sq, ProbabilityTheory.variance_le_sub_mul_sub]
   E1: auto
+lower:
+  ProbabilityTheory.IndepFun.variance_add: "the case of two variables of IndepFun.variance_sum, with the same proof through IndepFun.covariance_eq_zero"
+  ProbabilityTheory.meas_ge_le_evariance_div_sq: "the form of meas_ge_le_variance_div_sq with evariance, which needs no MemLp hypothesis and has the same proof through Markov"
+  ProbabilityTheory.variance_le_expectation_sq: "a direct consequence of variance_eq_sub, since the square of the mean is nonnegative"
+  ProbabilityTheory.variance_le_sub_mul_sub: "the Bhatia-Davis bound, a short computation from the expectation of a nonnegative product, and the step to variance_le_sq_of_bounded"
+  ProbabilityTheory.variance_le_sq_of_bounded: "the bound of Popoviciu, a consequence of variance_le_sub_mul_sub by the inequality of the arithmetic and geometric means, used in Hoeffding's lemma of Section 3"
 families: []
 requires: [V03, V13, V15, V20.C01, V20.C02]
 reads_with: []
@@ -90,6 +96,12 @@ For a probability measure and `MemLp X 2 μ`: `variance X μ = μ[X ^ 2] - μ[X]
 <?decl ProbabilityTheory.variance_eq_sub?>
 :::
 
+**Corollary.** If $X$ is a.e. strongly measurable on a probability space, then $\operatorname{Var}(X) \le E[X^2]$.
+
+*Proof.* For $X \in L^2$, rule 1 gives $\operatorname{Var}(X) = E[X^2] - (E[X])^2 \le E[X^2]$. For $X \notin L^2$, the real variance is the junk value $0$, and $E[X^2] \ge 0$. $\square$
+
+This is `variance_le_expectation_sq`.
+
 **Theorem (Variance of a sum of independent variables).** Let $X_1, \ldots, X_n \in L^2$ be pairwise independent. Then
 $$\operatorname{Var}(X_1 + \cdots + X_n) = \operatorname{Var}(X_1) + \cdots + \operatorname{Var}(X_n).$$
 
@@ -105,6 +117,12 @@ For a finset `s`, `∀ i ∈ s, MemLp (X i) 2 μ` and `(s : Set ι).Pairwise (fu
 <?decl ProbabilityTheory.IndepFun.variance_sum?>
 :::
 
+**Corollary.** If $X, Y \in L^2$ are independent, then $\operatorname{Var}(X + Y) = \operatorname{Var}(X) + \operatorname{Var}(Y)$.
+
+*Proof.* This is the theorem with $n = 2$. Directly: $\operatorname{Cov}(X, Y) = 0$ by independence, and rule 4 gives the sum. $\square$
+
+This is `IndepFun.variance_add`, with the hypotheses `MemLp X 2 μ`, `MemLp Y 2 μ` and `IndepFun X Y μ`.
+
 **Theorem (Chebyshev's inequality).** Let $X \in L^2$ and $c > 0$. Then
 $$P(|X - E[X]| \ge c) \le \frac{\operatorname{Var}(X)}{c^2}.$$
 
@@ -118,11 +136,23 @@ For a finite measure, `MemLp X 2 μ` and `0 < c`: `μ {ω | c ≤ |X ω - μ[X]|
 <?decl ProbabilityTheory.meas_ge_le_variance_div_sq?>
 :::
 
+**Corollary (Chebyshev with the extended variance).** Let $X$ be a.e. strongly measurable and integrable, and $c > 0$. Then $P(|X - E[X]| \ge c) \le E[(X - E[X])^2]/c^2$, where the right side is the extended variance, a value in $[0, \infty]$.
+
+*Proof.* The proof of the theorem applies Markov's inequality to $(X - E[X])^2$. Markov's inequality for a nonnegative variable with values in $[0, \infty]$ needs no integrability, so the bound holds also when the right side is $\infty$. $\square$
+
+This is `meas_ge_le_evariance_div_sq`, with $c$ in `NNReal` and the hypothesis `c ≠ 0`.
+
+**Proposition (Bhatia-Davis).** If $a \le X \le b$ a.s. on a probability space and $m = E[X]$, then $\operatorname{Var}(X) \le (b - m)(m - a)$.
+
+*Proof.* The product $(b - X)(X - a)$ is nonnegative a.s., so its expectation $-E[X^2] + (a + b)m - ab$ is nonnegative. Then $\operatorname{Var}(X) = E[X^2] - m^2 \le (a + b)m - ab - m^2 = (b - m)(m - a)$. $\square$
+
+This is `variance_le_sub_mul_sub`. A bounded variable is in $L^2$, so the lemma has no `MemLp` hypothesis.
+
 **Theorem (Bounded variables).** If $a \le X \le b$ a.s., then $\operatorname{Var}(X) \le (b - a)^2/4$.
 
-*Proof.* Put $c = (a + b)/2$. Then $|X - c| \le (b - a)/2$. The function $t \mapsto E[(X - t)^2]$ has its minimum at $t = E[X]$, because $E[(X - t)^2] = \operatorname{Var}(X) + (E[X] - t)^2$. So $\operatorname{Var}(X) \le E[(X - c)^2] \le (b - a)^2/4$. $\square$
+*Proof.* Put $c = (a + b)/2$. Then $|X - c| \le (b - a)/2$. The function $t \mapsto E[(X - t)^2]$ has its minimum at $t = E[X]$, because $E[(X - t)^2] = \operatorname{Var}(X) + (E[X] - t)^2$. So $\operatorname{Var}(X) \le E[(X - c)^2] \le (b - a)^2/4$. Another proof: the product $(b - m)(m - a)$ of the proposition is at most $((b - a)/2)^2$ by the inequality of the arithmetic and geometric means. $\square$
 
-This is `variance_le_sq_of_bounded`. Equality holds for the variable that takes the values $a$ and $b$ with probability $1/2$ each.
+This is `variance_le_sq_of_bounded`, the bound of Popoviciu. Equality holds for the variable that takes the values $a$ and $b$ with probability $1/2$ each. Hoeffding's lemma in Section 3 applies it to a tilted law.
 
 ### Examples
 
@@ -142,7 +172,7 @@ The mean and the variance of $F$ are both $1$, as for a Poisson law with paramet
 
 ### The library around it
 
-`Mathlib.Probability.Moments.Variance` has about seventy lemmas: algebraic rules (`variance_neg`, `variance_sub`, `variance_smul`), the law form `variance_map` (the variance depends only on the law), the bounds `variance_le_expectation_sq` and `variance_le_sub_mul_sub` (the Bhatia-Davis inequality $\operatorname{Var}(X) \le (b - E X)(E X - a)$), and the sums. `Mathlib.Probability.Moments.Covariance` has the bilinearity of `covariance` in many forms, with sums over finsets (`covariance_sum_sum`). `Mathlib.Probability.Moments.CovarianceBilin` has the covariance form on an inner product space and the covariance operator `covarianceOperator`.
+`Mathlib.Probability.Moments.Variance` has about seventy lemmas: algebraic rules (`variance_neg`, `variance_sub`, `variance_smul`), the law form `variance_map` (the variance depends only on the law), the bounds of this section, and the sums. `Mathlib.Probability.Moments.Covariance` has the bilinearity of `covariance` in many forms, with sums over finsets (`covariance_sum_sum`). `Mathlib.Probability.Moments.CovarianceBilin` has the covariance form on an inner product space and the covariance operator `covarianceOperator`.
 
 Common errors of a learner:
 

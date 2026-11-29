@@ -9,10 +9,17 @@ modules:
   - Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
   - Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence
   - Mathlib.Probability.Distributions.Gaussian.Multivariate
+  - Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Independence
 explains:
   E3: [ProbabilityTheory.gaussianReal, ProbabilityTheory.charFun_gaussianReal, ProbabilityTheory.gaussianReal_add_gaussianReal_of_indepFun, ProbabilityTheory.IsGaussian, ProbabilityTheory.HasGaussianLaw, ProbabilityTheory.HasGaussianLaw.indepFun_of_covariance_eq_zero, ProbabilityTheory.multivariateGaussian]
-  E2: [ProbabilityTheory.gaussianPDFReal_def, ProbabilityTheory.integral_gaussianPDFReal_eq_one, ProbabilityTheory.integral_id_gaussianReal, ProbabilityTheory.variance_id_gaussianReal, ProbabilityTheory.mgf_gaussianReal, ProbabilityTheory.gaussianReal_map_const_mul, ProbabilityTheory.gaussianReal_map_add_const, ProbabilityTheory.gaussianReal_conv_gaussianReal, ProbabilityTheory.IsGaussian.map_eq_gaussianReal, ProbabilityTheory.isGaussian_conv, ProbabilityTheory.IsGaussian.ext, ProbabilityTheory.HasGaussianLaw.add, ProbabilityTheory.IndepFun.hasGaussianLaw, ProbabilityTheory.iIndepFun.hasGaussianLaw, ProbabilityTheory.iIndepFun.hasGaussianLaw_fun_sum, ProbabilityTheory.charFun_multivariateGaussian, ProbabilityTheory.covarianceBilin_multivariateGaussian, ProbabilityTheory.stdGaussian, ProbabilityTheory.charFun_stdGaussian, ProbabilityTheory.map_pi_eq_stdGaussian]
+  E2: [ProbabilityTheory.gaussianPDFReal_def, ProbabilityTheory.integral_gaussianPDFReal_eq_one, ProbabilityTheory.integral_id_gaussianReal, ProbabilityTheory.variance_id_gaussianReal, ProbabilityTheory.mgf_gaussianReal, ProbabilityTheory.gaussianReal_map_const_mul, ProbabilityTheory.gaussianReal_map_add_const, ProbabilityTheory.gaussianReal_conv_gaussianReal, ProbabilityTheory.IsGaussian.map_eq_gaussianReal, ProbabilityTheory.isGaussian_conv, ProbabilityTheory.IsGaussian.ext, ProbabilityTheory.HasGaussianLaw.add, ProbabilityTheory.IndepFun.hasGaussianLaw, ProbabilityTheory.iIndepFun.hasGaussianLaw, ProbabilityTheory.iIndepFun.hasGaussianLaw_fun_sum, ProbabilityTheory.charFun_multivariateGaussian, ProbabilityTheory.covarianceBilin_multivariateGaussian, ProbabilityTheory.stdGaussian, ProbabilityTheory.charFun_stdGaussian, ProbabilityTheory.map_pi_eq_stdGaussian, ProbabilityTheory.isGaussian_iff_charFunDual_eq, ProbabilityTheory.HasGaussianLaw.iIndepFun_of_covariance_eq_zero, ProbabilityTheory.IsGaussianProcess.indepFun_of_covariance_eq_zero]
   E1: auto
+lower:
+  ProbabilityTheory.isGaussian_iff_charFunDual_eq: "a criterion for IsGaussian by the characteristic function on the dual space, a reformulation of the definition that proofs use"
+  ProbabilityTheory.IndepFun.hasGaussianLaw: "a step of the proof of HasGaussianLaw.indepFun_of_covariance_eq_zero: the joint law of two independent Gaussian variables is Gaussian"
+  ProbabilityTheory.iIndepFun.hasGaussianLaw: "the form of IndepFun.hasGaussianLaw for a finite family"
+  ProbabilityTheory.HasGaussianLaw.iIndepFun_of_covariance_eq_zero: "the form of HasGaussianLaw.indepFun_of_covariance_eq_zero for a finite family, with the same proof"
+  ProbabilityTheory.IsGaussianProcess.indepFun_of_covariance_eq_zero: "the form of HasGaussianLaw.indepFun_of_covariance_eq_zero for two Gaussian processes, by a reduction to finite families"
 families: []
 requires: [V03, V13, V15, V20.C01, V20.C02, V20.C03]
 reads_with: []
@@ -143,6 +150,23 @@ From `HasGaussianLaw (fun ω ↦ (X ω, Y ω)) P` and `covariance X Y P = 0`, th
 <?decl ProbabilityTheory.HasGaussianLaw.indepFun_of_covariance_eq_zero?>
 :::
 
+**Proposition (Characteristic function on the dual).** A finite measure $\nu$ on a real normed space $E$ is Gaussian if and only if, for each continuous linear functional $L$ on $E$,
+$$\int e^{i L(x)} \, d\nu(x) = \exp\Big(i \int L \, d\nu - \tfrac12 \operatorname{Var}_\nu(L)\Big).$$
+
+*Proof.* If $\nu$ is Gaussian, then $L_*\nu = N(m, v)$ with $m = \int L \, d\nu$ and $v = \operatorname{Var}_\nu(L)$, and the left side is the characteristic function of $N(m, v)$ at $1$, which is $e^{i m - v/2}$. Conversely, the formula at $L = 0$ gives $\nu(E) = 1$. Apply the formula to $sL$ for $s \in \mathbb{R}$: the characteristic function of $L_*\nu$ at $s$ is $e^{i s m - s^2 v/2}$, the characteristic function of $N(m, v)$. By the uniqueness theorem for characteristic functions, $L_*\nu = N(m, v)$. $\square$
+
+**Proposition (Independent Gaussian variables are jointly Gaussian).** Let $X$ and $Y$ be independent variables with Gaussian laws, with values in complete separable normed spaces $E$ and $F$. Then the pair $(X, Y)$ has a Gaussian law on $E \times F$. The same holds for a finite independent family.
+
+*Proof.* A continuous linear functional on $E \times F$ has the form $L(x, y) = L_1(x) + L_2(y)$. Then $L(X, Y) = L_1(X) + L_2(Y)$ is a sum of two independent real Gaussian variables, so it is Gaussian by the theorem on sums. For a finite family, a functional on the product is a sum of functionals of the coordinates, and an induction on the number of terms gives the result. $\square$
+
+**Corollary (Uncorrelated finite families).** Let $(X_i)_{i \in \iota}$ be a finite family of real variables with a joint Gaussian law and with $\operatorname{Cov}(X_i, X_j) = 0$ for $i \ne j$. Then the family is independent.
+
+*Proof.* Let $\nu$ be the joint law and let $\rho$ be the product of the laws of the $X_i$. By the previous proposition, $\rho$ is Gaussian. The two measures have the same mean and the same diagonal covariance matrix. So $\nu = \rho$ by `IsGaussian.ext`, and this is the independence of the family. $\square$
+
+**Proposition (Uncorrelated Gaussian processes).** Let $(X_s)_{s \in S}$ and $(Y_t)_{t \in T}$ be real processes such that the joint process on the disjoint union of $S$ and $T$ is Gaussian, and $\operatorname{Cov}(X_s, Y_t) = 0$ for all $s$ and $t$. Then the processes $X$ and $Y$, as random elements of $\mathbb{R}^S$ and $\mathbb{R}^T$, are independent.
+
+*Proof idea.* The finite-dimensional cylinder sets form $\pi$-systems that generate the two $\sigma$-algebras, so by the $\pi$-system criterion of Chapter 2, Section 1, it is enough to treat finite sets $I \subseteq S$ and $J \subseteq T$. The vector $((X_s)_{s \in I}, (Y_t)_{t \in J})$ is Gaussian with a block diagonal covariance matrix. The proof of the corollary, with the two blocks in place of the coordinates, gives the independence of the two blocks. $\square$
+
 ### Examples
 
 **Example (Average of Gaussian measurements).** Let $X_1, \ldots, X_n$ be independent with law $N(\mu, \sigma^2)$, for example $n$ measurements of a length $\mu$ with an instrument of error $\sigma$. By the theorem on sums, $X_1 + \cdots + X_n \sim N(n\mu, n\sigma^2)$, and by the affine rule, $\bar X_n \sim N(\mu, \sigma^2/n)$. So $P(|\bar X_n - \mu| \ge 1.96\, \sigma/\sqrt{n}) = 0.05$ exactly, by a table of the standard law. Chebyshev's bound of Chapter 3 only gives $1/1.96^2 \approx 0.26$.
@@ -153,7 +177,13 @@ From `HasGaussianLaw (fun ω ↦ (X ω, Y ω)) P` and `covariance X Y P = 0`, th
 
 ### The library around it
 
-The real Gaussian law is in `Mathlib.Probability.Distributions.Gaussian.Real`, with the density `gaussianPDF`, the mean, the variance, the moment generating function, the characteristic function and many affine rules (`gaussianReal_map_neg`, `gaussianReal_map_sub_const`, `gaussianReal_const_mul` for a variable with a Gaussian law). The class `IsGaussian` is in `Gaussian.Basic` and works on any topological vector space. `Gaussian.CharFun` proves that the characteristic function of a Gaussian measure has the form of the text, with `isGaussian_iff_charFun_eq` as a criterion. The files `HasGaussianLaw.*` give the random variable form and the results on independence; a version for an infinite family, `HasGaussianLaw.iIndepFun_of_covariance_eq_zero`, is in the same file. Gaussian processes are in Chapter 8.
+The real Gaussian law is in `Mathlib.Probability.Distributions.Gaussian.Real`, with the density `gaussianPDF`, the mean, the variance, the moment generating function, the characteristic function and many affine rules (`gaussianReal_map_neg`, `gaussianReal_map_sub_const`, `gaussianReal_const_mul` for a variable with a Gaussian law). The class `IsGaussian` is in `Gaussian.Basic` and works on any topological vector space. `Gaussian.CharFun` proves that the characteristic function of a Gaussian measure has the form of the text, with `isGaussian_iff_charFun_eq` as a criterion. The files `HasGaussianLaw.*` give the random variable form and the results on independence; the version for a finite family, `HasGaussianLaw.iIndepFun_of_covariance_eq_zero`, is in the same file. Gaussian processes are in Chapter 8.
+
+- `ProbabilityTheory.isGaussian_iff_charFunDual_eq`: Mathlib states that a finite measure `μ` satisfies `IsGaussian μ` if and only if `charFunDual μ L = exp ((∫ x, L x ∂μ) * I - variance L μ / 2)` for each `L : StrongDual ℝ E`.
+- `ProbabilityTheory.IndepFun.hasGaussianLaw`: Mathlib states that `HasGaussianLaw X P`, `HasGaussianLaw Y P` and `IndepFun X Y P` give `HasGaussianLaw (fun ω ↦ (X ω, Y ω)) P`, for complete second countable spaces.
+- `ProbabilityTheory.iIndepFun.hasGaussianLaw`: Mathlib states that for a finite index type, `HasGaussianLaw (X i) P` for each `i` and `iIndepFun X P` give `HasGaussianLaw (fun ω i ↦ X i ω) P`.
+- `ProbabilityTheory.HasGaussianLaw.iIndepFun_of_covariance_eq_zero`: Mathlib states that for `[Finite ι]`, a joint Gaussian law of `fun ω i ↦ X i ω` and `covariance (X i) (X j) P = 0` for `i ≠ j` give `iIndepFun X P`.
+- `ProbabilityTheory.IsGaussianProcess.indepFun_of_covariance_eq_zero`: Mathlib states that `IsGaussianProcess (Sum.elim X Y) P`, the a.e. measurability of each `X s` and `Y t`, and `covariance (X s) (Y t) P = 0` give `IndepFun (fun ω s ↦ X s ω) (fun ω t ↦ Y t ω) P`.
 
 Common errors of a learner:
 
