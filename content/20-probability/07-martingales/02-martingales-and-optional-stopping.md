@@ -7,8 +7,8 @@ modules:
   - Mathlib.Probability.Martingale.OptionalStopping
   - Mathlib.Probability.Martingale.OptionalSampling
 explains:
-  E3: [MeasureTheory.Martingale, MeasureTheory.Submartingale, MeasureTheory.Submartingale.stoppedProcess, MeasureTheory.Submartingale.expected_stoppedValue_mono, MeasureTheory.Martingale.stoppedValue_ae_eq_condExp_of_le, MeasureTheory.maximal_ineq, MeasureTheory.martingalePart, MeasureTheory.predictablePart]
-  E2: [MeasureTheory.Supermartingale, MeasureTheory.martingale_condExp, MeasureTheory.Martingale.condExp_ae_eq, MeasureTheory.Martingale.setIntegral_eq, MeasureTheory.Martingale.integrable, MeasureTheory.Martingale.add, MeasureTheory.Martingale.neg, MeasureTheory.Martingale.smul, MeasureTheory.Martingale.submartingale, MeasureTheory.Martingale.supermartingale, MeasureTheory.martingale_iff, MeasureTheory.martingale_nat, MeasureTheory.submartingale_nat, MeasureTheory.supermartingale_nat, MeasureTheory.Submartingale.sum_mul_sub, MeasureTheory.submartingale_iff_expected_stoppedValue_mono, MeasureTheory.Martingale.stoppedValue_ae_eq_condExp_of_le_const, MeasureTheory.martingalePart_add_predictablePart, MeasureTheory.martingale_martingalePart, MeasureTheory.isPredictable_predictablePart, MeasureTheory.martingalePart_eq_sum, MeasureTheory.Submartingale.monotone_predictablePart, MeasureTheory.Martingale.predictablePart_eq_zero]
+  E3: [MeasureTheory.Martingale, MeasureTheory.Submartingale, MeasureTheory.Submartingale.stoppedProcess, MeasureTheory.Submartingale.expected_stoppedValue_mono, MeasureTheory.submartingale_iff_expected_stoppedValue_mono, MeasureTheory.Martingale.stoppedValue_ae_eq_condExp_of_le, MeasureTheory.maximal_ineq, MeasureTheory.martingalePart, MeasureTheory.predictablePart]
+  E2: [MeasureTheory.Supermartingale, MeasureTheory.martingale_condExp, MeasureTheory.Martingale.condExp_ae_eq, MeasureTheory.Martingale.setIntegral_eq, MeasureTheory.Martingale.integrable, MeasureTheory.Martingale.add, MeasureTheory.Martingale.neg, MeasureTheory.Martingale.smul, MeasureTheory.Martingale.submartingale, MeasureTheory.Martingale.supermartingale, MeasureTheory.martingale_iff, MeasureTheory.martingale_nat, MeasureTheory.submartingale_nat, MeasureTheory.supermartingale_nat, MeasureTheory.Submartingale.sum_mul_sub, MeasureTheory.Martingale.stoppedValue_ae_eq_condExp_of_le_const, MeasureTheory.martingalePart_add_predictablePart, MeasureTheory.martingale_martingalePart, MeasureTheory.isPredictable_predictablePart, MeasureTheory.martingalePart_eq_sum, MeasureTheory.Submartingale.monotone_predictablePart, MeasureTheory.Martingale.predictablePart_eq_zero]
   E1: auto
 families: []
 requires: [V03, V13, V15, V20.C01, V20.C02, V20.C03, V20.C04, V20.C05, V20.C06]
@@ -90,7 +90,27 @@ In Mathlib this is `Submartingale.stoppedProcess`, for real processes.
 
 *Proof.* Let $H_k = \mathbf{1}_{\{\sigma < k \le \tau\}} = \mathbf{1}_{\{\tau \ge k\}} - \mathbf{1}_{\{\sigma \ge k\}}$. It is predictable with values in $\{0, 1\}$, and $(H \cdot X)_N = X_\tau - X_\sigma$. By the theorem on transforms, $E[(H \cdot X)_N] \ge E[(H \cdot X)_0] = 0$. $\square$
 
-In Mathlib this is `Submartingale.expected_stoppedValue_mono`. `submartingale_iff_expected_stoppedValue_mono` is the converse: an adapted integrable process with $E[X_\sigma] \le E[X_\tau]$ for all bounded stopping times $\sigma \le \tau$ is a submartingale.
+In Mathlib this is `Submartingale.expected_stoppedValue_mono`. The next theorem proves the converse.
+
+**Theorem (Optional stopping characterizes submartingales).** Let $X$ be an adapted process on $\mathbb{N}$ with each $X_n$ integrable. Then $X$ is a submartingale if and only if $E[X_\sigma] \le E[X_\tau]$ for all stopping times $\sigma \le \tau$ that are bounded by a constant.
+
+::: mathlib
+`MeasureTheory.submartingale_iff_expected_stoppedValue_mono` · `Mathlib.Probability.Martingale.OptionalStopping`
+
+The process is `f : ℕ → Ω → ℝ`, with the hypotheses `StronglyAdapted ℱ f` and `∀ i, Integrable (f i) μ`, and the class `SigmaFiniteFiltration μ ℱ`, which holds for a probability measure. The right side quantifies over `τ π : Ω → WithTop ℕ` with `IsStoppingTime ℱ τ`, `IsStoppingTime ℱ π`, `τ ≤ π` and `∃ N, ∀ x, π x ≤ N`, and compares the integrals of `stoppedValue f τ` and `stoppedValue f π`. The direction from right to left is `submartingale_of_expected_stoppedValue_mono`, and its proof ends with `submartingale_of_setIntegral_le`, the step from integrals over the sets of $\mathcal{F}_i$ to the almost sure inequality.
+
+<?decl MeasureTheory.submartingale_iff_expected_stoppedValue_mono?>
+:::
+
+*Proof.* If $X$ is a submartingale, the optional stopping theorem above gives $E[X_\sigma] \le E[X_\tau]$.
+
+For the converse, the idea is to test the condition with a stopping time that takes only two values. Fix $i \le j$ and $A \in \mathcal{F}_i$. Let $\sigma = i$ on $A$ and $\sigma = j$ on $A^c$, and let $\tau = j$. Then $\sigma$ is a stopping time: $\{\sigma \le k\}$ is $\varnothing$ for $k < i$, it is $A \in \mathcal{F}_i \subseteq \mathcal{F}_k$ for $i \le k < j$, and it is $\Omega$ for $k \ge j$. Also $\sigma \le \tau \le j$. Since $X_\sigma = X_i \mathbf{1}_A + X_j \mathbf{1}_{A^c}$, the hypothesis gives
+$$E[X_i \mathbf{1}_A] + E[X_j \mathbf{1}_{A^c}] \le E[X_j] = E[X_j \mathbf{1}_A] + E[X_j \mathbf{1}_{A^c}].$$
+All terms are finite, because $X_i$ and $X_j$ are integrable. Subtract $E[X_j \mathbf{1}_{A^c}]$: this gives $E[X_i \mathbf{1}_A] \le E[X_j \mathbf{1}_A]$.
+
+Let $Y = E[X_j \mid \mathcal{F}_i]$. By the definition of the conditional expectation in Chapter 6, Section 1, $E[Y \mathbf{1}_A] = E[X_j \mathbf{1}_A]$ for each $A \in \mathcal{F}_i$. So $E[(X_i - Y) \mathbf{1}_A] \le 0$ for each $A \in \mathcal{F}_i$. The variable $X_i - Y$ is $\mathcal{F}_i$-measurable, so $A = \{X_i > Y\}$ is in $\mathcal{F}_i$. On this $A$ the integrand $(X_i - Y)\mathbf{1}_A$ is nonnegative, so its expectation is at least $0$, and so it is equal to $0$. A nonnegative variable with expectation $0$ is $0$ almost surely, and $X_i - Y > 0$ on $A$, so $P(A) = 0$. Thus $X_i \le E[X_j \mid \mathcal{F}_i]$ almost surely, and $X$ is a submartingale. $\square$
+
+The proof uses only stopping times with two values. So the condition for all bounded stopping times is equivalent to the condition for these special times. Constant times are not enough: the counterexample below has an increasing mean and is not a submartingale.
 
 **Theorem (Optional sampling).** Let $X$ be a martingale and let $\sigma \le \tau \le N$ be stopping times. Then $E[X_\tau \mid \mathcal{F}_\sigma] = X_\sigma$ a.s.
 
@@ -118,6 +138,10 @@ Third, $S_n^2 - n$ is a martingale, since $E[S_{n+1}^2 - S_n^2 \mid \mathcal{F}_
 $$E[\tau] = a(N - a).$$
 For $a = 10$ and $N = 20$, the game lasts $100$ tosses on average.
 
+**Example (Stopped submartingales again).** The characterization gives a second proof that a stopped submartingale $X^\rho$ is a submartingale, for a stopping time $\rho$. The process $X^\rho$ is adapted and integrable, since $|X^\rho_n| \le |X_0| + \cdots + |X_n|$. Let $\sigma \le \tau \le N$ be stopping times. Then $(X^\rho)_\sigma = X_{\min(\sigma, \rho)}$ and $(X^\rho)_\tau = X_{\min(\tau, \rho)}$. The times $\min(\sigma, \rho) \le \min(\tau, \rho) \le N$ are bounded stopping times by Section 1, so optional stopping for $X$ gives $E[(X^\rho)_\sigma] \le E[(X^\rho)_\tau]$. By the theorem, $X^\rho$ is a submartingale. This is the proof of `Submartingale.stoppedProcess` in Mathlib.
+
+**Counterexample (An increasing mean is not enough).** Let $\xi$ be a fair sign, $P(\xi = 1) = P(\xi = -1) = 1/2$. Let $X_0 = 0$, $X_1 = \xi$ and $X_n = 1 - \xi$ for $n \ge 2$, with the natural filtration, so $\mathcal{F}_n = \sigma(\xi)$ for $n \ge 1$. The means are $0, 0, 1, 1, \ldots$, an increasing sequence, so $E[X_\sigma] \le E[X_\tau]$ for constant times $\sigma \le \tau$. But on $A = \{\xi = 1\} \in \mathcal{F}_1$, $E[X_2 \mid \mathcal{F}_1] = 1 - \xi = 0 < 1 = X_1$, so $X$ is not a submartingale. The two valued time of the proof finds the failure: with $\sigma = 1$ on $A$, $\sigma = 2$ on $A^c$ and $\tau = 2$, $E[X_\sigma] = \tfrac12 \cdot 1 + \tfrac12 \cdot 2 = \tfrac32 > 1 = E[X_\tau]$.
+
 **Counterexample (Doubling the stake).** The doubling strategy of Section 1 has the gain $1$ at the first win, so $(H \cdot S)_\tau = 1$ a.s. for the a.s. finite time $\tau$ of the first win. But $H \cdot S$ is a martingale with mean $0$. The optional stopping theorem fails here because $\tau$ is not bounded, and the losses before the first win are not bounded below: the expected maximal loss is infinite. Each extension of the theorem to unbounded times needs a hypothesis of this kind, such as $E[\tau] < \infty$ with bounded increments, or uniform integrability of $X^\tau$.
 
 **Example (Doob decomposition of the square).** For the walk $S$, $S_n^2$ is a submartingale. Its predictable part is $A_n = \sum_{k < n} E[S_{k+1}^2 - S_k^2 \mid \mathcal{F}_k] = n$, and its martingale part is $S_n^2 - n$, the martingale of the gambler's ruin. In general, for a martingale $M \in L^2$, the predictable part of $M^2$ is the *predictable quadratic variation* $\langle M \rangle_n = \sum_{k < n} E[(M_{k+1} - M_k)^2 \mid \mathcal{F}_k]$.
@@ -138,6 +162,8 @@ Martingales in Mathlib take values in a Banach space, and submartingales in an o
 6. (B) Prove that the Doob decomposition is unique: if $X = M + A = M' + A'$ with martingales $M, M'$ and predictable $A, A'$ with $A_0 = A'_0 = 0$, then $A = A'$ a.s.
 7. (B) For a martingale $M$ with $M_n \in L^2$, prove that the increments are orthogonal: $E[(M_{k+1} - M_k)(M_{j+1} - M_j)] = 0$ for $j < k$. Deduce $E[M_n^2] = E[M_0^2] + \sum_{k < n} E[(M_{k+1} - M_k)^2]$.
 8. (C) Let $S$ be the simple symmetric walk from $0$ and let $\tau = \inf\{n : S_n = 1\}$. Prove that $\tau < \infty$ a.s. with the gambler's ruin and $N \to \infty$, and that $E[\tau] = \infty$. Use the fact that $E[\tau] < \infty$ and bounded increments imply $E[S_\tau] = E[S_0]$.
+
+9. (B) Let $X$ be an adapted process on $\mathbb{N}$ with each $X_n$ integrable. Prove that $X$ is a martingale if and only if $E[X_\tau] = E[X_0]$ for each bounded stopping time $\tau$. Use two valued stopping times as in the proof of the characterization.
 
 ### Notes and history
 
