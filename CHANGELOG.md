@@ -6,6 +6,7 @@ Each release has a section. The newest release is first.
 
 ### Changed
 
+- V32 gives an E3 treatment to each of its 2 curated names (spec 04.4). A new theory section proves that a structure with an infinite model has elementary extensions and substructures of each infinite cardinality. An existing section gets a full treatment of first-order structures (#105).
 - V31 gives an E3 treatment to each of its 2 curated names (spec 04.4): the theorem of Cantor, Schröder and Bernstein, proved by the fixed point theorem of Knaster and Tarski, and the well-ordering theorem (#104).
 - V20 gives an E3 treatment to each of its 4 curated names (spec 04.4). A new theory section proves the theorem of Fernique on Gaussian measures. Existing sections get full treatments of independent families of sets, hitting times and a criterion for submartingales (#103).
 - V10 gives an E3 treatment to each of its 3 curated names (spec 04.4). 2 new theory sections treat the Zariski topology on the prime spectrum and the perfection of a ring (#102).

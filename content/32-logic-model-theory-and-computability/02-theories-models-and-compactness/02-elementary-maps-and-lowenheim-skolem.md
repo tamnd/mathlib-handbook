@@ -123,7 +123,7 @@ The Tarski-Vaught test, with the hypothesis for `φ : L.BoundedFormula Empty (n 
 ::: mathlib
 `FirstOrder.Language.exists_elementarySubstructure_card_eq` · `Mathlib.ModelTheory.Skolem`
 
-Downward Löwenheim-Skolem, with the four cardinal hypotheses of the text, in the file of Skolem functions. Upward Löwenheim-Skolem is `exists_elementaryEmbedding_card_eq_of_ge` in `Satisfiability`, proved through `elementaryDiagram` as above; `exists_elementaryEmbedding_card_eq` combines the two directions. The Łoś-Vaught test is `Cardinal.Categorical.isComplete`, with `Cardinal.Categorical κ T` for $\kappa$-categoricity.
+Downward Löwenheim-Skolem, with the four cardinal hypotheses of the text, in the file of Skolem functions. Upward Löwenheim-Skolem is `exists_elementaryEmbedding_card_eq_of_ge` in `Satisfiability`, proved through `elementaryDiagram` as above; `exists_elementaryEmbedding_card_eq` combines the two directions, and Section 3 of this chapter proves it in full. The Łoś-Vaught test is `Cardinal.Categorical.isComplete`, with `Cardinal.Categorical κ T` for $\kappa$-categoricity.
 
 <?decl FirstOrder.Language.exists_elementarySubstructure_card_eq?>
 :::
