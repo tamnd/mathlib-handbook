@@ -11,8 +11,13 @@ modules:
   - Mathlib.FieldTheory.RatFunc.Luroth
   - Mathlib.FieldTheory.RatFunc.Valuation
 explains:
-  E2: [RatFunc.num_div_denom, RatFunc.algEquivOfTranscendental, RatFunc.intDegree, RatFunc.inftyValuation, RatFunc.laurent, RatFunc.finrank_eq_max_natDegree, RatFunc.Luroth.algEquiv]
+  E2: [RatFunc.num_div_denom, RatFunc.algEquivOfTranscendental, RatFunc.intDegree, RatFunc.inftyValuation, RatFunc.laurent, RatFunc.finrank_eq_max_natDegree, RatFunc.Luroth.algEquiv, RatFunc.laurent_injective]
   E1: auto
+lower:
+  RatFunc.laurent: "the API of RatFunc: the substitution of X + r for X, the extension of Polynomial.taylor to fractions"
+  RatFunc.laurent_injective: "a consequence of RatFunc.laurent_laurent and RatFunc.laurent_at_zero: the substitution by -r is an inverse"
+  RatFunc.intDegree: "the degree of the numerator minus the degree of the denominator, a direct definition from RatFunc.num and RatFunc.denom"
+  RatFunc.inftyValuation: "the valuation given by RatFunc.intDegree, a tool for the arithmetic of function fields rather than for field theory"
 families: []
 requires: [V11.C02, V11.C01]
 reads_with: []
@@ -78,6 +83,15 @@ The valuation at the point $0$ comes from the prime ideal $(X)$ of $K[X]$, throu
 #### The substitution $X \mapsto X + r$
 
 The module `Mathlib.FieldTheory.Laurent` defines `RatFunc.laurent r`, the $R$-algebra endomorphism of $R(X)$ that substitutes $X + r$ for $X$. On polynomials it is the Taylor substitution `Polynomial.taylor r`, which sends nonzero divisors to nonzero divisors (`RatFunc.taylor_mem_nonZeroDivisors`), so it extends to fractions. The lemmas are `RatFunc.laurent_X`, `RatFunc.laurent_C`, `RatFunc.laurent_at_zero` (the identity for $r = 0$) and `RatFunc.laurent_laurent`, which composes two substitutions to the substitution by $r + s$. From the last two, `RatFunc.laurent_injective` follows: `RatFunc.laurent (-r)` is an inverse. The substitution moves the point $r$ to the point $0$, so it reduces the expansion of a rational function at $r$ to the expansion at $0$.
+
+**Definition (Laurent substitution).** For $r \in R$, the substitution $\tau_r \colon R(X) \to R(X)$, $f(X) \mapsto f(X + r)$, is the $R$-algebra map that extends $p \mapsto p(X + r)$ on $R[X]$. It moves the point $r$ to the point $0$, so the expansion of $f$ at $r$ is the expansion of $\tau_r(f)$ at $0$.
+
+**Proposition.** For each $r \in R$, $\tau_r$ is injective, with the inverse $\tau_{-r}$.
+
+*Proof.* The maps $\tau_r \circ \tau_s$ and $\tau_{r+s}$ are $R$-algebra maps that send $X$ to $X + r + s$. So they agree on $R[X]$, and then on all fractions, since a map of fractions is determined by its values on the numerator and the denominator. Also $\tau_0$ is the identity. So $\tau_{-r} \circ \tau_r = \tau_0$ is the identity, and $\tau_r$ is injective. $\square$
+
+- `RatFunc.laurent`: the substitution $\tau_r$ as `RatFunc R →ₐ[R] RatFunc R`, for a commutative domain `R`, built from `Polynomial.taylor r`.
+- `RatFunc.laurent_injective`: the injectivity of `RatFunc.laurent r`, proved with `RatFunc.laurent_laurent` and `RatFunc.laurent_at_zero` as above.
 
 #### Intermediate fields and the theorem of Lüroth
 

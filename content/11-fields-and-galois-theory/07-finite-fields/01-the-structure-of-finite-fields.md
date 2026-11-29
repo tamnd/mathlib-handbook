@@ -9,8 +9,13 @@ modules:
   - Mathlib.FieldTheory.AxGrothendieck
 explains:
   E3: [FiniteField.card, FiniteField.pow_card, FiniteField.sum_pow_units, char_dvd_card_solutions_of_sum_lt, ax_grothendieck_univ, char_dvd_card_solutions]
-  E2: [FiniteField.isPrimePow_card, FiniteField.pow_card_sub_one_eq_one, FiniteField.roots_X_pow_card_sub_X, FiniteField.sum_pow_lt_card_sub_one, FiniteField.prod_univ_units_id_eq_neg_one, FiniteField.isSquare_iff, FiniteField.exists_nonsquare, FiniteField.odd_card_of_char_ne_two, ZMod.sq_add_sq, FiniteField.exists_root_sum_quadratic, MvPolynomial.sum_eval_eq_zero, ax_grothendieck_of_locally_finite, FiniteField.valuation_algebraMap_eq_one]
+  E2: [FiniteField.isPrimePow_card, FiniteField.pow_card_sub_one_eq_one, FiniteField.roots_X_pow_card_sub_X, FiniteField.sum_pow_lt_card_sub_one, FiniteField.prod_univ_units_id_eq_neg_one, FiniteField.isSquare_iff, FiniteField.exists_nonsquare, FiniteField.odd_card_of_char_ne_two, ZMod.sq_add_sq, FiniteField.exists_root_sum_quadratic, MvPolynomial.sum_eval_eq_zero, ax_grothendieck_of_locally_finite, FiniteField.valuation_algebraMap_eq_one, FiniteField.card', ax_grothendieck_of_definable]
   E1: auto
+lower:
+  FiniteField.card': "the form of FiniteField.card with the characteristic in the conclusion, in place of a hypothesis CharP K p"
+  MvPolynomial.sum_eval_eq_zero: "the technical step of the proof of char_dvd_card_solutions_of_sum_lt that sums a polynomial of small degree over all points"
+  ax_grothendieck_of_locally_finite: "the first step of the proof of ax_grothendieck_zeroLocus, for rings algebraic over a finite field"
+  ax_grothendieck_of_definable: "the general form of ax_grothendieck_zeroLocus for a definable set; it is the model theory step of the same proof"
 families: []
 requires: [V06.C04, V06.C05, V07.C02, V11.C01]
 reads_with: ["MIL"]
@@ -51,6 +56,18 @@ The statement: for `[Field K] [Fintype K] [CharP K p]`, there is `n : ℕ+` with
 
 *Proof.* The characteristic of a finite domain is a prime $p$ (Volume 6, Chapter 4), so the image of $\mathbb{Z} \to F$ is a field $\mathbb{F}_p$ with $p$ elements. Then $F$ is a vector space over $\mathbb{F}_p$, of finite dimension $n$ since $F$ is finite. A basis gives a bijection $\mathbb{F}_p^n \to F$, so $|F| = p^n$. $\square$
 
+**Corollary.** For each finite field $F$ there are a prime $p$ and an integer $n \geq 1$ such that $p$ is the characteristic of $F$ and $|F| = p^n$.
+
+*Proof.* The characteristic of $F$ is a prime $p$, as in the proof above, and the theorem gives $|F| = p^n$ with $n \geq 1$. $\square$
+
+::: mathlib
+`FiniteField.card'` · `Mathlib.FieldTheory.Finite.Basic`
+
+The form of `FiniteField.card` without the hypothesis `[CharP K p]`: the statement `∃ p, CharP K p ∧ ∃ n : ℕ+, Nat.Prime p ∧ Fintype.card K = p ^ n`.
+
+<?decl FiniteField.card'?>
+:::
+
 **Theorem (Fermat's identity).** Let $|F| = q$. Then $a^{q-1} = 1$ for each $a \in F^\times$, and $a^q = a$ for each $a \in F$. In $F[X]$,
 $$X^q - X = \prod_{a \in F} (X - a).$$
 
@@ -79,6 +96,18 @@ In particular $\sum_{x \in F} x^k = 0$ for $0 \leq k < q - 1$.
 The statement `∑ x : Kˣ, (x : K) ^ i = if Fintype.card K - 1 ∣ i then -1 else 0`, over the units. The sum over all of `K` for `i < q - 1` is `FiniteField.sum_pow_lt_card_sub_one`.
 
 <?decl FiniteField.sum_pow_units?>
+:::
+
+**Lemma (Sums of a polynomial).** Let $F$ be a finite field with $q$ elements and $f \in F[x_1, \dots, x_n]$ with total degree less than $(q-1)n$. Then $\sum_{x \in F^n} f(x) = 0$.
+
+*Proof.* Both sides are linear in $f$, so let $f = x_1^{a_1} \cdots x_n^{a_n}$ be a monomial with $a_1 + \dots + a_n < (q-1)n$. Then some $a_j < q - 1$. The sum over $F^n$ is the product $\prod_i \sum_{t \in F} t^{a_i}$, and its factor with $i = j$ is $0$ by the theorem on sums of powers. $\square$
+
+::: mathlib
+`MvPolynomial.sum_eval_eq_zero` · `Mathlib.FieldTheory.ChevalleyWarning`
+
+The statement `f.totalDegree < (Fintype.card K - 1) * Fintype.card σ → ∑ x, eval x f = 0` for `f : MvPolynomial σ K`, with the sum over all `x : σ → K`. The proof of `char_dvd_card_solutions_of_sum_lt` applies it to the product $P$ below.
+
+<?decl MvPolynomial.sum_eval_eq_zero?>
 :::
 
 **Theorem (Chevalley and Warning).** Let $F$ be a finite field of characteristic $p$ with $q$ elements, and let $f_1, \dots, f_r \in F[x_1, \dots, x_n]$ with $\sum_i \deg f_i < n$. Then the number $N$ of common zeros of $f_1, \dots, f_r$ in $F^n$ is divisible by $p$.
@@ -139,6 +168,32 @@ For the algebraic closure $K$ of a finite field the proof is short: the finitely
 The statement for `[IsAlgClosed K]` and a finite index type `ι`: if `fun v i ↦ eval v (p i)` is injective, it is surjective. The case of a locally finite ring is `ax_grothendieck_of_locally_finite`. The general proof uses the model theory of `Mathlib.ModelTheory`.
 
 <?decl ax_grothendieck_univ?>
+:::
+
+**Proposition.** Let $F$ be a finite field and $R$ a commutative ring that is algebraic over $F$. Let $S \subseteq R^n$ be any set and $P \colon R^n \to R^n$ a polynomial map that maps $S$ into $S$ and is injective on $S$. Then $P$ maps $S$ onto $S$.
+
+*Proof.* Let $y \in S$. The coefficients of $P$ and the coordinates of $y$ are finitely many elements of $R$. Each of them is a root of a monic polynomial over the field $F$, so the $F$-subalgebra $A$ that they generate is a finite dimensional vector space over $F$, and $A$ is a finite set. The map $P$ sends $A^n$ into $A^n$, so it maps the finite set $T = S \cap A^n$ into $T$, injectively, and so onto $T$. Since $y \in T$, there is $x \in T \subseteq S$ with $P(x) = y$. $\square$
+
+Section 3 gives the same proof for an algebraic extension of $\mathbb{F}_p$, as the first step of the general theorem.
+
+::: mathlib
+`ax_grothendieck_of_locally_finite` · `Mathlib.FieldTheory.AxGrothendieck`
+
+The hypotheses are `[Finite K]`, `[Algebra.IsAlgebraic K R]` and, for `ps : ι → MvPolynomial ι R` and `S : Set (ι → R)`, the conditions `Set.MapsTo` and `Set.InjOn` for the map `fun v i ↦ eval v (ps i)` on `S`. The conclusion is `Set.SurjOn`.
+
+<?decl ax_grothendieck_of_locally_finite?>
+:::
+
+**Proposition.** Let $K$ be an algebraically closed field and $S \subseteq K^n$ a set that a first-order formula of the language of rings defines, with parameters from $K$. Let $P \colon K^n \to K^n$ be a polynomial map that maps $S$ into $S$ and is injective on $S$. Then $P$ maps $S$ onto $S$.
+
+*Proof idea.* This is the proof of the theorem of Ax and Grothendieck in Section 3, with the formula of $S$ in place of the equations of $V(I)$. Replace the parameters of the formula and the coefficients of $P$ by variables. For a bound on the degrees, the statement is then one sentence of the language of rings. By the first proposition, it is true in each algebraic closure of a finite field, and the completeness of $\mathrm{ACF}_p$ and the principle of Lefschetz move it to $K$. $\square$
+
+::: mathlib
+`ax_grothendieck_of_definable` · `Mathlib.FieldTheory.AxGrothendieck`
+
+The set is given by `c.Definable FirstOrder.Language.ring S` for a set `c : Set K` of parameters, under `[IsAlgClosed K]` and `[FirstOrder.Ring.CompatibleRing K]`. The case of a zero set, `ax_grothendieck_zeroLocus` of Section 3, follows from it.
+
+<?decl ax_grothendieck_of_definable?>
 :::
 
 ### Examples

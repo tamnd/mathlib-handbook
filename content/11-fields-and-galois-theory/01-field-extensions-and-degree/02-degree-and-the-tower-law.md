@@ -10,6 +10,8 @@ explains:
   E3: [IntermediateField.finrank_dvd_of_le_right, IntermediateField.relfinrank, IntermediateField.relfinrank_mul_relfinrank, FiniteDimensional.right]
   E2: [FiniteDimensional.left, Module.Finite.right, IntermediateField.finrank_lt_of_gt, IntermediateField.finrank_bot_mul_relfinrank, IntermediateField.relfinrank_eq_one_iff, IntermediateField.finiteDimensional_left, IntermediateField.finiteDimensional_right, IntermediateField.finrank_le_of_le_right, IntermediateField.finrank_dvd_of_le_left, Module.card_eq_pow_finrank, IsNoetherian.iff_fg, IntermediateField.relfinrank_bot_left, IntermediateField.relfinrank_top_left]
   E1: auto
+lower:
+  IsNoetherian.iff_fg: "a fact of linear algebra over a field, used to turn the Noetherian hypothesis of FiniteDimensional.left into finite dimension"
 families: []
 requires: [V07.C02, V06.C03]
 reads_with: ["MIL"]
@@ -99,6 +101,18 @@ In Mathlib the first corollary is `IntermediateField.finrank_eq_one_iff : finran
 **Corollary (Degree and strict inclusion).** Let $L/K$ be finite and $E \subsetneq F$ intermediate fields. Then $[E:K] < [F:K]$ and $[L:F] < [L:E]$.
 
 *Proof.* The tower law gives $[F:K] = [F:E]\,[E:K]$. Since $E \neq F$, the first corollary gives $[F:E] \geq 2$. The second inequality follows from $[L:E] = [L:F]\,[F:E]$. $\square$
+
+**Proposition.** Let $V$ be a vector space over a field $K$. Then $V$ is Noetherian, that is, each subspace of $V$ is finitely generated, if and only if $V$ is finite dimensional.
+
+*Proof.* If $V$ is Noetherian, then $V$ itself is finitely generated, and a finite generating set contains a basis. So $\dim V$ is finite. Conversely, let $\dim V = n$. Each subspace $W$ has $\dim W \le n$, so a basis of $W$ is a finite generating set of $W$. $\square$
+
+::: mathlib
+`IsNoetherian.iff_fg` · `Mathlib.FieldTheory.Finiteness`
+
+The statement `IsNoetherian K V ↔ Module.Finite K V` for a module `V` over a division ring `K`. It turns the hypothesis `IsNoetherian` of a lemma into `FiniteDimensional`, which is an abbreviation of `Module.Finite`.
+
+<?decl IsNoetherian.iff_fg?>
+:::
 
 **Theorem (Size of a finite field).** Let $L/K$ be finite of degree $n$ and $K$ finite with $q$ elements. Then $L$ has $q^n$ elements.
 

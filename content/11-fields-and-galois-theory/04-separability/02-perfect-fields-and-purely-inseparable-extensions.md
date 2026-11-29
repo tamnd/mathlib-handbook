@@ -15,9 +15,19 @@ modules:
   - Mathlib.FieldTheory.IsSepClosed
   - Mathlib.FieldTheory.CardinalEmb
 explains:
-  E3: [PerfectRing, PerfectField, IsPurelyInseparable, separableClosure, Field.finSepDegree, Field.finSepDegree_mul_finInsepDegree, PerfectClosure]
-  E2: [PerfectRing.bijective_frobenius, PerfectField.separable_of_irreducible, PerfectRing.toPerfectField, PerfectField.toPerfectRing, PerfectField.ofCharZero, PerfectField.ofFinite, Algebra.IsAlgebraic.isSeparable_of_perfectField, Algebra.IsAlgebraic.perfectField, PerfectField.separable_iff_squarefree, isPurelyInseparable_iff_pow_mem, IsPurelyInseparable.inseparable, IsPurelyInseparable.trans, mem_separableClosure_iff, separableClosure.isSeparable, separableClosure.isPurelyInseparable, Field.finInsepDegree, Field.Emb, Field.finSepDegree_eq_finrank_iff, Field.finSepDegree_le_finrank, Field.finSepDegree_mul_finSepDegree_of_isAlgebraic, IntermediateField.finSepDegree_adjoin_simple_eq_natSepDegree, Polynomial.natSepDegree, perfectClosure, IsSepClosed]
+  E3: [PerfectRing, PerfectField, IsPurelyInseparable, separableClosure, Field.finSepDegree, Field.finSepDegree_mul_finInsepDegree, PerfectClosure, PerfectClosure.lift]
+  E2: [PerfectRing.bijective_frobenius, PerfectField.separable_of_irreducible, PerfectRing.toPerfectField, PerfectField.toPerfectRing, PerfectField.ofCharZero, PerfectField.ofFinite, Algebra.IsAlgebraic.isSeparable_of_perfectField, Algebra.IsAlgebraic.perfectField, PerfectField.separable_iff_squarefree, isPurelyInseparable_iff_pow_mem, IsPurelyInseparable.inseparable, IsPurelyInseparable.trans, mem_separableClosure_iff, separableClosure.isSeparable, separableClosure.isPurelyInseparable, Field.finInsepDegree, Field.Emb, Field.finSepDegree_eq_finrank_iff, Field.finSepDegree_le_finrank, Field.finSepDegree_mul_finSepDegree_of_isAlgebraic, IntermediateField.finSepDegree_adjoin_simple_eq_natSepDegree, Polynomial.natSepDegree, IsSepClosed]
   E1: auto
+lower:
+  isPurelyInseparable_iff_pow_mem: "the form of the definition IsPurelyInseparable with the exponential characteristic"
+  separableClosure.isPurelyInseparable: "the first claim of the theorem of the two layers, for an algebraic extension"
+  IsPurelyInseparable.trans: "the analogue for IsPurelyInseparable of Algebra.IsSeparable.trans, with a proof of one step"
+  Field.Emb: "the set that Field.finSepDegree counts"
+  Field.finSepDegree_eq_finrank_iff: "the case of equality of Field.finSepDegree_le_finrank"
+  Field.finSepDegree_le_finrank: "the bound in the tower law for Field.finSepDegree"
+  Field.finSepDegree_mul_finSepDegree_of_isAlgebraic: "a step toward Field.finSepDegree_mul_finInsepDegree"
+  IntermediateField.finSepDegree_adjoin_simple_eq_natSepDegree: "Field.finSepDegree for a simple extension"
+  Polynomial.natSepDegree: "the polynomial analogue of Field.finSepDegree"
 families: []
 requires: [V11.C03, V06.C04]
 reads_with: ["MIL"]
@@ -173,6 +183,16 @@ For the last statement, put $L_i = K(\alpha_1, \dots, \alpha_i)$. Since $\alpha_
 
 A $K_s$-embedding $\tau$ of $L$ sends $\alpha$ to a root of $(X - \alpha)^{p^n}$, so $\tau$ is the identity and $[L:K_s]_s = 1$. By the tower law and the previous theorem, $[L:K]_s = [K_s:K]_s = [K_s:K]$, and $[L:K] = [L:K_s][K_s:K] = [L:K_s] [L:K]_s$. $\square$
 
+The first paragraph of the proof works for each algebraic extension $L/K$.
+
+**Proposition.** An algebraic extension $L/K$ is purely inseparable if and only if each element of $L$ that is separable over $K$ lies in $K$.
+
+*Proof.* One direction is the remark after the definition. Conversely, the proof above shows that some $\alpha^{p^e}$ is separable over $K$, so it lies in $K$. $\square$
+
+**Proposition.** If $L/M$ and $M/K$ are purely inseparable, then $L/K$ is purely inseparable.
+
+*Proof.* Let $\alpha \in L$ with $\alpha^{p^m} \in M$, and $(\alpha^{p^m})^{p^n} \in K$. Then $\alpha^{p^{m+n}} \in K$. $\square$
+
 The number $[L:K]_i = [L:K_s]$ is the inseparable degree. It is a power of $p$, since each step $K_s(\alpha^{p^{k+1}}) \subseteq K_s(\alpha^{p^k})$ has degree $1$ or $p$.
 
 ::: mathlib
@@ -213,9 +233,11 @@ The equivalence `(K →+* L) ≃ (PerfectClosure K p →+* L)` for a commutative
 
 **Example (The perfect closure of $\mathbb{F}_p(t)$).** Let $K = \mathbb{F}_p(t)$ and $u_n = [n, t]$. Property 4 gives $u_n^{p^n} = \iota(t)$, so $u_n = t^{1/p^n}$. The rules of property 2 compute with these roots. For example $[1, t] + [0, 1] = [1, t + 1^p] = [1, t + 1]$, that is, $t^{1/p} + 1 = (t + 1)^{1/p}$. The product $[1, t] \, [2, t] = [3, t^{p^2} t^p]$ is $t^{(p^2 + p)/p^3} = t^{1/p + 1/p^2}$. Each element $[n, x]$ lies in the subfield $K(u_n)$. For a polynomial $g = \sum_j c_j t^j$ with $c_j \in \mathbb{F}_p$, the identity $c_j^p = c_j$ gives $g(u_n)^{p^n} = \sum_j c_j t^j = g(t)$. So $x = g(t)/h(t)$ gives $[n, x] = g(u_n)/h(u_n)$. So $K^{\mathrm{perf}} = \bigcup_n K(u_n)$. The polynomial $X^{p^n} - t$ is Eisenstein at $t$, so $[K(u_n) : K] = p^n$, and $K^{\mathrm{perf}}/K$ has infinite degree.
 
+**Example (The Frobenius map of the perfect closure).** Let $\varphi \colon K \to K^{\mathrm{perf}}$ be $\varphi(x) = \iota(x^p)$. The map $\psi([n, x]) = [n, x]^p$ is a ring homomorphism with $\psi \circ \iota = \varphi$. By the uniqueness in the universal property, it is the only one.
+
 ### The library around it
 
-Mathlib has two perfect closures. `PerfectClosure K p` is the absolute one, a direct limit of copies of $K$ along the Frobenius map. `perfectClosure F E` is the relative one, the elements $x$ with $x^{p^n} \in F$ for some $n$. The class `IsPerfectClosure` characterizes the absolute one by a universal property. In the same way `separableClosure F E` is relative, and `IsSepClosed` gives the absolute notion. The files `Mathlib.FieldTheory.PurelyInseparable.Tower` and `Mathlib.FieldTheory.PurelyInseparable.Exponent` prove the tower laws for the inseparable degree, with `IsPurelyInseparable.trans`. Over a perfect field, `PerfectField.separable_iff_squarefree` says that a polynomial is separable if and only if it is squarefree. The reference table lists the declarations of the section.
+Mathlib has two perfect closures. `PerfectClosure K p` is the absolute one, a direct limit of copies of $K$ along the Frobenius map. `perfectClosure F E` is the relative one, the elements $x$ with $x^{p^n} \in F$ for some $n$. Section 7 of this chapter treats it in full. The class `IsPerfectClosure` characterizes the absolute one by a universal property. In the same way `separableClosure F E` is relative, and `IsSepClosed` gives the absolute notion. The files `Mathlib.FieldTheory.PurelyInseparable.Tower` and `Mathlib.FieldTheory.PurelyInseparable.Exponent` prove the tower laws for the inseparable degree, with `IsPurelyInseparable.trans`. Over a perfect field, `PerfectField.separable_iff_squarefree` says that a polynomial is separable if and only if it is squarefree. The reference table lists the declarations of the section.
 
 The module `Mathlib.FieldTheory.CardinalEmb` counts the embeddings of an infinite algebraic extension. For a finite separable extension, the number of elements of `Field.Emb F E` is the degree. For an infinite one the count jumps: if $E/F$ is algebraic and separable of infinite degree, then `Field.Emb.cardinal_eq_two_pow_rank` gives $|\mathrm{Emb}_F(E)| = 2^{[E:F]}$. More generally, `Field.Emb.cardinal_eq_two_pow_sepDegree` gives $2^{\mathrm{sepDeg}(E/F)}$ for an algebraic extension whose separable degree `Field.sepDegree F E` is infinite, and `Field.Emb.cardinal_eq` combines the finite and the infinite case in one formula. The proof is a transfinite recursion along a well ordered basis: at each step of the recursion, an embedding of the field so far extends in at least two ways. For example, the algebraic closure of $\mathbb{Q}$ has $2^{\aleph_0}$ embeddings into itself over $\mathbb{Q}$.
 
@@ -229,6 +251,7 @@ The module `Mathlib.FieldTheory.CardinalEmb` counts the embeddings of an infinit
 6. (B) Let $L/K$ be finite and purely inseparable of characteristic $p$. Show that $[L:K]$ is a power of $p$.
 7. (C) Let $K = \mathbb{F}_p(s, t)$. Show that $K/K^p$ has degree $p^2$, and that it is not a simple extension: each element $\gamma$ of $K$ has $\gamma^p \in K^p$, so $[K^p(\gamma) : K^p] \le p$.
 8. (B) Let $K$ have characteristic $p > 0$. Show that $\iota \colon K \to K^{\mathrm{perf}}$ is surjective if and only if $K$ is perfect. Then show that $K^{\mathrm{perf}}$ is isomorphic over $K$ to the relative perfect closure of $K$ in an algebraic closure of $K$, the set of the $\alpha$ with $\alpha^{p^n} \in K$ for some $n$.
+9. (B) Let $\varphi \colon K \to K'$ be a homomorphism of fields of characteristic $p$. Show that there is exactly one homomorphism $\psi \colon K^{\mathrm{perf}} \to K'^{\mathrm{perf}}$ with $\psi \circ \iota = \iota' \circ \varphi$, and that $\psi([n, x]) = [n, \varphi(x)]$.
 
 ### Notes and history
 

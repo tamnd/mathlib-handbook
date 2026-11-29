@@ -8,8 +8,11 @@ modules:
   - Mathlib.FieldTheory.Differential.Liouville
 explains:
   E3: [IsAbelianGalois, Field.nonempty_algHom_of_exists_root, IsLiouville]
-  E2: [IsAbelianGalois.tower_top, IsAbelianGalois.tower_bot, IsAbelianGalois.of_isCyclic, IsAbelianGalois.sup, IsAlgClosure.of_exists_root, Field.nonempty_algHom_of_minpoly_eq, Field.nonempty_algEquiv_of_range_minpoly_eq, Differential.logDeriv]
+  E2: [IsAbelianGalois.tower_top, IsAbelianGalois.tower_bot, IsAbelianGalois.of_isCyclic, IsAbelianGalois.sup, IsAlgClosure.of_exists_root, Field.nonempty_algHom_of_minpoly_eq, Field.nonempty_algEquiv_of_range_minpoly_eq, Differential.logDeriv, isLiouville_of_finiteDimensional]
   E1: auto
+lower:
+  IsAlgClosure.of_exists_root: "a corollary of the theorem of Isaacs, Field.nonempty_algHom_of_exists_root, for the criterion IsAlgClosure.of_splits"
+  isLiouville_of_finiteDimensional: "the algebraic case of Liouville's theorem, an instance of the class IsLiouville for finite extensions in characteristic 0"
 families: []
 requires: [V11.C05, V05.C07]
 reads_with: ["MIL"]
@@ -76,6 +79,34 @@ The general theorem needs a reduction to finite subextensions, and in characteri
 The statement: for `Algebra.IsAlgebraic F E` and `∀ x : E, ∃ y : K, aeval y (minpoly F x) = 0`, there is a term of `E →ₐ[F] K`. The variant `Field.nonempty_algHom_of_minpoly_eq` asks that each minimal polynomial is the minimal polynomial of an element of `K`. If two algebraic extensions have the same set of minimal polynomials, they are isomorphic, `Field.nonempty_algEquiv_of_range_minpoly_eq`. The consequence above is `IsAlgClosure.of_exists_root`.
 
 <?decl Field.nonempty_algHom_of_exists_root?>
+:::
+
+**Corollary.** Let $E/F$ be algebraic, and assume that each monic irreducible polynomial over $F$ has a root in $E$. Then $E$ is an algebraic closure of $F$.
+
+*Proof.* Let $\overline{F}$ be an algebraic closure of $F$ (Chapter 3, Section 2). The minimal polynomial over $F$ of each element of $\overline{F}$ is monic and irreducible, so it has a root in $E$. By the theorem, there is an $F$-embedding $\iota \colon \overline{F} \to E$. Its image $\iota(\overline{F})$ is algebraically closed, and $E$ is algebraic over it, since $E$ is algebraic over $F$. An algebraically closed field has no proper algebraic extension, so $\iota(\overline{F}) = E$. Hence $E$ is algebraically closed and algebraic over $F$. $\square$
+
+::: mathlib
+`IsAlgClosure.of_exists_root` · `Mathlib.FieldTheory.Isaacs`
+
+The hypotheses are `[Algebra.IsAlgebraic F E]` and `∀ p : F[X], p.Monic → Irreducible p → ∃ x, aeval x p = 0`, and the conclusion is `IsAlgClosure F E`. The Mathlib proof is a variant of the one above: it applies `Field.nonempty_algHom_of_exists_root` to the splitting field of each monic irreducible $p$, so that $p$ splits in $E$, and concludes with `IsAlgClosure.of_splits` of Chapter 3, Section 2.
+
+<?decl IsAlgClosure.of_exists_root?>
+:::
+
+**Proposition (Finite extensions are Liouville).** Let $F$ be a field of characteristic $0$ with a derivation $a \mapsto a'$, and let $K/F$ be a finite extension with a derivation that extends it. Let $a \in F$, let $c_1, \dots, c_m \in F$ with $c_i' = 0$, and let $u_1, \dots, u_m, v \in K$ with $u_i \neq 0$ and
+$$a = \sum_i c_i \frac{u_i'}{u_i} + v'.$$
+Then there are elements $c_i$, $u_i$ and $v$ of the same kind in $F$, possibly with another number of terms, that give $a$ in the same way.
+
+*Proof.* First let $K/F$ be Galois with group $G$ of order $n$. The derivation of $F$ has only one extension to the finite separable extension $K$ (`Mathlib.FieldTheory.Differential.Basic`). For $\sigma \in G$, the map $\sigma^{-1} \circ D \circ \sigma$ is again a derivation of $K$ that extends the one of $F$, so it is $D$, and $\sigma$ commutes with the derivation. Apply each $\sigma \in G$ to the equation, add the $n$ results, and divide by $n$, which is not zero in characteristic $0$. The logarithmic derivative of a product is the sum of the logarithmic derivatives, so
+$$a = \sum_i \frac{c_i}{n} \cdot \frac{N_i'}{N_i} + w', \qquad N_i = \prod_{\sigma \in G} \sigma(u_i), \quad w = \frac{1}{n} \sum_{\sigma \in G} \sigma(v).$$
+Each $\sigma \in G$ fixes $N_i$ and $w$, so they are in $F$ (Chapter 5, Section 2), and $c_i/n$ is a constant. In general, $K$ is isomorphic over $F$ to an intermediate field of a finite Galois extension $L/F$, its normal closure, which is separable since the characteristic is $0$. The derivation extends to $L$, the equation holds in $L$, and the Galois case gives the result. $\square$
+
+::: mathlib
+`isLiouville_of_finiteDimensional` · `Mathlib.FieldTheory.Differential.Liouville`
+
+The instance `IsLiouville F K` for `[CharZero F] [FiniteDimensional F K]` and a `DifferentialAlgebra F K`. The Galois case is a private instance. The general case embeds `K` into the normal closure inside `AlgebraicClosure F` with `IsAlgClosed.lift`, and moves the property with `IsLiouville.equiv` and the instance for intermediate fields.
+
+<?decl isLiouville_of_finiteDimensional?>
 :::
 
 ### Examples

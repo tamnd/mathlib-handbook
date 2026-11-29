@@ -8,8 +8,10 @@ modules:
   - Mathlib.FieldTheory.IntermediateField.ExtendRight
 explains:
   E3: [IntermediateField, IntermediateField.adjoin, IntermediateField.adjoin_le_iff, IntermediateField.adjoin_simple_adjoin_simple, Subfield.botEquivRat]
-  E2: [IntermediateField.toSubalgebra, IntermediateField.restrictScalars, IntermediateField.botEquiv, IntermediateField.topEquiv, IntermediateField.mem_bot, IntermediateField.subset_adjoin, IntermediateField.mem_adjoin_simple_self, IntermediateField.gc, IntermediateField.adjoin_adjoin_left, IntermediateField.sup_def, IntermediateField.mem_adjoin_iff_div, Subfield.botEquivZMod, Subfield.bot_eq_of_charZero, AlgHom.fieldRange, IntermediateField.algebraMap_mem]
+  E2: [IntermediateField.toSubalgebra, IntermediateField.restrictScalars, IntermediateField.botEquiv, IntermediateField.topEquiv, IntermediateField.mem_bot, IntermediateField.subset_adjoin, IntermediateField.mem_adjoin_simple_self, IntermediateField.gc, IntermediateField.adjoin_adjoin_left, IntermediateField.sup_def, IntermediateField.mem_adjoin_iff_div, Subfield.botEquivZMod, Subfield.bot_eq_of_charZero, AlgHom.fieldRange, IntermediateField.algebraMap_mem, IntermediateField.map]
   E1: auto
+lower:
+  IntermediateField.map: "the API of the definition IntermediateField: it moves an intermediate field along a K-algebra map, as AlgHom.fieldRange does for the whole field"
 families: []
 requires: [V06.C03, V06.C08]
 reads_with: ["MIL"]
@@ -62,6 +64,18 @@ A term `E : IntermediateField K L` is a structure. It extends `Subalgebra K L` w
 The term `IntermediateField.adjoin K S` is $K(S)$. The notation `K⟮α⟯` stands for `adjoin K {α}`, and `K⟮α, β⟯` for `adjoin K {α, β}`. The basic facts are `IntermediateField.subset_adjoin` and `IntermediateField.mem_adjoin_simple_self`, which says `α ∈ K⟮α⟯`.
 
 <?decl IntermediateField.adjoin?>
+:::
+
+**Definition (Image of an intermediate field).** Let $L/K$ and $L'/K$ be extensions, $f \colon L \to L'$ a homomorphism of $K$-algebras and $E$ an intermediate field of $L/K$. The image $f(E)$ is an intermediate field of $L'/K$.
+
+The image is a subfield because $f$ is a ring homomorphism, and it contains $\iota'(K) = f(\iota(K))$. The map $f$ is injective, since $L$ is a field, so $f$ restricts to an isomorphism $E \cong f(E)$ over $K$. Galois theory uses the image under an automorphism $\sigma$ of $L$: the field $\sigma(E)$ is a conjugate of $E$.
+
+::: mathlib
+`IntermediateField.map` · `Mathlib.FieldTheory.IntermediateField.Basic`
+
+`IntermediateField.map f E : IntermediateField K L'` for `f : L →ₐ[K] L'`. Its carrier is the image set (`IntermediateField.coe_map`), and `IntermediateField.equivMap E f` is the isomorphism of `E` onto its image. The lemma `IntermediateField.adjoin_map` gives $f(K(S)) = K(f(S))$.
+
+<?decl IntermediateField.map?>
 :::
 
 Mathlib does not say "$K$ is a subset of $L$". It writes `[Field K] [Field L] [Algebra K L]`. The common extensions, such as $\mathbb{Q} \to \mathbb{R}$, are maps between different types, and a field can be an extension of another in several ways. The instance fixes one map, `algebraMap K L`. For a tower $K \to L \to M$, the class `IsScalarTower K L M` says that the composite is the given map $K \to M$. The lemma `IntermediateField.algebraMap_mem` says that the values of `algebraMap` lie in each intermediate field.

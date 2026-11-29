@@ -7,8 +7,10 @@ modules:
   - Mathlib.FieldTheory.TranscendentalSeparable
 explains:
   E3: [Polynomial.Separable, Polynomial.separable_iff_derivative_ne_zero, Irreducible.separable, IsSeparable, Algebra.IsSeparable, AlgHom.card_of_powerBasis]
-  E2: [Polynomial.separable_def, Polynomial.nodup_roots, Polynomial.nodup_roots_iff_of_splits, Polynomial.rootMultiplicity_le_one_of_separable, Polynomial.Separable.of_dvd, Polynomial.Separable.map, Polynomial.separable_map, Polynomial.Separable.squarefree, Polynomial.exists_separable_of_irreducible, Polynomial.isUnit_or_eq_zero_of_separable_expand, Polynomial.separable_X_pow_sub_C, Polynomial.X_pow_sub_one_separable_iff, Polynomial.card_rootSet_eq_natDegree, IsSeparable.tower_top, Algebra.isSeparable_tower_top_of_isSeparable, Algebra.isSeparable_tower_bot_of_isSeparable, Algebra.IsSeparable.of_algHom, IsSeparable.isIntegral]
+  E2: [Polynomial.separable_def, Polynomial.nodup_roots, Polynomial.nodup_roots_iff_of_splits, Polynomial.rootMultiplicity_le_one_of_separable, Polynomial.Separable.of_dvd, Polynomial.Separable.map, Polynomial.separable_map, Polynomial.Separable.squarefree, Polynomial.exists_separable_of_irreducible, Polynomial.isUnit_or_eq_zero_of_separable_expand, Polynomial.separable_X_pow_sub_C, Polynomial.X_pow_sub_one_separable_iff, Polynomial.card_rootSet_eq_natDegree, IsSeparable.tower_top, Algebra.isSeparable_tower_top_of_isSeparable, Algebra.isSeparable_tower_bot_of_isSeparable, Algebra.IsSeparable.of_algHom, IsSeparable.isIntegral, exists_isTranscendenceBasis_and_isSeparable_of_linearIndepOn_pow]
   E1: auto
+lower:
+  exists_isTranscendenceBasis_and_isSeparable_of_linearIndepOn_pow: "one step of a criterion for separable generation of transcendental extensions, outside the main line of the chapter"
 families: []
 requires: [V11.C03, V06.C04, V06.C05]
 reads_with: ["MIL"]
@@ -135,7 +137,7 @@ The decomposition `∃ n g, g.Separable ∧ expand F (p ^ n) g = f` for an irred
 
 *Proof.* The minimal polynomial $m_E$ of $\alpha$ over $E$ divides $m_K$ (Chapter 2). A divisor of a separable polynomial is separable: from $m_K = m_E h$ and $a m_K + b m_K' = 1$ follows $(a h + b h') m_E + (b h) m_E' = 1$. For $E/K$, the minimal polynomial over $K$ of an element of $E$ does not depend on the field that contains it. $\square$
 
-The converse, that $L/E$ and $E/K$ separable imply $L/K$ separable, is also true; it follows from the separable degree in Section 2.
+The converse, that $L/E$ and $E/K$ separable imply $L/K$ separable, is also true; Section 8 proves it with the separable degree.
 
 ::: mathlib
 `IsSeparable.tower_top` · `Mathlib.FieldTheory.Separable`
@@ -159,6 +161,18 @@ The $n$ roots of $m$ in $\Omega$, counted with multiplicity, are distinct if and
 For a power basis `pb` of `S` over `K` with separable generator, and a field `L` in which the minimal polynomial splits, `Fintype.card (S →ₐ[K] L) = pb.dim`. The count of roots is `Polynomial.card_rootSet_eq_natDegree`.
 
 <?decl AlgHom.card_of_powerBasis?>
+:::
+
+**Lemma (A separating element).** Let $k$ have characteristic $p > 0$ and let $K/k$ be an extension such that $k$-linearly independent elements of $K$ have $k$-linearly independent $p$th powers. Let $a_1, \dots, a_{n+1} \in K$ with $a_1, \dots, a_n$ a transcendence basis of $K/k$. Then there is an $i$ such that the $a_j$ with $j \neq i$ form a transcendence basis and $a_i$ is separable over $k(a_j : j \neq i)$.
+
+*Proof idea.* Take a nonzero $F \in k[X_1, \dots, X_{n+1}]$ of minimal total degree with $F(a) = 0$. If each exponent in $F$ were divisible by $p$, then $F(a) = 0$ is a linear relation among $p$th powers of monomials in $a$; the hypothesis gives a relation among the monomials, that is, a polynomial of smaller degree that vanishes at $a$. So some $X_i$ has an exponent not divisible by $p$, and $\partial F / \partial X_i \neq 0$. By the minimality, $F$ is irreducible, and by Gauss' lemma it stays irreducible as a polynomial in $X_i$ over $k(a_j : j \neq i)$. So it is a multiple by a unit of the minimal polynomial of $a_i$, and its nonzero derivative makes $a_i$ separable. Then $a_i$ is algebraic over the other $a_j$, so these form a transcendence basis. $\square$
+
+::: mathlib
+`exists_isTranscendenceBasis_and_isSeparable_of_linearIndepOn_pow` · `Mathlib.FieldTheory.SeparablyGenerated`
+
+The hypothesis `H` is the condition on $p$th powers for each finite set, and `ha'` is the transcendence basis indexed by `{i // i ≠ n}`.
+
+<?decl exists_isTranscendenceBasis_and_isSeparable_of_linearIndepOn_pow?>
 :::
 
 ### Examples

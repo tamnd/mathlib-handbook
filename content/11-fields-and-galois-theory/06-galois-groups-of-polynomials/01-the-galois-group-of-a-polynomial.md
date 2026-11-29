@@ -6,8 +6,14 @@ modules:
   - Mathlib.Algebra.CubicDiscriminant
 explains:
   E3: [Polynomial.Gal, Polynomial.Gal.galActionHom, Polynomial.Gal.galAction_isPretransitive, Cubic, Cubic.discr]
-  E2: [Polynomial.Gal.galAction, Polynomial.Gal.galActionHom_injective, Polynomial.Gal.card_of_separable, Polynomial.Gal.prime_degree_dvd_card, Polynomial.Gal.restrict, Polynomial.Gal.restrict_surjective, Polynomial.Gal.restrictProd, Polynomial.Gal.restrictProd_injective, Polynomial.Gal.uniqueGalXPow, Polynomial.Gal.mapRoots_bijective, Cubic.toPoly, Cubic.discr_eq_prod_three_roots, Cubic.discr_ne_zero_iff_roots_nodup, Cubic.splits_iff_roots_eq_three]
+  E2: [Polynomial.Gal.galAction, Polynomial.Gal.galActionHom_injective, Polynomial.Gal.card_of_separable, Polynomial.Gal.prime_degree_dvd_card, Polynomial.Gal.restrict, Polynomial.Gal.restrict_surjective, Polynomial.Gal.restrictProd, Polynomial.Gal.restrictProd_injective, Polynomial.Gal.uniqueGalXPow, Polynomial.Gal.mapRoots_bijective, Polynomial.Gal.restrict_smul, Cubic.toPoly, Cubic.discr_eq_prod_three_roots, Cubic.discr_ne_zero_iff_roots_nodup, Cubic.splits_iff_roots_eq_three]
   E1: auto
+lower:
+  Polynomial.Gal.card_of_separable: "the special case for a splitting field of IsGalois.card_aut_eq_finrank, since the splitting field of a separable polynomial is Galois"
+  Polynomial.Gal.galActionHom_injective: "the faithfulness of the action Polynomial.Gal.galActionHom, a short consequence of the fact that the roots generate the splitting field"
+  Polynomial.Gal.restrictProd_injective: "the second part of the theorem Factors: the injectivity of Polynomial.Gal.restrictProd"
+  Polynomial.Gal.restrict_smul: "the API of Polynomial.Gal.restrict: the restricted automorphism acts on the roots as the original one"
+  Cubic.discr_ne_zero_iff_roots_nodup: "a consequence of Cubic.discr_eq_prod_three_roots: the discriminant of Cubic.discr vanishes exactly when two roots agree"
 families: []
 requires: [V11.C05, V05.C07, V05.C06]
 reads_with: ["MIL"]
@@ -32,7 +38,7 @@ The section uses the fundamental theorem and the theorem on conjugates (Chapter 
 
 **Definition (Galois group of a polynomial).** Let $f \in K[X]$ and let $L$ be a splitting field of $f$ over $K$. The Galois group of $f$ is $\operatorname{Gal}(f) = \operatorname{Aut}(L/K)$. By the uniqueness of splitting fields (Chapter 3), it is defined up to isomorphism.
 
-If $f$ is separable, $L/K$ is Galois (Chapter 5, Section 2) and $|\operatorname{Gal}(f)| = [L:K]$. If $f$ is not separable, the group is still defined, but it can be smaller than the degree.
+If $f$ is not separable, the group is still defined, but it can be smaller than the degree. The proposition on the order at the start of the next part treats the separable case.
 
 ::: mathlib
 `Polynomial.Gal` · `Mathlib.FieldTheory.PolynomialGaloisGroup`
@@ -60,6 +66,10 @@ So $|\operatorname{Gal}(f)|$ divides $|R|!$, and $[L : K] \leq n!$ for a separab
 
 ### Theorems and proofs
 
+**Proposition (Order).** If $f$ is separable and $L$ is a splitting field of $f$ over $K$, then $|\operatorname{Gal}(f)| = [L:K]$.
+
+*Proof.* The splitting field of a separable polynomial is a Galois extension (Chapter 5, Section 2). For a finite Galois extension, the order of the group of automorphisms is the degree, by `IsGalois.card_aut_eq_finrank` of the same section. $\square$
+
 **Theorem (Transitivity).** Let $f \in K[X]$ be separable of degree $n \geq 1$. Then $\operatorname{Gal}(f)$ acts transitively on the roots of $f$ if and only if $f$ is irreducible.
 
 *Proof.* Suppose $f$ is irreducible, and let $\alpha, \beta \in R$. Up to a constant, $f$ is the minimal polynomial of both. The splitting field $L$ is normal over $K$, so by the theorem on conjugates (Chapter 5, Section 1) there is $\sigma \in \operatorname{Gal}(f)$ with $\sigma(\alpha) = \beta$.
@@ -85,6 +95,12 @@ Mathlib has the case of a prime degree in characteristic $0$ as `Polynomial.Gal.
 *Proof.* The roots of $g$ generate a subfield $L_g$ of $L_f$, normal over $K$, so restriction is defined and surjective by Chapter 5, Section 1. For the product, an automorphism of $L_{gh}$ that is the identity on the roots of $g$ and on the roots of $h$ fixes all the roots of $gh$, so it is the identity. $\square$
 
 The image in the product is in general a proper subgroup. For $g = X^2 - 2$ and $h = X^2 - 8$, both groups have order $2$, but $\sqrt 8 = 2\sqrt 2$, so $\operatorname{Gal}(gh)$ has order $2$, the diagonal.
+
+**Lemma (Restriction and the action).** Let $E/K$ be an extension in which $f$ is a product of linear factors, and let $\sigma \in \operatorname{Aut}(E/K)$. Let $\bar\sigma \in \operatorname{Gal}(f)$ be the restriction of $\sigma$ to the subfield of $E$ that the roots of $f$ generate. Then $\bar\sigma(\alpha) = \sigma(\alpha)$ for each root $\alpha$ of $f$ in $E$.
+
+*Proof.* The subfield of $E$ that the roots generate is a splitting field of $f$, so it serves as $L$. The map $\bar\sigma$ is the map $\sigma$ on this subfield, so the two values agree. $\square$
+
+In Mathlib the splitting field is a separate field `p.SplittingField`, and it embeds into `E`. The lemma says that the action of `Polynomial.Gal.restrict p E σ` on the roots in `E` agrees with `σ`.
 
 ::: mathlib
 `Polynomial.Gal.restrict` · `Mathlib.FieldTheory.PolynomialGaloisGroup`
@@ -141,6 +157,18 @@ A structure with four fields `a b c d : R`, standing for $aX^3 + bX^2 + cX + d$.
 <?decl Cubic.discr?>
 :::
 
+**Corollary.** Let $P = aX^3 + bX^2 + cX + d$ over a field $F$ with $a \neq 0$, and let $\varphi \colon F \to K$ be a homomorphism of fields such that $\varphi(P)$ splits over $K$. Then $\Delta(P) \neq 0$ if and only if the three roots of $\varphi(P)$ in $K$, listed with multiplicity, are distinct.
+
+*Proof.* Let $x, y, z$ be the roots of $\varphi(P)$. By the formula of `Cubic.discr_eq_prod_three_roots`, $\varphi(\Delta(P)) = \big(\varphi(a)^2 (x - y)(x - z)(y - z)\big)^2$. A homomorphism of fields is injective, so $\Delta(P) \neq 0$ if and only if this product is not zero. Since $\varphi(a) \neq 0$, this holds if and only if $x$, $y$ and $z$ are pairwise distinct. $\square$
+
+::: mathlib
+`Cubic.discr_ne_zero_iff_roots_nodup` · `Mathlib.Algebra.CubicDiscriminant`
+
+The hypotheses are `P.a ≠ 0` and the splitting of `Polynomial.map φ P.toPoly`, and the conclusion is `P.discr ≠ 0 ↔ (Cubic.map φ P).roots.Nodup`, for the multiset of roots in `K`.
+
+<?decl Cubic.discr_ne_zero_iff_roots_nodup?>
+:::
+
 ### Examples
 
 **Example (Two cubics).** The polynomial $f = X^3 - 3X + 1$ has no rational root, since $f(1) = -1$ and $f(-1) = 3$, so it is irreducible over $\mathbb{Q}$. Its discriminant is $-4(-3)^3 - 27 \cdot 1^2 = 108 - 27 = 81 = 9^2$. So $\operatorname{Gal}(f) \cong A_3$, the splitting field has degree $3$, and it is generated by any one root. The roots are $2\cos(2\pi k/9)$ for $k = 1, 2, 4$. The polynomial $g = X^3 - 2$ has $\Delta(g) = -27 \cdot 4 = -108$, which is not a square in $\mathbb{Q}$. So $\operatorname{Gal}(g) \cong S_3$, as computed by hand in Chapter 5, Section 3, and $\mathbb{Q}(\sqrt{-108}) = \mathbb{Q}(\sqrt{-3}) = \mathbb{Q}(\omega)$ is the fixed field of $A_3$.
@@ -152,6 +180,11 @@ A structure with four fields `a b c d : R`, standing for $aX^3 + bX^2 + cX + d$.
 ### The library around it
 
 The file `Mathlib.FieldTheory.PolynomialGaloisGroup` defines `Polynomial.Gal`, its action on the roots in any splitting extension, and the restriction maps for divisors, products and compositions. The file `Mathlib.Algebra.CubicDiscriminant` defines the structure `Cubic`, its roots `Cubic.roots`, the splitting criteria such as `Cubic.splits_iff_roots_eq_three`, and the discriminant. The general discriminant `Polynomial.discr`, defined through the resultant, is in `Mathlib.RingTheory.Polynomial.Resultant.Basic`. The reference table lists the declarations of the section.
+
+- `Polynomial.Gal.card_of_separable`: for a separable `p`, it states `Nat.card p.Gal = Module.finrank F p.SplittingField`.
+- `Polynomial.Gal.galActionHom_injective`: the map `Polynomial.Gal.galActionHom p E` into the permutations of the roots in `E` is injective.
+- `Polynomial.Gal.restrictProd_injective`: the map `Polynomial.Gal.restrictProd p q` from `(p * q).Gal` to the product of `p.Gal` and `q.Gal` is injective.
+- `Polynomial.Gal.restrict_smul`: for `ϕ : Gal(E/F)` and a root `x` of `p` in `E`, it states that `Polynomial.Gal.restrict p E ϕ • x` is `ϕ x` in `E`.
 
 ### Exercises
 
