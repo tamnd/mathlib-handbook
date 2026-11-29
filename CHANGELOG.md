@@ -4,8 +4,11 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+## v0.8.9 - 2026-11-29
+
 ### Changed
 
+- `EDITION` pins mathlib at `3dac5932f6`, mathlib-lean at `17c1690400` and mathlib-agent at `0d9047f2af`, the commits of their release v0.8.9.
 - V20: the docstring pass of M8 gives 13 names E3 and lowers 156 names with a reason. It adds 4 new theory sections (#137).
 - V14: the docstring pass of M8 gives 17 names E3 and lowers 157 names with a reason. It adds 11 new theory sections (#136).
 - V28: the docstring pass of M8 gives 2 names E3 and lowers 183 names with a reason. It adds 5 new theory sections (#135).
