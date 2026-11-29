@@ -7,10 +7,13 @@ modules:
   - Mathlib.CategoryTheory.Triangulated.HomologicalFunctor
   - Mathlib.CategoryTheory.Triangulated.Subcategory
   - Mathlib.CategoryTheory.Localization.Triangulated
+  - Mathlib.CategoryTheory.Triangulated.Generators
 explains:
   E3: [CategoryTheory.Triangulated.Octahedron, CategoryTheory.IsTriangulated, CategoryTheory.Functor.IsTriangulated, CategoryTheory.Functor.IsHomological, CategoryTheory.Functor.homologicalKernel, CategoryTheory.ObjectProperty.IsTriangulated, CategoryTheory.ObjectProperty.trW, CategoryTheory.MorphismProperty.IsCompatibleWithTriangulation, CategoryTheory.Triangulated.Localization.pretriangulated, CategoryTheory.Triangulated.Localization.isTriangulated]
-  E2: [CategoryTheory.IsTriangulated.octahedron_axiom, CategoryTheory.Triangulated.someOctahedron, CategoryTheory.Triangulated.Octahedron.mem, CategoryTheory.Triangulated.Octahedron.ofIso, CategoryTheory.IsTriangulated.mk', CategoryTheory.Functor.mapTriangle, CategoryTheory.Functor.map_distinguished, CategoryTheory.Functor.map_distinguished_iff, CategoryTheory.Functor.mapTriangleRotateIso, CategoryTheory.Functor.map_distinguished_exact, CategoryTheory.Functor.IsHomological.mk', CategoryTheory.Functor.homologySequenceδ, CategoryTheory.Functor.homologySequence_exact₂, CategoryTheory.Functor.isHomological_of_localization, CategoryTheory.ObjectProperty.IsTriangulatedClosed₂, CategoryTheory.ObjectProperty.trW_iff, CategoryTheory.ObjectProperty.extensionProduct, CategoryTheory.Functor.essImageDistTriang, CategoryTheory.Functor.distTriang_iff, CategoryTheory.Triangulated.Localization.isTriangulated_functor]
+  E2: [CategoryTheory.IsTriangulated.octahedron_axiom, CategoryTheory.Triangulated.someOctahedron, CategoryTheory.Triangulated.Octahedron.mem, CategoryTheory.Triangulated.Octahedron.ofIso, CategoryTheory.IsTriangulated.mk', CategoryTheory.Functor.mapTriangle, CategoryTheory.Functor.map_distinguished, CategoryTheory.Functor.map_distinguished_iff, CategoryTheory.Functor.mapTriangleRotateIso, CategoryTheory.Functor.map_distinguished_exact, CategoryTheory.Functor.IsHomological.mk', CategoryTheory.Functor.homologySequenceδ, CategoryTheory.Functor.homologySequence_exact₂, CategoryTheory.Functor.isHomological_of_localization, CategoryTheory.ObjectProperty.IsTriangulatedClosed₂, CategoryTheory.ObjectProperty.trW_iff, CategoryTheory.ObjectProperty.extensionProduct, CategoryTheory.Functor.essImageDistTriang, CategoryTheory.Functor.distTriang_iff, CategoryTheory.Triangulated.Localization.isTriangulated_functor, CategoryTheory.ObjectProperty.IsStrongTriangulatedGenerator.isClassicalTriangulatedGenerator]
   E1: auto
+lower:
+  CategoryTheory.ObjectProperty.IsStrongTriangulatedGenerator.isClassicalTriangulatedGenerator: "a direct consequence of the definitions, since each ObjectProperty.triangEnvelopeIter n is contained in ObjectProperty.triangEnvelope"
 families: []
 requires: [V24.C08, V25.C02, V25.C03, V25.C04]
 reads_with: []
@@ -87,6 +90,12 @@ For the cancellation, let $f_1 \circ s = f_2 \circ s$ with $s$ as above and $f_i
 
 Axioms 1, 2 and 4 hold for the images of distinguished triangles because $L$ commutes with rotation. For axiom 3, a morphism of $D$ is $L(s)^{-1} \circ L(f)$, and the image of a triangle on $f$ in $C$, composed with the isomorphism $L(s)$, gives a triangle on it. For axiom 5, write the given square in $D$ as fractions with a common denominator, lift it to $C$ by the calculus of fractions, and complete it there. The octahedral axiom in $D$ follows in the same way from the one in $C$. Finally, for $X \in P$, the map $X \to 0$ has the cone $X[1] \in P$, so $L(X) \to L(0)$ is an isomorphism and $L(X)$ is zero. ∎
 
+**Proposition (Strong generators are classical).** Let $C$ be pretriangulated and let $P$ be a property of objects. For $n \ge 0$, let $\langle P \rangle_n$ be the objects that can be reached from $P$ by shifts, finite sums, retracts and at most $n$ extensions, and let $\langle P \rangle$ hold at $X$ when $\langle P \rangle_n$ holds at $X$ for some $n$. If $\langle P \rangle_n$ holds at every object for one $n$, then $\langle P \rangle$ holds at every object.
+
+*Proof.* For each $n$, the property $\langle P \rangle_n$ implies $\langle P \rangle$ by the definition of $\langle P \rangle$. So $\langle P \rangle_n = \top$ gives $\langle P \rangle = \top$. $\square$
+
+In the words of Bondal and Van den Bergh, $P$ is a *strong generator* in the first case and a *classical generator* in the second. If $C$ has some strong generator, then each classical generator is strong (Stacks Project, tag 0FXA), but Mathlib does not have this converse. Section 6 of this chapter shows that $\langle P \rangle$ is the smallest triangulated subcategory that contains $P$ and is closed under retracts.
+
 ### Examples
 
 **Example (Octahedron for an identity).** Let $u_{12} = 1_{X_1}$, so that $X_2 = X_1$ and $u_{13} = u_{23}$. The contractible triangle gives $Z_{12} = 0$. The same distinguished triangle serves on $u_{23}$ and on $u_{13}$, so $Z_{13} = Z_{23}$. Then $m_1 = 0$ and $m_3 = 1$ satisfy the four equations, and $0 \to Z_{23} \xrightarrow{1} Z_{23} \to 0$ is distinguished by Exercise 1 of Section 2.
@@ -114,6 +123,8 @@ For a localization `L : C ⥤ D` at `W` with `[W.HasLeftCalculusOfFractions]` an
 :::
 
 `Functor.homologySequenceδ` is the connecting map, and `homologySequence_exact₁` to `homologySequence_exact₃` give the long exact sequence for a functor with a chosen shift sequence. `ObjectProperty.extensionProduct P Q` is the class of objects that are extensions of an object of $Q$ by an object of $P$. A fully faithful triangulated functor to a triangulated category makes its source triangulated, by `IsTriangulated.of_fully_faithful_triangulated_functor`.
+
+- `CategoryTheory.ObjectProperty.IsStrongTriangulatedGenerator.isClassicalTriangulatedGenerator`: `P.IsStrongTriangulatedGenerator` implies `P.IsClassicalTriangulatedGenerator`, that is, `P.triangEnvelopeIter n = ⊤` for some `n` gives `P.triangEnvelope = ⊤`.
 
 Common errors of a learner:
 

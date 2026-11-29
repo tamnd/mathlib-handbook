@@ -18,6 +18,9 @@ explains:
   E3: [CategoryTheory.ObjectProperty.IsSeparating, CategoryTheory.ObjectProperty.IsDetecting, CategoryTheory.IsSeparator, CategoryTheory.isSeparator_iff_faithful_coyoneda_obj, CategoryTheory.ObjectProperty.IsSeparating.isDetecting, CategoryTheory.Simple, CategoryTheory.isIso_of_hom_simple, CategoryTheory.endomorphism_simple_eq_smul_id, CategoryTheory.Noetherian]
   E2: [CategoryTheory.IsCoseparator, CategoryTheory.IsDetector, CategoryTheory.ObjectProperty.IsDetecting.isSeparating, CategoryTheory.isDetector_iff_reflectsIsomorphisms_coyoneda_obj, CategoryTheory.ObjectProperty.isSeparating_iff_epi, CategoryTheory.isSeparator_sigma, CategoryTheory.wellPowered_of_isDetector, CategoryTheory.Preadditive.isSeparator_iff, CategoryTheory.isSeparator_iff_faithful_preadditiveCoyoneda, CategoryTheory.zero_not_simple, CategoryTheory.kernel_zero_of_ne_zero_from_simple, CategoryTheory.mono_of_ne_zero_from_simple, CategoryTheory.epi_of_ne_zero_to_simple, CategoryTheory.isIso_iff_ne_zero, CategoryTheory.simple_of_cosimple, CategoryTheory.indecomposable_of_simple, CategoryTheory.simple_iff_subobject_isSimpleOrder, CategoryTheory.fieldEndOfFiniteDimensional, CategoryTheory.Artinian]
   E1: auto
+lower:
+  CategoryTheory.IsCoseparator: "the dual of a separator, defined in one sentence; Section 10 of this chapter treats coseparators"
+  CategoryTheory.IsDetector: "a single-object form of a detecting property, defined in one sentence next to the separator"
 families: []
 requires: [V06, V07, V11, V24.C01, V24.C03, V24.C04, V24.C08, V25.C01, V25.C02]
 reads_with: []
@@ -161,9 +164,7 @@ Common errors of a learner:
 
 ### Notes and history
 
-Generators are in Grothendieck's paper of 1957, in the definition of the categories now named after him, and in Freyd's book *Abelian categories* of 1964, which also uses detectors and coseparators. Schur's lemma is from Schur's work of 1905 on group representations. The Mathlib forms of separators and detectors follow the conventions of the nLab and of Borceux's *Handbook of categorical algebra*.
-
-The Mathlib files are by Markus Himmel (separators and detectors, and the preadditive forms), Markus Himmel and Kim Morrison (simple objects and Schur's lemma) and Kim Morrison (Noetherian and Artinian categories).
+Generators are part of the definition of a Grothendieck category, and Freyd's book *Abelian categories* also uses detectors and coseparators. Schur's lemma comes from the theory of group representations. The Mathlib forms of separators and detectors follow the conventions of the nLab and of Borceux's *Handbook of categorical algebra*.
 
 ### Reference
 

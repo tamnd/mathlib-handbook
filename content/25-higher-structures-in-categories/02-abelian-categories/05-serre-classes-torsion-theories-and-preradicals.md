@@ -11,8 +11,17 @@ modules:
   - Mathlib.CategoryTheory.Abelian.Preradical.Colon
   - Mathlib.CategoryTheory.Abelian.Preradical.Radical
 explains:
-  E2: [CategoryTheory.ObjectProperty.IsSerreClass, CategoryTheory.ObjectProperty.prop_iff_of_shortExact, CategoryTheory.ObjectProperty.isoModSerre, CategoryTheory.ObjectProperty.isoModSerre_isInvertedBy_iff, CategoryTheory.ObjectProperty.SerreClassLocalization.abelian, CategoryTheory.ObjectProperty.SerreClassLocalization.isIso_map_iff, CategoryTheory.Abelian.isLocalization_isoModSerre_kernel_of_leftAdjoint, CategoryTheory.Abelian.TorsionTheory, CategoryTheory.Abelian.isTorsionClass_iff_of_wellPowered, CategoryTheory.Abelian.Preradical.isIso_toColon_iff]
+  E2: [CategoryTheory.ObjectProperty.IsSerreClass, CategoryTheory.ObjectProperty.prop_iff_of_shortExact, CategoryTheory.ObjectProperty.isoModSerre, CategoryTheory.ObjectProperty.isoModSerre_isInvertedBy_iff, CategoryTheory.ObjectProperty.SerreClassLocalization.abelian, CategoryTheory.ObjectProperty.SerreClassLocalization.isIso_map_iff, CategoryTheory.Abelian.isLocalization_isoModSerre_kernel_of_leftAdjoint, CategoryTheory.Abelian.TorsionTheory, CategoryTheory.Abelian.isTorsionClass_iff_of_wellPowered, CategoryTheory.Abelian.Preradical.isIso_toColon_iff, CategoryTheory.Abelian.isTorsionClass_iff, CategoryTheory.Abelian.isTorsionFreeClass_iff, CategoryTheory.Abelian.Preradical, CategoryTheory.Abelian.Preradical.r, CategoryTheory.Abelian.Preradical.ι, CategoryTheory.Abelian.Preradical.IsIdempotent, CategoryTheory.Abelian.Preradical.isRadical_iff_isZero]
   E1: auto
+lower:
+  CategoryTheory.Abelian.Preradical.isIso_toColon_iff: "a technical criterion of the colon construction of Stenström; its case Psi = Phi gives Preradical.isRadical_iff_isZero"
+  CategoryTheory.Abelian.isTorsionClass_iff: "the lemma that unfolds the class IsTorsionClass; the main theorem on torsion classes is the theorem of Dickson, Abelian.isTorsionClass_iff_of_wellPowered"
+  CategoryTheory.Abelian.isTorsionFreeClass_iff: "the lemma that unfolds the class IsTorsionFreeClass, the dual of Abelian.isTorsionClass_iff; the main theorem is Abelian.isTorsionFreeClass_iff_of_wellPowered"
+  CategoryTheory.Abelian.Preradical: "the Mathlib encoding of a subfunctor of the identity as an object of MonoOver of the identity functor; the files use it as the base of Preradical.colon and Preradical.isRadical, a topic of torsion theory and not of the core of abelian categories"
+  CategoryTheory.Abelian.Preradical.r: "the API of the definition Abelian.Preradical: the underlying endofunctor"
+  CategoryTheory.Abelian.Preradical.ι: "the API of the definition Abelian.Preradical: the structure monomorphism into the identity functor"
+  CategoryTheory.Abelian.Preradical.IsIdempotent: "a property of preradicals that the files only define, with two instances; the classical link of idempotent radicals with torsion theories is not in Mathlib"
+  CategoryTheory.Abelian.Preradical.isRadical_iff_isZero: "the case Psi = Phi of Preradical.isIso_toColon_iff, a reformulation of the definition Preradical.isRadical"
 families: []
 requires: [V07, V24.C04, V24.C05, V24.C08, V25.C01]
 reads_with: []
@@ -89,7 +98,18 @@ The file `SerreClass.Bousfield` gives a source of Serre quotients. Let $G : D \t
 
 The file `TorsionTheory.Basic` uses the orthogonals of a property of objects. In a category with zero morphisms, the left orthogonal of $F$ is the class of the objects $X$ such that each morphism $X \to Y$ with $Y$ in $F$ is zero, and the right orthogonal is the dual. The structure `Abelian.TorsionTheory T F` says that $T$ is the left orthogonal of $F$ and $F$ is the right orthogonal of $T$. Its fields are `leftOrthogonal_eq` and `rightOrthogonal_eq`, and `TorsionTheory.torsion_iff` and `TorsionTheory.torsionFree_iff` unfold them. In abelian groups, the torsion groups and the torsion-free groups form a torsion theory: a nonzero element of finite order in $Y$ gives a nonzero map from a finite cyclic group to $Y$.
 
-The classes `IsTorsionClass P` and `IsTorsionFreeClass P` say that $P$ is the torsion class, or the torsion-free class, of some torsion theory. The definitions are $P = {}^\perp(P^\perp)$ and $P = ({}^\perp P)^\perp$, and `IsTorsionClass.torsionTheory` builds the torsion theory $(P, P^\perp)$. Each property gives two torsion theories: `TorsionTheory.generated_by` has torsion-free class $P^\perp$, and `TorsionTheory.cogenerated_by` has torsion class ${}^\perp P$. A left orthogonal is always a torsion class, and a right orthogonal is always a torsion-free class, by two instances. The lemma `TorsionTheory.op` passes to the opposite category and exchanges the two classes.
+The classes `IsTorsionClass P` and `IsTorsionFreeClass P` say that $P$ is the torsion class, or the torsion-free class, of some torsion theory. The definitions are $P = {}^\perp(P^\perp)$ and $P = ({}^\perp P)^\perp$, and `IsTorsionClass.torsionTheory` builds the torsion theory $(P, P^\perp)$.
+
+**Lemma.** A property $P$ is a torsion class if and only if ${}^\perp(P^\perp) = P$. It is a torsion-free class if and only if $({}^\perp P)^\perp = P$.
+
+*Proof.* If ${}^\perp(P^\perp) = P$, then the pair $(P, P^\perp)$ is a torsion theory, since $P^\perp$ is the right orthogonal of $P$ by definition. Conversely, let $(P, F)$ be a torsion theory. Then $F = P^\perp$, and $P = {}^\perp F = {}^\perp(P^\perp)$. The second claim is the dual. $\square$
+
+In Mathlib the classes have the equations of the lemma as their only fields, so the two lemmas unfold the definitions:
+
+- `Abelian.isTorsionClass_iff`: `IsTorsionClass P` holds if and only if `P.rightOrthogonal.leftOrthogonal = P`.
+- `Abelian.isTorsionFreeClass_iff`: `IsTorsionFreeClass P` holds if and only if `P.leftOrthogonal.rightOrthogonal = P`.
+
+Each property gives two torsion theories: `TorsionTheory.generated_by` has torsion-free class $P^\perp$, and `TorsionTheory.cogenerated_by` has torsion class ${}^\perp P$. A left orthogonal is always a torsion class, and a right orthogonal is always a torsion-free class, by two instances. The lemma `TorsionTheory.op` passes to the opposite category and exchanges the two classes.
 
 A torsion class is closed under quotients, extensions and colimits of each shape, and a torsion-free class is closed under subobjects, extensions and limits of each shape. These closure facts are instances. The converse is the theorem of Dickson.
 
@@ -101,7 +121,22 @@ The theorem is `Abelian.isTorsionClass_iff_of_wellPowered`, with the hypotheses 
 
 #### Preradicals
 
-A preradical on $C$ is a subfunctor of the identity functor: a functor $r : C \to C$ with a natural monomorphism $r \to \mathrm{id}$. In modules over a ring, the torsion submodule, the socle and the Jacobson radical $\mathrm{rad}(M)$ are preradicals. Mathlib defines `Abelian.Preradical C` as `MonoOver (𝟭 C)`, so the preradicals form a preorder category. For `Φ : Preradical C`, the functor is `Φ.r` and the monomorphism is `Φ.ι`. The simp lemma `Preradical.r_map_ι_app` says that $r(\iota_X) = \iota_{r X}$. The class `Preradical.IsIdempotent` says that $r(r X) = r X$, in the form that the map $r(r X) \to r X$ given by $\iota$ is an isomorphism for each $X$.
+A preradical on $C$ is a subfunctor of the identity functor: a functor $r : C \to C$ with a natural monomorphism $r \to \mathrm{id}$. In modules over a ring, the torsion submodule, the socle and the Jacobson radical $\mathrm{rad}(M)$ are preradicals.
+
+**Definition (Preradical).** Let $C$ be an abelian category. A preradical on $C$ is a functor $r : C \to C$ with a natural transformation $\iota : r \to \mathrm{id}_C$ such that each $\iota_X : r X \to X$ is a monomorphism. The preradical is *idempotent* if $\iota_{r X} : r(r X) \to r X$ is an isomorphism for each $X$.
+
+A preradical chooses a subobject $r X$ of each object $X$, and each morphism $f : X \to Y$ maps $r X$ into $r Y$. The torsion part of a torsion theory, which sends $X$ to its largest torsion subobject $t(X)$, is an idempotent preradical, since $t(X)$ is its own torsion part.
+
+**Lemma.** For each preradical and each object $X$, $r(\iota_X) = \iota_{r X}$. If the preradical is idempotent, then $r(\iota_X)$ is an isomorphism.
+
+*Proof.* The naturality of $\iota$ at the morphism $\iota_X : r X \to X$ gives $\iota_X \circ r(\iota_X) = \iota_X \circ \iota_{r X}$. The morphism $\iota_X$ is a monomorphism, so it cancels. The second claim follows from the first. $\square$
+
+Mathlib defines `Abelian.Preradical C` as `MonoOver (𝟭 C)`, so the preradicals form a preorder category. The lemma is the simp lemma `Preradical.r_map_ι_app`, and the second claim is an instance. The names of the definition are these:
+
+- `Abelian.Preradical`: the type `MonoOver (𝟭 C)` of the monomorphisms into the identity functor, that is, the preradicals of $C$.
+- `Abelian.Preradical.r`: the functor `Φ.r : C ⥤ C` of a preradical `Φ`.
+- `Abelian.Preradical.ι`: the natural monomorphism `Φ.ι : Φ.r ⟶ 𝟭 C`.
+- `Abelian.Preradical.IsIdempotent`: the class that asks that `Functor.whiskerLeft Φ.r Φ.ι`, with the component $\iota_{r X}$ at $X$, is an isomorphism.
 
 The file `Preradical.Colon` first gives the quotient functor `Φ.quotient`, the cokernel of `Φ.ι`, with the projection `Φ.π`. The short exact sequence $0 \to r X \to X \to X / r X \to 0$ is `Φ.shortComplexObj X`. The colon $(\Phi : \Psi)$ of two preradicals is defined at $X$ as the inverse image of $\Psi(X / \Phi X)$ under $X \to X / \Phi X$. In Lean, `Preradical.colon Φ Ψ` is a pullback in the functor category, and `isPullback_colon_obj` is the pullback square at an object. The map `toColon Φ Ψ` is the inclusion $\Phi \le (\Phi : \Psi)$.
 
@@ -109,7 +144,15 @@ The file `Preradical.Colon` first gives the quotient functor `Φ.quotient`, the 
 
 *Proof.* At $X$, the pullback square identifies $(\Phi : \Psi)(X) / \Phi(X)$ with $\Psi(X / \Phi X)$, since $X \to X / \Phi X$ is epi with kernel $\Phi(X)$. So the inclusion is an isomorphism at $X$ exactly when this quotient is zero. $\square$
 
-The theorem `Preradical.isIso_toColon_iff` states that `toColon Φ Ψ` is an isomorphism if and only if the functor `Φ.quotient ⋙ Ψ.r` is a zero object. The file `Preradical.Radical` defines a *radical* as a preradical with $(\Phi : \Phi) = \Phi$. The property is `Preradical.isRadical C`, and `Abelian.Radical C` is the full subcategory of the radicals. The lemma `isRadical_iff_isZero` gives the usual definition: $\Phi$ is a radical when $\Phi(X / \Phi X) = 0$ for each $X$. The torsion submodule is a radical, because $M / t(M)$ is torsion-free. The Jacobson radical of modules is also a radical. The socle is idempotent but not a radical: for $M = \mathbb{Z}/p^2$ the socle is $p\mathbb{Z}/p^2$, and the quotient $\mathbb{Z}/p$ is its own socle. In the classical theory an idempotent radical is the same as a torsion theory, through $t(X) = r(X)$, but the files of this section do not state this correspondence.
+The theorem `Preradical.isIso_toColon_iff` states that `toColon Φ Ψ` is an isomorphism if and only if the functor `Φ.quotient ⋙ Ψ.r` is a zero object. The file `Preradical.Radical` defines a *radical* as a preradical with $(\Phi : \Phi) = \Phi$. The property is `Preradical.isRadical C`, and `Abelian.Radical C` is the full subcategory of the radicals. The usual definition of a radical is the following corollary.
+
+**Corollary.** A preradical $\Phi$ is a radical if and only if $\Phi(X / \Phi X) = 0$ for each $X$.
+
+*Proof.* By definition, $\Phi$ is a radical when the inclusion $\Phi \to (\Phi : \Phi)$ is an isomorphism. The proposition with $\Psi = \Phi$ gives the claim. $\square$
+
+- `Abelian.Preradical.isRadical_iff_isZero`: `isRadical C Φ` holds if and only if the functor `Φ.quotient ⋙ Φ.r` is a zero object.
+
+The torsion submodule is a radical, because $M / t(M)$ is torsion-free. The Jacobson radical of modules is also a radical. The socle is idempotent but not a radical: for $M = \mathbb{Z}/p^2$ the socle is $p\mathbb{Z}/p^2$, and the quotient $\mathbb{Z}/p$ is its own socle. In the classical theory an idempotent radical is the same as a torsion theory, through $t(X) = r(X)$, but the files of this section do not state this correspondence.
 
 #### Common errors
 

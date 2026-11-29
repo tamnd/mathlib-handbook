@@ -9,10 +9,13 @@ modules:
   - Mathlib.CategoryTheory.MorphismProperty.RetractArgument
   - Mathlib.CategoryTheory.MorphismProperty.TransfiniteComposition
   - Mathlib.CategoryTheory.SmallObject.Basic
+  - Mathlib.CategoryTheory.SmallObject.IsCardinalForSmallObjectArgument
 explains:
   E3: [CategoryTheory.MorphismProperty.llp, CategoryTheory.MorphismProperty.rlp, CategoryTheory.MorphismProperty.le_llp_iff_le_rlp, CategoryTheory.MorphismProperty.IsWeakFactorizationSystem, CategoryTheory.MorphismProperty.IsWeakFactorizationSystem.mk', CategoryTheory.RetractArrow.ofLeftLiftingProperty, CategoryTheory.MorphismProperty.IsStableUnderRetracts, CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape, CategoryTheory.MorphismProperty.HasSmallObjectArgument, CategoryTheory.MorphismProperty.llp_rlp_of_hasSmallObjectArgument]
-  E2: [CategoryTheory.MorphismProperty.gc_llp_rlp, CategoryTheory.MorphismProperty.le_llp_rlp, CategoryTheory.MorphismProperty.rlp_llp_rlp, CategoryTheory.MorphismProperty.antitone_llp, CategoryTheory.MorphismProperty.llp_of_isIso, CategoryTheory.MorphismProperty.llp_isMultiplicative, CategoryTheory.MorphismProperty.llp_isStableUnderCobaseChange, CategoryTheory.MorphismProperty.llp_isStableUnderRetracts, CategoryTheory.MorphismProperty.llp_isStableUnderCoproductsOfShape, CategoryTheory.MorphismProperty.rlp_isStableUnderBaseChange, CategoryTheory.MorphismProperty.retracts, CategoryTheory.MorphismProperty.retracts_le_llp_rlp, CategoryTheory.RetractArrow.ofRightLiftingProperty, CategoryTheory.MorphismProperty.llp_eq_of_le_llp_of_hasFactorization_of_isStableUnderRetracts, CategoryTheory.MorphismProperty.rlp_eq_of_le_rlp_of_hasFactorization_of_isStableUnderRetracts, CategoryTheory.MorphismProperty.hasLiftingProperty_of_wfs, CategoryTheory.MorphismProperty.llp_eq_of_wfs, CategoryTheory.MorphismProperty.transfiniteCompositionsOfShape, CategoryTheory.MorphismProperty.IsStableUnderTransfiniteComposition, CategoryTheory.MorphismProperty.smallObjectκ, CategoryTheory.MorphismProperty.llp_rlp_of_hasSmallObjectArgument']
+  E2: [CategoryTheory.MorphismProperty.gc_llp_rlp, CategoryTheory.MorphismProperty.le_llp_rlp, CategoryTheory.MorphismProperty.rlp_llp_rlp, CategoryTheory.MorphismProperty.antitone_llp, CategoryTheory.MorphismProperty.llp_of_isIso, CategoryTheory.MorphismProperty.llp_isMultiplicative, CategoryTheory.MorphismProperty.llp_isStableUnderCobaseChange, CategoryTheory.MorphismProperty.llp_isStableUnderRetracts, CategoryTheory.MorphismProperty.llp_isStableUnderCoproductsOfShape, CategoryTheory.MorphismProperty.rlp_isStableUnderBaseChange, CategoryTheory.MorphismProperty.retracts, CategoryTheory.MorphismProperty.retracts_le_llp_rlp, CategoryTheory.RetractArrow.ofRightLiftingProperty, CategoryTheory.MorphismProperty.llp_eq_of_le_llp_of_hasFactorization_of_isStableUnderRetracts, CategoryTheory.MorphismProperty.rlp_eq_of_le_rlp_of_hasFactorization_of_isStableUnderRetracts, CategoryTheory.MorphismProperty.hasLiftingProperty_of_wfs, CategoryTheory.MorphismProperty.llp_eq_of_wfs, CategoryTheory.MorphismProperty.transfiniteCompositionsOfShape, CategoryTheory.MorphismProperty.IsStableUnderTransfiniteComposition, CategoryTheory.MorphismProperty.smallObjectκ, CategoryTheory.MorphismProperty.llp_rlp_of_hasSmallObjectArgument', CategoryTheory.SmallObject.relativeCellComplexιObj]
   E1: auto
+lower:
+  CategoryTheory.SmallObject.relativeCellComplexιObj: "the cell structure of the first map SmallObject.ιObj of the factorization, data that the proof of llp_rlp_of_hasSmallObjectArgument uses to put this map in the left class"
 families: []
 requires: [V07, V24.C01, V24.C04, V25.C02]
 reads_with: []
@@ -50,6 +53,8 @@ For $J = \{0 < 1 < \cdots < n\}$, a transfinite composition is an ordinary compo
 
 <?decl CategoryTheory.MorphismProperty.llp?>
 :::
+
+**Definition (The cells of the factorization).** Let $I$ and $\kappa$ be as in the small object argument below, and let $f : X \to Y$. The first map $i : X \to X_\kappa$ of the construction is a *relative $I$-cell complex*: it is the transfinite composition of the chain $(X_\alpha)_{\alpha < \kappa}$, and each step $X_\alpha \to X_{\alpha + 1}$ is a pushout of a coproduct of elements of $I$, one for each square from an element of $I$ to $X_\alpha \to Y$. This structure is the reason that $i$ is in ${}^{\mathrm{llp}}(I^{\mathrm{rlp}})$, and the chosen cells are data that later constructions can use.
 
 ### Theorems and proofs
 
@@ -114,6 +119,8 @@ For `I` with `HasSmallObjectArgument.{w} I`, `I.rlp.llp = (transfiniteCompositio
 :::
 
 The class `HasSmallObjectArgument.{w} I` asks for a regular cardinal `κ` with `IsCardinalForSmallObjectArgument I κ`. The condition on `Hom(A, -)` holds for a suitable `κ` when each source `A` is a presentable object, which is the subject of Chapter 7. The retract argument is `RetractArrow.ofLeftLiftingProperty` and `RetractArrow.ofRightLiftingProperty`.
+
+- `CategoryTheory.SmallObject.relativeCellComplexιObj`: for `f : X ⟶ Y`, it gives the first map `SmallObject.ιObj I κ f` the structure of a `HomotopicalAlgebra.RelativeCellComplex` whose cells are maps of `I.homFamily`.
 
 The factorization axiom lives in the module `Mathlib.CategoryTheory.MorphismProperty.Factorization`. For classes $W_1$ and $W_2$, a term of `MapFactorizationData W₁ W₂ f` is an object `Z` with maps `i` in $W_1$ and `p` in $W_2$ and the equation `fac : i ≫ p = f`. The class `HasFactorization W₁ W₂` asks for such a factorization of each map, and `factorizationData` chooses one. The class `W₁.comp W₂` holds the maps with a factorization, and `comp_eq_top_iff` says that `W₁.comp W₂ = ⊤` if and only if `HasFactorization W₁ W₂`. A functorial factorization, `FunctorialFactorizationData W₁ W₂`, is a functor `Z` on the arrow category with natural maps `i` and `p`, and `HasFunctorialFactorization W₁ W₂` implies `HasFactorization W₁ W₂` by an instance. The construction `FunctorialFactorizationData.functorCategory` extends a functorial factorization to each functor category $J \to C$ objectwise. The equivalence `MapFactorizationData.opEquiv` turns a factorization in $C$ into one in $C^{\mathrm{op}}$ with the roles of $W_1$ and $W_2$ exchanged, and `MapFactorizationData.ofIsEquivalence` moves a factorization along an equivalence of categories.
 

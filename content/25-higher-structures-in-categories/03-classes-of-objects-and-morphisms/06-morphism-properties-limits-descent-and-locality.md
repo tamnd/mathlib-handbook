@@ -15,8 +15,13 @@ modules:
   - Mathlib.CategoryTheory.MorphismProperty.OfObjectProperty
   - Mathlib.CategoryTheory.MorphismProperty.Quotient
 explains:
-  E2: [CategoryTheory.MorphismProperty.isStableUnderBaseChange_iff_pullbacks_le, CategoryTheory.MorphismProperty.universally_eq_iff, CategoryTheory.MorphismProperty.diagonal_isomorphisms, CategoryTheory.MorphismProperty.functorCategory_monomorphisms, CategoryTheory.MorphismProperty.iff_of_isPullback, CategoryTheory.MorphismProperty.IsLocalAtTarget.mk_of_isStableUnderBaseChange, CategoryTheory.MorphismProperty.sourceLocalClosure.le_of_isLocalAtSource, CategoryTheory.ObjectProperty.localEpi_top_eq_epimorphisms, CategoryTheory.MorphismProperty.le_ind, CategoryTheory.MorphismProperty.quotient_iff]
+  E2: [CategoryTheory.MorphismProperty.isStableUnderBaseChange_iff_pullbacks_le, CategoryTheory.MorphismProperty.universally_eq_iff, CategoryTheory.MorphismProperty.diagonal_isomorphisms, CategoryTheory.MorphismProperty.functorCategory_monomorphisms, CategoryTheory.MorphismProperty.iff_of_isPullback, CategoryTheory.MorphismProperty.IsLocalAtTarget.mk_of_isStableUnderBaseChange, CategoryTheory.MorphismProperty.sourceLocalClosure.le_of_isLocalAtSource, CategoryTheory.ObjectProperty.localEpi_top_eq_epimorphisms, CategoryTheory.MorphismProperty.le_ind, CategoryTheory.MorphismProperty.quotient_iff, CategoryTheory.MorphismProperty.ind, CategoryTheory.MorphismProperty.ind_ind, CategoryTheory.ObjectProperty.localEpi, CategoryTheory.ObjectProperty.localEpi_mem_range_iff_epi]
   E1: auto
+lower:
+  CategoryTheory.MorphismProperty.ind: "a definition by filtered colimits, stated with its first properties in an api section"
+  CategoryTheory.MorphismProperty.ind_ind: "the proof reduces to the result for properties of objects under the source, so a proof idea is enough"
+  CategoryTheory.ObjectProperty.localEpi: "a direct definition by right cancellation against a class of test objects"
+  CategoryTheory.ObjectProperty.localEpi_mem_range_iff_epi: "a short consequence of the adjunction bijection, with a proof of a few lines"
 families: []
 requires: [V24.C01, V24.C04, V25.C01]
 reads_with: []
@@ -111,13 +116,21 @@ With `sourceLocalClosure.le`, the closure is the smallest property above $P$ tha
 
 #### Local epimorphisms
 
-Let $P$ be a property of objects. The property of morphisms `P.localEpi` holds for $f : X \to Y$ when $u \circ f = v \circ f$ implies $u = v$ for all $u, v : Y \to Z$ with $Z$ in $P$. For presheaves with $P$ the sheaves for a topology, the local epimorphisms are the maps that become epimorphisms after sheafification.
+**Definition (Local epimorphism).** Let $P$ be a property of objects of $C$. A morphism $f : X \to Y$ is a *local epimorphism* for $P$ if, for each $Z$ with $P(Z)$ and all $u, v : Y \to Z$, $u \circ f = v \circ f$ implies $u = v$. Mathlib names this property of morphisms `P.localEpi`.
+
+So $f$ is an epimorphism when only the test objects of $P$ are used. If $P$ is coseparating, in the sense of Section 10, the local epimorphisms for $P$ are exactly the epimorphisms, by `ObjectProperty.IsCoseparating.epi_iff`. For presheaves with $P$ the sheaves for a topology, the local epimorphisms are the maps that become epimorphisms after sheafification.
 
 **Proposition.** For the top property, the local epimorphisms are the epimorphisms. This is `localEpi_top_eq_epimorphisms`.
 
 *Proof.* With no condition on $Z$, the definition is the definition of an epimorphism. $\square$
 
-The class is multiplicative and stable under cobase change, and `localEpi.of_epi` says that each epimorphism is a local epimorphism. For an adjunction $F \dashv G$ with $G$ fully faithful, `localEpi_mem_range_iff_epi` says that $f$ is a local epimorphism for the image of $G$ if and only if $F(f)$ is an epimorphism.
+The class is multiplicative and stable under cobase change, and `localEpi.of_epi` says that each epimorphism is a local epimorphism.
+
+**Proposition (Local epimorphisms and a reflector).** Let $F \dashv G$ be an adjunction with $F : C \to D$ and $G$ fully faithful. A morphism $f : X \to Y$ of $C$ is a local epimorphism for the objects $G(Z)$ if and only if $F(f)$ is an epimorphism of $D$. This is `localEpi_mem_range_iff_epi`.
+
+*Proof.* Let $\eta$ be the unit. For each $Z$, the adjunction gives a bijection $\varphi$ from the maps $F(Y) \to Z$ to the maps $Y \to G(Z)$, with $\varphi(u) = G(u) \circ \eta_Y$, and in the same way for $X$. By the naturality of $\eta$, $\varphi(u) \circ f = G(u) \circ G(F(f)) \circ \eta_X = \varphi(u \circ F(f))$. Since $\varphi$ is a bijection, $\varphi(u) \circ f = \varphi(v) \circ f$ holds if and only if $u \circ F(f) = v \circ F(f)$. So $f$ cancels on the right against maps into each $G(Z)$ exactly when $F(f)$ cancels against maps into each $Z$, that is, when $F(f)$ is an epimorphism. $\square$
+
+The proof uses only the adjunction. The hypothesis that $G$ is fully faithful is the case of a reflective subcategory, such as sheaves in presheaves, and it is the form that Mathlib states.
 
 #### Concrete categories and functor categories
 
@@ -135,13 +148,15 @@ The lemmas `functorCategory_isomorphisms` and `functorCategory_epimorphisms` are
 
 The class `MorphismProperty.IsSmall.{w} W` says that the set `W.toSet` of arrows in $W$ is `w`-small, and `isSmall_iff_eq_ofHoms` says that $W$ is then `MorphismProperty.ofHoms f` for a family $f$ indexed by a small type. The abbreviation `W.HasCardinalLT κ` says that this set has cardinality less than $\kappa$. The lemmas `HasCardinalLT.sup` and `HasCardinalLT.iSup` bound unions.
 
-The module `Mathlib.CategoryTheory.MorphismProperty.Ind` defines `P.ind`. A map $f : X \to Y$ is in `P.ind` when $Y$ is a filtered colimit of objects $Y_i$ and $f$ factors as $X \to Y_i \to Y$ with $X \to Y_i$ in $P$, compatibly in $i$. Ind-étale maps of rings are the main example.
+The module `Mathlib.CategoryTheory.MorphismProperty.Ind` defines `P.ind`. **Definition (Ind-closure).** Let $P$ be a property of morphisms of $C$. A map $f : X \to Y$ is in $\mathrm{ind}(P)$ if there are a small filtered category $J$, a diagram $D : J \to C$ with a colimit cocone $s_j : D(j) \to Y$, and maps $t_j : X \to D(j)$ natural in $j$, with $P(t_j)$ and $s_j \circ t_j = f$ for each $j$. In words, $f$ is a filtered colimit of maps of $P$ out of $X$. Ind-étale maps of rings are the main example.
 
 **Proposition.** $P \le \mathrm{ind}(P)$. This is `le_ind`.
 
 *Proof.* Take the index category with one object and the constant diagram at $Y$. Then $f$ factors as $f$ followed by $1_Y$. $\square$
 
-The class is stable under cobase change when $P$ is. When each map of $P$ is finitely presentable, `ind_ind` gives $\mathrm{ind}(\mathrm{ind}(P)) = \mathrm{ind}(P)$. The class `PreIndSpreads P` says that a map of $P$ out of a filtered colimit is a pushout of a map of $P$ out of one stage. With it, `IsStableUnderComposition.ind_of_preIndSpreads` and `IsMultiplicative.ind_of_preIndSpreads` transfer composition to `P.ind`.
+The class is stable under cobase change when $P$ is. **Theorem (Ind of ind).** Let $C$ be locally small, and let each map $p : X \to Z$ of $P$ be finitely presentable, that is, finitely presentable as an object of the category of objects under $X$. Then $\mathrm{ind}(\mathrm{ind}(P)) = \mathrm{ind}(P)$. This is `ind_ind`.
+
+*Proof idea.* The inclusion of $\mathrm{ind}(P)$ in $\mathrm{ind}(\mathrm{ind}(P))$ is `le_ind` for $\mathrm{ind}(P)$. For the other inclusion, `ind_iff_ind_underMk` says that $f : X \to Y$ is in $\mathrm{ind}(P)$ if and only if the object $f$ of the category under $X$ is a filtered colimit of objects $p : X \to Z$ with $P(p)$. So the claim becomes the same statement for a property of objects of finitely presentable objects, which is `ObjectProperty.ind_ind`. Its key step is that a map from a finitely presentable object into a filtered colimit factors through one stage. $\square$ The class `PreIndSpreads P` says that a map of $P$ out of a filtered colimit is a pushout of a map of $P$ out of one stage. With it, `IsStableUnderComposition.ind_of_preIndSpreads` and `IsMultiplicative.ind_of_preIndSpreads` transfer composition to `P.ind`.
 
 For two object properties $P$ and $Q$, `MorphismProperty.ofObjectProperty P Q` holds for $f : X \to Y$ when $P(X)$ and $Q(Y)$. The lemma `ofObjectProperty_inverseImage` computes its inverse image along a functor.
 

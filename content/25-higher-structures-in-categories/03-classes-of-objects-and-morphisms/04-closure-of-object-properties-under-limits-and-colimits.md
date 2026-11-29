@@ -19,6 +19,8 @@ modules:
 explains:
   E2: [CategoryTheory.ObjectProperty.colimitsOfShape, CategoryTheory.ObjectProperty.IsClosedUnderColimitsOfShape, CategoryTheory.ObjectProperty.colimitsOfShape_eq_unop_limitsOfShape, CategoryTheory.ObjectProperty.limitsClosure_le, CategoryTheory.ObjectProperty.isEssentiallySmall_limitsClosure, CategoryTheory.ObjectProperty.EssentiallySmall.exists_eq_isoClosure_ofObj, CategoryTheory.ObjectProperty.ind_ind, CategoryTheory.ObjectProperty.preservesLimitsOfShape_eq_iInf]
   E1: auto
+lower:
+  CategoryTheory.ObjectProperty.ind_ind: "the idempotence of the closure ObjectProperty.ind, a closure property that needs finitely presentable objects and follows from ColimitPresentation.bind"
 families: []
 requires: [V24.C02, V24.C04]
 reads_with: []

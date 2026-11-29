@@ -26,6 +26,8 @@ modules:
 explains:
   E2: [CategoryTheory.ObjectProperty.retractClosure, CategoryTheory.ObjectProperty.prop_biprod, CategoryTheory.ObjectProperty.gc_rightOrthogonal_leftOrthogonal, CategoryTheory.ObjectProperty.instIsClosedUnderExtensionsLeftOrthogonal, CategoryTheory.ObjectProperty.leftOrthogonal_rightOrthogonal_eq_self, CategoryTheory.ObjectProperty.hasFiniteResolutionOfLength, CategoryTheory.MorphismProperty.isLocal_iSup, CategoryTheory.ObjectProperty.shiftClosure_eq_iSup]
   E1: auto
+lower:
+  CategoryTheory.ObjectProperty.hasFiniteResolutionOfLength: "the inductive step behind ObjectProperty.hasFiniteResolution, whose main use is the comparison with projective dimension in hasFiniteResolutionOfLength.iff_hasProjectiveDimensionLE"
 families: []
 requires: [V24.C01, V24.C02, V24.C04, V25.C01, V25.C02]
 reads_with: []
