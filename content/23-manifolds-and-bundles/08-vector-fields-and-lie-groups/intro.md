@@ -10,4 +10,6 @@ Section 3 treats Lie groups: groups that are manifolds with smooth operations. I
 
 Section 4 defines covariant derivatives on vector bundles, proves that two of them differ by a field of linear maps, defines the torsion and the compatibility with a metric, and proves the formula of Koszul and the uniqueness of the Levi-Civita connection.
 
+Section 5 proves the tensoriality criterion: an operation on sections that is additive and commutes with the multiplication by functions at a point depends only on the value of the section at that point, so it is a linear map on the fiber. This is the general form of the step of Section 4 that makes the difference of two covariant derivatives and the torsion into tensors.
+
 The chapter needs smooth maps and `mfderiv` (Chapters 3 and 4), vector bundles and their sections (Chapter 5), the theory of ordinary differential equations (Volume 17, Chapter 8) and alternating maps (Volume 8, Chapter 1). It closes the volume.

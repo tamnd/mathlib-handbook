@@ -11,8 +11,15 @@ modules:
   - Mathlib.Geometry.Manifold.GroupLieAlgebra
 explains:
   E3: [LieGroup, GroupLieAlgebra, mulInvariantVectorField, LeftInvariantDerivation]
-  E2: [ContMDiffMul, LieAddGroup, LieGroup.contMDiff_inv, contMDiff_mul_left, topologicalGroup_of_lieGroup, Prod.instLieGroup, smoothLeftMul, ContMDiffMonoidMorphism, ContMDiffSMul, Diffeomorph.smul, ContMDiffRing, ContMDiffMap.commRing, GroupLieAlgebra.bracket_def, instLieAlgebraGroupLieAlgebra, mulInvariantVectorField_eq_mpullback, contMDiff_mulInvariantVectorField, mulInvariantVector_mlieBracket, LeftInvariantDerivation.left_invariant, LeftInvariantDerivation.commutator_apply, LeftInvariantDerivation.instLieAlgebra]
+  E2: [ContMDiffMul, LieAddGroup, LieGroup.contMDiff_inv, contMDiff_mul_left, topologicalGroup_of_lieGroup, Prod.instLieGroup, smoothLeftMul, ContMDiffMonoidMorphism, ContMDiffSMul, Diffeomorph.smul, ContMDiffRing, ContMDiffMap.commRing, GroupLieAlgebra.bracket_def, instLieAlgebraGroupLieAlgebra, mulInvariantVectorField_eq_mpullback, contMDiff_mulInvariantVectorField, mulInvariantVector_mlieBracket, LeftInvariantDerivation.left_invariant, LeftInvariantDerivation.commutator_apply, LeftInvariantDerivation.instLieAlgebra, ContMDiffInv₀, ContMDiff.inv, ContMDiff.div, ContMDiff.inv₀, ContMDiff.div₀, instNormedSpaceLieAddGroup]
   E1: auto
+lower:
+  ContMDiffInv₀: "the analogue of LieGroup for a group with zero, a class with the single field ContMDiffInv₀.contMDiffAt_inv₀"
+  ContMDiff.inv: "the composition of LieGroup.contMDiff_inv with a smooth map, an API lemma of LieGroup"
+  ContMDiff.div: "the combination of ContMDiff.inv and ContMDiff.mul in a LieGroup, an API lemma"
+  ContMDiff.inv₀: "the form of ContMDiff.inv for a group with zero, from the class ContMDiffInv₀ at points where the map does not vanish"
+  ContMDiff.div₀: "the combination of ContMDiff.inv₀ and ContMDiff.mul for a group with zero"
+  instNormedSpaceLieAddGroup: "the first example of LieAddGroup, the additive group of a normed space with its trivial model"
 families: []
 requires: [V23.C03, V23.C04]
 reads_with: []
@@ -40,6 +47,10 @@ A Lie group is a group with a manifold structure for which multiplication and in
 **Definition (Lie algebra of a Lie group).** The *Lie algebra* of $G$ is $T_1G$ with the bracket $[v, w] = [X_v, X_w](1)$.
 
 **Definition (Left invariant derivation).** Let $C^\infty(G)$ be the algebra of smooth functions $G \to \mathbb{K}$. A derivation $D$ of $C^\infty(G)$ is *left invariant* if $D(f \circ L_g) = (Df) \circ L_g$ for all $f$ and $g$.
+
+**Definition (Smooth inversion away from zero).** Let $G$ be a $C^n$ manifold with an inversion $a \mapsto a^{-1}$ and an element $0$. The inversion is *$C^n$ away from zero* if it is $C^n$ at each point $a \neq 0$.
+
+This notion replaces the Lie group condition for a field or a group with zero, where $0$ has no inverse. The main example is a nontrivially normed field $\mathbb{K}$ with its trivial model: the map $t \mapsto 1/t$ is analytic on $\mathbb{K} \setminus \{0\}$.
 
 ::: mathlib
 `LieGroup` · `Mathlib.Geometry.Manifold.Algebra.LieGroup`
@@ -69,6 +80,31 @@ A Lie group is a group with a manifold structure for which multiplication and in
 **Lemma (Translations).** In a $C^n$ Lie group with $n \ge 1$, each $L_g$ is a $C^n$ diffeomorphism with inverse $L_{g^{-1}}$, and $L_g \circ L_h = L_{gh}$.
 
 *Proof.* The map $L_g$ is the composite of $h \mapsto (g, h)$, which is $C^\infty$, and the multiplication, which is $C^n$. The identities $L_g L_h = L_{gh}$ and $L_g L_{g^{-1}} = L_1 = \mathrm{id}$ are associativity and the group axioms. So $L_g$ is a bijection with the $C^n$ inverse $L_{g^{-1}}$. $\square$
+
+**Proposition (Inverse and quotient of smooth maps).** Let $G$ be a $C^n$ Lie group, $M$ a manifold, and $f, g : M \to G$ two $C^n$ maps. Then $x \mapsto f(x)^{-1}$ and $x \mapsto f(x)\,g(x)^{-1}$ are $C^n$.
+
+*Proof.* The first map is the inversion composed with $f$. Both are $C^n$, so the composite is $C^n$ by Chapter 3. The pair $x \mapsto (f(x), g(x)^{-1})$ is $C^n$ into the product manifold $G \times G$, by Chapter 3. The second map is the multiplication composed with this pair, so it is $C^n$. $\square$
+
+**Proposition (Inverse and quotient away from zero).** Let $G$ be a group with zero and a $C^n$ manifold whose inversion is $C^n$ away from zero, and let $f, g : M \to G$ be $C^n$. If $f(x) \neq 0$ for all $x$, then $x \mapsto f(x)^{-1}$ is $C^n$. If the multiplication of $G$ is $C^n$ and $g(x) \neq 0$ for all $x$, then $x \mapsto f(x)\,g(x)^{-1}$ is $C^n$.
+
+*Proof.* Let $x \in M$. The inversion is $C^n$ at $f(x) \neq 0$, and $f$ is $C^n$ at $x$, so the composite is $C^n$ at $x$ by the composition at a point of Chapter 3. This holds at each $x$. The quotient is the multiplication composed with the pair $(f, g^{-1})$, as in the previous proof. $\square$
+
+**Proposition (Normed spaces).** A normed space $E$ over $\mathbb{K}$, with its trivial model and its addition, is a $C^n$ additive Lie group for every order $n$.
+
+*Proof.* The charts of $E$ and of $E \times E$ are identities, so smoothness means smoothness in the sense of Volume 17. The addition $E \times E \to E$ and the negation $E \to E$ are continuous linear maps. A continuous linear map is $C^n$ for every $n$. $\square$
+
+::: mathlib
+`ContMDiffInv₀` · `Mathlib.Geometry.Manifold.Algebra.LieGroup`
+
+`ContMDiffInv₀ I n G` is a class with the field `contMDiffAt_inv₀`: inversion is `ContMDiffAt` at each `x ≠ 0`. The instance `instContMDiffInv₀ModelWithCornersSelf` covers a field over its trivial model. `ContMDiff.inv` and `ContMDiff.div` need `[LieGroup I n G]`. `ContMDiff.inv₀` needs only `[ContMDiffInv₀ I n G]`, and `ContMDiff.div₀` also needs `[ContMDiffMul I n G]`. The normed space instance is `instNormedSpaceLieAddGroup`.
+
+<?decl ContMDiffInv₀?>
+<?decl ContMDiff.inv?>
+<?decl ContMDiff.div?>
+<?decl ContMDiff.inv₀?>
+<?decl ContMDiff.div₀?>
+<?decl instNormedSpaceLieAddGroup?>
+:::
 
 **Theorem (Invariant fields).** For $v \in T_1G$ the field $X_v$ is left invariant, and $X_v(g) = (L_{g^{-1}}^* X)(g)$ for every field $X$ with $X(1) = v$. If $X$ is left invariant, then $X = X_{X(1)}$. So $v \mapsto X_v$ is a linear bijection from $T_1G$ onto the left invariant fields.
 

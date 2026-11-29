@@ -6,4 +6,8 @@ Mathlib takes the normal forms as the definitions. A map is an immersion at a po
 
 Section 2 defines a smooth embedding as an immersion that is a topological embedding. It shows by examples why each of the two conditions is needed, and then proves the easy form of the theorem of Whitney: a compact manifold embeds in some Euclidean space. The proof uses the smooth bump coverings of Chapter 6.
 
+Section 3 collects the supporting results on submersions: a map that agrees with a submersion near a point is one there, the complement matters only up to isomorphism, the points with a fixed complement form an open set, products of submersions are submersions, and a submersion is smooth.
+
+Section 4 proves the same supporting results for immersions, the global forms for an immersion with one complement, a test of smoothness for maps through an immersion, and the fact that the two inclusions of a disjoint union are immersions.
+
 The chapter needs charts and maximal atlases (Chapter 2), smooth maps (Chapter 3), the differential `mfderiv` (Chapter 4) and bump functions (Chapter 6). Chapter 8 does not depend on the theorems of this chapter. Its integral curves of a vector field without zeros give more examples of immersed curves.

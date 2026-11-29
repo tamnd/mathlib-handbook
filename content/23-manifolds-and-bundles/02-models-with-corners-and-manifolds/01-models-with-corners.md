@@ -5,8 +5,11 @@ modules:
   - Mathlib.Geometry.Manifold.IsManifold.Basic
 explains:
   E3: [ModelWithCorners, contDiffGroupoid, IsManifold, IsManifold.prod, TangentBundle]
-  E2: [modelWithCornersSelf, ModelWithCorners.Boundaryless, ModelWithCorners.prod, ModelWithCorners.range_prod, ModelWithCorners.isClosedEmbedding, ModelWithCorners.range_eq_closure_interior, ModelWithCorners.uniqueDiffOn, ModelWithCorners.convex_range, ModelWithCorners.map_nhds_eq, ModelWithCorners.ofConvexRange, ModelWithCorners.toHomeomorph, contDiffPregroupoid, contDiffGroupoid_le, contDiffGroupoid_zero_eq, contDiffGroupoid_prod, isManifold_of_contDiffOn, IsManifold.mk', IsManifold.of_le, instIsManifoldModelSpace, TopologicalSpace.Opens.instIsManifoldSubtypeMem, IsManifold.maximalAtlas, TangentSpace]
+  E2: [modelWithCornersSelf, ModelWithCorners.Boundaryless, ModelWithCorners.prod, ModelWithCorners.range_prod, ModelWithCorners.isClosedEmbedding, ModelWithCorners.range_eq_closure_interior, ModelWithCorners.uniqueDiffOn, ModelWithCorners.convex_range, ModelWithCorners.map_nhds_eq, ModelWithCorners.ofConvexRange, ModelWithCorners.toHomeomorph, contDiffPregroupoid, contDiffGroupoid_le, contDiffGroupoid_zero_eq, contDiffGroupoid_prod, isManifold_of_contDiffOn, IsManifold.mk', IsManifold.of_le, instIsManifoldModelSpace, TopologicalSpace.Opens.instIsManifoldSubtypeMem, IsManifold.maximalAtlas, TangentSpace, NormedSpace.fromTangentSpace]
   E1: auto
+lower:
+  modelWithCornersSelf: "the trivial model of a normed space, the first example of ModelWithCorners, with the notation of the scope Manifold"
+  NormedSpace.fromTangentSpace: "the identity of E seen from the tangent space of the trivial model, a named form of the definitional equality of TangentSpace with E"
 families: []
 requires: [V23.C01, V16.C01, V17.C04]
 reads_with: []
@@ -81,6 +84,8 @@ A tangent vector at $x$ is a velocity at $x$ read in a chart. All charts take va
 <?decl TangentSpace?>
 <?decl ModelWithCorners.tangent?>
 :::
+
+**Definition (Tangent space of a normed space).** For the trivial model $\mathrm{id}_E$ and a point $v \in E$, the *identification* $T_vE \cong E$ is the identity map of $E$, seen as a continuous linear isomorphism from the tangent space $T_vE$ to $E$. It lets a statement about a tangent vector of $E$ give a vector of $E$ with a named map, and not through the equality $T_vE = E$ by definition.
 
 ### Theorems and proofs
 
@@ -157,6 +162,8 @@ The closed embedding is `ModelWithCorners.isClosedEmbedding`, and `ModelWithCorn
 ### The library around it
 
 The documentation of the module recommends a form for theorems on manifolds without boundary: `{I : ModelWithCorners ℝ E E} [I.Boundaryless]` with `[ChartedSpace E M] [IsManifold I n M]`, and not the fixed model `𝓘(ℝ, E)` or the Euclidean model `𝓡 n`. The tangent bundle of a manifold over $\mathbb{R}^n$ is modelled on $\mathbb{R}^n \times \mathbb{R}^n$, not on $\mathbb{R}^{2n}$, and the product model on $E \times F$ is not equal by definition to the trivial model of $E \times F$. A theorem with a fixed model does not apply to them. The module also defines `TangentSpace I x`, which is $E$ by definition, for Chapter 4, and the instance `IsManifold.disjointUnion` of Section 4.
+
+- `NormedSpace.fromTangentSpace`: the map `TangentSpace 𝓘(𝕜, E) v ≃L[𝕜] E` of the definition above, defined as `tangentSpaceCastModel`, used by Chapter 4 for the derivative of a map into a normed space.
 
 Common errors of a learner:
 

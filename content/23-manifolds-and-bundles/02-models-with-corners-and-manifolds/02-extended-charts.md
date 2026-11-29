@@ -5,8 +5,15 @@ modules:
   - Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
 explains:
   E3: [extChartAt, ModelWithCorners.extendCoordChange, writtenInExtChartAt]
-  E2: [OpenPartialHomeomorph.extend, extChartAt_source, extChartAt_target, extChartAt_coe, extChartAt_coe_symm, isOpen_extChartAt_source, isOpen_extChartAt_target, map_extChartAt_nhds, map_extChartAt_symm_nhdsWithin_range, extChartAt_target_mem_nhdsWithin, extChartAt_target_mem_nhds, extChartAt_target_subset_range, uniqueDiffOn_extChartAt_target, extChartAt_preimage_mem_nhds, extChartAt_model_space_eq_id, extChartAt_prod, ModelWithCorners.extendCoordChange_source, ModelWithCorners.contDiffOn_extendCoordChange, ModelWithCorners.isInvertible_fderivWithin_extendCoordChange, contDiffOn_ext_coord_change, FiniteDimensional.of_locallyCompact_manifold, Manifold.locallyCompact_of_finiteDimensional]
+  E2: [OpenPartialHomeomorph.extend, extChartAt_source, extChartAt_target, extChartAt_coe, extChartAt_coe_symm, isOpen_extChartAt_source, isOpen_extChartAt_target, map_extChartAt_nhds, map_extChartAt_symm_nhdsWithin_range, extChartAt_target_mem_nhdsWithin, extChartAt_target_mem_nhds, extChartAt_target_subset_range, uniqueDiffOn_extChartAt_target, extChartAt_preimage_mem_nhds, extChartAt_model_space_eq_id, extChartAt_prod, ModelWithCorners.extendCoordChange_source, ModelWithCorners.contDiffOn_extendCoordChange, ModelWithCorners.isInvertible_fderivWithin_extendCoordChange, contDiffOn_ext_coord_change, FiniteDimensional.of_locallyCompact_manifold, Manifold.locallyCompact_of_finiteDimensional, LocallyCompactSpace.of_locallyCompact_manifold]
   E1: auto
+lower:
+  OpenPartialHomeomorph.extend: "the extension of a chart by the model, the general form of extChartAt for a chart that is not the preferred chart"
+  ModelWithCorners.contDiffOn_extendCoordChange: "the smoothness of ModelWithCorners.extendCoordChange, a direct consequence of the groupoid condition of IsManifold"
+  contDiffOn_ext_coord_change: "the form of ModelWithCorners.contDiffOn_extendCoordChange for two preferred charts given by extChartAt"
+  FiniteDimensional.of_locallyCompact_manifold: "a consequence of the theorem of Riesz for normed spaces through extChartAt, the form of FiniteDimensional.of_locallyCompactSpace for a manifold"
+  Manifold.locallyCompact_of_finiteDimensional: "the converse of FiniteDimensional.of_locallyCompact_manifold, a form of ChartedSpace.locallyCompactSpace"
+  LocallyCompactSpace.of_locallyCompact_manifold: "the first step of FiniteDimensional.of_locallyCompact_manifold, the local compactness of the model space without completeness of the field"
 families: []
 requires: [V23.C01, V16.C03, V17.C02, V17.C04]
 reads_with: []
@@ -74,10 +81,14 @@ The extended chart is a partial bijection and not a partial homeomorphism, becau
 
 *Proof.* Let $x \in M$, and let $K \subseteq \varphi_x.\mathrm{source}$ be a compact neighbourhood of $x$. The map $\hat\varphi_x$ is continuous on the source, so $L = \hat\varphi_x(K)$ is compact. By the theorem on neighbourhoods, $L \in \mathcal{N}_{\mathrm{range}\, I}(y)$ with $y = \hat\varphi_x(x)$. So there is $r > 0$ with $B(y, r) \cap \mathrm{range}\, I \subseteq L$. By Section 1, $\mathrm{range}\, I$ is the closure of its interior, so there is $z \in \mathrm{int}(\mathrm{range}\, I)$ with $\|z - y\| < r$. Choose $\rho > 0$ with $\bar B(z, \rho) \subseteq B(y, r) \cap \mathrm{range}\, I$. Then $\bar B(z, \rho)$ is a closed subset of the compact set $L$, so it is compact. A normed space over a complete field with a compact ball of positive radius is finite dimensional, by the theorem of Riesz of Volume 16, Chapter 3. For the converse, $E$ is locally compact, so the closed set $\mathrm{range}\, I$ is locally compact. It is homeomorphic to $H$, and Chapter 1, Section 1 gives that $M$ is locally compact. $\square$
 
+**Corollary.** Let $M$ be a nonempty locally compact charted space over $H$ with a model $I : H \to E$. Then $E$ is locally compact. The field $\mathbb{K}$ need not be complete.
+
+*Proof.* The first part of the proof above uses no completeness, and it gives $z \in E$ and $\rho > 0$ with $\bar B(z, \rho)$ compact. Let $w \in E$. The translation $u \mapsto u + (w - z)$ is a homeomorphism of $E$, so $\bar B(w, \rho)$ is compact. For $0 < \varepsilon \le \rho$, the ball $\bar B(w, \varepsilon)$ is a closed subset of $\bar B(w, \rho)$, so it is compact. These balls form a basis of neighbourhoods of $w$, so $E$ is locally compact. $\square$
+
 ::: mathlib
 `ModelWithCorners.isInvertible_fderivWithin_extendCoordChange` · `Mathlib.Geometry.Manifold.IsManifold.ExtChartAt`
 
-The neighbourhood theorem is `map_extChartAt_nhds : map (extChartAt I x) (𝓝 x) = 𝓝[range I] (extChartAt I x x)` and `map_extChartAt_symm_nhdsWithin_range`, with `extChartAt_target_mem_nhdsWithin`. Under `[I.Boundaryless]`, `isOpen_extChartAt_target` and `extChartAt_target_mem_nhds`. The smoothness is `ModelWithCorners.contDiffOn_extendCoordChange`, for members of `IsManifold.maximalAtlas I n M`, and `contDiffOn_ext_coord_change` for preferred charts. The invertibility has the hypothesis `n ≠ 0` and concludes `(fderivWithin 𝕜 (extendCoordChange e e') (extendCoordChange e e').source x).IsInvertible`. The theorem of Riesz is `FiniteDimensional.of_locallyCompact_manifold`, with the converse `Manifold.locallyCompact_of_finiteDimensional`.
+The neighbourhood theorem is `map_extChartAt_nhds : map (extChartAt I x) (𝓝 x) = 𝓝[range I] (extChartAt I x x)` and `map_extChartAt_symm_nhdsWithin_range`, with `extChartAt_target_mem_nhdsWithin`. Under `[I.Boundaryless]`, `isOpen_extChartAt_target` and `extChartAt_target_mem_nhds`. The smoothness is `ModelWithCorners.contDiffOn_extendCoordChange`, for members of `IsManifold.maximalAtlas I n M`, and `contDiffOn_ext_coord_change` for preferred charts. The invertibility has the hypothesis `n ≠ 0` and concludes `(fderivWithin 𝕜 (extendCoordChange e e') (extendCoordChange e e').source x).IsInvertible`. The theorem of Riesz is `FiniteDimensional.of_locallyCompact_manifold`, with the converse `Manifold.locallyCompact_of_finiteDimensional`. The corollary is `LocallyCompactSpace.of_locallyCompact_manifold`, with the instances `[Nonempty M] [LocallyCompactSpace M]` and no `CompleteSpace 𝕜`.
 
 <?decl ModelWithCorners.isInvertible_fderivWithin_extendCoordChange?>
 <?decl ModelWithCorners.contDiffOn_extendCoordChange?>

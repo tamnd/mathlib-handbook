@@ -5,9 +5,13 @@ modules:
   - Mathlib.Geometry.Manifold.PartitionOfUnity
   - Mathlib.Geometry.Manifold.SmoothApprox
 explains:
-  E3: [SmoothPartitionOfUnity, SmoothPartitionOfUnity.exists_isSubordinate, SmoothBumpCovering, exists_contMDiffMap_forall_mem_convex_of_local]
-  E2: [SmoothBumpCovering.IsSubordinate, SmoothBumpCovering.exists_isSubordinate, SmoothBumpCovering.toSmoothPartitionOfUnity, SmoothBumpCovering.toSmoothPartitionOfUnity_apply, SmoothBumpCovering.eventuallyEq_one, SmoothBumpCovering.locallyFinite, SmoothPartitionOfUnity.IsSubordinate, SmoothPartitionOfUnity.sum_eq_one, SmoothPartitionOfUnity.locallyFinite, SmoothPartitionOfUnity.nonneg, SmoothPartitionOfUnity.sum_le_one, SmoothPartitionOfUnity.contMDiff_sum, SmoothPartitionOfUnity.toPartitionOfUnity, SmoothPartitionOfUnity.exists_isSubordinate_chartAt_source, SmoothPartitionOfUnity.finsum_smul_mem_convex, SmoothPartitionOfUnity.contMDiff_finsum_smul, BumpCovering.toSmoothPartitionOfUnity, exists_contMDiffMap_zero_one_of_isClosed, exists_contMDiff_zero_iff_one_iff_of_isClosed, IsOpen.exists_contMDiff_support_eq, exists_contMDiffMap_one_nhds_of_subset_interior, exists_contMDiffMap_forall_mem_convex_of_local_const, exists_contMDiffSection_forall_mem_convex_of_local, Metric.exists_contMDiffMap_forall_closedBall_subset, Continuous.exists_contMDiff_approx, Continuous.exists_contMDiff_approx_and_eqOn, Continuous.exists_contDiff_approx, Continuous.exists_contDiff_approx_and_eqOn]
+  E3: [SmoothPartitionOfUnity, SmoothPartitionOfUnity.exists_isSubordinate, SmoothBumpCovering, exists_contMDiffMap_forall_mem_convex_of_local, Continuous.exists_contMDiff_approx_and_eqOn]
+  E2: [SmoothBumpCovering.IsSubordinate, SmoothBumpCovering.exists_isSubordinate, SmoothBumpCovering.toSmoothPartitionOfUnity, SmoothBumpCovering.toSmoothPartitionOfUnity_apply, SmoothBumpCovering.eventuallyEq_one, SmoothBumpCovering.locallyFinite, SmoothPartitionOfUnity.IsSubordinate, SmoothPartitionOfUnity.sum_eq_one, SmoothPartitionOfUnity.locallyFinite, SmoothPartitionOfUnity.nonneg, SmoothPartitionOfUnity.sum_le_one, SmoothPartitionOfUnity.contMDiff_sum, SmoothPartitionOfUnity.toPartitionOfUnity, SmoothPartitionOfUnity.exists_isSubordinate_chartAt_source, SmoothPartitionOfUnity.finsum_smul_mem_convex, SmoothPartitionOfUnity.contMDiff_finsum_smul, BumpCovering.toSmoothPartitionOfUnity, exists_contMDiffMap_zero_one_of_isClosed, exists_contMDiff_zero_iff_one_iff_of_isClosed, IsOpen.exists_contMDiff_support_eq, exists_contMDiffMap_one_nhds_of_subset_interior, exists_contMDiffMap_forall_mem_convex_of_local_const, exists_contMDiffSection_forall_mem_convex_of_local, Metric.exists_contMDiffMap_forall_closedBall_subset, Continuous.exists_contMDiff_approx, Continuous.exists_contDiff_approx, Continuous.exists_contDiff_approx_and_eqOn]
   E1: auto
+lower:
+  Continuous.exists_contMDiff_approx: "the special case of Continuous.exists_contMDiff_approx_and_eqOn with the empty closed set"
+  Continuous.exists_contDiff_approx: "the form of Continuous.exists_contMDiff_approx for a finite dimensional normed space in place of a manifold"
+  Continuous.exists_contDiff_approx_and_eqOn: "the form of Continuous.exists_contMDiff_approx_and_eqOn for a finite dimensional normed space in place of a manifold"
 families: []
 requires: [V23.C02, V23.C03, V23.C05, V13.C04, V13.C05, V13.C08]
 reads_with: []
@@ -83,15 +87,41 @@ because $1 - P + f_{j_{p+1}} P = 1 - (1 - f_{j_{p+1}}) P$ for $P = \prod_{l \le 
 
 *Proof.* The open sets $\mathrm{int}\, U_x$ cover $M$. Let $(\rho_x)_{x \in M}$ be a smooth partition of unity on $M$ subordinate to them, and put $g = \sum_x \rho_x g_x$, with $\rho_x g_x = 0$ outside $\mathrm{supp}\, \rho_x$. Each term is $C^n$: if $y \in \overline{\mathrm{supp}}\, \rho_x \subseteq \mathrm{int}\, U_x$, then $\rho_x$ and $g_x$ are $C^n$ near $y$; otherwise the term is $0$ near $y$. The sum is locally finite, so $g$ is $C^n$. At $y$, the coefficients $\rho_x(y)$ are nonnegative with sum $1$, and $\rho_x(y) \neq 0$ gives $y \in U_x$, so $g(y)$ is a convex combination of points of $t(y)$. $\square$
 
-**Corollary (Smooth approximation).** Let $M$ be as in the theorem, $f : M \to F$ continuous and $\varepsilon : M \to (0, \infty)$ continuous. Then there is a $C^n$ map $g$ with $\|g(y) - f(y)\| < \varepsilon(y)$ for all $y$ and $\mathrm{supp}\, g \subseteq \mathrm{supp}\, f$.
+**Theorem (Smooth approximation).** Let $M$ be as in the theorem, $F$ a real normed space, $n \in \mathbb{N} \cup \{\infty\}$, $f : M \to F$ continuous and $\varepsilon : M \to (0, \infty)$ continuous. Let $S \subseteq M$ be closed, and let $f$ be $C^n$ on a neighbourhood $U$ of $S$. Then there is a $C^n$ map $g : M \to F$ such that $\|g(y) - f(y)\| < \varepsilon(y)$ for all $y$, $g = f$ on $S$, and $g(y) = 0$ for each $y$ with $f(y) = 0$.
 
-*Proof.* Put $t(y) = B(f(y), \varepsilon(y))$ if $f(y) \neq 0$ and $t(y) = \{0\}$ if $f(y) = 0$. These sets are convex. If $f(x) \neq 0$, take the constant $f(x)$ on the set of $y$ with $f(y) \neq 0$ and $\|f(y) - f(x)\| < \varepsilon(y)$. If $f(x) = 0$, take $0$ on the set of $y$ with $\|f(y)\| < \varepsilon(y)$. Both sets are open, contain $x$, and the constant lies in $t(y)$ on them. The theorem gives $g$ with $g(y) \in t(y)$, so $\|g(y) - f(y)\| < \varepsilon(y)$, and $g(y) = 0$ when $f(y) = 0$. $\square$
+::: mathlib
+`Continuous.exists_contMDiff_approx_and_eqOn` · `Mathlib.Geometry.Manifold.SmoothApprox`
+
+The hypotheses are `FiniteDimensional ℝ E`, `IsManifold I ∞ M`, `SigmaCompactSpace M` and `T2Space M`. The neighbourhood is `U ∈ 𝓝ˢ S`, and the smoothness on it is a `ContMDiffOn` statement. The result is a bundled map `g : C^n⟮I, M; 𝓘(ℝ, F), F⟯` with `dist (g x) (f x) < ε x`, `Set.EqOn g f S` and `Function.support g ⊆ Function.support f`. The class $n$ is in `ℕ∞`, so the analytic class $C^\omega$ is not covered.
+
+<?decl Continuous.exists_contMDiff_approx_and_eqOn?>
+:::
+
+The theorem says three things at once. The error is controlled pointwise by $\varepsilon$, so $\varepsilon$ can tend to $0$ at infinity. The map $f$ does not change where it is already smooth. The support does not grow, so an approximation of a function with compact support $K$ has its support in the same $K$.
+
+*Proof.* For $y \in M$ let $t(y)$ be the set of the $z \in F$ with three properties: $\|z - f(y)\| < \varepsilon(y)$; $z = f(y)$ if $y \in S$; and $z = 0$ if $f(y) = 0$. The first condition gives an open ball, which is convex. Each of the two other conditions gives either all of $F$ or one point, which is convex. So $t(y)$ is convex, as an intersection of convex sets. By the gluing theorem it is enough to find, for each $x \in M$, a neighbourhood $U_x$ and a $C^n$ map $g_x$ on $U_x$ with $g_x(y) \in t(y)$ for $y \in U_x$.
+
+If $x \in S$, take $U_x = U$ and $g_x = f$. The set $U$ is a neighbourhood of $x$, and $f$ is $C^n$ on it. For each $y$, the point $f(y)$ has distance $0 < \varepsilon(y)$ from $f(y)$, equals $f(y)$, and is $0$ if $f(y) = 0$. So $f(y) \in t(y)$.
+
+If $x \notin S$, let $g_x$ be the constant map with value $f(x)$, which is $C^n$. Let $U_x$ be the set of the $y \notin S$ with $\|f(x) - f(y)\| < \varepsilon(y)$, and, if $f(x) \neq 0$, with $f(y) \neq 0$ also. The set $S$ is closed, and $f$ and $\varepsilon$ are continuous, so $U_x$ is open. It contains $x$, because $\varepsilon(x) > 0$. Let $y \in U_x$. The first condition of $t(y)$ holds by the choice of $U_x$. The second holds because $y \notin S$. For the third, let $f(y) = 0$. Then $f(x) = 0$ by the choice of $U_x$, so $g_x(y) = 0$. So $g_x(y) \in t(y)$.
+
+The gluing theorem gives a $C^n$ map $g$ with $g(y) \in t(y)$ for all $y$. The three properties of $t(y)$ are the three claims. $\square$
+
+**Corollary (Approximation without a fixed set).** Let $M$, $F$, $n$, $f$ and $\varepsilon$ be as in the theorem. Then there is a $C^n$ map $g : M \to F$ with $\|g(y) - f(y)\| < \varepsilon(y)$ for all $y$ and $\mathrm{supp}\, g \subseteq \mathrm{supp}\, f$.
+
+*Proof.* Apply the theorem with $S = U = \emptyset$. Every map is $C^n$ on the empty set. The condition $g(y) = 0$ where $f(y) = 0$ is the inclusion of the supports. $\square$
+
+**Corollary (Approximation on a normed space).** Let $E$ be a finite dimensional real normed space. The theorem and the last corollary hold for $M = E$, and the map $g$ is then $C^n$ in the sense of Volume 17.
+
+*Proof.* The space $E$ is a $C^\infty$ manifold with the trivial model. It is Hausdorff, and it is $\sigma$-compact as the union of the closed balls of radius $k \in \mathbb{N}$. For the trivial model, $C^n$ in the sense of manifolds is $C^n$ in the sense of Volume 17, by Chapter 3, Section 2. $\square$
 
 ### Examples
 
 **Example (A partition on the line).** Let $\psi(t) = e^{-1/t}$ for $t > 0$ and $\psi(t) = 0$ for $t \le 0$, and $h(t) = \psi(t)/(\psi(t) + \psi(1 - t))$. The denominator is positive, so $h$ is $C^\infty$ with $h = 0$ on $(-\infty, 0]$ and $h = 1$ on $[1, \infty)$. Put $\rho_2(t) = h(3t - 1)$ and $\rho_1 = 1 - \rho_2$. Then $\overline{\mathrm{supp}}\, \rho_2 = [1/3, \infty) \subseteq (0, \infty)$ and $\overline{\mathrm{supp}}\, \rho_1 = (-\infty, 2/3] \subseteq (-\infty, 1)$. So $(\rho_1, \rho_2)$ is subordinate to $((-\infty, 1), (0, \infty))$.
 
 **Example (Riemannian metrics).** On a Hausdorff, $\sigma$-compact $C^\infty$ manifold, take the bundle of bilinear forms on the tangent spaces, built from the Hom bundles of Chapter 5, and let $t(x)$ be the convex set of positive definite symmetric forms. On a chart domain, the pullback of the inner product of $\mathbb{R}^n$ is a smooth local section with values in $t$. The gluing theorem for sections glues them into a Riemannian metric. The index of this edition has no declaration for this existence theorem as one statement.
+
+**Example (Smoothing the absolute value).** Let $f(t) = |t|$ on $\mathbb{R}$ and let $\varepsilon = \delta > 0$ be constant. The map $g(t) = \sqrt{t^2 + \delta^2} - \delta$ is $C^\infty$, because $t^2 + \delta^2 > 0$. For $t \neq 0$, $|t| < \sqrt{t^2 + \delta^2} < |t| + \delta$, so $-\delta < g(t) - |t| < 0$. For $t = 0$, $g(0) = 0 = f(0)$. So $|g - f| < \delta$, and $g$ vanishes exactly where $f$ vanishes, as the corollary on normed spaces asserts. The theorem with $S = \{t : |t| \ge 1\}$ and $U = \{t : |t| > 1/2\}$ gives more: an approximation that equals $|t|$ for $|t| \ge 1$. This $g$ does not have that property, since $g(1) = \sqrt{1 + \delta^2} - \delta \neq 1$.
 
 ### The library around it
 
@@ -119,7 +149,11 @@ The local maps satisfy `ContMDiffOn I 𝓘(ℝ, F) n g U` with `U ∈ 𝓝 x`. T
 <?decl Continuous.exists_contMDiff_approx?>
 :::
 
-The topological input lives in other modules: `refinement_of_locallyCompact_sigmaCompact_of_nhds_basis_set` (refinement), `exists_subset_iUnion_closed_subset` (shrinking), the instances `paracompact_of_locallyCompact_sigmaCompact` and `NormalSpace.of_paracompactSpace_r1Space`, and `Manifold.locallyCompact_of_finiteDimensional`. The smooth Urysohn lemma is `exists_contMDiffMap_zero_one_of_isClosed`, and `exists_contMDiff_zero_iff_one_iff_of_isClosed` makes $s$ and $t$ the exact zero and one sets. `Continuous.exists_contMDiff_approx_and_eqOn` keeps $g = f$ on a closed set near which $f$ is smooth. `Continuous.exists_contDiff_approx` is for normed spaces.
+The topological input lives in other modules: `refinement_of_locallyCompact_sigmaCompact_of_nhds_basis_set` (refinement), `exists_subset_iUnion_closed_subset` (shrinking), the instances `paracompact_of_locallyCompact_sigmaCompact` and `NormalSpace.of_paracompactSpace_r1Space`, and `Manifold.locallyCompact_of_finiteDimensional`. The smooth Urysohn lemma is `exists_contMDiffMap_zero_one_of_isClosed`, and `exists_contMDiff_zero_iff_one_iff_of_isClosed` makes $s$ and $t$ the exact zero and one sets. The approximation theorems are these:
+
+- `Continuous.exists_contMDiff_approx`: a continuous map `f : M → F` has a $C^n$ approximation `g` with `dist (g x) (f x) < ε x` and `Function.support g ⊆ Function.support f`.
+- `Continuous.exists_contDiff_approx`: the same for `f : E → F` on a finite dimensional real normed space, with `ContDiff ℝ n g`.
+- `Continuous.exists_contDiff_approx_and_eqOn`: the form of `Continuous.exists_contMDiff_approx_and_eqOn` for `f : E → F`, with `ContDiffOn ℝ n f U` as the hypothesis on the neighbourhood `U` of `S`.
 
 `IsOpen.exists_contMDiff_support_eq` realizes an open set as a support.
 
@@ -136,7 +170,8 @@ Common errors of a learner:
 3. (B) Show that every closed set $s$ of such a manifold is the zero set of a smooth function $M \to [0, \infty)$. Hint: apply `IsOpen.exists_contMDiff_support_eq` to $M \setminus s$.
 4. (B) Show that a locally finite family of compact sets in a $\sigma$-compact space is countable after removing the empty sets. Hint: each compact set of the exhaustion meets finitely many of them.
 5. (B) Let $f : M \to \mathbb{R}$ be continuous and positive. Show that there is a smooth $g$ with $f/2 < g < 2f$. Hint: approximate with $\varepsilon = f/2$.
-6. (C) Show that the line with two origins has no smooth partition of unity subordinate to the cover by the two copies of $\mathbb{R}$. Hint: Exercise 6 of Section 1.
+6. (B) Let $f : M \to F$ be continuous with compact support $K$, on a Hausdorff, $\sigma$-compact $C^\infty$ manifold. Show that for each $\delta > 0$ there is a $C^\infty$ map $g$ with support in $K$ and $\|g - f\| < \delta$ everywhere. Show also that if $f$ is $C^\infty$ near a closed set $S$, then $g$ can be chosen equal to $f$ on $S$.
+7. (C) Show that the line with two origins has no smooth partition of unity subordinate to the cover by the two copies of $\mathbb{R}$. Hint: Exercise 6 of Section 1.
 
 ### Notes and history
 

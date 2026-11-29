@@ -10,6 +10,8 @@ explains:
   E3: [StructureGroupoid, HasGroupoid, StructureGroupoid.maximalAtlas, StructureGroupoid.LocalInvariantProp, ChartedSpace.LiftPropWithinAt, StructureGroupoid.LocalInvariantProp.liftPropWithinAt_indep_chart, Structomorph]
   E2: [Pregroupoid, Pregroupoid.groupoid, mem_groupoid_of_pregroupoid, continuousGroupoid, idGroupoid, ClosedUnderRestriction, closedUnderRestriction_iff_id_le, HasGroupoid.compatible, hasGroupoid_of_pregroupoid, hasGroupoid_of_le, StructureGroupoid.subset_maximalAtlas, StructureGroupoid.compatible_of_mem_maximalAtlas, mem_maximalAtlas_iff, TopologicalSpace.Opens.instChartedSpace, TopologicalSpace.Opens.instHasGroupoid, ChartedSpace.LiftPropAt, ChartedSpace.LiftProp, ChartedSpace.liftPropAt_iff, StructureGroupoid.LocalInvariantProp.liftPropWithinAt_indep_chart_source, StructureGroupoid.LocalInvariantProp.liftProp_of_locally_liftPropOn, StructureGroupoid.HasGroupoid.comp, conformalGroupoid, conformalPregroupoid]
   E1: auto
+lower:
+  Pregroupoid.groupoid: "the construction that turns a Pregroupoid into a StructureGroupoid, the source of the examples of StructureGroupoid such as contDiffGroupoid"
 families: []
 requires: [V13.C01, V13.C04]
 reads_with: []

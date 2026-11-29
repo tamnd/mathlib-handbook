@@ -9,8 +9,11 @@ modules:
   - Mathlib.Topology.FiberBundle.IsHomeomorphicTrivialBundle
 explains:
   E3: [Bundle.TotalSpace, Bundle.Trivialization, FiberBundle, FiberBundleCore]
-  E2: [Bundle.TotalSpace.proj, Bundle.TotalSpace.mk', Bundle.Trivial, Bundle.Pullback, Bundle.pullbackTotalSpaceEmbedding, Bundle.Pretrivialization, Bundle.Trivialization.source_eq, Bundle.Trivialization.target_eq, Bundle.Trivialization.proj_toFun, Bundle.Trivialization.mk_proj_snd, Bundle.Trivialization.coordChange, Bundle.Trivialization.coordChangeHomeomorph, FiberBundle.trivializationAt, MemTrivializationAtlas, FiberBundle.mem_trivializationAt_proj_source, FiberBundle.totalSpaceMk_isInducing, FiberBundle.continuous_proj, FiberBundle.isOpenMap_proj, FiberBundle.isQuotientMap_proj, FiberBundle.surjective_proj, FiberBundle.t2Space, FiberBundleCore.Fiber, FiberBundleCore.localTriv, FiberBundleCore.localTriv_apply, FiberBundleCore.trivChange, FiberBundleCore.fiberBundle, FiberPrebundle, FiberPrebundle.toFiberBundle, Bundle.Trivial.fiberBundle, Bundle.Trivial.homeomorphProd, Bundle.Trivialization.prod, FiberBundle.prod, Bundle.Trivialization.pullback, FiberBundle.pullback, IsHomeomorphicTrivialFiberBundle]
+  E2: [Bundle.TotalSpace.proj, Bundle.TotalSpace.mk', Bundle.Trivial, Bundle.Pullback, Bundle.pullbackTotalSpaceEmbedding, Bundle.Pretrivialization, Bundle.Trivialization.source_eq, Bundle.Trivialization.target_eq, Bundle.Trivialization.proj_toFun, Bundle.Trivialization.mk_proj_snd, Bundle.Trivialization.coordChange, Bundle.Trivialization.coordChangeHomeomorph, FiberBundle.trivializationAt, MemTrivializationAtlas, FiberBundle.mem_trivializationAt_proj_source, FiberBundle.totalSpaceMk_isInducing, FiberBundle.continuous_proj, FiberBundle.isOpenMap_proj, FiberBundle.isQuotientMap_proj, FiberBundle.surjective_proj, FiberBundle.t2Space, FiberBundleCore.Fiber, FiberBundleCore.localTriv, FiberBundleCore.localTriv_apply, FiberBundleCore.trivChange, FiberBundleCore.fiberBundle, FiberPrebundle, FiberPrebundle.toFiberBundle, Bundle.Trivial.fiberBundle, Bundle.Trivial.homeomorphProd, Bundle.Trivialization.prod, FiberBundle.prod, Bundle.Trivialization.pullback, FiberBundle.pullback, IsHomeomorphicTrivialFiberBundle, Bundle.TotalSpace.mk]
   E1: auto
+lower:
+  Bundle.TotalSpace.proj: "the first field of the structure Bundle.TotalSpace, the projection of the total space onto the base"
+  Bundle.TotalSpace.mk: "the constructor of the structure Bundle.TotalSpace, the pair of a base point and a vector of its fiber"
 families: []
 requires: [V23.C02, V23.C03, V23.C04, V13.C01]
 reads_with: []
@@ -33,7 +36,7 @@ This section defines total spaces, trivializations and fiber bundles. It proves 
 
 Let $B$ and $F$ be topological spaces and $E : B \to \mathrm{Type}$ a family of types.
 
-**Definition (Total space).** The total space of $E$ is the set $\mathrm{Tot}(E)$ of pairs $(b, v)$ with $b \in B$ and $v \in E_b$. Its projection is $\pi(b, v) = b$. The trivial family over $B$ with fiber $F$ has $E_b = F$ for all $b$. The pullback of $E$ along $f : B' \to B$ is the family $(f^*E)_{b'} = E_{f(b')}$.
+**Definition (Total space).** The total space of $E$ is the set $\mathrm{Tot}(E)$ of pairs $(b, v)$ with $b \in B$ and $v \in E_b$. Its projection is $\pi(b, v) = b$. The point $(b, v)$ is built from a base point $b$ and a vector $v \in E_b$, and the map $v \mapsto (b, v)$ is the inclusion of the fiber $E_b$ into $\mathrm{Tot}(E)$. The trivial family over $B$ with fiber $F$ has $E_b = F$ for all $b$. The pullback of $E$ along $f : B' \to B$ is the family $(f^*E)_{b'} = E_{f(b')}$.
 
 **Definition (Trivialization).** Let $Z$ be a topological space and $\pi : Z \to B$. A trivialization of $\pi$ with fiber $F$ consists of an open set $U \subseteq B$, the base set, and a homeomorphism
 $$e : \pi^{-1}(U) \to U \times F$$
@@ -56,7 +59,7 @@ $$e'(e^{-1}(b, y)) = (b, g_{e e'}(b)(y)).$$
 ::: mathlib
 `Bundle.TotalSpace` · `Mathlib.Data.Bundle`
 
-`Bundle.TotalSpace F E` is a structure with two fields, `proj : B` and `snd : E proj`, a sigma type. The argument `F` plays no role in the set. It is there so that instances of topology on the total space can depend on the model fiber. `Bundle.Trivialization F proj` extends `OpenPartialHomeomorph Z (B × F)` of Chapter 1 with `baseSet`, `source_eq`, `target_eq` and `proj_toFun`. The class `FiberBundle F E` holds data: the atlas `trivializationAtlas'` and the choice `trivializationAt'`. The trivialization at $b$ is `FiberBundle.trivializationAt F E b`.
+`Bundle.TotalSpace F E` is a structure with two fields, `proj : B` and `snd : E proj`, a sigma type. Its constructor `Bundle.TotalSpace.mk b v` builds the point $(b, v)$, and `Bundle.TotalSpace.proj` is the projection $\pi$. The argument `F` plays no role in the set. It is there so that instances of topology on the total space can depend on the model fiber. `Bundle.Trivialization F proj` extends `OpenPartialHomeomorph Z (B × F)` of Chapter 1 with `baseSet`, `source_eq`, `target_eq` and `proj_toFun`. The class `FiberBundle F E` holds data: the atlas `trivializationAtlas'` and the choice `trivializationAt'`. The trivialization at $b$ is `FiberBundle.trivializationAt F E b`.
 
 <?decl Bundle.TotalSpace?>
 <?decl Bundle.Trivialization?>

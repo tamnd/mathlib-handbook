@@ -3,10 +3,15 @@ title: Disjoint unions and discrete manifolds
 kind: theory
 modules:
   - Mathlib.Geometry.Manifold.IsManifold.Basic
+  - Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 explains:
   E3: [IsManifold.disjointUnion, IsManifold.of_discreteTopology]
-  E2: [ChartedSpace.sum, ChartedSpace.sumOfNonempty, ChartedSpace.mem_atlas_sum, ChartedSpace.sum_chartAt_inl, ChartedSpace.sum_chartAt_inr, ChartedSpace.ofDiscreteTopology, ContDiffGroupoid.mem_of_source_eq_empty, ModelWithCorners.interior_disjointUnion, ModelWithCorners.boundary_disjointUnion]
+  E2: [ChartedSpace.sum, ChartedSpace.sumOfNonempty, ChartedSpace.mem_atlas_sum, ChartedSpace.sum_chartAt_inl, ChartedSpace.sum_chartAt_inr, ChartedSpace.ofDiscreteTopology, ContDiffGroupoid.mem_of_source_eq_empty, ModelWithCorners.interior_disjointUnion, ModelWithCorners.boundary_disjointUnion, ModelWithCorners.boundaryless_disjointUnion]
   E1: auto
+lower:
+  ModelWithCorners.interior_disjointUnion: "the computation of ModelWithCorners.interior for the disjoint union of IsManifold.disjointUnion, from the preferred charts of ChartedSpace.sum"
+  ModelWithCorners.boundary_disjointUnion: "the complement form of ModelWithCorners.interior_disjointUnion"
+  ModelWithCorners.boundaryless_disjointUnion: "the instance of BoundarylessManifold for a disjoint union, a direct corollary of ModelWithCorners.boundary_disjointUnion"
 families: []
 requires: [V23.C01, V16.C01, V17.C04]
 reads_with: []
@@ -112,13 +117,18 @@ The lemma is `ContDiffGroupoid.mem_of_source_eq_empty f h : f ∈ contDiffGroupo
 
 *Proof.* Let $x \in M$. The preferred chart of $M \sqcup M'$ at $\iota(x)$ is $\varphi_x^\iota$. It has the target $\varphi_x.\mathrm{target}$, and its value at $\iota(x)$ is $\varphi_x(x)$. So the extended chart $I \circ \varphi_x^\iota$ has the same target and the same value at $\iota(x)$ as $I \circ \varphi_x$ at $x$. By the definition of Section 3, $\iota(x)$ is an interior point of $M \sqcup M'$ if and only if $x$ is an interior point of $M$. The same holds for the points of $M'$. Every point of $M \sqcup M'$ is $\iota(x)$ or $\iota'(y)$, which gives the interior. The boundary is the complement of the interior, and $\iota(M)$ and $\iota'(M')$ are disjoint, which gives the boundary. $\square$
 
+**Corollary.** If $M$ and $M'$ are boundaryless for $I$, then $M \sqcup M'$ is boundaryless for $I$.
+
+*Proof.* The boundaries $\partial M$ and $\partial M'$ are empty. By the theorem, $\partial(M \sqcup M') = \iota(\partial M) \cup \iota'(\partial M')$ is empty. A charted space with empty boundary is boundaryless, because each point is interior or boundary. $\square$
+
 ::: mathlib
 `ModelWithCorners.interior_disjointUnion` · `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary`
 
-The two formulas are `ModelWithCorners.interior_disjointUnion` and `ModelWithCorners.boundary_disjointUnion`, with the images written `Sum.inl '' I.interior M ∪ Sum.inr '' I.interior M'`.
+The two formulas are `ModelWithCorners.interior_disjointUnion` and `ModelWithCorners.boundary_disjointUnion`, with the images written `Sum.inl '' I.interior M ∪ Sum.inr '' I.interior M'`. The corollary is the instance `ModelWithCorners.boundaryless_disjointUnion`.
 
 <?decl ModelWithCorners.interior_disjointUnion?>
 <?decl ModelWithCorners.boundary_disjointUnion?>
+<?decl ModelWithCorners.boundaryless_disjointUnion?>
 :::
 
 ### Examples

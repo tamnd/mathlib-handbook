@@ -6,10 +6,13 @@ modules:
   - Mathlib.Geometry.Manifold.VectorBundle.Hom
   - Mathlib.Geometry.Manifold.VectorBundle.Pullback
   - Mathlib.Geometry.Manifold.VectorBundle.ContinuousAlternatingMap
+  - Mathlib.Topology.VectorBundle.Basic
 explains:
   E3: [Bundle.Trivial.contMDiffVectorBundle, Bundle.Prod.contMDiffVectorBundle, ContMDiffVectorBundle.continuousLinearMap, ContMDiffVectorBundle.pullback]
-  E2: [contMDiffOn_continuousLinearMapCoordChange, Bundle.ContinuousLinearMap.vectorPrebundle.isContMDiff, VectorPrebundle.contMDiffVectorBundle, ContMDiffAt.clm_bundle_apply, ContMDiff.clm_bundle_apply, ContMDiffVectorBundle.of_le]
+  E2: [contMDiffOn_continuousLinearMapCoordChange, Bundle.ContinuousLinearMap.vectorPrebundle.isContMDiff, VectorPrebundle.contMDiffVectorBundle, ContMDiffAt.clm_bundle_apply, ContMDiff.clm_bundle_apply, ContMDiffVectorBundle.of_le, ContinuousLinearMap.inCoordinates]
   E1: auto
+lower:
+  ContinuousLinearMap.inCoordinates: "a technical device of the Hom bundle: a map between two fibers read in the trivializations at two base points, used in contMDiffAt_hom_bundle"
 families: []
 requires: [V23.C02, V23.C03, V16.C02, V17.C04]
 reads_with: []
@@ -40,6 +43,16 @@ The four bundles are those of Section 2. Their atlases are as follows.
 4. For a map $f : B' \to B$, the pullback $f^*E$ has the fibers $(f^*E)_{b'} = E_{f(b')}$ and the model fiber $F$. Its atlas consists of the pullbacks $f^*e$, with base set $f^{-1}(U)$ and $(f^*e)_{b'} = e_{f(b')}$.
 
 These bundles are smooth vector bundles in the sense of Section 3 when the theorems below apply. With the instances of Mathlib, the smooth structure needs no new definition: the classes of Section 3 apply to them at once.
+
+**Definition (A fiberwise map in coordinates).** Let $x_0, x \in B$ and $y_0, y \in B'$. Let $e_1$ be the trivialization of $E_1$ at $x_0$ and $e_2$ the trivialization of $E_2$ at $y_0$. For a continuous linear map $\phi : E_{1,x} \to E_{2,y}$, its form in coordinates is $e_{2,y} \circ \phi \circ e_{1,x}^\ast : F_1 \to F_2$, with the fiber maps of Section 2. If $x$ is in the base set of $e_1$ and $y$ in the base set of $e_2$, it is the conjugate $e_{2,y} \circ \phi \circ e_{1,x}^{-1}$. This is how the Hom bundle trivialization above acts on $\phi$.
+
+::: mathlib
+`ContinuousLinearMap.inCoordinates` · `Mathlib.Topology.VectorBundle.Basic`
+
+Mathlib defines `ContinuousLinearMap.inCoordinates F E F' E' x₀ x y₀ y ϕ` with `Bundle.Trivialization.continuousLinearMapAt` and `Bundle.Trivialization.symmL`, so it has a value for all points. `ContinuousLinearMap.inCoordinates_eq` gives the conjugate form on the base sets.
+
+<?decl ContinuousLinearMap.inCoordinates?>
+:::
 
 ### Theorems and proofs
 
@@ -126,7 +139,7 @@ The instance `VectorBundleCore.instContMDiffVectorBundle` of Section 3 is the fi
 ::: mathlib
 `ContMDiffAt.clm_bundle_apply` · `Mathlib.Geometry.Manifold.VectorBundle.Hom`
 
-The Hom bundle is useful with the lemmas on sections. `ContMDiffAt.clm_bundle_apply` says that if $\phi$ is a $C^n$ section of $\mathrm{Hom}(E_1, E_2)$ and $v$ a $C^n$ section of $E_1$, then $b \mapsto \phi(b)(v(b))$ is a $C^n$ section of $E_2$. `ContMDiff.clm_bundle_apply` is the global form, and `contMDiffAt_hom_bundle` is the criterion of Section 3 for maps into the total space of the Hom bundle.
+The Hom bundle is useful with the lemmas on sections. `ContMDiffAt.clm_bundle_apply` says that if $\phi$ is a $C^n$ section of $\mathrm{Hom}(E_1, E_2)$ and $v$ a $C^n$ section of $E_1$, then $b \mapsto \phi(b)(v(b))$ is a $C^n$ section of $E_2$. `ContMDiff.clm_bundle_apply` is the global form, and `contMDiffAt_hom_bundle` is the criterion of Section 3 for maps into the total space of the Hom bundle. For a map $f$ into this total space and a point $x_0$, it reads each value $f(x)$ with `ContinuousLinearMap.inCoordinates`, in the trivializations at the base point of $f(x_0)$.
 
 <?decl ContMDiffAt.clm_bundle_apply?>
 <?decl ContMDiff.clm_bundle_apply?>

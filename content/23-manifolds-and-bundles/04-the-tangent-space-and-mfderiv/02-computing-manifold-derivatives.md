@@ -8,8 +8,13 @@ modules:
   - Mathlib.Geometry.Manifold.MFDeriv.Atlas
 explains:
   E3: [mfderiv_eq_fderiv, hasMFDerivAt_iff_hasFDerivAt, mfderiv_extChartAt_self]
-  E2: [writtenInExtChartAt_model_space, mdifferentiableAt_iff_differentiableAt, HasFDerivAt.hasMFDerivAt, DifferentiableAt.mdifferentiableAt, mfderivWithin_eq_fderivWithin, uniqueMDiffOn_iff_uniqueDiffOn, mvfderiv, mvfderiv_eq_fderiv, mvfderiv_add, mvfderiv_mul, MDifferentiableAt.mvfderiv, Differentiable.comp_mdifferentiableAt, MDifferentiableAt.smul, mfderiv_id, mfderiv_const, mfderiv_fst, mfderiv_snd, mfderiv_prodMk, MDifferentiableAt.prodMk, mfderiv_prodMap, mfderiv_prod_eq_add, mfderiv_add, mfderiv_neg, mfderiv_sub, const_smul_mfderiv, MDifferentiableAt.add, HasMFDerivAt.mul, MDifferentiableAt.mul, ContinuousLinearMap.mfderiv_eq, mdifferentiableOn_extChartAt, hasMFDerivAt_extChartAt, isInvertible_mfderiv_extChartAt, mdifferentiable_chart, mdifferentiableOn_atlas, ModelWithCorners.hasMFDerivAt, OpenPartialHomeomorph.MDifferentiable.symm_comp_deriv, OpenPartialHomeomorph.MDifferentiable.mfderiv, mfderivWithin_extChartAt_symm_comp_mfderiv_extChartAt]
+  E2: [writtenInExtChartAt_model_space, mdifferentiableAt_iff_differentiableAt, HasFDerivAt.hasMFDerivAt, DifferentiableAt.mdifferentiableAt, mfderivWithin_eq_fderivWithin, uniqueMDiffOn_iff_uniqueDiffOn, mvfderiv, mvfderiv_eq_fderiv, mvfderiv_add, mvfderiv_mul, MDifferentiableAt.mvfderiv, mvfderivWithin, MDifferentiableWithinAt.mvfderivWithin, Differentiable.comp_mdifferentiableAt, MDifferentiableAt.smul, mfderiv_id, mfderiv_const, mfderiv_fst, mfderiv_snd, mfderiv_prodMk, MDifferentiableAt.prodMk, mfderiv_prodMap, mfderiv_prod_eq_add, mfderiv_add, mfderiv_neg, mfderiv_sub, const_smul_mfderiv, MDifferentiableAt.add, HasMFDerivAt.mul, MDifferentiableAt.mul, ContinuousLinearMap.mfderiv_eq, mdifferentiableOn_extChartAt, hasMFDerivAt_extChartAt, isInvertible_mfderiv_extChartAt, mdifferentiable_chart, mdifferentiableOn_atlas, ModelWithCorners.hasMFDerivAt, OpenPartialHomeomorph.MDifferentiable.symm_comp_deriv, OpenPartialHomeomorph.MDifferentiable.mfderiv, mfderivWithin_extChartAt_symm_comp_mfderiv_extChartAt]
   E1: auto
+lower:
+  mvfderiv: "the form of mfderiv for a map into a normed space, with values in the space itself through NormedSpace.fromTangentSpace"
+  mvfderivWithin: "the form of mfderivWithin for a map into a normed space, the variant of mvfderiv within a set"
+  MDifferentiableAt.mvfderiv: "the form of mfderiv in the preferred chart for a map into a normed space, a variant of MDifferentiableAt.mfderiv"
+  MDifferentiableWithinAt.mvfderivWithin: "the variant of MDifferentiableAt.mvfderiv within a set, the form of MDifferentiableWithinAt.mfderivWithin for mvfderivWithin"
 families: []
 requires: [V23.C02, V23.C03, V17.C01, V17.C02]
 reads_with: []
@@ -35,6 +40,8 @@ A normed space $F$ is a manifold with the trivial model $\mathcal{I}(\Bbbk, F)$,
 **Definition (Differential of a vector valued map).** Let $f : M \to F$ be a map into a normed space. Its differential at $x$ is $Df(x)$ seen as a linear map $T_xM \to F$, with values in $F$ itself instead of the tangent space $T_{f(x)}F$.
 
 The two spaces are equal by definition, so the differential and $Df(x)$ are the same map. The difference is in the types. In Mathlib the differential is `mvfderiv I f x`, with notation `d% f x`. It is the derivative of $f$ composed with `NormedSpace.fromTangentSpace`, the identification of $T_{f(x)}F$ with $F$. For $F = \Bbbk$ it is the exterior derivative of the function $f$.
+
+**Definition (Differential within a set).** Let $f : M \to F$ and $s \subseteq M$. The differential of $f$ within $s$ at $x$ is the derivative within $s$ of Section 1, seen as a linear map $T_xM \to F$. It serves for maps that are only defined or only differentiable on a part of $M$, such as a closed half space. In Mathlib it is `mvfderivWithin I f s x`, with notation `d[s] f x`, and `mvfderivWithin_univ` says that it is `mvfderiv` for $s = M$.
 
 **Definition (Product charts).** The preferred chart of $M \times M'$ at $(x, y)$ is the product of the preferred charts, with model $I \times I'$. Its extended chart is $\varphi_x \times \varphi'_y$, and the range of $I \times I'$ is $R \times R'$. This is Chapter 2.
 
@@ -77,6 +84,10 @@ For $y = x$, the map $\tau$ is $\varphi_x \circ \varphi_x^{-1}$, which is the id
 For invertibility, let $\sigma = \varphi_y \circ \varphi_x^{-1}$, the inverse change of charts, and $S = D\sigma(\tau(b))$ within $R$. Both $\tau$ and $\sigma$ map $R$ into $R$. Near $b$ within $R$, $\sigma \circ \tau$ is the identity, and near $\tau(b)$ within $R$, $\tau \circ \sigma$ is the identity. The chain rule within sets and the uniqueness of derivatives within $R$ give $S \circ T = \mathrm{id}_E$ and $T \circ S = \mathrm{id}_E$. So $T$ is invertible. $\square$
 
 The derivative at $y$ of the chart at $x$ is the derivative of a change of charts. Chapter 5 calls these maps the coordinate changes of the tangent bundle.
+
+**Proposition (The differential in the preferred chart).** Let $f : M \to F$ be differentiable within $s$ at $x$, and let $a = \varphi_x(x)$. Then the differential of $f$ within $s$ at $x$ is the Fréchet derivative of $f \circ \varphi_x^{-1}$ at $a$ within the set of the points $b \in R$ with $\varphi_x^{-1}(b) \in s$. For $s = M$ this set is $R$.
+
+*Proof.* The only chart of $F$ is the identity, so the written map $f_x$ is $f \circ \varphi_x^{-1}$. Since $f$ is differentiable within $s$ at $x$, the definition of Section 1 gives the derivative within $s$ as the derivative of $f_x$ within the given set at $a$. The identification of $T_{f(x)}F$ with $F$ is the identity map. For $s = M$ every point of $R$ is in the set. $\square$
 
 ### Examples
 
@@ -129,6 +140,12 @@ The theorem on charts is `mdifferentiableOn_extChartAt`, `mfderiv_extChartAt_sel
 :::
 
 The tangent space and the inclusion of the sphere are in the files of Chapter 2: `range_mvfderiv_subtypeVal` is the first example, and `injective_mvfderiv_subtypeVal_sphere` its injectivity part.
+
+The forms within a set and in charts are these:
+
+- `mvfderivWithin`: the differential `d[s] f x` of a map `f : M → F` within the set `s`, the composite of `mfderivWithin` with `NormedSpace.fromTangentSpace`.
+- `MDifferentiableAt.mvfderiv`: if `f : M → E'` is differentiable at `x`, then `d% f x` is the `fderivWithin` of `writtenInExtChartAt I 𝓘(𝕜, E') x f` within `Set.range I` at `extChartAt I x x`.
+- `MDifferentiableWithinAt.mvfderivWithin`: the same formula for `d[s] f x`, with the set `(extChartAt I x).symm ⁻¹' s ∩ Set.range I`.
 
 Common errors of a learner:
 

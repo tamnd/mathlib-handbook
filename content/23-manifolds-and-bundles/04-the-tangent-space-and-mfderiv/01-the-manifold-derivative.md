@@ -9,6 +9,8 @@ explains:
   E3: [mfderiv, MDifferentiableAt, HasMFDerivAt, tangentMap]
   E2: [MDifferentiableWithinAt, HasMFDerivWithinAt, mfderivWithin, MDifferentiable, UniqueMDiffWithinAt, UniqueMDiffOn, tangentMapWithin, mdifferentiableAt_iff, MDifferentiableAt.continuousAt, mfderiv_zero_of_not_mdifferentiableAt, MDifferentiableAt.hasMFDerivAt, HasMFDerivAt.mfderiv, UniqueMDiffWithinAt.eq, uniqueMDiffWithinAt_univ, uniqueMDiffOn_univ, IsOpen.uniqueMDiffOn, mfderivWithin_eq_mfderiv, HasMFDerivAt.comp, HasMFDerivWithinAt.comp, mfderiv_comp, MDifferentiableAt.comp, tangentMap_comp, writtenInExtChartAt_comp, ContMDiffAt.mdifferentiableAt, ContMDiff.mdifferentiable, mdifferentiableWithinAt_iff_of_mem_source, OpenPartialHomeomorph.MDifferentiable, UniqueMDiffOn.uniqueMDiffOn_preimage, UniqueMDiffOn.uniqueDiffOn_target_inter]
   E1: auto
+lower:
+  mfderivWithin: "the form of mfderiv relative to a set, equal to mfderiv at points where the set has unique differentials and the map is differentiable, by mfderivWithin_eq_mfderiv"
 families: []
 requires: [V23.C02, V23.C03, V17.C01, V17.C02]
 reads_with: []
