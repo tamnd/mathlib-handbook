@@ -10,8 +10,14 @@ modules:
   - Mathlib.Data.Nat.DvdSequence
   - Mathlib.Data.Nat.Hyperoperation
 explains:
-  E2: [Nat.count_succ, Nat.nth_count, Nat.count_nth_of_infinite, Nat.filter_Ico_card_eq_of_periodic, Nat.fib_add_two, Nat.fib_add, Nat.fib_gcd]
+  E2: [Nat.count_succ, Nat.nth_count, Nat.count_nth_of_infinite, Nat.filter_Ico_card_eq_of_periodic, Nat.fib_add_two, Nat.fib_add, Nat.nth, Nat.nth_eq_orderIsoOfNat, Nat.nth_eq_orderEmbOfFin, Nat.gc_count_nth]
   E1: auto
+lower:
+  Nat.fib_add_two: "the recursion of Nat.fib, recovered from its definition by iteration of a map on pairs"
+  Nat.nth: "the enumeration of a set of natural numbers, the inverse of Nat.count in the sense of Nat.gc_count_nth"
+  Nat.nth_eq_orderIsoOfNat: "the unfolding of the definition Nat.nth for an infinite set"
+  Nat.nth_eq_orderEmbOfFin: "the unfolding of the definition Nat.nth for a finite set and an index below its size"
+  Nat.gc_count_nth: "Nat.count_le_iff_le_nth packed as a Galois connection"
 families: []
 requires: [V01.C05]
 reads_with: []
@@ -44,6 +50,16 @@ From the recursion come the order properties. The function is monotone (`Nat.cou
 
 #### Enumeration with `Nat.nth`
 
+**Definition (Enumeration).** Let $p$ be a predicate on $\mathbb{N}$ and $S = \{k \mid p(k)\}$. If $S$ is infinite, $\mathrm{nth}_p$ is the unique order isomorphism from $\mathbb{N}$ onto $S$. If $S$ is finite with $c$ elements, $\mathrm{nth}_p(n)$ is the element of index $n$ of $S$ in increasing order for $n < c$, and $0$ for $n \geq c$.
+
+**Proposition.** For an infinite set $S \subseteq \mathbb{N}$ there is exactly one order isomorphism $e : \mathbb{N} \to S$.
+
+*Proof.* Let $e(0)$ be the least element of $S$ and $e(n + 1)$ the least element of $S$ above $e(n)$. It exists because $S$ is infinite, and $e$ is strictly increasing. Each $s \in S$ is a value: let $n$ be the number of elements of $S$ below $s$, then induction on $n$ gives $e(n) = s$. Two order isomorphisms $e, e'$ agree, because $e(n)$ and $e'(n)$ are both the least element of $S$ above $e(0), \dots, e(n - 1)$, by induction on $n$. $\square$
+
+- `Nat.nth`: the enumeration $\mathrm{nth}_p$.
+- `Nat.nth_eq_orderIsoOfNat`: for an infinite $S$, $\mathrm{nth}_p$ is the order isomorphism `Nat.Subtype.orderIsoOfNat` followed by the inclusion.
+- `Nat.nth_eq_orderEmbOfFin`: for a finite $S$ and $n < c$, $\mathrm{nth}_p(n)$ is the value at $n$ of the order embedding `Finset.orderEmbOfFin` of $\operatorname{Fin}(c)$ onto $S$.
+
 The function `Nat.nth p n` is the $n$-th element of the set $\{k \mid p(k)\}$ in increasing order, counted from $0$. It does not need decidability, so it is noncomputable. Its definition has two cases. If the set is infinite, `Nat.nth p` is the order isomorphism `Nat.Subtype.orderIsoOfNat` from $\mathbb{N}$ onto the set, followed by the inclusion (`Nat.nth_eq_orderIsoOfNat`). If the set is finite, with $c$ elements, `Nat.nth p n` is the $n$-th element of the sorted list for $n < c$, and the junk value $0$ for $n \geq c$ (`Nat.nth_of_card_le`).
 
 So most lemmas come in two forms: one for an infinite set, with the hypothesis `(Set.ofPred p).Infinite`, and one with a bound $n < c$ on the index. For an infinite set:
@@ -65,7 +81,13 @@ The count of the numbers with $p$ below $\mathrm{nth}_p(n)$ is $n$, because thes
 
 **Proof sketch of `Nat.nth_count`.** Let $p(n)$ and $k = \mathrm{count}_p(n)$. The elements of $p$ below $n$ are exactly $k$ in number, so they are $\mathrm{nth}_p(0), \dots, \mathrm{nth}_p(k - 1)$. The element $n$ is the least element of $p$ above all of them, and by `Nat.isLeast_nth` this least element is $\mathrm{nth}_p(k)$. $\square$
 
-For an infinite set the two functions form a Galois connection: $\mathrm{count}_p(a) \leq b \iff a \leq \mathrm{nth}_p(b)$. The library states it as `Nat.count_le_iff_le_nth`, as `Nat.gc_count_nth` and as the Galois insertion `Nat.giCountNth`. Then `Nat.surjective_count_of_infinite_setOfPred` says that the count takes each value.
+**Proposition.** If the set of $p$ is infinite, then $\mathrm{count}_p(a) \leq b \iff a \leq \mathrm{nth}_p(b)$ for all $a, b \in \mathbb{N}$.
+
+*Proof.* The elements of $p$ below $a$ are the values $\mathrm{nth}_p(0) < \dots < \mathrm{nth}_p(c - 1)$ with $c = \mathrm{count}_p(a)$, because $\mathrm{nth}_p$ is strictly increasing with range $\{k \mid p(k)\}$. So $\mathrm{nth}_p(b) < a$ if and only if $b < c$. The negation of both sides gives the claim. $\square$
+
+- `Nat.gc_count_nth`: the proposition as a Galois connection between $\mathrm{count}_p$ and $\mathrm{nth}_p$.
+
+So for an infinite set the two functions form a Galois connection. The library states it as `Nat.count_le_iff_le_nth`, as `Nat.gc_count_nth` and as the Galois insertion `Nat.giCountNth`. Then `Nat.surjective_count_of_infinite_setOfPred` says that the count takes each value.
 
 #### Periodic predicates
 
@@ -79,7 +101,15 @@ The examples in the module are `Nat.periodic_gcd`, `Nat.periodic_coprime` and `N
 
 #### The Fibonacci numbers
 
-The module `Mathlib.Data.Nat.Fib.Basic` defines `Nat.fib` with $F_0 = 0$, $F_1 = 1$ and the recursion `Nat.fib_add_two`: $F_{n + 2} = F_n + F_{n + 1}$. The values are `Nat.fib_zero`, `Nat.fib_one` and `Nat.fib_two`. The sequence is monotone (`Nat.fib_mono`), strictly increasing from index $2$ (`Nat.fib_add_two_strictMono`), and positive at positive indices (`Nat.fib_pos`).
+The module `Mathlib.Data.Nat.Fib.Basic` defines `Nat.fib` with $F_0 = 0$, $F_1 = 1$ and the recursion `Nat.fib_add_two`: $F_{n + 2} = F_n + F_{n + 1}$. The values are `Nat.fib_zero`, `Nat.fib_one` and `Nat.fib_two`. Section 9 of this chapter treats the Fibonacci numbers in full.
+
+**Proposition.** $F_{n + 2} = F_n + F_{n + 1}$ for each $n$.
+
+*Proof.* Mathlib defines $F_n$ as the first coordinate of $T^n(0, 1)$, with $T(a, b) = (b, a + b)$. The first coordinate of $T(x)$ is the second coordinate of $x$, and the second coordinate of $T(x)$ is the sum of the coordinates of $x$. So $F_{n + 2}$ is the second coordinate of $T^{n + 1}(0, 1)$, that is, the sum of the coordinates of $T^n(0, 1)$. These coordinates are $F_n$ and the first coordinate of $T^{n + 1}(0, 1)$, which is $F_{n + 1}$. $\square$
+
+- `Nat.fib_add_two`: the proposition, proved with `Function.iterate_succ_apply'`.
+
+The sequence is monotone (`Nat.fib_mono`), strictly increasing from index $2$ (`Nat.fib_add_two_strictMono`), and positive at positive indices (`Nat.fib_pos`).
 
 **Theorem (`Nat.fib_add`).** $F_{m + n + 1} = F_m F_n + F_{m + 1} F_{n + 1}$.
 
@@ -87,7 +117,7 @@ The module `Mathlib.Data.Nat.Fib.Basic` defines `Nat.fib` with $F_0 = 0$, $F_1 =
 
 With $m = n$ and $m = n + 1$, the theorem gives the doubling formulas `Nat.fib_two_mul` and `Nat.fib_two_mul_add_one`: $F_{2n} = F_n (2 F_{n + 1} - F_n)$ and $F_{2n + 1} = F_{n + 1}^2 + F_n^2$. They compute $F_n$ with $O(\log n)$ steps. The function `Nat.fastFib` uses them on the binary digits of $n$, and `Nat.fastFib_eq` proves that it agrees with `Nat.fib`. Other identities are `Nat.fib_succ_eq_succ_sum`, the formula $F_{n + 1} = 1 + \sum_{k < n} F_k$, and `Nat.fib_succ_eq_sum_choose`, the sum of binomial coefficients along a diagonal of Pascal's triangle.
 
-**Theorem (`Nat.fib_gcd`).** $F_{\gcd(m, n)} = \gcd(F_m, F_n)$.
+**Theorem (`Nat.fib_gcd`).** $F_{\gcd(m, n)} = \gcd(F_m, F_n)$. Section 9 of this chapter proves it in full.
 
 *Proof sketch.* Consecutive Fibonacci numbers are coprime (`Nat.fib_coprime_fib_succ`), by induction: a common divisor of $F_n$ and $F_{n + 1}$ divides $F_{n + 1} - F_n = F_{n - 1}$. For $n \geq 1$, `Nat.fib_add` gives $F_{n + m} = F_{n - 1} F_m + F_n F_{m + 1}$, so $\gcd(F_m, F_{n + m}) = \gcd(F_m, F_n F_{m + 1}) = \gcd(F_m, F_n)$, since $F_m$ and $F_{m + 1}$ are coprime. This is `Nat.gcd_fib_add_self`. The pair $(m, n)$ now follows the steps of Euclid's algorithm, and the induction ends at $\gcd(F_0, F_d) = F_d$. $\square$
 

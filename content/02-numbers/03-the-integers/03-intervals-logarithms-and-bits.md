@@ -11,8 +11,17 @@ modules:
   - Mathlib.Data.Int.Fib.Basic
   - Mathlib.Data.Int.Fib.Lemmas
 explains:
-  E2: [Int.card_Icc, Int.Ico_filter_dvd_card, Int.zpow_log_le_self, Int.neg_log_inv_eq_clog, Int.exists_mul_self, Int.testBit_bitwise, Int.fib_neg_natCast, Int.fib_add]
+  E2: [Int.card_Icc, Int.Ico_filter_dvd_card, Int.zpow_log_le_self, Int.neg_log_inv_eq_clog, Int.exists_mul_self, Int.testBit_bitwise, Int.fib_neg_natCast, Int.fib_add, Int.clog, Int.log, Int.lt_zpow_succ_log_self, Int.neg_clog_inv_eq_log, Int.self_le_zpow_clog, Int.zpow_pred_clog_lt_self]
   E1: auto
+lower:
+  Int.clog: "the extension of Nat.clog to an ordered field with a floor, the dual of Int.log"
+  Int.log: "the extension of Nat.log to an ordered field with a floor, an API definition of the integer part of a real logarithm"
+  Int.lt_zpow_succ_log_self: "the upper half of the defining bounds of Int.log, the twin of Int.zpow_log_le_self"
+  Int.neg_clog_inv_eq_log: "the twin of Int.neg_log_inv_eq_clog, the same identity applied to the inverse"
+  Int.neg_log_inv_eq_clog: "the duality of the API of Int.log and Int.clog under inversion"
+  Int.self_le_zpow_clog: "the upper half of the defining bounds of Int.clog, the dual of Int.zpow_log_le_self"
+  Int.zpow_log_le_self: "the lower half of the defining bounds of Int.log, a form of the Galois coinsertion Int.zpowLogGi"
+  Int.zpow_pred_clog_lt_self: "the lower half of the defining bounds of Int.clog, the dual of Int.lt_zpow_succ_log_self"
 families: []
 requires: [V02.C01, V02.C02]
 reads_with: []
@@ -80,8 +89,12 @@ The versions for `ℕ` are `Nat.Ico_filter_modEq_card` and `Nat.Ioc_filter_modEq
 
 Let $R$ be an ordered field with a floor function (a `FloorSemiring`), for example `ℚ` or `ℝ`, and let $b \geq 2$ be a natural number. The module `Mathlib.Data.Int.Log` defines two functions $R \to \mathbb{Z}$.
 
-1. `Int.log b r` is the greatest $k \in \mathbb{Z}$ with $b^k \leq r$.
-2. `Int.clog b r` is the least $k \in \mathbb{Z}$ with $r \leq b^k$.
+**Definition (Integer logarithms).** For $r > 0$, the floor logarithm $\log_b r$ is the greatest $k \in \mathbb{Z}$ with $b^k \leq r$, and the ceiling logarithm $\operatorname{clog}_b r$ is the least $k \in \mathbb{Z}$ with $r \leq b^k$.
+
+They are the integer parts of the real logarithm: $\log_b r = \lfloor \log r / \log b \rfloor$ and $\operatorname{clog}_b r = \lceil \log r / \log b \rceil$. They need no real analysis, so they make sense in `ℚ` and in each ordered field with a floor.
+
+- `Int.log`: the floor logarithm `Int.log b r`, with the value $0$ for $r \leq 0$.
+- `Int.clog`: the ceiling logarithm `Int.clog b r`, with the value $0$ for $r \leq 0$.
 
 The definition reduces to `ℕ`. If $r \geq 1$, `Int.log b r` is `Nat.log b ⌊r⌋₊`. If $r < 1$, it is $-$`Nat.clog b ⌈r⁻¹⌉₊`. The function `Int.clog` has the dual definition. The junk value is $0$: `Int.log_of_right_le_zero` for $r \leq 0$, and `Int.log_of_left_le_one` for $b \leq 1$. The equations `Int.log_of_one_le_right` and `Int.log_of_right_le_one` unfold the definition, and `Int.log_natCast` and `Int.log_ofNat` state that `Int.log` agrees with `Nat.log` on natural numbers.
 
@@ -89,13 +102,19 @@ The definition reduces to `ℕ`. If $r \geq 1$, `Int.log b r` is `Nat.log b ⌊r
 
 *Proof of the first inequality.* Let $r \geq 1$ and $k = \operatorname{Nat.log}_b \lfloor r \rfloor$. Then $b^k \leq \lfloor r \rfloor \leq r$. Let $0 < r < 1$ and $k = \operatorname{Nat.clog}_b \lceil r^{-1} \rceil$. Then $r^{-1} \leq \lceil r^{-1} \rceil \leq b^k$, so $b^{-k} \leq r$. $\square$
 
-The two halves are `Int.zpow_log_le_self` and `Int.lt_zpow_succ_log_self`. For `Int.clog` they are `Int.zpow_pred_clog_lt_self` and `Int.self_le_zpow_clog`. The lemma `Int.zpow_le_iff_le_log` is the form that a proof uses most: for $r > 0$, $b^x \leq r$ if and only if $x \leq \log_b r$. The dual is `Int.le_zpow_iff_clog_le`. These equivalences say that `Int.log` is a right adjoint of $k \mapsto b^k$ and `Int.clog` a left adjoint. The library packs them as a Galois coinsertion `Int.zpowLogGi` and a Galois insertion `Int.clogZPowGi`. Consequences are `Int.log_zpow` and `Int.clog_zpow`, which state $\log_b b^z = z$, and the monotonicity lemmas `Int.log_mono_right` and `Int.clog_mono_right`.
+*Proof of the second inequality.* Let $r \geq 1$ and $k = \operatorname{Nat.log}_b \lfloor r \rfloor$. Then $\lfloor r \rfloor < b^{k + 1}$, and both sides are integers, so $r < \lfloor r \rfloor + 1 \leq b^{k + 1}$. Let $0 < r < 1$ and $c = \operatorname{Nat.clog}_b \lceil r^{-1} \rceil$, so $\log_b r = -c$. Since $r^{-1} > 1$, $\lceil r^{-1} \rceil \geq 2$ and $c \geq 1$. The number $c$ is the least with $\lceil r^{-1} \rceil \leq b^c$, so $b^{c - 1} < \lceil r^{-1} \rceil$. Then $b^{c - 1} \leq \lceil r^{-1} \rceil - 1 < r^{-1}$, which gives $r < b^{1 - c}$. $\square$
+
+**Corollary.** For $b > 1$ and $r > 0$, $b^{\operatorname{clog}_b r - 1} < r \leq b^{\operatorname{clog}_b r}$.
+
+*Proof.* By the next theorem, $\operatorname{clog}_b r = -\log_b(r^{-1})$. Apply the theorem above to $r^{-1}$ and invert: $b^{k} \leq r^{-1} < b^{k + 1}$ with $k = \log_b(r^{-1})$ gives $b^{-k - 1} < r \leq b^{-k}$. $\square$
+
+The two halves are `Int.zpow_log_le_self` and `Int.lt_zpow_succ_log_self`. For `Int.clog` they are `Int.zpow_pred_clog_lt_self` and `Int.self_le_zpow_clog`. The upper bound `Int.self_le_zpow_clog` needs no hypothesis $r > 0$, because $r \leq 0 < 1 = b^0$ for the junk value. The lemma `Int.zpow_le_iff_le_log` is the form that a proof uses most: for $r > 0$, $b^x \leq r$ if and only if $x \leq \log_b r$. The dual is `Int.le_zpow_iff_clog_le`. These equivalences say that `Int.log` is a right adjoint of $k \mapsto b^k$ and `Int.clog` a left adjoint. The library packs them as a Galois coinsertion `Int.zpowLogGi` and a Galois insertion `Int.clogZPowGi`. Consequences are `Int.log_zpow` and `Int.clog_zpow`, which state $\log_b b^z = z$, and the monotonicity lemmas `Int.log_mono_right` and `Int.clog_mono_right`.
 
 **Theorem.** For each $r$, $-\log_b(r^{-1}) = \operatorname{clog}_b(r)$.
 
 *Proof for $r > 0$.* The integer $k$ satisfies $b^k \leq r^{-1}$ if and only if $r \leq b^{-k}$. So the greatest $k$ of the first kind is the negative of the least $-k$ of the second kind. For $r \leq 0$, both sides are $0$. $\square$
 
-This is `Int.neg_log_inv_eq_clog`, with the twin `Int.neg_clog_inv_eq_log` and the forms `Int.log_inv` and `Int.clog_inv`. The value `Int.log 10 r` is the position of the first digit of $r$ that is not zero. For example, the logarithm of $0.09$ in base $10$ is $-2$ and the logarithm of $11$ is $1$.
+This is `Int.neg_log_inv_eq_clog`. Its twin `Int.neg_clog_inv_eq_log` states $-\operatorname{clog}_b(r^{-1}) = \log_b r$, and it is the theorem applied to $r^{-1}$, since $(r^{-1})^{-1} = r$. The forms `Int.log_inv` and `Int.clog_inv` move the sign to the other side. The value `Int.log 10 r` is the position of the first digit of $r$ that is not zero. For example, the logarithm of $0.09$ in base $10$ is $-2$ and the logarithm of $11$ is $1$.
 
 #### The integer square root
 

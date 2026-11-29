@@ -13,8 +13,15 @@ modules:
   - Mathlib.Data.Nat.Prime.Nth
   - Mathlib.Data.Nat.Prime.Pow
 explains:
-  E2: [Nat.primeFactors_mul, Nat.disjoint_primeFactors, Nat.squarefree_iff_factorization_le_one, Nat.sq_mul_squarefree_of_pos, Nat.Prime.dvd_factorial, Nat.chineseRemainderOfList, Nat.maxPrimeFac_mul, Nat.Coprime.prod_right]
+  E2: [Nat.primeFactors_mul, Nat.disjoint_primeFactors, Nat.squarefree_iff_factorization_le_one, Nat.sq_mul_squarefree_of_pos, Nat.Prime.dvd_factorial, Nat.chineseRemainderOfList, Nat.maxPrimeFac_mul, Nat.Coprime.prod_right, Nat.Prime.dvd_lcm, Nat.Prime.dvd_or_dvd_of_dvd_lcm, Nat.Prime.not_dvd_lcm, Nat.infinite_setOfPred_prime, Nat.squarefree_iff_nodup_primeFactorsList]
   E1: auto
+lower:
+  Nat.chineseRemainderOfList: "the form of the Chinese remainder theorem Nat.chineseRemainder for a list of pairwise coprime moduli, by induction on the list"
+  Nat.Prime.dvd_lcm: "the form of Euclid's lemma Nat.Prime.dvd_mul for the lcm in place of the product"
+  Nat.Prime.dvd_or_dvd_of_dvd_lcm: "one direction of Nat.Prime.dvd_lcm"
+  Nat.Prime.not_dvd_lcm: "the contrapositive of Nat.Prime.dvd_or_dvd_of_dvd_lcm"
+  Nat.infinite_setOfPred_prime: "the form of Euclid's theorem Nat.exists_infinite_primes as a Set.Infinite statement"
+  Nat.squarefree_iff_nodup_primeFactorsList: "the form of Nat.squarefree_iff_factorization_le_one for the list of prime factors"
 families: []
 requires: [V02.C01]
 reads_with: []
@@ -57,7 +64,13 @@ The set behaves well under the operations:
 
 **Proof sketch of `Nat.disjoint_primeFactors`.** If $\gcd(a, b) > 1$, then it has a prime factor, which divides $a$ and $b$. Conversely, a common prime factor divides the gcd, so the gcd is not $1$. $\square$
 
-The module also restates the infinitude of the primes as `Nat.infinite_setOfPred_prime` and as the instance `Nat.Primes.infinite` on the subtype `Nat.Primes`, with `Nat.Primes.countable`.
+The module also restates the infinitude of the primes as a statement about a set.
+
+**Corollary.** The set $\{p \in \mathbb{N} \mid p \text{ prime}\}$ is infinite.
+
+*Proof.* A finite set of natural numbers has an upper bound $b$. By the theorem of Euclid in Section 2 of this chapter, some prime $p$ satisfies $p > b$. So the set of primes has no upper bound, and it is not finite. $\square$
+
+This is `Nat.infinite_setOfPred_prime`. The same fact is the instance `Nat.Primes.infinite` on the subtype `Nat.Primes`, with `Nat.Primes.countable`. Use the set form with the API of `Set.Infinite`, for example to choose a prime outside a given finite set.
 
 #### Squarefree numbers
 
@@ -75,6 +88,12 @@ A number $n$ is squarefree if $d^2 \mid n$ implies that $d$ is a unit, which in 
 
 The proof of the factorization form is short. If $v_p(n) \geq 2$ for some $p$, then $p^2 \mid n$. Conversely, if $d^2 \mid n$ with $d > 1$, then a prime factor $p$ of $d$ gives $p^2 \mid n$, so $v_p(n) \geq 2$.
 
+**Proposition.** A number $n \neq 0$ is squarefree if and only if its list of prime factors, with multiplicity, has no repeated entry.
+
+*Proof.* A prime $p$ occurs exactly $v_p(n)$ times in the list (`Nat.primeFactorsList_count_eq`). A list has no repeated entry if and only if each element occurs at most once. So the condition is $v_p(n) \leq 1$ for each $p$, which is the factorization form. $\square$
+
+This is `Nat.squarefree_iff_nodup_primeFactorsList`. It is the form that a computation with the list `Nat.primeFactorsList` uses.
+
 Each positive number is a square times a squarefree number, by `Nat.sq_mul_squarefree_of_pos`: for $n > 0$ there are $a, b > 0$ with $b^2 a = n$ and $a$ squarefree.
 
 *Proof sketch.* Let $a = \prod_{v_p(n) \text{ odd}} p$ and $b = \prod_p p^{\lfloor v_p(n)/2 \rfloor}$. Then $v_p(b^2 a) = 2 \lfloor v_p(n)/2 \rfloor + (v_p(n) \bmod 2) = v_p(n)$, and $a$ is squarefree because its exponents are at most $1$. $\square$
@@ -89,7 +108,17 @@ The module `Mathlib.Data.Nat.MaxPrimeFac` defines `Nat.maxPrimeFac n`, the large
 
 The module `Mathlib.Data.Nat.GCD.BigOperators` extends coprimality to products. The lemma `Nat.Coprime.prod_right` says that $x$ is coprime to $\prod_{i \in t} s_i$ if it is coprime to each $s_i$. The proof is an induction on the finite set, with the step $\gcd(x, a) = \gcd(x, b) = 1 \Rightarrow \gcd(x, a b) = 1$. The forms with an equivalence are `Nat.coprime_prod_right_iff` and `Nat.coprime_prod_left_iff`, and the same statements exist for lists, multisets and products over a `Fintype`, as in `Nat.coprime_list_prod_right_iff` and `Nat.coprime_fintype_prod_left_iff`.
 
-The module `Mathlib.Data.Nat.GCD.Prime` says that a prime divides $\mathrm{lcm}(a, b)$ if and only if it divides $a$ or $b$ (`Nat.Prime.dvd_lcm`). The module `Mathlib.Data.Nat.Prime.Factorial` gives `Nat.Prime.dvd_factorial`: $p \mid n! \iff p \leq n$. One direction is `Nat.dvd_factorial`. For the other, if $p \mid n! = 1 \cdot 2 \cdots n$, then Euclid's lemma gives $p \mid m$ for some $1 \leq m \leq n$, so $p \leq m \leq n$. The same module has `Nat.coprime_factorial_iff`: $m \ne 1$ is coprime to $n!$ if and only if $n$ is less than the least prime factor of $m$.
+The module `Mathlib.Data.Nat.GCD.Prime` gives the form of Euclid's lemma for the lcm.
+
+**Proposition.** Let $p$ be a prime. Then $p \mid \mathrm{lcm}(a, b)$ if and only if $p \mid a$ or $p \mid b$.
+
+*Proof.* If $p \mid a$, then $p \mid \mathrm{lcm}(a, b)$, because $a \mid \mathrm{lcm}(a, b)$, and the same holds for $b$. Conversely, $\gcd(a, b) \cdot \mathrm{lcm}(a, b) = a b$, so $\mathrm{lcm}(a, b) \mid a b$. Then $p \mid a b$, and Euclid's lemma gives $p \mid a$ or $p \mid b$. $\square$
+
+- `Nat.Prime.dvd_lcm`: the equivalence $p \mid \mathrm{lcm}(a, b) \iff p \mid a \vee p \mid b$ for a prime $p$.
+- `Nat.Prime.dvd_or_dvd_of_dvd_lcm`: the direction from left to right of `Nat.Prime.dvd_lcm`.
+- `Nat.Prime.not_dvd_lcm`: the contrapositive, $p \nmid a$ and $p \nmid b$ give $p \nmid \mathrm{lcm}(a, b)$.
+
+The module `Mathlib.Data.Nat.Prime.Factorial` gives `Nat.Prime.dvd_factorial`: $p \mid n! \iff p \leq n$. One direction is `Nat.dvd_factorial`. For the other, if $p \mid n! = 1 \cdot 2 \cdots n$, then Euclid's lemma gives $p \mid m$ for some $1 \leq m \leq n$, so $p \leq m \leq n$. The same module has `Nat.coprime_factorial_iff`: $m \ne 1$ is coprime to $n!$ if and only if $n$ is less than the least prime factor of $m$.
 
 #### Primes in ℤ, powers and the first primes
 

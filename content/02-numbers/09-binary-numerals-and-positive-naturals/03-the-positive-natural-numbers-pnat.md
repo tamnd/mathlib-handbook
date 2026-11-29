@@ -13,8 +13,16 @@ modules:
   - Mathlib.Data.PNat.Prime
   - Mathlib.Data.PNat.Xgcd
 explains:
-  E2: [PNat.coe_inj, PNat.add_coe, PNat.mul_coe, PNat.sub_coe, PNat.recOn, PNat.find_spec, PNat.gcd_coe, PNat.prod_factorMultiset, PNat.factorMultiset_le_iff, PNat.gcd_props]
+  E2: [PNat.coe_inj, PNat.add_coe, PNat.mul_coe, PNat.sub_coe, PNat.recOn, PNat.find_spec, PNat.gcd_coe, PNat.prod_factorMultiset, PNat.factorMultiset_le_iff, PNat.gcd_props, PNat.XgcdType, PNat.XgcdType.IsReduced, PNat.XgcdType.IsSpecial, PNat.XgcdType.ap, PNat.XgcdType.bp, PNat.XgcdType.wp, PNat.XgcdType.zp]
   E1: auto
+lower:
+  PNat.XgcdType: "the internal state of the algorithm behind PNat.gcd_props; the interface is PNat.gcdD and its companions"
+  PNat.XgcdType.IsReduced: "the stop condition of the loop PNat.XgcdType.reduce, a technical step of the proof of PNat.gcd_props"
+  PNat.XgcdType.IsSpecial: "the determinant invariant of the loop PNat.XgcdType.reduce, a technical step of the proof of PNat.gcd_props"
+  PNat.XgcdType.ap: "a field of the internal structure PNat.XgcdType, the first entry of the vector minus one"
+  PNat.XgcdType.bp: "a field of the internal structure PNat.XgcdType, the second entry of the vector minus one"
+  PNat.XgcdType.wp: "a field of the internal structure PNat.XgcdType, the upper left entry of the matrix minus one"
+  PNat.XgcdType.zp: "a field of the internal structure PNat.XgcdType, the lower right entry of the matrix minus one"
 families: []
 requires: [V01.C02, V01.C05, V02.C01, V02.C02]
 reads_with: []
@@ -102,6 +110,22 @@ The usual extended Euclidean algorithm gives integers $x, y$ with $a x + b y = \
 $$a = (w + x) d, \qquad b = (y + z) d, \qquad w z = x y + 1.$$
 
 The values are `PNat.gcdW`, `PNat.gcdX`, `PNat.gcdY`, `PNat.gcdZ` and `PNat.gcdD`, and `PNat.gcd_eq` says that `PNat.gcdD` is `PNat.gcd`. The lemma `PNat.gcd_props` states all the identities together, and `PNat.gcd_rel_left` and `PNat.gcd_rel_right` give the Bezout forms $z a = x b + d$ and $w b = y a + d$. The quotients $a / d = w + x$ and $b / d = y + z$ are `PNat.gcdA'` and `PNat.gcdB'`, and the identity $w z = x y + 1$ shows that they are coprime. The algorithm itself works on the record type `PNat.XgcdType`, with the step `PNat.XgcdType.step` and the loop `PNat.XgcdType.reduce`. These are internal, and the lemmas about `PNat.gcdD` and its companions are the interface.
+
+**Definition (State of the algorithm).** A state is a $2 \times 2$ matrix $M$ with the rows $(w, x)$ and $(y, z)$, where $w, z \geq 1$ and $x, y \geq 0$, together with a vector $(a, b)$ of positive numbers. The state is *special* when $\det M = w z - x y = 1$. It is *reduced* when $a = b$.
+
+The state stores the numbers $w$, $z$, $a$ and $b$ minus one, so that each field is a natural number with no positivity condition. The value $v = (w a + x b, y a + z b)$, the product of $M$ with the column $(a, b)$, is the invariant of the loop.
+
+**Proposition.** For positive $a_0$ and $b_0$, the algorithm ends in a special and reduced state with $v = (a_0, b_0)$. If $a = b = d$ in this state, then $a_0 = (w + x) d$, $b_0 = (y + z) d$ and $d = \gcd(a_0, b_0)$.
+
+*Proof idea.* The start is the identity matrix with the vector $(a_0, b_0)$, which is special. If $b \nmid a$, one step divides $a = q b + r$ with $0 < r < b$, changes $M$ to a matrix with the same determinant, and replaces $(a, b)$ by $(b, r)$; the value $v$ only changes its order, and a flip restores it. The number $b$ decreases, so the loop ends, at a division with $r = 0$, where the last move gives $a = b$. At the end, $v = (a_0, b_0)$ gives the two products. Since $(w + x) z - x (y + z) = w z - x y = 1$, the numbers $w + x$ and $y + z$ are coprime, so $d = \gcd(a_0, b_0)$. This is the Euclidean algorithm of Chapter 2 of this volume, with the matrices kept in $\mathbb{N}$. $\square$
+
+- `PNat.XgcdType`: the structure with the six fields `wp`, `x`, `y`, `zp`, `ap` and `bp` of type `ℕ`.
+- `PNat.XgcdType.wp`: the field with $w$ = `wp + 1`, and `PNat.XgcdType.w` is this value in `ℕ+`.
+- `PNat.XgcdType.zp`: the field with $z$ = `zp + 1`, and `PNat.XgcdType.z` is this value in `ℕ+`.
+- `PNat.XgcdType.ap`: the field with $a$ = `ap + 1`, and `PNat.XgcdType.a` is this value in `ℕ+`.
+- `PNat.XgcdType.bp`: the field with $b$ = `bp + 1`, and `PNat.XgcdType.b` is this value in `ℕ+`.
+- `PNat.XgcdType.IsSpecial`: the condition `wp + zp + wp * zp = x * y`, which is $w z = x y + 1$ by `PNat.XgcdType.isSpecial_iff`; `PNat.XgcdType.reduce_isSpecial` says that the loop keeps it.
+- `PNat.XgcdType.IsReduced`: the condition `ap = bp`, which is $a = b$ by `PNat.XgcdType.isReduced_iff`; `PNat.XgcdType.reduce_isReduced` says that the loop ends with it, and `PNat.XgcdType.reduce_v` says that the loop keeps $v$.
 
 #### Common errors
 

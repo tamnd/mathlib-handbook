@@ -7,8 +7,16 @@ modules:
   - Mathlib.Data.ENNReal.Holder
   - Mathlib.Data.Real.ConjExponents
 explains:
-  E2: [ENNReal.HolderTriple, ENNReal.HolderConjugate, ENNReal.HolderTriple.le, ENNReal.HolderTriple.holderConjugate_div_div, ENNReal.conjExponent, ENNReal.holderTriple_coe_iff, Real.HolderConjugate.conjugate_eq, Real.HolderConjugate.mul_eq_add]
+  E2: [ENNReal.HolderTriple, ENNReal.HolderConjugate, ENNReal.HolderTriple.le, ENNReal.HolderTriple.holderConjugate_div_div, ENNReal.conjExponent, ENNReal.holderTriple_coe_iff, Real.HolderConjugate.conjugate_eq, Real.HolderConjugate.mul_eq_add, NNReal.HolderConjugate, NNReal.HolderTriple, NNReal.conjExponent, Real.HolderConjugate, Real.HolderTriple, Real.conjExponent]
   E1: auto
+lower:
+  ENNReal.conjExponent: "the explicit conjugate of an exponent, the API of ENNReal.HolderConjugate; its main property is ENNReal.HolderConjugate.conjExponent"
+  NNReal.HolderConjugate: "the form of Real.HolderConjugate for exponents in NNReal"
+  NNReal.HolderTriple: "the form of Real.HolderTriple for exponents in NNReal"
+  NNReal.conjExponent: "the form of Real.conjExponent in NNReal, linked to ENNReal.conjExponent by ENNReal.coe_conjExponent"
+  Real.HolderConjugate: "the real form of ENNReal.HolderConjugate, the exponent arithmetic that Real.inner_le_Lp_mul_Lq uses"
+  Real.HolderTriple: "the real form of ENNReal.HolderTriple, with positivity fields in place of the rule for the inverse of 0"
+  Real.conjExponent: "the explicit conjugate p/(p-1) of a real exponent, the API of Real.HolderConjugate"
 families: []
 requires: [V02.C05, V02.C07]
 reads_with: []
@@ -78,6 +86,12 @@ For conjugate $p$ and $q$, the triple lemma gives $1 \leq p$. This is `ENNReal.H
 | `ENNReal.HolderConjugate.mul_eq_add` | $p q = p + q$ |
 | `ENNReal.HolderConjugate.div_conj_eq_sub_one` | $p / q = p - 1$ |
 
+**Definition (Conjugate exponent in [0, ∞]).** For $p \in [0, \infty]$, the conjugate exponent is $p' = 1 + (p - 1)^{-1}$.
+
+**Proposition.** For $p \in [1, \infty]$, $p$ and $p'$ are conjugate: $p^{-1} + p'^{-1} = 1$.
+
+*Proof.* For $p = 1$, $p' = 1 + 0^{-1} = \infty$, and $1^{-1} + \infty^{-1} = 1 + 0 = 1$. For $p = \infty$, $p' = 1 + \infty^{-1} = 1$, and $0 + 1 = 1$. For $1 < p < \infty$, $p' = 1 + \frac{1}{p - 1} = \frac{p}{p - 1}$ is finite, and $\frac1p + \frac{p - 1}{p} = 1$. $\square$
+
 The conjugate exponent of $p \in [1, \infty]$ is `ENNReal.conjExponent p`, defined as $1 + (p - 1)^{-1}$. This formula is chosen because it gives the right value at the ends: $1 + 0^{-1} = \infty$ for $p = 1$, and $1 + \infty^{-1} = 1$ for $p = \infty$. The formula $p / (p - 1)$ gives $\infty / \infty = \infty \cdot 0 = 0$ at $p = \infty$, which is wrong, because the conjugate of $\infty$ is $1$. The lemma `ENNReal.HolderConjugate.conjExponent` says that $p$ and `ENNReal.conjExponent p` are conjugate for $1 \leq p$, and `ENNReal.HolderConjugate.conjExponent_eq` and `ENNReal.HolderConjugate.conj_eq` say that each conjugate of $p$ is this value. In $L^p$ theory the hypothesis $1 \leq p$ often comes as an instance `[Fact (1 ≤ p)]`, and the instance `ENNReal.HolderConjugate.instConjExponentOfFactLeOfNat` uses it. The equivalence `ENNReal.isConjExponent_iff_eq_conjExponent` and the symmetry `ENNReal.isConjExponent_comm` have names with a different pattern from the rest of the module.
 
 Three lemmas build conjugate pairs from a split of $1$. `ENNReal.HolderConjugate.inv_inv` says that $a + b = 1$ makes $a^{-1}$ and $b^{-1}$ conjugate. `ENNReal.HolderConjugate.inv_one_sub_inv` and `ENNReal.HolderConjugate.one_sub_inv_inv` treat $b = 1 - a$ for $a \leq 1$, and `ENNReal.HolderConjugate.inv_one_sub_inv'` treats $a \geq 1$.
@@ -85,6 +99,15 @@ Three lemmas build conjugate pairs from a split of $1$. `ENNReal.HolderConjugate
 #### Hölder triples in ℝ and ℝ≥0
 
 In `ℝ` the exponents are finite, and the definition must exclude the junk value $0^{-1} = 0$. So `Real.HolderTriple p q r` is a structure with three fields: `Real.HolderTriple.inv_add_inv_eq_inv`, `Real.HolderTriple.left_pos` and `Real.HolderTriple.right_pos`. It is a plain predicate, not a class, and a proof uses a hypothesis `h : p.HolderTriple q r` with dot notation. The constructor is `Real.HolderTriple.mk` and the unfolding lemma is `Real.holderTriple_iff`. The abbreviation `Real.HolderConjugate p q` is `Real.HolderTriple p q 1`. The type `ℝ≥0` has the same API in the namespace `NNReal`: `NNReal.HolderTriple`, `NNReal.HolderConjugate`, `NNReal.conjExponent`, and each lemma below with `NNReal` in place of `Real`.
+
+**Definition (Hölder triple of real exponents).** Real numbers $p$, $q$ and $r$ form a Hölder triple when $p > 0$, $q > 0$ and $p^{-1} + q^{-1} = r^{-1}$. The exponents $p$ and $q$ are conjugate when $(p, q, 1)$ is a Hölder triple. The same definitions apply to $p, q, r \in [0, \infty)$.
+
+The two positivity conditions do the work of the rule $0^{-1} = \infty$ of $[0, \infty]$. Without them, the junk value $0^{-1} = 0$ of a field would make $(0, 0, 0)$ a triple. With them, $r^{-1} > 0$, so $r > 0$ follows.
+
+- `Real.HolderTriple`: the structure with the fields $p^{-1} + q^{-1} = r^{-1}$, $0 < p$ and $0 < q$ for real exponents.
+- `Real.HolderConjugate`: the abbreviation for `Real.HolderTriple p q 1`, unfolded by `Real.holderConjugate_iff` to $1 < p$ and $p^{-1} + q^{-1} = 1$.
+- `NNReal.HolderTriple`: the same structure for exponents in `ℝ≥0`, unfolded by `NNReal.holderTriple_iff`.
+- `NNReal.HolderConjugate`: the abbreviation for `NNReal.HolderTriple p q 1`, unfolded by `NNReal.holderConjugate_iff`.
 
 The positivity lemmas come in two families. The names without a prime are about $p$: `Real.HolderTriple.pos`, `Real.HolderTriple.nonneg`, `Real.HolderTriple.ne_zero`, `Real.HolderTriple.inv_pos` and the forms with `one_div`. The names with a prime are about $r$: `Real.HolderTriple.pos'`, `Real.HolderTriple.ne_zero'` and so on. For $q$, apply the lemma to `h.symm`, which is `Real.HolderTriple.symm`. The lemma `Real.HolderTriple.all_pos` gives the three facts at once and is a rule of `grind`.
 
@@ -98,7 +121,16 @@ The lemma `Real.holderConjugate_iff` gives the usual definition: $p$ and $q$ are
 
 *Proof.* $q^{-1} = 1 - p^{-1} = (p - 1)/p$, and $p - 1 > 0$, so $q = p/(p-1)$. Multiply $p^{-1} + q^{-1} = 1$ by $p q$ to get $q + p = p q$. $\square$
 
-These are `Real.HolderConjugate.conjugate_eq` and `Real.HolderConjugate.mul_eq_add`. The definition `Real.conjExponent p` is $p/(p-1)$, and `Real.HolderConjugate.conjExponent_eq` says that it equals $q$. The other lemmas are these.
+These are `Real.HolderConjugate.conjugate_eq` and `Real.HolderConjugate.mul_eq_add`. The definition `Real.conjExponent p` is $p/(p-1)$, and `Real.HolderConjugate.conjExponent_eq` says that it equals $q$. In the other direction, the formula always gives a conjugate.
+
+**Proposition.** For a real $p > 1$, the exponents $p$ and $p/(p-1)$ are conjugate. The same holds in $[0, \infty)$.
+
+*Proof.* Since $p - 1 > 0$, the number $q = p/(p-1)$ is positive, and $p > 0$. Then $p^{-1} + q^{-1} = \frac{1}{p} + \frac{p - 1}{p} = 1$. $\square$
+
+- `Real.conjExponent`: the real number $p / (p - 1)$; `Real.HolderConjugate.conjExponent` says that it is conjugate to $p$ for $1 < p$.
+- `NNReal.conjExponent`: the same formula in `ℝ≥0`, with `NNReal.HolderConjugate.conjExponent` and `NNReal.HolderConjugate.conjExponent_eq`.
+
+The other lemmas are these.
 
 | Lean name | Statement |
 |---|---|

@@ -14,8 +14,13 @@ modules:
   - Mathlib.Data.Int.CharZero
 explains:
   E3: [Nat.cast_le, Nat.castRingHom, Int.castRingHom]
-  E2: [Nat.cast_add, Nat.cast_mul, Nat.cast_pow, Int.cast_inj, Rat.cast_natCast, Int.cast_natCast, RingHom.ext_int, map_intCast, Nat.cast_succ]
+  E2: [Nat.cast_add, Nat.cast_mul, Nat.cast_pow, Int.cast_inj, Rat.cast_natCast, Int.cast_natCast, RingHom.ext_int, map_intCast, Nat.cast_succ, AddGroupWithOne, AddMonoidWithOne, Int.castAddHom, Nat.castAddMonoidHom]
   E1: auto
+lower:
+  AddGroupWithOne: "a class of the algebraic hierarchy that carries the cast from Int; the section treats the cast itself at E3 with Int.castRingHom"
+  AddMonoidWithOne: "a class of the algebraic hierarchy that carries the cast from Nat; the section treats the cast itself at E3 with Nat.castRingHom"
+  Int.castAddHom: "the additive part of Int.castRingHom, for a target with no multiplication"
+  Nat.castAddMonoidHom: "the additive part of Nat.castRingHom, for a target with no multiplication"
 families: []
 requires: [V02.C04]
 reads_with: ["MIL"]
@@ -49,7 +54,31 @@ The class `NatCast R` carries a function `Nat.cast : ℕ → R`, and `AddMonoidW
 <?decl Nat.cast_succ?>
 :::
 
+**Definition (Additive monoid with one).** An additive monoid with one is an additive monoid $M$ with an element $1$ and a map $\mathbb{N} \to M$, $n \mapsto \uparrow n$, such that $\uparrow 0 = 0$ and $\uparrow (n + 1) = \uparrow n + 1$.
+
+This is the least structure in which the cast from $\mathbb{N}$ makes sense. Each semiring is an example, and so are `ℝ≥0∞` and the types of functions into a semiring. The lemmas of the cast that need only addition, such as the additivity of the cast, hold at this level.
+
+::: mathlib
+`AddMonoidWithOne` · `Mathlib.Data.Nat.Cast.Defs`
+
+The class extends `NatCast`, `AddMonoid` and `One`, with the fields `AddMonoidWithOne.natCast_zero` and `AddMonoidWithOne.natCast_succ`. A semiring gets an instance from its structure, so a user rarely builds one by hand.
+
+<?decl AddMonoidWithOne?>
+:::
+
 **Definition (The cast from ℤ).** Let $R$ be a ring. The cast $\mathbb{Z} \to R$ agrees with the cast from $\mathbb{N}$ on $n \in \mathbb{N}$, and $\uparrow (-(n + 1)) = -\uparrow (n + 1)$.
+
+**Definition (Additive group with one).** An additive group with one is an additive group $G$ that is an additive monoid with one, with a map $\mathbb{Z} \to G$ that agrees with the cast from $\mathbb{N}$ on $n \in \mathbb{N}$ and sends $-(n + 1)$ to $-\uparrow (n + 1)$.
+
+The cast from $\mathbb{Z}$ needs a negation, so this is the least structure for it. Each ring is an example. The library around it below describes the fields.
+
+::: mathlib
+`AddGroupWithOne` · `Mathlib.Data.Int.Cast.Defs`
+
+The class extends `IntCast`, `AddMonoidWithOne` and `AddGroup`. The lemmas `Int.cast_add` and `Int.cast_neg` hold in each `AddGroupWithOne`, with no multiplication.
+
+<?decl AddGroupWithOne?>
+:::
 
 **Definition (The cast from ℚ).** Let $K$ be a division ring. The cast $\mathbb{Q} \to K$ takes $a/b$ in lowest terms, with $a \in \mathbb{Z}$ and $b \in \mathbb{N}$, $b > 0$, to $\uparrow a \cdot (\uparrow b)^{-1}$.
 
@@ -83,6 +112,26 @@ With $x = 1$ the map is the cast. So the cast is the only additive map that send
 This is the uniqueness part: two maps `ℕ →+ A` that agree at `1` are equal. The existence part is `Nat.castAddMonoidHom`.
 
 <?decl AddMonoidHom.ext_nat?>
+:::
+
+**Corollary.** In an additive monoid with one, the cast $\mathbb{N} \to M$ is additive. In an additive group with one, the cast $\mathbb{Z} \to G$ is additive.
+
+*Proof.* The map $f(n) = n \cdot 1$ of the theorem satisfies $f(0) = 0$ and $f(n + 1) = f(n) + 1$, the same recursion as the cast. So $f$ is the cast, by induction on $n$, and it is additive. For $\mathbb{Z}$, the cast satisfies $\uparrow (-n) = -\uparrow n$. Each case of signs reduces to $\uparrow (a - b) = \uparrow a - \uparrow b$ for $a, b \in \mathbb{N}$. If $a \geq b$, this is $\uparrow a = \uparrow (a - b) + \uparrow b$, by the case of $\mathbb{N}$. If $a < b$, then $\uparrow (a - b) = -\uparrow (b - a) = -(\uparrow b - \uparrow a)$. $\square$
+
+::: mathlib
+`Nat.castAddMonoidHom` · `Mathlib.Data.Nat.Cast.Basic`
+
+The cast as a bundled map `ℕ →+ α` for an `AddMonoidWithOne α`. With `AddMonoidHom.ext_nat`, it is the unique additive map that sends `1` to `1`.
+
+<?decl Nat.castAddMonoidHom?>
+:::
+
+::: mathlib
+`Int.castAddHom` · `Mathlib.Data.Int.Cast.Lemmas`
+
+The cast as a bundled map `ℤ →+ α` for an `AddGroupWithOne α`, with `Int.coe_castAddHom` for its value. With `AddMonoidHom.ext_int`, it is the unique additive map that sends `1` to `1`.
+
+<?decl Int.castAddHom?>
 :::
 
 **Theorem (The cast is a map of semirings).** Let $R$ be a semiring and let $m, n, k \in \mathbb{N}$. Then $\uparrow (m + n) = \uparrow m + \uparrow n$, $\uparrow (m n) = \uparrow m \cdot \uparrow n$ and $\uparrow (m^k) = (\uparrow m)^k$.

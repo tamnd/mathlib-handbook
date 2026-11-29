@@ -14,8 +14,11 @@ modules:
   - Mathlib.Data.Nat.Lattice
   - Mathlib.Data.Nat.SuccPred
 explains:
-  E2: [Nat.pair, Nat.unpair, Nat.unpair_pair, Nat.pairEquiv, Nat.dist, Nat.psub, Nat.Upto.wf, Nat.evenOddRec, Nat.set_eq_univ]
+  E2: [Nat.pair, Nat.unpair, Nat.unpair_pair, Nat.pairEquiv, Nat.dist, Nat.psub, Nat.Upto.wf, Nat.evenOddRec, Nat.set_eq_univ, Nat.ppred]
   E1: auto
+lower:
+  Nat.ppred: "the partial predecessor, the step of the recursion that defines Nat.psub"
+  Nat.psub: "a variant of the truncated subtraction of ℕ with a value in Option ℕ; Nat.psub_eq_sub and Nat.psub_eq_none give its values"
 families: []
 requires: [V01.C05]
 reads_with: []
@@ -85,6 +88,15 @@ The function `Nat.dist n m` is $(n - m) + (m - n)$ with truncated subtraction. O
 The lemma `Nat.dist_eq_intro` says that $n + m = k + l$ gives $\mathrm{dist}(n, k) = \mathrm{dist}(l, m)$. The metric space structure on ℕ in topology does not use `Nat.dist`. It comes from the inclusion into $\mathbb{R}$. So `Nat.dist` is for proofs that stay inside ℕ.
 
 #### Partial subtraction
+
+**Definition (Partial subtraction).** The partial predecessor sends $0$ to the empty value and $n + 1$ to $n$. The partial subtraction of $n$ from $m$ is $m$ for $n = 0$. For $n + 1$, it applies the partial predecessor to the value for $n$, and it keeps the empty value.
+
+**Proposition.** The partial subtraction of $n$ from $m$ is $m - n$ if $n \leq m$, and the empty value if $m < n$.
+
+*Proof idea.* Induction on $n$. While $n \leq m$, the value for $n$ is $m - n$, and for $n + 1 \leq m$ this is a successor, so the predecessor gives $m - n - 1$. At $n = m$ the value is $0$, the predecessor of $0$ is the empty value, and the empty value stays for all larger $n$. Exercise 5 asks for the details. $\square$
+
+- `Nat.ppred`: the partial predecessor, with `Nat.ppred_eq_some` and `Nat.ppred_eq_none`.
+- `Nat.psub`: the partial subtraction, with the two cases `Nat.psub_eq_sub` and `Nat.psub_eq_none` of the proposition.
 
 Truncated subtraction gives $m - n = 0$ for $m < n$. The function `Nat.psub m n` gives a value of type `Option ℕ` instead: `some (m - n)` if $n \leq m$ and the empty value if $m < n$. It is defined from the partial predecessor `Nat.ppred`, which sends $0$ to the empty value and $n + 1$ to `some n`, by recursion on $n$ in the option monad. The lemmas `Nat.psub_eq_sub` and `Nat.psub_eq_none` give the two cases, `Nat.psub_eq_some` says that `Nat.psub m n = some k` exactly when $k + n = m$, and `Nat.sub_eq_psub` recovers the truncated subtraction with the default value $0$. The function `Nat.psub'` is the direct definition by the two cases, and `Nat.psub'_eq_psub` says that the two definitions agree.
 
