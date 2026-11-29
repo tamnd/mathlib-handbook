@@ -4,8 +4,8 @@ kind: theory
 modules:
   - Mathlib.Order.FixedPoints
 explains:
-  E3: [OrderHom.lfp, OrderHom.gfp, fixedPoints.completeLattice]
-  E2: [OrderHom.map_lfp, OrderHom.lfp_le, OrderHom.lfp_induction, fixedPoints.lfp_eq_sSup_iterate, OmegaCompletePartialOrder.ωScottContinuous]
+  E3: [OrderHom.lfp, OrderHom.gfp, fixedPoints.completeLattice, fixedPoints.lfp_eq_sSup_iterate]
+  E2: [OrderHom.map_lfp, OrderHom.lfp_le, OrderHom.lfp_induction, OmegaCompletePartialOrder.ωScottContinuous]
   E1: auto
 families: []
 requires: [V04.C02, V04.C03]

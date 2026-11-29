@@ -6,6 +6,7 @@ Each release has a section. The newest release is first.
 
 ### Changed
 
+- V04 gives an E3 treatment to each of its 9 curated names (spec 04.4). 5 new theory sections treat maximal elements and the theorem of Bourbaki and Witt, the theorem of Jordan and Hölder, countable dense linear orders, the representation of distributive lattices and partitions in a complete lattice (#93).
 - V02 gives an E3 treatment to each of its 12 curated names (spec 04.4). 2 new theory sections treat the theorem of Lucas, digit tests and the representation of Zeckendorf, and the field of complex numbers. Existing sections get full proofs, examples and exercises for the multinomial theorem, the extended Euclidean algorithm, unique factorization, the enumeration of the rationals, the Chinese remainder isomorphism and the field and order of the reals (#92).
 - V08 gives an E3 treatment to each of its 11 curated names (spec 04.4). Existing sections get full proofs, examples and exercises for the tensor product of algebras, internal direct sums, the free algebra, the cross product, bilinear and alternating forms, orthogonal families, the adjoint and quadratic forms (#91).
 - V12 gives an E3 treatment to 5 of its 30 curated names (spec 04.4): the theorem of Wilson, the theorem of Fermat on sums of two squares, the divergence of the sum of the reciprocals of the primes, the asymptotic of the Chebyshev function theta and the infinitude of primes in a residue class. The other 25 names stay for a later PR (#90).

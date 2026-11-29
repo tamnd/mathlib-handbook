@@ -9,7 +9,7 @@ modules:
   - Mathlib.Order.Partition.Finpartition
   - Mathlib.Order.Partition.Equipartition
 explains:
-  E2: [Setoid.ker, Setoid.correspondence, Setoid.IsPartition, Setoid.isPartition_classes, Setoid.Partition.orderIso, Partition, Partition.Rel, Finpartition, Finpartition.sum_card_parts, Finpartition.IsEquipartition]
+  E2: [Setoid.ker, Setoid.correspondence, Setoid.IsPartition, Setoid.isPartition_classes, Setoid.Partition.orderIso, Partition.Rel, Finpartition, Finpartition.sum_card_parts, Finpartition.IsEquipartition]
   E1: auto
 families: []
 requires: [V01, V04.C01, V04.C02]
@@ -68,7 +68,7 @@ The structure `IndexedPartition s` describes a partition by a family $s : \iota 
 
 #### Partitions in a complete lattice
 
-The structure `Partition s` is defined for an element $s$ of a complete lattice $\alpha$. A partition of $s$ is a set of parts that is independent in the sense of `sSupIndep`, does not contain $\bot$, and has supremum $s$. The lemmas `Partition.sSupIndep`, `Partition.bot_notMem` and `Partition.sSup_eq` give the three conditions, and `Partition.disjoint` gives the disjointness of two distinct parts. A partition is a `SetLike` object, so `x ∈ P` means that $x$ is a part. For $\alpha = \operatorname{Set} \beta$ and $s = u$ a set, this is a partition of $u$ in the usual sense, and the lemma `Partition.sUnion_eq` says that the union of the parts is $u$.
+The structure `Partition s` is defined for an element $s$ of a complete lattice $\alpha$. A partition of $s$ is a set of parts that is independent in the sense of `sSupIndep`, does not contain $\bot$, and has supremum $s$. The lemmas `Partition.sSupIndep`, `Partition.bot_notMem` and `Partition.sSup_eq` give the three conditions, and `Partition.disjoint` gives the disjointness of two distinct parts. Section 12 of this chapter treats `Partition` in full. A partition is a `SetLike` object, so `x ∈ P` means that $x$ is a part. For $\alpha = \operatorname{Set} \beta$ and $s = u$ a set, this is a partition of $u$ in the usual sense, and the lemma `Partition.sUnion_eq` says that the union of the parts is $u$.
 
 The order is refinement: by `Partition.le_def`, $P \le Q$ when each part of $P$ is below a part of $Q$. The top partition has the one part $s$, `Partition.parts_top`, when $s \ne \bot$. In a frame, `Partition.instSemilatticeInf` gives the infimum, and `Partition.mem_inf_iff` describes its parts as the nonzero infima $p \sqcap q$ of a part of each partition. The function `Partition.removeBot` builds a partition from an independent set with supremum $s$ by removing $\bot$.
 
