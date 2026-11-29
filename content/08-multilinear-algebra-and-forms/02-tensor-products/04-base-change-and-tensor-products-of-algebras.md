@@ -10,7 +10,7 @@ modules:
   - Mathlib.LinearAlgebra.TensorProduct.Lift
   - Mathlib.LinearAlgebra.TensorProduct.Opposite
 explains:
-  E3: [Algebra.TensorProduct.lift, LinearMap.baseChange, IsBaseChange]
+  E3: [Algebra.TensorProduct.lift, LinearMap.baseChange, IsBaseChange, Algebra.TensorProduct.instAlgebra]
   E2: [Algebra.TensorProduct.includeLeft, Algebra.TensorProduct.includeRight, Algebra.TensorProduct.tmul_mul_tmul, Algebra.TensorProduct.lift_tmul, Algebra.TensorProduct.productMap, Algebra.TensorProduct.basis, Algebra.TensorProduct.basis_apply, LinearMap.baseChange_tmul, TensorProduct.isBaseChange, IsBaseChange.lift, IsBaseChange.lift_eq, LinearMap.toMatrix_baseChange, TensorProduct.AlgebraTensorModule.cancelBaseChange]
   E1: auto
 families: []
@@ -88,9 +88,23 @@ From `b : Basis ι R M`, the `A`-basis `Algebra.TensorProduct.basis A b` of `A �
 <?decl LinearMap.toMatrix_baseChange?>
 :::
 
-**Theorem (The algebra $A \otimes B$).** The product of the definition exists, and it makes $A \otimes B$ an $R$-algebra. The inclusions $\iota_A$ and $\iota_B$ are algebra maps, and their images commute: $\iota_A(a) \, \iota_B(b) = a \otimes b = \iota_B(b) \, \iota_A(a)$.
+**Theorem (The algebra $A \otimes B$).** The product of the definition exists, and it makes $A \otimes B$ an $R$-algebra with the unit $1 \otimes 1$ and the algebra map $\eta(r) = r \cdot (1 \otimes 1)$. The inclusions $\iota_A$ and $\iota_B$ are algebra maps, and their images commute: $\iota_A(a) \, \iota_B(b) = a \otimes b = \iota_B(b) \, \iota_A(a)$. If $A$ and $B$ are commutative, so is $A \otimes B$.
 
-*Proof.* For fixed $a, b$, the map $(a', b') \mapsto a a' \otimes b b'$ is bilinear, so it gives a linear map $L_{a, b} : A \otimes B \to A \otimes B$. The map $(a, b) \mapsto L_{a, b}$ is bilinear too, so it gives a linear map $A \otimes B \to \operatorname{End}(A \otimes B)$. This defines a bilinear product $x y$ with the required value on pure tensors. Associativity and the unit rule are equalities of multilinear maps, so a check on pure tensors suffices. The algebra map is $r \mapsto r \cdot 1 \otimes 1$. The last claims follow from $(a \otimes 1)(1 \otimes b) = a \otimes b = (1 \otimes b)(a \otimes 1)$. $\square$
+*Proof.* Existence of the product. For fixed $a, b$, the map $(a', b') \mapsto a a' \otimes b b'$ is bilinear, so it gives a linear map $L_{a, b} : A \otimes B \to A \otimes B$ by Section 1. The map $(a, b) \mapsto L_{a, b}$ is bilinear too, since $L_{a, b}$ depends bilinearly on $(a, b)$ on each pure tensor. So it gives a linear map $L : A \otimes B \to \operatorname{End}(A \otimes B)$. Put $x y = L(x)(y)$. This product is bilinear, which gives the two distributive laws, and $(a \otimes b)(a' \otimes b') = a a' \otimes b b'$.
+
+The ring laws. The maps $(x, y, z) \mapsto (x y) z$ and $(x, y, z) \mapsto x (y z)$ are linear in each variable, since the product is bilinear. On pure tensors both give $a a' a'' \otimes b b' b''$, by the associativity of $A$ and $B$. A map that is linear in each variable is fixed by its values on triples of pure tensors, because the pure tensors span $A \otimes B$. So the two maps are equal, and the product is associative. In the same way, the linear maps $x \mapsto (1 \otimes 1) x$, $x \mapsto x (1 \otimes 1)$ and $x \mapsto x$ agree on pure tensors, so $1 \otimes 1$ is a unit. If $A$ and $B$ are commutative, the bilinear maps $(x, y) \mapsto x y$ and $(x, y) \mapsto y x$ agree on pure tensors, so $A \otimes B$ is commutative.
+
+The algebra map. By bilinearity, $(r x) y = r (x y) = x (r y)$ for $r \in R$. With $x = 1 \otimes 1$ this gives $\eta(r) y = r y$, and with $y = 1 \otimes 1$ it gives $x \eta(r) = r x$. So $\eta(r) y = y \eta(r) = r y$ for all $y$: the image of $\eta$ is central, and the given module structure is the one that $\eta$ defines. The map $\eta$ is additive, $\eta(1) = 1 \otimes 1$, and $\eta(r s) = r (s (1 \otimes 1)) = \eta(r) \eta(s)$. So $\eta$ is a ring map, and $A \otimes B$ is an $R$-algebra.
+
+The inclusions. The map $\iota_A$ is linear, $\iota_A(1) = 1 \otimes 1$, and $\iota_A(a) \iota_A(a') = a a' \otimes 1 = \iota_A(a a')$. So it is an algebra map, and so is $\iota_B$ by the same computation. Finally $(a \otimes 1)(1 \otimes b) = a \otimes b = (1 \otimes b)(a \otimes 1)$. $\square$
+
+::: mathlib
+`Algebra.TensorProduct.instAlgebra` · `Mathlib.RingTheory.TensorProduct.Basic`
+
+The instance `Algebra R (A ⊗[R] B)` for semirings `A` and `B` that are `R`-algebras. The ring structure is the instance `Algebra.TensorProduct.instSemiring`, with `Algebra.TensorProduct.instRing` and `Algebra.TensorProduct.instCommRing` for rings and commutative rings. The lemma `Algebra.TensorProduct.algebraMap_apply` gives `algebraMap R (A ⊗[R] B) r = algebraMap R A r ⊗ₜ 1`, and `Algebra.TensorProduct.one_def` gives `1 = 1 ⊗ₜ 1`.
+
+<?decl Algebra.TensorProduct.instAlgebra?>
+:::
 
 ::: mathlib
 `Algebra.TensorProduct.tmul_mul_tmul` · `Mathlib.RingTheory.TensorProduct.Basic`
@@ -125,6 +139,16 @@ The map `lift f g hfg : A ⊗[R] B →ₐ[S] C` for `f : A →ₐ[S] C`, `g : B 
 
 **Counterexample (The commuting hypothesis is needed).** Let $\mathbb{H}$ be the real quaternions, and take $A = B = C = \mathbb{H}$ and $f = g = \mathrm{id}$. Assume that an algebra map $h : \mathbb{H} \otimes_{\mathbb{R}} \mathbb{H} \to \mathbb{H}$ restricts to $f$ and $g$. In $\mathbb{H} \otimes \mathbb{H}$, $i \otimes j = (i \otimes 1)(1 \otimes j) = (1 \otimes j)(i \otimes 1)$. Apply $h$ to both products: $h(i \otimes j) = i j = k$ and $h(i \otimes j) = j i = -k$. So $k = -k$, which is false. No such $h$ exists, and the map $a \otimes b \mapsto a b$ is linear but not multiplicative.
 
+**Example (A zero divisor in $\mathbb{C} \otimes_{\mathbb{R}} \mathbb{C}$).** Let $u = 1 \otimes i + i \otimes 1$. By the product rule,
+$$u^2 = (1 \otimes i^2) + (i \otimes i) + (i \otimes i) + (i^2 \otimes 1) = -2 (1 \otimes 1) + 2 (i \otimes i).$$
+Let $v = 1 \otimes 1 + i \otimes i$. Then
+$$u v = (1 \otimes i) + (i \otimes i^2) + (i \otimes 1) + (i^2 \otimes i) = 1 \otimes i - i \otimes 1 + i \otimes 1 - 1 \otimes i = 0.$$
+So $u$ and $v$ are nonzero zero divisors. The map $h$ of the first example agrees: $h(u) = (i, -i) + (i, i) = (2 i, 0)$, $h(v) = (1, 1) + (-1, 1) = (0, 2)$, and $h(u)^2 = (-4, 0) = h(-2 (1 \otimes 1) + 2 (i \otimes i))$.
+
+**Example (A nilpotent in $\mathbb{Z}/2 \otimes_{\mathbb{Z}} \mathbb{Z}[i]$).** The ring $\mathbb{Z}[i]$ is free over $\mathbb{Z}$ with basis $1, i$. By the basis theorem, $\mathbb{Z}/2 \otimes_{\mathbb{Z}} \mathbb{Z}[i]$ is a $\mathbb{Z}/2$-algebra with basis $1 \otimes 1$, $1 \otimes i$. Let $u = 1 \otimes 1 + 1 \otimes i = 1 \otimes (1 + i)$. It is not $0$, since its coordinates are $(1, 1)$. But
+$$u^2 = 1 \otimes (1 + i)^2 = 1 \otimes 2 i = 2 \cdot (1 \otimes i) = 0,$$
+since $2 = 0$ in $\mathbb{Z}/2$. So the tensor product of a field and a ring with no zero divisors can have a nonzero nilpotent.
+
 ### The library around it
 
 Mathlib states most results on base change with `IsBaseChange`, so that a localization can be used where a tensor product is expected. The universal property of the algebra is also an equivalence, `Algebra.TensorProduct.liftEquiv`.
@@ -142,6 +166,7 @@ The opposite ring commutes with the tensor product of algebras. The module `Math
 5. (B) Show that $(f \circ g)_S = f_S \circ g_S$ and that $f_S$ is injective when $f$ is split injective. Hint: functoriality from Section 2.
 6. (B) Show that $\mathbb{Q}(\sqrt 2) \otimes_{\mathbb{Q}} \mathbb{Q}(\sqrt 2) \cong \mathbb{Q}(\sqrt 2) \times \mathbb{Q}(\sqrt 2)$. Hint: copy the example with $\sqrt 2 \mapsto -\sqrt 2$.
 7. (C) Show that $\mathbb{Z}/m \otimes_{\mathbb{Z}} \mathbb{Z}/n \cong \mathbb{Z}/\gcd(m, n)$ as rings, not only as groups. Hint: the map of Section 1 is $\bar a \otimes \bar b \mapsto \overline{a b}$.
+8. (B) Show that $\mathbb{Z}/2 \otimes_{\mathbb{Z}} \mathbb{Z}[i] \cong (\mathbb{Z}/2)[x] / (x^2 + 1)$ as rings, and that $x^2 + 1 = (x + 1)^2$ in $(\mathbb{Z}/2)[x]$. Hint: $\mathbb{Z}[i] \cong \mathbb{Z}[x] / (x^2 + 1)$, and use Exercise 2.
 
 ### Notes and history
 

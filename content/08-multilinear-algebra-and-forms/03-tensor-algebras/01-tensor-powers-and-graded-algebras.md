@@ -14,7 +14,7 @@ modules:
   - Mathlib.LinearAlgebra.DirectSum.Basis
   - Mathlib.LinearAlgebra.DirectSum.Finite
 explains:
-  E3: [PiTensorProduct, PiTensorProduct.lift, TensorPower, DirectSum]
+  E3: [PiTensorProduct, PiTensorProduct.lift, TensorPower, DirectSum, DirectSum.IsInternal]
   E2: [PiTensorProduct.tprod, Basis.piTensorProduct, TensorPower.mulEquiv, DirectSum.lof, DirectSum.toModule, GradedMonoid.GMonoid, SetLike.GradedMonoid, DirectSum.Decomposition]
   E1: auto
 families: []
@@ -85,6 +85,18 @@ The type `⨁ i, β i`, defined as the type `Π₀ i, β i` of functions with fi
 The inclusion `lof R ι M i : M i →ₗ[R] ⨁ i, M i` as a linear map.
 
 <?decl DirectSum.lof?>
+:::
+
+**Definition (Internal direct sum).** Let $M$ be an $R$-module and let $(N_i)_{i \in \iota}$ be a family of submodules of $M$. The sum map $\sigma : \bigoplus_i N_i \to M$ sends a family $(x_i)$ to the finite sum $\sum_i x_i$. The family is an internal direct sum, and one writes $M = \bigoplus_i N_i$, if $\sigma$ is bijective. Equivalently, each $m \in M$ is a finite sum $m = \sum_i x_i$ with $x_i \in N_i$, and the $x_i$ are unique.
+
+The external direct sum builds a new module from a family. The internal direct sum recognizes a module that is already given as a direct sum of its own submodules, as a polynomial is the sum of its homogeneous parts. The map $\sigma$ is linear: it is the map that the universal property of the direct sum (below) gives for the inclusions $N_i \to M$. Its image is the set of finite sums of elements of the $N_i$, that is, the submodule $\sum_i N_i$. So $\sigma$ is surjective exactly when the $N_i$ span $M$. The theorem on internal direct sums below describes the injectivity.
+
+::: mathlib
+`DirectSum.IsInternal` · `Mathlib.Algebra.DirectSum.Basic`
+
+The proposition `DirectSum.IsInternal A` says that the sum map `DirectSum.coeAddMonoidHom A : (⨁ i, A i) →+ M` is bijective. It is stated for a family of additive submonoids, additive subgroups or submodules, through `SetLike`, so it needs only the addition of $M$. For submodules the same map is the linear map `DirectSum.coeLinearMap A`.
+
+<?decl DirectSum.IsInternal?>
 :::
 
 **Definition (Graded algebra).** Let $\iota$ be an additive monoid, for example $\mathbb{N}$ or $\mathbb{Z}/2$. An external graded algebra is a family $(A_i)_{i \in \iota}$ of $R$-modules with bilinear maps $A_i \times A_j \to A_{i+j}$ and a unit $1 \in A_0$, such that the multiplication is associative and unital. The direct sum $\bigoplus_i A_i$ is then an $R$-algebra. An internal grading of an $R$-algebra $A$ is a family of submodules $A_i \subseteq A$ with $1 \in A_0$, $A_i A_j \subseteq A_{i+j}$, and $A = \bigoplus_i A_i$, that is, each $a \in A$ is a unique finite sum $a = \sum_i a_i$ with $a_i \in A_i$.
@@ -167,6 +179,27 @@ The map `toModule R ι N g : (⨁ i, M i) →ₗ[R] N`. The value on `lof R ι M
 <?decl DirectSum.toModule?>
 :::
 
+**Theorem (Internal direct sums).** Let $R$ be a ring, $M$ an $R$-module and $(N_i)_{i \in \iota}$ a family of submodules. Then $M = \bigoplus_i N_i$ is an internal direct sum if and only if both conditions hold:
+
+1. $\sum_i N_i = M$;
+2. for each $i$, $N_i \cap \sum_{j \neq i} N_j = 0$.
+
+For two submodules, $M = N_1 \oplus N_2$ exactly when $N_1 + N_2 = M$ and $N_1 \cap N_2 = 0$.
+
+*Proof.* The image of $\sigma$ is $\sum_i N_i$, so $\sigma$ is surjective if and only if condition 1 holds. It remains to show that $\sigma$ is injective if and only if condition 2 holds. Suppose that $\sigma$ is injective, and let $x \in N_i \cap \sum_{j \neq i} N_j$. Write $x = \sum_{j \neq i} y_j$ with $y_j \in N_j$, a finite sum. The family with $x$ in the place $i$ and $-y_j$ in the place $j \neq i$ has the sum $x - \sum_{j \neq i} y_j = 0$. By injectivity this family is $0$, so $x = 0$. Conversely, suppose condition 2, and let $(x_j)$ be in the kernel of $\sigma$, so $\sum_j x_j = 0$. For each $i$, $x_i = -\sum_{j \neq i} x_j$. The left side is in $N_i$ and the right side is in $\sum_{j \neq i} N_j$, so $x_i = 0$ by condition 2. So the kernel of the linear map $\sigma$ is $0$, and $\sigma$ is injective. For two submodules, $\sum_{j \neq 1} N_j = N_2$ and $\sum_{j \neq 2} N_j = N_1$, so condition 2 says $N_1 \cap N_2 = 0$. $\square$
+
+Condition 2 is not the same as $N_i \cap N_j = 0$ for all $i \neq j$: the second counterexample below has three lines in a plane that meet pairwise in $0$.
+
+::: mathlib
+`DirectSum.isInternal_submodule_iff_iSupIndep_and_iSup_eq_top` · `Mathlib.Algebra.DirectSum.Module`
+
+For submodules over a ring, `IsInternal A ↔ iSupIndep A ∧ iSup A = ⊤`. Here `iSupIndep A` is condition 2, stated in the lattice of submodules, and `iSup A = ⊤` is condition 1. For a family with two indices, `DirectSum.isInternal_submodule_iff_isCompl` gives the form `IsCompl (A i) (A j)`.
+
+<?decl DirectSum.isInternal_submodule_iff_iSupIndep_and_iSup_eq_top?>
+:::
+
+<?decl DirectSum.isInternal_submodule_iff_isCompl?>
+
 **Theorem (The tensor powers form a graded algebra).** The family $(M^{\otimes n})_{n \in \mathbb{N}}$, with the products $\mu$ and the unit $1 \in R = M^{\otimes 0}$, is an external graded algebra. So $\bigoplus_n M^{\otimes n}$ is an $R$-algebra with $(x_1 \otimes \dots \otimes x_n)(y_1 \otimes \dots \otimes y_m) = x_1 \otimes \dots \otimes x_n \otimes y_1 \otimes \dots \otimes y_m$.
 
 *Proof.* The product on the direct sum is bilinear because $\mu$ is. Associativity is an equality of trilinear maps, so by the universal properties it is enough to check it on pure tensors. On pure tensors both sides are the concatenation of three lists of vectors. The unit law holds because $M^{\otimes 0} = R$ and $\mu(r \otimes x) = r x$. $\square$
@@ -178,6 +211,12 @@ The map `toModule R ι N g : (⨁ i, M i) →ₗ[R] N`. The value on `lof R ι M
 **Example (A $\mathbb{Z}/2$-grading).** On $\mathbb{C}$ as an $\mathbb{R}$-algebra let $A_0 = \mathbb{R}$ and $A_1 = \mathbb{R} i$. Then $A_1 A_1 = \mathbb{R} i^2 = A_0$, which is the rule $1 + 1 = 0$ in $\mathbb{Z}/2$. The same algebra has no $\mathbb{N}$-grading with $i$ of degree $1$, since $i^2 = -1$ would have to lie in $A_2$ and in $A_0$, and $A_0 \cap A_2 = 0$.
 
 **Counterexample (A basis needs free factors).** Over $\mathbb{Z}$, let $M_1 = \mathbb{Z}/2$ and $M_2 = \mathbb{Z}/3$. Then $M_1 \otimes M_2 = 0$. Indeed, $x \otimes y = 3 (x \otimes y) - 2 (x \otimes y) = x \otimes (3y) - (2x) \otimes y = 0 - 0$. So the basis theorem fails for factors that are not free.
+
+**Example (Two lines in $\mathbb{Q}^2$).** Let $L_1 = \mathbb{Q}(1, 1)$ and $L_2 = \mathbb{Q}(1, -1)$ in $\mathbb{Q}^2$. Each vector is a sum $(a, b) = \frac{a + b}{2} (1, 1) + \frac{a - b}{2} (1, -1)$, so $L_1 + L_2 = \mathbb{Q}^2$. If $s (1, 1) = t (1, -1)$, then $s = t$ and $s = -t$, so $s = t = 0$ and $L_1 \cap L_2 = 0$. By the theorem, $\mathbb{Q}^2 = L_1 \oplus L_2$. Over $\mathbb{Z}$ the same lines $\mathbb{Z}(1, 1)$ and $\mathbb{Z}(1, -1)$ still meet in $0$, but they do not span $\mathbb{Z}^2$. The only coefficients with $(1, 0) = s (1, 1) + t (1, -1)$ are $s = t = \frac12$, which are not integers. So $\mathbb{Z}^2$ is not their internal direct sum.
+
+**Counterexample (Pairwise intersections are not enough).** In $\mathbb{Q}^2$ let $N_1 = \mathbb{Q} e_1$, $N_2 = \mathbb{Q} e_2$ and $N_3 = \mathbb{Q}(e_1 + e_2)$. Any two of these lines meet in $0$, and they span $\mathbb{Q}^2$. But $N_3 \cap (N_1 + N_2) = N_3 \neq 0$, so condition 2 fails. Indeed, the nonzero family $(e_1, e_2, -(e_1 + e_2))$ has the sum $0$, so $\sigma$ is not injective.
+
+**Example (Homogeneous parts).** In the polynomial ring $R[x]$ let $N_n = R x^n$. Each polynomial is a finite sum $\sum_n a_n x^n$ with unique coefficients, so $R[x] = \bigoplus_{n \ge 0} N_n$ is an internal direct sum. Since $N_m N_n \subseteq N_{m + n}$ and $1 \in N_0$, this is an internal grading in the sense of the definition of a graded algebra.
 
 ### The library around it
 
@@ -191,6 +230,7 @@ The instances `TensorPower.gmonoid` and `TensorPower.galgebra` make the tensor p
 4. (B) Let $M$ be free with basis $e_1, \dots, e_d$. Show that $x \in M^{\otimes 2}$ is a pure tensor exactly when its matrix of coefficients $(c_{ij})$ has rank at most $1$ over a field. Hint: $x \otimes y$ has the matrix $x y^{\mathsf{T}}$.
 5. (B) Show that $\bigoplus_n M^{\otimes n}$ is not commutative when $M$ is free of rank at least $2$. Hint: compare $e_1 \otimes e_2$ and $e_2 \otimes e_1$.
 6. (C) Let $A$ be an internal $\mathbb{Z}$-grading of a commutative ring with no zero divisors. Show that a unit of $A$ is homogeneous. Hint: compare the highest and the lowest nonzero components of $u$ and $u^{-1}$.
+7. (B) Let $R$ be a ring and $p : M \to M$ a linear map with $p^2 = p$. Show that $M = \ker p \oplus \operatorname{im} p$ is an internal direct sum. Hint: write $m = (m - p(m)) + p(m)$ and use the two-index case of the theorem on internal direct sums.
 
 ### Notes and history
 

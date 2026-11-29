@@ -5,8 +5,8 @@ modules:
   - Mathlib.LinearAlgebra.BilinearForm.Orthogonal
   - Mathlib.LinearAlgebra.SesquilinearForm.Orthogonal
 explains:
-  E3: [LinearMap.BilinForm.orthogonal, LinearMap.BilinForm.isCompl_orthogonal_of_restrict_nondegenerate, LinearMap.BilinForm.finrank_add_finrank_orthogonal]
-  E2: [LinearMap.BilinForm.mem_orthogonal_iff, LinearMap.BilinForm.iIsOrtho, LinearMap.BilinForm.linearIndependent_of_iIsOrtho, LinearMap.BilinForm.isCompl_span_singleton_orthogonal, LinearMap.BilinForm.orthogonal_orthogonal, LinearMap.BilinForm.finrank_orthogonal, LinearMap.BilinForm.restrict_nondegenerate_iff_isCompl_orthogonal, LinearMap.BilinForm.iIsOrtho.nondegenerate_iff_not_isOrtho_basis_self, LinearMap.BilinForm.le_orthogonal_orthogonal, LinearMap.BilinForm.orthogonal_top_eq_ker, LinearMap.BilinForm.span_singleton_inf_orthogonal_eq_bot, Submodule.orthogonalBilin]
+  E3: [LinearMap.BilinForm.iIsOrtho, LinearMap.BilinForm.orthogonal, LinearMap.BilinForm.isCompl_orthogonal_of_restrict_nondegenerate, LinearMap.BilinForm.finrank_add_finrank_orthogonal]
+  E2: [LinearMap.BilinForm.mem_orthogonal_iff, LinearMap.BilinForm.linearIndependent_of_iIsOrtho, LinearMap.BilinForm.isCompl_span_singleton_orthogonal, LinearMap.BilinForm.orthogonal_orthogonal, LinearMap.BilinForm.finrank_orthogonal, LinearMap.BilinForm.restrict_nondegenerate_iff_isCompl_orthogonal, LinearMap.BilinForm.iIsOrtho.nondegenerate_iff_not_isOrtho_basis_self, LinearMap.BilinForm.le_orthogonal_orthogonal, LinearMap.BilinForm.orthogonal_top_eq_ker, LinearMap.BilinForm.span_singleton_inf_orthogonal_eq_bot, Submodule.orthogonalBilin]
   E1: auto
 families: []
 requires: [V08.C01, V07.C06]
@@ -54,10 +54,12 @@ For a reflexive form the side does not matter; the orthogonal $M^{\perp}$ is the
 
 **Definition (Orthogonal family).** A family $(v_i)_{i \in I}$ in $M$ is orthogonal if $B(v_i, v_j) = 0$ for all $i \neq j$. An orthogonal basis is a basis that is an orthogonal family.
 
+An orthogonal basis makes a form as simple as a form can be: in such a basis the matrix is diagonal, with the entries $B(v_i, v_i)$, and $B(x, y) = \sum_i x_i y_i B(v_i, v_i)$ in coordinates. The first properties are direct. A subfamily of an orthogonal family is orthogonal. If $(v_i)$ is orthogonal and $c_i \in R$, then $(c_i v_i)$ is orthogonal, since $B(c_i v_i, c_j v_j) = c_i c_j B(v_i, v_j)$. The condition asks nothing of the values $B(v_i, v_i)$, and a family with a repeated isotropic vector can be orthogonal, as the counterexample below shows. For a family that is orthogonal for a symmetric form, the order of $i$ and $j$ does not matter.
+
 ::: mathlib
 `LinearMap.BilinForm.iIsOrtho` · `Mathlib.LinearAlgebra.BilinearForm.Orthogonal`
 
-`B.iIsOrtho v` states `B (v i) (v j) = 0` for `i ≠ j`; the sesquilinear version is `LinearMap.IsOrthoᵢ`.
+`B.iIsOrtho v` states `B (v i) (v j) = 0` for `i ≠ j`, and `LinearMap.BilinForm.iIsOrtho_def` unfolds it. The sesquilinear version is `LinearMap.IsOrthoᵢ`, which `LinearMap.BilinForm.exists_orthogonal_basis` uses.
 
 <?decl LinearMap.BilinForm.iIsOrtho?>
 :::
@@ -150,6 +152,12 @@ The index of this edition has no declaration for this normal form.
 $$A = \begin{pmatrix} 0 & 1 & 1 \\ 1 & 0 & 1 \\ 1 & 1 & 0 \end{pmatrix}, \qquad B(x, y) = x_1 y_2 + x_2 y_1 + x_1 y_3 + x_3 y_1 + x_2 y_3 + x_3 y_2.$$
 The diagonal is zero, so the proof starts with $v_1 = e_1 + e_2$, with $B(v_1, v_1) = 2$ and $v_1^{\perp} = \{y_1 + y_2 + 2 y_3 = 0\}$. This plane contains $v_2 = e_1 - e_2$, with $B(v_2, v_2) = -2$ and $B(v_2, y) = y_2 - y_1$. A vector orthogonal to both is $v_3 = (1, 1, -1)$, and $A v_3 = (0, 0, 2)$ gives $B(v_3, v_3) = -2$. So the matrix in the basis $v_1, v_2, v_3$ is $\operatorname{diag}(2, -2, -2)$. As a check, $\det A = 2$ and $\det P = 2$ for the matrix $P$ of columns $v_i$, and $(\det P)^2 \det A = 8 = 2 \cdot (-2) \cdot (-2)$.
 
+**Example (Orthogonal families for the dot product).** On $\mathbb{Q}^3$ with $B(x, y) = x_1 y_1 + x_2 y_2 + x_3 y_3$, the family $v_1 = (1, 1, 0)$, $v_2 = (1, -1, 0)$, $v_3 = (0, 0, 1)$ is orthogonal: $B(v_1, v_2) = 1 - 1 = 0$, $B(v_1, v_3) = 0$ and $B(v_2, v_3) = 0$. The values $B(v_i, v_i)$ are $2, 2, 1$, all nonzero, so by the proposition the family is independent, and it is a basis. In it the matrix is $\operatorname{diag}(2, 2, 1)$.
+
+**Example (An orthogonal family that is not a basis).** For the hyperbolic plane of the first example, the family $(v_1)$ with $v_1 = (1, 1)$ alone is orthogonal, since there are no pairs $i \neq j$. It extends to the orthogonal basis $v_1, v_2$. The family $(e_1, e_2)$ is a basis but not orthogonal, since $B(e_1, e_2) = 1$.
+
+**Counterexample (The hypothesis $B(v_i, v_i) \neq 0$ is needed).** In the hyperbolic plane, $B(e_1, e_1) = 0$. So the family $(e_1, e_1)$, indexed by $\{1, 2\}$, is orthogonal: the only pairs $i \neq j$ give $B(e_1, e_1) = 0$. It is not linearly independent, since $e_1 - e_1 = 0$. The proof of the proposition fails at the step $a_j B(v_j, v_j) = 0 \Rightarrow a_j = 0$.
+
 ### The library around it
 
 The sesquilinear versions are in `Mathlib.LinearAlgebra.SesquilinearForm.Orthogonal`. Chapter 6 continues the diagonalization; in the inner product spaces of Volume 16, $W^{\perp}$ is always a complement.
@@ -162,6 +170,7 @@ The sesquilinear versions are in `Mathlib.LinearAlgebra.SesquilinearForm.Orthogo
 4. (B) Let $B$ be symmetric with $2 \neq 0$, and let $x_1, \dots, x_r$ be orthogonal with $B(x_i, x_i) \neq 0$. Show that they extend to an orthogonal basis. Hint: the orthogonal of their span.
 5. (C) Extend the theorem on alternating forms to degenerate alternating forms: show that there is a basis $e_1, f_1, \dots, e_m, f_m, g_1, \dots, g_r$ with the $g_j$ a basis of $V^{\perp}$. Hint: the restriction to a complement of $V^{\perp}$ is nondegenerate.
 6. (C) Let $B$ be symmetric and nondegenerate with $2 \neq 0$ in $K$. Show that $B|_W$ is nondegenerate if and only if $B|_{W^{\perp}}$ is nondegenerate. Hint: the complement theorem and the double orthogonal.
+7. (B) Let $(v_i)$ be an orthogonal basis of $V$ for a form $B$. Show that the number of $i$ with $B(v_i, v_i) = 0$ is $\dim V^{\perp}$, so it does not depend on the orthogonal basis. Hint: $x = \sum_i x_i v_i$ is in $V^{\perp}$ exactly when $x_i B(v_i, v_i) = 0$ for all $i$.
 
 ### Notes and history
 

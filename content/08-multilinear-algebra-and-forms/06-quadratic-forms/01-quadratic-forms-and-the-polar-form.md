@@ -7,8 +7,8 @@ modules:
   - Mathlib.LinearAlgebra.QuadraticForm.IsometryEquiv
   - Mathlib.LinearAlgebra.QuadraticForm.Prod
 explains:
-  E3: [QuadraticMap, QuadraticMap.polar, QuadraticMap.associated]
-  E2: [QuadraticForm, QuadraticMap.map_smul, QuadraticMap.polar_self, QuadraticMap.polarBilin, LinearMap.BilinMap.toQuadraticMap, QuadraticMap.toQuadraticMap_associated, QuadraticMap.associated_toQuadraticMap, QuadraticMap.exists_companion, QuadraticMap.IsometryEquiv, QuadraticMap.Equivalent, QuadraticMap.Isometry, QuadraticMap.prod, QuadraticMap.Anisotropic, QuadraticMap.PosDef, QuadraticMap.weightedSumSquares]
+  E3: [QuadraticMap, QuadraticMap.polar, QuadraticMap.associated, QuadraticForm]
+  E2: [QuadraticMap.map_smul, QuadraticMap.polar_self, QuadraticMap.polarBilin, LinearMap.BilinMap.toQuadraticMap, QuadraticMap.toQuadraticMap_associated, QuadraticMap.associated_toQuadraticMap, QuadraticMap.exists_companion, QuadraticMap.IsometryEquiv, QuadraticMap.Equivalent, QuadraticMap.Isometry, QuadraticMap.prod, QuadraticMap.Anisotropic, QuadraticMap.PosDef, QuadraticMap.weightedSumSquares]
   E1: auto
 families: []
 requires: [V08.C05, V07.C03]
@@ -48,7 +48,17 @@ A structure with `toFun`, the field `toFun_smul : toFun (a • x) = (a * a) • 
 <?decl QuadraticMap?>
 :::
 
+**Definition (Quadratic form).** A quadratic form on $M$ is a quadratic map $Q : M \to R$, with values in the ring of scalars.
+
+Quadratic forms are the main case of quadratic maps. The values lie in $R$, so one can ask which scalars a form represents, which vectors it sends to $0$, and whether it is positive. On a free module with a basis, the coordinate proposition below shows that a quadratic form is a homogeneous polynomial of degree 2 in the coordinates. The first properties follow from the definition. $Q(0) = 0$, $Q(-x) = Q(x)$ and $Q(a x) = a^2 Q(x)$. If $Q$ and $Q'$ are quadratic forms and $a \in R$, then $Q + Q'$ and $a Q$ are quadratic forms, since their polars are $\operatorname{polar}_Q + \operatorname{polar}_{Q'}$ and $a \operatorname{polar}_Q$. So the quadratic forms on $M$ form an $R$-module. For a linear map $f : M' \to M$, the function $Q \circ f$ is a quadratic form on $M'$ with the polar $\operatorname{polar}_Q(f x, f y)$. The product $\lambda(x) \mu(x)$ of two linear forms is a quadratic form, the diagonal of the bilinear form $\lambda(x) \mu(y)$.
+
+::: mathlib
+`QuadraticForm` · `Mathlib.LinearAlgebra.QuadraticForm.Basic`
+
+An abbreviation for `QuadraticMap R M R`, so each result on quadratic maps applies to quadratic forms. The rule $Q(a x) = a^2 Q(x)$ is `QuadraticMap.map_smul`, and the matrix of a form on `n → R` is `QuadraticForm.toMatrix'`.
+
 <?decl QuadraticForm?>
+:::
 
 <?decl QuadraticMap.map_smul?>
 
@@ -166,6 +176,12 @@ On the diagonal the polar is $2 x y = 0$, while $Q(1, 1) = 1$: the polar does no
 
 **Example (Anisotropy depends on the field).** The form $x^2 - 2 y^2$ is anisotropic over $\mathbb{Q}$: if $x^2 = 2 y^2$ with $y \neq 0$, then $(x / y)^2 = 2$, which has no rational solution. Over $\mathbb{R}$ the vector $(\sqrt 2, 1)$ is isotropic.
 
+**Example (The Gaussian norm).** On $\mathbb{Z}^2$ let $Q(a, b) = a^2 + b^2$. It is the diagonal of the dot product, so it is a quadratic form, with the polar $2 (a a' + b b')$. It is the norm $(a + b i)(a - b i)$ of the Gaussian integer $a + b i$. Its first values are $Q(1, 0) = 1$, $Q(1, 1) = 2$, $Q(2, 0) = 4$ and $Q(2, 1) = 5$. It does not represent $3$: a square is $0$ or $1$ modulo $4$, so $a^2 + b^2$ is $0$, $1$ or $2$ modulo $4$. It is positive definite, since $a^2 + b^2 > 0$ for $(a, b) \neq 0$.
+
+**Example (The determinant).** On the module $M_2(R)$ of $2 \times 2$ matrices let $Q(X) = \det X = x_{11} x_{22} - x_{12} x_{21}$. Then $Q(a X) = a^2 \det X$, and
+$$\operatorname{polar}_Q(X, Y) = \det(X + Y) - \det X - \det Y = x_{11} y_{22} + y_{11} x_{22} - x_{12} y_{21} - y_{12} x_{21},$$
+which is bilinear. So $\det$ is a quadratic form. With the trace, $\operatorname{tr}(X) \operatorname{tr}(Y) = x_{11} y_{11} + x_{11} y_{22} + x_{22} y_{11} + x_{22} y_{22}$ and $\operatorname{tr}(X Y) = x_{11} y_{11} + x_{12} y_{21} + x_{21} y_{12} + x_{22} y_{22}$, so $\operatorname{polar}_Q(X, Y) = \operatorname{tr}(X) \operatorname{tr}(Y) - \operatorname{tr}(X Y)$. On the diagonal this gives $\operatorname{tr}(X)^2 - \operatorname{tr}(X^2) = 2 \det X$, as the proposition on the polar on the diagonal says. The form is not anisotropic, since $\det E_{12} = 0$.
+
 ### The library around it
 
 The matrices `QuadraticForm.toMatrix'` and the discriminant are in `Mathlib.LinearAlgebra.QuadraticForm.Basic`, the isometries in the two isometry files, the orthogonal sums in `.Prod`. Section 2 diagonalizes; Chapter 7 builds the Clifford algebra.
@@ -182,6 +198,7 @@ The matrices `QuadraticForm.toMatrix'` and the discriminant are in `Mathlib.Line
 6. (B) Show that the parallelogram law $Q(x + y) + Q(x - y) = 2 Q(x) + 2 Q(y)$ holds for each quadratic map. Hint: compute $\operatorname{polar}_Q(x, y) + \operatorname{polar}_Q(x, -y)$.
 7. (B) Let $2$ be invertible. Show that $Q$ is anisotropic if and only if its associated form has no isotropic vector. Hint: $B_Q(x, x) = Q(x)$.
 8. (C) Over a field $K$ of characteristic 2, show that the polar of each quadratic form on $K^n$ is alternating, and that every alternating form on $K^n$ is the polar of some quadratic form. Hint: for an alternating form with matrix $A$, take the strictly upper triangular part of $A$ as in the coordinate proposition.
+9. (A) Let $\lambda$ and $\mu$ be linear forms on $M$. Show that $Q(x) = \lambda(x) \mu(x)$ is a quadratic form, and compute its polar. Apply this to $Q(x, y) = x y$ on $R^2$. Hint: $\operatorname{polar}_Q(x, y) = \lambda(x) \mu(y) + \lambda(y) \mu(x)$.
 
 ### Notes and history
 
