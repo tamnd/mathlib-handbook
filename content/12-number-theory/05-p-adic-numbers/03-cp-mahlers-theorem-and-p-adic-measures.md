@@ -15,7 +15,7 @@ modules:
   - Mathlib.NumberTheory.Padics.Measure.Monoid
   - Mathlib.NumberTheory.Padics.Measure.AmiceTransform
 explains:
-  E2: [PadicInt.compactSpace, Padic.instProperSpace, PadicComplex.isAlgClosed, mahler_natCast_eq, PadicInt.hasSum_mahler, PadicInt.ext_mahler, PadicInt.continuousAddCharEquiv, AbstractMeasure.dirac_mul_dirac, AbstractMeasure.coeff_amiceTransform]
+  E2: [PadicInt.compactSpace, Padic.instProperSpace, PadicComplex.isAlgClosed, mahler_natCast_eq, PadicInt.ext_mahler, PadicInt.continuousAddCharEquiv, AbstractMeasure.dirac_mul_dirac, AbstractMeasure.coeff_amiceTransform]
   E1: auto
 families: []
 requires: [V12.C01, V13.C03, V14.C08]
@@ -80,6 +80,8 @@ $$f(x) = \sum_{n \ge 0}\Delta^n f(0)\binom{x}{n},$$
 with uniform convergence on $\mathbb{Z}_p$. Conversely, for each sequence $a_n \to 0$ in $E$, the series $\sum_n a_n\binom{x}{n}$ converges to a continuous function with $\Delta^n f(0) = a_n$.
 
 In Lean, `PadicInt.mahlerTerm a n` is the function $x \mapsto \binom{x}{n}a$ in `C(ℤ_[p], E)`, and `PadicInt.mahlerSeries a` is the sum of these terms. The direct statement is `PadicInt.hasSum_mahler`, a `HasSum` in the Banach space `C(ℤ_[p], E)` with the sup norm, and `PadicInt.fwdDiff_tendsto_zero` says that the coefficients tend to $0$. The converse is `PadicInt.hasSum_mahlerSeries`, with `PadicInt.mahlerSeries_apply` for the values and `PadicInt.fwdDiff_mahlerSeries` for the coefficients. Together they give the linear isometry `PadicInt.mahlerEquiv E : C(ℤ_[p], E) ≃ₗᵢ[ℤ_[p]] ZeroAtInftyContinuousMap ℕ E`, which sends $f$ to the sequence $n \mapsto \Delta^n f(0)$ (`PadicInt.mahlerEquiv_apply`). The isometry says $\|f\|_\infty = \max_n |\Delta^n f(0)|$.
+
+Section 4 of this chapter proves it in full.
 
 *About the proof.* Uniqueness of the coefficients follows from $\Delta\binom{x}{k} = \binom{x}{k-1}$, evaluated at $0$. The hard step is $\Delta^n f(0) \to 0$. The function $f$ is uniformly continuous, so $\|f(x) - f(y)\| \le \|f\|/p^s$ when $|x - y| \le p^{-t}$ for a suitable $t$. Then `PadicInt.fwdDiff_iter_le_of_forall_le` bounds $\|\Delta^{n + sp^t}f(0)\| \le \|f\|/p^s$ for all $n$. The proof uses that $\binom{p^t}{j}$ is divisible by $p$ for $0 < j < p^t$, so $\Delta^{p^t}$ is close to the difference $f(x + p^t) - f(x)$. The general bound `IsUltrametricDist.norm_fwdDiff_iter_apply_le` gives $\|\Delta^n f(m)\| \le \|f\|$. Once the coefficients tend to $0$, the series converges, and it agrees with $f$ on $\mathbb{N}$ by the Newton interpolation formula; by density it agrees on $\mathbb{Z}_p$.
 

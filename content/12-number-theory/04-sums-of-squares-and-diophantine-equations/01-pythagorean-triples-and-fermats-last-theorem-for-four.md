@@ -9,8 +9,8 @@ modules:
   - Mathlib.NumberTheory.FLT.MasonStothers
   - Mathlib.NumberTheory.FLT.Polynomial
 explains:
-  E3: [PythagoreanTriple, PythagoreanTriple.coprime_classification', not_fermat_42, fermatLastTheoremFour]
-  E2: [PythagoreanTriple.classification, PythagoreanTriple.coprime_classification, PythagoreanTriple.even_odd_of_coprime, Int.sq_ne_two_mod_four, circleEquivGen, FermatLastTheoremWith, FermatLastTheoremFor, FermatLastTheorem, FermatLastTheoremFor.mono, not_fermatLastTheoremFor_two, Fermat42, Fermat42.Minimal, Fermat42.exists_minimal, Fermat42.not_minimal, FermatLastTheorem.of_odd_primes, fermatLastTheoremThree]
+  E3: [PythagoreanTriple, PythagoreanTriple.coprime_classification', not_fermat_42, fermatLastTheoremFour, PythagoreanTriple.classification]
+  E2: [PythagoreanTriple.coprime_classification, PythagoreanTriple.even_odd_of_coprime, Int.sq_ne_two_mod_four, circleEquivGen, FermatLastTheoremWith, FermatLastTheoremFor, FermatLastTheoremFor.mono, not_fermatLastTheoremFor_two, Fermat42, Fermat42.Minimal, Fermat42.exists_minimal, Fermat42.not_minimal, FermatLastTheorem.of_odd_primes, fermatLastTheoremThree]
   E1: auto
 families: [PythagoreanTriple.*, Fermat42.*, fermatLastTheoremFor_iff_*]
 requires: [V02.C02, V06.C06]
@@ -59,6 +59,8 @@ Remarks. The statement is false for $n = 1$ and $n = 2$. For a given $n$ the sta
 ::: mathlib
 `FermatLastTheorem` · `Mathlib.NumberTheory.FLT.Basic`
 
+Section 6 of this chapter treats this definition in full.
+
 <?decl FermatLastTheorem?>
 :::
 
@@ -90,9 +92,7 @@ For the converse, expand:
 $$(m^2 - n^2)^2 + (2mn)^2 = m^4 - 2m^2n^2 + n^4 + 4m^2n^2 = (m^2 + n^2)^2.$$
 The number $x = m^2 - n^2$ is odd, since $m$ and $n$ have different parities. Let $p$ be a prime with $p \mid x$ and $p \mid y = 2mn$. Then $p \ne 2$, so $p \mid m$ or $p \mid n$. If $p \mid m$, then $p \mid m^2 - x = n^2$ and $p \mid n$, against $\gcd(m, n) = 1$. The case $p \mid n$ is the same. So $\gcd(x, y) = 1$. $\square$
 
-Since each triple is $k$ times a primitive one, every Pythagorean triple has the form
-$$(x, y, z) = \big(k(m^2 - n^2), \ 2kmn, \ \pm k(m^2 + n^2)\big)$$
-or the same with $x$ and $y$ exchanged. Mathlib states both forms.
+Since each triple is $k$ times a primitive one, the primitive classification gives all triples. Mathlib states both forms.
 
 ::: mathlib
 `PythagoreanTriple.coprime_classification'` · `Mathlib.NumberTheory.PythagoreanTriples`
@@ -102,10 +102,16 @@ The theorem in the form above, with the parities written with `% 2`. Mathlib doe
 <?decl PythagoreanTriple.coprime_classification'?>
 :::
 
+**Theorem (Classification of all triples).** A triple $(x, y, z)$ of integers is a Pythagorean triple if and only if there are integers $k, m, n$ such that
+$$(x, y) = \big(k(m^2 - n^2), \ 2kmn\big) \quad\text{or}\quad (x, y) = \big(2kmn, \ k(m^2 - n^2)\big),$$
+and $z = k(m^2 + n^2)$ or $z = -k(m^2 + n^2)$.
+
+*Proof.* If the formulas hold, then $x^2 + y^2 = k^2\big((m^2 - n^2)^2 + (2mn)^2\big) = k^2(m^2 + n^2)^2 = z^2$ by the expansion in the proof above, in each of the four cases. Conversely, let $x^2 + y^2 = z^2$. If $x = y = 0$, then $z = 0$, and $k = 0$ works. Otherwise put $g = \gcd(x, y) \ge 1$. Then $g^2 \mid x^2 + y^2 = z^2$, so $g \mid z$, and $(x_0, y_0, z_0) = (x/g, y/g, z/g)$ is a primitive Pythagorean triple. By the parity lemma one of $x_0, y_0$ is odd. If $x_0$ is even, exchange the roles of $x$ and $y$; this is the second form of $(x, y)$. So let $x_0$ be odd. Then $z_0 \ne 0$, since $z_0 = 0$ gives $x_0 = y_0 = 0$. The primitive classification, applied to $(x_0, y_0, |z_0|)$, gives $m, n$ with $x_0 = m^2 - n^2$, $y_0 = 2mn$ and $|z_0| = m^2 + n^2$. Multiply by $k = g$: $x = k(m^2 - n^2)$, $y = 2kmn$, and $z = \pm k(m^2 + n^2)$ with the sign of $z_0$. $\square$
+
 ::: mathlib
 `PythagoreanTriple.classification` · `Mathlib.NumberTheory.PythagoreanTriples`
 
-The classification of all triples as an equivalence, with the factor `k`, the two orders of `x` and `y`, and the two signs of `z`. The primitive form as an equivalence is `PythagoreanTriple.coprime_classification`.
+The theorem above as an equivalence, with the factor `k`, the two orders of `x` and `y`, and the two signs of `z`. The primitive form as an equivalence is `PythagoreanTriple.coprime_classification`. Mathlib does not make `m` and `n` coprime here, and `k` can be negative.
 
 <?decl PythagoreanTriple.classification?>
 :::
@@ -185,13 +191,15 @@ For $(21, 20, 29)$ the proof gives $u = 25$, $v = 4$, so $m = 5$, $n = 2$.
 
 **Example (Rational points on the circle).** The map $t \mapsto \left(\frac{2t}{1 + t^2}, \frac{1 - t^2}{1 + t^2}\right)$ sends $\mathbb{Q}$ onto the rational points of the circle $X^2 + Y^2 = 1$ other than $(0, -1)$. For $t = n/m$ it gives $\left(\frac{2mn}{m^2 + n^2}, \frac{m^2 - n^2}{m^2 + n^2}\right)$, the triple of the theorem divided by $z$. For $t = 2/5$ the point is $(20/29, 21/29)$. This is `circleEquivGen`.
 
+**Example (A triple that is not primitive).** Take $(x, y, z) = (24, 18, -30)$. Here $g = 6$ and $(x_0, y_0, z_0) = (4, 3, -5)$, with $x_0$ even. Exchange the roles: $3 = 2^2 - 1^2$ and $4 = 2 \cdot 2 \cdot 1$. So $k = 6$, $m = 2$, $n = 1$, with $(x, y) = (2kmn, k(m^2 - n^2))$ and $z = -k(m^2 + n^2)$.
+
 **Counterexample (The parity condition is needed).** Take $m = 3$ and $n = 1$, both odd. The formulas give $(8, 6, 10)$, a Pythagorean triple that is not primitive. So the converse half of the theorem fails without the parity condition.
 
 ### The library around it
 
 The file `Mathlib.NumberTheory.FLT.Basic` gives the translations `fermatLastTheoremFor_iff_int` and `fermatLastTheoremFor_iff_rat` between `ℕ`, `ℤ` and `ℚ`.
 
-For polynomials, Fermat's equation has an elementary proof. The module `Mathlib.NumberTheory.FLT.MasonStothers` proves the Mason and Stothers theorem `Polynomial.abc`: if $a, b, c$ are nonzero polynomials over a field, $a$ and $b$ are coprime and $a + b + c = 0$, then each of $\deg a$, $\deg b$, $\deg c$ is less than the degree of the radical $\operatorname{rad}(abc)$, the product of the distinct irreducible factors, or else the three derivatives vanish. The second case is needed in characteristic $p$, where $a = X^p$ has derivative $0$. The proof bounds the degree of the Wronskian $ab' - a'b$, which $abc/\operatorname{rad}(abc)$ divides. The module `Mathlib.NumberTheory.FLT.Polynomial` deduces `Polynomial.flt`: for $n \geq 3$ with $n \neq 0$ in the field, coprime nonzero polynomials with $a^n + b^n = c^n$ are constant. In outline, $\operatorname{rad}(a^n b^n c^n)$ has degree at most $\deg a + \deg b + \deg c$, and the theorem gives $n \deg a < \deg a + \deg b + \deg c$ and the same for $b$ and $c$; the sum of the three inequalities fails for $n \geq 3$. The general form `Polynomial.flt_catalan` treats $ua^p + vb^q + wc^r = 0$ with $\frac1p + \frac1q + \frac1r \leq 1$, and `fermatLastTheoremWith'_polynomial` states the result as `FermatLastTheoremWith' k[X] n`, without the coprimality hypothesis: each solution is a common factor times units.
+For polynomials, Fermat's equation has an elementary proof. Section 6 of this chapter proves it in full. The module `Mathlib.NumberTheory.FLT.MasonStothers` proves the Mason and Stothers theorem `Polynomial.abc`: if $a, b, c$ are nonzero polynomials over a field, $a$ and $b$ are coprime and $a + b + c = 0$, then each of $\deg a$, $\deg b$, $\deg c$ is less than the degree of the radical $\operatorname{rad}(abc)$, the product of the distinct irreducible factors, or else the three derivatives vanish. The second case is needed in characteristic $p$, where $a = X^p$ has derivative $0$. The proof bounds the degree of the Wronskian $ab' - a'b$, which $abc/\operatorname{rad}(abc)$ divides. The module `Mathlib.NumberTheory.FLT.Polynomial` deduces `Polynomial.flt`: for $n \geq 3$ with $n \neq 0$ in the field, coprime nonzero polynomials with $a^n + b^n = c^n$ are constant. In outline, $\operatorname{rad}(a^n b^n c^n)$ has degree at most $\deg a + \deg b + \deg c$, and the theorem gives $n \deg a < \deg a + \deg b + \deg c$ and the same for $b$ and $c$; the sum of the three inequalities fails for $n \geq 3$. The general form `Polynomial.flt_catalan` treats $ua^p + vb^q + wc^r = 0$ with $\frac1p + \frac1q + \frac1r \leq 1$, and `fermatLastTheoremWith'_polynomial` states the result as `FermatLastTheoremWith' k[X] n`, without the coprimality hypothesis: each solution is a common factor times units.
 
 Common errors of a learner:
 
@@ -207,7 +215,8 @@ Common errors of a learner:
 5. (B) Find all solutions of $x^2 + 2y^2 = z^2$ in positive coprime integers. Hint: imitate the proof with $2y^2 = (z - x)(z + x)$.
 6. (B) Prove that there is no right triangle with integer sides whose area is a square. Hint: if $x^2 + y^2 = z^2$ and $xy/2 = w^2$, then $z^4 - (2xy)^2 = (x^2 - y^2)^2$; deduce a solution of $X^4 - Y^4 = Z^2$ and show by a descent like the one of the theorem that this equation has no solution with $XYZ \ne 0$.
 7. (B) Show that Fermat's last theorem for the exponent $3$ gives it for the exponents $6$, $9$ and $12$, and that the theorem of this section gives it for $8$ and $12$. Which exponents below $20$ are covered by the cases $3$ and $4$ together?
-8. (C) Show that $x^4 + y^4 = 2z^2$ has only the solutions with $x^2 = y^2 = |z|$. Hint: $\left(\frac{x^4 - y^4}{2}\right)^2 = z^4 - (xy)^4$, and exercise 6 shows that $X^4 - Y^4 = Z^2$ forces $Z = 0$ when $XY \ne 0$.
+8. (A) Write $(-15, 36, 39)$ in the form of the classification of all triples. Is the triple $(k, m, n)$ unique?
+9. (C) Show that $x^4 + y^4 = 2z^2$ has only the solutions with $x^2 = y^2 = |z|$. Hint: $\left(\frac{x^4 - y^4}{2}\right)^2 = z^4 - (xy)^4$, and exercise 6 shows that $X^4 - Y^4 = Z^2$ forces $Z = 0$ when $XY \ne 0$.
 
 ### Notes and history
 

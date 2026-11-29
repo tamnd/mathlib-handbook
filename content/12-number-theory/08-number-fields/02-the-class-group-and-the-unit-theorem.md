@@ -15,8 +15,8 @@ modules:
   - Mathlib.NumberTheory.FunctionField
   - Mathlib.NumberTheory.ClassNumber.FunctionField
 explains:
-  E3: [NumberField.classNumber, NumberField.exists_ideal_in_class_of_norm_le, NumberField.Units.rank, NumberField.Units.exist_unique_eq_mul_prod]
-  E2: [NumberField.RingOfIntegers.instFintypeClassGroup, NumberField.classNumber_eq_one_iff, NumberField.classNumber_pos, Rat.classNumber_eq, NumberField.minkowskiNormBound, NumberField.RingOfIntegers.isPrincipalIdealRing_of_abs_discr_lt, ClassGroup.fintypeOfAdmissibleOfFinite, IsCyclotomicExtension.Rat.three_pid, IsCyclotomicExtension.Rat.five_pid, IsCyclotomicExtension.Rat.seven_pid, NumberField.InfinitePlace, NumberField.InfinitePlace.IsReal, NumberField.InfinitePlace.IsComplex, NumberField.InfinitePlace.nrRealPlaces, NumberField.InfinitePlace.nrComplexPlaces, NumberField.InfinitePlace.card_add_two_mul_card_eq_rank, NumberField.isUnit_iff_norm, NumberField.Units.torsion, NumberField.Units.mem_torsion, NumberField.Units.torsionOrder, NumberField.Units.torsionOrder_eq_two_of_odd_finrank, NumberField.Units.logEmbedding, NumberField.Units.unitLattice, NumberField.Units.fundSystem, NumberField.Units.finrank_modTorsion]
+  E3: [NumberField.classNumber, NumberField.exists_ideal_in_class_of_norm_le, NumberField.RingOfIntegers.instFintypeClassGroup, NumberField.Units.rank, NumberField.Units.exist_unique_eq_mul_prod]
+  E2: [NumberField.classNumber_eq_one_iff, NumberField.classNumber_pos, Rat.classNumber_eq, NumberField.minkowskiNormBound, NumberField.RingOfIntegers.isPrincipalIdealRing_of_abs_discr_lt, ClassGroup.fintypeOfAdmissibleOfFinite, IsCyclotomicExtension.Rat.three_pid, IsCyclotomicExtension.Rat.five_pid, IsCyclotomicExtension.Rat.seven_pid, NumberField.InfinitePlace, NumberField.InfinitePlace.IsReal, NumberField.InfinitePlace.IsComplex, NumberField.InfinitePlace.nrRealPlaces, NumberField.InfinitePlace.nrComplexPlaces, NumberField.InfinitePlace.card_add_two_mul_card_eq_rank, NumberField.isUnit_iff_norm, NumberField.Units.torsion, NumberField.Units.mem_torsion, NumberField.Units.torsionOrder, NumberField.Units.torsionOrder_eq_two_of_odd_finrank, NumberField.Units.logEmbedding, NumberField.Units.unitLattice, NumberField.Units.fundSystem, NumberField.Units.finrank_modTorsion]
   E1: auto
 families: [NumberField.Units.*, NumberField.InfinitePlace.*]
 requires: [V06.C06, V07.C07, V12.C04]
@@ -32,7 +32,7 @@ reviewed_by: []
 
 ### Overview
 
-In $\mathbb{Z}$, every ideal is principal and every unit is $\pm1$. In the ring of integers $\mathcal{O}_K$ of a number field, both facts fail, and two finitely generated abelian groups measure the failure. The class group is the group of the ideals modulo the principal ideals; it is finite, and its order is the class number $h_K$. The unit group $\mathcal{O}_K^\times$ is a finite group of roots of unity times a free abelian group of rank $r_1 + r_2 - 1$, by Dirichlet's unit theorem. This section states both theorems as Mathlib has them, computes $h_K = 2$ for $\mathbb{Q}(\sqrt{-5})$ in full, and connects the unit theorem with Pell's equation of Chapter 4.
+In $\mathbb{Z}$, every ideal is principal and every unit is $\pm1$. In the ring of integers $\mathcal{O}_K$ of a number field, both facts fail, and two finitely generated abelian groups measure the failure. The class group is the group of the ideals modulo the principal ideals; it is finite, and its order is the class number $h_K$. The unit group $\mathcal{O}_K^\times$ is a finite group of roots of unity times a free abelian group of rank $r_1 + r_2 - 1$, by Dirichlet's unit theorem. This section proves that the class group is finite, states the unit theorem as Mathlib has it, computes $h_K = 2$ for $\mathbb{Q}(\sqrt{-5})$ in full, and connects the unit theorem with Pell's equation of Chapter 4.
 
 The ring $\mathcal{O}_K$ is a Dedekind domain (Section 1): each nonzero ideal is a product of prime ideals in exactly one way. This fact is cited from Mathlib.
 
@@ -72,7 +72,7 @@ The ring $\mathcal{O}_K$ is a Dedekind domain (Section 1): each nonzero ideal is
 
 **Theorem (Minkowski bound, cited).** Let $K$ have degree $n$ and $r_2$ complex places. Every class of $\mathrm{Cl}(K)$ contains an integral ideal $I$ with
 $$N(I) \le M_K = \left(\frac4\pi\right)^{r_2}\frac{n!}{n^n}\sqrt{|d_K|}.$$
-Since there are only finitely many integral ideals of a given norm, $\mathrm{Cl}(K)$ is finite.
+Since there are only finitely many integral ideals of a given norm, $\mathrm{Cl}(K)$ is finite. The next theorem proves this finiteness in full, with a weaker bound.
 
 The proof applies Minkowski's theorem on convex bodies to the lattice of an ideal in $\mathbb{R}^{r_1} \times \mathbb{C}^{r_2}$. It is not given here.
 
@@ -83,6 +83,31 @@ The proof applies Minkowski's theorem on convex bodies to the lattice of an idea
 
 <?decl NumberField.exists_ideal_in_class_of_norm_le?>
 :::
+
+Section 1 gives the norm $N(I) = |\mathcal{O}_K/I|$ of a nonzero ideal, with $N(IJ) = N(I)N(J)$ and $N(\alpha\mathcal{O}_K) = |N_{K/\mathbb{Q}}(\alpha)|$. These facts are cited from Mathlib (`Ideal.absNorm_span_singleton` for the second). The finiteness of $\mathrm{Cl}(K)$ does not need the exact constant $M_K$. The next proof gives a weaker constant by a pigeonhole argument, with full details.
+
+**Theorem (finiteness of the class group).** $\mathrm{Cl}(K)$ is finite.
+
+*Proof.* Let $\omega_1, \dots, \omega_n$ be a $\mathbb{Z}$-basis of $\mathcal{O}_K$ (Section 1), let $\sigma_1, \dots, \sigma_n$ be the embeddings $K \to \mathbb{C}$, and let $C = \prod_{j=1}^{n}\sum_{i=1}^{n}|\sigma_j(\omega_i)|$.
+
+Step 1: each nonzero ideal $J$ contains an $\alpha \ne 0$ with $|N(\alpha)| \le C\,N(J)$. Let $m = \lfloor N(J)^{1/n}\rfloor$, so $(m + 1)^n > N(J)$. There are $(m + 1)^n$ elements $\sum_i a_i\omega_i$ with integers $0 \le a_i \le m$, and only $N(J)$ classes modulo $J$. So two of them are congruent modulo $J$, and their difference $\alpha = \sum_i b_i\omega_i$ is a nonzero element of $J$ with $|b_i| \le m$. Then
+$$|N(\alpha)| = \prod_j\left|\sum_i b_i\sigma_j(\omega_i)\right| \le \prod_j m\sum_i|\sigma_j(\omega_i)| = m^nC \le C\,N(J).$$
+
+Step 2: each class contains an integral ideal of norm at most $C$. Let $c \in \mathrm{Cl}(K)$, and let $J$ be an integral ideal in the class $c^{-1}$. Take $\alpha$ as in Step 1. Since $\alpha\mathcal{O}_K \subseteq J$, the fractional ideal $I = \alpha J^{-1}$ is contained in $JJ^{-1} = \mathcal{O}_K$, so $I$ is an integral ideal, and $IJ = \alpha\mathcal{O}_K$. Its class is $[J]^{-1} = c$, and $N(I) = |N(\alpha)|/N(J) \le C$.
+
+Step 3: there are finitely many ideals $I$ with $N(I) = k$, for each $k \ge 1$. The group $\mathcal{O}_K/I$ has order $k$, so $k \cdot 1 \in I$ and $I \supseteq k\mathcal{O}_K$. The ideals that contain $k\mathcal{O}_K$ correspond to ideals of the ring $\mathcal{O}_K/k\mathcal{O}_K$, which has $k^n$ elements. So there are finitely many.
+
+By Steps 2 and 3, the finite set of integral ideals of norm at most $C$ meets every class. So $\mathrm{Cl}(K)$ is finite. $\square$
+
+::: mathlib
+`NumberField.RingOfIntegers.instFintypeClassGroup` · `Mathlib.NumberTheory.NumberField.ClassNumber`
+
+The instance is `Fintype (ClassGroup (𝓞 K))`. Mathlib builds it as `ClassGroup.fintypeOfAdmissibleOfFinite ℚ K AbsoluteValue.absIsAdmissible`, a general form of the pigeonhole argument above, which works for each finite extension of the fraction field of a ring with an admissible absolute value. The finiteness of Step 3 is `Ring.HasFiniteQuotients.finite_absNorm_eq`.
+
+<?decl NumberField.RingOfIntegers.instFintypeClassGroup?>
+:::
+
+**Example.** For $K = \mathbb{Q}(i)$ with basis $1, i$, both embeddings give $|1| + |i| = 2$, so $C = 4$. Each class contains an ideal of norm at most $4$. The ideals of norm $2$ and $4$ are $(1 + i)$ and $(2)$, both principal, and there is no ideal of norm $3$, since $3$ is prime in $\mathbb{Z}[i]$ and $N(3\mathbb{Z}[i]) = 9$. So $h_K = 1$, as the Minkowski bound also gives in the examples.
 
 **Theorem.** The class number of $K = \mathbb{Q}(\sqrt{-5})$ is $2$.
 
@@ -100,7 +125,7 @@ The ideal $P$ is not principal. If $P = (\alpha)$, then $|N(\alpha)| = N(P) = 2$
 
 **Theorem (Dirichlet's unit theorem, cited in part).** $\mathcal{O}_K^\times \cong \mu_K \times \mathbb{Z}^r$ with $r = r_1 + r_2 - 1$. There are fundamental units $\varepsilon_1, \dots, \varepsilon_r$ such that every unit is uniquely $\zeta\varepsilon_1^{e_1}\cdots\varepsilon_r^{e_r}$ with $\zeta \in \mu_K$ and $e_i \in \mathbb{Z}$.
 
-*About the proof.* By the norm (Section 1), $\prod_w w(u)^{m_w} = |N(u)| = 1$, so the image of $L$ lies in the hyperplane $H = \{\sum_w x_w = 0\}$ of dimension $r$. The argument of the proposition, with the bound $e^R$ instead of $1$, shows that $L(\mathcal{O}_K^\times)$ meets each ball in a finite set, so it is a lattice of rank at most $r$ in $H$. By the proposition, $\mathcal{O}_K^\times/\mu_K \cong L(\mathcal{O}_K^\times)$ is free (Volume 7, Chapter 7). That the rank is exactly $r$ needs units with prescribed sizes at the places, and these come from Minkowski's theorem; this step is cited.
+*About the proof.* By the norm (Section 1), $\prod_w w(u)^{m_w} = |N(u)| = 1$, so the image of $L$ lies in the hyperplane $H = \{\sum_w x_w = 0\}$ of dimension $r$. The argument of the proposition, with the bound $e^R$ instead of $1$, shows that $L(\mathcal{O}_K^\times)$ meets each ball in a finite set, so it is a lattice of rank at most $r$ in $H$. By the proposition, $\mathcal{O}_K^\times/\mu_K \cong L(\mathcal{O}_K^\times)$ is free (Volume 7, Chapter 7). That the rank is exactly $r$ needs units with prescribed sizes at the places, and these come from Minkowski's theorem. Section 10 of this chapter proves this step and the whole theorem in full.
 
 ::: mathlib
 `NumberField.Units.exist_unique_eq_mul_prod` · `Mathlib.NumberTheory.NumberField.Units.DirichletTheorem`
@@ -140,8 +165,9 @@ Common errors of a learner:
 3. (A) Check the ideal equations $(3) = QQ'$ and $(1 + \sqrt{-5}) = PQ$ of the counterexample.
 4. (B) Show that $\mathbb{Q}(\sqrt{-6})$ has class number $2$, by the method used for $\mathbb{Q}(\sqrt{-5})$.
 5. (B) Show that the fundamental unit of $\mathbb{Q}(\sqrt5)$ is $\varphi = \frac{1 + \sqrt5}{2}$, and find the fundamental solution of $x^2 - 5y^2 = 1$ from it.
-6. (B) Show that if $h_K$ is odd and $I^2$ is principal, then $I$ is principal.
-7. (C) Let $p \equiv 1 \pmod 4$ be prime. Use $h_{\mathbb{Q}(i)} = 1$ to show again that $p$ is a sum of two squares, through the factorization of the ideal $(p)$ in $\mathbb{Z}[i]$.
+6. (B) Compute the constant $C$ of the proof of finiteness for $\mathbb{Q}(\sqrt{-5})$ with the basis $1, \sqrt{-5}$, and compare it with $M_K$.
+7. (B) Show that if $h_K$ is odd and $I^2$ is principal, then $I$ is principal.
+8. (C) Let $p \equiv 1 \pmod 4$ be prime. Use $h_{\mathbb{Q}(i)} = 1$ to show again that $p$ is a sum of two squares, through the factorization of the ideal $(p)$ in $\mathbb{Z}[i]$.
 
 ### Notes and history
 

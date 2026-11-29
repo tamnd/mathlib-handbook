@@ -7,7 +7,7 @@ modules:
   - Mathlib.NumberTheory.Ostrowski
   - Mathlib.NumberTheory.RatFunc.Ostrowski
 explains:
-  E3: [padicNorm, padicNorm.nonarchimedean, Padic, Rat.AbsoluteValue.equiv_real_or_padic]
+  E3: [padicNorm, padicNorm.nonarchimedean, Padic, Rat.AbsoluteValue.equiv_real_or_padic, RatFunc.valuation_isEquiv_infty_or_adic]
   E2: [padicNorm.mul, padicNorm.add_eq_max_of_ne, padicNorm.dvd_iff_norm_le, padicNorm.values_discrete, padicNorm.padicNorm_p_of_prime, padicNorm.int_lt_one_iff, padicNormE, PadicSeq, PadicSeq.stationary, Padic.complete, Padic.rat_dense, Padic.valuation, Padic.norm_eq_zpow_neg_valuation, Padic.add_eq_max_of_ne, Rat.AbsoluteValue.padic, Rat.AbsoluteValue.real, Rat.AbsoluteValue.equiv_real_of_unbounded, Rat.AbsoluteValue.equiv_padic_of_bounded]
   E1: auto
 families: [padicNorm.*, Padic.*, PadicSeq.*, Rat.AbsoluteValue.*]
@@ -107,6 +107,24 @@ The statement: for `f : AbsoluteValue ℚ ℝ` with `f.IsNontrivial`, `f ≈ Rat
 <?decl Rat.AbsoluteValue.equiv_real_or_padic?>
 :::
 
+The same method works for the field $K(X)$ of rational functions over a field $K$. Here a valuation is a map $v$ from $K(X)$ to $\Gamma \cup \{0\}$, for an ordered commutative group $\Gamma$ written multiplicatively, with $v(f) = 0$ only for $f = 0$, $v(fg) = v(f)v(g)$ and $v(f + g) \le \max(v(f), v(g))$. It is trivial on $K$ if $v(c) = 1$ for all $c \in K^\times$, and nontrivial if $v(f) \ne 1$ for some $f \ne 0$. Two valuations $v, w$ are equivalent if $v(f) \le v(g) \iff w(f) \le w(g)$ for all $f, g$. The valuation at infinity is $v_\infty(p/q) = e^{\deg p - \deg q}$. For a monic irreducible $\pi \in K[X]$, the $\pi$-adic valuation is $v_\pi(f) = e^{-\operatorname{ord}_\pi f}$, where $\operatorname{ord}_\pi(\pi^e p/q) = e$ for $p, q$ prime to $\pi$.
+
+**Theorem (Ostrowski for $K(X)$).** Let $v$ be a nontrivial valuation on $K(X)$ that is trivial on $K$. Then exactly one of the following holds: $v$ is equivalent to $v_\infty$, or $v$ is equivalent to $v_\pi$ for a monic irreducible $\pi$. In the second case $\pi$ is unique.
+
+*Proof.* Case 1: $v(X) > 1$. Let $p = \sum_{i \le n} c_i X^i$ with $c_n \ne 0$. The nonzero terms have the distinct values $v(X)^i$, and for a valuation $v(a + b) = \max(v(a), v(b))$ when $v(a) \ne v(b)$, by the same argument as for $|\cdot|_p$. So $v(p) = v(X)^n = v(X)^{\deg p}$, and $v(p/q) = v(X)^{\deg p - \deg q}$. Since $v(X) > 1$, $v(f) \le v(g)$ holds if and only if $\deg f \le \deg g$, with $\deg(p/q) = \deg p - \deg q$ and $f, g \ne 0$. The same holds for $v_\infty$, so $v$ and $v_\infty$ are equivalent.
+
+Case 2: $v(X) \le 1$. Then $v(p) \le 1$ for every polynomial $p$ by the ultrametric inequality. Let $P = \{p \in K[X] : v(p) < 1\}$. As in the proof for $\mathbb{Q}$, $P$ is a prime ideal, and $1 \notin P$. Since $v$ is nontrivial, $v(p/q) \ne 1$ for some polynomials $p, q$, so $v(p) < 1$ or $v(q) < 1$, and $P \ne 0$. The ring $K[X]$ is a principal ideal domain, so $P = (\pi)$ for a monic irreducible $\pi$. Each nonzero polynomial is $\pi^e g$ with $\pi \nmid g$, so $g \notin P$, $v(g) = 1$ and $v(\pi^e g) = v(\pi)^e$. So $v(f) = v(\pi)^{\operatorname{ord}_\pi f}$ for $f \ne 0$, with $v(\pi) < 1$. Then $v(f) \le v(g)$ if and only if $\operatorname{ord}_\pi f \ge \operatorname{ord}_\pi g$, and the same holds for $v_\pi$.
+
+Exactly one case. An equivalence keeps the comparison of $v(X)$ with $v(1) = 1$. Here $v_\infty(X) = e > 1$, while $v_\pi(X) \le 1$ since $X$ is a polynomial. So no valuation is equivalent to both. If $v$ is equivalent to $v_\pi$ and to $v_\rho$, then $v_\pi$ and $v_\rho$ are equivalent. From $v_\pi(\pi) < 1$ follows $v_\rho(\pi) < 1$, so $\rho \mid \pi$, and $\rho = \pi$ since both are monic irreducible. $\square$
+
+::: mathlib
+`RatFunc.valuation_isEquiv_infty_or_adic` · `Mathlib.NumberTheory.RatFunc.Ostrowski`
+
+The theorem as `Xor (v.IsEquiv (inftyValuation K)) (∃! u : HeightOneSpectrum K[X], v.IsEquiv (u.valuation _))`, with the instances `v.IsTrivialOn K` and `v.IsNontrivial`. A height one prime `u` of `K[X]` is the ideal $(\pi)$ of the proof. The two cases are `RatFunc.valuation_isEquiv_inftyValuation_of_one_lt_valuation_X` and `RatFunc.valuation_isEquiv_adic_of_valuation_X_le_one`.
+
+<?decl RatFunc.valuation_isEquiv_infty_or_adic?>
+:::
+
 **Lemma (Stationary norms).** Let $(a_n)$ be a Cauchy sequence in $\mathbb{Q}$ for $|\cdot|_p$ that is not null. Then $|a_n|_p$ is constant for $n$ large.
 
 *Proof.* Since the sequence is not null, there is $\varepsilon > 0$ with $|a_m|_p \ge \varepsilon$ for infinitely many $m$. Choose $N$ with $|a_n - a_m|_p < \varepsilon$ for $n, m \ge N$, and fix $m \ge N$ with $|a_m|_p \ge \varepsilon$. For $n \ge N$, $|a_n - a_m|_p < |a_m|_p$, so by property (3) $|a_n|_p = |(a_n - a_m) + a_m|_p = |a_m|_p$. $\square$
@@ -145,11 +163,14 @@ For $p = 2$ it reads $-1 = 1 + 2 + 4 + \cdots$.
 
 **Counterexample (The usual absolute value is archimedean).** $|1 + 1| = 2 > \max(|1|, |1|)$. More generally, a nonarchimedean absolute value has $f(n) \le 1$ for each integer $n$, by induction on $n$, so case 1 of Ostrowski's theorem is exactly the archimedean case.
 
+**Example (Valuations of $\mathbb{Q}(X)$).** Let $f = \frac{X^2 + 1}{X(X - 1)^3}$. Then $v_\infty(f) = e^{2 - 4} = e^{-2}$, $v_X(f) = e$, $v_{X-1}(f) = e^3$, and $v_{X^2+1}(f) = e^{-1}$. For every other monic irreducible $\pi$, $v_\pi(f) = 1$. The valuation $v(f) = 2^{-\operatorname{ord}_{X^2+1} f}$ with values in the positive reals is equivalent to $v_{X^2 + 1}$, as in case 2.
+
+
 ### The library around it
 
 Mathlib has three norms in this area: `padicNorm p` on `ℚ`, `padicNormE` on `ℚ_[p]` with rational values, and the real norm `‖x‖`. The completion `CauSeq.Completion` also builds `ℝ`, so `ℚ_[p]` and `ℝ` come from one construction. The valuation has the lemmas `Padic.valuation_mul` and `Padic.le_valuation_add`.
 
-`Mathlib.NumberTheory.RatFunc.Ostrowski` proves the analogue of Ostrowski's theorem for the field of rational functions `RatFunc K` over a field $K$. Here the objects are valuations `v` that are trivial on $K$ (`Valuation.IsTrivialOn K v`) and nontrivial. `RatFunc.valuation_isEquiv_infty_or_adic` says that exactly one of two cases holds: `v` is equivalent to the valuation at infinity `RatFunc.inftyValuation K`, or `v` is equivalent to the adic valuation of a height one prime of `Polynomial K`, that is, of a monic irreducible polynomial. The value of `v` on `RatFunc.X` decides the case. If $v(X) > 1$, then `RatFunc.valuation_isEquiv_inftyValuation_of_one_lt_valuation_X` gives the place at infinity, because `RatFunc.valuation_eq_valuation_X_zpow_intDegree_of_one_lt_valuation_X` computes $v(f) = v(X)^{\deg f}$. If $v(X) \leq 1$, then the polynomials with value less than $1$ form a prime ideal `RatFunc.valuationIdeal`, its generator of least degree is `RatFunc.uniformizingPolynomial`, and `RatFunc.valuation_isEquiv_adic_of_valuation_X_le_one` gives the adic case. `RatFunc.adicValuation_ne_inftyValuation` and `RatFunc.adicValuation_not_isEquiv_infty_valuation` show that the two cases do not overlap. This is the same picture as for `ℚ`, with the place at infinity in the role of the real absolute value.
+`Mathlib.NumberTheory.RatFunc.Ostrowski` proves the analogue of Ostrowski's theorem for the field of rational functions `RatFunc K` over a field $K$. The theorem above proves it in full; this paragraph gives the names of the steps. Here the objects are valuations `v` that are trivial on $K$ (`Valuation.IsTrivialOn K v`) and nontrivial. `RatFunc.valuation_isEquiv_infty_or_adic` says that exactly one of two cases holds: `v` is equivalent to the valuation at infinity `RatFunc.inftyValuation K`, or `v` is equivalent to the adic valuation of a height one prime of `Polynomial K`, that is, of a monic irreducible polynomial. The value of `v` on `RatFunc.X` decides the case. If $v(X) > 1$, then `RatFunc.valuation_isEquiv_inftyValuation_of_one_lt_valuation_X` gives the place at infinity, because `RatFunc.valuation_eq_valuation_X_zpow_intDegree_of_one_lt_valuation_X` computes $v(f) = v(X)^{\deg f}$. If $v(X) \leq 1$, then the polynomials with value less than $1$ form a prime ideal `RatFunc.valuationIdeal`, its generator of least degree is `RatFunc.uniformizingPolynomial`, and `RatFunc.valuation_isEquiv_adic_of_valuation_X_le_one` gives the adic case. `RatFunc.adicValuation_ne_inftyValuation` and `RatFunc.adicValuation_not_isEquiv_infty_valuation` show that the two cases do not overlap. This is the same picture as for `ℚ`, with the place at infinity in the role of the real absolute value.
 
 Common errors of a learner:
 
@@ -164,7 +185,8 @@ Common errors of a learner:
 4. (B) Show that in $\mathbb{Q}_p$ every open ball $B(a, r) = \{x : |x - a|_p < r\}$ is also closed, and that each point of the ball is a center: $B(b, r) = B(a, r)$ for $b \in B(a, r)$.
 5. (B) Show that $\sum_{n\ge0} n!$ converges in $\mathbb{Q}_p$ for each prime $p$.
 6. (B) Show that $\mathbb{Q}_p$ has no order compatible with the field structure. Hint: Section 2 shows that $1 - p$ is a square in $\mathbb{Q}_p$ for $p$ odd and that $-7$ is a square in $\mathbb{Q}_2$; in an ordered field a square is not negative.
-7. (C) Prove the product formula $|q|\prod_p|q|_p = 1$ for $q \in \mathbb{Q}^\times$, and deduce that if $|q|_p \le 1$ for every prime $p$, then $q \in \mathbb{Z}$.
+7. (B) Let $K$ be a field. Show that $v_\infty$ on $K(X)$ is the $X$-adic valuation composed with the automorphism $f(X) \mapsto f(1/X)$, and deduce the case 1 of the theorem for $K(X)$ from case 2.
+8. (C) Prove the product formula $|q|\prod_p|q|_p = 1$ for $q \in \mathbb{Q}^\times$, and deduce that if $|q|_p \le 1$ for every prime $p$, then $q \in \mathbb{Z}$.
 
 ### Notes and history
 

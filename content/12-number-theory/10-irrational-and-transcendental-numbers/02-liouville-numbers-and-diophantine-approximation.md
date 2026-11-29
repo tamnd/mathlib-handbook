@@ -12,7 +12,7 @@ modules:
   - Mathlib.NumberTheory.SiegelsLemma
   - Mathlib.NumberTheory.NumberField.House
 explains:
-  E2: [Liouville.transcendental, liouville_liouvilleNumber, LiouvilleWith.irrational, volume_setOfPred_liouville, dense_liouville, AddCircle.exists_norm_nsmul_le, Int.Matrix.exists_ne_zero_int_vec_norm_le, NumberField.one_le_house_of_isIntegral]
+  E2: [liouville_liouvilleNumber, LiouvilleWith.irrational, volume_setOfPred_liouville, dense_liouville, Int.Matrix.exists_ne_zero_int_vec_norm_le, NumberField.one_le_house_of_isIntegral]
   E1: auto
 families: []
 requires: [V12.C04, V12.C08, V13, V18]
@@ -48,7 +48,7 @@ The Lean form is `Liouville.exists_pos_real_of_irrational_root`, with the denomi
 
 *Proof.* Let $x$ be a Liouville number. It is irrational (`Liouville.irrational`): if $x = p/q$, then for $a/b \ne x$, $|x - a/b| \ge 1/(qb)$, and this is not less than $1/b^n$ for $b^{n-1} > q$. Suppose that $x$ is a root of a nonzero $f$ of degree $d$. With $A$ from the proposition, choose $n$ with $2^{n-d} > 1/A$. A Liouville approximation $a/b$ with this $n$ gives $A/b^d \le |x - a/b| < 1/b^n$, so $b^{n-d} < 1/A$, which is false for $b \ge 2$. $\square$
 
-In Lean, `Liouville.transcendental` concludes `Transcendental ℤ x`.
+In Lean, `Liouville.transcendental` concludes `Transcendental ℤ x`. Section 4 of this chapter proves it in full.
 
 #### Liouville's constant
 
@@ -58,7 +58,7 @@ In Lean, `Liouville.transcendental` concludes `Transcendental ℤ x`.
 
 *Proof.* The partial sum is $p_k / m^{k!}$ for an integer $p_k$, since $i! \mid k!$ for $i \le k$ (`LiouvilleNumber.partialSum_eq_rat`). The remainder is positive (`LiouvilleNumber.remainder_pos`), so $x \ne p_k/m^{k!}$. It is at most a geometric series with first term $m^{-(k+1)!}$ and ratio $1/m$, so it is at most $\frac{m}{m - 1} m^{-(k+1)!} \le 2 m^{-(k+1)!}$, and this is less than $(m^{k!})^{-k}$ (`LiouvilleNumber.remainder_lt`). With $b = m^{k!}$, $|x - p_k/b| < b^{-k}$ for every $k$. $\square$
 
-The Lean statements are `liouville_liouvilleNumber` and `transcendental_liouvilleNumber`. The inequality steps are `LiouvilleNumber.remainder_lt'` and `LiouvilleNumber.aux_calc`.
+The Lean statements are `liouville_liouvilleNumber` and `transcendental_liouvilleNumber`. The inequality steps are `LiouvilleNumber.remainder_lt'` and `LiouvilleNumber.aux_calc`. Section 4 of this chapter gives the proof with all the steps.
 
 #### Liouville numbers with an exponent
 
@@ -90,7 +90,7 @@ On the circle $\mathbb{R}/\mathbb{Z}$, the elements of order $n$ are the fractio
 
 The proof in Mathlib uses, for each prime $p$, the ergodicity of the maps $y \mapsto p y$ and $y \mapsto p y + 1/p$ on the circle. It is not given here. The Lean statement is `AddCircle.addWellApproximable_ae_empty_or_univ`.
 
-The module also proves Dirichlet's approximation theorem on the circle. `AddCircle.exists_norm_nsmul_le` says that for $\xi$ in $\mathbb{R}/T\mathbb{Z}$ and $n \ge 1$ there is $1 \le j \le n$ with $\|j\xi\| \le T/(n + 1)$. The proof is the pigeonhole principle: the $n + 1$ points $0, \xi, \dots, n\xi$ cut the circle into $n + 1$ arcs of total length $T$, so two of the points are at distance at most $T/(n + 1)$, and their difference is $\pm j\xi$ for some $1 \le j \le n$. The form `NormedAddCommGroup.exists_norm_nsmul_le` works in a compact connected group with a Haar measure.
+The module also proves Dirichlet's approximation theorem on the circle. `AddCircle.exists_norm_nsmul_le` says that for $\xi$ in $\mathbb{R}/T\mathbb{Z}$ and $n \ge 1$ there is $1 \le j \le n$ with $\|j\xi\| \le T/(n + 1)$. The proof is the pigeonhole principle: the $n + 1$ points $0, \xi, \dots, n\xi$ cut the circle into $n + 1$ arcs of total length $T$, so two of the points are at distance at most $T/(n + 1)$, and their difference is $\pm j\xi$ for some $1 \le j \le n$. The form `NormedAddCommGroup.exists_norm_nsmul_le` works in a compact connected group with a Haar measure. Section 4 of this chapter proves the theorem in full.
 
 #### Siegel's lemma
 
