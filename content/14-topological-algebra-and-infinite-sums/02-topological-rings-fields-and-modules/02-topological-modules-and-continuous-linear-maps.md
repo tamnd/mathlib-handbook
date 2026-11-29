@@ -10,7 +10,7 @@ modules:
   - Mathlib.Topology.Algebra.Projectivization
   - Mathlib.Topology.Algebra.Monoid.FunOnFinite
 explains:
-  E3: [ContinuousLinearMap, ContinuousLinearEquiv, Submodule.topologicalClosure]
+  E3: [ContinuousLinearMap, ContinuousLinearEquiv, Submodule.topologicalClosure, StrongDual]
   E2: [ContinuousLinearMap.toLinearMap, ContinuousLinearMap.continuous, ContinuousLinearMap.comp, ContinuousLinearMap.isClosed_ker, ContinuousLinearMap.smulRight, ContinuousLinearEquiv.toHomeomorph, Submodule.isClosed_topologicalClosure, Submodule.le_topologicalClosure, Submodule.topologicalClosure_minimal, Submodule.dense_iff_topologicalClosure_eq_top, LinearMap.continuous_on_pi, Submodule.isOpenMap_mkQ, Submodule.continuous_mkQ, ContinuousSMul.of_nhds_zero, ClosedSubmodule, ClosedSubmodule.isClosed, Submodule.closure, ContinuousAlgHom, ContinuousAlgHom.continuous, Subalgebra.topologicalClosure, continuous_algebraMap, algebraMapCLM]
   E1: auto
 families: []
@@ -27,7 +27,7 @@ reviewed_by: []
 
 ### Overview
 
-A topological vector space is a vector space over a topological field with a topology in which addition and scalar multiplication are continuous. This section defines topological modules over a topological ring, and the continuous linear maps between them. These maps form the type `M →L[R] N` of Mathlib. The section proves that closures of submodules are submodules, that a linear map is continuous if it is continuous at $0$, and that each linear map out of $R^n$ is continuous. It shows with two examples that a linear map on an infinite-dimensional space need not be continuous.
+A topological vector space is a vector space over a topological field with a topology in which addition and scalar multiplication are continuous. This section defines topological modules over a topological ring, and the continuous linear maps between them. These maps form the type `M →L[R] N` of Mathlib, and the continuous linear functionals form the dual space. The section proves that closures of submodules are submodules, that a linear map is continuous if it is continuous at $0$, and that each linear map out of $R^n$ is continuous. It shows with two examples that a linear map on an infinite-dimensional space need not be continuous.
 
 ### Definitions
 
@@ -53,6 +53,18 @@ The type `M ≃L[R] M₂` of linear equivalences with both directions continuous
 <?decl ContinuousLinearEquiv?>
 :::
 
+**Definition (Dual space).** Let $R$ be a topological ring and $M$ a topological $R$-module. The dual space $M'$ of $M$ is the set of continuous linear maps $M \to R$. Its elements are the continuous linear functionals on $M$.
+
+A linear functional measures a vector by one number, such as a coordinate, a value $f(t)$ or an integral. The algebraic dual contains all linear functionals, and on an infinite-dimensional space many of them are not continuous. The dual space keeps the continuous ones, which are the functionals that respect the topology. The first properties are the proposition on the dual below: $M'$ is a module when $R$ is commutative, and the map $(f, x) \mapsto f(x)$ is bilinear.
+
+::: mathlib
+`StrongDual` · `Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic`
+
+`StrongDual R M` is an abbreviation for `M →L[R] R`, for `[Semiring R] [TopologicalSpace R]` and a module `M` with a topology. So each lemma about `M →L[R] R` applies to it. The word strong refers to the topology of uniform convergence on bounded sets that Section 6 puts on `M →L[𝕜] 𝕜` over a normed field. The same functionals with the topology of pointwise convergence form the type `WeakDual 𝕜 M` of Section 7. The bilinear pairing $(f, x) \mapsto f(x)$ is `topDualPairing`.
+
+<?decl StrongDual?>
+:::
+
 ### Theorems and proofs
 
 **Proposition (Closure of a submodule).** Let $M$ be a module with a topology in which addition is continuous and each map $x \mapsto rx$ is continuous. Then the closure $\overline{N}$ of a submodule $N$ is a submodule. It is the smallest closed submodule that contains $N$.
@@ -66,6 +78,12 @@ The type `M ≃L[R] M₂` of linear equivalences with both directions continuous
 
 <?decl Submodule.topologicalClosure?>
 :::
+
+**Proposition (The dual space).** Let $R$ be a commutative topological ring and $M$ a topological $R$-module. Then $M'$ is a submodule of the module $\operatorname{Hom}_R(M, R)$ of all linear functionals. The map $M' \times M \to R$, $(f, x) \mapsto f(x)$, is bilinear.
+
+*Proof.* The zero functional is continuous. Let $f, g \in M'$ and $r \in R$. The map $f + g$ is the composite of $x \mapsto (f(x), g(x))$, which is continuous into $R \times R$, and of the addition of $R$, which is continuous. So $f + g \in M'$. The map $rf$ is the composite of $f$ and of $t \mapsto rt$, which is continuous because the multiplication of $R$ is. It is linear: $(rf)(sx) = r(sf(x)) = s(rf(x))$ for $s \in R$, by the commutativity of $R$. So $rf \in M'$. The map $(f, x) \mapsto f(x)$ is linear in $x$ because $f$ is linear, and linear in $f$ by the definitions $(f + g)(x) = f(x) + g(x)$ and $(rf)(x) = rf(x)$. $\square$
+
+The commutativity is needed for $rf$ to be linear. In Mathlib the module structure is the instance `ContinuousLinearMap.module`, which asks for `ContinuousConstSMul` and `ContinuousAdd` on the target `R`.
 
 **Proposition (Continuity at zero).** Let $f : M \to N$ be a linear map between topological modules. If $f$ is continuous at $0$, then $f$ is continuous.
 
@@ -94,6 +112,10 @@ In Mathlib this is `ContinuousSMul.of_nhds_zero`. It is the usual way to put a t
 **Example (Euclidean space).** $\mathbb{R}^n$ with the product topology is a topological vector space over $\mathbb{R}$: scalar multiplication $(t, x) \mapsto (tx_1, \dots, tx_n)$ has continuous components. By the proposition on maps out of $R^n$, each linear map $\mathbb{R}^n \to \mathbb{R}^m$ is continuous. So $\mathbb{R}^n \to_L \mathbb{R}^m$ is the set of all $m \times n$ matrices.
 
 **Example (Evaluation on continuous functions).** Let $C[0,1]$ be the space of continuous real functions on $[0,1]$ with the norm $\|f\|_\infty = \sup |f|$. For $t \in [0,1]$ the map $\mathrm{ev}_t(f) = f(t)$ is linear, and $|\mathrm{ev}_t(f) - \mathrm{ev}_t(g)| \le \|f - g\|_\infty$, so it is continuous. The map $I(f) = \int_0^1 f$ is continuous too, with $|I(f)| \le \|f\|_\infty$. The kernel of $\mathrm{ev}_0$ is the closed hyperplane of functions that vanish at $0$.
+
+**Example (The dual of $\mathbb{R}^n$).** By the proposition on maps out of $R^n$, each linear functional on $\mathbb{R}^n$ is continuous, so $(\mathbb{R}^n)'$ is the whole algebraic dual. Let $f \in (\mathbb{R}^n)'$ and $a_i = f(e_i)$. Linearity gives $f(x) = \sum_i a_i x_i$. Conversely each $a \in \mathbb{R}^n$ defines the functional $x \mapsto \sum_i a_i x_i$. So $a \mapsto (x \mapsto \sum_i a_i x_i)$ is a linear bijection $\mathbb{R}^n \to (\mathbb{R}^n)'$. For $n = 2$ and $f(x) = 3x_1 - x_2$, the vector is $a = (f(e_1), f(e_2)) = (3, -1)$.
+
+**Example (A functional in the dual of $c_{00}$).** On $c_{00}$ with the norm $\|x\|_\infty$, let $\ell'(x) = \sum_n x_n/n^2$. Then $|\ell'(x)| \le \|x\|_\infty \sum_n 1/n^2 \le 2\|x\|_\infty$, since $\sum_{n \ge 2} 1/n^2 \le \sum_{n \ge 2} 1/(n(n - 1)) = 1$. So $|\ell'(x) - \ell'(y)| \le 2\|x - y\|_\infty$, and $\ell'$ is continuous: $\ell' \in c_{00}'$. The functional $\ell(x) = \sum_n n x_n$ of the counterexample below is linear and is not in $c_{00}'$.
 
 **Counterexample (Differentiation).** Let $P \subseteq C[0,1]$ be the subspace of polynomials, and $D : P \to P$, $D(p) = p'$. $D$ is linear. Let $p_n(x) = x^n/n$. Then $\|p_n\|_\infty = 1/n \to 0$, but $D(p_n) = x^{n-1}$ has norm $1$. So $D(p_n) \not\to 0 = D(0)$, and $D$ is not continuous at $0$. The space $P$ is infinite-dimensional. Section 3 shows that in finite dimension each linear map between Hausdorff spaces over $\mathbb{R}$ is continuous.
 
@@ -126,6 +148,7 @@ The module `Mathlib.Topology.Algebra.Projectivization` gives the projective spac
 5. (B) Show that the map $C[0,1] \to C[0,1]$, $f \mapsto (x \mapsto \int_0^x f)$, is continuous linear, and find a bound for its norm.
 6. (B) On $c_{00}$ with $\|\cdot\|_\infty$, show that $\ell(x) = \sum_n x_n$ is not continuous and that $\ell'(x) = \sum_n x_n/n^2$ is continuous.
 7. (C) Let $\ell$ be a linear functional on a real topological vector space $M$ that is bounded on a neighbourhood $V$ of $0$: $|\ell| \le C$ on $V$. Show that $\ell$ is continuous. *Hint:* $|\ell| \le \varepsilon$ on $(\varepsilon/C) V$, and $(\varepsilon / C) V$ is a neighbourhood of $0$.
+8. (B) Let $M$ be a real vector space with the indiscrete topology, in which only $\emptyset$ and $M$ are open. Show that $M$ is a topological vector space and that its dual space $M'$ is $\{0\}$. *Hint:* a continuous map into the Hausdorff space $\mathbb{R}$ from an indiscrete space is constant.
 
 ### Notes and history
 

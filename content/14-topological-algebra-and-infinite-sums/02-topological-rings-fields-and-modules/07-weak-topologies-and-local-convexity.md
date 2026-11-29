@@ -10,7 +10,7 @@ modules:
   - Mathlib.Topology.Algebra.Module.PerfectPairing
   - Mathlib.Topology.Algebra.Module.LocallyConvex
 explains:
-  E2: [LinearMap.IsWeak, LinearMap.isWeak_iff, WeakBilin, WeakDual, WeakSpace, WeakDual.tendsto_iff_forall_eval_tendsto, WeakDual.characterSpace, LinearMap.IsContPerfPair, LocallyConvexSpace, locallyConvexSpace_iff_zero]
+  E2: [LinearMap.IsWeak, LinearMap.isWeak_iff, WeakBilin, WeakDual, WeakSpace, WeakDual.tendsto_iff_forall_eval_tendsto, WeakDual.characterSpace, LinearMap.IsContPerfPair, locallyConvexSpace_iff_zero]
   E1: auto
 families: []
 requires: [V07, V13.C01, V13.C04, V14.C01]
@@ -28,7 +28,7 @@ reviewed_by: []
 
 Let $B : E \times F \to \mathbb{k}$ be a bilinear pairing. The weak topology on $E$ for $B$ is the coarsest topology that makes each map $x \mapsto B(x, y)$ continuous. Two cases matter most. The weak topology on a topological vector space $E$ comes from the pairing of $E$ with its dual, and the weak star topology on the dual comes from the same pairing read the other way. These topologies have fewer open sets than the original ones, so more sets are compact. The theorem of Banach and Alaoglu, which Volume 16 treats, is the main example.
 
-This section describes the predicate `LinearMap.IsWeak`, the type copies `WeakBilin`, `WeakSpace` and `WeakDual`, the character space of a topological algebra, continuous perfect pairings, and the class `LocallyConvexSpace`.
+This section describes the predicate `LinearMap.IsWeak`, the type copies `WeakBilin`, `WeakSpace` and `WeakDual`, the character space of a topological algebra, continuous perfect pairings, and the class `LocallyConvexSpace`. Section 11 of this chapter proves the main facts on the weak topology of a pairing and on locally convex spaces in full.
 
 ### The library around it
 
@@ -82,7 +82,7 @@ The module `Mathlib.Topology.Algebra.Module.TopDualPairing` has one result. In a
 
 #### Locally convex spaces
 
-The class `LocallyConvexSpace 𝕜 E` says that each point has a basis of convex neighbourhoods. In a topological additive group it is enough to ask this at $0$: `locallyConvexSpace_iff_zero` says that the class holds if and only if the convex neighbourhoods of $0$ form a basis. Normed spaces and weak topologies are locally convex. To prove the class, `LocallyConvexSpace.ofBasisZero` takes a basis of $\mathcal{N}(0)$ by convex sets.
+The class `LocallyConvexSpace 𝕜 E` says that each point has a basis of convex neighbourhoods. In a topological additive group it is enough to ask this at $0$: `locallyConvexSpace_iff_zero` says that the class holds if and only if the convex neighbourhoods of $0$ form a basis. Normed spaces and weak topologies are locally convex, and Section 11 proves both facts. To prove the class, `LocallyConvexSpace.ofBasisZero` takes a basis of $\mathcal{N}(0)$ by convex sets.
 
 The class is closed under the usual constructions.
 
