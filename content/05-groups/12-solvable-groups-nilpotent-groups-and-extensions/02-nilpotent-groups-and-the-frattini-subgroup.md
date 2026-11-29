@@ -6,7 +6,7 @@ modules:
   - Mathlib.GroupTheory.Nilpotent
   - Mathlib.GroupTheory.Frattini
 explains:
-  E2: [Subgroup.ascending_central_series_le_upper, Subgroup.descending_central_series_ge_lower, Subgroup.lowerCentralSeries_eq_bot_iff_upperCentralSeries_eq_top, Subgroup.derivedSeries_le_lowerCentralSeries_top, Group.IsNilpotent.to_isSolvable, IsPGroup.isNilpotent, Group.isNilpotent_of_finite_tfae, frattini_le_coatom, frattini_nongenerating]
+  E2: [Subgroup.ascending_central_series_le_upper, Subgroup.descending_central_series_ge_lower, Subgroup.lowerCentralSeries_eq_bot_iff_upperCentralSeries_eq_top, Subgroup.derivedSeries_le_lowerCentralSeries_top, Group.IsNilpotent.to_isSolvable, Group.isNilpotent_of_finite_tfae, frattini_le_coatom, frattini_nongenerating]
   E1: auto
 families: []
 requires: [V05.C03, V05.C05, V05.C06, V05.C08]
@@ -93,6 +93,8 @@ The same name is also an instance. A nontrivial nilpotent group has a nontrivial
 **Theorem** (`IsPGroup.isNilpotent`). A finite $p$-group is nilpotent.
 
 *Proof sketch.* Use induction on the order. The trivial group is nilpotent. A nontrivial finite $p$-group has a nontrivial center, by the class equation of Chapter 6. The quotient $G / Z(G)$ is a smaller $p$-group, so it is nilpotent by induction, and `Group.of_quotient_center_nilpotent` gives that $G$ is nilpotent. $\square$
+
+Section 4 of this chapter proves it in full.
 
 The main characterization is a list of equivalent conditions, stated with `List.TFAE`.
 

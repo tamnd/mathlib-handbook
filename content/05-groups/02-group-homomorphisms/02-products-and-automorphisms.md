@@ -4,8 +4,8 @@ kind: theory
 modules:
   - Mathlib.Algebra.Group.Prod
 explains:
-  E3: [MulAut.conj]
-  E2: [MulAut, MulAut.conj_apply, MulEquiv.trans, MulEquiv.symm, MulEquiv.orderOf_eq, Prod.instGroup, MonoidHom.prod]
+  E3: [MulAut.conj, Prod.instGroup]
+  E2: [MulAut, MulAut.conj_apply, MulEquiv.trans, MulEquiv.symm, MulEquiv.orderOf_eq, MonoidHom.prod]
   E1: auto
 families: []
 requires: [V05.C01]
@@ -37,7 +37,7 @@ Each axiom holds in $G \times H$ because it holds in each coordinate. The projec
 ::: mathlib
 `Prod.instGroup` · `Mathlib.Algebra.Group.Prod`
 
-The product type `G × H` of Volume 1 has an instance of `Group` when `G` and `H` have one. The product of two pairs is computed in each coordinate, by the lemmas `Prod.fst_mul` and `Prod.snd_mul`.
+The product type `G × H` of Volume 1 has an instance of `Group` when `G` and `H` have one. The product of two pairs is computed in each coordinate, by the lemmas `Prod.fst_mul` and `Prod.snd_mul`. The commutative case is the instance `Prod.instCommGroup`. The lemma `Prod.orderOf` gives the order of a pair as the least common multiple of the orders of its coordinates.
 
 <?decl Prod.instGroup?>
 :::
@@ -67,6 +67,16 @@ The type `MulAut G` is `G ≃* G`, with a `Group` instance whose product is the 
 The center is all of $G$ exactly when $G$ is commutative. Chapter 5 studies the center as a subgroup.
 
 ### Theorems and proofs
+
+**Theorem (The direct product is a group).** Let $G$ and $H$ be groups. With the product, the unit and the inverse of the definition, $G \times H$ is a group. The projections $p_1(g, h) = g$ and $p_2(g, h) = h$ are homomorphisms, and $G \times H$ is commutative if and only if $G$ and $H$ are commutative.
+
+*Proof.* Each axiom is checked in each coordinate. Associativity: for pairs $(a, b)$, $(a', b')$, $(a'', b'')$,
+$$\big((a, b)(a', b')\big)(a'', b'') = \big((a a') a'', (b b') b''\big) = \big(a (a' a''), b (b' b'')\big) = (a, b)\big((a', b')(a'', b'')\big).$$
+The middle step uses associativity in $G$ for the first coordinate and in $H$ for the second. The unit: $(1, 1)(g, h) = (1 \cdot g, 1 \cdot h) = (g, h)$, and in the same way $(g, h)(1, 1) = (g, h)$. The inverse: $(g^{-1}, h^{-1})(g, h) = (g^{-1} g, h^{-1} h) = (1, 1)$. This is the one inverse axiom of a group in Chapter 1, so $G \times H$ is a group.
+
+The projection $p_1$ is a homomorphism, since $p_1\big((g, h)(g', h')\big) = p_1(g g', h h') = g g' = p_1(g, h) \, p_1(g', h')$. The same computation holds for $p_2$. If $G$ and $H$ are commutative, then $(g, h)(g', h') = (g g', h h') = (g' g, h' h) = (g', h')(g, h)$. Conversely, if $G \times H$ is commutative and $g, g' \in G$, then $(g g', 1) = (g, 1)(g', 1) = (g', 1)(g, 1) = (g' g, 1)$, so $g g' = g' g$. The same argument with the pairs $(1, h)$ shows that $H$ is commutative. $\square$
+
+The pair $(g, h)$ has the power $(g, h)^n = (g^n, h^n)$, by induction on $n$ with the rule for the product. So $(g, h)^n = (1, 1)$ exactly when $g^n = 1$ and $h^n = 1$. This rule computes the orders of the elements of a product, as in the examples below.
 
 **Theorem (Invariants of isomorphism).** Let $f : G \to H$ be an isomorphism. Then:
 
@@ -158,6 +168,12 @@ Step 3: the map $F(u) = f_u$ from $(\mathbb{Z}/n)^\times$ to $\operatorname{Aut}
 $$0 \mapsto (0,0), \quad 1 \mapsto (1,1), \quad 2 \mapsto (0,2), \quad 3 \mapsto (1,0), \quad 4 \mapsto (0,1), \quad 5 \mapsto (1,2).$$
 The six images are distinct, so $\varphi$ is a bijection. For example $\varphi(2 + 5) = \varphi(1) = (1, 1)$, and $\varphi(2) + \varphi(5) = (0, 2) + (1, 2) = (1, 4) = (1, 1)$. In Mathlib the ring form of this isomorphism is `ZMod.chineseRemainder`, which takes a proof that $m$ and $n$ are coprime.
 
+**Example (The table of $\mathbb{Z}/2 \times \mathbb{Z}/3$).** The direct product $\mathbb{Z}/2 \times \mathbb{Z}/3$ has the six pairs $(a, b)$ with $a \in \{0, 1\}$ and $b \in \{0, 1, 2\}$, and the sum is taken in each coordinate. Take $x = (1, 1)$. Its multiples are
+$$x = (1, 1), \quad 2x = (0, 2), \quad 3x = (1, 0), \quad 4x = (0, 1), \quad 5x = (1, 2), \quad 6x = (0, 0).$$
+Each step adds $1$ in each coordinate, and reduces the first one modulo $2$ and the second one modulo $3$. The six multiples are the six elements. So each element of the product is a multiple of $x$, and $n x = 0$ exactly when $2 \mid n$ and $3 \mid n$, that is, when $6 \mid n$. This is the first step of the Chinese remainder theorem above.
+
+**Example (A product that is not commutative).** Let $C = \{1, -1\}$ under multiplication, and take $D_3 \times C$. Put $x = (r, -1)$ and $y = (s, 1)$. Then $x y = (r s, -1)$ and $y x = (s r, -1)$. Since $r s = s r^{-1} \neq s r$ in $D_3$, the two products differ. So the product is not commutative, as the theorem says, because $D_3$ is not. The powers of $x$ are $x^2 = (r^2, 1)$, $x^3 = (1, -1)$ and $x^6 = (1, 1)$. No smaller power is the unit, since the first coordinate needs $3 \mid n$ and the second one needs $2 \mid n$.
+
 **Example (Two groups of order $4$).** The groups $\mathbb{Z}/4$ and $\mathbb{Z}/2 \times \mathbb{Z}/2$ both have four elements and are both commutative. They are not isomorphic. In $\mathbb{Z}/2 \times \mathbb{Z}/2$ each element $x$ satisfies $2 x = 0$, so the set $\{x : 2x = 0\}$ has four elements. In $\mathbb{Z}/4$ the solutions of $2 x = 0$ are $0$ and $2$ only. By claim 3 of the theorem on invariants, no isomorphism exists. This agrees with the Chinese remainder theorem, since $\gcd(2, 2) = 2$. The Klein four group of Chapter 1 and $(\mathbb{Z}/12)^\times$ are isomorphic to $\mathbb{Z}/2 \times \mathbb{Z}/2$.
 
 **Example (Conjugation in $D_4$).** Take $g = s$ in $D_4$, with $s^{-1} = s$ and $r^i s = s r^{-i}$. Then
@@ -183,7 +199,8 @@ The homomorphisms out of `ℤ` are classified by `zpowersHom`, an equivalence be
 5. (B) Show that $G \times H \cong H \times G$, and that $G \times H$ is commutative if and only if $G$ and $H$ are.
 6. (B) Show that an automorphism of the Klein four group $V$ is a permutation of the three elements $a, b, c$ other than $e$, and that each of the $6$ permutations gives an automorphism. Hint: the product of two distinct elements among $a, b, c$ is the third one.
 7. (B) Show that $\mathbb{Q}$ and $\mathbb{Q} \times \mathbb{Q}$ are not isomorphic as additive groups. Hint: in $\mathbb{Q}$, any two elements are multiples of one element.
-8. (C) Show that a group $G$ is commutative if and only if the map $c : G \to \operatorname{Aut}(G)$ is the trivial homomorphism, and that $\operatorname{Aut}(G)$ is trivial only if $G$ is commutative and $x = x^{-1}$ for each $x$.
+8. (B) Let $g \in G$ and $h \in H$, and let $m$ and $n$ be the least exponents $m, n \ge 1$ with $g^m = 1$ and $h^n = 1$. Show that the least $k \ge 1$ with $(g, h)^k = (1, 1)$ is $\operatorname{lcm}(m, n)$. Use it to find an element of order $12$ in $\mathbb{Z}/4 \times \mathbb{Z}/6$, or show that there is none.
+9. (C) Show that a group $G$ is commutative if and only if the map $c : G \to \operatorname{Aut}(G)$ is the trivial homomorphism, and that $\operatorname{Aut}(G)$ is trivial only if $G$ is commutative and $x = x^{-1}$ for each $x$.
 
 ### Notes and history
 

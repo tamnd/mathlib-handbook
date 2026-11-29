@@ -4,8 +4,8 @@ kind: theory
 modules:
   - Mathlib.GroupTheory.OrderOfElement
 explains:
-  E3: [orderOf_dvd_card]
-  E2: [orderOf, pow_orderOf_eq_one, orderOf_dvd_iff_pow_eq_one, orderOf_pos, Fintype.card_zpowers, pow_card_eq_one, orderOf_pow', orderOf_eq_prime, isCyclic_of_prime_card, Commute.orderOf_mul_eq_mul_orderOf_of_coprime]
+  E3: [orderOf_dvd_card, orderOf]
+  E2: [pow_orderOf_eq_one, orderOf_dvd_iff_pow_eq_one, orderOf_pos, Fintype.card_zpowers, pow_card_eq_one, orderOf_pow', orderOf_eq_prime, isCyclic_of_prime_card, Commute.orderOf_mul_eq_mul_orderOf_of_coprime]
   E1: auto
 families: []
 requires: [V05.C03]
@@ -31,6 +31,8 @@ The section also computes the order of a power, and the order of a product of tw
 ### Definitions
 
 **Definition (Order of an element).** Let $G$ be a monoid and $a \in G$. If $a^n = 1$ for some $n \ge 1$, the order of $a$ is the least such $n$, written $\operatorname{ord}(a)$. Otherwise $a$ has infinite order.
+
+The order measures how soon the powers of $a$ come back to $1$. It is the size of the smallest piece of structure that $a$ generates, the cyclic subgroup $\langle a \rangle$, by the second theorem below. Two first properties follow from the definition. Only the unit has order $1$, because $a^1 = a$. An element and its inverse have the same order in a group, because $(a^{-1})^n = (a^n)^{-1}$ is $1$ exactly when $a^n$ is $1$.
 
 ::: mathlib
 `orderOf` · `Mathlib.GroupTheory.OrderOfElement`

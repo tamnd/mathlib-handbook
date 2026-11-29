@@ -4,8 +4,8 @@ kind: theory
 modules:
   - Mathlib.GroupTheory.Sylow
 explains:
-  E3: [exists_prime_orderOf_dvd_card, Sylow.exists_subgroup_card_pow_prime]
-  E2: [Sylow, Sylow.exists_subgroup_card_pow_succ, Sylow.card_quotient_normalizer_modEq_card_quotient, Sylow.card_eq_multiplicity, Sylow.ofCard, IsPGroup.exists_le_sylow, Subgroup.normalizer]
+  E3: [exists_prime_orderOf_dvd_card, Sylow.exists_subgroup_card_pow_prime, Sylow]
+  E2: [Sylow.exists_subgroup_card_pow_succ, Sylow.card_quotient_normalizer_modEq_card_quotient, Sylow.card_eq_multiplicity, Sylow.ofCard, IsPGroup.exists_le_sylow, Subgroup.normalizer]
   E1: auto
 families: []
 requires: [V05.C06]
@@ -52,7 +52,7 @@ The type `Sylow p G` of the Sylow `p`-subgroups. Mathlib uses a definition that 
 <?decl Sylow?>
 :::
 
-The two definitions agree for finite groups. This is a corollary below.
+The two definitions agree for finite groups. This is a corollary below. The motivation of the definition is the converse of Lagrange's theorem: $p^a$ is the largest order that a $p$-subgroup can have, and the Sylow subgroups are the $p$-subgroups of this order. Their first properties are proved in this section and the next one. A Sylow $p$-subgroup exists (Sylow I). Each $p$-subgroup lies in one. A conjugate $g P g^{-1}$ of a Sylow subgroup is a Sylow subgroup, since it has the same order. If $p \nmid |G|$, then $a = 0$, and the only Sylow $p$-subgroup is $\{1\}$.
 
 ### Theorems and proofs
 
@@ -157,6 +157,8 @@ The other two come from the orders $1, 3, 2, 4$ and $1, 2, 4, 3$ of the vertices
 
 **Example (A cyclic group).** In $\mathbb{Z}/12$ the subgroups of order $2$, $4$ and $3$ are $\langle 6 \rangle$, $\langle 3 \rangle$ and $\langle 4 \rangle$. For a cyclic group the theorem is weaker than the structure theorem for cyclic groups, which gives one subgroup of each order that divides $12$.
 
+**Example (Sylow subgroups of an infinite group).** The definition of Mathlib by maximality also applies to infinite groups. In $\mathbb{Z}$ each element $n \ne 0$ has infinite order, so the only $p$-subgroup is $\{0\}$, and it is the only Sylow $p$-subgroup. In the group $\mathbb{Q}/\mathbb{Z}$, let $P$ be the set of the classes of $k / p^j$ with $k \in \mathbb{Z}$ and $j \ge 0$. It is a subgroup, and each of its elements has order a power of $p$. Each element of order $p^j$ is in $P$: if $p^j x \in \mathbb{Z}$, then $x \in p^{-j} \mathbb{Z}$. So $P$ contains each $p$-subgroup, and it is the unique Sylow $p$-subgroup. It is infinite, so it has no order $p^a$.
+
 **Counterexample (Cauchy for a composite divisor).** The number $4$ divides $|V| = 4$ for the Klein group, but $V$ has no element of order $4$. The theorem of Cauchy needs a prime. The group $V$ is its own subgroup of order $4$, so Sylow I holds, but the subgroup is not cyclic.
 
 **Counterexample (Orders that are not prime powers).** The group $A_4$ has order $12$ and no subgroup of order $6$, by the last chapter on cosets. So Sylow I does not extend to the divisors of $|G|$ that are not prime powers.
@@ -192,8 +194,9 @@ Common errors of a learner:
 4. (B) Let $|G| = p^a m$ and $P \in \operatorname{Syl}_p(G)$. Show that $p \nmid [N_G(P) : P]$. Hint: $[N_G(P) : P]$ divides $m$.
 5. (B) Show that each subgroup of order $p^{a-1}$ is normal in some subgroup of order $p^a$.
 6. (C) Show that a group of order $p^n$ has a normal subgroup of each order $p^k$, $0 \le k \le n$. Hint: use the center and induction.
-7. (L) Prove that a group has a Sylow $p$-subgroup. The solution is `sylow_nonempty_example`.
-8. (L) Prove that a group of even order has an element of order $2$. The solution is `cauchy_two_example`.
+7. (B) Let $G$ be a finite commutative group. Show that the set of the elements of order a power of $p$ is a subgroup, and that it is the only Sylow $p$-subgroup of $G$.
+8. (L) Prove that a group has a Sylow $p$-subgroup. The solution is `sylow_nonempty_example`.
+9. (L) Prove that a group of even order has an element of order $2$. The solution is `cauchy_two_example`.
 
 ### Notes and history
 

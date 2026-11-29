@@ -12,7 +12,7 @@ modules:
   - Mathlib.GroupTheory.SpecificGroups.Alternating.MaximalSubgroups
   - Mathlib.GroupTheory.SpecificGroups.Alternating.Simple
 explains:
-  E2: [Equiv.Perm.nat_card_centralizer, Equiv.Perm.card_isConj_eq, DomMulAct.stabilizer_card, Equiv.Perm.centralizer_le_alternating_iff, closure_of_isSwap_of_isPretransitive, Equiv.Perm.closure_prime_cycle_swap, Equiv.Perm.isCoatom_stabilizer, commutator_alternatingGroup_eq_top, alternatingGroup.normal_kleinFour, alternatingGroup.isSimpleGroup]
+  E2: [Equiv.Perm.nat_card_centralizer, Equiv.Perm.card_isConj_eq, DomMulAct.stabilizer_card, Equiv.Perm.centralizer_le_alternating_iff, closure_of_isSwap_of_isPretransitive, Equiv.Perm.closure_prime_cycle_swap, Equiv.Perm.isCoatom_stabilizer, commutator_alternatingGroup_eq_top, alternatingGroup.normal_kleinFour]
   E1: auto
 families: []
 requires: [V05.C03, V05.C05, V05.C06]
@@ -78,7 +78,7 @@ The module `Mathlib.GroupTheory.SpecificGroups.Alternating.MaximalSubgroups` has
 
 #### The simplicity of $A_n$
 
-The module `Mathlib.GroupTheory.SpecificGroups.Alternating.Simple` proves `alternatingGroup.isSimpleGroup`: $A_n$ is simple for $n \ge 5$. The proof uses the Iwasawa criterion of Chapter 6 with the action of $A_n$ on the $k$-element subsets. For $k = 3$, the subgroups $T(s)$ are the copies of $A_3$, cyclic of order $3$ (`alternatingGroup.iwasawaStructure_three`). For $k = 4$, they are the copies of the Klein four-group on $s$ (`alternatingGroup.iwasawaStructure_four`). In both cases $T(s)$ is commutative, the subgroups are conjugate as $s$ moves, and they generate $A_n$, because they contain the $3$-cycles or the double transpositions. The action on $k$-subsets is primitive when $n \neq 2k$, by the maximality of the stabilizers above. So for $n \ne 6$ the action on $3$-subsets works, and for $n = 6$ the action on $4$-subsets works. With the perfectness of $A_n$, the criterion gives `alternatingGroup.normal_subgroup_eq_bot_or_eq_top`. The same idea with `Equiv.Perm.iwasawaStructure_two`, on pairs, gives `Equiv.Perm.alternatingGroup_le_of_normal`: for $n \ge 5$, each nontrivial normal subgroup of $S_n$ contains $A_n$.
+The module `Mathlib.GroupTheory.SpecificGroups.Alternating.Simple` proves `alternatingGroup.isSimpleGroup`: $A_n$ is simple for $n \ge 5$. Section 5 of this chapter proves it in full, by the classical argument with $3$-cycles. The proof uses the Iwasawa criterion of Chapter 6 with the action of $A_n$ on the $k$-element subsets. For $k = 3$, the subgroups $T(s)$ are the copies of $A_3$, cyclic of order $3$ (`alternatingGroup.iwasawaStructure_three`). For $k = 4$, they are the copies of the Klein four-group on $s$ (`alternatingGroup.iwasawaStructure_four`). In both cases $T(s)$ is commutative, the subgroups are conjugate as $s$ moves, and they generate $A_n$, because they contain the $3$-cycles or the double transpositions. The action on $k$-subsets is primitive when $n \neq 2k$, by the maximality of the stabilizers above. So for $n \ne 6$ the action on $3$-subsets works, and for $n = 6$ the action on $4$-subsets works. With the perfectness of $A_n$, the criterion gives `alternatingGroup.normal_subgroup_eq_bot_or_eq_top`. The same idea with `Equiv.Perm.iwasawaStructure_two`, on pairs, gives `Equiv.Perm.alternatingGroup_le_of_normal`: for $n \ge 5$, each nontrivial normal subgroup of $S_n$ contains $A_n$.
 
 #### Common errors
 
