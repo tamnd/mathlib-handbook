@@ -35,8 +35,12 @@ modules:
   - Mathlib.Topology.Category.LightProfinite.Sequence
 explains:
   E3: [CompHausLike, CompHausLike.isIso_of_bijective, CompHaus, CompHaus.epi_iff_surjective, CompHaus.effectiveEpi_tfae, Profinite, Profinite.asLimit, Stonean, CompHaus.Gleason, CompHaus.projectivePresentation, LightProfinite, LightProfinite.asLimit]
-  E2: [CompHausLike.of, CompHausLike.mono_iff_injective, CompHausLike.precoherent, CompHausLike.preregular, CompHausLike.finiteCoproduct, CompHausLike.pullback, stoneCechObj, topToCompHaus, compHausToTop, CompHaus.toProfinite, Profinite.toProfiniteAdjToCompHaus, Profinite.epi_iff_surjective, Profinite.effectiveEpi_tfae, Profinite.asLimitCone, Profinite.diagram, Profinite.exists_locallyConstant, Stonean.toCompHaus, Stonean.toProfinite, Stonean.effectiveEpi_tfae, CompHaus.presentation, Profinite.projective_of_extrDisc, LightDiagram, LightProfinite.surjective_transitionMap, LightProfinite.effectiveEpi_iff_surjective, LightProfinite.NatUnionInfty, LightProfinite.continuous_iff_convergent, LightProfinite.injective, Profinite.exists_lift_of_finite_of_mono_of_epi, Compactum, compactumToCompHaus, Compactum.adj]
+  E2: [CompHausLike.of, CompHausLike.mono_iff_injective, CompHausLike.precoherent, CompHausLike.preregular, CompHausLike.finiteCoproduct, CompHausLike.pullback, stoneCechObj, topToCompHaus, compHausToTop, CompHaus.toProfinite, Profinite.toProfiniteAdjToCompHaus, Profinite.epi_iff_surjective, Profinite.effectiveEpi_tfae, Profinite.asLimitCone, Profinite.diagram, Profinite.exists_locallyConstant, Stonean.toCompHaus, Stonean.toProfinite, Stonean.effectiveEpi_tfae, CompHaus.presentation, Profinite.projective_of_extrDisc, LightDiagram, LightProfinite.surjective_transitionMap, LightProfinite.effectiveEpi_iff_surjective, LightProfinite.NatUnionInfty, LightProfinite.continuous_iff_convergent, CompHaus.projective_ultrafilter, Compactum, compactumToCompHaus, Compactum.adj]
   E1: auto
+lower:
+  Stonean.toCompHaus: "the inclusion functor of Stonean into CompHaus"
+  Stonean.toProfinite: "the inclusion functor of Stonean into Profinite"
+  CompHaus.projective_ultrafilter: "the Lean form of the first claim of the proposition on enough projectives, used for CompHaus.projectivePresentation"
 families: []
 requires: [V13.C04, V13.C05, V13.C06, V24.C04, V24.C06, V25.C03]
 reads_with: []
@@ -64,6 +68,8 @@ Mathlib builds all four categories at once, as `CompHausLike P` for a property `
 **Definition (CompHausLike).** Let $P$ be a property of topological spaces. The category `CompHausLike P` has as objects the compact Hausdorff spaces with property $P$, and as morphisms the continuous maps. It is a full subcategory of `TopCat`.
 
 **Definition (The four categories).** `CompHaus` is `CompHausLike` for the property that always holds. A space is *totally disconnected* if its connected components are points, and `Profinite` is `CompHausLike` for this property. A space is *extremally disconnected* if the closure of each open set is open, and `Stonean` is `CompHausLike` for this property. `LightProfinite` is `CompHausLike` for the property of being totally disconnected and second countable. The objects are *compact Hausdorff spaces*, *profinite sets*, *Stonean spaces* and *light profinite sets*.
+
+**Definition (Inclusions of Stonean spaces).** A Stonean space is totally disconnected, so it is a profinite set. The inclusion functors from `Stonean` to `Profinite` and to `CompHaus` are fully faithful. They let each result on profinite sets and on compact Hausdorff spaces apply to Stonean spaces.
 
 **Definition (Projective object).** An object $X$ of a category is *projective* if for each epimorphism $f : Y \to Z$ and each $g : X \to Z$ there is $h : X \to Y$ with $f \circ h = g$.
 
@@ -171,7 +177,7 @@ The limit cone of `S.fintypeDiagram : ℕᵒᵖ ⥤ FintypeCat` for a light prof
 <?decl LightProfinite.asLimit?>
 :::
 
-The remaining modules give the following. `CompHaus.toProfinite` sends a compact Hausdorff space to its space of connected components, and `Profinite.toProfiniteAdjToCompHaus` makes it left adjoint to the inclusion. `Stonean.toProfinite` and `Stonean.toCompHaus` are the inclusions. The instance `LightProfinite.injective` says that a nonempty light profinite set is injective in `LightProfinite`, through the extension lemma `Profinite.exists_lift_of_finite_of_mono_of_epi`. `Compactum` is the category of algebras of the ultrafilter monad on types, and `compactumToCompHaus` is an equivalence with `CompHaus`: a compact Hausdorff structure is the same as a rule that assigns a limit to each ultrafilter. `Compactum.adj` is the free-forgetful adjunction of this monad. `CompHaus.Frm` defines `topCatOpToFrm`, the functor that sends a space to its frame of open sets.
+The remaining modules give the following. `CompHaus.toProfinite` sends a compact Hausdorff space to its space of connected components, and `Profinite.toProfiniteAdjToCompHaus` makes it left adjoint to the inclusion. `Stonean.toProfinite` and `Stonean.toCompHaus` are the inclusions, and `Stonean.fullyFaithfulToCompHaus` says that the second is fully faithful. The instance `CompHaus.projective_ultrafilter` is the first claim of the proposition on enough projectives, with $\beta D$ as the space `Ultrafilter D`. The instance `LightProfinite.injective` says that a nonempty light profinite set is injective in `LightProfinite`. Section 4 of this chapter proves it. `Compactum` is the category of algebras of the ultrafilter monad on types, and `compactumToCompHaus` is an equivalence with `CompHaus`: a compact Hausdorff structure is the same as a rule that assigns a limit to each ultrafilter. `Compactum.adj` is the free-forgetful adjunction of this monad. `CompHaus.Frm` defines `topCatOpToFrm`, the functor that sends a space to its frame of open sets.
 
 Common errors of a learner:
 

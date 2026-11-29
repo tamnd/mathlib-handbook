@@ -11,6 +11,19 @@ explains:
   E3: [LocallyConstant.freeOfProfinite, Profinite.NobelingProof.Products, Profinite.NobelingProof.Products.isGood, Profinite.NobelingProof.GoodProducts, Profinite.NobelingProof.GoodProducts.span, Profinite.NobelingProof.GoodProducts.linearIndependent, Profinite.NobelingProof.succ_exact]
   E2: [Profinite.NobelingProof.e, Profinite.NobelingProof.Products.eval, Profinite.NobelingProof.GoodProducts.span_iff_products, Profinite.NobelingProof.GoodProducts.spanFin, Profinite.NobelingProof.spanCone_isLimit, Profinite.NobelingProof.Proj, Profinite.NobelingProof.π, Profinite.NobelingProof.πs, Profinite.NobelingProof.ord, Profinite.NobelingProof.term, Profinite.NobelingProof.contained, Profinite.NobelingProof.P, Profinite.NobelingProof.GoodProducts.P0, Profinite.NobelingProof.GoodProducts.Plimit, Profinite.NobelingProof.GoodProducts.linearIndependentAux, Profinite.NobelingProof.GoodProducts.linearIndependentSingleton, Profinite.NobelingProof.GoodProducts.union, Profinite.NobelingProof.Products.limitOrdinal, Profinite.NobelingProof.C0, Profinite.NobelingProof.C1, Profinite.NobelingProof.C', Profinite.NobelingProof.SwapTrue, Profinite.NobelingProof.Linear_CC', Profinite.NobelingProof.succ_mono, Profinite.NobelingProof.GoodProducts.MaxProducts, Profinite.NobelingProof.GoodProducts.sum_equiv, Profinite.NobelingProof.Products.max_eq_eval, Profinite.NobelingProof.GoodProducts.maxTail_isGood, Profinite.NobelingProof.GoodProducts.Basis, Profinite.NobelingProof.Nobeling_aux, Profinite.Nobeling.ι, Profinite.Nobeling.isClosedEmbedding]
   E1: auto
+lower:
+  Profinite.NobelingProof.Products.eval: "the evaluation map of Profinite.NobelingProof.Products, used to define Profinite.NobelingProof.Products.isGood"
+  Profinite.NobelingProof.GoodProducts.span_iff_products: "a reformulation step of the proof of Profinite.NobelingProof.GoodProducts.span"
+  Profinite.NobelingProof.GoodProducts.spanFin: "the finite case of the proof of Profinite.NobelingProof.GoodProducts.span"
+  Profinite.NobelingProof.spanCone_isLimit: "the limit step of the proof of Profinite.NobelingProof.GoodProducts.span"
+  Profinite.NobelingProof.C': "an auxiliary closed set of the proof of Profinite.NobelingProof.succ_exact"
+  Profinite.NobelingProof.Linear_CC': "the second map of the sequence of Profinite.NobelingProof.succ_exact"
+  Profinite.NobelingProof.succ_mono: "the injectivity part of Profinite.NobelingProof.succ_exact"
+  Profinite.NobelingProof.GoodProducts.MaxProducts: "a step of the successor case of Profinite.NobelingProof.GoodProducts.linearIndependent"
+  Profinite.NobelingProof.GoodProducts.sum_equiv: "a step of the successor case of Profinite.NobelingProof.GoodProducts.linearIndependent"
+  Profinite.NobelingProof.Products.max_eq_eval: "a step of the successor case of Profinite.NobelingProof.GoodProducts.linearIndependent"
+  Profinite.NobelingProof.GoodProducts.maxTail_isGood: "a step of the successor case of Profinite.NobelingProof.GoodProducts.linearIndependent"
+  Profinite.NobelingProof.Products.limitOrdinal: "a step of the limit case of Profinite.NobelingProof.GoodProducts.linearIndependent"
 families: []
 requires: [V07, V13.C05, V13.C06, V31.C02, V31.C03]
 reads_with: []

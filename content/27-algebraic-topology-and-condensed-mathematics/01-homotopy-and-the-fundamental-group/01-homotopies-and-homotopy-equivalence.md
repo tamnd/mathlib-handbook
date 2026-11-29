@@ -13,6 +13,8 @@ explains:
   E3: [ContinuousMap.Homotopy, ContinuousMap.Homotopic, ContinuousMap.HomotopyRel, ContinuousMap.HomotopyEquiv, ContinuousMap.Homotopy.affine, ContractibleSpace, ContinuousMap.Nullhomotopic, HSpace]
   E2: [ContinuousMap.Homotopy.refl, ContinuousMap.Homotopy.symm, ContinuousMap.Homotopy.trans, ContinuousMap.Homotopy.comp, ContinuousMap.HomotopyWith, ContinuousMap.HomotopicRel, ContinuousMap.Homotopy.evalAt_affine, ContinuousMap.HomotopyEquiv.refl, ContinuousMap.HomotopyEquiv.symm, ContinuousMap.HomotopyEquiv.trans, Homeomorph.toHomotopyEquiv, contractible_iff_id_nullhomotopic, id_nullhomotopic, ContractibleSpace.hequiv_unit, ContinuousMap.HomotopyEquiv.contractibleSpace, LocallyContractibleSpace, StronglyLocallyContractibleSpace, StronglyLocallyContractibleSpace.locallyContractible, IsTopologicalGroup.toHSpace, HSpace.prod, Path.instHSpace, Path.delayReflRight, ContinuousMap.Homotopy.prod, ContinuousMap.HomotopyRel.prod, Path.Homotopic.prod]
   E1: auto
+lower:
+  StronglyLocallyContractibleSpace.locallyContractible: "a comparison of StronglyLocallyContractibleSpace with LocallyContractibleSpace, with a short proof"
 families: []
 requires: [V13.C01, V13.C06, V14.C01, V22.C06, V24.C01]
 reads_with: []
@@ -149,7 +151,7 @@ The class `ContractibleSpace X` asks for `Nonempty (X ≃ₕ Unit)`. The lemma `
 <?decl ContinuousMap.Nullhomotopic?>
 :::
 
-The weak notion of local contractibility is the definition `LocallyContractibleSpace`. The class that instances use is `StronglyLocallyContractibleSpace`, which asks for a basis of contractible neighbourhoods. The theorem `StronglyLocallyContractibleSpace.locallyContractible` is the proposition above. The module gives instances for open subsets and products.
+The weak notion of local contractibility is the definition `LocallyContractibleSpace`. The class that instances use is `StronglyLocallyContractibleSpace`, which asks for a basis of contractible neighbourhoods. The theorem `StronglyLocallyContractibleSpace.locallyContractible` is the proposition above. The module gives instances for open subsets and products. Section 4 of this chapter studies the class.
 
 ::: mathlib
 `HSpace` · `Mathlib.Topology.Homotopy.HSpaces`

@@ -8,8 +8,10 @@ modules:
   - Mathlib.Topology.Homotopy.Lifting
 explains:
   E3: [IsEvenlyCovered, IsCoveringMap, IsCoveringMap.liftPath, IsCoveringMap.liftHomotopy, IsCoveringMap.existsUnique_continuousMap_lifts, IsQuotientCoveringMap, deck, IsQuotientCoveringMap.fundamentalGroupEquiv]
-  E2: [IsCoveringMapOn, IsCoveringMap.isLocalHomeomorph, IsCoveringMap.isOpenMap, IsCoveringMap.isSeparatedMap, IsCoveringMap.eqOn_of_comp_eqOn, IsCoveringMap.const_of_comp, isLocalHomeomorph_iff_isCoveringMap, IsCoveringMap.exists_path_lifts, IsCoveringMap.liftPath_lifts, IsCoveringMap.liftPath_zero, IsCoveringMap.liftHomotopy_lifts, IsCoveringMap.liftHomotopy_zero, IsCoveringMap.liftHomotopyRel, IsCoveringMap.liftPath_apply_one_eq_of_homotopicRel, IsCoveringMap.monodromy, IsCoveringMap.monodromyPerm, IsCoveringMap.injective_path_homotopic_map, IsCoveringMap.existsUnique_continuousMap_lifts_of_range_le, IsQuotientCoveringMap.isCoveringMap, isQuotientCoveringMap_quotientMk_of_properlyDiscontinuousSMul, Subgroup.isQuotientCoveringMap, IsQuotientCoveringMap.fundamentalGroupToMulOpposite, deck.mem_iff]
+  E2: [deck.proj_smul, IsCoveringMapOn, IsCoveringMap.isLocalHomeomorph, IsCoveringMap.isOpenMap, IsCoveringMap.isSeparatedMap, IsCoveringMap.eqOn_of_comp_eqOn, IsCoveringMap.const_of_comp, isLocalHomeomorph_iff_isCoveringMap, IsCoveringMap.exists_path_lifts, IsCoveringMap.liftPath_lifts, IsCoveringMap.liftPath_zero, IsCoveringMap.liftHomotopy_lifts, IsCoveringMap.liftHomotopy_zero, IsCoveringMap.liftHomotopyRel, IsCoveringMap.liftPath_apply_one_eq_of_homotopicRel, IsCoveringMap.monodromy, IsCoveringMap.monodromyPerm, IsCoveringMap.injective_path_homotopic_map, IsCoveringMap.existsUnique_continuousMap_lifts_of_range_le, IsQuotientCoveringMap.isCoveringMap, isQuotientCoveringMap_quotientMk_of_properlyDiscontinuousSMul, Subgroup.isQuotientCoveringMap, IsQuotientCoveringMap.fundamentalGroupToMulOpposite, deck.mem_iff]
   E1: auto
+lower:
+  deck.proj_smul: "a simp lemma that unfolds the definition of deck for its action on the total space"
 families: []
 requires: [V05.C01, V05.C06, V13.C01, V13.C05, V13.C06, V27.C01]
 reads_with: []
@@ -75,6 +77,10 @@ The definition does not ask $p$ to be surjective: an empty fiber is evenly cover
 **Theorem (Lifting criterion).** Let $p$ be a covering map and $A$ simply connected and locally path connected. Let $f : A \to X$ be continuous, $a_0 \in A$ and $e_0 \in E$ with $p(e_0) = f(a_0)$. Exactly one lift $F$ of $f$ with $F(a_0) = e_0$ exists.
 
 *Proof.* Uniqueness follows from the uniqueness of lifts, since $A$ is connected. For $a \in A$ choose a path $\alpha$ from $a_0$ to $a$, and let $F(a)$ be the end point of the lift of $f \circ \alpha$ that starts at $e_0$. Two such paths are path homotopic, because $A$ is simply connected, so their images under $f$ are path homotopic and the end points of the lifts agree. So $F$ is well defined, and $p(F(a)) = f(a)$. For continuity at $a$, take an evenly covered $U \ni f(a)$ and the sheet $V \ni F(a)$. Choose a path connected neighbourhood $W$ of $a$ with $f(W) \subseteq U$. For $a' \in W$ and a path $\eta$ in $W$ from $a$ to $a'$, the path $\alpha \cdot \eta$ goes from $a_0$ to $a'$. Its image lifts to the lift of $f \circ \alpha$ followed by $(p|_V)^{-1} \circ f \circ \eta$, which starts at $F(a) \in V$. So $F(a') = (p|_V)^{-1}(f(a'))$, and $F$ is continuous on $W$. $\square$
+
+**Lemma.** Let $h \in \operatorname{Deck}(p)$ act on $E$ by $h \cdot e = h(e)$. Then $p(h \cdot e) = p(e)$ for all $e \in E$.
+
+*Proof.* The definition gives $p \circ h = p$. Evaluate both sides at $e$. $\square$
 
 **Theorem (Quotients by group actions).** Let $p : E \to X$ be a quotient covering map for $G$. Then $p$ is a covering map, and the action of $G$ on each fiber is free and transitive. Each $g \in G$ acts as a deck transformation.
 
@@ -145,7 +151,7 @@ The structure extends `IsQuotientMap f` and `ContinuousConstSMul G E` with the f
 ::: mathlib
 `deck` · `Mathlib.Topology.Covering.Deck`
 
-`deck p` is the subgroup of `E ≃ₜ E` of the `h` with `p ∘ h = p`; this is `deck.mem_iff`.
+`deck p` is the subgroup of `E ≃ₜ E` of the `h` with `p ∘ h = p`; this is `deck.mem_iff`. The lemma is `deck.proj_smul`, for the action of `deck p` on `E`.
 
 <?decl deck?>
 :::
