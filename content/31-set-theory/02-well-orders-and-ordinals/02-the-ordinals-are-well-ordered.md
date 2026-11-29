@@ -9,6 +9,8 @@ explains:
   E3: [Ordinal.bddAbove_iff_small, not_small_ordinal, Ordinal.univ, WellFounded.rank, WellFounded.rank_eq_typein]
   E2: [Ordinal.bddAbove_of_small, Ordinal.le_iSup, Ordinal.iSup_le, Ordinal.lt_iSup_iff, Ordinal.iSup_add_one_le, Ordinal.lt_iSup_add_one, Ordinal.iSup_natCast, Ordinal.iSup_add_natCast, not_surjective_of_ordinal, not_injective_of_ordinal, Ordinal.not_bddAbove_compl_of_small, Ordinal.type_lt_ordinal, Ordinal.liftPrincipalSeg, Cardinal.univ, Cardinal.lift_lt_univ, Cardinal.aleph0_lt_univ, Acc.rank, Acc.rank_eq, WellFounded.rank_eq, WellFounded.rank_lt_of_rel, WellFounded.mem_range_rank_of_le]
   E1: auto
+lower:
+  Ordinal.liftPrincipalSeg: "the bundled form of the lift from Ordinal.{u} to a higher universe as a principal segment with top Ordinal.univ; a technical companion of the theorem of Burali-Forti, not_small_ordinal"
 families: []
 requires: [V31.C01, V04.C01, V04.C02]
 reads_with: []
@@ -61,7 +63,11 @@ The supremum can be a member of the family, as for $\sup \{1, 2, 5\} = 5$, or no
 
 *Proof.* Let $f : \iota \to \mathrm{Ordinal}_u$ with $\iota$ small. By the corollary, $b = \sup_i (f(i) + 1)$ exists, and $f(i) < b$ for each $i$. So $b$ is not in the range of $f$. If $\mathrm{Ordinal}_u$ were small, the identity map would be such an $f$, and it is surjective. $\square$
 
-In naive set theory, the ordinals of all well-orders form a well-ordered set, and its order type is an ordinal larger than each ordinal. Burali-Forti found this contradiction in 1897. Lean avoids the paradox with universes. The order type of $\mathrm{Ordinal}_u$ is an honest ordinal, $\mathrm{univ}_u$, but it lives in $\mathrm{Ordinal}_{u+1}$. The lift $\mathrm{Ordinal}_u \to \mathrm{Ordinal}_{u+1}$ is an embedding onto the initial segment below $\mathrm{univ}_u$.
+In naive set theory, the ordinals of all well-orders form a well-ordered set, and its order type is an ordinal larger than each ordinal. Burali-Forti found this contradiction in 1897. Lean avoids the paradox with universes. The order type of $\mathrm{Ordinal}_u$ is an honest ordinal, $\mathrm{univ}_u$, but it lives in $\mathrm{Ordinal}_{u+1}$. The next proposition makes the last sentence precise.
+
+**Proposition (The lift is a principal segment).** Let $v$ be a universe and $w = \max(u + 1, v)$. An ordinal $p \in \mathrm{Ordinal}_w$ satisfies $p < \mathrm{univ}_u$ if and only if $p = \mathrm{lift}\,o$ for some $o \in \mathrm{Ordinal}_u$. So the lift $\mathrm{Ordinal}_u \to \mathrm{Ordinal}_w$ is a principal segment embedding with top $\mathrm{univ}_u$.
+
+*Proof.* The lift preserves and reflects the order, by the proposition on the lift in Section 1. The ordinal $\mathrm{univ}_u$ is the lift of the type of $(\mathrm{Ordinal}_u, <)$. By the enumeration theorem of Section 1, the ordinals below this type are the types of the parts $\{q \mid q < o\}$ of $\mathrm{Ordinal}_u$, for $o \in \mathrm{Ordinal}_u$. Let $o = \mathrm{type}\,r$. The same theorem gives an order isomorphism of $r$ with $\{q \mid q < o\}$, so the type of this part is $\mathrm{lift}\,o$. The lift to $w$ is an initial segment embedding, so the ordinals below $\mathrm{univ}_u$ in $\mathrm{Ordinal}_w$ are the lifts of these types. $\square$
 
 **Corollary.** The complement of a small set of ordinals is not bounded above. In particular, $\mathrm{Ordinal}_u$ is uncountable, and each cardinal of the universe $u$ is below $\mathrm{univ}_u$ after the lift. Also $\aleph_0 < \mathrm{univ}_u$.
 

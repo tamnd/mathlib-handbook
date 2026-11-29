@@ -7,9 +7,12 @@ modules:
   - Mathlib.SetTheory.Ordinal.Topology
   - Mathlib.SetTheory.Ordinal.FixedPointApproximants
 explains:
-  E3: [Ordinal.nfp, Ordinal.deriv, Ordinal.enumOrd, Ordinal.isClosed_iff_iSup, OrdinalApprox.lfpApprox]
-  E2: [Ordinal.iSup_iterate_eq_nfp, Ordinal.nfp_fp, Ordinal.nfp_le_fp, Ordinal.not_bddAbove_fp, Ordinal.deriv_zero_right, Ordinal.deriv_add_one, Ordinal.deriv_limit, Ordinal.isNormal_deriv, Ordinal.deriv_fp, Ordinal.mem_range_deriv, Ordinal.deriv_eq_enumOrd, Ordinal.nfp_add_zero, Ordinal.deriv_add_eq_mul_omega0_add, Ordinal.nfp_mul_one, Ordinal.enumOrd_strictMono, Ordinal.range_enumOrd, Ordinal.isNormal_enumOrd, Ordinal.mem_closure_tfae, OrdinalApprox.lfpApprox_add_one, OrdinalApprox.lfpApprox_ord_eq_lfp]
+  E3: [Ordinal.nfp, Ordinal.deriv, Ordinal.enumOrd, Ordinal.isClosed_iff_iSup, OrdinalApprox.lfpApprox, OrdinalApprox.lfp_mem_range_lfpApprox]
+  E2: [Ordinal.iSup_iterate_eq_nfp, Ordinal.nfp_fp, Ordinal.nfp_le_fp, Ordinal.not_bddAbove_fp, Ordinal.deriv_zero_right, Ordinal.deriv_add_one, Ordinal.deriv_limit, Ordinal.isNormal_deriv, Ordinal.deriv_fp, Ordinal.mem_range_deriv, Ordinal.deriv_eq_enumOrd, Ordinal.nfp_add_zero, Ordinal.deriv_add_eq_mul_omega0_add, Ordinal.nfp_mul_one, Ordinal.enumOrd_strictMono, Ordinal.range_enumOrd, Ordinal.isNormal_enumOrd, Ordinal.mem_closure_tfae, OrdinalApprox.lfpApprox_add_one, OrdinalApprox.lfpApprox_ord_eq_lfp, OrdinalApprox.gfpApprox, OrdinalApprox.gfp_mem_range_gfpApprox]
   E1: auto
+lower:
+  OrdinalApprox.gfpApprox: "the dual of OrdinalApprox.lfpApprox for the greatest fixed point, the same iteration in the order dual"
+  OrdinalApprox.gfp_mem_range_gfpApprox: "the dual of OrdinalApprox.lfp_mem_range_lfpApprox, proved in Mathlib by applying it to the order dual"
 families: []
 requires: [V04.C04, V13.C01, V31.C02, V31.C03]
 reads_with: []
@@ -71,6 +74,8 @@ $$f'(0) = \operatorname{nfp}_f(0), \qquad f'(\beta + 1) = \operatorname{nfp}_f(f
 
 **Definition (Closed, club).** A class $s$ of ordinals is *closed* if $\sup T \in s$ for each nonempty bounded $T \subseteq s$. It is *club* if it is closed and not bounded.
 
+**Definition (Descending iteration).** Let $L$ be a complete lattice, $g : L \to L$ monotone, and $x \in L$. The *descending iteration* of $g$ from $x$ is defined by $y_0 = x$, $y_{\beta + 1} = g(y_\beta)$ and $y_\lambda = \inf_{\beta < \lambda} y_\beta$ for a limit $\lambda$. It is the iteration of the theorem on fixed points by transfinite iteration below, with the order of $L$ reversed. Mathlib defines it as `gfpApprox f x a = x ⊓ ⨅ b < a, f (gfpApprox f x b)`, with `gfpApprox_zero` and `gfpApprox_add_one (h : f x ≤ x)` for the first two clauses.
+
 ### Theorems and proofs
 
 **Theorem (Fixed point lemma).** Let $f$ be normal and $a$ an ordinal. Then $\operatorname{nfp}_f(a)$ is the least fixed point of $f$ that is $\ge a$. So the fixed points of $f$ are not bounded.
@@ -103,9 +108,17 @@ The ordinals carry the order topology (`Ordinal.instOrderTopology`). `isClosed_i
 
 *Proof.* The point $0$ is isolated, as $\{0\} = [0, 1)$. For $a > 0$ the intervals $(b, a]$ with $b < a$ form a base of neighbourhoods of $a$ in the order topology (Volume 13, Chapter 1), since $(b, a] = (b, a + 1)$. Let $t = s \cap [0, a]$. If each $(b, a]$ meets $s$, then $t$ is nonempty, and $\sup t$ is $\le a$ and $> b$ for each $b < a$, so $\sup t = a$. If $\sup t = a$ and $a \notin s$, then each $b < a$ is below some element of $t$, so $(b, a]$ meets $s$. For $a = 0$ both sides say $0 \in s$. The second claim follows: a closed $s$ contains $\sup T$ for bounded nonempty $T \subseteq s$, since $\sup T$ is in the closure of $T$ by the first claim; conversely, if $s$ is closed under suprema, each point of the closure is $\sup t \in s$. $\square$
 
-**Theorem (Fixed points by transfinite iteration).** Let $L$ be a complete lattice, $g : L \to L$ monotone, and $x \le g(x)$. Define $x_0 = x$, $x_{\beta + 1} = g(x_\beta)$ and $x_\lambda = \sup_{\beta < \lambda} x_\beta$. The $x_\beta$ increase, and there is an ordinal $\beta$ with $x_\beta = x_{\beta + 1}$. Then $x_\beta$ is the least fixed point of $g$ that is $\ge x$.
+**Theorem (Fixed points by transfinite iteration).** Let $L$ be a complete lattice, $g : L \to L$ monotone, and $x \le g(x)$. Define $x_0 = x$, $x_{\beta + 1} = g(x_\beta)$ and $x_\lambda = \sup_{\beta < \lambda} x_\beta$. The $x_\beta$ increase, and there is an ordinal $\beta$ with $x_\beta = x_{\beta + 1}$. Then $x_\beta$ is the least fixed point of $g$ that is $\ge x$. In particular, the least fixed point of $g$ is $x_\beta$ for some $\beta$ when $x = \bot$.
 
-*Proof.* Induction gives $x_\beta \le x_\gamma$ for $\beta \le \gamma$: at successors, $x_\beta \le x_{\beta+1}$ by induction from $x \le g(x)$ and monotonicity, and at limits by the definition of the supremum. If $x_\beta < x_{\beta + 1}$ for all $\beta$, then $\beta \mapsto x_\beta$ is injective on all the ordinals of the universe of $L$. Its range is a subset of $L$, so the ordinals would be in bijection with a set, a contradiction with the theorem of Burali-Forti (Chapter 2). So $x_\beta = x_{\beta+1} = g(x_\beta)$ for some $\beta$. If $y \ge x$ is a fixed point, induction gives $x_\gamma \le y$ for all $\gamma$: $x_{\gamma+1} = g(x_\gamma) \le g(y) = y$. $\square$
+::: mathlib
+`OrdinalApprox.lfp_mem_range_lfpApprox` · `Mathlib.SetTheory.Ordinal.FixedPointApproximants`
+
+The statement is `f.lfp ∈ Set.range (lfpApprox f ⊥)` for `f : α →o α` on a complete lattice `α`, with `f.lfp` the least fixed point of the theorem of Knaster and Tarski (Volume 4). Mathlib proves it with the explicit stage `ord (succ #α)` of `lfpApprox_ord_eq_lfp`. Once the iteration reaches a fixed point it stays there, by `lfpApprox_eq_of_mem_fixedPoints`.
+
+<?decl OrdinalApprox.lfp_mem_range_lfpApprox?>
+:::
+
+*Proof.* Induction gives $x_\beta \le x_\gamma$ for $\beta \le \gamma$: at successors, $x_\beta \le x_{\beta+1}$ by induction from $x \le g(x)$ and monotonicity, and at limits by the definition of the supremum. If $x_\beta < x_{\beta + 1}$ for all $\beta$, then $\beta \mapsto x_\beta$ is injective on all the ordinals of the universe of $L$. Its range is a subset of $L$, so the ordinals would be in bijection with a set, a contradiction with the theorem of Burali-Forti (Chapter 2). So $x_\beta = x_{\beta+1} = g(x_\beta)$ for some $\beta$. If $y \ge x$ is a fixed point, induction gives $x_\gamma \le y$ for all $\gamma$: $x_{\gamma+1} = g(x_\gamma) \le g(y) = y$. For $x = \bot$ the hypothesis $x \le g(x)$ holds, and each fixed point of $g$ is $\ge x$. So $x_\beta$ is the least fixed point of $g$. $\square$
 
 ::: mathlib
 `OrdinalApprox.lfpApprox` · `Mathlib.SetTheory.Ordinal.FixedPointApproximants`
@@ -114,6 +127,12 @@ The ordinals carry the order topology (`Ordinal.instOrderTopology`). `isClosed_i
 
 <?decl OrdinalApprox.lfpApprox?>
 :::
+
+**Corollary (Greatest fixed points by transfinite iteration).** Let $L$ be a complete lattice and $g : L \to L$ monotone. The greatest fixed point of $g$ is $y_\beta$ for some $\beta$, where $(y_\beta)$ is the descending iteration of $g$ from $\top$.
+
+*Proof.* Let $L^{\mathrm{op}}$ be $L$ with the reversed order. It is a complete lattice, its least element is $\top$, its supremum is the infimum of $L$, and $g$ is monotone on it. So the descending iteration of $g$ from $\top$ in $L$ is the iteration of the theorem from the least element of $L^{\mathrm{op}}$. The least fixed point of $g$ in $L^{\mathrm{op}}$ is the greatest fixed point of $g$ in $L$. The theorem gives the claim. $\square$
+
+Mathlib proves the corollary in the same way: `gfp_mem_range_gfpApprox` is `lfp_mem_range_lfpApprox` applied to `f.dual`, with `OrderHom.dual`.
 
 ### Examples
 
@@ -146,6 +165,7 @@ Common errors of a learner:
 6. (B) Prove that the intersection of two clubs is a club. Hint: from $\alpha$, alternate between the two classes $\omega$ times.
 7. (C) Show that $\beta \mapsto e_s(\beta)$ is continuous at a limit $\lambda$ if and only if $\sup_{\beta < \lambda} e_s(\beta) \in s$.
 8. (C) Let $L$ be the subsets of $\mathbb{N} \cup \{\omega\}$ with $g(X) = \{0\} \cup \{n + 1 : n \in X\} \cup \{\omega : \mathbb{N} \subseteq X\}$. Compute the stage at which the transfinite iteration stops.
+9. (A) Let $L$ be the subsets of $\mathbb{N}$ and $g(X) = \{n + 1 : n \in X\}$. Show that $g$ is monotone. Compute the descending iteration of $g$ from $\mathbb{N}$, and show that it stops at the stage $\omega$ with the greatest fixed point $\emptyset$. Compute also the iteration from $\emptyset$.
 
 ### Notes and history
 

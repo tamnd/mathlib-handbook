@@ -3,8 +3,9 @@ title: Aleph null and countable cardinals
 kind: theory
 modules:
   - Mathlib.SetTheory.Cardinal.Basic
+  - Mathlib.SetTheory.Cardinal.Defs
 explains:
-  E3: [Cardinal.lt_aleph0, Cardinal.aleph0_le, Cardinal.mk_le_aleph0_iff, Cardinal.aleph0_mul_aleph0, Cardinal.mk_iUnion_le]
+  E3: [Cardinal.aleph0, Cardinal.lt_aleph0, Cardinal.aleph0_le, Cardinal.mk_le_aleph0_iff, Cardinal.aleph0_mul_aleph0, Cardinal.mk_iUnion_le]
   E2: [Cardinal.lt_aleph0_iff_finite, Cardinal.infinite_iff, Cardinal.natCast_lt_aleph0, Cardinal.aleph0_add_aleph0, Cardinal.nat_mul_aleph0, Cardinal.mk_int, Cardinal.denumerable_iff, Cardinal.mk_iUnion_le_sum_mk, Cardinal.mk_union_le, Cardinal.mk_image_le, Cardinal.mk_range_le, Cardinal.mk_preimage_of_injective, Cardinal.isSuccLimit_aleph0, Cardinal.isStrongLimit_aleph0, Cardinal.powerlt, Cardinal.mk_list_eq_sum_pow, Cardinal.bddAbove_iff_small]
   E1: auto
 families: []
@@ -28,6 +29,16 @@ Volume 3, Chapter 8 treats countable and denumerable types with explicit bijecti
 ### Definitions
 
 **Definition (Aleph null).** $\aleph_0$ is the cardinal of $\mathbb{N}$. In each universe $u$, $\aleph_0 = \mathrm{lift}\,\#\mathbb{N}$, since $\mathbb{N}$ lives in the lowest universe.
+
+::: mathlib
+`Cardinal.aleph0` · `Mathlib.SetTheory.Cardinal.Defs`
+
+`aleph0 : Cardinal.{u}` is defined as `lift #ℕ`, with the notation `ℵ₀` in the scope `Cardinal`. The definition is universe polymorphic, as the definition of the text. The simp lemmas `Cardinal.mk_nat : #ℕ = ℵ₀` and `Cardinal.lift_aleph0 : lift ℵ₀ = ℵ₀` remove the lift.
+
+<?decl Cardinal.aleph0?>
+:::
+
+The natural numbers are the simplest infinite type, so their cardinal is the measure against which all other infinite sizes are compared. A type has cardinal $\aleph_0$ exactly when it is in bijection with $\mathbb{N}$. The lift does not change $\aleph_0$: the lift of $\mathrm{lift}\,\#\mathbb{N}$ is again a lift of $\#\mathbb{N}$, because two lifts in a row equal one lift (Section 1). So $\aleph_0$ is one cardinal in each universe, and the comparisons with it do not depend on the universe. The first properties follow in the theorems below: each natural number is below $\aleph_0$, the cardinals below $\aleph_0$ are exactly the natural numbers, and $\aleph_0$ is the least infinite cardinal.
 
 **Definition (Finite, countable and infinite cardinals).** For $n \in \mathbb{N}$, the cardinal $n$ is $\#\mathrm{Fin}\,n$, which agrees with the cast of $n$ into the semiring of Section 1. A cardinal $c$ is *finite* when $c = n$ for some $n$, *countable* when $c \le \aleph_0$, and *infinite* when $\aleph_0 \le c$.
 
@@ -92,6 +103,8 @@ $$\#\mathrm{List}\,\mathbb{N} = 1 + \sum_{n \ge 1} \aleph_0 = 1 + \aleph_0 \cdot
 
 **Example (A weak power).** $2^{<\aleph_0} = \sup_n 2^n = \aleph_0$. Each $2^n$ is finite, so the supremum is at most $\aleph_0$. It is at least each $n$, since $n < 2^n$, so it is at least $\aleph_0$. In contrast, $2^{\aleph_0}$ is uncountable by Cantor. So $a^{<b}$ and $a^b$ differ at $b = \aleph_0$.
 
+**Example (A proper part of the same size).** The map $n \mapsto 2n$ is a bijection from $\mathbb{N}$ onto the set $E$ of the even numbers. Its inverse sends $m$ to $m / 2$. So $\#E = \aleph_0$, although $E$ is a proper subset of $\mathbb{N}$ and misses infinitely many numbers. A finite type has no such proper part: an injective map $\mathrm{Fin}\,n \to \mathrm{Fin}\,n$ is onto, by the pigeonhole principle. The squares $\{n^2 \mid n \in \mathbb{N}\}$ and the prime numbers have cardinal $\aleph_0$ in the same way. For the primes, the injection into $\mathbb{N}$ is the inclusion, and an injection back is $n \mapsto p_n$, the $n$th prime, which exists because there are infinitely many primes. The theorem of Schröder and Bernstein (Section 1) then gives a bijection.
+
 **Counterexample (Preimages need injectivity).** The bound $\#f^{-1}[T] \le \#T$ fails without injectivity. Let $f : \mathbb{N} \to \mathrm{Unit}$ be the constant map and $T = \mathrm{Unit}$. Then $f^{-1}[T] = \mathbb{N}$, with cardinal $\aleph_0 > 1 = \#T$. Images behave the other way: $\#f[S] \le \#S$ holds for each $f$.
 
 **Counterexample (The union bound is not an equality).** Let $A_n = \{0\} \subseteq \mathbb{N}$ for each $n \in \mathbb{N}$. Then $\sum_n \#A_n = \aleph_0$, but $\bigcup_n A_n = \{0\}$ has cardinal $1$. The bound counts the overlaps again. It is an equality for pairwise disjoint sets.
@@ -155,7 +168,8 @@ Common errors of a learner:
 4. (B) Show that the set of finite subsets of $\mathbb{N}$ has cardinal $\aleph_0$. Hint: a finite subset is the range of a list.
 5. (B) Show that the set of algebraic real numbers is countable. Hint: each nonzero polynomial with integer coefficients has finitely many roots, and the polynomials are indexed by lists.
 6. (B) Show that $2^{<b} \le 2^b$ for each $b$, and compute $\aleph_0^{<\aleph_0}$.
-7. (C) Show that a type $\alpha$ is infinite if and only if $\#\alpha = \#\alpha + 1$. Explain why the direction from right to left holds without choice, while the proof above of the other direction used the injection $j$.
+7. (A) Show that $\#\mathbb{N} = \#\{n \in \mathbb{N} \mid n \ge 10\}$, and that $\#\mathbb{N}$ is the cardinal of the set of all finite sequences of $0$s and $1$s. Hint: for the second, write the sequences in order of length.
+8. (C) Show that a type $\alpha$ is infinite if and only if $\#\alpha = \#\alpha + 1$. Explain why the direction from right to left holds without choice, while the proof above of the other direction used the injection $j$.
 
 ### Notes and history
 

@@ -6,8 +6,11 @@ modules:
   - Mathlib.SetTheory.Descriptive.Tree
 explains:
   E3: [Lists, Finsets, Descriptive.tree]
-  E2: [Lists', Lists.Equiv, Lists.atom, Lists.ofList, Lists.toList, Lists.Equiv.antisymm_iff, Lists.Equiv.trans, Lists.equiv_atom, Lists.isList_of_mem, Descriptive.Tree.mem_of_prefix, Descriptive.Tree.tree_eq_bot, Descriptive.Tree.subAt, Descriptive.Tree.mem_subAt, Descriptive.Tree.pullSub, Descriptive.Tree.pullSub_adjunction, Descriptive.Tree.subAt_pullSub, Descriptive.Tree.pullSub_subAt]
+  E2: [Lists', Lists'.nil, Lists.Equiv, Lists.atom, Lists.ofList, Lists.toList, Lists.Equiv.antisymm_iff, Lists.Equiv.trans, Lists.equiv_atom, Lists.isList_of_mem, Descriptive.Tree.mem_of_prefix, Descriptive.Tree.tree_eq_bot, Descriptive.Tree.subAt, Descriptive.Tree.mem_subAt, Descriptive.Tree.pullSub, Descriptive.Tree.pullSub_adjunction, Descriptive.Tree.subAt_pullSub, Descriptive.Tree.pullSub_subAt]
   E1: auto
+lower:
+  Lists'.nil: "a constructor of the inductive type Lists' of prelists, the empty proper prelist"
+  Lists.Equiv: "the extensional equivalence of ZFA lists, the relation whose quotient is Finsets; its API is Lists.Equiv.antisymm_iff and Lists.equiv_atom"
 families: [Lists'.*, Descriptive.Tree.*]
 requires: [V01.C01, V01.C03, V04.C06, V31.C01, V31.C02, V31.C06]
 reads_with: []
@@ -103,6 +106,9 @@ This is the main difference from the pre-sets of Section 1. A pre-set may branch
 ### The library around it
 
 The file `Mathlib.SetTheory.Lists` has the prelists `Lists'`, the lists `Lists`, the mutual inductive definition of `Lists.Equiv` and `Lists'.Subset`, the decidability instances, and `Finsets` with its empty element and decidable equality. It has no union, power set or separation for `Finsets`. The file `Mathlib.SetTheory.Descriptive.Tree` has the tree lattice, `Descriptive.Tree.take` and `Descriptive.Tree.drop` for the elements of a tree, and the operations `subAt` and `pullSub` with their laws: `subAt_append`, `pullSub_append`, `subAt_pullSub` and the adjunction. The index of this edition has no declaration for the infinite branches of a tree or for well-founded trees.
+
+- `Lists'.nil`: the empty proper prelist $[\,]$ of type `Lists' α true`. With `Lists'.cons'` it builds each proper prelist.
+- `Lists.Equiv`: the equivalence of ZFA lists of the definition, an inductive relation on `Lists α`. Mathlib states its two cases as `Lists.equiv_atom` for atoms and `Lists.Equiv.antisymm_iff` for proper lists.
 
 What the index of this edition does not have:
 

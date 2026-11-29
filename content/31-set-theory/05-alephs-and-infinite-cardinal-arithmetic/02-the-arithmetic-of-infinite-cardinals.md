@@ -10,8 +10,12 @@ modules:
   - Mathlib.SetTheory.Cardinal.HasCardinalLT
 explains:
   E3: [Cardinal.mul_eq_self, Cardinal.add_eq_self, Cardinal.power_self_eq, Cardinal.prime_of_aleph0_le, HasCardinalLT]
-  E2: [Cardinal.mul_eq_max, Cardinal.add_eq_max, Cardinal.mul_lt_of_lt, Cardinal.add_lt_of_lt, Cardinal.mul_eq_max_of_aleph0_le_left, Cardinal.aleph_mul_aleph, Cardinal.power_nat_eq, Cardinal.power_eq_two_power, Cardinal.mk_list_eq_max, Cardinal.mk_finset_of_infinite, Cardinal.mk_perm_eq_two_power, Cardinal.not_irreducible_of_aleph0_le, Cardinal.prime_iff, Cardinal.mk_le_of_countable_eventually_mem, DirectLimit.mk_le_of_aleph0_le, HasCardinalLT.of_injective, Cardinal.eventuallyConst_of_monotone, Filter.EventuallyConst.of_monotone_of_lt_cof]
+  E2: [Cardinal.mul_eq_max, Cardinal.add_eq_max, Cardinal.mul_lt_of_lt, Cardinal.add_lt_of_lt, Cardinal.mul_eq_max_of_aleph0_le_left, Cardinal.aleph_mul_aleph, Cardinal.power_nat_eq, Cardinal.power_eq_two_power, Cardinal.mk_list_eq_max, Cardinal.mk_list_eq_mk, Cardinal.mk_finset_of_infinite, Cardinal.mk_perm_eq_two_power, Cardinal.not_irreducible_of_aleph0_le, Cardinal.prime_iff, Cardinal.mk_le_of_countable_eventually_mem, DirectLimit.mk_le_of_aleph0_le, HasCardinalLT.of_injective, Cardinal.eventuallyConst_of_monotone, Filter.EventuallyConst.of_monotone_of_lt_cof]
   E1: auto
+lower:
+  Cardinal.add_eq_max: "the form of Cardinal.add_eq_self for two cardinals with one of them infinite"
+  Cardinal.mul_eq_max: "the form of Cardinal.mul_eq_self, the theorem of Hessenberg, for two infinite cardinals"
+  Cardinal.mk_list_eq_mk: "the case of Cardinal.mk_list_eq_max for an infinite type"
 families: []
 requires: [V31.C01, V31.C02]
 reads_with: []
@@ -68,7 +72,7 @@ The proof in Mathlib follows the same route. It embeds $A \times A$ into the lex
 
 *Proof.* The first claim is induction on $n$, with $\kappa^{n+1} = \kappa^n \cdot \kappa = \kappa \cdot \kappa = \kappa$. For the second, $2 \le \kappa < 2^\kappa$, so $2^\kappa \le \kappa^\kappa \le (2^\kappa)^\kappa = 2^{\kappa \cdot \kappa} = 2^\kappa$. The third lies between $2^\kappa$ and $\kappa^\kappa$. $\square$
 
-**Proposition (Lists, finite sets and permutations).** For a nonempty type $\alpha$, $|\mathrm{List}\,\alpha| = \max(\aleph_0, |\alpha|)$. For an infinite $\alpha$, $|\mathrm{Finset}\,\alpha| = |\alpha|$ and $|\mathrm{Perm}\,\alpha| = 2^{|\alpha|}$.
+**Proposition (Lists, finite sets and permutations).** For a nonempty type $\alpha$, $|\mathrm{List}\,\alpha| = \max(\aleph_0, |\alpha|)$. For an infinite $\alpha$, $|\mathrm{List}\,\alpha| = |\alpha|$, $|\mathrm{Finset}\,\alpha| = |\alpha|$ and $|\mathrm{Perm}\,\alpha| = 2^{|\alpha|}$.
 
 *Proof.* A list is a pair of a length $n$ and a function from $\{0, \ldots, n-1\}$ to $\alpha$, so $|\mathrm{List}\,\alpha| = \sum_{n} |\alpha|^n$. If $\alpha$ is finite and nonempty, this is a countable sum of finite nonzero terms, so it is $\aleph_0$. If $\alpha$ is infinite with $|\alpha| = \kappa$, the sum is $1 + \sum_{n \ge 1} \kappa = 1 + \aleph_0 \cdot \kappa = \kappa$.
 
@@ -113,7 +117,7 @@ The general form in Mathlib replaces the cardinals by a linear order $\alpha$ an
 ::: mathlib
 `Cardinal.power_self_eq` · `Mathlib.SetTheory.Cardinal.Arithmetic`
 
-`power_self_eq (h : ℵ₀ ≤ c) : c ^ c = 2 ^ c`. Related: `Cardinal.power_eq_two_power (h₁ : ℵ₀ ≤ c₁) (h₂ : 2 ≤ c₂) (h₂' : c₂ ≤ c₁) : c₂ ^ c₁ = 2 ^ c₁` and `Cardinal.power_nat_eq (h1 : ℵ₀ ≤ c) (h2 : 1 ≤ n) : c ^ n = c`. The counting lemmas are `Cardinal.mk_list_eq_max`, `Cardinal.mk_finset_of_infinite` and `Cardinal.mk_perm_eq_two_power`.
+`power_self_eq (h : ℵ₀ ≤ c) : c ^ c = 2 ^ c`. Related: `Cardinal.power_eq_two_power (h₁ : ℵ₀ ≤ c₁) (h₂ : 2 ≤ c₂) (h₂' : c₂ ≤ c₁) : c₂ ^ c₁ = 2 ^ c₁` and `Cardinal.power_nat_eq (h1 : ℵ₀ ≤ c) (h2 : 1 ≤ n) : c ^ n = c`. The counting lemmas are `Cardinal.mk_list_eq_max`, `Cardinal.mk_list_eq_mk` (the case of an infinite type), `Cardinal.mk_finset_of_infinite` and `Cardinal.mk_perm_eq_two_power`.
 
 <?decl Cardinal.power_self_eq?>
 :::
