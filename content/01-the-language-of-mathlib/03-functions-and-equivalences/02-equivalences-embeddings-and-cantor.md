@@ -5,10 +5,15 @@ modules:
   - Mathlib.Logic.Equiv.Defs
   - Mathlib.Logic.Embedding.Basic
   - Mathlib.Logic.Function.Basic
+  - Mathlib.Logic.Equiv.Fintype
 explains:
   E3: [Equiv, Function.Embedding, Equiv.Perm, Function.cantor_surjective]
-  E2: [Equiv.bijective, Equiv.symm_apply_apply, Equiv.apply_symm_apply, Equiv.symm, Equiv.trans, Equiv.refl, Equiv.ofBijective, Equiv.ext, Equiv.symm_symm, Function.Embedding.injective, Equiv.toEmbedding, Function.Embedding.trans, Function.cantor_injective]
+  E2: [Equiv.bijective, Equiv.symm_apply_apply, Equiv.apply_symm_apply, Equiv.symm, Equiv.trans, Equiv.refl, Equiv.ofBijective, Equiv.ext, Equiv.symm_symm, Function.Embedding.injective, Equiv.toEmbedding, Function.Embedding.trans, Function.cantor_injective, Equiv.piUnique, Function.Embedding.toEquivRange]
   E1: auto
+lower:
+  Equiv.symm: "an operation of the structure Equiv: the inverse, which exchanges the two functions and the two inverse laws"
+  Equiv.piUnique: "a basic instance of Equiv: a product of types over an index type with one element is its only factor"
+  Function.Embedding.toEquivRange: "the computable form of Equiv.ofInjective for an embedding with a finite domain, equal to it by Function.Embedding.toEquivRange_eq_ofInjective"
 families: []
 requires: [V01.C02]
 reads_with: ["MIL"]
@@ -55,7 +60,9 @@ The structure `Equiv α β` has the fields `toFun`, `invFun`, `left_inv` and `ri
 2. The *inverse* $e^{-1} : \beta \simeq \alpha$, written `e.symm`, exchanges $\mathrm{toFun}$ with $\mathrm{invFun}$ and the two proofs.
 3. The *composite* $e \cdot e' : \alpha \simeq \gamma$, written `e.trans e'`, has the function $e' \circ e$ and the inverse $e^{-1} \circ e'^{-1}$.
 
-The order in `e.trans e'` is the order of application: first $e$, then $e'$. This is the reverse of the order in $e' \circ e$.
+The order in `e.trans e'` is the order of application: first $e$, then $e'$. This is the reverse of the order in $e' \circ e$. The inverse lets a proof move a statement about $\beta$ back to $\alpha$.
+
+**Definition (Product with one factor).** Let $\alpha$ have exactly one element $i_0$, and let $(\beta_i)_{i : \alpha}$ be a family of types. The equivalence $\prod_{i : \alpha} \beta_i \simeq \beta_{i_0}$ sends a dependent function $f$ to its value $f(i_0)$. It states that a product with one factor is this factor, and its inverse extends a value at $i_0$ to the only possible function.
 
 **Definition (Permutation).** A *permutation* of $\alpha$ is an equivalence $\alpha \simeq \alpha$. The type of permutations is `Equiv.Perm α`.
 
@@ -78,6 +85,8 @@ The structure has the fields `toFun` and `inj'`, and the notation is `α ↪ β`
 
 <?decl Function.Embedding?>
 :::
+
+**Definition (Embedding onto its range).** Let $f : \alpha \hookrightarrow \beta$ be an embedding, with $\alpha$ finite and equality on $\beta$ decidable. The equivalence $\alpha \simeq \mathrm{range}(f)$ sends $a$ to $f(a)$, and its inverse finds the preimage of a point of the range by a search through $\alpha$. It gives an inverse that Lean can evaluate, where the general construction for an injective function uses choice.
 
 ### Theorems and proofs
 
@@ -211,6 +220,9 @@ The module `Mathlib.Logic.Equiv.Defs` defines `Equiv`, `Equiv.Perm`, the operati
 | `Equiv.subtypeEquivRight` | `{x // p x} ≃ {x // q x}` when `p x ↔ q x` |
 
 These equivalences are the "canonical isomorphisms" of a textbook. A textbook identifies the two sides. Mathlib keeps them apart and transports results along the equivalence.
+
+- `Equiv.piUnique`: the equivalence `(∀ i, β i) ≃ β default` for an index type with `Unique α`, with the inverse `uniqueElim`; `Equiv.funUnique` is the case of a constant family.
+- `Function.Embedding.toEquivRange`: the equivalence `α ≃ Set.range f` of an embedding of a finite type, with `Function.Embedding.toEquivRange_apply` for its values and `Function.Embedding.toEquivRange_eq_ofInjective` for the equality with `Equiv.ofInjective`.
 
 The module `Mathlib.Logic.Embedding.Basic` defines `Function.Embedding`. The module `Mathlib.SetTheory.Cardinal.SchroederBernstein` has the Schröder-Bernstein theorem and `Function.Embedding.total`, which states that for any two types one embeds in the other. Volume 31 treats cardinals.
 

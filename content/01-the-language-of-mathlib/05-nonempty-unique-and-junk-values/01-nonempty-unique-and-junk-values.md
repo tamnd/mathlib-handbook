@@ -11,8 +11,13 @@ modules:
   - Mathlib.Algebra.PEmptyInstances
 explains:
   E3: [Unique, IsEmpty, Nontrivial]
-  E2: [Unique.instSubsingleton, Nonempty.some, uniqueOfSubsingleton, Unique.uniq, Pi.unique, isEmpty_or_nonempty, not_nonempty_iff, Function.isEmpty, IsEmpty.elim, isEmpty_prod, exists_pair_ne, not_nontrivial_iff_subsingleton, subsingleton_or_nontrivial, Function.Injective.nontrivial, Classical.arbitrary]
+  E2: [Unique.instSubsingleton, Nonempty.some, uniqueOfSubsingleton, Unique.uniq, Pi.unique, isEmpty_or_nonempty, not_nonempty_iff, Function.isEmpty, IsEmpty.elim, isEmpty_prod, exists_pair_ne, not_nontrivial_iff_subsingleton, subsingleton_or_nontrivial, Function.Injective.nontrivial, Classical.arbitrary, Unique.mk', Function.Injective.subsingleton, Function.Injective.unique, Function.Surjective.unique]
   E1: auto
+lower:
+  Unique.mk': "a constructor of the structure Unique from the instances Inhabited and Subsingleton, the form of uniqueOfSubsingleton for instance search"
+  Function.Injective.subsingleton: "a transfer lemma for Subsingleton along an injective map, the dual of Function.Injective.nontrivial"
+  Function.Injective.unique: "a construction of Unique from Function.Injective.subsingleton and an Inhabited instance on the domain"
+  Function.Surjective.unique: "a transfer of Unique along a surjective map, the dual of Function.Injective.unique"
 families: []
 requires: [V01.C04]
 reads_with: ["MIL"]
@@ -60,6 +65,8 @@ This section defines the classes, proves the relations between them, and shows t
 <?decl IsEmpty?>
 :::
 
+**Definition (Unique from instances).** For a type $\alpha$ with an instance of `Inhabited` and an instance of `Subsingleton`, the structure `Unique.mk' α` has the default element as its element. It is the direction from right to left of the theorem on unique types below, in a form that instance search can use.
+
 ### Theorems and proofs
 
 **Theorem (Empty or nonempty).** Every type is empty or nonempty, and not both.
@@ -89,6 +96,13 @@ So the type $\alpha \to \beta$ is unique when $\alpha$ is empty. In particular, 
 *Proof.* Let $\alpha$ be unique, with $d$ and $u : \forall a,\ a = d$. Then $d$ shows that $\alpha$ is nonempty. For $a, b : \alpha$, $a = d = b$ by $u(a)$ and $u(b)$. Conversely, let $\alpha$ be a subsingleton with an element $d$. Then every $a$ equals $d$. So $\langle d, u\rangle$ is a unique structure. $\square$
 
 The direction from right to left gives `Unique` from `Nonempty` only by choosing the element, and so `uniqueOfSubsingleton` takes an element as an argument, not a proof of `Nonempty`.
+
+**Proposition (Transfer of uniqueness).** Let $f : \alpha \to \beta$.
+
+1. If $f$ is injective and $\beta$ is a subsingleton, then $\alpha$ is a subsingleton. If $\alpha$ also has an element, then $\alpha$ is unique.
+2. If $f$ is surjective and $\alpha$ is unique, then $\beta$ is unique.
+
+*Proof.* For 1, let $a, b : \alpha$. Then $f(a) = f(b)$ in the subsingleton $\beta$, and injectivity gives $a = b$. With an element, the theorem above makes $\alpha$ unique. For 2, $\beta$ has the element $f(d)$, where $d$ is the element of $\alpha$. Every $b : \beta$ is $f(a)$ for some $a$ by surjectivity, and $a = d$, so $b = f(d)$. $\square$
 
 **Theorem (Unique types are equivalent).** If $\alpha$ and $\beta$ are unique, then $\alpha \simeq \beta$, and this equivalence is the only one.
 
@@ -141,6 +155,11 @@ This is `Function.Injective.nontrivial`. The dual statement, `Function.Surjectiv
 ### The library around it
 
 The modules are `Mathlib.Basic.Nonempty`, with `Nonempty.some`, `Nonempty.map` and `Classical.arbitrary`; `Mathlib.Basic.IsEmpty.Defs` and `Mathlib.Basic.IsEmpty.Basic`, with `IsEmpty`, `isEmptyElim`, `isEmpty_or_nonempty`, `isEmpty_prod`, `isEmpty_sum` and `isEmpty_pi`; `Mathlib.Basic.Unique`, with `Unique`, `Unique.forall_iff` and `Unique.exists_iff`; and `Mathlib.Basic.Nontrivial.Defs`, with `Nontrivial`, `exists_pair_ne`, `nontrivial_iff` and `Function.Surjective.nontrivial`. The core library defines `Nonempty`, `Inhabited` and `Subsingleton`.
+
+- `Unique.mk'`: the structure `Unique α` built from the instances `Inhabited α` and `Subsingleton α`.
+- `Function.Injective.subsingleton`: part 1 of the proposition on transfer, `Subsingleton α` from an injective map into a subsingleton; `Function.Surjective.subsingleton` is the form for a surjective map out of a subsingleton.
+- `Function.Injective.unique`: the structure `Unique α` from an injective map into a subsingleton and an instance `Inhabited α`.
+- `Function.Surjective.unique`: the structure `Unique β` from a surjective map out of a unique type, part 2 of the proposition.
 
 The module `Mathlib.Basic.Nontrivial.Basic` gives the instances that make `Nontrivial` pass through the type constructors. A product $\alpha \times \beta$ is nontrivial when one factor is nontrivial and the other is nonempty (`nontrivial_prod_left`, `nontrivial_prod_right`). A sum $\alpha \oplus \beta$ is nontrivial when one summand is nontrivial, or when both are nonempty (`instNontrivialSum`, `instNontrivialSumOfNonempty`). The type `Option α` is nontrivial when `α` is nonempty (`Option.nontrivial`), because `none` differs from each `some a`. A function type `α → β` is nontrivial when `α` is nonempty and `β` is nontrivial (`Function.nontrivial`), and `Pi.nontrivial_at` gives the dependent form from one nontrivial factor. For a linear order, `nontrivial_iff_lt` states that $\alpha$ is nontrivial if and only if $x < y$ for some $x$ and $y$, and `nontrivial_of_lt` is one direction for a preorder. The definition `nontrivialPSumUnique` decides, for an inhabited type, between the two cases "nontrivial" and "unique"; it uses choice. The module `Mathlib.Algebra.PEmptyInstances` has no live declarations.
 

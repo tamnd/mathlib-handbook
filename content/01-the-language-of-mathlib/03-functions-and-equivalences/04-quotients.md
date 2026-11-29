@@ -5,8 +5,10 @@ modules:
   - Mathlib.Data.Quot
 explains:
   E3: [Quotient.eq, Quotient.out]
-  E2: [Quotient.lift_mk, Quotient.lift_comp_mk, Quotient.mk_surjective, Quot.mk_surjective, Quotient.out_eq, Quotient.mk_out, Quotient.map, Quotient.map_mk, Quotient.lift₂_mk, Quot.lift_mk, Quot.induction_on, Quot.eqvGen_exact, Quot.eqvGen_sound, Setoid.ext, Quotient.out_inj]
+  E2: [Quotient.lift_mk, Quotient.lift_comp_mk, Quotient.mk_surjective, Quot.mk_surjective, Quotient.out_eq, Quotient.mk_out, Quotient.map, Quotient.map_mk, Quotient.lift₂_mk, Quot.lift_mk, Quot.induction_on, Quot.eqvGen_exact, Quot.eqvGen_sound, Setoid.ext, Quotient.out_inj, Trunc]
   E1: auto
+lower:
+  Trunc: "a special case of Quot: the quotient by the relation that holds for any two elements, a Subsingleton that records that a type is nonempty"
 families: []
 requires: [V01.C02]
 reads_with: ["TPIL", "MIL"]
@@ -46,6 +48,8 @@ The equation $\bar f([a]) = f(a)$ holds by definition, so Lean computes with it.
 **Definition (Respecting a relation).** A function $f : \alpha \to \beta$ *respects* a relation $r$ on $\alpha$ when $r(a, b) \to f(a) = f(b)$ for all $a, b$. A function $f : \alpha \to \alpha'$ respects relations $r$ on $\alpha$ and $r'$ on $\alpha'$ when $r(a, b) \to r'(f(a), f(b))$.
 
 **Definition (Representative).** For $q : \texttt{Quotient}\ s$, a *representative* of $q$ is an $a$ with $\llbracket a \rrbracket = q$. The function `Quotient.out` chooses a representative of each class, by the axiom of choice.
+
+**Definition (Truncation).** The *truncation* $\texttt{Trunc}\ \alpha$ is the quotient $\texttt{Quot}\ r$ for the relation $r$ with $r(a, b)$ for all $a, b : \alpha$. It keeps the fact that $\alpha$ has an element and forgets which element, and a function out of it is a function on $\alpha$ that takes the same value at all points.
 
 ### Theorems and proofs
 
@@ -125,6 +129,12 @@ In Lean, this theorem is `funext`, and its proof in the core library is the argu
 <?decl Quotient.out?>
 :::
 
+**Proposition (Truncation).** Any two elements of $\texttt{Trunc}\ \alpha$ are equal, and $\texttt{Trunc}\ \alpha$ has an element if and only if $\alpha$ has an element.
+
+*Proof.* Let $p, q : \texttt{Trunc}\ \alpha$. By surjectivity of the class map, $p = [a]$ and $q = [b]$ for some $a, b$. The relation holds for $a$ and $b$, so the soundness rule gives $[a] = [b]$. An element $a$ of $\alpha$ gives $[a]$, and an element $q$ of the truncation has a representative $a$ by surjectivity. $\square$
+
+So $\texttt{Trunc}\ \alpha$ carries the same information as the proposition $\texttt{Nonempty}\ \alpha$, but it is a type of data. A computable function can take a truncation as input, if its result does not depend on the representative.
+
 ### Examples
 
 **Example (The integers modulo $n$).** Let $n \geq 1$ and let $a \approx b \iff n \mid a - b$ on $\mathbb{Z}$. The quotient $\mathbb{Z}/{\approx}$ has the classes $\llbracket 0 \rrbracket, \ldots, \llbracket n - 1 \rrbracket$. Addition is defined by $\llbracket a \rrbracket + \llbracket b \rrbracket = \llbracket a + b \rrbracket$, by `Quotient.lift₂` of the function $(a, b) \mapsto \llbracket a + b \rrbracket$. It respects $\approx$: if $n \mid a - a'$ and $n \mid b - b'$, then $n \mid (a + b) - (a' + b')$, the sum of the two differences. Multiplication is similar, with $ab - a'b' = a(b - b') + (a - a')b'$.
@@ -140,6 +150,8 @@ In Lean, this theorem is `funext`, and its proof in the core library is the argu
 ### The library around it
 
 The core library defines `Quot`, `Quot.mk`, `Quot.lift`, `Quot.ind` and the axiom `Quot.sound`, and on top of them `Setoid`, `Quotient`, `Quotient.mk`, `Quotient.lift`, `Quotient.sound` and `Quotient.exact`. The notation `⟦a⟧` is `Quotient.mk _ a`. The module `Mathlib.Data.Quot` has the lemmas `Quotient.eq`, `Quotient.lift_mk`, `Quotient.mk_surjective`, `Quot.mk_surjective`, `Quotient.map`, `Quotient.map₂`, `Quotient.out` with its lemmas, and `Setoid.ext`, which states that two setoids with the same relation are equal.
+
+- `Trunc`: the truncation, with the class map `Trunc.mk`, the lift `Trunc.lift` of a constant function, `Trunc.eq` and the `Subsingleton` instance for the equality of any two elements, `Trunc.nonempty`, the choice of a representative `Trunc.out` with `Trunc.out_eq`, and the monad operations `Trunc.bind` and `Trunc.map`.
 
 A proof about every element of a quotient starts with `induction q using Quotient.inductionOn` or with `obtain ⟨a, rfl⟩ := Quotient.mk_surjective q`. The second form is often easier: it replaces `q` by `⟦a⟧`, and then `Quotient.lift_mk` and `simp` work.
 
