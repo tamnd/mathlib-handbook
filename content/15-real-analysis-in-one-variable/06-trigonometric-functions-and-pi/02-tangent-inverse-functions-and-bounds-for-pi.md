@@ -13,8 +13,16 @@ modules:
   - Mathlib.Analysis.Real.Pi.Chudnovsky
 explains:
   E3: [Real.arctan, Real.arcsin, Real.pi_gt_d2, Real.tendsto_sum_pi_div_four, Real.mul_le_sin]
-  E2: [Real.arccos, Real.hasDerivAt_arctan, Real.hasDerivAt_arcsin, Real.arcsin_sin, Real.sin_arcsin, Real.tan_arctan, Real.arctan_tan, Real.hasDerivAt_tan, Real.tan_eq_zero_iff, Real.sqrtTwoAddSeries, Real.cos_pi_over_two_pow, Real.sin_pi_over_two_pow_succ, Real.pi_gt_sqrtTwoAddSeries, Real.pi_lt_sqrtTwoAddSeries, Real.pi_lt_d2, Real.sin_lt, Real.sin_gt_sub_cube]
+  E2: [Real.arccos, Real.hasDerivAt_arctan, Real.hasDerivAt_arcsin, Real.arcsin_sin, Real.sin_arcsin, Real.tan_arctan, Real.arctan_tan, Real.hasDerivAt_tan, Real.tan_eq_zero_iff, Real.sqrtTwoAddSeries, Real.cos_pi_over_two_pow, Real.sin_pi_over_two_pow_succ, Real.pi_gt_sqrtTwoAddSeries, Real.pi_lt_sqrtTwoAddSeries, Real.pi_lt_d2, Real.sin_lt, Real.sin_gt_sub_cube, Real.lt_tan, Real.arctan_lt_self, Real.cos_lt_one_div_sqrt_sq_add_one, Real.cos_le_one_div_sqrt_sq_add_one, chudnovskySum]
   E1: auto
+lower:
+  Real.sin_lt: "a step of the bounds for pi in Real.pi_gt_sqrtTwoAddSeries, and the first half of the lemma with Real.sin_gt_sub_cube"
+  Real.sin_gt_sub_cube: "a step of the upper bound for pi in Real.pi_lt_sqrtTwoAddSeries, the cubic companion of Real.sin_lt"
+  Real.lt_tan: "an elementary bound from the derivative of tan, the analogue of Real.sin_lt for the tangent"
+  Real.arctan_lt_self: "the form of Real.lt_tan for the inverse function arctan"
+  Real.cos_lt_one_div_sqrt_sq_add_one: "a corollary of Real.lt_tan that bounds cos by an algebraic function on a bounded interval"
+  Real.cos_le_one_div_sqrt_sq_add_one: "the non strict form of Real.cos_lt_one_div_sqrt_sq_add_one that allows x = 0"
+  chudnovskySum: "the series of the formula of Chudnovsky for the inverse of pi; Mathlib defines it but does not prove its value, so no theorem of the library uses it"
 families: []
 requires: [V02, V13, V15.C02, V15.C03, V15.C05]
 reads_with: ["MIL"]
@@ -75,6 +83,10 @@ The inverse of `Real.tanOrderIso : Ioo (-(π / 2)) (π / 2) ≃o ℝ`, followed 
 <?decl Real.sqrtTwoAddSeries?>
 :::
 
+**Definition (Chudnovsky series).** Put
+$$t_n = \frac{(-1)^n (6n)!\,(545140134\,n + 13591409)}{(3n)!\,(n!)^3\,640320^{3n}} \in \mathbb{Q}, \qquad C = \frac{12}{640320^{3/2}} \sum_{n \ge 0} t_n.$$
+The series converges absolutely: by the ratio test, $|t_{n+1}/t_n| \to \frac{12^3}{640320^3} < 1$, since $\frac{(6n+6)!}{(6n)!} \sim (6n)^6$ and $\frac{(3n+3)!\,((n+1)!)^3}{(3n)!\,(n!)^3} \sim 27 n^6$. Each term adds about $14$ correct decimals. The formula of Chudnovsky states $C = \frac{1}{\pi}$. Its proof uses modular functions, and it is outside the subject of this volume.
+
 ### Theorems and proofs
 
 **Theorem (Derivatives of the inverse functions).** On $(-\pi/2, \pi/2)$, $\tan' x = 1 + \tan^2 x$. For all real $x$, $\arctan' x = 1/(1 + x^2)$. For $-1 < x < 1$, $\arcsin' x = 1/\sqrt{1 - x^2}$ and $\arccos' x = -1/\sqrt{1 - x^2}$.
@@ -93,7 +105,31 @@ The inverse of `Real.tanOrderIso : Ioo (-(π / 2)) (π / 2) ≃o ℝ`, followed 
 
 *Proof.* Let $g(x) = x - \sin x$. Then $g(0) = 0$ and $g' = 1 - \cos x \ge 0$, with equality only at isolated points, so $g$ is strictly increasing on $[0, \infty)$ and $g(x) > 0$ for $x > 0$. Next let $h(x) = \sin x - x + x^3/6$ and $k = h' = \cos x - 1 + x^2/2$. Then $k(0) = 0$ and $k' = g > 0$ on $(0, \infty)$, so $k > 0$ there. Since $h(0) = 0$ and $h' = k > 0$, $h(x) > 0$ for $x > 0$. $\square$
 
-In Mathlib these are `Real.sin_lt` and `Real.sin_gt_sub_cube`, in `Trigonometric.Bounds`.
+In Mathlib these are `Real.sin_lt` and `Real.sin_gt_sub_cube`, in `Trigonometric.Bounds`. The lemma is the tool for the bounds for $\pi$ below, and the next lemma gives the same kind of bound for the tangent.
+
+**Lemma (Tangent and the line).** For $0 < x < \pi/2$, $x < \tan x$. For $x > 0$, $\arctan x < x$.
+
+*Proof.* Let $h(x) = \tan x - x$ on $[0, \pi/2)$. Then $h(0) = 0$, and $h'(x) = \tan^2 x$ by the theorem on derivatives above. This derivative is positive on $(0, \pi/2)$, so $h$ is strictly increasing there and $h(x) > 0$. For the second claim, put $y = \arctan x$. Then $0 < y < \pi/2$ and $\tan y = x$, so $y < x$ by the first claim. $\square$
+
+::: mathlib
+`Real.lt_tan` · `Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds`
+
+`0 < x → x < π / 2 → x < tan x`. The bound for the inverse function is `Real.arctan_lt_self`, with the one hypothesis `0 < x`. Its proof in Mathlib applies `Real.lt_tan` at `arctan x`, as above.
+
+<?decl Real.lt_tan?>
+:::
+
+**Corollary (A bound for the cosine).** For $-3\pi/2 \le x \le 3\pi/2$, $\cos x \le 1/\sqrt{x^2 + 1}$. The inequality is strict for $x \ne 0$.
+
+*Proof.* At $x = 0$ both sides are $1$. Both sides are even functions of $x$, so let $0 < x \le 3\pi/2$. For $x < \pi/2$, $\cos x > 0$, and the lemma gives $x^2 < \tan^2 x = 1/\cos^2 x - 1$. So $\cos^2 x < 1/(x^2 + 1)$, and the positive square root gives the claim. For $\pi/2 \le x \le 3\pi/2$, $\cos x \le 0 < 1/\sqrt{x^2 + 1}$. $\square$
+
+::: mathlib
+`Real.cos_lt_one_div_sqrt_sq_add_one` · `Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds`
+
+The strict form, with the three hypotheses `-(3 * π / 2) ≤ x`, `x ≤ 3 * π / 2` and `x ≠ 0`. The form `Real.cos_le_one_div_sqrt_sq_add_one` drops `x ≠ 0` and gives `≤`. The module docstring says that the bound is close to the best one of this form, but not the best.
+
+<?decl Real.cos_lt_one_div_sqrt_sq_add_one?>
+:::
 
 **Theorem (Half angles).** For $n \ge 0$, $\cos(\pi/2^{n+1}) = a_n/2$ and $\sin(\pi/2^{n+2}) = \sqrt{2 - a_n}/2$.
 
@@ -173,7 +209,7 @@ At $n = 4$, $3.1403 < \pi < 3.1443$, so $3.14 < \pi < 3.15$, from the inscribed 
 
 Each inverse function has the same API: values (`Real.arcsin_one`, `Real.arctan_one`), range bounds (`Real.arcsin_le_pi_div_two`, `Real.arctan_lt_pi_div_two`), the inverse laws, oddness (`Real.arctan_neg`), continuity, and derivatives in `InverseDeriv` and `ArctanDeriv`. `Real.arctan_add` is the addition formula, and `Real.four_mul_arctan_inv_5_sub_arctan_inv_239` is Machin's formula. The file `Trigonometric.Bounds` collects inequalities such as `Real.lt_tan` and `Real.one_sub_sq_div_two_le_cos`.
 
-The module `Mathlib.Analysis.Real.Pi.Chudnovsky` defines the series of Chudnovsky's formula $\frac{1}{\pi} = \frac{12}{640320^{3/2}} \sum_{n \ge 0} \frac{(-1)^n (6n)!\,(545140134\,n + 13591409)}{(3n)!\,(n!)^3\,640320^{3n}}$. The integer `chudnovskyNum n` is the numerator, the natural number `chudnovskyDenom n` is the denominator, `chudnovskyTerm n` is their quotient in $\mathbb{Q}$, and `chudnovskySum` is the real number on the right side. The module states only the definitions. The identity `chudnovskySum = π⁻¹` is not proved in Mathlib.
+The module `Mathlib.Analysis.Real.Pi.Chudnovsky` defines the series of Chudnovsky's formula $\frac{1}{\pi} = \frac{12}{640320^{3/2}} \sum_{n \ge 0} \frac{(-1)^n (6n)!\,(545140134\,n + 13591409)}{(3n)!\,(n!)^3\,640320^{3n}}$. The integer `chudnovskyNum n` is the numerator, the natural number `chudnovskyDenom n` is the denominator, `chudnovskyTerm n` is their quotient in $\mathbb{Q}$, and `chudnovskySum` is the real number on the right side, the number $C$ of the Definitions, defined as `12 / 640320 ^ (3 / 2 : ℝ) * ∑' n, (chudnovskyTerm n : ℝ)`. The module states only the definitions. The identity `chudnovskySum = π⁻¹` is not proved in Mathlib.
 
 Common errors of a learner:
 

@@ -12,6 +12,9 @@ modules:
 explains:
   E2: [arithGeom_eq, tendsto_arithGeom_nhds_of_lt_one, tendsto_fib_succ_div_fib_atTop, mul_pow_le_nat_floor_pow, Subadditive.tendsto_lim, AntitoneOn.integral_le_sum, AntitoneOn.sum_le_integral, AntitoneOn.summable_of_integrableOn_Ioi]
   E1: auto
+lower:
+  AntitoneOn.integral_le_sum: "one half of the finite comparison of a sum with an integral, a step of the integral test of Section 6 of this chapter"
+  AntitoneOn.sum_le_integral: "one half of the finite comparison of a sum with an integral, a step of AntitoneOn.tsum_le_integral in Section 6 of this chapter"
 families: []
 requires: [V02, V13, V18]
 reads_with: []

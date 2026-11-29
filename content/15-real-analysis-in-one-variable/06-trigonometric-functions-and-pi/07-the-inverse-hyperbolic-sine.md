@@ -5,8 +5,22 @@ modules:
   - Mathlib.Analysis.SpecialFunctions.Arsinh
 explains:
   E3: [Real.arsinh]
-  E2: []
+  E2: [Real.sinhEquiv, Real.sinhOrderIso, Real.sinhHomeomorph, Real.sinh_surjective, Real.sinh_bijective, Real.arsinh_injective, Real.arsinh_surjective, Real.arsinh_bijective, Real.continuous_arsinh, Real.differentiable_arsinh, Real.contDiff_arsinh, Filter.Tendsto.arsinh, ContDiffAt.arsinh]
   E1: auto
+lower:
+  Real.sinhEquiv: "the bundled form of the inverse identities Real.sinh_arsinh and Real.arsinh_sinh as an equivalence"
+  Real.sinhOrderIso: "the bundled form of Real.sinhEquiv with the order, from Real.sinh_le_sinh"
+  Real.sinhHomeomorph: "the bundled form of Real.sinhOrderIso as a homeomorphism, by OrderIso.toHomeomorph"
+  Real.sinh_surjective: "a direct consequence of the identity Real.sinh_arsinh"
+  Real.sinh_bijective: "the conjunction of Real.sinh_injective and Real.sinh_surjective, the API of Real.arsinh"
+  Real.arsinh_injective: "the injective half of Real.arsinh_bijective, from the identity Real.sinh_arsinh"
+  Real.arsinh_surjective: "the surjective half of Real.arsinh_bijective, from the identity Real.arsinh_sinh"
+  Real.arsinh_bijective: "a direct consequence of the inverse identities Real.sinh_arsinh and Real.arsinh_sinh"
+  Real.continuous_arsinh: "a regularity property of Real.arsinh that follows from Real.differentiable_arsinh"
+  Real.differentiable_arsinh: "the form of Real.hasDerivAt_arsinh without the value of the derivative"
+  Real.contDiff_arsinh: "a regularity property of Real.arsinh that follows from its formula with the logarithm and the square root"
+  Filter.Tendsto.arsinh: "the composite form of Real.continuous_arsinh for limits along a filter"
+  ContDiffAt.arsinh: "the composite form of Real.contDiff_arsinh for a function that is C^n at a point"
 families: []
 requires: [V02, V13, V15.C02, V15.C03, V15.C05]
 reads_with: ["MIL"]
@@ -45,6 +59,14 @@ $$e^{\operatorname{arsinh} x} = x + \sqrt{1 + x^2}.$$
 
 **Counterexample (The other root).** The equation $\sinh y = x$ is the quadratic equation $u^2 - 2xu - 1 = 0$ for $u = e^y$, with the two roots $u = x \pm \sqrt{1 + x^2}$. The root with the minus sign is negative, since $\sqrt{1 + x^2} > x$, and so it is not of the form $e^y$. The formula $\log(x - \sqrt{1 + x^2})$ gives only the junk value of `Real.log` at a negative number. In Mathlib `Real.log` of a negative number $t$ is $\log |t|$, so this formula gives $\log(\sqrt{1 + x^2} - x) = -\operatorname{arsinh} x$, the wrong sign.
 
+**Definition (sinh as an equivalence).** The pair of maps $\sinh : \mathbb{R} \to \mathbb{R}$ and $\operatorname{arsinh} : \mathbb{R} \to \mathbb{R}$, with the two inverse identities below, is an *equivalence* of $\mathbb{R}$ with itself.
+
+**Definition (sinh as an order isomorphism).** The same equivalence, with the fact that $\sinh x \le \sinh y$ if and only if $x \le y$, is an *order isomorphism* of $\mathbb{R}$.
+
+**Definition (sinh as a homeomorphism).** The same equivalence, with the continuity of $\sinh$ and of $\operatorname{arsinh}$, is a *homeomorphism* of $\mathbb{R}$.
+
+The three bundled forms carry the facts about the pair in one object. A proof then uses the general lemmas: the inverse of an order isomorphism is strictly increasing, and the inverse of a homeomorphism is continuous. In Mathlib the homeomorphism comes from the order isomorphism, because an order isomorphism of $\mathbb{R}$ is continuous in both directions. The theorems below prove the facts that the three definitions need.
+
 ### Theorems and proofs
 
 **Theorem (Exponential of arsinh).** For every real $x$, $e^{\operatorname{arsinh} x} = x + \sqrt{1 + x^2}$.
@@ -70,6 +92,10 @@ The identity $\operatorname{arsinh}(\sinh x) = x$. The other identity is `Real.s
 :::
 
 *Proof.* First identity. Let $u = e^{\operatorname{arsinh} x} = x + \sqrt{1 + x^2}$. The product $(x + \sqrt{1 + x^2})(\sqrt{1 + x^2} - x) = 1 + x^2 - x^2 = 1$ gives $e^{-\operatorname{arsinh} x} = u^{-1} = \sqrt{1 + x^2} - x$. So $\sinh(\operatorname{arsinh} x) = \frac{u - u^{-1}}{2} = \frac{2x}{2} = x$. Second identity. Let $s = \sinh x$. By $\cosh^2 x = 1 + \sinh^2 x$ and $\cosh x > 0$, $\sqrt{1 + s^2} = \cosh x$. So $s + \sqrt{1 + s^2} = \sinh x + \cosh x = e^x$, and $\operatorname{arsinh} s = \log e^x = x$. The two identities show that $\operatorname{arsinh}$ and $\sinh$ are inverse maps, so each is a bijection. $\square$
+
+**Corollary (Bijections).** The function $\sinh$ is surjective, and it is bijective. The function $\operatorname{arsinh}$ is injective, it is surjective, and it is bijective.
+
+*Proof.* For each real $y$, $\sinh(\operatorname{arsinh} y) = y$, so $y$ is a value of $\sinh$, and $\sinh$ is surjective. If $\sinh x = \sinh x'$, then $x = \operatorname{arsinh}(\sinh x) = \operatorname{arsinh}(\sinh x') = x'$, so $\sinh$ is injective, and it is bijective. The same identities, read in the other direction, show that $\operatorname{arsinh}$ is injective (if $\operatorname{arsinh} y = \operatorname{arsinh} y'$, apply $\sinh$) and surjective (each $x$ is $\operatorname{arsinh}(\sinh x)$). So $\operatorname{arsinh}$ is bijective. $\square$
 
 **Theorem (Symmetry).** For every real $x$, $\operatorname{arsinh}(-x) = -\operatorname{arsinh} x$.
 
@@ -107,6 +133,14 @@ The statement is `HasStrictDerivAt Real.arsinh (√(1 + x ^ 2))⁻¹ x`. The for
 
 *Proof.* Let $b = \operatorname{arsinh} x$. The function $\sinh$ has the strict derivative $\cosh b$ at $b$, by the rule for sums of Chapter 3 and the strict derivative of $\exp$ (Chapter 5). By the proof of the inverse identities, $\cosh b = \frac{u + u^{-1}}{2} = \sqrt{1 + x^2}$ with $u = e^b$, and this is not $0$. The function $\operatorname{arsinh}$ is continuous at $x$, as a composite of continuous functions with a positive argument of $\log$. For all $y$, $\sinh(\operatorname{arsinh} y) = y$. So the theorem on the strict derivative of an inverse function (Chapter 3, Section 1, `HasStrictDerivAt.of_local_left_inverse`) applies with $f = \sinh$ and $g = \operatorname{arsinh}$, and gives the strict derivative $\frac{1}{\cosh b} = \frac{1}{\sqrt{1 + x^2}}$. $\square$
 
+**Corollary (Regularity).** The function $\operatorname{arsinh}$ is continuous and differentiable on $\mathbb{R}$. It is of class $C^n$ on $\mathbb{R}$ for each $n$, also for $n = \infty$.
+
+*Proof.* The derivative theorem gives a derivative at each point, and a differentiable function is continuous. For the class $C^n$, write $\operatorname{arsinh} = \log \circ g$ with $g(x) = x + \sqrt{1 + x^2}$. The polynomial $1 + x^2$ is $C^\infty$ with values in $[1, \infty)$, and the square root is $C^\infty$ on $(0, \infty)$, so $g$ is $C^\infty$. The values of $g$ are positive, and $\log$ is $C^\infty$ on $(0, \infty)$. A composite of $C^n$ maps is $C^n$, by the chain rule for higher derivatives of Volume 17. $\square$
+
+**Corollary (Composites).** Let $f$ be a real function. If $f(t) \to a$ along a filter $l$, then $\operatorname{arsinh} f(t) \to \operatorname{arsinh} a$ along $l$. If $f$ is defined on a normed space and is of class $C^n$ at a point $a$, then $x \mapsto \operatorname{arsinh} f(x)$ is of class $C^n$ at $a$.
+
+*Proof.* The function $\operatorname{arsinh}$ is continuous at $a$, and a function that is continuous at $a$ maps a limit $a$ to its value at $a$. For the second claim, $\operatorname{arsinh}$ is $C^n$ at $f(a)$ by the regularity corollary, and the composite of two maps of class $C^n$ at the right points is $C^n$. $\square$
+
 The chain rule gives the same value directly: the derivative of $x + \sqrt{1 + x^2}$ is $1 + \frac{x}{\sqrt{1 + x^2}} = \frac{x + \sqrt{1 + x^2}}{\sqrt{1 + x^2}}$, and the derivative of the logarithm divides by $x + \sqrt{1 + x^2}$.
 
 **Theorem (Growth at infinity).** As $x \to +\infty$, $\operatorname{arsinh} x - \log(2x) \to 0$.
@@ -129,6 +163,22 @@ $$\int_0^1 \frac{dx}{\sqrt{1 + x^2}} = \operatorname{arsinh} 1 - \operatorname{a
 ### The library around it
 
 The module `Mathlib.Analysis.SpecialFunctions.Arsinh` defines `Real.arsinh` and proves the identities `Real.exp_arsinh`, `Real.sinh_arsinh`, `Real.arsinh_sinh` and `Real.cosh_arsinh`. It bundles the bijection as `Real.sinhEquiv`, `Real.sinhOrderIso` and `Real.sinhHomeomorph`. The order lemmas `Real.arsinh_le_arsinh`, `Real.arsinh_pos_iff`, `Real.arsinh_nonneg_iff` and the others come from the order isomorphism. For calculus there are `Real.continuous_arsinh`, `Real.differentiable_arsinh`, `Real.contDiff_arsinh` and `Real.analyticAt_arsinh`, and the composite forms such as `HasDerivAt.arsinh` and `Continuous.arsinh`. Section 5 of this chapter lists these names with the companions `Real.arcosh` and `Real.artanh`.
+
+The names of this section at the level of a statement:
+
+- `Real.sinhEquiv`: the map `Real.sinh` as an equivalence `ℝ ≃ ℝ`, with the inverse `Real.arsinh` (`Real.sinhEquiv_symm_apply`).
+- `Real.sinhOrderIso`: the same equivalence as an order isomorphism `ℝ ≃o ℝ`, built from `Real.sinh_le_sinh`.
+- `Real.sinhHomeomorph`: the order isomorphism as a homeomorphism `ℝ ≃ₜ ℝ`, by `OrderIso.toHomeomorph`.
+- `Real.sinh_surjective`: `Function.Surjective Real.sinh`, from the identity `Real.sinh_arsinh`.
+- `Real.sinh_bijective`: `Function.Bijective Real.sinh`, the pair of `Real.sinh_injective` and `Real.sinh_surjective`.
+- `Real.arsinh_injective`: `Function.Injective Real.arsinh`, read from the inverse of `Real.sinhEquiv`.
+- `Real.arsinh_surjective`: `Function.Surjective Real.arsinh`, read from the same inverse.
+- `Real.arsinh_bijective`: `Function.Bijective Real.arsinh`, the bijectivity of the inverse equivalence.
+- `Real.continuous_arsinh`: `Continuous Real.arsinh`, the continuity of the inverse of `Real.sinhHomeomorph`.
+- `Real.differentiable_arsinh`: `Differentiable ℝ Real.arsinh`, from `Real.hasDerivAt_arsinh` at each point.
+- `Real.contDiff_arsinh`: `ContDiff ℝ n Real.arsinh` for each `n : WithTop ℕ∞`, so also for the analytic class `ω`. Mathlib proves it with `Homeomorph.contDiff_symm_deriv`: the inverse of a $C^n$ homeomorphism with a nonzero derivative is $C^n$.
+- `Filter.Tendsto.arsinh`: if `Tendsto f l (nhds a)`, then `Tendsto (fun x ↦ Real.arsinh (f x)) l (nhds (Real.arsinh a))`.
+- `ContDiffAt.arsinh`: if `ContDiffAt ℝ n f a` for a function `f` on a normed space and `n : ℕ∞`, then the composite with `Real.arsinh` is `ContDiffAt ℝ n` at `a`.
 
 Common errors of a learner:
 

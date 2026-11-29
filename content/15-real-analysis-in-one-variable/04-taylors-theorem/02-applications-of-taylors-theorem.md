@@ -5,8 +5,13 @@ modules:
   - Mathlib.Analysis.Calculus.DerivativeTest
 explains:
   E3: [isLocalMin_of_deriv_deriv_pos]
-  E2: [isLocalMax_of_deriv_deriv_neg, isLocalMin_of_deriv, isLocalMax_of_deriv]
+  E2: [isLocalMax_of_deriv_deriv_neg, isLocalMin_of_deriv, isLocalMax_of_deriv, isLocalMax_of_deriv_Ioo, isLocalMin_of_deriv_Ioo]
   E1: auto
+lower:
+  isLocalMax_of_deriv: "the first derivative test, one application of the mean value theorem exists_deriv_eq_slope on each side of the point"
+  isLocalMin_of_deriv: "the form of isLocalMax_of_deriv for a minimum, applied to the negative of the function"
+  isLocalMax_of_deriv_Ioo: "a variant of isLocalMax_of_deriv with the sign conditions on two given open intervals in place of punctured neighbourhoods"
+  isLocalMin_of_deriv_Ioo: "a variant of isLocalMin_of_deriv with the sign conditions on two given open intervals in place of punctured neighbourhoods"
 families: []
 requires: [V02, V13, V15.C01, V15.C02, V15.C03]
 reads_with: ["MIL"]
@@ -38,6 +43,26 @@ It is *strictly convex* if the inequality is strict for $x \ne y$ and $0 < t < 1
 The partial sums of the series are the $P_n$, so the series converges to $f(x)$ if and only if $R_n(x) \to 0$.
 
 ### Theorems and proofs
+
+The first test uses only the sign of $f'$ near the point, and its proof is the mean value theorem of Chapter 3. The proof of the second derivative test below follows the same pattern.
+
+**Theorem (First derivative test).** Let $f$ be continuous at $b$ and differentiable at each point $x \ne b$ near $b$. If $f'(x) \ge 0$ for the $x < b$ near $b$ and $f'(x) \le 0$ for the $x > b$ near $b$, then $b$ is a local maximum of $f$. If $f'(x) \le 0$ for the $x < b$ and $f'(x) \ge 0$ for the $x > b$ near $b$, then $b$ is a local minimum of $f$.
+
+*Proof.* Choose $\delta > 0$ such that the hypotheses hold on $(b - \delta, b)$ and on $(b, b + \delta)$. Let $b < x < b + \delta$. Then $f$ is continuous on $[b, x]$: at $b$ by hypothesis, and at the other points because a differentiable function is continuous. The mean value theorem gives $\eta \in (b, x)$ with $f(x) - f(b) = f'(\eta)(x - b)$. Here $f'(\eta) \le 0$ and $x - b > 0$, so $f(x) \le f(b)$. Let $b - \delta < x < b$. In the same way, $f(x) - f(b) = f'(\eta)(x - b)$ for some $\eta \in (x, b)$, with $f'(\eta) \ge 0$ and $x - b < 0$, so again $f(x) \le f(b)$. So $b$ is a local maximum. For the minimum, apply this to $-f$. $\square$
+
+**Corollary (First derivative test on intervals).** Let $a < b < c$, let $f$ be continuous at $b$ and differentiable on $(a, b)$ and on $(b, c)$. If $f' \ge 0$ on $(a, b)$ and $f' \le 0$ on $(b, c)$, then $b$ is a local maximum of $f$. With the signs exchanged, $b$ is a local minimum.
+
+*Proof.* The intervals $(a, b)$ and $(b, c)$ contain all points $x < b$ and $x > b$ near $b$, so the theorem applies. $\square$
+
+The test does not need $f'(b)$ to exist. For example, $f(x) = -|x|$ has a local maximum at $0$ by the test, and $f$ is not differentiable at $0$.
+
+::: mathlib
+`isLocalMax_of_deriv` · `Mathlib.Analysis.Calculus.DerivativeTest`
+
+The hypotheses are `ContinuousAt f b`, differentiability on `nhdsWithin b {b}ᶜ`, `0 ≤ deriv f x` eventually along `nhdsWithin b (Set.Iio b)` and `deriv f x ≤ 0` eventually along `nhdsWithin b (Set.Ioi b)`. The form for a minimum is `isLocalMin_of_deriv`. The forms with the intervals of the corollary are `isLocalMax_of_deriv_Ioo` and `isLocalMin_of_deriv_Ioo`.
+
+<?decl isLocalMax_of_deriv?>
+:::
 
 **Theorem (Second derivative test).** Let $f$ be differentiable on an open interval around $x_0$, with $f'(x_0) = 0$, and let $f'$ be differentiable at $x_0$ with $f''(x_0) > 0$. Then $x_0$ is a strict local minimum of $f$. If $f''(x_0) < 0$, then $x_0$ is a strict local maximum.
 
@@ -121,7 +146,7 @@ In Mathlib the series of $e^x$ is the definition: `NormedSpace.exp_eq_tsum_div` 
 
 ### The library around it
 
-The file `Mathlib.Analysis.Calculus.DerivativeTest` has `isLocalMin_of_deriv`, `isLocalMax_of_deriv`, `isLocalMin_of_deriv_deriv_pos` and `isLocalMax_of_deriv_deriv_neg`. Mathlib has no higher derivative test. A proof follows the text, with `taylor_mean_remainder_lagrange`.
+The file `Mathlib.Analysis.Calculus.DerivativeTest` has `isLocalMin_of_deriv`, `isLocalMax_of_deriv`, `isLocalMin_of_deriv_deriv_pos` and `isLocalMax_of_deriv_deriv_neg`. The forms `isLocalMax_of_deriv_Ioo` and `isLocalMin_of_deriv_Ioo` take the sign conditions on two open intervals $(a, b)$ and $(b, c)$. Mathlib has no higher derivative test. A proof follows the text, with `taylor_mean_remainder_lagrange`.
 
 The convexity results are in `Mathlib.Analysis.Convex.Deriv` of Volume 16. The bounds `Real.exp_bound`, `Real.sin_bound` and `Real.cos_bound` are in Volume 19.
 

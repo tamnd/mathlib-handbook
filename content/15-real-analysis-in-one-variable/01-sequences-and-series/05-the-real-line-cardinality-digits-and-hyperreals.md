@@ -7,7 +7,7 @@ modules:
   - Mathlib.Analysis.Real.Hyperreal
   - Mathlib.Analysis.Rat.NatSqrt.Real
 explains:
-  E2: [Cardinal.cantorFunction_injective, Cardinal.mk_real, Cardinal.mk_Ioo_real, Real.ofDigits_digits, Real.abs_ofDigits_sub_ofDigits_le, Hyperreal.coe_lt_omega, Hyperreal.epsilon_mul_omega, Nat.ratSqrt_mem_Ioc]
+  E2: [Cardinal.cantorFunction_injective, Cardinal.mk_real, Cardinal.mk_Ioo_real, Real.abs_ofDigits_sub_ofDigits_le, Hyperreal.coe_lt_omega, Hyperreal.epsilon_mul_omega, Nat.ratSqrt_mem_Ioc]
   E1: auto
 families: []
 requires: [V02, V13, V31]
@@ -71,7 +71,7 @@ In the other direction, `Real.digits x b` is the sequence of the digits of $x$: 
 
 **Theorem.** For $b > 1$ and $x \in [0, 1)$, $\mathrm{ofDigits}(\mathrm{digits}(x, b)) = x$.
 
-This is `Real.ofDigits_digits`, with the series form `Real.hasSum_ofDigitsTerm_digits`. The function `Real.digits` chooses the expansion that does not end in a constant tail of $b - 1$, because the floor rounds down.
+This is `Real.ofDigits_digits`, with the series form `Real.hasSum_ofDigitsTerm_digits`. The squeeze between $x - b^{-n}$ and $x$ proves it, and Section 8 of this chapter gives the full treatment. The function `Real.digits` chooses the expansion that does not end in a constant tail of $b - 1$, because the floor rounds down.
 
 #### The hyperreal numbers
 
