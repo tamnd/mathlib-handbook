@@ -11,8 +11,12 @@ modules:
   - Mathlib.AlgebraicGeometry.ZariskisMainTheorem
 explains:
   E3: [AlgebraicGeometry.IsSeparated, AlgebraicGeometry.Scheme.IsSeparated, AlgebraicGeometry.ext_of_isDominant_of_isSeparated, AlgebraicGeometry.IsClosedImmersion.of_comp, AlgebraicGeometry.UniversallyClosed, AlgebraicGeometry.IsProper, AlgebraicGeometry.IsFinite.iff_isProper_and_isAffineHom, AlgebraicGeometry.ValuativeCommSq, AlgebraicGeometry.ValuativeCriterion, AlgebraicGeometry.IsSeparated.valuativeCriterion, AlgebraicGeometry.IsProper.of_valuativeCriterion, AlgebraicGeometry.Scheme.Hom.exists_isIso_morphismRestrict_toNormalization, AlgebraicGeometry.IsFinite.iff_isProper_and_locallyQuasiFinite]
-  E2: [AlgebraicGeometry.Scheme.isSeparated_iff_isClosedImmersion_prod_lift, AlgebraicGeometry.isSeparated_of_injective, AlgebraicGeometry.IsAffineHom.of_comp, AlgebraicGeometry.UniversallyOpen, AlgebraicGeometry.UniversallyInjective, AlgebraicGeometry.UniversallyInjective.iff_diagonal, AlgebraicGeometry.universallyClosed_eq_universallySpecializing, AlgebraicGeometry.compactSpace_of_universallyClosed, AlgebraicGeometry.Scheme.Hom.isProperMap, AlgebraicGeometry.Flat.generalizingMap, AlgebraicGeometry.isOpenMap_of_generalizingMap, AlgebraicGeometry.isProper_eq, AlgebraicGeometry.UniversallyClosed.of_comp_of_isSeparated, AlgebraicGeometry.isField_of_universallyClosed, AlgebraicGeometry.finite_appTop_of_universallyClosed, AlgebraicGeometry.ValuativeCriterion.Existence, AlgebraicGeometry.ValuativeCriterion.Uniqueness, AlgebraicGeometry.ValuativeCriterion.iff, AlgebraicGeometry.ValuativeCriterion.Existence.eq, AlgebraicGeometry.UniversallyClosed.of_valuativeCriterion, AlgebraicGeometry.IsSeparated.of_valuativeCriterion, AlgebraicGeometry.Scheme.Hom.isOpen_quasiFiniteAt, AlgebraicGeometry.Scheme.Hom.quasiFiniteLocus, AlgebraicGeometry.Scheme.Hom.exists_mem_and_isIso_morphismRestrict_toNormalization, AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite, AlgebraicGeometry.IsClosedImmersion.iff_isProper_and_mono, AlgebraicGeometry.exists_etale_isCompl_of_quasiFiniteAt]
+  E2: [AlgebraicGeometry.Scheme.isSeparated_iff_isClosedImmersion_prod_lift, AlgebraicGeometry.isSeparated_of_injective, AlgebraicGeometry.IsAffineHom.of_comp, AlgebraicGeometry.UniversallyOpen, AlgebraicGeometry.UniversallyInjective, AlgebraicGeometry.UniversallyInjective.iff_diagonal, AlgebraicGeometry.universallyClosed_eq_universallySpecializing, AlgebraicGeometry.compactSpace_of_universallyClosed, AlgebraicGeometry.Scheme.Hom.isProperMap, AlgebraicGeometry.Flat.generalizingMap, AlgebraicGeometry.isOpenMap_of_generalizingMap, AlgebraicGeometry.isProper_eq, AlgebraicGeometry.UniversallyClosed.of_comp_of_isSeparated, AlgebraicGeometry.isField_of_universallyClosed, AlgebraicGeometry.finite_appTop_of_universallyClosed, AlgebraicGeometry.ValuativeCriterion.Existence, AlgebraicGeometry.ValuativeCriterion.Uniqueness, AlgebraicGeometry.ValuativeCriterion.iff, AlgebraicGeometry.ValuativeCriterion.Existence.eq, AlgebraicGeometry.UniversallyClosed.of_valuativeCriterion, AlgebraicGeometry.IsSeparated.of_valuativeCriterion, AlgebraicGeometry.Scheme.Hom.isOpen_quasiFiniteAt, AlgebraicGeometry.Scheme.Hom.quasiFiniteLocus, AlgebraicGeometry.Scheme.Hom.exists_mem_and_isIso_morphismRestrict_toNormalization, AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite, AlgebraicGeometry.IsClosedImmersion.iff_isProper_and_mono, AlgebraicGeometry.exists_etale_isCompl_of_quasiFiniteAt, AlgebraicGeometry.IsSeparated.hasAffineProperty]
   E1: auto
+lower:
+  AlgebraicGeometry.IsSeparated.hasAffineProperty: "the HasAffineProperty instance of IsSeparated, a test on preimages of affine opens"
+  AlgebraicGeometry.isField_of_universallyClosed: "the first step of finite_appTop_of_universallyClosed on global sections"
+  AlgebraicGeometry.finite_appTop_of_universallyClosed: "the finite type form of isField_of_universallyClosed, by Zariski's lemma"
 families: []
 requires: [V10.C01, V10.C03, V13.C05, V28.C03, V28.C04]
 reads_with: []
@@ -73,9 +77,17 @@ A *lift* is a morphism $l : \operatorname{Spec} R \to X$ with $f \circ l = i_2$ 
 
 The same argument, with "affine" in place of "closed immersion", shows that $f$ is affine when $g \circ f$ is affine and $g$ is separated.
 
+**Proposition (Separatedness over affine opens).** A morphism $f : X \to Y$ is separated if and only if the scheme $f^{-1}(U)$ is separated for every affine open $U \subseteq Y$.
+
+*Proof.* Separatedness is local on the target, as in the proof of the corollary. Let $U$ be affine. The structure morphism of $f^{-1}(U)$ is $f|_U$ followed by $U \to \operatorname{Spec} \mathbb{Z}$, and the second morphism is separated by the corollary. For $g$ separated, $g \circ h$ is separated if and only if $h$ is separated, a standard consequence of the cancellation argument. So $f|_U$ is separated exactly when $f^{-1}(U)$ is a separated scheme. $\square$
+
 **Theorem (Finite morphisms are proper).** A morphism is finite if and only if it is proper and affine.
 
 *Proof.* Let $f$ be finite. It is affine, hence separated by the corollary, and of finite type by Section 2. Finite morphisms are stable under base change, so for universal closedness it is enough to show that a finite $f$ is closed. The claim is local on the target, so let $f$ come from $A \to B$ with $B$ finite over $A$. A closed set of $\operatorname{Spec} B$ is $V(J)$ for an ideal $J$. Let $I = J \cap A$. Then $A/I \to B/J$ is injective and integral. By lying over (Volume 10, Chapter 1), every prime of $A/I$ is the contraction of a prime of $B/J$. So the image of $V(J)$ is $V(I)$, which is closed. Conversely, a proper affine $f$ is integral, as the index proves with the integral criterion in Section 2, and of finite type, so it is finite. $\square$
+
+**Proposition (Global sections over a field).** Let $K$ be a field, $X$ an integral scheme and $f : X \to \operatorname{Spec} K$ universally closed. Then $\mathcal{O}_X(X)$ is a field. If $f$ is also locally of finite type, then $\mathcal{O}_X(X)$ is a finite extension of $K$.
+
+*Proof idea.* Let $A = \mathcal{O}_X(X)$, a domain. The morphism $f$ is $X \to \operatorname{Spec} A$ followed by the affine, hence separated, morphism $\operatorname{Spec} A \to \operatorname{Spec} K$. The cancellation step makes $X \to \operatorname{Spec} A$ universally closed. It sends the generic point of $X$ to $(0)$, so its image is closed and dense, and it is surjective. So $\operatorname{Spec} A \to \operatorname{Spec} K$ is universally closed and affine, hence integral (Section 2). A domain integral over a field is a field. For the second claim, take a nonempty affine open $U$. Then $K \subseteq A \subseteq \mathcal{O}_X(U)$, the last ring is of finite type over $K$, and Zariski's lemma, applied to a quotient of $\mathcal{O}_X(U)$ by a maximal ideal, makes the field $A$ finite over $K$.
 
 **Theorem (Zariski's main theorem).** Let $f : X \to Y$ be separated, quasi-compact and locally of finite type. Then the quasi-finite locus $U$ of $f$ is open, and $U \to X'$ is an open immersion into the relative normalization.
 
@@ -98,7 +110,7 @@ The index proves the theorem in Grothendieck's form, after an étale localizatio
 ::: mathlib
 `AlgebraicGeometry.IsSeparated` · `Mathlib.AlgebraicGeometry.Morphisms.Separated`
 
-The field is `isClosedImmersion_diagonal`. `Scheme.IsSeparated X` is the absolute class, and `Scheme.isSeparated_iff_isClosedImmersion_prod_lift` restates it with `prod.lift (𝟙 X) (𝟙 X)`. `isSeparated_of_injective` says that an injective morphism into a separated scheme gives a separated source. `IsClosedImmersion.of_comp` and `IsAffineHom.of_comp` are the cancellation results.
+The field is `isClosedImmersion_diagonal`. `Scheme.IsSeparated X` is the absolute class, and `Scheme.isSeparated_iff_isClosedImmersion_prod_lift` restates it with `prod.lift (𝟙 X) (𝟙 X)`. `isSeparated_of_injective` says that an injective morphism into a separated scheme gives a separated source. `IsClosedImmersion.of_comp` and `IsAffineHom.of_comp` are the cancellation results, and `IsSeparated.comp_iff` is the cancellation for separated morphisms. The instance `IsSeparated.hasAffineProperty` is the proposition on affine opens, with the affine property `fun X _ _ _ ↦ X.IsSeparated`.
 
 <?decl AlgebraicGeometry.IsSeparated?>
 :::
@@ -122,7 +134,7 @@ The field is `universally_isClosedMap`, with `MorphismProperty.universally`. `un
 ::: mathlib
 `AlgebraicGeometry.IsProper` · `Mathlib.AlgebraicGeometry.Morphisms.Proper`
 
-The class extends `IsSeparated f`, `UniversallyClosed f` and `LocallyOfFiniteType f`, and `isProper_eq` writes it as an infimum. `IsFinite.iff_isProper_and_isAffineHom` is the theorem on finite morphisms. `UniversallyClosed.of_comp_of_isSeparated` is the cancellation step in the last corollary. For an integral scheme universally closed over a field `K`, `finite_appTop_of_universallyClosed` says that `Γ(X, ⊤)` is finite over `K`, and `isField_of_universallyClosed` that it is a field.
+The class extends `IsSeparated f`, `UniversallyClosed f` and `LocallyOfFiniteType f`, and `isProper_eq` writes it as an infimum. `IsFinite.iff_isProper_and_isAffineHom` is the theorem on finite morphisms. `UniversallyClosed.of_comp_of_isSeparated` is the cancellation step in the last corollary. For an integral scheme universally closed over a field `K`, `finite_appTop_of_universallyClosed` says that `Γ(X, ⊤)` is finite over `K`, and `isField_of_universallyClosed` that it is a field; the integral step is `isIntegral_appTop_of_universallyClosed`.
 
 <?decl AlgebraicGeometry.IsProper?>
 :::

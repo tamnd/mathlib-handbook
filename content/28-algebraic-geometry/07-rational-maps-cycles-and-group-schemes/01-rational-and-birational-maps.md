@@ -11,6 +11,10 @@ explains:
   E3: [AlgebraicGeometry.Scheme.PartialMap, AlgebraicGeometry.Scheme.PartialMap.equiv, AlgebraicGeometry.Scheme.PartialMap.equiv_iff_of_isSeparated, AlgebraicGeometry.Scheme.RationalMap, AlgebraicGeometry.Scheme.RationalMap.equivFunctionFieldOver, AlgebraicGeometry.Scheme.PartialMap.comp, AlgebraicGeometry.Scheme.RationalMap.comp, AlgebraicGeometry.Scheme.RationalMap.IsDominant, AlgebraicGeometry.Scheme.PartialIso, AlgebraicGeometry.Scheme.Birational, AlgebraicGeometry.Scheme.IsRationalOver]
   E2: [AlgebraicGeometry.Scheme.PartialMap.IsOver, AlgebraicGeometry.Scheme.PartialMap.restrict, AlgebraicGeometry.Scheme.PartialMap.compHom, AlgebraicGeometry.Scheme.Hom.toPartialMap, AlgebraicGeometry.Scheme.PartialMap.id, AlgebraicGeometry.Scheme.PartialMap.fromSpecStalkOfMem, AlgebraicGeometry.Scheme.PartialMap.ofFromSpecStalk, AlgebraicGeometry.Scheme.PartialMap.equivalence_rel, AlgebraicGeometry.Scheme.PartialMap.equiv_iff_of_isSeparated_of_le, AlgebraicGeometry.Scheme.Hom.toRationalMap, AlgebraicGeometry.Scheme.RationalMap.IsOver, AlgebraicGeometry.Scheme.RationalMap.representative, AlgebraicGeometry.Scheme.RationalMap.ofFunctionField, AlgebraicGeometry.Scheme.RationalMap.equivFunctionField, AlgebraicGeometry.Scheme.RationalMap.domain, AlgebraicGeometry.Scheme.RationalMap.dense_domain, AlgebraicGeometry.Scheme.RationalMap.toPartialMap, AlgebraicGeometry.Scheme.PartialMap.isDominant_toRationalMap_iff, AlgebraicGeometry.Scheme.PartialMap.isDominant_hom_iff_of_equiv, AlgebraicGeometry.Scheme.PartialMap.comp_equiv_of_equiv, AlgebraicGeometry.Scheme.PartialMap.comp_assoc, AlgebraicGeometry.Scheme.RationalMap.comp_assoc, AlgebraicGeometry.Scheme.RationalMap.id_comp, AlgebraicGeometry.Scheme.RationalMap.comp_id, AlgebraicGeometry.Scheme.RationalMap.isOver_comp, AlgebraicGeometry.Scheme.PartialIso.symm, AlgebraicGeometry.Scheme.PartialIso.trans, AlgebraicGeometry.Scheme.PartialIso.ofIso, AlgebraicGeometry.Scheme.Birational.trans, AlgebraicGeometry.Scheme.BirationalOver, AlgebraicGeometry.Scheme.Opens.birational_of_dense, AlgebraicGeometry.Scheme.Hom.birational]
   E1: auto
+lower:
+  AlgebraicGeometry.Scheme.PartialMap.comp_assoc: "equal domains and associativity of composition of morphisms; the composition itself has E3"
+  AlgebraicGeometry.Scheme.PartialMap.comp_equiv_of_equiv: "step 2 of the proof that composition is well defined, the content of RationalMap.comp, which has E3"
+  AlgebraicGeometry.Scheme.RationalMap.comp_assoc: "the partial case applied to dominant representatives"
 families: []
 requires: [V09.C02, V13.C05, V28.C03, V28.C04, V28.C05]
 reads_with: []
@@ -77,7 +81,11 @@ Step 2. Let $f' \sim f$ on $W_1$ and $g' \sim g$ on $W_2$. On the set $W = W_1 \
 
 **Counterexample (A non-dominant first map).** Let $k$ be a field, $f : \mathbb{A}^1_k \to \mathbb{A}^2_k$ with $t \mapsto (t, 0)$, and $g : \mathbb{A}^2_k \dashrightarrow \mathbb{A}^1_k$ given by $x/y$ on $D(y)$. Then $f^{-1}(D(y))$ is the set where $0$ is invertible, which is empty. So $g \circ f$ is not a partial map.
 
-With dominance the composition is associative, and the identity is a unit on both sides. This makes integral schemes with dominant rational maps a category.
+**Proposition (Associativity).** Let $X_1$ and $X_2$ be irreducible and $X_3$ nonempty. Let $f$ from $X_1$ to $X_2$ and $g$ from $X_2$ to $X_3$ be dominant partial maps, and $h$ a partial map from $X_3$ to $Y$. Then $h \circ (g \circ f) = (h \circ g) \circ f$. The same holds for rational maps.
+
+*Proof.* Both sides have the domain $f^{-1}(g^{-1}(\operatorname{dom} h))$, and on it both are the composite of the restrictions of $f$, $g$ and $h$, by associativity of composition of morphisms. For rational maps, apply this to dominant representatives of $f$ and $g$. $\square$
+
+The identity is a unit on both sides. This makes integral schemes with dominant rational maps a category.
 
 **Theorem (Rational maps and the function field).** Let $X$ be an integral $S$-scheme and $Y$ an $S$-scheme locally of finite type over $S$. Let $\eta$ be the generic point and $K(X) = \mathcal{O}_{X, \eta}$. Restriction to $\eta$ gives a bijection between rational maps $X \dashrightarrow Y$ over $S$ and $S$-morphisms $\operatorname{Spec} K(X) \to Y$.
 

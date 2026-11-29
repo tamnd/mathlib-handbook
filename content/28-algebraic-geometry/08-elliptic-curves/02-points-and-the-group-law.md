@@ -14,8 +14,25 @@ modules:
   - Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Point
 explains:
   E3: [WeierstrassCurve.Affine.Nonsingular, WeierstrassCurve.Affine.Point, WeierstrassCurve.Affine.slope, WeierstrassCurve.Affine.addX, WeierstrassCurve.Affine.CoordinateRing.XYIdeal, WeierstrassCurve.Affine.Point.toClass, WeierstrassCurve.Affine.Point.instAddCommGroup, WeierstrassCurve.Jacobian.Point, WeierstrassCurve.Projective.Point]
-  E2: [WeierstrassCurve.Affine.Equation, WeierstrassCurve.Affine.equation_iff_nonsingular, WeierstrassCurve.Affine.negY, WeierstrassCurve.Affine.addY, WeierstrassCurve.Affine.addPolynomial_slope, WeierstrassCurve.Affine.nonsingular_add, WeierstrassCurve.Affine.nonsingular_neg, WeierstrassCurve.Affine.CoordinateRing, WeierstrassCurve.Affine.CoordinateRing.XYIdeal_neg_mul, WeierstrassCurve.Affine.CoordinateRing.XYIdeal_mul_XYIdeal, WeierstrassCurve.Affine.CoordinateRing.degree_norm_smul_basis, WeierstrassCurve.Affine.Point.toClass_injective, WeierstrassCurve.Affine.Point.add_of_X_ne, WeierstrassCurve.Jacobian.Equation, WeierstrassCurve.Jacobian.Point.toAffineAddEquiv, WeierstrassCurve.Projective.Equation, WeierstrassCurve.Projective.Point.toAffineAddEquiv, WeierstrassCurve.addSubMap]
+  E2: [WeierstrassCurve.Affine.Equation, WeierstrassCurve.Affine.equation_iff_nonsingular, WeierstrassCurve.Affine.negY, WeierstrassCurve.Affine.addY, WeierstrassCurve.Affine.equation_add, WeierstrassCurve.Affine.equation_neg, WeierstrassCurve.Affine.negAddY, WeierstrassCurve.Affine.CoordinateRing.basis, WeierstrassCurve.Affine.Point.add, WeierstrassCurve.Affine.Point.neg, WeierstrassCurve.Affine.addPolynomial_slope, WeierstrassCurve.Affine.nonsingular_add, WeierstrassCurve.Affine.nonsingular_neg, WeierstrassCurve.Affine.CoordinateRing, WeierstrassCurve.Affine.CoordinateRing.XYIdeal_neg_mul, WeierstrassCurve.Affine.CoordinateRing.XYIdeal_mul_XYIdeal, WeierstrassCurve.Affine.CoordinateRing.degree_norm_smul_basis, WeierstrassCurve.Affine.Point.toClass_injective, WeierstrassCurve.Affine.Point.add_of_X_ne, WeierstrassCurve.Jacobian.Equation, WeierstrassCurve.Jacobian.Point.toAffineAddEquiv, WeierstrassCurve.Projective.Equation, WeierstrassCurve.Projective.Point.toAffineAddEquiv, WeierstrassCurve.addSubMap]
   E1: auto
+lower:
+  WeierstrassCurve.Affine.Equation: "a step in the definition of Nonsingular, which has E3"
+  WeierstrassCurve.Affine.equation_iff_nonsingular: "a short consequence of a unit discriminant"
+  WeierstrassCurve.Affine.addY: "one formula of the E3 treatment of addX"
+  WeierstrassCurve.Affine.equation_add: "the equation part of nonsingular_add"
+  WeierstrassCurve.Affine.equation_neg: "the equation part of nonsingular_neg"
+  WeierstrassCurve.Affine.negAddY: "a formula step for addY"
+  WeierstrassCurve.Affine.negY: "the negation formula, one line of algebra"
+  WeierstrassCurve.Affine.nonsingular_add: "a step of the group law, which has E3"
+  WeierstrassCurve.Affine.nonsingular_neg: "a direct consequence of the lemma on negation"
+  WeierstrassCurve.Affine.CoordinateRing: "the ring of the class group proof, which has E3"
+  WeierstrassCurve.Affine.CoordinateRing.basis: "the power basis of AdjoinRoot, reindexed"
+  WeierstrassCurve.Affine.CoordinateRing.degree_norm_smul_basis: "a degree step in a proof"
+  WeierstrassCurve.Affine.Point.add: "a case split; the group law has E3"
+  WeierstrassCurve.Affine.Point.neg: "negation by negY; the group law has E3"
+  WeierstrassCurve.Jacobian.Point.toAffineAddEquiv: "a transport of the affine group law"
+  WeierstrassCurve.Projective.Point.toAffineAddEquiv: "the bijection of the proposition on other coordinates, which carries Affine.Point.instAddCommGroup to projective points"
 families: []
 requires: [V06.C05, V09.C05, V10.C04, V10.C05]
 reads_with: []
@@ -40,7 +57,7 @@ Let $F$ be a field and $W$ a Weierstrass curve over $F$. Write $W(X, Y) = Y^2 + 
 
 **Definition (Affine points).** A pair $(x, y) \in F^2$ satisfies the *equation* of $W$ when $W(x, y) = 0$. It is *nonsingular* when it satisfies the equation and the partial derivatives $W_X(x, y) = a_1 y - 3x^2 - 2a_2 x - a_4$ and $W_Y(x, y) = 2y + a_1 x + a_3$ are not both $0$. The *points* of $W$ are the nonsingular pairs together with one more point $O$, the point at infinity.
 
-If $W$ is elliptic, each solution of the equation is nonsingular, so the points are all solutions and $O$. Over a field, a singular solution forces $\Delta = 0$.
+If $W$ is elliptic, each solution of the equation is nonsingular, so the points are all solutions and $O$ (see the proposition on elliptic curves below).
 
 **Definition (Negation).** For $(x, y)$ put $\bar y = -y - a_1 x - a_3$. The *negation* is $-O = O$ and $-(x, y) = (x, \bar y)$.
 
@@ -62,13 +79,17 @@ An affine point $(x, y)$ is $[x : y : 1]$, and $O = [1 : 1 : 0]$. In *projective
 
 ### Theorems and proofs
 
+**Proposition (Elliptic curves).** Let $R$ be a nontrivial ring and $W$ a Weierstrass curve over $R$ with $\Delta$ a unit. Then each solution $(x, y)$ of the equation of $W$ is nonsingular.
+
+*Proof.* The change of variables $(1, x, 0, y)$ moves $(x, y)$ to $(0, 0)$ and keeps $\Delta$ and singular points. At $(0, 0)$ the equation gives $a_6 = 0$, and singularity gives $a_4 = a_3 = 0$. Then $b_4 = b_6 = b_8 = 0$, so $\Delta = 0$, not a unit. $\square$
+
 **Lemma (Negation).** For all $x, y$, $W(x, \bar y) = W(x, y)$. So $-P$ is a point when $P$ is a point, and $-(-P) = P$.
 
 *Proof.* $Y^2 + a_1 XY + a_3 Y = Y(Y + a_1 X + a_3)$, and the substitution $Y \mapsto -Y - a_1 X - a_3$ exchanges the two factors up to the sign $(-1)^2 = 1$. So $W(X, \bar Y) = W(X, Y)$. The map $(x, y) \mapsto (x, \bar y)$ is an involutive affine map that keeps $W$, so it keeps singular points. $\square$
 
 **Theorem (The third point).** Let $P_1, P_2$ be affine points with $P_1 + P_2 \neq O$, let $\ell$ be the slope and $g(X) = W(X, \ell(X - x_1) + y_1)$. Then
 $$g(X) = -(X - x_1)(X - x_2)(X - x_3).$$
-So $P_3^*$ lies on the curve.
+So $P_3^*$ lies on the curve, and by the lemma on negation so does $P_1 + P_2$.
 
 *Proof.* The cubic $g$ has leading term $-X^3$, and its $X^2$-coefficient is $\ell^2 + a_1 \ell - a_2$, from the terms $Y^2$, $a_1 XY$ and $-a_2 X^2$. Also $g(x_1) = W(x_1, y_1) = 0$. If $x_1 \neq x_2$, then $\ell(x_2 - x_1) + y_1 = y_2$, so $g(x_2) = 0$, and $g = -(X - x_1)(X - x_2)(X - c)$ for some $c$. If $x_1 = x_2$, then $g'(x_1) = W_X(P_1) + \ell W_Y(P_1) = 0$ by the choice of $\ell$, so $x_1$ is a double root. In both cases the sum of the roots is the $X^2$-coefficient of $-g$, so $c = \ell^2 + a_1 \ell - a_2 - x_1 - x_2 = x_3$. Then $g(x_3) = 0$ says $W(P_3^*) = 0$. $\square$
 
@@ -131,7 +152,7 @@ The proof needs neither $\Delta \neq 0$ nor the characteristic. It works for the
 ::: mathlib
 `WeierstrassCurve.Affine.addX` · `Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Formula`
 
-`negY`, `slope`, `addX` and `addY` are the formulas above, and `addPolynomial_slope` is the theorem on the third point. The slope has the junk value $0$ for a vertical line. `nonsingular_add` and `nonsingular_neg` state that sums and negatives are points, and `Point.add_of_X_ne` unfolds the sum.
+`negY`, `slope`, `addX` and `addY` are the formulas above, and `addPolynomial_slope` is the theorem on the third point. The slope has the junk value $0$ for a vertical line. `negAddY` is $y_3'$, and `addY` is `negY` applied to it. `equation_add` and `equation_neg` state that sums and negatives satisfy the equation, `nonsingular_add` and `nonsingular_neg` state that they are points, and `Point.add_of_X_ne` unfolds the sum. `Point.neg` and `Point.add` are the operations on points.
 
 <?decl WeierstrassCurve.Affine.addX?>
 :::
@@ -139,7 +160,7 @@ The proof needs neither $\Delta \neq 0$ nor the characteristic. It works for the
 ::: mathlib
 `WeierstrassCurve.Affine.CoordinateRing.XYIdeal` · `Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point`
 
-`CoordinateRing` is `AdjoinRoot W.polynomial`. `XYIdeal_neg_mul` and `XYIdeal_mul_XYIdeal` are the two ideal lemmas, and `degree_norm_smul_basis` is the degree of the norm.
+`CoordinateRing` is `AdjoinRoot W.polynomial`, and `CoordinateRing.basis` is its basis $1, Y$ over $R[X]$, for each commutative ring $R$. `XYIdeal_neg_mul` and `XYIdeal_mul_XYIdeal` are the two ideal lemmas, and `degree_norm_smul_basis` is the degree of the norm.
 
 <?decl WeierstrassCurve.Affine.CoordinateRing.XYIdeal?>
 :::

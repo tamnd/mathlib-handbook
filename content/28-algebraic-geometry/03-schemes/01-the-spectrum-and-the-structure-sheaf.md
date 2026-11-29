@@ -7,9 +7,12 @@ modules:
   - Mathlib.AlgebraicGeometry.Spec
   - Mathlib.AlgebraicGeometry.StructureSheaf
 explains:
-  E3: [AlgebraicGeometry.Spec.structureSheaf, AlgebraicGeometry.StructureSheaf.isLocallyFraction, AlgebraicGeometry.StructureSheaf.stalkIso, AlgebraicGeometry.StructureSheaf.globalSectionsIso, AlgebraicGeometry.ΓSpec.adjunction, AlgebraicGeometry.IsAffine, AlgebraicGeometry.AffineScheme, AlgebraicGeometry.IsAffineOpen]
-  E2: [AlgebraicGeometry.StructureSheaf.IsFraction, AlgebraicGeometry.StructureSheaf.const, AlgebraicGeometry.StructureSheaf.toStalk, AlgebraicGeometry.StructureSheaf.IsLocalization.to_basicOpen, AlgebraicGeometry.Spec.locallyRingedSpaceObj, AlgebraicGeometry.Spec.locallyRingedSpaceMap, AlgebraicGeometry.Scheme.toSpecΓ, AlgebraicGeometry.Spec.fullyFaithful, AlgebraicGeometry.Spec.homEquiv, AlgebraicGeometry.ΓSpec.isIso_adjunction_counit, AlgebraicGeometry.essImage_Spec, AlgebraicGeometry.AffineScheme.equivCommRingCat, AlgebraicGeometry.Scheme.isoSpec, AlgebraicGeometry.IsAffineOpen.isLocalization_basicOpen, AlgebraicGeometry.IsAffineOpen.fromSpec, AlgebraicGeometry.isBasis_basicOpen, AlgebraicGeometry.Spec.stalkIso]
+  E3: [AlgebraicGeometry.Spec.structureSheaf, AlgebraicGeometry.StructureSheaf.isLocallyFraction, AlgebraicGeometry.StructureSheaf.stalkIso, AlgebraicGeometry.StructureSheaf.globalSectionsIso, AlgebraicGeometry.ΓSpec.adjunction, AlgebraicGeometry.IsAffine, AlgebraicGeometry.AffineScheme, AlgebraicGeometry.IsAffineOpen, AlgebraicGeometry.AffineScheme.equivCommRingCat]
+  E2: [AlgebraicGeometry.StructureSheaf.IsFraction, AlgebraicGeometry.StructureSheaf.const, AlgebraicGeometry.StructureSheaf.toStalk, AlgebraicGeometry.StructureSheaf.IsLocalization.to_basicOpen, AlgebraicGeometry.Spec.locallyRingedSpaceObj, AlgebraicGeometry.Spec.locallyRingedSpaceMap, AlgebraicGeometry.Scheme.toSpecΓ, AlgebraicGeometry.Spec.fullyFaithful, AlgebraicGeometry.Spec.homEquiv, AlgebraicGeometry.ΓSpec.isIso_adjunction_counit, AlgebraicGeometry.essImage_Spec, AlgebraicGeometry.Scheme.isoSpec, AlgebraicGeometry.IsAffineOpen.isLocalization_basicOpen, AlgebraicGeometry.IsAffineOpen.fromSpec, AlgebraicGeometry.isBasis_basicOpen, AlgebraicGeometry.Spec.stalkIso]
   E1: auto
+lower:
+  AlgebraicGeometry.Scheme.isoSpec: "the inverse of the unit X.toSpecΓ, an isomorphism by the class IsAffine"
+  AlgebraicGeometry.IsAffineOpen.fromSpec: "IsAffineOpen.isoSpec followed by the inclusion of U, a construction step"
 families: []
 requires: [V06.C01, V06.C02, V09.C02, V10.C02, V13.C01, V24.C04, V24.C05, V28.C01, V28.C02]
 reads_with: []
@@ -78,7 +81,17 @@ Now let $f : X \to \operatorname{Spec} R$ be a morphism with $f^\# = \varphi$ on
 
 *Proof.* If the unit is an isomorphism, $X$ is affine. Conversely, the unit is natural, so it suffices to treat $X = \operatorname{Spec} R$. By the triangle identities its unit is the image under $\operatorname{Spec}$ of the isomorphism $R \to \mathcal{O}(\operatorname{Spec} R)$. An adjunction restricts to an equivalence between the objects where the unit is an isomorphism and the objects where the counit is an isomorphism. Here the counit is an isomorphism on each ring. $\square$
 
-**Definition (Affine open set).** An open set $U$ of a scheme $X$ is *affine* when the open subscheme $(U, \mathcal{O}_X|_U)$ is an affine scheme. For $f \in \mathcal{O}_X(U)$ the *basic open set* $X_f$ is the set of $x \in U$ at which the germ $f_x$ is a unit.
+So morphisms $X \to Y$ of affine schemes are the ring maps $\mathcal{O}_Y(Y) \to \mathcal{O}_X(X)$.
+
+::: mathlib
+`AlgebraicGeometry.AffineScheme.equivCommRingCat` · `Mathlib.AlgebraicGeometry.AffineScheme`
+
+The equivalence `AffineScheme ≌ CommRingCatᵒᵖ` comes from `equivEssImageOfReflective`. Its functor is `AffineScheme.Γ.rightOp`, and its inverse is `AffineScheme.Spec`. For a scheme `X` with `[IsAffine X]`, the isomorphism with the spectrum is `X.isoSpec`.
+
+<?decl AlgebraicGeometry.AffineScheme.equivCommRingCat?>
+:::
+
+**Definition (Affine open set).** An open set $U$ of a scheme $X$ is *affine* when the open subscheme $(U, \mathcal{O}_X|_U)$ is an affine scheme. Then $U \cong \operatorname{Spec} \mathcal{O}_X(U)$ followed by the inclusion is an open immersion $\operatorname{Spec} \mathcal{O}_X(U) \to X$ with image $U$. For $f \in \mathcal{O}_X(U)$ the *basic open set* $X_f$ is the set of $x \in U$ at which the germ $f_x$ is a unit.
 
 **Proposition (Basic open sets of an affine open set).** Let $U \subseteq X$ be an affine open set with $A = \mathcal{O}_X(U)$. For $f \in A$ the set $X_f$ is the image of $D(f)$ under $U \cong \operatorname{Spec} A$, and $\mathcal{O}_X(X_f) \cong A_f$. The sets $X_f$ for $f \in A$ are a basis of the topology of $U$.
 
@@ -93,6 +106,10 @@ Now let $f : X \to \operatorname{Spec} R$ be a morphism with $f^\# = \varphi$ on
 **Example (A point with a nilpotent function).** Let $R = k[\varepsilon]/(\varepsilon^2)$. The only prime is $(\varepsilon)$, so $\operatorname{Spec} R$ is one point and $\mathcal{O}(\operatorname{Spec} R) = R$. The function $\varepsilon$ has the value $0$ in the residue field $k$, and it is not $0$. So a section of $\mathcal{O}$ is not determined by its values in the residue fields. This is the reason for the values in $R_{\mathfrak{p}}$ in the definition.
 
 **Counterexample (A morphism of ringed spaces that is not local).** Let $R$ be a discrete valuation ring with uniformizer $\pi$ and fraction field $K$. Then $\operatorname{Spec} R$ has two points, the closed point $s$ and the generic point $\eta$, and $\{\eta\}$ is open. Map the one point of $\operatorname{Spec} K$ to $s$. The only open set that contains $s$ is the whole space, so the inclusion $R \to K$ gives a morphism of ringed spaces. Its stalk map at the point is $R \to K$, and it sends $\pi \in \mathfrak{m}_s$ to a unit, so it is not local. The ring map $R \to K$ sends its point to $\eta$, not to $s$. So the adjunction fails without the condition on stalk maps.
+
+**Example (Sections of the affine line).** Ring maps $\mathbb{Z}[x] \to R$ are the elements of $R$, by the value at $x$. By the equivalence, morphisms $\operatorname{Spec} R \to \operatorname{Spec} \mathbb{Z}[x]$ are the elements of $R$. For $R = \mathbb{Z}$ and $n \in \mathbb{Z}$, the map $f \mapsto f(n)$ has kernel $(x - n)$, and the preimage of $(p)$ is $(p, x - n)$. So the morphism sends $(0)$ to $(x - n)$ and $(p)$ to $(p, x - n)$.
+
+**Example (Coproducts of affine schemes).** The ring $R \times S$ is a product in the category of rings, so it is a coproduct in the opposite category. The equivalence keeps coproducts, so $\operatorname{Spec}(R \times S)$ is the coproduct of $\operatorname{Spec} R$ and $\operatorname{Spec} S$ among affine schemes. In the same way $\operatorname{Spec} \mathbb{Z}[x, y]$ is the product of two copies of $\operatorname{Spec} \mathbb{Z}[x]$ among affine schemes, since $\mathbb{Z}[x, y] = \mathbb{Z}[x] \otimes_{\mathbb{Z}} \mathbb{Z}[y]$ is a coproduct of rings.
 
 ### The library around it
 
@@ -155,7 +172,7 @@ The isomorphism from `R` to the sections on `⊤`. The instance `StructureSheaf.
 ::: mathlib
 `AlgebraicGeometry.AffineScheme` · `Mathlib.AlgebraicGeometry.AffineScheme`
 
-The full subcategory `Scheme.Spec.EssImageSubcategory`. The equivalence with rings is `AffineScheme.equivCommRingCat : AffineScheme ≌ CommRingCatᵒᵖ`.
+The full subcategory `Scheme.Spec.EssImageSubcategory`.
 
 <?decl AlgebraicGeometry.AffineScheme?>
 :::
@@ -178,6 +195,7 @@ Common errors of a learner: `Spec.map` is contravariant, so a ring map `R ⟶ S`
 4. (B) Show that the closure of $\{\mathfrak{p}\}$ in $\operatorname{Spec} R$ is $V(\mathfrak{p})$, and that $\mathfrak{p}$ is a closed point if and only if it is maximal. *Hint:* A closed set $V(S)$ contains $\mathfrak{p}$ exactly when $S \subseteq \mathfrak{p}$.
 5. (C) Let $K$ be a field. Show that morphisms $\operatorname{Spec} K \to \operatorname{Spec} R$ correspond to pairs of a prime $\mathfrak{p}$ and a field map $\kappa(\mathfrak{p}) \to K$. *Hint:* Use the adjunction and note that the kernel of $R \to K$ is prime.
 6. (C) Let $U = \mathbb{A}^2_k \setminus \{(0,0)\}$, the open subset $D(x) \cup D(y)$ of $\operatorname{Spec} k[x, y]$. Show that $\mathcal{O}(U) = k[x, y]$, and deduce that $U$ is not affine. *Hint:* Compare $k[x, y]_x$ and $k[x, y]_y$ inside $k(x, y)$; if $U$ were affine, the inclusion $U \to \mathbb{A}^2_k$ would be an isomorphism.
+7. (B) Use the equivalence of affine schemes and rings to show that a morphism $f : X \to Y$ of affine schemes is an isomorphism if and only if the ring map $\mathcal{O}_Y(Y) \to \mathcal{O}_X(X)$ is bijective. *Hint:* An equivalence reflects isomorphisms.
 
 ### Notes and history
 

@@ -13,6 +13,12 @@ explains:
   E3: [AlgebraicGeometry.Scheme.IdealSheafData, AlgebraicGeometry.Scheme.IdealSheafData.equivOfIsAffine, AlgebraicGeometry.Scheme.IdealSheafData.support, AlgebraicGeometry.Scheme.IdealSheafData.gc, AlgebraicGeometry.Scheme.Hom.ker, AlgebraicGeometry.Scheme.Hom.support_ker, AlgebraicGeometry.Scheme.IdealSheafData.subscheme, AlgebraicGeometry.Scheme.Hom.image, AlgebraicGeometry.Scheme.Modules, AlgebraicGeometry.tilde, AlgebraicGeometry.tilde.adjunction, AlgebraicGeometry.isQuasicoherent_iff_isIso_fromTildeΓ]
   E2: [AlgebraicGeometry.Scheme.IdealSheafData.ofIdeals, AlgebraicGeometry.Scheme.IdealSheafData.mem_support_iff_of_mem, AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal, AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_support, AlgebraicGeometry.Scheme.nilradical, AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_top, AlgebraicGeometry.Scheme.ker_of_isAffine, AlgebraicGeometry.Scheme.IdealSheafData.subschemeι, AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, AlgebraicGeometry.Scheme.IdealSheafData.subschemeObjIso, AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι, AlgebraicGeometry.Scheme.isIso_subschemeι_iff_eq_bot, AlgebraicGeometry.Scheme.Hom.imageι, AlgebraicGeometry.Scheme.Hom.toImage, AlgebraicGeometry.Scheme.kerAdjunction, AlgebraicGeometry.Scheme.IdealSheafData.comap, AlgebraicGeometry.Scheme.IdealSheafData.map, AlgebraicGeometry.Scheme.IdealSheafData.map_gc, AlgebraicGeometry.Scheme.irreducibleComponentOpen, AlgebraicGeometry.Scheme.irreducibleComponentIdeal, AlgebraicGeometry.Scheme.irreducibleComponent, AlgebraicGeometry.Scheme.irreducibleComponentι, AlgebraicGeometry.Scheme.ringCatSheaf, AlgebraicGeometry.Scheme.Modules.pushforward, AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction, AlgebraicGeometry.tilde.functor, AlgebraicGeometry.tilde.isoTop, AlgebraicGeometry.tilde.fullyFaithfulFunctor, AlgebraicGeometry.Scheme.Modules.fromTildeΓ, AlgebraicGeometry.IsLocalizing, AlgebraicGeometry.isIso_fromTildeΓ_iff_isLocalizing, AlgebraicGeometry.essImage_tilde, AlgebraicGeometry.tildeEquiv]
   E1: auto
+lower:
+  AlgebraicGeometry.Scheme.IdealSheafData.ofIdeals: "the largest ideal sheaf below a family of ideals, built from sums"
+  AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal: "the right side of the Galois connection with the support"
+  AlgebraicGeometry.Scheme.IdealSheafData.comap: "the kernel of a base change of a closed immersion"
+  AlgebraicGeometry.Scheme.IdealSheafData.map: "the kernel of a composite, one sentence of definition"
+  AlgebraicGeometry.Scheme.IdealSheafData.map_gc: "a consequence of the universal property of the image"
 families: []
 requires: [V07.C01, V09.C01, V09.C02, V24.C05, V24.C08, V28.C01, V28.C03]
 reads_with: []
@@ -44,6 +50,10 @@ This is a quasi-coherent sheaf of ideals of $\mathcal{O}_X$, read on the affine 
 **Definition (Vanishing ideal).** For a closed set $Z \subseteq X$, the *vanishing ideal* $I_Z$ is the ideal sheaf with $I_Z(U)$ the set of $s \in \Gamma(X, U)$ whose germ lies in $\mathfrak m_x$ for each $x \in Z \cap U$. The vanishing ideal of $X$ itself is the *nilradical* $\mathcal{N}_X$, with $\mathcal{N}_X(U)$ the nilradical of $\Gamma(X, U)$.
 
 **Definition (Kernel).** The *kernel* of a morphism $f : X \to Y$ is the largest ideal sheaf $\ker f$ on $Y$ with $(\ker f)(U) \subseteq \ker\big(\Gamma(Y, U) \to \Gamma(X, f^{-1} U)\big)$ for each affine open $U$.
+
+**Definition (Pullback and pushforward of ideal sheaves).** Let $f : X \to Y$ be a morphism. For an ideal sheaf $J$ on $Y$, the *pullback* $f^* J$ is the kernel of the projection $X \times_Y V(J) \to X$, with $V(J)$ the closed subscheme of the theorem below. For an ideal sheaf $I$ on $X$, the *pushforward* $f_* I$ is the kernel of the composite $V(I) \to X \to Y$.
+
+They cut out the inverse image of $V(J)$ and the scheme-theoretic image of $V(I)$.
 
 **Definition (Sheaf of modules).** A *sheaf of modules* on $X$ is a sheaf $M$ of abelian groups with a compatible $\Gamma(X, U)$-module structure on each $M(U)$. A sheaf of modules is *quasi-coherent* when each point has an open neighbourhood $U$ on which $M|_U$ is the cokernel of a map $\mathcal{O}_U^{(J)} \to \mathcal{O}_U^{(I)}$ of free modules.
 
@@ -88,6 +98,10 @@ so $W_U \cap D(f) = W_{D(f)}$ as subschemes of $D(f)$. Two affine opens meet in 
 *Proof.* The closed immersion $\iota$ is a monomorphism, so a factorization is unique. Both conditions are local on $Y$. Let $U \subseteq Y$ be affine open and $\varphi : \Gamma(Y, U) \to \Gamma(X, f^{-1} U)$. A morphism $f^{-1}(U) \to \operatorname{Spec} \Gamma(Y, U)$ corresponds to $\varphi$, and it factors through $\operatorname{Spec} \Gamma(Y, U)/I(U)$ if and only if $\varphi$ kills $I(U)$. This holds for each $U$ if and only if $I(U) \subseteq \ker \varphi$ for each $U$, that is, $I \leq \ker f$ by the maximality in the definition of the kernel. The ideal $\ker f$ satisfies the condition, and each $I$ that satisfies it is smaller. $\square$
 
 The scheme $V(\ker f)$ is the *scheme-theoretic image* of $f$. When $f$ is quasi-compact, its underlying set is the closure of $f(X)$ by the previous theorem.
+
+**Proposition (Pullback and pushforward).** Let $f : X \to Y$ be a morphism, $I$ an ideal sheaf on $X$ and $J$ an ideal sheaf on $Y$. Then $J \leq f_* I$ if and only if $f^* J \leq I$. So pullback and pushforward form a Galois connection.
+
+*Proof.* By the theorem on the scheme-theoretic image, $J \leq f_* I$ if and only if $V(I) \to Y$ factors through $V(J)$. By the universal property of the fiber product, this holds if and only if $V(I) \to X$ factors through the projection $p : X \times_Y V(J) \to X$. The projection $p$ is a closed immersion, as a base change of one, so it is $V(f^* J) \to X$ up to isomorphism. The theorem again shows that $V(I) \to X$ factors through it if and only if $f^* J \leq I$, since the kernel of $V(I) \to X$ is $I$. $\square$
 
 **Proposition (Irreducible components as subschemes).** Let $X$ be Noetherian and $Z$ an irreducible component of $X$. Let $U$ be the complement of the union of the other irreducible components, and $I$ the kernel of the open immersion $U \to X$. Then $V(I)$ is a closed subscheme with underlying set $Z$. If $X$ is irreducible, then $U = X$ and $V(I) = X$.
 

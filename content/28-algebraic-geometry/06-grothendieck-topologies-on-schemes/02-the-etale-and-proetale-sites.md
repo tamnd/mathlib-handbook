@@ -12,6 +12,11 @@ explains:
   E3: [AlgebraicGeometry.Scheme.etaleTopology, AlgebraicGeometry.Scheme.smallEtaleTopology, AlgebraicGeometry.Scheme.ofArrows_mem_smallEtaleTopology_iff, AlgebraicGeometry.Scheme.exists_fac_of_etale_of_isSepClosed, AlgebraicGeometry.Scheme.pointSmallEtale, AlgebraicGeometry.Scheme.isConservative_pointSmallEtale, AlgebraicGeometry.Scheme.proetaleTopology, AlgebraicGeometry.isSheaf_fpqcTopology_continuousMapPresheaf, AlgebraicGeometry.Scheme.ellAdicSheaf, AlgebraicGeometry.Scheme.EllAdicCohomology]
   E2: [AlgebraicGeometry.Scheme.etalePrecoverage, AlgebraicGeometry.Scheme.zariskiTopology_le_etaleTopology, AlgebraicGeometry.Scheme.smallEtalePretopology, AlgebraicGeometry.Scheme.geometricFiber, AlgebraicGeometry.Scheme.AffineEtale, AlgebraicGeometry.Scheme.AffineEtale.topology, AlgebraicGeometry.Scheme.AffineEtale.sheafEquiv, AlgebraicGeometry.Scheme.AffineEtale.instEssentiallySmall, AlgebraicGeometry.Scheme.isGrothendieckAbelian_sheaf_smallEtaleTopology, AlgebraicGeometry.Scheme.pointSmallEtaleFiberObjToPreimage_surjective, AlgebraicGeometry.Scheme.isConservativeFamilyOfPoints_pointSmallEtale', AlgebraicGeometry.Scheme.instHasEnoughPointsEtaleSmallEtaleTopology, AlgebraicGeometry.Scheme.proetalePrecoverage, AlgebraicGeometry.Scheme.etaleTopology_le_proetaleTopology, AlgebraicGeometry.Scheme.proetaleTopology_le_fpqcTopology, AlgebraicGeometry.Scheme.instSubcanonicalProetaleTopology, AlgebraicGeometry.Scheme.ProEt, AlgebraicGeometry.Scheme.ProEt.topology, AlgebraicGeometry.Scheme.ProEt.topology_eq_top_of_isEmpty, AlgebraicGeometry.continuousMapPresheaf, AlgebraicGeometry.isSheaf_zariskiTopology_continuousMapPresheaf, AlgebraicGeometry.continuousMapPresheafEquivOfTotallyDisconnectedSpace, AlgebraicGeometry.continuousMapPresheafAb, AlgebraicGeometry.isSheaf_fpqcTopology_continuousMapPresheafAb, AlgebraicGeometry.Scheme.isZero_ellAdicSheaf_of_isEmpty]
   E1: auto
+lower:
+  AlgebraicGeometry.Scheme.AffineEtale.sheafEquiv: "an application of the comparison lemma for dense subsites, with a proof idea only"
+  AlgebraicGeometry.Scheme.isGrothendieckAbelian_sheaf_smallEtaleTopology: "a transport along sheafEquiv of a general result on sheaves on essentially small sites"
+  AlgebraicGeometry.continuousMapPresheaf: "a presheaf given by composition, stated in the Definition (Sheaf of continuous maps)"
+  AlgebraicGeometry.continuousMapPresheafAb: "the abelian group form of continuousMapPresheaf, with the same sheaf property"
 families: []
 requires: [V10.C08, V11.C03, V11.C04, V12.C05, V13.C06, V25.C06, V26.C04, V28.C05]
 reads_with: []
@@ -44,7 +49,7 @@ A morphism between two étale $X$-schemes is étale, so a jointly surjective fam
 
 **Definition (Weakly étale morphism).** A morphism $f : X \to Y$ is *weakly étale* when $f$ is flat and its diagonal $X \to X \times_Y X$ is flat. The *pro-étale topology* has as covers the jointly surjective quasi-compact families of weakly étale morphisms.
 
-**Definition (Sheaf of continuous maps).** Let $T$ be a topological space. The presheaf $C(-, T)$ sends a scheme $U$ to the set of continuous maps $|U| \to T$ on the underlying space, with restriction by composition.
+**Definition (Sheaf of continuous maps).** Let $T$ be a topological space. The presheaf $C(-, T)$ sends a scheme $U$ to the set of continuous maps $|U| \to T$ on the underlying space, with restriction by composition. When $T$ is a topological abelian group, pointwise addition makes $C(-, T)$ a presheaf of abelian groups.
 
 **Definition ($\ell$-adic cohomology).** Let $\ell$ be a prime and $X$ a scheme. The *$\ell$-adic sheaf* of $X$ is the sheaf $U \mapsto C(U, \mathbb{Z}_\ell)$ of abelian groups on the pro-étale site of $X$. Its *$\ell$-adic cohomology* in degree $n$ is the sheaf cohomology $H^n$, defined as $\operatorname{Ext}^n$ from the constant sheaf $\mathbb{Z}$.
 
@@ -81,6 +86,10 @@ Step 4. Let $l$ be the composite $\operatorname{Spec} \Omega \to \operatorname{S
 Conversely assume the lifting condition and let $u \in U$ lie over $s \in S$. Choose $j$ with $s$ in the image of $\bar{s}_j$. By the corollary there is $l$ in the fiber of $U$ with image $u$. Choose $i$ and $l'$ with $g_i \circ l' = l$. Then the image of $l'$ is a point of $U_i$ that maps to $u$. So the images of the $g_i$ cover $U$, and the family covers. $\square$
 
 For each $s \in S$ the separable closure of $\kappa(s)$ gives a geometric point over $s$, so the small étale site has enough points.
+
+**Proposition (Affine étale sheaves).** Let $S$ be a scheme and $A$ a concrete category with limits and colimits whose forgetful functor preserves limits and reflects isomorphisms, such as abelian groups. (a) Restriction along $\operatorname{Spec}$ is an equivalence from sheaves with values in $A$ on the small étale site of $S$ to sheaves on the affine étale site. (b) If $A$ is also Grothendieck abelian, then the sheaves with values in $A$ on the small étale site form a Grothendieck abelian category.
+
+*Proof idea.* Each étale $U \to S$ is covered by its affine opens $\operatorname{Spec} R \to U$, and each composite $\operatorname{Spec} R \to S$ is étale. So the affine étale site is a dense subsite, and the comparison lemma for dense subsites gives (a). The affine étale site is essentially small, so its sheaves with values in $A$ form a Grothendieck abelian category, and the equivalence of (a) carries this property to the small étale site. $\square$
 
 **Theorem (Continuous maps form an fpqc sheaf).** For each topological space $T$ the presheaf $C(-, T)$ is a sheaf for the fpqc topology.
 

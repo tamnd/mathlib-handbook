@@ -11,8 +11,22 @@ modules:
   - Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
 explains:
   E3: [WeierstrassCurve, WeierstrassCurve.Δ, WeierstrassCurve.IsElliptic, WeierstrassCurve.j, WeierstrassCurve.VariableChange, WeierstrassCurve.variableChange_j, WeierstrassCurve.exists_variableChange_isShortNF, WeierstrassCurve.ofJ, WeierstrassCurve.exists_variableChange_of_j_eq, WeierstrassCurve.HasGoodReduction]
-  E2: [WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆, WeierstrassCurve.b₈, WeierstrassCurve.c₄, WeierstrassCurve.c₆, WeierstrassCurve.b_relation, WeierstrassCurve.c_relation, WeierstrassCurve.twoTorsionPolynomial_discr, WeierstrassCurve.baseChange, WeierstrassCurve.variableChange_def, WeierstrassCurve.variableChange_b₂, WeierstrassCurve.variableChange_c₄, WeierstrassCurve.variableChange_Δ, WeierstrassCurve.IsShortNF, WeierstrassCurve.j_of_isShortNF, WeierstrassCurve.Δ_of_isShortNF, WeierstrassCurve.IsCharTwoNF, WeierstrassCurve.IsCharThreeNF, WeierstrassCurve.ofJNe0Or1728, WeierstrassCurve.ofJ_j, WeierstrassCurve.IsMinimal, WeierstrassCurve.reduction, WeierstrassCurve.hasGoodReduction_iff_isElliptic_reduction, WeierstrassCurve.hasGoodReduction_or_hasMultiplicativeReduction_or_hasAdditiveReduction, WeierstrassCurve.localPolynomial, WeierstrassCurve.LFunction]
+  E2: [WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆, WeierstrassCurve.b₈, WeierstrassCurve.c₄, WeierstrassCurve.c₆, WeierstrassCurve.b_relation, WeierstrassCurve.c_relation, WeierstrassCurve.twoTorsionPolynomial_discr, WeierstrassCurve.twoTorsionPolynomial, WeierstrassCurve.map, WeierstrassCurve.baseChange, WeierstrassCurve.variableChange_def, WeierstrassCurve.variableChange_b₂, WeierstrassCurve.variableChange_c₄, WeierstrassCurve.variableChange_Δ, WeierstrassCurve.IsShortNF, WeierstrassCurve.j_of_isShortNF, WeierstrassCurve.Δ_of_isShortNF, WeierstrassCurve.IsCharTwoNF, WeierstrassCurve.IsCharThreeNF, WeierstrassCurve.ofJNe0Or1728, WeierstrassCurve.ofJ0, WeierstrassCurve.ofJ1728, WeierstrassCurve.ofJ_j, WeierstrassCurve.IsIntegral, WeierstrassCurve.exists_isIntegral, WeierstrassCurve.IsMinimal, WeierstrassCurve.exists_isMinimal, WeierstrassCurve.reduction, WeierstrassCurve.hasGoodReduction_iff_isElliptic_reduction, WeierstrassCurve.hasGoodReduction_or_hasMultiplicativeReduction_or_hasAdditiveReduction, WeierstrassCurve.localPolynomial, WeierstrassCurve.LFunction]
   E1: auto
+lower:
+  WeierstrassCurve.twoTorsionPolynomial: "the cubic of the completed square"
+  WeierstrassCurve.twoTorsionPolynomial_discr: "a polynomial identity, by b_relation"
+  WeierstrassCurve.map: "the coefficientwise image, behind baseChange"
+  WeierstrassCurve.ofJ0: "a model that WeierstrassCurve.ofJ chooses"
+  WeierstrassCurve.ofJ1728: "a model that WeierstrassCurve.ofJ chooses"
+  WeierstrassCurve.ofJNe0Or1728: "the generic model that WeierstrassCurve.ofJ chooses"
+  WeierstrassCurve.ofJ_j: "the defining property of WeierstrassCurve.ofJ"
+  WeierstrassCurve.IsIntegral: "a step toward HasGoodReduction"
+  WeierstrassCurve.exists_isIntegral: "a scaling step toward exists_isMinimal"
+  WeierstrassCurve.IsMinimal: "a choice of model that reduction needs"
+  WeierstrassCurve.exists_isMinimal: "an existence step for WeierstrassCurve.reduction"
+  WeierstrassCurve.reduction: "the reduction of a minimal model"
+  WeierstrassCurve.LFunction: "a product built from localPolynomial"
 families: []
 requires: [V06.C04, V10.C03, V11.C03, V11.C04, V12.C08]
 reads_with: []
@@ -42,7 +56,7 @@ $$c_4 = b_2^2 - 24 b_4, \qquad c_6 = -b_2^3 + 36 b_2 b_4 - 216 b_6.$$
 
 The quantities $b_2, b_4, b_6$ come from completing the square. Multiply the equation by $4$ and put $\eta = 2Y + a_1 X + a_3$. The equation becomes
 $$\eta^2 = 4X^3 + b_2 X^2 + 2 b_4 X + b_6. \tag{1}$$
-The right side is the *$2$-torsion polynomial* of $W$.
+**Definition (2-torsion polynomial).** The right side of (1) is the *$2$-torsion polynomial* of $W$.
 
 **Definition (Discriminant and j-invariant).** The *discriminant* of $W$ is $\Delta = -b_2^2 b_8 - 8 b_4^3 - 27 b_6^2 + 9 b_2 b_4 b_6$. The curve $W$ is *elliptic* when $\Delta$ is a unit of $R$, and then its *$j$-invariant* is $j = c_4^3 \Delta^{-1}$.
 
@@ -56,6 +70,8 @@ and $a_4'$, $a_6'$ have similar formulas of weight $4$ and $6$.
 
 Composition makes these substitutions a group with identity $(1, 0, 0, 0)$, and $C \cdot W$ is an action of it. Two curves in one orbit are *isomorphic*.
 
+**Definition (Base change).** For a ring map $f : R \to A$, the image of $W$ has the coefficients $f(a_i)$. Then $f$ sends $b_i$, $c_i$, $\Delta$ and $j$ of $W$ to those of the image.
+
 **Definition (Normal forms).** A curve is in *short normal form* when $a_1 = a_2 = a_3 = 0$, that is $Y^2 = X^3 + a_4 X + a_6$. In characteristic $3$ the normal forms are $Y^2 = X^3 + a_2 X^2 + a_6$ and $Y^2 = X^3 + a_4 X + a_6$. In characteristic $2$ they are $Y^2 + XY = X^3 + a_2 X^2 + a_6$ and $Y^2 + a_3 Y = X^3 + a_4 X + a_6$.
 
 **Definition (Reduction types).** Let $R$ be a discrete valuation ring with fraction field $K$, additive valuation $v$ and residue field $k$. A curve over $K$ is *integral* when it comes from a curve over $R$. An integral model is *minimal* when $v(\Delta)$ is least among the integral models in its orbit. The *reduction* is the curve over $k$ obtained from a minimal model by reducing the coefficients. For a minimal model, the reduction is *good* when $v(\Delta) = 0$, *multiplicative* when $v(\Delta) > 0$ and $v(c_4) = 0$, and *additive* when $v(\Delta) > 0$ and $v(c_4) > 0$.
@@ -68,7 +84,11 @@ Composition makes these substitutions a group with identity $(1, 0, 0, 0)$, and 
 $$c_4^3 - c_6^2 = 432 b_2^2 b_4^2 - 432 b_2^3 b_6 - 13824 b_4^3 + 15552 b_2 b_4 b_6 - 46656 b_6^2,$$
 where the terms $b_2^6$ and $72 b_2^4 b_4$ cancel. By the first relation, $-1728 b_2^2 b_8 = -432 b_2^2 (b_2 b_6 - b_4^2)$ is the sum of the first two terms. The other three terms are $1728(-8 b_4^3 + 9 b_2 b_4 b_6 - 27 b_6^2)$. So the sum is $1728 \Delta$. $\square$
 
-The discriminant of the cubic on the right of (1) is $16 \Delta$, so over a field of characteristic not $2$, $W$ is elliptic if and only if this cubic has distinct roots.
+**Proposition.** The discriminant of the $2$-torsion polynomial is $16 \Delta$.
+
+*Proof.* Put $a = 4$, $b = b_2$, $c = 2b_4$, $d = b_6$ in the discriminant $b^2c^2 - 4ac^3 - 4b^3d - 27a^2d^2 + 18abcd$ of a cubic. The result is $4b_2^2b_4^2 - 4b_2^3b_6 - 128b_4^3 - 432b_6^2 + 144b_2b_4b_6$, and the first relation gives $4b_2^2b_4^2 - 4b_2^3b_6 = -16b_2^2b_8$. $\square$
+
+So over a field of characteristic not $2$, $W$ is elliptic if and only if this cubic has distinct roots.
 
 **Theorem (Change of the quantities).** Let $C = (u, r, s, t)$. Then $b_2' = u^{-2}(b_2 + 12 r)$, $b_4' = u^{-4}(b_4 + r b_2 + 6 r^2)$, $b_6' = u^{-6}(b_6 + 2 r b_4 + r^2 b_2 + 4 r^3)$, and
 $$c_4' = u^{-4} c_4, \qquad c_6' = u^{-6} c_6, \qquad \Delta' = u^{-12} \Delta.$$
@@ -102,6 +122,10 @@ In characteristics $2$ and $3$ Mathlib uses the normal forms of those characteri
 
 *Proof.* The coefficients lie in $R$, so $v(\Delta) \ge 0$ and $v(c_4) \ge 0$, and the three cases $v(\Delta) = 0$; $v(\Delta) > 0, v(c_4) = 0$; $v(\Delta) > 0, v(c_4) > 0$ cover all models and exclude each other. The discriminant of the reduction is the image $\bar\Delta$ of $\Delta$ in $k$, and an element of $R$ is a unit if and only if its image in $k$ is nonzero. $\square$
 
+**Proposition (Integral and minimal models).** Let $R$ be a valuation ring with fraction field $K$. Each curve over $K$ is isomorphic to an integral curve. If $R$ is a discrete valuation ring, each curve over $K$ is isomorphic to a minimal model.
+
+*Proof.* Let $a$ be a coefficient with the least valuation. If $v(a) \ge 0$, then $W$ is integral. Otherwise the change $(a, 0, 0, 0)$ gives $a_i' = a^{-i} a_i$, and $v(a_i') \ge (1 - i)\, v(a) \ge 0$. For a discrete valuation ring, the values $v(\Delta)$ of the integral models are natural numbers or $\infty$, so one of them is least. $\square$
+
 ### Examples
 
 **Example (The curve y² = x³ − x).** Here $a_4 = -1$, so $b_2 = 0$, $b_4 = -2$, $b_6 = 0$ and $b_8 = -1$. Then $4b_8 = -4 = -b_4^2$, $c_4 = 48$, $c_6 = 0$ and $\Delta = -8(-8) = 64$. Check: $48^3 = 110592 = 1728 \cdot 64$. The curve is elliptic over each ring in which $2$ is a unit, and $j = 48^3/64 = 1728$.
@@ -113,7 +137,7 @@ In characteristics $2$ and $3$ Mathlib uses the normal forms of those characteri
 ::: mathlib
 `WeierstrassCurve` · `Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass`
 
-The structure has the fields `a₁ a₂ a₃ a₄ a₆` and needs no ring structure on `R`. The quantities are `b₂`, `b₄`, `b₆`, `b₈`, `c₄`, `c₆` and `Δ`, with `b_relation` and `c_relation`; the sign of `Δ` follows the LMFDB. `twoTorsionPolynomial_discr` gives the discriminant `16 * Δ` of the cubic in (1). Base change is `baseChange`, written `W⁄A`.
+The structure has the fields `a₁ a₂ a₃ a₄ a₆` and needs no ring structure on `R`. The quantities are `b₂`, `b₄`, `b₆`, `b₈`, `c₄`, `c₆` and `Δ`, with `b_relation` and `c_relation`; the sign of `Δ` follows the LMFDB. `twoTorsionPolynomial_discr` gives the discriminant `16 * Δ` of the `Cubic` `twoTorsionPolynomial`. Base change is `map` along a ring map, with `map_Δ` and `map_j`, and `baseChange` along `algebraMap`, written `W⁄A`.
 
 <?decl WeierstrassCurve?>
 :::
@@ -161,7 +185,7 @@ The hypotheses are `[IsSepClosed F]`, `[E.IsElliptic]`, `[E'.IsElliptic]` and `E
 ::: mathlib
 `WeierstrassCurve.HasGoodReduction` · `Mathlib.AlgebraicGeometry.EllipticCurve.Reduction`
 
-`IsMinimal` asks that the multiplicative valuation of `Δ` is greatest among integral models, which is the least additive valuation. `reduction` maps the minimal model to the residue field. The proposition is `hasGoodReduction_iff_isElliptic_reduction` with `hasGoodReduction_or_hasMultiplicativeReduction_or_hasAdditiveReduction`.
+`IsIntegral` asks that `W` comes from `R`, and `exists_isIntegral` and `exists_isMinimal` state the proposition. `IsMinimal` asks that the multiplicative valuation of `Δ` is greatest among integral models, which is the least additive valuation. `reduction` maps the minimal model to the residue field. The proposition is `hasGoodReduction_iff_isElliptic_reduction` with `hasGoodReduction_or_hasMultiplicativeReduction_or_hasAdditiveReduction`.
 
 <?decl WeierstrassCurve.HasGoodReduction?>
 :::

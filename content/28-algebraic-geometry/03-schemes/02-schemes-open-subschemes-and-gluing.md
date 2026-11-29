@@ -19,8 +19,21 @@ modules:
   - Mathlib.AlgebraicGeometry.Stalk
 explains:
   E3: [AlgebraicGeometry.Scheme, AlgebraicGeometry.IsOpenImmersion, AlgebraicGeometry.Scheme.Opens.toScheme, AlgebraicGeometry.Scheme.OpenCover, AlgebraicGeometry.Scheme.GlueData, AlgebraicGeometry.Scheme.residueField, AlgebraicGeometry.Scheme.SpecToEquivOfField]
-  E2: [AlgebraicGeometry.Scheme.Hom, AlgebraicGeometry.Spec, AlgebraicGeometry.Spec.map, AlgebraicGeometry.Scheme.Spec, AlgebraicGeometry.Scheme.Γ, AlgebraicGeometry.Scheme.ΓSpecIso, AlgebraicGeometry.Scheme.Hom.stalkMap, AlgebraicGeometry.Scheme.Opens.ι, AlgebraicGeometry.Scheme.Opens.range_ι, AlgebraicGeometry.basicOpenIsoSpecAway, AlgebraicGeometry.IsOpenImmersion.isOpen_range, AlgebraicGeometry.Scheme.Hom.opensRange, AlgebraicGeometry.IsOpenImmersion.lift, AlgebraicGeometry.Scheme.Cover, AlgebraicGeometry.Scheme.affineCover, AlgebraicGeometry.Scheme.OpenCover.affineRefinement, AlgebraicGeometry.Scheme.OpenCover.finiteSubcover, AlgebraicGeometry.Scheme.directedAffineCover, AlgebraicGeometry.Scheme.Cover.sigma, AlgebraicGeometry.Scheme.Cover.Over, AlgebraicGeometry.QuasiCompactCover, AlgebraicGeometry.Scheme.GlueData.glued, AlgebraicGeometry.Scheme.GlueData.ι, AlgebraicGeometry.Scheme.GlueData.ι_eq_iff, AlgebraicGeometry.Scheme.GlueData.oneHypercover, AlgebraicGeometry.Scheme.Cover.RelativeGluingData, AlgebraicGeometry.Scheme.Cover.glueMorphisms, AlgebraicGeometry.Scheme.residue, AlgebraicGeometry.Scheme.fromSpecResidueField, AlgebraicGeometry.Scheme.Hom.residueFieldMap, AlgebraicGeometry.Scheme.fromSpecStalk, AlgebraicGeometry.Scheme.range_fromSpecStalk, AlgebraicGeometry.SpecToEquivOfLocalRing, AlgebraicGeometry.pointsPi]
+  E2: [AlgebraicGeometry.Scheme.AffineOpenCover, AlgebraicGeometry.Scheme.Hom, AlgebraicGeometry.Spec, AlgebraicGeometry.Spec.map, AlgebraicGeometry.Scheme.Spec, AlgebraicGeometry.Scheme.Γ, AlgebraicGeometry.Scheme.ΓSpecIso, AlgebraicGeometry.Scheme.Hom.stalkMap, AlgebraicGeometry.Scheme.Opens.ι, AlgebraicGeometry.Scheme.Opens.range_ι, AlgebraicGeometry.basicOpenIsoSpecAway, AlgebraicGeometry.IsOpenImmersion.isOpen_range, AlgebraicGeometry.Scheme.Hom.opensRange, AlgebraicGeometry.IsOpenImmersion.lift, AlgebraicGeometry.Scheme.Cover, AlgebraicGeometry.Scheme.affineCover, AlgebraicGeometry.Scheme.OpenCover.affineRefinement, AlgebraicGeometry.Scheme.OpenCover.finiteSubcover, AlgebraicGeometry.Scheme.directedAffineCover, AlgebraicGeometry.Scheme.Cover.sigma, AlgebraicGeometry.Scheme.Cover.Over, AlgebraicGeometry.QuasiCompactCover, AlgebraicGeometry.Scheme.GlueData.glued, AlgebraicGeometry.Scheme.GlueData.ι, AlgebraicGeometry.Scheme.GlueData.ι_eq_iff, AlgebraicGeometry.Scheme.GlueData.ι_isOpenImmersion, AlgebraicGeometry.Scheme.GlueData.ι_jointly_surjective, AlgebraicGeometry.Scheme.GlueData.vPullbackConeIsLimit, AlgebraicGeometry.Scheme.GlueData.isOpen_iff, AlgebraicGeometry.Scheme.GlueData.isoCarrier, AlgebraicGeometry.Scheme.GlueData.oneHypercover, AlgebraicGeometry.Scheme.Cover.RelativeGluingData, AlgebraicGeometry.Scheme.Cover.glueMorphisms, AlgebraicGeometry.Scheme.residue, AlgebraicGeometry.Scheme.fromSpecResidueField, AlgebraicGeometry.Scheme.Hom.residueFieldMap, AlgebraicGeometry.Scheme.fromSpecStalk, AlgebraicGeometry.Scheme.range_fromSpecStalk, AlgebraicGeometry.SpecToEquivOfLocalRing, AlgebraicGeometry.pointsPi]
   E1: auto
+lower:
+  AlgebraicGeometry.Scheme.AffineOpenCover: "a form of OpenCover whose members are spectra of rings, a bookkeeping variant"
+  AlgebraicGeometry.Scheme.affineCover: "the standard affine open cover, one chart for each point, from the definition of a scheme"
+  AlgebraicGeometry.Scheme.GlueData.glued: "the scheme that the gluing theorem for Scheme.GlueData constructs"
+  AlgebraicGeometry.Scheme.GlueData.ι: "the open immersions of the gluing theorem for Scheme.GlueData"
+  AlgebraicGeometry.Scheme.GlueData.ι_eq_iff: "the description of the points of glued, a part of the gluing theorem"
+  AlgebraicGeometry.Scheme.GlueData.ι_isOpenImmersion: "a part of the gluing theorem for Scheme.GlueData"
+  AlgebraicGeometry.Scheme.GlueData.ι_jointly_surjective: "the statement that the images of the maps ι cover glued, a part of the gluing theorem"
+  AlgebraicGeometry.Scheme.GlueData.vPullbackConeIsLimit: "the intersections as fiber products, a consequence of ι_eq_iff and the open immersions ι"
+  AlgebraicGeometry.Scheme.GlueData.isOpen_iff: "the quotient topology on glued, from the construction in the gluing theorem"
+  AlgebraicGeometry.Scheme.GlueData.isoCarrier: "the comparison of glued with the gluing of spaces, a construction step"
+  AlgebraicGeometry.Scheme.Hom.residueFieldMap: "the map of residue fields, a construction"
+  AlgebraicGeometry.Scheme.fromSpecResidueField: "the first construction of the theorem on points with values in a field"
 families: []
 requires: [V09.C02, V10.C02, V13.C01, V13.C05, V24.C04, V28.C01, V28.C02]
 reads_with: []
@@ -51,7 +64,7 @@ A morphism $f : X \to Y$ is a continuous map with a map of sheaves $f^\# : \math
 
 **Definition (Open cover).** An *open cover* of $X$ is a family of open immersions $f_i : U_i \to X$ whose images cover $X$. It is *affine* when each $U_i$ is affine. A second cover $(V_j \to X)_j$ *refines* it when each $V_j \to X$ factors through some $f_i$.
 
-**Definition (Residue field).** The *residue field* of $X$ at $x$ is $\kappa(x) = \mathcal{O}_{X,x}/\mathfrak{m}_x$. The *value* of a section $s \in \mathcal{O}_X(U)$ at $x \in U$ is the class of its germ in $\kappa(x)$.
+**Definition (Residue field).** The *residue field* of $X$ at $x$ is $\kappa(x) = \mathcal{O}_{X,x}/\mathfrak{m}_x$. The *value* of a section $s \in \mathcal{O}_X(U)$ at $x \in U$ is the class of its germ in $\kappa(x)$. For a morphism $f : X \to Y$ the stalk map at $x$ is local, so it induces the *residue field map* $\kappa(f(x)) \to \kappa(x)$.
 
 A morphism $f$ gives a map $\kappa(f(x)) \to \kappa(x)$, because the stalk map is local and so induces a map of the quotients by the maximal ideals.
 
@@ -73,13 +86,17 @@ A morphism $f$ gives a map $\kappa(f(x)) \to \kappa(x)$, because the stalk map i
 
 *Proof.* Identify $U_i$ with the open set $f_i(U_i)$. The continuous maps $g_i$ agree on the overlaps, so they glue to a continuous map $g$. For an open $W \subseteq Y$ the maps $g_i^\# : \mathcal{O}_Y(W) \to \mathcal{O}_X(U_i \cap g^{-1}W)$ give sections that agree on $U_i \cap U_j \cap g^{-1}W$. By the sheaf condition they glue to a unique section of $\mathcal{O}_X(g^{-1}W)$. This defines $g^\#$. Its stalk maps are those of the $g_i$, so they are local. Uniqueness follows from the uniqueness of gluing of maps and of sections. $\square$
 
-Each scheme has an affine open cover, by the definition. Each open cover has an affine refinement: cover each $U_i$ by affine open sets. When $X$ is quasi-compact, each open cover has a finite subcover.
+Each scheme has an affine open cover, by the definition: for each point $x$ choose an open neighbourhood $U_x \cong \operatorname{Spec} R_x$. Each open cover has an affine refinement: cover each $U_i$ by affine open sets. When $X$ is quasi-compact, each open cover has a finite subcover.
 
 **Definition (Gluing data).** *Gluing data* consist of schemes $U_i$ for $i \in I$, open subschemes $U_{ij} \subseteq U_i$ with $U_{ii} = U_i$, and isomorphisms $\varphi_{ij} : U_{ij} \to U_{ji}$ with $\varphi_{ii} = \mathrm{id}$. They must satisfy the *cocycle condition*: $\varphi_{ij}(U_{ij} \cap U_{ik}) = U_{ji} \cap U_{jk}$, and $\varphi_{jk} \circ \varphi_{ij} = \varphi_{ik}$ on $U_{ij} \cap U_{ik}$.
 
 **Theorem (Gluing of schemes).** For gluing data there is a scheme $X$ with open immersions $\iota_i : U_i \to X$ such that the images cover $X$, $\iota_i(U_{ij}) = \iota_i(U_i) \cap \iota_j(U_j)$, and $\iota_j \circ \varphi_{ij} = \iota_i$ on $U_{ij}$. Two points $x \in U_i$ and $y \in U_j$ have the same image if and only if $x \in U_{ij}$ and $\varphi_{ij}(x) = y$.
 
 *Proof.* On the disjoint union $\coprod_i U_i$, put $x \sim y$ for $x \in U_i$, $y \in U_j$ when $x \in U_{ij}$ and $\varphi_{ij}(x) = y$. The conditions $\varphi_{ii} = \mathrm{id}$, $\varphi_{ji} = \varphi_{ij}^{-1}$ (the cocycle condition with $k = i$) and the cocycle condition give reflexivity, symmetry and transitivity. Let $X$ be the quotient space and $\iota_i$ the induced maps. Each $\iota_i$ is injective, because $\varphi_{ii} = \mathrm{id}$. For $V \subseteq U_i$ open, the preimage of $\iota_i(V)$ in $U_j$ is $\varphi_{ij}(V \cap U_{ij})$, which is open. So $\iota_i(V)$ is open, and $\iota_i$ is a homeomorphism onto an open set. For $W \subseteq X$ open, let $\mathcal{O}_X(W)$ be the set of families $(s_i)$ with $s_i \in \mathcal{O}_{U_i}(\iota_i^{-1}W)$ and $\varphi_{ij}^\#(s_j) = s_i$ on $U_{ij} \cap \iota_i^{-1}W$. This is a sheaf of rings, because each $\mathcal{O}_{U_i}$ is one. On $W \subseteq \iota_i(U_i)$ the family is determined by $s_i$: the other members are $s_j = (\varphi_{ij}^{-1})^\#(s_i)$, and they are compatible by the cocycle condition. So $\mathcal{O}_X|_{\iota_i(U_i)} \cong \mathcal{O}_{U_i}$. Thus $X$ is locally isomorphic to the schemes $U_i$ and is a scheme, and each $\iota_i$ is an open immersion. The other claims are the definition of $\sim$. $\square$
+
+**Corollary.** In the theorem, a set $W \subseteq X$ is open if and only if each $\iota_i^{-1}(W)$ is open, and the space of $X$ is the gluing of the spaces $U_i$. The open subscheme $U_{ij}$, with the inclusion into $U_i$ and the map $\varphi_{ij}$ into $U_j$, is a fiber product $U_i \times_X U_j$.
+
+*Proof.* The space of $X$ is the quotient of $\coprod_i U_i$ by $\sim$, which gives the first two claims. Since $\iota_j$ is an open immersion, $U_i \times_X U_j$ is the open subscheme $\iota_i^{-1}(\iota_j(U_j))$ of $U_i$, with the map $\iota_j^{-1} \circ \iota_i$ into $U_j$. By the theorem this open subscheme is $U_{ij}$, and the map is $\varphi_{ij}$. $\square$
 
 **Theorem (Points with values in a field).** Let $X$ be a scheme and $K$ a field. Morphisms $\operatorname{Spec} K \to X$ correspond to pairs of a point $x \in X$ and a field map $\kappa(x) \to K$.
 
@@ -126,7 +143,7 @@ A `MorphismProperty Scheme`, defined through the open immersions of locally ring
 ::: mathlib
 `AlgebraicGeometry.Scheme.OpenCover` · `Mathlib.AlgebraicGeometry.Cover.Open`
 
-`X.OpenCover` is `Scheme.Cover (precoverage IsOpenImmersion) X`. A cover `𝒰` has the index type `𝒰.I₀`, the schemes `𝒰.X i` and the maps `𝒰.f i`. `Scheme.Cover` allows any morphism property. The standard cover is `X.affineCover`, and `OpenCover.affineRefinement` and `OpenCover.finiteSubcover` are the two remarks after the gluing of morphisms. The gluing of morphisms is `Scheme.Cover.glueMorphisms`. The related files give `Scheme.directedAffineCover`, the cover by one coproduct `Scheme.Cover.sigma`, the covers of schemes over a base `Scheme.Cover.Over` and the class `QuasiCompactCover`.
+`X.OpenCover` is `Scheme.Cover (precoverage IsOpenImmersion) X`. A cover `𝒰` has the index type `𝒰.I₀`, the schemes `𝒰.X i` and the maps `𝒰.f i`. `Scheme.Cover` allows any morphism property. The standard cover is `X.affineCover`, indexed by the points of `X`. `X.AffineOpenCover` is a cover by `Spec (𝒰.X i)` for rings `𝒰.X i`; `AffineOpenCover.openCover` forgets the rings, and `X.affineOpenCover` is the standard one. `OpenCover.affineRefinement` and `OpenCover.finiteSubcover` are the two remarks after the gluing of morphisms. The gluing of morphisms is `Scheme.Cover.glueMorphisms`. The related files give `Scheme.directedAffineCover`, the cover by one coproduct `Scheme.Cover.sigma`, the covers of schemes over a base `Scheme.Cover.Over` and the class `QuasiCompactCover`.
 
 <?decl AlgebraicGeometry.Scheme.OpenCover?>
 :::
@@ -134,7 +151,7 @@ A `MorphismProperty Scheme`, defined through the open immersions of locally ring
 ::: mathlib
 `AlgebraicGeometry.Scheme.GlueData` · `Mathlib.AlgebraicGeometry.Gluing`
 
-The structure extends `CategoryTheory.GlueData Scheme` with the field `f_open` that the maps `V i j ⟶ U i` are open immersions. The glued scheme `D.glued` is a multicoequalizer, with the open immersions `D.ι i`, and `Scheme.GlueData.ι_eq_iff` is the last claim of the theorem. `Scheme.GlueData.oneHypercover` sees the cover as a 1-hypercover in the Zariski topology. `Scheme.Cover.RelativeGluingData` glues schemes over the pieces of a locally directed cover.
+The structure extends `CategoryTheory.GlueData Scheme` with the field `f_open` that the maps `V i j ⟶ U i` are open immersions. The glued scheme `D.glued` is a multicoequalizer, with the open immersions `D.ι i`, and `Scheme.GlueData.ι_eq_iff` is the last claim of the theorem. The instance `ι_isOpenImmersion` and `ι_jointly_surjective` give the first claims. The corollary is `isOpen_iff`, `isoCarrier` and `vPullbackConeIsLimit`, for the cone `vPullbackCone i j`. `Scheme.GlueData.oneHypercover` sees the cover as a 1-hypercover in the Zariski topology. `Scheme.Cover.RelativeGluingData` glues schemes over the pieces of a locally directed cover.
 
 <?decl AlgebraicGeometry.Scheme.GlueData?>
 :::
