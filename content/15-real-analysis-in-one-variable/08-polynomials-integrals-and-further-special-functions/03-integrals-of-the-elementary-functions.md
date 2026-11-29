@@ -13,6 +13,9 @@ modules:
 explains:
   E2: [intervalIntegral.integrableOn_Ioo_rpow_iff, intervalIntegrable_inv_iff, not_integrableOn_Ioi_inv, MeasureTheory.lintegral_rpow_eq_lintegral_meas_le_mul, Frullani.integral_comp_mul_inv_smul, Frullani.integral_Ioi_eq, det_fderivPolarCoordSymm]
   E1: auto
+lower:
+  intervalIntegrable_inv_iff: "the case c = 0 of intervalIntegrable_sub_inv_iff, which Section 9 proves from the test with a growing primitive"
+  MeasureTheory.lintegral_rpow_eq_lintegral_meas_le_mul: "the layer-cake formula for powers, proved here by Tonelli; Section 9 gives the form with strict level sets"
 families: []
 requires: [V13, V15.C02, V15.C03, V15.C05, V15.C06, V18]
 reads_with: []

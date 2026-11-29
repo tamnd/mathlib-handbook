@@ -15,6 +15,9 @@ modules:
 explains:
   E2: [Real.negMulLog_mul, Real.binEntropy_one_sub, Real.deriv_binEntropy, Real.binEntropy_le_log_two, Real.posLog_mul, Real.abs_log_eq_posLog_add_posLog_inv, Real.sum_log_eq_log_factorial, Real.summable_log_one_add_of_summable, Real.hasProd_of_hasSum_log, ENNReal.log_mul_add]
   E1: auto
+lower:
+  ENNReal.log_mul_add: "the product rule for ENNReal.log, a case split at 0 and at infinity from Real.log_mul, which Section 6 of this chapter places in the theory"
+  Real.deriv_binEntropy: "the form of Real.hasDerivAt_binEntropy with deriv and no hypothesis, true at 0 and 1 only by junk values; Section 7 of this chapter treats Real.binEntropy in full"
 families: []
 requires: [V02, V13, V15.C01, V15.C03]
 reads_with: []
@@ -39,7 +42,7 @@ The modules have a common pattern. Each module defines one function, gives its v
 
 The module `Mathlib.Analysis.SpecialFunctions.Log.NegMulLog` defines `Real.negMulLog`, the function $x \mapsto -x \log x$. The definition unfolds with `Real.negMulLog_def` or `Real.negMulLog_eq_neg`. The module also has the lemmas for $x \log x$ without the sign, because both forms occur. By the junk value $\log 0 = 0$, the function is $0$ at $0$ (`Real.negMulLog_zero`), and this value is the limit from the right. So `Real.continuous_negMulLog` and `Real.continuous_mul_log` hold on all of $\mathbb{R}$, and `Real.Continuous.mul_log` composes the continuity with a continuous $f$.
 
-The derivative is $\log x + 1$ for $x \log x$ and $-\log x - 1$ for $-x \log x$, at each $x \ne 0$: these are `Real.hasDerivAt_mul_log`, `Real.deriv_mul_log`, `Real.hasDerivAt_negMulLog` and `Real.deriv_negMulLog`. At $0$ the function is not differentiable: `Real.not_DifferentiableAt_log_mul_zero` and `Real.differentiableAt_negMulLog_iff` state this, and `Real.tendsto_deriv_mul_log_atTop` shows that the derivative is unbounded. The second derivative is $1/x$ (`Real.deriv2_mul_log`), so $x \log x$ is convex on $[0, \infty)$: `Real.convexOn_mul_log` and `Real.strictConvexOn_mul_log`. The function `Real.negMulLog` is concave there: `Real.concaveOn_negMulLog` and `Real.strictConcaveOn_negMulLog`. This concavity is the source of the inequalities of entropy.
+The derivative is $\log x + 1$ for $x \log x$ and $-\log x - 1$ for $-x \log x$, at each $x \ne 0$: these are `Real.hasDerivAt_mul_log`, `Real.deriv_mul_log`, `Real.hasDerivAt_negMulLog` and `Real.deriv_negMulLog`. At $0$ the function is not differentiable: `Real.not_DifferentiableAt_log_mul_zero` and `Real.differentiableAt_negMulLog_iff` state this, and `Real.tendsto_deriv_mul_log_atTop` shows that the derivative is unbounded. The second derivative is $1/x$ (`Real.deriv2_mul_log`), so $x \log x$ is convex on $[0, \infty)$: `Real.convexOn_mul_log` and `Real.strictConvexOn_mul_log`. The function `Real.negMulLog` is concave there: `Real.concaveOn_negMulLog` and `Real.strictConcaveOn_negMulLog`. This concavity is the source of the inequalities of entropy. Section 2 of this chapter defines $-x \log x$ in full and proves its derivative and its strict concavity.
 
 The sign lemmas follow the sign of $\log x$: `Real.mul_log_nonpos` for $0 \le x \le 1$, `Real.mul_log_nonneg` for $x \ge 1$, and `Real.negMulLog_nonneg`. The basic inequality $\log y \le y - 1$ with $y = 1/x$ gives $x - 1 \le x \log x$ for $x \ge 0$ (`Real.self_sub_one_le_mul_log`), and so $-x \log x \le 1 - x$ (`Real.negMulLog_le_one_sub_self`).
 
@@ -81,7 +84,7 @@ These are `Real.abs_log_eq_posLog_add_posLog_inv` and `Real.posLog_mul`. The sub
 
 The module `Mathlib.Analysis.SpecialFunctions.Log.InvLog` treats the functions $1/\log x$ and $\log \log x$, which appear in the prime number theorem and in Mertens's theorems. The derivatives are
 $$\frac{d}{dx} \frac{1}{\log x} = -\frac{1}{x (\log x)^2}, \qquad \frac{d}{dx} \log \log x = \frac{1}{x \log x},$$
-at each $x \notin \{-1, 0, 1\}$: `Real.hasDerivAt_inv_log` and `Real.hasDerivAt_log_log`. The points $-1, 0, 1$ are the zeros of $\log$, and the module proves the failure of continuity there, for example `Real.not_continuousAt_inv_log_one` and `Real.not_continuousAt_log_log_one`. The asymptotic lemmas `Real.inv_log_isLittleO_one` and `Real.one_isLittleO_log_log` say that $1/\log x \to 0$ and $\log \log x \to \infty$ in the language of Chapter 7.
+at each $x \notin \{-1, 0, 1\}$: `Real.hasDerivAt_inv_log` and `Real.hasDerivAt_log_log`. Section 2 of this chapter proves the two derivatives. The points $-1, 0, 1$ are the zeros of $\log$, and the module proves the failure of continuity there, for example `Real.not_continuousAt_inv_log_one` and `Real.not_continuousAt_log_log_one`. The asymptotic lemmas `Real.inv_log_isLittleO_one` and `Real.one_isLittleO_log_log` say that $1/\log x \to 0$ and $\log \log x \to \infty$ in the language of Chapter 7.
 
 #### The logarithm as a limit of powers
 
@@ -123,7 +126,7 @@ The modules `Mathlib.Analysis.SpecialFunctions.Log.ENNRealLog`, `Mathlib.Analysi
 
 *Proof sketch.* For finite positive $x$ and $y$ this is `Real.log_mul`. If $x = 0$, then $xy = 0$ by the convention $0 \cdot \infty = 0$, so the left side is $-\infty$, and the right side is $-\infty$ by the convention $-\infty + a = -\infty$ in `EReal`. The remaining case has $x = \infty$ and $y$ positive, and both sides are $\infty$. $\square$
 
-This is `ENNReal.log_mul_add`. It has no hypothesis, unlike `Real.log_mul`. The same holds for `ENNReal.log_pow`, `ENNReal.log_rpow` and `ENNReal.log_inv`. The function is a strictly monotone bijection (`ENNReal.log_strictMono`, `ENNReal.log_bijective`), and the order lemmas come as iff statements such as `ENNReal.log_le_log_iff` and `ENNReal.zero_le_log_iff`. On the other side, `EReal.exp_add`, `EReal.exp_neg` and `EReal.exp_strictMono` hold. The third module packs both maps into an order isomorphism `ENNReal.logOrderIso` and a homeomorphism `ENNReal.logHomeomorph`, with inverses `EReal.expOrderIso` and `EReal.expHomeomorph`. It proves `ENNReal.exp_log`, `EReal.log_exp`, continuity and measurability (`ENNReal.continuous_log`, `ENNReal.measurable_log`, `Measurable.ennreal_log`), and the formula `ENNReal.rpow_eq_exp_mul_log` for powers.
+This is `ENNReal.log_mul_add`. It has no hypothesis, unlike `Real.log_mul`. The same holds for `ENNReal.log_pow`, `ENNReal.log_rpow` and `ENNReal.log_inv`. The function is a strictly monotone bijection (`ENNReal.log_strictMono`, `ENNReal.log_bijective`), and the order lemmas come as iff statements such as `ENNReal.log_le_log_iff` and `ENNReal.zero_le_log_iff`. On the other side, `EReal.exp_add`, `EReal.exp_neg` and `EReal.exp_strictMono` hold. The third module packs both maps into an order isomorphism `ENNReal.logOrderIso` and a homeomorphism `ENNReal.logHomeomorph`, with inverses `EReal.expOrderIso` and `EReal.expHomeomorph`. It proves `ENNReal.exp_log`, `EReal.log_exp`, continuity and measurability (`ENNReal.continuous_log`, `ENNReal.measurable_log`, `Measurable.ennreal_log`), and the formula `ENNReal.rpow_eq_exp_mul_log` for powers. Section 6 of this chapter proves these results in full.
 
 #### Common errors
 

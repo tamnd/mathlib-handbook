@@ -11,6 +11,8 @@ modules:
 explains:
   E2: [Real.hasSum_cos, Real.sinc_le_one, Real.cos_le_sinc, Complex.cot_eq_exp_ratio, Real.tendsto_euler_sin_prod, cotTerm_identity, logDeriv_sin_div_eq_cot, cot_series_rep]
   E1: auto
+lower:
+  Real.hasSum_cos: "the real form of Complex.hasSum_cos, which Section 1 of this chapter proves in full"
 families: []
 requires: [V02, V13, V15.C01, V15.C03, V15.C05]
 reads_with: []

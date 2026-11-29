@@ -9,6 +9,8 @@ modules:
 explains:
   E2: [Real.cosh_le_cosh, Real.sinh_sub_id_strictMono, Real.sinh_arsinh, Real.hasDerivAt_arsinh, Real.cosh_arcosh, Real.artanh_eq_half_log, Real.log_two_eq_six_mul_artanh_add]
   E1: auto
+lower:
+  Real.cosh_arcosh: "one of the two inverse identities of Real.arcosh, with Real.arcosh_cosh; Section 8 of this chapter gives the full treatment of Real.arcosh"
 families: []
 requires: [V02, V13, V15.C03, V15.C05]
 reads_with: []

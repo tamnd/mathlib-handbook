@@ -13,8 +13,19 @@ modules:
   - Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 explains:
   E3: [Asymptotics.IsBigO, Asymptotics.IsLittleO, Asymptotics.IsTheta, Asymptotics.IsEquivalent]
-  E2: [Asymptotics.IsBigOWith, Asymptotics.isBigO_iff, Asymptotics.isLittleO_iff, Asymptotics.IsLittleO.isBigO, Asymptotics.IsBigO.trans, Asymptotics.IsLittleO.trans_isBigO, Asymptotics.IsBigO.trans_isLittleO, Asymptotics.IsLittleO.trans, Asymptotics.IsBigO.add, Asymptotics.IsLittleO.add, Asymptotics.IsBigO.mul, Asymptotics.IsLittleO.mul_isBigO, Asymptotics.isLittleO_iff_tendsto, Asymptotics.IsEquivalent.mul, Asymptotics.IsEquivalent.div, Asymptotics.isEquivalent_iff_tendsto_one, Asymptotics.IsEquivalent.isTheta, isLittleO_log_rpow_atTop, isLittleO_pow_exp_pos_mul_atTop]
+  E2: [Asymptotics.IsBigOWith, Asymptotics.isBigO_iff, Asymptotics.isLittleO_iff, Asymptotics.IsLittleO.isBigO, Asymptotics.IsBigO.trans, Asymptotics.IsLittleO.trans_isBigO, Asymptotics.IsBigO.trans_isLittleO, Asymptotics.IsLittleO.trans, Asymptotics.IsBigO.add, Asymptotics.IsLittleO.add, Asymptotics.IsBigO.mul, Asymptotics.IsLittleO.mul_isBigO, Asymptotics.isLittleO_iff_tendsto, Asymptotics.IsEquivalent.mul, Asymptotics.IsEquivalent.div, Asymptotics.isEquivalent_iff_tendsto_one, Asymptotics.IsEquivalent.isTheta, isLittleO_log_rpow_atTop, isLittleO_pow_exp_pos_mul_atTop, Asymptotics.IsEquivalent.tendsto_atTop_iff, Asymptotics.IsEquivalent.tendsto_nhds_iff, Asymptotics.isEquivalent_const_iff_tendsto, Asymptotics.isEquivalent_iff_exists_eq_mul, Asymptotics.isEquivalent_zero_iff_eventually_zero, Asymptotics.isLittleOTVS_iff_isLittleO, Asymptotics.isLittleOTVS_iff_tendsto_inv_smul]
   E1: auto
+lower:
+  Asymptotics.IsEquivalent.mul: "the product rule for equivalence, part 2 of the rules for Asymptotics.IsEquivalent, proved from the product rule for little o"
+  Asymptotics.IsEquivalent.div: "the quotient rule for equivalence, part 2 of the rules for Asymptotics.IsEquivalent, reduced to the product rule"
+  Asymptotics.isEquivalent_iff_tendsto_one: "the quotient form of Asymptotics.IsEquivalent, part 3 of the theorem on quotients, a direct step from Asymptotics.isLittleO_iff_tendsto"
+  Asymptotics.IsEquivalent.tendsto_atTop_iff: "the transfer of a limit at infinity along Asymptotics.IsEquivalent, a step from Asymptotics.isEquivalent_iff_exists_eq_mul"
+  Asymptotics.IsEquivalent.tendsto_nhds_iff: "the two-sided form of Asymptotics.IsEquivalent.tendsto_nhds, by symmetry of the relation"
+  Asymptotics.isEquivalent_const_iff_tendsto: "the case of a nonzero constant in the definition of Asymptotics.IsEquivalent, which is the definition of a limit"
+  Asymptotics.isEquivalent_iff_exists_eq_mul: "the multiplicative form of the definition of Asymptotics.IsEquivalent, a variant of Asymptotics.isEquivalent_iff_tendsto_one with no hypothesis on zeros"
+  Asymptotics.isEquivalent_zero_iff_eventually_zero: "the degenerate case of Asymptotics.IsEquivalent with the zero function on the right"
+  Asymptotics.isLittleOTVS_iff_isLittleO: "the form for little o of Asymptotics.isBigOTVS_iff_isBigO of Section 4: the gauge relation agrees with Asymptotics.IsLittleO in normed spaces"
+  Asymptotics.isLittleOTVS_iff_tendsto_inv_smul: "the form for topological vector spaces of Asymptotics.isLittleO_iff_tendsto, part 1 of the theorem on quotients"
 families: []
 requires: [V02, V13, V15.C01, V15.C02, V15.C03, V15.C04, V15.C05]
 reads_with: ["MIL"]
@@ -153,6 +164,34 @@ The rules are `IsEquivalent.refl`, `.symm`, `.trans`, `.mul`, `.div`, `.pow`, `.
 <?decl Asymptotics.IsEquivalent.mul?>
 :::
 
+The next proposition collects the links between $\sim$ and limits. Parts 1 and 2 treat a constant on the right side, and parts 4 and 5 give the form of the definition that the proofs with limits use most.
+
+**Proposition (Equivalence and limits).** Along any filter $l$:
+
+1. $u \sim 0$ if and only if $u(x) = 0$ eventually;
+2. for a constant $c \ne 0$, $u \sim c$ if and only if $u \to c$;
+3. if $u \sim v$, then $u \to c$ if and only if $v \to c$;
+4. for functions with values in $\mathbb{R}$ or $\mathbb{C}$, $u \sim v$ if and only if there is a function $\varphi$ with $\varphi \to 1$ and $u = \varphi v$ eventually;
+5. for real functions, if $u \sim v$, then $u \to +\infty$ if and only if $v \to +\infty$.
+
+*Proof.* 1. The condition $u - 0 = o(0)$ asks for $|u(x)| \le \varepsilon \cdot 0$ eventually, that is $u(x) = 0$ eventually.
+
+2. The condition $u - c = o(c)$ asks for $|u(x) - c| \le \varepsilon |c|$ eventually, for every $\varepsilon > 0$. Since $|c| > 0$, this is the definition of $u \to c$.
+
+3. Part 3 of the rules gives one direction. The symmetry of $\sim$ gives the other direction.
+
+4. Suppose $u \sim v$. Eventually $|u - v| \le \frac12 |v|$, so $v(x) = 0$ forces $u(x) = 0$. Put $\varphi = u/v$ where $v \ne 0$ and $\varphi = 1$ where $v = 0$. Then $u = \varphi v$ eventually. For $\varepsilon > 0$, eventually $|u - v| \le \varepsilon |v|$, so $|\varphi - 1| \le \varepsilon$ at the points with $v \ne 0$, and $\varphi - 1 = 0$ at the other points. So $\varphi \to 1$. Conversely, $u - v = (\varphi - 1) v$ eventually, and $\varphi - 1 \to 0$ gives $(\varphi - 1) v = o(v)$.
+
+5. Let $v \to +\infty$, and write $u = \varphi v$ eventually as in part 4. Eventually $\varphi \ge \frac12$ and $v > 0$, so $u \ge \frac12 v$, and $u \to +\infty$. The symmetry of $\sim$ gives the converse. $\square$
+
+::: mathlib
+`Asymptotics.isEquivalent_iff_exists_eq_mul` · `Mathlib.Analysis.Asymptotics.AsymptoticEquivalent`
+
+Part 4, for a normed field: `IsEquivalent l u v ↔ ∃ φ, ∃ (_ : Tendsto φ l (𝓝 1)), u =ᶠ[l] φ * v`. The other parts are listed in the part The library around it. Part 5 holds in any linearly ordered field with the order topology, and its twin for $-\infty$ is `Asymptotics.IsEquivalent.tendsto_atBot_iff`.
+
+<?decl Asymptotics.isEquivalent_iff_exists_eq_mul?>
+:::
+
 **Theorem (The scale of growth).**
 
 1. For $k \in \mathbb{N}$ and $r > 1$, $n^k = o(r^n)$ as $n \to \infty$.
@@ -177,6 +216,23 @@ Part 3: `0 < r → Real.log =o[atTop] fun x ↦ x ^ r`, with the real power of C
 <?decl isLittleO_log_rpow_atTop?>
 :::
 
+Section 4 of this chapter defines $o$ for topological vector spaces with no norm, with gauges in place of norms. The derivative of Chapter 3 is stated with this relation in Mathlib, so the next proposition connects it with the definitions above.
+
+**Proposition (Little o without a norm).** Let $\mathbb{K}$ be $\mathbb{R}$ or $\mathbb{C}$.
+
+1. For functions with values in normed spaces over $\mathbb{K}$, $f = o(g)$ in the sense of gauges if and only if $f = o(g)$ in the sense of norms.
+2. Let $f$ take values in $\mathbb{K}$ and $g$ in a topological vector space $E$, and let $f(x) = 0$ imply $g(x) = 0$ eventually. Then $g = o(f)$ in the sense of gauges if and only if $f(x)^{-1} g(x) \to 0$.
+
+*Proof idea.* 1. The proof of the theorem for $O$ in Section 4 applies with $\varepsilon |g|$ in place of $C|g|$: the gauge of a ball is comparable with the norm. 2. The gauge is homogeneous: $\operatorname{egauge}_U(c\,y) = |c| \operatorname{egauge}_U(y)$. So $g = o(f)$ says that for each neighbourhood $U$ of $0$, $\operatorname{egauge}_U(f^{-1} g) \to 0$, and this is $f^{-1} g \to 0$. At the points with $f(x) = 0$ both sides vanish, by the hypothesis. For a normed space $E$ this is part 1 of the theorem on quotients. $\square$
+
+::: mathlib
+`Asymptotics.isLittleOTVS_iff_tendsto_inv_smul` · `Mathlib.Analysis.Asymptotics.TVS`
+
+Part 2, with `ContinuousSMul 𝕜 E` and the notation `g =o[𝕜; l] f`. Part 1 is `Asymptotics.isLittleOTVS_iff_isLittleO`, for seminormed spaces.
+
+<?decl Asymptotics.isLittleOTVS_iff_tendsto_inv_smul?>
+:::
+
 ### Examples
 
 **Example (A polynomial).** Let $u(n) = 3n^2 + 5n$. Then $u(n)/(3n^2) = 1 + \frac{5}{3n} \to 1$, so $u \sim 3n^2$ and $u = \Theta(n^2)$ as $n \to \infty$. Also $u = O(n^3)$, and even $u = o(n^3)$, but $u$ is not $o(n^2)$. In general a polynomial is equivalent at infinity to its term of highest degree: the other terms are $o$ of it, by `Asymptotics.isLittleO_pow_pow_atTop_of_lt`, and part 4 of the rules adds them.
@@ -194,6 +250,16 @@ Common errors of a learner:
 - A comparison holds only eventually. $\frac{1}{x} = O(1)$ is true along `atTop` and false along `𝓝[>] 0`.
 - $u \sim v$ does not give $u - v \to 0$: $n^2 + n \sim n^2$, but the difference tends to infinity.
 - Equivalence is not compatible with sums with cancellation or with $\exp$: $n + 1 \sim n$, but $e^{n+1}/e^n = e \not\to 1$. Use $o$ for the error term and add the errors instead.
+
+The statements of the propositions on equivalence and limits and on little o without a norm:
+
+- `Asymptotics.isEquivalent_zero_iff_eventually_zero`: `u ~[l] 0` holds if and only if `u =ᶠ[l] 0`.
+- `Asymptotics.isEquivalent_const_iff_tendsto`: for `c ≠ 0`, `u ~[l] const α c` holds if and only if `u` tends to `c`.
+- `Asymptotics.IsEquivalent.tendsto_nhds_iff`: equivalent functions have the same limits in a normed group.
+- `Asymptotics.isEquivalent_iff_exists_eq_mul`: `u ~[l] v` holds if and only if `u = φ * v` eventually with `φ` tending to `1`.
+- `Asymptotics.IsEquivalent.tendsto_atTop_iff`: equivalent functions in an ordered field tend to `atTop` together.
+- `Asymptotics.isLittleOTVS_iff_isLittleO`: in seminormed spaces, `f =o[𝕜; l] g` holds if and only if `f =o[l] g`.
+- `Asymptotics.isLittleOTVS_iff_tendsto_inv_smul`: `g =o[𝕜; l] f` holds if and only if `(f x)⁻¹ • g x` tends to `0`, when `g` vanishes where `f` does.
 
 ### Exercises
 

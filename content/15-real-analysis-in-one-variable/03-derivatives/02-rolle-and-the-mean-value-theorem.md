@@ -11,6 +11,8 @@ explains:
   E3: [IsLocalMax.hasDerivAt_eq_zero, exists_hasDerivAt_eq_zero, exists_hasDerivAt_eq_slope, exists_ratio_hasDerivAt_eq_ratio_slope, IsLocalExtr.deriv_eq_zero, IsLocalExtr.fderiv_eq_zero, IsLocalMin.fderiv_eq_zero, exists_deriv_eq_zero, exists_deriv_eq_slope, exists_ratio_deriv_eq_ratio_slope]
   E2: [monotoneOn_of_deriv_nonneg, strictMonoOn_of_deriv_pos, is_const_of_deriv_eq_zero, Convex.norm_image_sub_le_of_norm_deriv_le]
   E1: auto
+lower:
+  monotoneOn_of_deriv_nonneg: "part 1 of Theorem (Monotonicity from the derivative)"
 families: []
 requires: [V02, V13, V15.C01, V15.C02]
 reads_with: ["MIL"]
@@ -191,7 +193,7 @@ The interval is needed: on $\mathbb{R} \setminus \{0\}$ the function $-1$ for $x
 ::: mathlib
 `monotoneOn_of_deriv_nonneg` · `Mathlib.Analysis.Calculus.Deriv.MeanValue`
 
-Part 1 on a convex set `D`, with `ContinuousOn f D`, `DifferentiableOn ℝ f (interior D)` and `0 ≤ deriv f x` on `interior D`. The differentiability is needed, because the junk value `0` satisfies `0 ≤ deriv f x`. The decreasing form is `antitoneOn_of_deriv_nonpos`.
+Part 1 on a convex set `D`, with `ContinuousOn f D`, `DifferentiableOn ℝ f (interior D)` and `0 ≤ deriv f x` on `interior D`. Differentiability is needed: the junk value `0` satisfies `0 ≤ deriv f x`.
 
 <?decl monotoneOn_of_deriv_nonneg?>
 :::

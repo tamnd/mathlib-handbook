@@ -26,7 +26,7 @@ reviewed_by: []
 
 ### Overview
 
-Chapter 6 defines the real power $x^y$ for $x \ge 0$ and $y \in \mathbb{R}$. The continuous functional calculus of Volume 16 applies this function to a nonnegative element $a$ of a C*-algebra. The result is a real power $a^y$ and a square root $\sqrt{a} = a^{1/2}$. These powers are basic tools of operator theory. The square root gives the absolute value of Section 5, the polar decomposition and the characterization of nonnegative elements as the elements $b^* b$.
+Chapter 5 defines the real power $x^y$ for $x \ge 0$ and $y \in \mathbb{R}$. The continuous functional calculus of Volume 16 applies this function to a nonnegative element $a$ of a C*-algebra. The result is a real power $a^y$ and a square root $\sqrt{a} = a^{1/2}$. These powers are basic tools of operator theory. The square root gives the absolute value of Section 5, the polar decomposition and the characterization of nonnegative elements as the elements $b^* b$.
 
 Most identities transfer from $\mathbb{R}$ in one line, because the functional calculus is a ring homomorphism that respects composition. The order results are different. The relation $a \le b$ does not compare single eigenvalues, so a monotone real function need not give a monotone map $a \mapsto f(a)$. The map $a \mapsto a^2$ is the standard counterexample. For $0 \le p \le 1$, the map $a \mapsto a^p$ is monotone and concave all the same. The proof writes $x^p$ as an integral of functions of the form $x/(t + x)$, and each such function is operator monotone. This integral representation is a piece of real analysis on $(0, \infty)$, and it is the main real content of this section.
 
@@ -116,7 +116,7 @@ The module `Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.
 
 *Proof.* For $p = 0$ both sides are $1$, and for $p = 1$ the claim is $a \le b$. For $0 < p < 1$, $a^p = \int_0^\infty f_p(t, a)\,d\mu(t)$ with a positive measure $\mu$. Each integrand is monotone in $a$, and integration against $\mu$ keeps the order. $\square$
 
-This is `CFC.rpow_le_rpow`, with `CFC.nnrpow_le_nnrpow`, `CFC.monotone_rpow`, `CFC.monotone_nnrpow`, `CFC.monotone_sqrt` and `CFC.sqrt_le_sqrt`. The concavity results are `CFC.concaveOn_rpow`, `CFC.concaveOn_nnrpow` and `CFC.concaveOn_sqrt` on `Set.Ici` $0$. For $p > 1$ the map is not monotone in general, and the theorem has no form for such $p$.
+This is `CFC.rpow_le_rpow`, with `CFC.nnrpow_le_nnrpow`, `CFC.monotone_rpow`, `CFC.monotone_nnrpow`, `CFC.monotone_sqrt` and `CFC.sqrt_le_sqrt`. The concavity results are `CFC.concaveOn_rpow`, `CFC.concaveOn_nnrpow` and `CFC.concaveOn_sqrt` on `Set.Ici` $0$. For $p > 1$ the map is not monotone in general, and the theorem has no form for such $p$. Section 8 of this chapter proves the theorem and the integral representation in full.
 
 #### Common errors
 

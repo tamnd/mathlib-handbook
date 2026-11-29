@@ -6,10 +6,15 @@ modules:
   - Mathlib.Analysis.SpecialFunctions.Log.Deriv
   - Mathlib.Analysis.SpecialFunctions.Log.Monotone
   - Mathlib.Analysis.SpecialFunctions.Log.Base
+  - Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+  - Mathlib.Analysis.SpecialFunctions.Log.InvLog
 explains:
-  E3: [Real.log, Real.exp_log, Real.log_exp, Real.log_mul, Real.hasDerivAt_log, Real.log_le_sub_one_of_pos]
-  E2: [Real.log_zero, Real.log_neg_eq_log, Real.exp_log_eq_abs, Real.log_div, Real.log_pow, Real.log_lt_log, Real.strictMonoOn_log, Real.continuousAt_log, Real.deriv_log, Real.tendsto_log_atTop, Real.isLittleO_log_id_atTop, Real.mul_log_strictAntiOn, Real.mul_log_strictMonoOn, Real.logb, Real.rpow_logb]
+  E3: [Real.log, Real.exp_log, Real.log_exp, Real.log_mul, Real.hasDerivAt_log, Real.log_le_sub_one_of_pos, Real.negMulLog]
+  E2: [Real.log_zero, Real.log_neg_eq_log, Real.exp_log_eq_abs, Real.log_div, Real.log_pow, Real.log_lt_log, Real.strictMonoOn_log, Real.continuousAt_log, Real.deriv_log, Real.tendsto_log_atTop, Real.isLittleO_log_id_atTop, Real.mul_log_strictAntiOn, Real.mul_log_strictMonoOn, Real.logb, Real.rpow_logb, Real.deriv_inv_log, Real.deriv_log_log]
   E1: auto
+lower:
+  Real.deriv_inv_log: "a routine derivative by the quotient rule, stated for all x through junk values"
+  Real.deriv_log_log: "a routine derivative by the chain rule, stated for all x through junk values"
 families: []
 requires: [V02, V13, V15.C01, V15.C02, V15.C03]
 reads_with: ["MIL"]
@@ -52,6 +57,18 @@ The inverse laws are `Real.log_exp : log (exp x) = x`, for every `x`, and `Real.
 :::
 
 **Definition (Logarithm to a base).** For $b > 0$, $b \neq 1$ and $x > 0$, $\log_b x = \log x / \log b$. In Mathlib this is `Real.logb b x`, with the base first. The inverse law is `Real.rpow_logb : 0 < b → b ≠ 1 → 0 < x → b ^ logb b x = x`, with the real powers of the next section.
+
+**Definition (The function $-x \log x$).** For $x \ge 0$ put $\eta(x) = -x \log x$ for $x > 0$ and $\eta(0) = 0$.
+
+The function $\eta$ is the building block of entropy: a probability distribution $(p_1, \dots, p_n)$ has the entropy $\sum_i \eta(p_i)$. The value at $0$ is the limit of $-x \log x$ as $x \to 0^+$, by the theorem on slow growth below, so $\eta$ is continuous on $[0, \infty)$. The first properties are the values $\eta(0) = \eta(1) = 0$, the sign $\eta(x) \ge 0$ for $0 \le x \le 1$, and $\eta(x) < 0$ for $x > 1$, since $\log x$ has the sign of $x - 1$. The proposition after the theorem on slow growth gives the derivative and the strict concavity.
+
+::: mathlib
+`Real.negMulLog` · `Mathlib.Analysis.SpecialFunctions.Log.NegMulLog`
+
+`Real.negMulLog : ℝ → ℝ` is `fun x ↦ -x * log x` on all of $\mathbb{R}$ (`Real.negMulLog_def`). The junk value $\log 0 = 0$ gives `Real.negMulLog_zero` with no special case, and for $x < 0$ the value is $-x \log |x|$. The values and the sign are `Real.negMulLog_one` and `Real.negMulLog_nonneg`, which needs `0 ≤ x` and `x ≤ 1`.
+
+<?decl Real.negMulLog?>
+:::
 
 ### Theorems and proofs
 
@@ -113,6 +130,19 @@ The statement is `0 < x → log x ≤ x - 1`. The strict form is `Real.log_lt_su
 
 In Mathlib the first limit is `Real.isLittleO_log_id_atTop : log =o[atTop] id`, in the language of Chapter 7.
 
+**Proposition (Derivative and concavity of $\eta$).** The function $\eta$ is continuous on $[0, \infty)$. For $x > 0$, $\eta'(x) = -\log x - 1$. The function $\eta$ is strictly concave on $[0, \infty)$, and its maximum is $\eta(1/e) = 1/e$.
+
+*Proof.* Continuity at $x > 0$ comes from the continuity of $\log$, and at $0$ from the limit $x \log x \to 0$ of the theorem on slow growth. The product rule and the derivative of $\log$ give $\eta'(x) = -\log x - x \cdot \frac1x = -\log x - 1$. For strict concavity, let $0 \le x < z < y$, so that $z = (1 - t)x + ty$ with $0 < t < 1$. An algebra step shows that $\eta(z) > (1 - t)\eta(x) + t\eta(y)$ is equivalent to the slope inequality
+$$\frac{\eta(z) - \eta(x)}{z - x} > \frac{\eta(y) - \eta(z)}{y - z}.$$
+By the mean value theorem of Chapter 3, the right side is $\eta'(\xi) = -\log \xi - 1$ for some $\xi \in (z, y)$. If $x > 0$, the left side is $\eta'(\zeta)$ for some $\zeta \in (x, z)$, and $\eta'(\zeta) > \eta'(\xi)$ because $\log$ is strictly increasing and $\zeta < \xi$. If $x = 0$, the left side is $\eta(z)/z = -\log z$, and $-\log z > -\log \xi - 1$ because $z < \xi$. For the maximum, $\eta'(x) > 0$ for $x < 1/e$ and $\eta'(x) < 0$ for $x > 1/e$, and $\eta(1/e) = -\frac1e \cdot (-1) = \frac1e$. $\square$
+
+**Lemma (Two derivatives with $\log$ in a denominator).** For $x > 0$ with $x \ne 1$,
+$$\frac{d}{dx}\frac{1}{\log x} = -\frac{1}{x (\log x)^2}, \qquad \frac{d}{dx}\log |\log x| = \frac{1}{x \log x}.$$
+
+*Proof.* For $x \ne 1$, $\log x \ne 0$. The quotient rule and $\log'(x) = 1/x$ give the first formula. The rule $\frac{d}{du}\log|u| = 1/u$ for $u \ne 0$ and the chain rule give the second formula. $\square$
+
+Mathlib states both formulas for all real $x$ as `Real.deriv_inv_log` and `Real.deriv_log_log`. The absolute value is not needed, since `Real.log` is even. At $x = 0$ and $x = \pm 1$ both sides are $0$: the functions are not differentiable there, and the right sides contain $0^{-1} = 0$ or the factor $\log 0 = 0$. The forms at a point with hypotheses are `Real.hasDerivAt_inv_log` and `Real.hasDerivAt_log_log`. The functions $1/\log x$ and $\log \log x$ appear in the prime number theorem and in Mertens's theorems, as Section 5 of this chapter says.
+
 ### Examples
 
 **Example (Harmonic numbers).** Let $H_n = 1 + \frac{1}{2} + \cdots + \frac{1}{n}$. Then $\log(n + 1) \le H_n \le 1 + \log n$ for $n \ge 1$. Apply the basic inequality to $x = (k + 1)/k$:
@@ -123,9 +153,13 @@ Sum the right inequality over $k = 1, \ldots, n$; the middle telescopes to $\log
 
 **Counterexample (A junk value breaks the functional equation).** In Mathlib, $\log(0 \cdot 2) = \log 0 = 0$, but $\log 0 + \log 2 = 0.693\ldots$. So `Real.log_mul` cannot hold without $x \neq 0$ and $y \neq 0$. For negative numbers it holds: $\log((-2)(-3)) = \log 6 = \log(-2) + \log(-3)$. In a textbook $\log(-2)$ has no meaning; in Mathlib it is $\log 2$.
 
+**Example (Entropy of a coin).** Let $0 \le p \le 1$ and $h(p) = \eta(p) + \eta(1 - p)$. The midpoint of $p$ and $1 - p$ is $\frac12$, so concavity gives $\frac12 \eta(p) + \frac12 \eta(1 - p) \le \eta(\frac12) = \frac12 \log 2$. So $h(p) \le \log 2$, with equality only for $p = \frac12$, by strict concavity. For $p = 0$ the value is $h(0) = \eta(0) + \eta(1) = 0$: a coin that always shows tails has no entropy.
+
+**Example (The product rule for $\eta$).** For $x, y > 0$, $\eta(xy) = -xy(\log x + \log y) = y \eta(x) + x \eta(y)$. For example $\eta(\frac14) = \frac12 \eta(\frac12) + \frac12 \eta(\frac12) = \eta(\frac12) = \frac12 \log 2$, and directly $\eta(\frac14) = \frac14 \log 4 = \frac12 \log 2$. In Mathlib this is `Real.negMulLog_mul`, with no hypothesis, since both sides are $0$ when $x = 0$ or $y = 0$.
+
 ### The library around it
 
-`Mathlib.Analysis.SpecialFunctions.Log.Basic` holds the definition, the identities, the order lemmas, continuity and limits. `Log.Deriv` holds the derivatives and the power series of the logarithm. `Log.Monotone` holds the monotonicity of $x \log x$ and of $\log x / x$. `Log.Base` holds `Real.logb`. A proof about $\log$ usually goes back to $\exp$: to prove $\log a = b$, prove $\exp b = a$ and rewrite with `Real.log_exp`.
+`Mathlib.Analysis.SpecialFunctions.Log.Basic` holds the definition, the identities, the order lemmas, continuity and limits. `Log.Deriv` holds the derivatives and the power series of the logarithm. `Log.Monotone` holds the monotonicity of $x \log x$ and of $\log x / x$. `Log.Base` holds `Real.logb`. `Log.NegMulLog` holds `Real.negMulLog` and its concavity (`Real.strictConcaveOn_negMulLog`), and `Log.InvLog` holds the derivatives of $1/\log x$ and $\log \log x$. A proof about $\log$ usually goes back to $\exp$: to prove $\log a = b$, prove $\exp b = a$ and rewrite with `Real.log_exp`.
 
 Common errors of a learner:
 
@@ -142,10 +176,12 @@ Common errors of a learner:
 4. (B) Show that $\log(1 + x)/x \to 1$ as $x \to 0$, and deduce $(1 + 1/n)^n \to e$. Hint: the derivative of $\log$ at $1$, then the continuity of $\exp$.
 5. (B) Show that $\log x / x$ is strictly decreasing on $[e, \infty)$. Deduce $3^\pi > \pi^3$. Hint: for the last claim use $e < 3 < \pi$.
 6. (C) Show that $a_n = H_n - \log n$ is decreasing and $b_n = H_n - \log(n + 1)$ is increasing, and that both converge to the same limit $\gamma$, with $1 - \log 2 < \gamma < \frac{3}{2} - \log 2$. Hint: the two bounds of the harmonic example; the bounds on $\gamma$ come from $b_1$ and $a_2$.
+7. (A) Prove $\eta(x) \le 1 - x$ for $x \ge 0$. Hint: the basic inequality for $1/x$.
+8. (B) Let $p_1, \dots, p_n \ge 0$ with $p_1 + \dots + p_n = 1$. Prove $\sum_i \eta(p_i) \le \log n$. Hint: the inequality of concavity for $n$ points, by induction from two points.
 
 ### Notes and history
 
-John Napier published the first tables of logarithms in 1614, and Jost Bürgi computed similar tables at about the same time, to turn multiplication into addition. Henry Briggs introduced the base $10$. Euler defined the logarithm as the inverse of the exponential in the *Introductio* (1748). In Mathlib, `Real.log` comes from the Lean 3 library, by Chris Hughes, Abhimanyu Pallavi Sudhir and Jean Lo.
+John Napier published the first tables of logarithms in 1614, and Jost Bürgi computed similar tables at about the same time, to turn multiplication into addition. Henry Briggs introduced the base $10$. Euler defined the logarithm as the inverse of the exponential in the *Introductio* (1748).
 
 ### Reference
 

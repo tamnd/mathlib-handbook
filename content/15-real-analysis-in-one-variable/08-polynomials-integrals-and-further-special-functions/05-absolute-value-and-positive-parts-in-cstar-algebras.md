@@ -11,6 +11,9 @@ modules:
 explains:
   E2: [CFC.posPart_sub_negPart, CFC.posPart_mul_negPart, CFC.posPart_add_negPart, CFC.abs_mul_abs, CFC.abs_of_nonneg, IsSelfAdjoint.norm_eq_max_norm_posPart_negPart, CFC.log_exp, CFC.exp_log, SpectrumRestricts.nnreal_iff]
   E1: auto
+lower:
+  CFC.log_exp: "one of the two inverse laws between CFC.log and NormedSpace.exp, by composition in the functional calculus"
+  CFC.exp_log: "one of the two inverse laws between CFC.log and NormedSpace.exp, by composition in the functional calculus"
 families: []
 requires: [V02, V13, V15.C05, V16]
 reads_with: []

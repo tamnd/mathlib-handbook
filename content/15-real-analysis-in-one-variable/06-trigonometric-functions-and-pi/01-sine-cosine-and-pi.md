@@ -7,8 +7,14 @@ modules:
   - Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 explains:
   E3: [Real.pi, Real.sin_eq_zero_iff, Real.hasDerivAt_sin, Complex.hasSum_cos, Complex.hasSum_sin]
-  E2: [Real.exists_cos_eq_zero, Real.cos_pi_div_two, Real.sin_pi, Real.sin_periodic, Real.sin_antiperiodic, Real.sin_pos_of_pos_of_lt_pi, Real.pi_pos, Real.hasDerivAt_cos, Real.tendsto_sin_div_nhdsNE_zero, Real.strictAntiOn_cos, Real.cos_eq_one_iff]
+  E2: [Real.exists_cos_eq_zero, Real.cos_pi_div_two, Real.sin_pi, Real.sin_periodic, Real.sin_antiperiodic, Real.sin_pos_of_pos_of_lt_pi, Real.pi_pos, Real.hasDerivAt_cos, Real.tendsto_sin_div_nhdsNE_zero, Real.strictAntiOn_cos, Real.cos_eq_one_iff, Real.hasSum_sin, Real.sin_eq_tsum, Real.cos_eq_tsum, Complex.sin_eq_tsum, Complex.cos_eq_tsum]
   E1: auto
+lower:
+  Real.hasSum_sin: "the real form of Complex.hasSum_sin, by the real part of a convergent series"
+  Real.sin_eq_tsum: "the tsum form of Real.hasSum_sin"
+  Real.cos_eq_tsum: "the tsum form of Real.hasSum_cos, the real form of Complex.hasSum_cos"
+  Complex.sin_eq_tsum: "the tsum form of Complex.hasSum_sin"
+  Complex.cos_eq_tsum: "the tsum form of Complex.hasSum_cos"
 families: []
 requires: [V02, V13, V15.C01, V15.C02, V15.C03, V15.C05]
 reads_with: ["MIL"]
@@ -165,6 +171,20 @@ The sine part, with the odd powers `z ^ (2 * n + 1)` and the factorials `(2 * n 
 *Proof.* For each $w \in \mathbb{C}$ the exponential series has the sum $e^w$: $\sum_{n \ge 0} w^n/n! = e^w$ unconditionally (Chapter 5, Section 1, with `NormedSpace.expSeries_div_hasSum_exp` and `Complex.exp_eq_exp_ℂ`). Apply this to $w = iz$ and $w = -iz$. Sums and constant multiples of convergent series converge to the sums and multiples of the limits, so
 $$\sum_{n \ge 0} \frac{(iz)^n + (-iz)^n}{2 \cdot n!} = \cos z, \qquad \sum_{n \ge 0} \frac{(iz)^n - (-iz)^n}{2i \cdot n!} = \sin z.$$
 Since $(-iz)^n = (-1)^n (iz)^n$, the term of the first series is $0$ for odd $n$, and for $n = 2k$ it is $\frac{(iz)^{2k}}{(2k)!} = \frac{(-1)^k z^{2k}}{(2k)!}$, because $i^{2k} = (-1)^k$. A series whose terms vanish outside the range of an injective map $g$ has the same sum as the series over the range: $\sum_n a_n = \sum_k a_{g(k)}$ (`Function.Injective.hasSum_iff`). With $g(k) = 2k$ this gives the series of $\cos z$. In the second series the term is $0$ for even $n$, and for $n = 2k + 1$ it is $\frac{2(iz)^{2k+1}}{2i \cdot (2k+1)!} = \frac{i^{2k} z^{2k+1}}{(2k+1)!} = \frac{(-1)^k z^{2k+1}}{(2k+1)!}$. With $g(k) = 2k + 1$ this gives the series of $\sin z$. $\square$
+
+**Corollary (The real series and the sum form).** For every real $r$,
+$$\sin r = \sum_{k \ge 0} \frac{(-1)^k r^{2k+1}}{(2k+1)!}, \qquad \cos r = \sum_{k \ge 0} \frac{(-1)^k r^{2k}}{(2k)!},$$
+and the series converge. For every $z \in \mathbb{C}$ the value of the sum of each complex series is $\cos z$ and $\sin z$.
+
+*Proof.* Apply the theorem at $z = r$. Each term is real, and $\sin r$ and $\cos r$ are the real parts of the complex values. The real part is a continuous linear map from $\mathbb{C}$ to $\mathbb{R}$, so it sends a convergent series to a convergent series with the real part of the sum. For the second claim, a convergent series has a unique sum, and that sum is the value of the series. $\square$
+
+::: mathlib
+`Real.hasSum_sin` · `Mathlib.Analysis.SpecialFunctions.Trigonometric.Series`
+
+The real sine series as `HasSum (fun n ↦ (-1) ^ n * r ^ (2 * n + 1) / (2 * n + 1)!) (Real.sin r)`. The value forms with `tsum` are `Real.sin_eq_tsum` and `Real.cos_eq_tsum` over $\mathbb{R}$, and `Complex.sin_eq_tsum` and `Complex.cos_eq_tsum` over $\mathbb{C}$. Each one follows from the `HasSum` form by `HasSum.tsum_eq`. The real cosine series `Real.hasSum_cos` is in Section 6 of this chapter, with the series of $\sinh$ and $\cosh$.
+
+<?decl Real.hasSum_sin?>
+:::
 
 **Example.** At $z = i$ the terms of the cosine series are $\frac{(-1)^k i^{2k}}{(2k)!} = \frac{1}{(2k)!}$, so $\cos i = \sum_{k \ge 0} \frac{1}{(2k)!} = \cosh 1 \approx 1.5431$, a real number larger than $1$. So $|\cos z| \le 1$ fails off the real line. In Mathlib, `Complex.cos_mul_I` states $\cos(xi) = \cosh x$.
 

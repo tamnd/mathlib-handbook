@@ -15,6 +15,9 @@ modules:
 explains:
   E2: [Polynomial.isEquivalent_atTop_lead, Polynomial.zero_lt_eval_of_roots_lt_of_leadingCoeff_nonneg, Polynomial.card_roots_le_derivative, Polynomial.signRight_mul, Polynomial.IsRoot.norm_lt_cauchyBound, Polynomial.mahlerMeasure_mul, Polynomial.mahlerMeasure_X_sub_C]
   E1: auto
+lower:
+  Polynomial.signRight_mul: "the API of the definition Polynomial.signRight: the rule for products"
+  Polynomial.mahlerMeasure_mul: "the multiplicativity of Polynomial.mahlerMeasure, a step of the proof of Polynomial.mahlerMeasure_eq_leadingCoeff_mul_prod_roots"
 families: []
 requires: [V02, V06, V13, V15.C02, V15.C03, V15.C05, V15.C07]
 reads_with: []
@@ -116,7 +119,7 @@ $$M(p) = \exp\Bigl(\frac{1}{2\pi}\int_0^{2\pi} \log |p(e^{i\theta})|\, d\theta\B
 
 This is `Polynomial.mahlerMeasure_mul`, with `Polynomial.logMahlerMeasure_mul_eq_add_logMahlerMeasure` for the logarithms. For a linear factor, Jensen's formula from Volume 19 gives $\frac{1}{2\pi}\int_0^{2\pi} \log|e^{i\theta} - z|\,d\theta = \log^+ |z|$, so $M(X - z) = \max(1, |z|)$. These are `Polynomial.logMahlerMeasure_X_sub_C` and `Polynomial.mahlerMeasure_X_sub_C`. A product over the factorization of $p$ gives the formula with the roots:
 $$M(p) = |a_n| \prod_{\alpha} \max(1, |\alpha|),$$
-which is `Polynomial.mahlerMeasure_eq_leadingCoeff_mul_prod_roots`. So $M(p) \ge |a_n|$ (`Polynomial.leadingCoeff_le_mahlerMeasure`).
+which is `Polynomial.mahlerMeasure_eq_leadingCoeff_mul_prod_roots`. So $M(p) \ge |a_n|$ (`Polynomial.leadingCoeff_le_mahlerMeasure`). Section 11 of this chapter proves this formula, Parseval's identity, Landau's inequality and Mignotte's bound in full.
 
 The Mahler measure bounds the coefficients from both sides. Landau's inequality `Polynomial.mahlerMeasure_le_sqrt_sum_sq_norm_coeff` states $M(p) \le (\sum |a_i|^2)^{1/2}$: Jensen's inequality for the concave function $\log$ bounds the average of $\log|p|^2$ by the log of the average of $|p|^2$, and Parseval computes that average. In the other direction, `Polynomial.norm_coeff_le_choose_mul_mahlerMeasure` states $|a_k| \le \binom{n}{k} M(p)$, because $a_k$ is $\pm a_n$ times an elementary symmetric function of the roots. Mignotte's bound `Polynomial.norm_coeff_le_choose_mul_mahlerMeasure_of_one_le_mahlerMeasure` applies this to a factor $g$ of $gh$ with $M(h) \ge 1$. Number theory uses these bounds for polynomials with integer coefficients, through `Polynomial.mapMahlerMeasure`, which maps the coefficients to $\mathbb{C}$ first.
 
