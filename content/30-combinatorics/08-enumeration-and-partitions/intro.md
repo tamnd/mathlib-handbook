@@ -10,6 +10,10 @@ Section 3 counts partitions of sets and permutations. It proves the recursions o
 
 Section 4 counts the compositions of an integer as ordered lists of blocks and defines the incidence algebra of a locally finite order, with its zeta and Möbius functions and the principle of Möbius inversion.
 
-All sections need Volume 3, Chapters 3 and 6. Section 2 also needs formal power series from Volume 9, Chapter 7 and infinite products from Volume 14, Chapter 7. Section 3 also needs the cycles of permutations from Volume 5, Chapter 7 and the exponential series from Volume 15, Chapter 5. The level is a first undergraduate course in combinatorics, and the standard references are Stanley, *Enumerative Combinatorics*, and Andrews, *The Theory of Partitions*.
+Section 5 proves that the finite products $\prod_{i \in s} (1 - X^{i+1})$ converge to the pentagonal series in the topology of coefficientwise convergence, and that the products $\prod_{i \in s} (1 - x^{i+1})$ converge to the value of the series for $\|x\| < 1$ in a complete normed ring.
+
+Section 6 proves the principle of inclusion and exclusion for sums of weights in an abelian group, by a computation with indicator functions, and derives the totient formula of Euler.
+
+All sections need Volume 3, Chapters 3 and 6. Sections 2 and 5 also need formal power series from Volume 9, Chapter 7 and infinite products from Volume 14, Chapter 7. Section 5 also needs the summability criteria of Volume 14, Chapter 5, normed groups from Volume 16, Chapter 1 and the exponential function from Volume 15, Chapter 5. Section 3 also needs the cycles of permutations from Volume 5, Chapter 7 and the exponential series from Volume 15, Chapter 5. The level is a first undergraduate course in combinatorics, and the standard references are Stanley, *Enumerative Combinatorics*, and Andrews, *The Theory of Partitions*.
 
 In Mathlib, the enumerative files often define a number by its recursion and prove the identities of the recursion, without a proof that the number counts the structures of its name. This is the case for the Stirling numbers and the Bell numbers. The sections of this chapter give the counting proofs on paper and say in each box what the library proves.

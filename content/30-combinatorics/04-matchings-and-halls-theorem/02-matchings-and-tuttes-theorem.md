@@ -8,11 +8,11 @@ modules:
   - Mathlib.Combinatorics.SimpleGraph.VertexCover
   - Mathlib.Combinatorics.SimpleGraph.UniversalVerts
 explains:
-  E3: [SimpleGraph.Subgraph.IsMatching, SimpleGraph.Subgraph.IsPerfectMatching, SimpleGraph.exists_isMatching_of_forall_ncard_le, SimpleGraph.IsVertexCover, SimpleGraph.vertexCoverNum, SimpleGraph.IsTutteViolator, SimpleGraph.tutte]
-  E2: [SimpleGraph.Subgraph.isPerfectMatching_iff, SimpleGraph.Subgraph.isMatching_iff_forall_degree, SimpleGraph.Subgraph.isPerfectMatching_iff_forall_degree, SimpleGraph.Subgraph.IsMatching.toEdge, SimpleGraph.Subgraph.IsMatching.even_card, SimpleGraph.Subgraph.IsPerfectMatching.even_card, SimpleGraph.Subgraph.IsMatching.sup, SimpleGraph.IsMatchingFree, SimpleGraph.exists_maximal_isMatchingFree, SimpleGraph.IsCycles, SimpleGraph.IsAlternating, SimpleGraph.Subgraph.IsPerfectMatching.symmDiff_isCycles, SimpleGraph.ConnectedComponent.odd_matches_node_outside, SimpleGraph.ConnectedComponent.even_card_of_isPerfectMatching, SimpleGraph.IsClique.even_iff_exists_isMatching, SimpleGraph.exists_isPerfectMatching_of_forall_ncard_le, SimpleGraph.exists_bijective_of_forall_ncard_le, SimpleGraph.union_eq_univ_of_forall_ncard_le, SimpleGraph.not_isTutteViolator_of_isPerfectMatching, SimpleGraph.exists_isTutteViolator, SimpleGraph.IsTutteViolator.empty, SimpleGraph.IsTutteViolator.mono, SimpleGraph.Subgraph.IsPerfectMatching.exists_of_isClique_supp, SimpleGraph.isIndepSet_compl_iff_isVertexCover, SimpleGraph.vertexCoverNum_top, SimpleGraph.vertexCoverNum_bot, SimpleGraph.vertexCoverNum_le_card_sub_one, SimpleGraph.vertexCoverNum_exists, SimpleGraph.vertexCoverNum_lt_card, SimpleGraph.IsVertexCover.vertexCoverNum_le, SimpleGraph.universalVerts, SimpleGraph.deleteUniversalVerts, SimpleGraph.isClique_universalVerts, SimpleGraph.Subgraph.IsMatching.exists_of_universalVerts]
+  E3: [SimpleGraph.Subgraph.IsMatching, SimpleGraph.Subgraph.IsPerfectMatching, SimpleGraph.exists_isMatching_of_forall_ncard_le, SimpleGraph.exists_isPerfectMatching_of_forall_ncard_le, SimpleGraph.IsVertexCover, SimpleGraph.vertexCoverNum, SimpleGraph.IsTutteViolator, SimpleGraph.tutte]
+  E2: [SimpleGraph.Subgraph.isPerfectMatching_iff, SimpleGraph.Subgraph.isMatching_iff_forall_degree, SimpleGraph.Subgraph.isPerfectMatching_iff_forall_degree, SimpleGraph.Subgraph.IsMatching.toEdge, SimpleGraph.Subgraph.IsMatching.even_card, SimpleGraph.Subgraph.IsPerfectMatching.even_card, SimpleGraph.Subgraph.IsMatching.sup, SimpleGraph.IsMatchingFree, SimpleGraph.exists_maximal_isMatchingFree, SimpleGraph.IsCycles, SimpleGraph.IsAlternating, SimpleGraph.Subgraph.IsPerfectMatching.symmDiff_isCycles, SimpleGraph.ConnectedComponent.odd_matches_node_outside, SimpleGraph.ConnectedComponent.even_card_of_isPerfectMatching, SimpleGraph.IsClique.even_iff_exists_isMatching, SimpleGraph.exists_bijective_of_forall_ncard_le, SimpleGraph.union_eq_univ_of_forall_ncard_le, SimpleGraph.not_isTutteViolator_of_isPerfectMatching, SimpleGraph.exists_isTutteViolator, SimpleGraph.IsTutteViolator.empty, SimpleGraph.IsTutteViolator.mono, SimpleGraph.Subgraph.IsPerfectMatching.exists_of_isClique_supp, SimpleGraph.isIndepSet_compl_iff_isVertexCover, SimpleGraph.vertexCoverNum_top, SimpleGraph.vertexCoverNum_bot, SimpleGraph.vertexCoverNum_le_card_sub_one, SimpleGraph.vertexCoverNum_exists, SimpleGraph.vertexCoverNum_lt_card, SimpleGraph.IsVertexCover.vertexCoverNum_le, SimpleGraph.universalVerts, SimpleGraph.deleteUniversalVerts, SimpleGraph.isClique_universalVerts, SimpleGraph.Subgraph.IsMatching.exists_of_universalVerts]
   E1: auto
 families: []
-requires: [V30.C01, V30.C02, V30.C03, V03.C03]
+requires: [V30.C01, V30.C02, V30.C03, V03.C03, V04.C04]
 reads_with: []
 lean: []
 mathlib: e54979a532247ae4eb9d5578a8fd40a1bc332101
@@ -101,6 +101,30 @@ Under `[G.LocallyFinite]` and `G.IsBipartiteWith p₁ p₂`, the hypothesis `∀
 <?decl SimpleGraph.exists_isMatching_of_forall_ncard_le?>
 :::
 
+When Hall's condition holds for both parts, the matching covers both parts.
+
+**Lemma (Schröder and Bernstein with a relation).** Let $R$ be a relation between sets $A$ and $B$. Let $f : A \to B$ and $g : B \to A$ be injective, with $R(a, f(a))$ for each $a \in A$ and $R(g(b), b)$ for each $b \in B$. Then there is a bijection $h : A \to B$ with $R(a, h(a))$ for each $a \in A$.
+
+*Proof.* The proof of the theorem of Cantor, Schröder and Bernstein in Volume 4, Chapter 4, Section 2 builds a bijection $h$ and a set $S \subseteq A$ with $h(x) = f(x)$ for $x \in S$, and with $g(h(x)) = x$ for $x \in A \setminus S$. For $x \in S$, $R(x, h(x))$ is $R(x, f(x))$. For $x \notin S$, put $y = h(x)$. Then $x = g(y)$, and $R(x, h(x))$ is $R(g(y), y)$. $\square$
+
+**Theorem (Perfect matchings in bipartite graphs).** Let $G$ be a locally finite graph whose edges all join $p_1$ to $p_2$, for disjoint sets $p_1, p_2$. If $|s| \le |N(s)|$ for each finite set $s$ of vertices, then $G$ has a perfect matching.
+
+::: mathlib
+`SimpleGraph.exists_isPerfectMatching_of_forall_ncard_le` · `Mathlib.Combinatorics.SimpleGraph.Hall`
+
+Under `[G.LocallyFinite]` and `G.IsBipartiteWith p₁ p₂`, the hypothesis `∀ s : Set V, s.ncard ≤ (⋃ x ∈ s, G.neighborSet x).ncard` gives `∃ M, M.IsPerfectMatching`. The two steps of the proof are `SimpleGraph.union_eq_univ_of_forall_ncard_le` and `SimpleGraph.exists_bijective_of_forall_ncard_le`, and the second uses `Function.Embedding.schroeder_bernstein_of_rel`.
+
+<?decl SimpleGraph.exists_isPerfectMatching_of_forall_ncard_le?>
+:::
+
+*Proof.* *Step 1: each vertex lies in $p_1 \cup p_2$.* Let $v$ be a vertex outside $p_1 \cup p_2$. Each edge has one end in $p_1$ and one in $p_2$, so $v$ has no neighbour. Then $s = \{v\}$ has $|s| = 1 > 0 = |N(s)|$, against the hypothesis.
+
+*Step 2: two injections.* For $a \in p_1$ the set $N(a)$ is finite and lies in $p_2$. For finite $s \subseteq p_1$ the hypothesis is Hall's condition for the family $N(a)$, $a \in s$. The infinite form of Hall's theorem in Section 1 gives an injective $f : p_1 \to p_2$ with $a \sim f(a)$. In the same way there is an injective $g : p_2 \to p_1$ with $g(b) \sim b$.
+
+*Step 3: a bijection.* The lemma with the relation $a \sim b$ gives a bijection $h : p_1 \to p_2$ with $a \sim h(a)$ for each $a \in p_1$.
+
+*Step 4: the matching.* Let $M$ be the subgraph with the edges $a h(a)$ for $a \in p_1$. Since $p_1$ and $p_2$ are disjoint, a vertex $a \in p_1$ has the unique neighbour $h(a)$ in $M$. A vertex $b \in p_2$ has the unique neighbour $h^{-1}(b)$, since $h$ is bijective. By Step 1 these are all the vertices, so $M$ is a perfect matching. $\square$
+
 **Proposition (Weak duality).** Let $V$ be finite, $M$ a matching with $m$ edges and $c$ a vertex cover. Then $m \le |c|$. So the largest matching has at most $\tau(G)$ edges.
 
 *Proof.* Each edge of $M$ has an endpoint in $c$. Choose one for each edge. The edges of $M$ are disjoint, so the chosen vertices are distinct. Thus $m \le |c|$. $\square$
@@ -157,6 +181,10 @@ For perfect matchings `M` and `M'`, `(symmDiff M.spanningCoe M'.spanningCoe).IsC
 
 **Example (Complete graphs).** The graph $K_n$ has a perfect matching if and only if $n$ is even. Its vertex cover number is $n - 1$: the complement of a cover is independent, so it has at most one vertex. Mathlib has both facts as `IsClique.even_iff_exists_isMatching` and `vertexCoverNum_top`.
 
+**Example (The infinite path).** Let $G$ be the graph on $\mathbb{Z}$ with $n \sim n + 1$, with $p_1$ the even and $p_2$ the odd integers. For a finite set $s$ of vertices, $N(s)$ contains the disjoint sets $(s \cap p_1) + 1$ and $(s \cap p_2) + 1$, so $|N(s)| \ge |s|$. Here $f(a) = a + 1$ and $g(b) = b + 1$ already give $h = f$, and the matching is the set of edges $\{2m, 2m + 1\}$.
+
+**Counterexample (A vertex of infinite degree).** Let $p_1 = \{c, a_1, a_2, \ldots\}$ and $p_2 = \{b_1, b_2, \ldots\}$, with the edges $a_i b_i$ and $c b_i$ for all $i \ge 1$. Hall's condition holds: a finite set that contains $c$ has infinitely many neighbours, and the other finite sets have distinct partners. But there is no perfect matching: if $c$ is matched with $b_j$, then $a_j$ has no free neighbour. The graph is not locally finite at $c$, so the theorem does not apply.
+
 ### The library around it
 
 A matching in Mathlib is a subgraph, so the lemmas about subgraphs of Chapter 1 apply. The lemma `IsMatching.sup` joins two matchings with disjoint supports.
@@ -176,6 +204,7 @@ The file `SimpleGraph.UniversalVerts` defines `G.universalVerts` and the subgrap
 7. (B) Show that a tree has at most one perfect matching. Hint: a leaf must be matched with its neighbour.
 8. (C) Prove Petersen's theorem. Let $G$ be cubic without bridges and $u \subseteq V$. Show that at least 3 edges join each odd component of $G - u$ to $u$, and that at most $3|u|$ edges leave $u$.
 9. (C) Fill in the case analysis of Step 4 of the proof of Tutte's theorem. Hint: consider the cycle $C$ of $M_1 \triangle M_2$ that contains $yw$. If $xz$ is not on $C$, the matching $M_2 \triangle C$ works.
+10. (B) Let $G$ be the path on $\mathbb{N}$ with $n \sim n + 1$. Show that it satisfies the hypothesis of the theorem on perfect matchings in bipartite graphs, and find its perfect matching.
 
 ### Notes and history
 

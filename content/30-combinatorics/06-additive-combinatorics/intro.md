@@ -10,6 +10,10 @@ Section 3 proves the theorem of Roth: a subset of $\{0, \dots, N - 1\}$ with no 
 
 Section 4 is the API of approximate subgroups, sets of small tripling and of very small doubling, convolutions, dissociated sets, Freiman homomorphisms and subset sums, with the Schnirelmann density and the Combinatorial Nullstellensatz.
 
-Sections 1 and 2 need only Volume 3 and the groups of Volume 5, with $\mathbb{Z}/p\mathbb{Z}$ from Volume 12. Section 3 needs the graphs of Chapter 1 and the cliques of Chapter 3. The level of Section 1 is a first undergraduate course, and the level of Sections 2 and 3 is a first graduate course. The standard reference is Tao and Vu, *Additive Combinatorics*.
+Section 5 proves the Ruzsa covering lemma for finite sets and the theorem that small tripling gives small powers in any group, with an example in a symmetric group of a set with small doubling and large tripling.
+
+Section 6 defines Freiman homomorphisms, proves the no wrap-around principle and the triangle counting lemma in the form of Mathlib, and deduces the corners theorem and the theorem of Roth for subsets of $\{0, \dots, n - 1\}$ from their forms for finite groups.
+
+Sections 1 and 2 need only Volume 3 and the groups of Volume 5, with $\mathbb{Z}/p\mathbb{Z}$ from Volume 12. Sections 3 and 6 need the graphs of Chapter 1 and the cliques of Chapter 3. The level of Section 1 is a first undergraduate course, and the level of Sections 2 and 3 is a first graduate course. The standard reference is Tao and Vu, *Additive Combinatorics*.
 
 In Mathlib, the sumset of two finsets is `s + t`, and it needs `open Pointwise`. The iterated sumset is `n • s`, not the dilate. Most declarations exist in a multiplicative form for arbitrary groups and in an additive form, and the multiplicative form is the primary one in the source. Most modules of this chapter are by Yaël Dillies and Bhavik Mehta, and the formal proof of the regularity lemma is one of the large formal proofs in combinatorics.

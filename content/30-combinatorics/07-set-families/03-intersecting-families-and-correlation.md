@@ -10,8 +10,8 @@ modules:
   - Mathlib.Combinatorics.SetFamily.DualVC
   - Mathlib.Combinatorics.SetFamily.Compression.Down
 explains:
-  E3: [Set.Intersecting, Set.Intersecting.card_le, Finset.erdos_ko_rado, IsUpperSet.le_card_inter_finset, Finset.card_biUnion_le_of_intersecting, four_functions_theorem, Finset.Shatters, Finset.shatterer, Finset.vcDim, Finset.card_le_card_shatterer, Finset.card_shatterer_le_sum_vcDim, Down.compression]
-  E2: [Set.Intersecting.is_max_iff_card_eq, Set.Intersecting.exists_card_eq, Set.Intersecting.isUpperSet', Set.Intersecting.compl_notMem, Set.intersecting_insert, IsLowerSet.le_card_inter_finset, IsLowerSet.card_inter_le_finset, IsUpperSet.card_inter_le_finset, Finset.four_functions_theorem, Finset.le_card_infs_mul_card_sups, fkg, holley, Finset.card_le_card_diffs, Finset.mem_shatterer, Finset.isLowerSet_shatterer, Finset.shatterer_eq, Finset.Shatters.card_le_vcDim, Finset.Shatters.mono_left, Finset.shatterer_compress_subset_shatterer, Finset.vcDim_compress_le, Finset.dualFamily, Finset.vcDim_dualFamily_le, Down.mem_compression, Down.card_compression, Finset.memberSubfamily, Finset.nonMemberSubfamily, Finset.mem_memberSubfamily, Finset.mem_nonMemberSubfamily, Finset.card_memberSubfamily_add_card_nonMemberSubfamily, IsLowerSet.memberSubfamily_subset_nonMemberSubfamily]
+  E3: [Set.Intersecting, Set.Intersecting.card_le, Set.Intersecting.is_max_iff_card_eq, Finset.erdos_ko_rado, IsUpperSet.le_card_inter_finset, IsLowerSet.le_card_inter_finset, Finset.card_biUnion_le_of_intersecting, four_functions_theorem, Finset.Shatters, Finset.shatterer, Finset.vcDim, Finset.card_le_card_shatterer, Finset.card_shatterer_le_sum_vcDim, Down.compression]
+  E2: [Set.Intersecting.exists_card_eq, Set.Intersecting.isUpperSet', Set.Intersecting.compl_notMem, Set.intersecting_insert, IsLowerSet.card_inter_le_finset, IsUpperSet.card_inter_le_finset, Finset.four_functions_theorem, Finset.le_card_infs_mul_card_sups, fkg, holley, Finset.card_le_card_diffs, Finset.mem_shatterer, Finset.isLowerSet_shatterer, Finset.shatterer_eq, Finset.Shatters.card_le_vcDim, Finset.Shatters.mono_left, Finset.shatterer_compress_subset_shatterer, Finset.vcDim_compress_le, Finset.dualFamily, Finset.vcDim_dualFamily_le, Down.mem_compression, Down.card_compression, Finset.memberSubfamily, Finset.nonMemberSubfamily, Finset.mem_memberSubfamily, Finset.mem_nonMemberSubfamily, Finset.card_memberSubfamily_add_card_nonMemberSubfamily, IsLowerSet.memberSubfamily_subset_nonMemberSubfamily]
   E1: auto
 families: []
 requires: [V03.C03, V03.C04, V03.C06, V04.C01, V04.C03]
@@ -74,10 +74,24 @@ The family of shattered sets is a lower set: if $\mathcal{A}$ shatters $S$ and $
 ::: mathlib
 `Set.Intersecting.card_le` · `Mathlib.Combinatorics.SetFamily.Intersecting`
 
-The statement is `2 * #s ≤ Fintype.card α` for an intersecting finset `s` of a finite Boolean algebra `α`. `Set.Intersecting.is_max_iff_card_eq` says that an intersecting family is maximal exactly when `2 * #s = Fintype.card α`, and `Set.Intersecting.isUpperSet'` that a maximal one is an upper set.
+The statement is `2 * #s ≤ Fintype.card α` for an intersecting finset `s` of a finite Boolean algebra `α`. `Set.Intersecting.isUpperSet'` says that a maximal one is an upper set.
 
 <?decl Set.Intersecting.card_le?>
 :::
+
+**Theorem (Maximal intersecting families).** Let $n \ge 1$. An intersecting family $\mathcal{A}$ on $X$ is maximal among the intersecting families exactly when $|\mathcal{A}| = 2^{n-1}$.
+
+::: mathlib
+`Set.Intersecting.is_max_iff_card_eq` · `Mathlib.Combinatorics.SetFamily.Intersecting`
+
+`is_max_iff_card_eq (hs : (s : Set α).Intersecting) : (∀ t : Finset α, (t : Set α).Intersecting → s ⊆ t → s = t) ↔ 2 * #s = Fintype.card α`, for a finite Boolean algebra `α` with `[Nontrivial α]`. For `α = Finset X` the card of `α` is $2^n$, and `Nontrivial` is the condition $n \ge 1$. The pairs of the proof are the pairs $\{a, a^c\}$ of complements in `α`.
+
+<?decl Set.Intersecting.is_max_iff_card_eq?>
+:::
+
+*Proof.* Suppose that $\mathcal{A}$ is maximal. The theorem on intersecting families above shows that $\mathcal{A}$ holds exactly one set of each of the $2^{n-1}$ pairs $\{A, X \setminus A\}$, so $|\mathcal{A}| = 2^{n-1}$. Conversely, suppose that $|\mathcal{A}| = 2^{n-1}$, and let $\mathcal{A}'$ be an intersecting family with $\mathcal{A} \subseteq \mathcal{A}'$. By the same theorem, $|\mathcal{A}'| \le 2^{n-1} = |\mathcal{A}|$. A finite set that contains $\mathcal{A}$ and has at most $|\mathcal{A}|$ elements is equal to $\mathcal{A}$. So $\mathcal{A}' = \mathcal{A}$, and $\mathcal{A}$ is maximal. $\square$
+
+The hypothesis $n \ge 1$ is needed. For $n = 0$ the only subset is $\emptyset$, the empty family is the only intersecting family, and it is maximal, but $2 \cdot 0 \ne 2^0$.
 
 **Theorem (Erdős-Ko-Rado).** Let $1 \le r$ and $2r \le n$. An intersecting family of $r$-subsets of $X$ has at most $\binom{n-1}{r-1}$ members.
 
@@ -104,10 +118,23 @@ For an upper set $\mathcal{A}$ and a lower set $\mathcal{B}$ the inequality turn
 ::: mathlib
 `IsUpperSet.le_card_inter_finset` · `Mathlib.Combinatorics.SetFamily.HarrisKleitman`
 
-The statement is `#𝒜 * #ℬ ≤ 2 ^ Fintype.card α * #(𝒜 ∩ ℬ)` for `IsUpperSet ↑𝒜` and `IsUpperSet ↑ℬ`. Mathlib proves the form for two lower sets, `IsLowerSet.le_card_inter_finset`, by the induction above, with `Finset.memberSubfamily a 𝒜` for $\mathcal{F}_1$ and `Finset.nonMemberSubfamily a 𝒜` for $\mathcal{F}_0$. `IsLowerSet.card_inter_le_finset` is the mixed form.
+The statement is `#𝒜 * #ℬ ≤ 2 ^ Fintype.card α * #(𝒜 ∩ ℬ)` for `IsUpperSet ↑𝒜` and `IsUpperSet ↑ℬ`. Mathlib proves the form for two lower sets, `IsLowerSet.le_card_inter_finset`, first, by the induction above, with `Finset.memberSubfamily a 𝒜` for $\mathcal{F}_1$ and `Finset.nonMemberSubfamily a 𝒜` for $\mathcal{F}_0$. `IsLowerSet.card_inter_le_finset` is the mixed form.
 
 <?decl IsUpperSet.le_card_inter_finset?>
 :::
+
+**Corollary (Harris-Kleitman for lower sets).** Let $\mathcal{A}, \mathcal{B}$ be lower sets of subsets of $X$. Then $|\mathcal{A}|\,|\mathcal{B}| \le 2^n\, |\mathcal{A} \cap \mathcal{B}|$.
+
+::: mathlib
+`IsLowerSet.le_card_inter_finset` · `Mathlib.Combinatorics.SetFamily.HarrisKleitman`
+
+The statement is `#𝒜 * #ℬ ≤ 2 ^ Fintype.card α * #(𝒜 ∩ ℬ)` for `IsLowerSet ↑𝒜` and `IsLowerSet ↑ℬ`, with `[Fintype α]`. In Mathlib this form comes first, and the form for upper sets follows from it by complements, the reverse of the order here.
+
+<?decl IsLowerSet.le_card_inter_finset?>
+:::
+
+*Proof.* For a family $\mathcal{F}$, let $\mathcal{F}^c = \{X \setminus F : F \in \mathcal{F}\}$. The map $F \mapsto X \setminus F$ is a bijection of the subsets of $X$ onto themselves, and it reverses inclusion. So $|\mathcal{F}^c| = |\mathcal{F}|$, and $(\mathcal{A} \cap \mathcal{B})^c = \mathcal{A}^c \cap \mathcal{B}^c$. If $\mathcal{A}$ is a lower set, $\mathcal{A}^c$ is an upper set: let $X \setminus A \in \mathcal{A}^c$ with $A \in \mathcal{A}$, and let $X \setminus A \subseteq C$. Then $X \setminus C \subseteq A$, so $X \setminus C \in \mathcal{A}$ and $C \in \mathcal{A}^c$. The Harris-Kleitman theorem for the upper sets $\mathcal{A}^c$ and $\mathcal{B}^c$ gives
+$$|\mathcal{A}|\,|\mathcal{B}| = |\mathcal{A}^c|\,|\mathcal{B}^c| \le 2^n |\mathcal{A}^c \cap \mathcal{B}^c| = 2^n |\mathcal{A} \cap \mathcal{B}|. \qquad \square$$
 
 **Theorem (Kleitman).** Let $n \ge 1$, $k \le n$, and let $\mathcal{A}_1, \ldots, \mathcal{A}_k$ be intersecting families on $X$. Then $|\mathcal{A}_1 \cup \cdots \cup \mathcal{A}_k| \le 2^n - 2^{n-k}$.
 
@@ -163,6 +190,12 @@ The down-compression at `a` removes `a` from each member where the result is new
 
 **Example (Intervals).** Let $\mathcal{I}$ be the family of the intervals $\{i, i+1, \ldots, j\}$ of $\{0, \ldots, n-1\}$ with $i \le j$, together with $\emptyset$. It shatters each pair $a < b$: the traces $\emptyset$, $\{a\}$, $\{b\}$, $\{a, b\}$ come from $\emptyset$, $\{a\}$, $\{b\}$ and $\{a, \ldots, b\}$. It shatters no triple $a < b < c$, since an interval that contains $a$ and $c$ contains $b$. So $d = 2$, and $|\mathcal{I}| = \binom{n}{2} + n + 1$ attains the Sauer-Shelah bound.
 
+**Example (Stars are maximal).** Let $n \ge 1$ and $x \in X$. The star $\mathcal{S}_x = \{A \subseteq X : x \in A\}$ is intersecting, since any two members contain $x$. It has $2^{n-1}$ members, one for each subset of $X \setminus \{x\}$. By the theorem on maximal intersecting families, no set can be added to it. For $n = 3$ and $x = 0$ the star is $\{0, 01, 02, 012\}$.
+
+**Counterexample (A triangle is not maximal).** On $X = \{0, 1, 2\}$ the family $\{01, 02, 12\}$ is intersecting and has $3 < 4 = 2^{2}$ members, so it is not maximal. Indeed $012$ meets each member, and $\{01, 02, 12, 012\}$ is intersecting with $4$ members. Among the families of $2$-sets, the triangle is maximal, so the theorem is about maximality among all intersecting families.
+
+**Example (Two lower sets).** On $X = \{0, 1\}$ let $\mathcal{A} = \{\emptyset, \{0\}\}$ and $\mathcal{B} = \{\emptyset, \{1\}\}$. Both are lower sets, and $\mathcal{A} \cap \mathcal{B} = \{\emptyset\}$. The corollary gives $2 \cdot 2 \le 4 \cdot 1$, an equality. For $\mathcal{A} = \mathcal{B} = \{\emptyset\}$ it gives $1 \le 4$.
+
 ### The library around it
 
 The file `Mathlib.Combinatorics.SetFamily.DualVC` bounds the VC dimension of the dual family: `Finset.vcDim_dualFamily_le` says that if $\mathcal{A}$ has VC dimension at most $d$, the family `𝒜.dualFamily X` of the sets $\{A \in \mathcal{A} : x \in A\}$ has VC dimension at most $2^{d+1} - 1$.
@@ -181,7 +214,9 @@ Common errors of a learner:
 4. (B) Show that an intersecting family of $r$-sets with $n \ge 2r$ that is contained in no star can still have $\binom{n-1}{r-1}$ members when $r = 2$ and $n = 4$, but not when $r = 2$ and $n \ge 5$. Hint: a triangle has $3$ members.
 5. (B) Prove the mixed Harris-Kleitman inequality $2^n |\mathcal{A} \cap \mathcal{B}| \le |\mathcal{A}|\,|\mathcal{B}|$ for $\mathcal{A}$ upper and $\mathcal{B}$ lower in full, and give an example with strict inequality.
 6. (B) Show that the family $\mathcal{A}''$ of the proof of Pajor's theorem satisfies $\mathcal{A}'' \subseteq \mathcal{A}'$, and that $|\mathcal{A}| = |\mathcal{A}'| + |\mathcal{A}''|$.
-7. (C) Prove the case $n = 2r$ of the Erdős-Ko-Rado theorem without the circle. Hint: pair each $r$-set with its complement.
+7. (A) On $X = \{0, 1, 2, 3\}$, let $\mathcal{A}$ be the family of the sets that contain at least two of the elements $0, 1, 2$. Show that $\mathcal{A}$ is intersecting with $8$ members, and conclude that it is maximal.
+8. (B) Let $Y, Z \subseteq X$, and let $\mathcal{A}$ and $\mathcal{B}$ be the families of all subsets of $Y$ and of $Z$. Compute both sides of the Harris-Kleitman inequality for lower sets, and show that equality holds exactly when $Y \cup Z = X$.
+9. (C) Prove the case $n = 2r$ of the Erdős-Ko-Rado theorem without the circle. Hint: pair each $r$-set with its complement.
 
 ### Notes and history
 

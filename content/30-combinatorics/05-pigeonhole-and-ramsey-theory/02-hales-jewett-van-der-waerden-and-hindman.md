@@ -6,7 +6,7 @@ modules:
   - Mathlib.Combinatorics.Hindman
 explains:
   E3: [Combinatorics.Line, Combinatorics.Line.IsMono, Combinatorics.Line.exists_mono_in_high_dimension, Combinatorics.exists_mono_homothetic_copy, Hindman.FS, Hindman.exists_FS_of_large, Hindman.exists_FS_of_finite_cover, Ultrafilter.add]
-  E2: [Combinatorics.Line.idxFun, Combinatorics.Line.proper, Combinatorics.Line.AlmostMono, Combinatorics.Line.ColorFocused, Combinatorics.Line.diagonal, Combinatorics.Line.map, Combinatorics.Line.prod, Combinatorics.Line.horizontal, Combinatorics.Line.vertical, Combinatorics.Line.toSubspace, Combinatorics.Subspace, Combinatorics.Subspace.IsMono, Combinatorics.Subspace.exists_mono_in_high_dimension, Combinatorics.Subspace.exists_mono_in_high_dimension_fin, Hindman.FP, Hindman.exists_FP_of_large, Hindman.exists_FP_of_finite_cover, Hindman.exists_idempotent_ultrafilter_le_FS, Hindman.exists_idempotent_ultrafilter_le_FP, Hindman.FS_partition_regular, Hindman.FP_partition_regular, Hindman.FS.add, Hindman.FS_iter_tail_sub_FS, Ultrafilter.mul, Ultrafilter.eventually_add, Ultrafilter.eventually_mul, Ultrafilter.semigroup, Ultrafilter.addSemigroup, Ultrafilter.continuous_mul_left, Ultrafilter.continuous_add_left]
+  E2: [Combinatorics.Line.idxFun, Combinatorics.Line.proper, Combinatorics.Line.AlmostMono, Combinatorics.Line.ColorFocused, Combinatorics.Line.diagonal, Combinatorics.Line.map, Combinatorics.Line.prod, Combinatorics.Line.horizontal, Combinatorics.Line.vertical, Combinatorics.Line.toSubspace, Combinatorics.Subspace, Combinatorics.Subspace.IsMono, Combinatorics.Subspace.exists_mono_in_high_dimension, Combinatorics.Subspace.exists_mono_in_high_dimension_fin, Hindman.FP, Hindman.exists_FP_of_large, Hindman.exists_FP_of_finite_cover, Hindman.exists_idempotent_ultrafilter_le_FS, Hindman.exists_idempotent_ultrafilter_le_FP, Hindman.FS.add, Hindman.FS_iter_tail_sub_FS, Ultrafilter.mul, Ultrafilter.eventually_add, Ultrafilter.eventually_mul, Ultrafilter.semigroup, Ultrafilter.addSemigroup, Ultrafilter.continuous_mul_left, Ultrafilter.continuous_add_left]
   E1: auto
 families: []
 requires: [V03.C03, V05.C01, V13.C02, V13.C05]
@@ -158,7 +158,7 @@ For `U : Ultrafilter M` with `U + U = U` and `s₀ ∈ U`, the statement `∃ a,
 ::: mathlib
 `Hindman.exists_FS_of_finite_cover` · `Mathlib.Combinatorics.Hindman`
 
-For `[Nonempty M]` and a finite family `s : Set (Set M)` with `⊤ ⊆ ⋃₀ s`, the statement `∃ c ∈ s, ∃ a, ∀ m, FS a m → m ∈ c`. The variant `Hindman.FS_partition_regular` refines a given set `FS a`.
+For `[Nonempty M]` and a finite family `s : Set (Set M)` with `⊤ ⊆ ⋃₀ s`, the statement `∃ c ∈ s, ∃ a, ∀ m, FS a m → m ∈ c`. The variant `Hindman.FS_partition_regular` refines a given set `FS a`. Section 3 of this chapter proves it in full, with its multiplicative form.
 
 <?decl Hindman.exists_FS_of_finite_cover?>
 :::

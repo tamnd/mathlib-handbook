@@ -6,6 +6,8 @@ Section 1 starts from the pigeonhole principle of Volume 3. It proves the theore
 
 Section 2 colours points instead of pairs. It proves the Hales-Jewett theorem on monochromatic combinatorial lines in the cube $\alpha^n$ in full, by induction on the size of the alphabet with colour-focused families of lines, as in Mathlib. It deduces the theorem of van der Waerden on monochromatic arithmetic progressions, and its form for homothetic copies of a finite set in a commutative monoid. It then proves the theorem of Hindman on finite sums. The proof finds an idempotent ultrafilter with the lemma of Ellis and Numakura on compact semigroups.
 
+Section 3 proves the strong form of the theorem of Hindman: if a set $FS(a)$ of finite sums is coloured with finitely many colours, some colour class contains another such set $FS(b)$. The same proof gives the form for finite products.
+
 The chapter needs Chapter 1 for graphs, and Volume 3 for the pigeonhole principle and the binomial coefficients. Section 2 uses ultrafilters and the Stone-Čech compactification of Volume 13 for the theorem of Hindman. Chapter 6 returns to arithmetic progressions with density instead of colourings: the theorem of Roth is a density form of the case of length $3$ of the theorem of van der Waerden.
 
 In Mathlib, a colouring is a function to a type of colours, often a finite type. The pigeonhole principle has many forms in `Mathlib.Combinatorics.Pigeonhole`, for finsets and for finite types, with strict and non-strict inequalities, and with weights. The names are long because they record the form: `Finset.exists_lt_card_fiber_of_mul_lt_card_of_maps_to` is the form with finsets, the strict inequality and a map to a finset of colours.

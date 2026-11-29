@@ -6,8 +6,8 @@ modules:
   - Mathlib.Combinatorics.KatonaCircle
   - Mathlib.Combinatorics.SetFamily.AhlswedeZhang
 explains:
-  E3: [Finset.local_lubell_yamamoto_meshalkin_inequality_mul, Finset.lubell_yamamoto_meshalkin_inequality_sum_card_div_choose, IsAntichain.sperner, Finset.falling, Numbering, Numbering.prefixed]
-  E2: [Finset.local_lubell_yamamoto_meshalkin_inequality_div, Finset.card_mul_le_card_shadow_mul, Finset.card_div_choose_le_card_shadow_div_choose, Finset.lubell_yamamoto_meshalkin_inequality_sum_inv_choose, Finset.sum_card_slice_div_choose_le_one, Finset.mem_falling, Finset.sized_falling, Finset.slice_subset_falling, Finset.falling_zero_subset, Finset.slice_union_shadow_falling_succ, Finset.IsAntichain.disjoint_slice_shadow_falling, Finset.le_card_falling_div_choose, Numbering.IsPrefix, Numbering.mem_prefixed, Numbering.IsPrefix.subset_of_card_le_card, Numbering.card_prefixed, Numbering.dens_prefixed, Numbering.disjoint_prefixed_prefixed, Numbering.prefixedEquiv, Fintype.card_numbering]
+  E3: [Finset.local_lubell_yamamoto_meshalkin_inequality_mul, Finset.lubell_yamamoto_meshalkin_inequality_sum_card_div_choose, IsAntichain.sperner, Finset.falling, Numbering, Numbering.prefixed, AhlswedeZhang.infSum_eq_one]
+  E2: [Finset.local_lubell_yamamoto_meshalkin_inequality_div, Finset.card_mul_le_card_shadow_mul, Finset.card_div_choose_le_card_shadow_div_choose, Finset.lubell_yamamoto_meshalkin_inequality_sum_inv_choose, Finset.sum_card_slice_div_choose_le_one, Finset.mem_falling, Finset.sized_falling, Finset.slice_subset_falling, Finset.falling_zero_subset, Finset.slice_union_shadow_falling_succ, Finset.IsAntichain.disjoint_slice_shadow_falling, Finset.le_card_falling_div_choose, Numbering.IsPrefix, Numbering.mem_prefixed, Numbering.IsPrefix.subset_of_card_le_card, Numbering.card_prefixed, Numbering.dens_prefixed, Numbering.disjoint_prefixed_prefixed, Numbering.prefixedEquiv, Fintype.card_numbering, AhlswedeZhang.infSum, Finset.truncatedInf]
   E1: auto
 families: []
 requires: [V03.C03, V03.C04, V03.C06, V04.C01]
@@ -119,6 +119,31 @@ This is the count of the lemma: `#(prefixed s) = (#s)! * (Fintype.card X - #s)!`
 <?decl Numbering.card_prefixed?>
 :::
 
+**Theorem (Ahlswede and Zhang).** Let $\mathcal{A}$ be a non-empty family of non-empty subsets of $X$. For $S \subseteq X$, let $\mathcal{A}_S$ be the intersection of the members of $\mathcal{A}$ that are contained in $S$, and let $\mathcal{A}_S = \emptyset$ if there is no such member. Then
+$$\sum_{\emptyset \ne S \subseteq X} \frac{|\mathcal{A}_S|}{|S| \binom{n}{|S|}} = 1.$$
+
+::: mathlib
+`AhlswedeZhang.infSum_eq_one` · `Mathlib.Combinatorics.SetFamily.AhlswedeZhang`
+
+`infSum_eq_one (h𝒜₁ : 𝒜.Nonempty) (h𝒜₀ : ∅ ∉ 𝒜) : infSum 𝒜 = 1`, with `[Fintype α]` and `[Nonempty α]`. The set $\mathcal{A}_S$ is `Finset.truncatedInf 𝒜 S`, and `AhlswedeZhang.infSum 𝒜` is the sum in `ℚ` over all `S`, where the term of $S = \emptyset$ is $0$ because division by $0$ gives $0$. Mathlib does not use numberings: it proves a dual identity for unions by induction on the family and passes to complements.
+
+<?decl AhlswedeZhang.infSum_eq_one?>
+:::
+
+*Proof.* The idea is to classify the $n!$ numberings of $X$ by the first prefix that contains a member of $\mathcal{A}$.
+
+For a numbering $f$ and $0 \le k \le n$, let $P_k(f) = f^{-1}(\{0, \ldots, k-1\})$ be its prefix with $k$ elements. The prefix $P_n(f) = X$ contains each member of $\mathcal{A}$, and $\mathcal{A}$ is non-empty. Let $k(f)$ be the least $k$ such that $P_k(f)$ contains a member of $\mathcal{A}$. Since $\emptyset \notin \mathcal{A}$, $k(f) \ge 1$. Let $x(f)$ be the element of $X$ with $f(x(f)) = k(f) - 1$, the last element of the prefix $S(f) = P_{k(f)}(f)$.
+
+Step 1: $x(f) \in \mathcal{A}_{S(f)}$. Let $A \in \mathcal{A}$ with $A \subseteq S(f)$. If $x(f) \notin A$, then $A \subseteq P_{k(f) - 1}(f)$, which contradicts the minimality of $k(f)$. So each member of $\mathcal{A}$ inside $S(f)$ contains $x(f)$, and there is at least one such member. Thus $x(f)$ is in their intersection $\mathcal{A}_{S(f)}$.
+
+Step 2: the converse. Let $S \subseteq X$ and $x \in \mathcal{A}_S$. Then some member of $\mathcal{A}$ lies inside $S$, so $S \ne \emptyset$. Let $f$ be a numbering with prefix $S$ and with $f(x) = |S| - 1$. Then $P_{|S|}(f) = S$ contains a member of $\mathcal{A}$. The prefix $P_{|S| - 1}(f) = S \setminus \{x\}$ contains no member of $\mathcal{A}$, because each member inside $S$ contains $x$. So $k(f) = |S|$, $S(f) = S$ and $x(f) = x$.
+
+Step 3: the count. By Steps 1 and 2, the map $f \mapsto (S(f), x(f))$ is a map from the set of all numberings onto the set of pairs $(S, x)$ with $x \in \mathcal{A}_S$. The fibre of $(S, x)$ is the set of numberings with prefix $S$ and $f(x) = |S| - 1$. Such a numbering is a bijection from $S \setminus \{x\}$ onto $\{0, \ldots, |S| - 2\}$ and a bijection from $X \setminus S$ onto $\{|S|, \ldots, n - 1\}$, as in the lemma on prefixes. So the fibre has $(|S| - 1)!\,(n - |S|)!$ elements. Thus
+$$n! = \sum_{\emptyset \ne S \subseteq X} |\mathcal{A}_S|\,(|S| - 1)!\,(n - |S|)!.$$
+Divide by $n!$ and use $(|S| - 1)!\,(n - |S|)!/n! = 1/(|S| \binom{n}{|S|})$. $\square$
+
+For an antichain $\mathcal{A}$ and $S \in \mathcal{A}$, the only member inside $S$ is $S$, so $\mathcal{A}_S = S$ and the term of $S$ is $1/\binom{n}{|S|}$. The other terms are non-negative. So the identity gives the LYM inequality again, for antichains without $\emptyset$. This is `AhlswedeZhang.IsAntichain.le_infSum`.
+
 ### Examples
 
 **Example (Weights of an antichain).** On $X = \{0, 1, 2, 3\}$, take $\mathcal{A} = \{\{0\}, 12, 13, 23\}$, where $12$ means $\{1, 2\}$. No member contains another. The LYM sum is $1/\binom{4}{1} + 3/\binom{4}{2} = 1/4 + 1/2 = 3/4 \le 1$. The family has $4$ members, below the Sperner bound $\binom{4}{2} = 6$. Adding $\{1, 2, 3\}$ breaks the antichain, since it contains $12$.
@@ -129,11 +154,13 @@ This is the count of the lemma: `#(prefixed s) = (#s)! * (Fintype.card X - #s)!`
 
 **Example (Odd ground set).** For $n = 5$, both levels $\binom{X}{2}$ and $\binom{X}{3}$ are antichains of size $10 = \binom{5}{2}$. The family of the $2$-sets that contain $0$ together with the $3$-sets that avoid $0$ is a third antichain of size $4 + 4 = 8$: a $2$-set with $0$ is never inside a $3$-set without $0$.
 
+**Example (The identity on two points).** Let $X = \{0, 1\}$ and $\mathcal{A} = \{\{0\}\}$. For $S = \{0\}$, $\mathcal{A}_S = \{0\}$ and the term is $1/(1 \cdot \binom{2}{1}) = 1/2$. For $S = \{1\}$, no member lies inside $S$, and the term is $0$. For $S = X$, $\mathcal{A}_S = \{0\}$ and the term is $1/(2 \cdot \binom{2}{2}) = 1/2$. The sum is $1$. In the proof, the numbering $0 \mapsto 0$, $1 \mapsto 1$ gives the pair $(\{0\}, 0)$, and the numbering $1 \mapsto 0$, $0 \mapsto 1$ gives the pair $(X, 0)$.
+
 ### The library around it
 
 The two LYM inequalities live in an ordered semifield `𝕜`, often `ℚ`. To apply them in `ℕ`, multiply out first, or use `Finset.local_lubell_yamamoto_meshalkin_inequality_mul`. The proof of the LYM inequality in the library does not use the file `KatonaCircle`.
 
-The module `Mathlib.Combinatorics.SetFamily.AhlswedeZhang` sharpens the LYM inequality to an identity. For a family $\mathcal{A}$ and a set $s$, the truncated infimum `Finset.truncatedInf 𝒜 s` is the intersection of the members of $\mathcal{A}$ that lie inside $s$, and it is $\emptyset$ when no member lies inside $s$. The truncated supremum `Finset.truncatedSup 𝒜 s` is the dual notion, the union of the members that contain $s$. These are defined in any lattice with a top and a bottom, and lemmas such as `Finset.truncatedInf_le` and `Finset.truncatedInf_of_isAntichain` (for $s$ in an antichain $\mathcal{A}$, the truncated infimum at $s$ is $s$) hold there. The weighted sum `AhlswedeZhang.infSum 𝒜` is the rational number $\sum_{s} |\mathrm{truncatedInf}\ \mathcal{A}\ s| / (|s| \binom{n}{|s|})$ over all subsets $s$ of the ground set of size $n$. The identity of Ahlswede and Zhang is `AhlswedeZhang.infSum_eq_one`: for a nonempty family that does not contain $\emptyset$, this sum is exactly $1$. For an antichain, the terms with $s \in \mathcal{A}$ are $|s| / (|s| \binom{n}{|s|}) = 1/\binom{n}{|s|}$, so the identity gives the LYM inequality again (`AhlswedeZhang.IsAntichain.le_infSum`). The proof uses the modular law `Finset.card_truncatedInf_union_add_card_truncatedInf_sups` for unions and pointwise unions of families, and the dual sum `AhlswedeZhang.supSum` with the relation `AhlswedeZhang.infSum_compls_add_supSum`.
+The module `Mathlib.Combinatorics.SetFamily.AhlswedeZhang` sharpens the LYM inequality to an identity. For a family $\mathcal{A}$ and a set $s$, the truncated infimum `Finset.truncatedInf 𝒜 s` is the intersection of the members of $\mathcal{A}$ that lie inside $s$, and it is $\emptyset$ when no member lies inside $s$. The truncated supremum `Finset.truncatedSup 𝒜 s` is the dual notion, the union of the members that contain $s$. These are defined in any lattice with a top and a bottom, and lemmas such as `Finset.truncatedInf_le` and `Finset.truncatedInf_of_isAntichain` (for $s$ in an antichain $\mathcal{A}$, the truncated infimum at $s$ is $s$) hold there. The weighted sum `AhlswedeZhang.infSum 𝒜` is the rational number $\sum_{s} |\mathrm{truncatedInf}\ \mathcal{A}\ s| / (|s| \binom{n}{|s|})$ over all subsets $s$ of the ground set of size $n$. The identity of Ahlswede and Zhang is `AhlswedeZhang.infSum_eq_one`, and the theorem above proves it in full. The proof uses the modular law `Finset.card_truncatedInf_union_add_card_truncatedInf_sups` for unions and pointwise unions of families, and the dual sum `AhlswedeZhang.supSum` with the relation `AhlswedeZhang.infSum_compls_add_supSum`.
 
 Common errors of a learner:
 
@@ -150,6 +177,7 @@ Common errors of a learner:
 5. (B) Let $\mathcal{A}$ be an antichain with $\sum_A 1/\binom{n}{|A|} = 1$. Show that every numbering has exactly one member of $\mathcal{A}$ as a prefix.
 6. (B) Let $\mathcal{A}$ be an antichain on $n$ points whose members have at most $k$ elements, with $k \le n/2$. Show that $|\mathcal{A}| \le \binom{n}{k}$. Hint: $\binom{n}{r} \le \binom{n}{k}$ for $r \le k$.
 7. (C) Let $n = 2m + 1$. Show that an antichain of size $\binom{n}{m}$ is the full level $m$ or the full level $m + 1$. Hint: by the LYM inequality all members have size $m$ or $m + 1$, and by Exercise 5 each numbering has exactly one member as a prefix. If $A \in \mathcal{A}$ has size $m$, $a \in A$ and $b \notin A$, use two numberings with the prefixes $A \cap A'$ and $A \cup A'$, where $A' = (A \setminus \{a\}) \cup \{b\}$, to show $A' \in \mathcal{A}$.
+8. (A) Let $X = \{0, 1\}$ and $\mathcal{A} = \{\{0\}, \{1\}\}$. Compute each term of the identity of Ahlswede and Zhang, and check that the sum is $1$. Then show that the identity fails for $\mathcal{A} = \{\emptyset, \{0\}\}$.
 
 ### Notes and history
 
