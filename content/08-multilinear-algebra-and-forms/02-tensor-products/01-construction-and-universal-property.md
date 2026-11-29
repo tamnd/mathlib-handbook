@@ -8,6 +8,8 @@ explains:
   E3: [TensorProduct, TensorProduct.lift, TensorProduct.tmul]
   E2: [TensorProduct.mk, TensorProduct.lift.tmul, TensorProduct.lift.unique, TensorProduct.ext', TensorProduct.ext, TensorProduct.inductionOn, TensorProduct.add_tmul, TensorProduct.tmul_add, TensorProduct.smul_tmul, TensorProduct.zero_tmul, TensorProduct.span_tmul_eq_top, TensorProduct.lift.equiv, TensorProduct.curry, TensorProduct.uncurry, TensorProduct.comm]
   E1: auto
+lower:
+  TensorProduct.comm: "the symmetry isomorphism of the API of TensorProduct, a direct consequence of the universal property TensorProduct.lift"
 families: []
 requires: [V08.C01, V07.C01]
 reads_with: []

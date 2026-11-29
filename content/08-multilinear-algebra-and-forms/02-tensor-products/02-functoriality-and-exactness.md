@@ -9,10 +9,24 @@ modules:
   - Mathlib.LinearAlgebra.TensorProduct.Prod
   - Mathlib.LinearAlgebra.TensorProduct.Pi
   - Mathlib.LinearAlgebra.DirectSum.TensorProduct
+  - Mathlib.RingTheory.TensorProduct.DirectLimitFG
 explains:
-  E3: [TensorProduct.map, rTensor_exact, TensorProduct.quotTensorEquivQuotSMul]
-  E2: [TensorProduct.map_tmul, TensorProduct.map_comp, LinearMap.lTensor, LinearMap.rTensor, TensorProduct.congr, TensorProduct.assoc, TensorProduct.lid, TensorProduct.rid, TensorProduct.prodRight, TensorProduct.piRight, TensorProduct.directSum, lTensor_exact, LinearMap.rTensor_surjective, TensorProduct.tensorQuotEquivQuotSMul]
+  E3: [TensorProduct.map, rTensor_exact, TensorProduct.quotTensorEquivQuotSMul, TensorProduct.assoc]
+  E2: [TensorProduct.map_tmul, TensorProduct.map_comp, LinearMap.lTensor, LinearMap.rTensor, TensorProduct.congr, TensorProduct.lid, TensorProduct.rid, TensorProduct.prodRight, TensorProduct.piRight, TensorProduct.directSum, lTensor_exact, LinearMap.rTensor_surjective, TensorProduct.tensorQuotEquivQuotSMul, TensorProduct.mapIncl, TensorProduct.quotientTensorEquiv, TensorProduct.tensorQuotientEquiv, TensorProduct.quotientTensorQuotientEquiv, DirectedSystem.rTensor, DirectedSystem.lTensor, Submodule.FG.directedSystem, Submodule.FG.directLimit, Submodule.FG.rTensor.directLimit, Submodule.FG.lTensor.directLimit]
   E1: auto
+lower:
+  TensorProduct.lid: "the unit isomorphism, proved in the theorem of TensorProduct.assoc"
+  TensorProduct.tensorQuotEquivQuotSMul: "the form of TensorProduct.quotTensorEquivQuotSMul with the quotient ring as the right factor"
+  TensorProduct.mapIncl: "the case of TensorProduct.map for two inclusions of submodules"
+  TensorProduct.quotientTensorEquiv: "a consequence of rTensor_exact for the exact sequence of a submodule and its quotient"
+  TensorProduct.tensorQuotientEquiv: "the form of TensorProduct.quotientTensorEquiv for the right factor"
+  TensorProduct.quotientTensorQuotientEquiv: "the combination of TensorProduct.quotientTensorEquiv and TensorProduct.tensorQuotientEquiv"
+  DirectedSystem.rTensor: "the functoriality of LinearMap.rTensor on a directed system, a step of Submodule.FG.rTensor.directLimit"
+  DirectedSystem.lTensor: "the form of DirectedSystem.rTensor with the module on the left"
+  Submodule.FG.directedSystem: "the index system of Submodule.FG.directLimit"
+  Submodule.FG.directLimit: "a step of Submodule.FG.rTensor.directLimit"
+  Submodule.FG.rTensor.directLimit: "the case of TensorProduct.directLimitLeft for the system of finitely generated submodules"
+  Submodule.FG.lTensor.directLimit: "the form of Submodule.FG.rTensor.directLimit for the right factor"
 families: []
 requires: [V08.C01, V07.C01]
 reads_with: []
@@ -27,7 +41,7 @@ reviewed_by: []
 
 ### Overview
 
-This section uses Section 1 of this chapter. A pair of linear maps $f : M \to M'$ and $g : N \to N'$ gives a linear map $f \otimes g$. The tensor product is associative and has $R$ as a unit, up to canonical isomorphisms, and it commutes with direct sums. The main theorem says that the tensor product is right exact: it keeps the exactness of $M' \to M \to M'' \to 0$. From this follows $(R / I) \otimes_R M \cong M / I M$. The tensor product is not left exact.
+This section uses Section 1 of this chapter. A pair of linear maps $f : M \to M'$ and $g : N \to N'$ gives a linear map $f \otimes g$. The tensor product is associative and has $R$ as a unit, up to canonical isomorphisms, and it commutes with direct sums. The main theorem says that the tensor product is right exact: it keeps the exactness of $M' \to M \to M'' \to 0$. From this follows $(R / I) \otimes_R M \cong M / I M$. The tensor product is not left exact. The section ends with the quotients of the two factors and with the description of $M \otimes N$ as a direct limit of tensor products of finitely generated submodules.
 
 ### Definitions
 
@@ -47,6 +61,16 @@ Write $Q \otimes g$ for $\mathrm{id}_Q \otimes g$ and $f \otimes Q$ for $f \otim
 The map `TensorProduct.map f g : M ⊗[R] N →ₗ[R] M' ⊗[R] N'`, with `TensorProduct.map_tmul` for its value on pure tensors and `TensorProduct.map_comp` for the composition. The one-sided forms are `LinearMap.lTensor Q g : Q ⊗ N → Q ⊗ N'` and `LinearMap.rTensor Q f : M ⊗ Q → M' ⊗ Q`; the letter says on which side the module `Q` stands. For linear equivalences it is `TensorProduct.congr`.
 
 <?decl TensorProduct.map?>
+:::
+
+**Definition (Tensor product of two inclusions).** Let $p \subseteq P$ and $q \subseteq Q$ be submodules with the inclusions $\iota_p$ and $\iota_q$. The map $\iota_p \otimes \iota_q : p \otimes q \to P \otimes Q$ sends $x \otimes y$ to the same pure tensor, now read in $P \otimes Q$. Its image is the span of the pure tensors $x \otimes y$ with $x \in p$ and $y \in q$. The map need not be injective (see the examples).
+
+::: mathlib
+`TensorProduct.mapIncl` · `Mathlib.LinearAlgebra.TensorProduct.Map`
+
+The map `TensorProduct.mapIncl p q : ↥p ⊗[R] ↥q →ₗ[R] P ⊗[R] Q`, an abbreviation for `TensorProduct.map p.subtype q.subtype`. The lemma `TensorProduct.range_mapIncl` says that its range is `Submodule.map₂ (TensorProduct.mk R P Q) p q`, the span of the pure tensors.
+
+<?decl TensorProduct.mapIncl?>
 :::
 
 ### Theorems and proofs
@@ -117,6 +141,55 @@ The equivalence `((R ⧸ I) ⊗[R] M) ≃ₗ[R] M ⧸ (I • ⊤)`, where `I •
 <?decl TensorProduct.quotTensorEquivQuotSMul?>
 :::
 
+**Corollary.** For an ideal $I$ of $R$ and a module $M$, there is an isomorphism $M \otimes (R / I) \cong M / I M$ with $m \otimes \bar c \mapsto [c m]$.
+
+*Proof.* Compose the symmetry $M \otimes (R / I) \cong (R / I) \otimes M$ of Section 1 with the corollary above. The composite sends $m \otimes \bar c$ to $[c m]$. $\square$
+
+This is `TensorProduct.tensorQuotEquivQuotSMul`.
+
+**Theorem (Quotients of the factors).** Let $R$ be a commutative ring, and let $m \subseteq M$ and $n \subseteq N$ be submodules. Write $E_m$ for the image of $m \otimes N$ in $M \otimes N$ and $E_n$ for the image of $M \otimes n$. Then there are isomorphisms
+$$(M / m) \otimes N \cong (M \otimes N) / E_m, \qquad M \otimes (N / n) \cong (M \otimes N) / E_n, \qquad (M / m) \otimes (N / n) \cong (M \otimes N) / (E_m + E_n),$$
+and each sends a tensor of classes $[x] \otimes [y]$ to the class $[x \otimes y]$.
+
+*Proof.* The sequence $m \to M \to M / m \to 0$ is exact. By right exactness, $M \otimes N \to (M / m) \otimes N$ is surjective with the kernel $E_m$. The first isomorphism theorem gives the first isomorphism. The second follows in the same way from the form of right exactness with the module on the left. For the third, apply the second isomorphism to $M / m$ in place of $M$: the module $(M / m) \otimes (N / n)$ is the quotient of $(M / m) \otimes N$ by the image of $(M / m) \otimes n$. Under the first isomorphism this image is $(E_m + E_n) / E_m$, because $[x] \otimes y$ with $y \in n$ corresponds to the class of $x \otimes y \in E_n$. The third isomorphism theorem gives the result. $\square$
+
+::: mathlib
+`TensorProduct.quotientTensorQuotientEquiv` · `Mathlib.LinearAlgebra.TensorProduct.Quotient`
+
+The three maps are `TensorProduct.quotientTensorEquiv`, `TensorProduct.tensorQuotientEquiv` and `TensorProduct.quotientTensorQuotientEquiv`. Mathlib writes $E_m$ as the range of `TensorProduct.map m.subtype LinearMap.id`. The quotients need a `CommRing` and `AddCommGroup`s.
+
+<?decl TensorProduct.quotientTensorQuotientEquiv?>
+<?decl TensorProduct.quotientTensorEquiv?>
+<?decl TensorProduct.tensorQuotientEquiv?>
+:::
+
+A directed system of modules is a family $(F_i)_{i \in I}$ over a preorder with maps $f_{i j} : F_i \to F_j$ for $i \le j$, such that $f_{i i} = \mathrm{id}$ and $f_{j k} \circ f_{i j} = f_{i k}$.
+
+**Lemma (Tensoring a directed system).** If $(F_i, f_{i j})$ is a directed system, then so are $(F_i \otimes N, f_{i j} \otimes N)$ and $(N \otimes F_i, N \otimes f_{i j})$.
+
+*Proof.* By functoriality, $f_{i i} \otimes N = \mathrm{id} \otimes N = \mathrm{id}$ and $(f_{j k} \otimes N) \circ (f_{i j} \otimes N) = (f_{j k} \circ f_{i j}) \otimes N = f_{i k} \otimes N$. The other side is the same. $\square$
+
+**Proposition (A module is the limit of its finitely generated submodules).** The finitely generated submodules $P$ of $M$, ordered by inclusion and with the inclusion maps, form a directed system, and the maps $P \to M$ induce an isomorphism $\varinjlim P \cong M$.
+
+*Proof.* Inclusions compose. The index set is directed, since $P + P'$ is finitely generated. The inclusions are compatible, so they induce a map $\varphi : \varinjlim P \to M$. It is surjective, since $x$ is the image of $x \in R x$. Over a directed index set, each element of the limit is the image of one element $u$ of one $P$. If $\varphi$ sends it to $0$, then $u = 0$ in $P$, because $P \to M$ is injective. So $\varphi$ is injective. $\square$
+
+**Proposition (A tensor product is a limit of finitely generated pieces).** For modules $M$ and $N$,
+$$\varinjlim_{P} \, (P \otimes N) \cong M \otimes N \quad \text{and} \quad \varinjlim_{Q} \, (M \otimes Q) \cong M \otimes N,$$
+where $P$ runs over the finitely generated submodules of $M$ and $Q$ over those of $N$. The class of $u \in P \otimes N$ goes to the image of $u$ under $P \otimes N \to M \otimes N$.
+
+*Proof idea.* The tensor product commutes with direct limits, by the theorem on direct limits of Section 5 of this chapter. Apply it to the system of the proposition above, and then apply $- \otimes N$ to the isomorphism $\varinjlim P \cong M$. The other side is the same with $M \otimes -$. $\square$
+
+::: mathlib
+`Submodule.FG.rTensor.directLimit` · `Mathlib.RingTheory.TensorProduct.DirectLimitFG`
+
+The lemma is `DirectedSystem.rTensor` and `DirectedSystem.lTensor`. The system of finitely generated submodules is the instance `Submodule.FG.directedSystem`, indexed by the subtype `{P : Submodule R M // P.FG}`, and `Submodule.FG.directLimit` is the isomorphism with $M$. The isomorphisms of the last proposition are `Submodule.FG.rTensor.directLimit` and `Submodule.FG.lTensor.directLimit`, with `Submodule.FG.rTensor.directLimit_apply` for the value on a class.
+
+<?decl Submodule.FG.rTensor.directLimit?>
+<?decl Submodule.FG.lTensor.directLimit?>
+<?decl Submodule.FG.directLimit?>
+<?decl DirectedSystem.rTensor?>
+:::
+
 ### Examples
 
 **Example ($\mathbb{Z}/m \otimes \mathbb{Z}/n$ again).** Take $R = \mathbb{Z}$, $I = m \mathbb{Z}$ and $M = \mathbb{Z}/n$. Then $I M = m (\mathbb{Z}/n)$ is the subgroup generated by $\bar m$, which is the subgroup generated by $\bar d$ for $d = \gcd(m, n)$, since $d = u m + v n$. So $\mathbb{Z}/m \otimes \mathbb{Z}/n \cong (\mathbb{Z}/n) / (d \mathbb{Z}/n \mathbb{Z}) \cong \mathbb{Z}/d$. For $m = 6$, $n = 4$: the multiples of $6$ in $\mathbb{Z}/4$ are $\{0, 2\}$, and the quotient is $\mathbb{Z}/2$.
@@ -125,9 +198,17 @@ The equivalence `((R ⧸ I) ⊗[R] M) ≃ₗ[R] M ⧸ (I • ⊤)`, where `I •
 
 **Counterexample (The tensor product is not left exact).** The map $f : \mathbb{Z} \to \mathbb{Z}$, $x \mapsto 2 x$, is injective. Tensor with $\mathbb{Z}/2$ and identify $\mathbb{Z} \otimes \mathbb{Z}/2 \cong \mathbb{Z}/2$ by the unit isomorphism. The map $f \otimes \mathbb{Z}/2$ becomes $\bar a \mapsto 2 \bar a = 0$ on $\mathbb{Z}/2$. It is zero, so it is not injective.
 
+**Counterexample (A tensor product of submodules is not a submodule).** Take $R = \mathbb{Z}$, $p = 2 \mathbb{Z} \subseteq \mathbb{Z}$ and $q = \mathbb{Z}/2 \subseteq \mathbb{Z}/2$. The map $\mathbb{Z} \to 2 \mathbb{Z}$, $x \mapsto 2 x$, is an isomorphism, so $p \otimes q \cong \mathbb{Z} \otimes \mathbb{Z}/2 \cong \mathbb{Z}/2$, and the generator $2 \otimes \bar 1$ is not zero in $p \otimes q$. In $\mathbb{Z} \otimes \mathbb{Z}/2$, the same pure tensor is $2 \otimes \bar 1 = 1 \otimes \bar 2 = 0$. So the tensor product of the two inclusions is the zero map on a nonzero module.
+
+**Example (The middle swap).** Associativity and symmetry together give an isomorphism
+$$\sigma : (M \otimes N) \otimes (P \otimes Q) \to (M \otimes P) \otimes (N \otimes Q), \qquad (m \otimes n) \otimes (p \otimes q) \mapsto (m \otimes p) \otimes (n \otimes q).$$
+Build it in five steps. The associator gives $m \otimes (n \otimes (p \otimes q))$. The map $M \otimes \alpha^{-1}$ gives $m \otimes ((n \otimes p) \otimes q)$. The map $M \otimes (\tau \otimes Q)$, with the symmetry $\tau(n \otimes p) = p \otimes n$, gives $m \otimes ((p \otimes n) \otimes q)$. The map $M \otimes \alpha$ gives $m \otimes (p \otimes (n \otimes q))$, and $\alpha^{-1}$ gives $(m \otimes p) \otimes (n \otimes q)$. Each step is an isomorphism, so $\sigma$ is one. For $M = N = P = Q = R^2$, the map $\sigma$ permutes the $16$ basis vectors: $(e_1 \otimes e_2) \otimes (e_1 \otimes e_2)$ goes to $(e_1 \otimes e_1) \otimes (e_2 \otimes e_2)$. Chapter 9 uses $\sigma$ to define the comultiplication of a tensor product of coalgebras.
+
 ### The library around it
 
 A module $Q$ for which $Q \otimes -$ keeps all injective maps is flat, the class `Module.Flat` of `Mathlib.RingTheory.Flat.Basic`. Free modules are flat, and $\mathbb{Z}/2$ is not flat over $\mathbb{Z}$ by the counterexample.
+
+The middle swap of the example is `TensorProduct.tensorTensorTensorComm`.
 
 ### Exercises
 
@@ -138,6 +219,8 @@ A module $Q$ for which $Q \otimes -$ keeps all injective maps is flat, the class
 5. (B) Let $M = \mathbb{Z}^2 / \operatorname{im}(A)$ for $A = \begin{pmatrix} 4 & 2 \\ 0 & 6 \end{pmatrix}$. Compute $M \otimes \mathbb{Z}/2$. Hint: $A$ modulo $2$ is $0$.
 6. (B) Show that $\mathbb{Q} \otimes_{\mathbb{Z}} -$ keeps the injectivity of $x \mapsto 2 x$ on $\mathbb{Z}$. Hint: $\mathbb{Q} \otimes \mathbb{Z} \cong \mathbb{Q}$, and $2$ is invertible in $\mathbb{Q}$.
 7. (C) Show that $M \otimes \bigoplus_{i} N_i \cong \bigoplus_i (M \otimes N_i)$ for an arbitrary family. Hint: build the inverse from the inclusions of the summands.
+8. (A) Let $\alpha$ be the associator. Show that the two isomorphisms $((M \otimes N) \otimes P) \otimes Q \to M \otimes (N \otimes (P \otimes Q))$ given by $\alpha \circ \alpha$ and by $(M \otimes \alpha) \circ \alpha \circ (\alpha \otimes Q)$ are equal. Hint: pure tensors.
+9. (B) Compute $\mathbb{Z}/4 \otimes \mathbb{Z}/6$ with the theorem on quotients of the factors. Hint: $E_m + E_n$ is $4 \mathbb{Z} + 6 \mathbb{Z}$ in $\mathbb{Z} \otimes \mathbb{Z} \cong \mathbb{Z}$.
 
 ### Notes and history
 

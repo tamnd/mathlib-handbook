@@ -15,8 +15,13 @@ modules:
   - Mathlib.LinearAlgebra.DirectSum.Finite
 explains:
   E3: [PiTensorProduct, PiTensorProduct.lift, TensorPower, DirectSum, DirectSum.IsInternal]
-  E2: [PiTensorProduct.tprod, Basis.piTensorProduct, TensorPower.mulEquiv, DirectSum.lof, DirectSum.toModule, GradedMonoid.GMonoid, SetLike.GradedMonoid, DirectSum.Decomposition]
+  E2: [PiTensorProduct.tprod, Basis.piTensorProduct, TensorPower.mulEquiv, DirectSum.lof, DirectSum.toModule, GradedMonoid.GMonoid, SetLike.GradedMonoid, DirectSum.Decomposition, DirectSum.toSemiring, DirectSum.toAlgebra, DirectSum.Decomposition.isInternal]
   E1: auto
+lower:
+  SetLike.GradedMonoid: "the internal form of `GradedMonoid.GMonoid`, a condition on a family of submodules that Section 3 turns into a graded ring"
+  DirectSum.toSemiring: "the universal property of a graded direct sum for ring maps, the multiplicative form of `DirectSum.toModule`"
+  DirectSum.toAlgebra: "the form of `DirectSum.toSemiring` for algebra maps, built from linear maps on the components"
+  DirectSum.Decomposition.isInternal: "the link from the data `DirectSum.Decomposition` to the predicate `DirectSum.IsInternal`, since an inverse makes the sum map bijective"
 families: []
 requires: [V08.C01, V08.C02]
 reads_with: []
@@ -179,6 +184,19 @@ The map `toModule R ι N g : (⨁ i, M i) →ₗ[R] N`. The value on `lof R ι M
 <?decl DirectSum.toModule?>
 :::
 
+**Proposition (Ring maps out of a graded direct sum).** Let $(A_i)$ be an external graded algebra, $B$ a ring, and $f_i : A_i \to B$ additive maps with $f_0(1) = 1$ and $f_{i+j}(x y) = f_i(x) f_j(y)$ for $x \in A_i$, $y \in A_j$. Then $g = \sum_i f_i$ is the unique ring map $\bigoplus_i A_i \to B$ with $g \circ \operatorname{of}_i = f_i$. If $B$ is an $R$-algebra and the $f_i$ are linear, $g$ is an algebra map.
+
+*Proof.* The theorem above gives the additive map $g$. The maps $(a, b) \mapsto g(a b)$ and $(a, b) \mapsto g(a) g(b)$ are additive in each argument, and on $\operatorname{of}_i(x)$ and $\operatorname{of}_j(y)$ both give $f_{i+j}(x y) = f_i(x) f_j(y)$. So they agree, and $g(1) = f_0(1) = 1$. Uniqueness holds because the $\operatorname{of}_i(x)$ span. $\square$
+
+::: mathlib
+`DirectSum.toSemiring` · `Mathlib.Algebra.DirectSum.Ring`
+
+The ring map `toSemiring f hone hmul`, for a `DirectSum.GSemiring A` and additive maps `f i : A i →+ R`, with `DirectSum.toSemiring_of` for its values. The algebra version `DirectSum.toAlgebra R A f hone hmul` takes linear maps and a `DirectSum.GAlgebra R A`.
+
+<?decl DirectSum.toSemiring?>
+<?decl DirectSum.toAlgebra?>
+:::
+
 **Theorem (Internal direct sums).** Let $R$ be a ring, $M$ an $R$-module and $(N_i)_{i \in \iota}$ a family of submodules. Then $M = \bigoplus_i N_i$ is an internal direct sum if and only if both conditions hold:
 
 1. $\sum_i N_i = M$;
@@ -199,6 +217,14 @@ For submodules over a ring, `IsInternal A ↔ iSupIndep A ∧ iSup A = ⊤`. Her
 :::
 
 <?decl DirectSum.isInternal_submodule_iff_isCompl?>
+
+**Proposition (A decomposition gives an internal direct sum).** Suppose that the sum map $\sigma : \bigoplus_i N_i \to M$ has a two-sided inverse $d : M \to \bigoplus_i N_i$. Then $M = \bigoplus_i N_i$ is an internal direct sum.
+
+*Proof.* A map with a two-sided inverse is bijective. $\square$
+
+The point is the direction of the data: the map $d$ computes the components $m_i$ of each $m$, which the predicate of being internal does not give. In Mathlib the inverse is the class `DirectSum.Decomposition`, and `DirectSum.Decomposition.isInternal` is the proposition.
+
+<?decl DirectSum.Decomposition.isInternal?>
 
 **Theorem (The tensor powers form a graded algebra).** The family $(M^{\otimes n})_{n \in \mathbb{N}}$, with the products $\mu$ and the unit $1 \in R = M^{\otimes 0}$, is an external graded algebra. So $\bigoplus_n M^{\otimes n}$ is an $R$-algebra with $(x_1 \otimes \dots \otimes x_n)(y_1 \otimes \dots \otimes y_m) = x_1 \otimes \dots \otimes x_n \otimes y_1 \otimes \dots \otimes y_m$.
 

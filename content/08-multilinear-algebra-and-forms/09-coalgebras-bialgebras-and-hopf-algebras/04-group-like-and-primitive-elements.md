@@ -14,6 +14,8 @@ modules:
 explains:
   E2: [IsGroupLikeElem.mul, IsGroupLikeElem.antipode_mul_cancel, linearIndepOn_isGroupLikeElem, Coalgebra.counit_eq_zero_of_comul_eq_tmul_add_tmul, Bialgebra.IsPrimitiveElem.commutator, Bialgebra.IsPrimitiveElem.antipode_eq_neg, MonoidAlgebra.isGroupLikeElem_iff_mem_range_of, MonoidAlgebra.mapDomainBialgHomEquiv]
   E1: auto
+lower:
+  Bialgebra.IsPrimitiveElem.antipode_eq_neg: "the value of the antipode on a primitive element, a direct consequence of HopfAlgebra.antipode_one and the antipode axiom"
 families: []
 requires: [V08.C02, V05.C01, V06.C08]
 reads_with: []

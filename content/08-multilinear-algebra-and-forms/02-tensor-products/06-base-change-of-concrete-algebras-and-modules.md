@@ -16,6 +16,8 @@ modules:
 explains:
   E2: [IsBaseChange.basis_apply, IsBaseChange.det_endHom, IsBaseChange.directSum, Algebra.TensorProduct.quotIdealMapEquivTensorQuot, MvPolynomial.algebraTensorAlgEquiv, MonoidAlgebra.tensorEquiv_single_tmul_single, PiTensorProduct.tprod_mul_tprod, Algebra.IsEffective.of_section]
   E1: auto
+lower:
+  Algebra.TensorProduct.quotIdealMapEquivTensorQuot: "the form of TensorProduct.tensorQuotEquivQuotSMul for an algebra: the base change of a quotient ring"
 families: []
 requires: [V07.C02, V07.C03, V06.C02, V06.C05, V06.C08]
 reads_with: []

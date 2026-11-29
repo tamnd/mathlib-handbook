@@ -14,8 +14,14 @@ modules:
   - Mathlib.LinearAlgebra.ExteriorPower.BilinForm
 explains:
   E3: [exteriorPower.alternatingMapLinearEquiv, Module.Basis.exteriorPower, exteriorPower.map, Orientation, crossProduct, triple_product_eq_det]
-  E2: [exteriorPower.ιMulti, exteriorPower.ιMulti_span, exteriorPower.map_comp, Module.Basis.orientation, Module.Basis.orientation_eq_iff_det_pos, Orientation.map_eq_iff_det_pos]
+  E2: [exteriorPower.ιMulti, exteriorPower.ιMulti_span, exteriorPower.map_comp, Module.Basis.orientation, Module.Basis.orientation_eq_iff_det_pos, Orientation.map_eq_iff_det_pos, Module.Oriented, cross_dot_cross, jacobi_cross]
   E1: auto
+lower:
+  exteriorPower.ιMulti: "the canonical alternating map into the exterior power, the data of the universal property `exteriorPower.alternatingMapLinearEquiv`"
+  exteriorPower.ιMulti_span: "the fact that products of vectors span the exterior power, true because the exterior power is defined as the span of the products of vectors in the exterior algebra"
+  Module.Oriented: "a class that fixes one `Orientation` of a module, a convenience for stating results about oriented spaces"
+  cross_dot_cross: "the identity of Lagrange for the cross product, a companion of `triple_product_eq_det`"
+  jacobi_cross: "the Jacobi identity for the cross product, a consequence of `cross_cross_eq_smul_sub_smul'`"
 families: []
 requires: [V08.C01, V07.C04, V05.C07]
 reads_with: []
@@ -44,6 +50,7 @@ The section uses the determinant of Volume 7, Chapter 4. The ring $R$ is commuta
 The alternating map `ιMulti R n : M [⋀^Fin n]→ₗ[R] ⋀[R]^n M`. Its image spans, by `exteriorPower.ιMulti_span`.
 
 <?decl exteriorPower.ιMulti?>
+<?decl exteriorPower.ιMulti_span?>
 :::
 
 **Definition (Exterior power of a linear map).** For a linear map $f : M \to N$, the map $\Lambda^k f : \Lambda^k(M) \to \Lambda^k(N)$ is the restriction of the algebra homomorphism $\Lambda(f)$ of Section 1. It sends $x_1 \wedge \dots \wedge x_k$ to $f(x_1) \wedge \dots \wedge f(x_k)$.
@@ -72,6 +79,16 @@ The type `Orientation R M ι`, defined as `Module.Ray R (M [⋀^ι]→ₗ[R] R)`
 The orientation `e.orientation` of a basis `e : Basis ι R M`, the ray of `e.det`.
 
 <?decl Module.Basis.orientation?>
+:::
+
+**Definition (Oriented space).** An oriented space is a space $M$ with one chosen orientation, its positive orientation. It lets later results speak of positive bases without a choice in each statement.
+
+::: mathlib
+`Module.Oriented` · `Mathlib.LinearAlgebra.Orientation`
+
+A class with one field, `Module.Oriented.positiveOrientation : Orientation R M ι`.
+
+<?decl Module.Oriented?>
 :::
 
 <?decl Module.Basis.det?>
@@ -189,6 +206,16 @@ The statement `u ⬝ᵥ (v ⨯₃ w) = Matrix.det ![u, v, w]` for a commutative 
 
 <?decl triple_product_permutation?>
 
+**Proposition (Lagrange and Jacobi).** For $u, v, w, x \in R^3$,
+$$(u \times v) \cdot (w \times x) = (u \cdot w)(v \cdot x) - (u \cdot x)(v \cdot w), \qquad u \times (v \times w) + v \times (w \times u) + w \times (u \times v) = 0.$$
+
+*Proof.* Both sides of the first identity are bilinear and alternating in $(u, v)$ and in $(w, x)$. So it is enough to check it for $u = e_i$, $v = e_j$, $w = e_k$, $x = e_l$ with $i < j$ and $k < l$. Then $e_i \times e_j = \pm e_m$ for the third index $m$, so the left side is $1$ when $(i, j) = (k, l)$ and $0$ otherwise, and so is the right side. For the second identity, the expansion $u \times (v \times w) = (u \cdot w) v - (u \cdot v) w$ of Exercise 5 gives three terms whose sum is $(u \cdot w) v - (u \cdot v) w + (v \cdot u) w - (v \cdot w) u + (w \cdot v) u - (w \cdot u) v = 0$. $\square$
+
+In Mathlib these are `cross_dot_cross` and `jacobi_cross`, and the expansion is `cross_cross_eq_smul_sub_smul'`.
+
+<?decl cross_dot_cross?>
+<?decl jacobi_cross?>
+
 Over $\mathbb{R}$ the theorem says that $|u \cdot (v \times w)|$ is the volume of the parallelepiped on $u$, $v$ and $w$, and that its sign is the orientation of the basis $u, v, w$ in the sense of this section.
 
 ### Examples
@@ -211,7 +238,7 @@ As the corollary predicts, $v \cdot (v \times w) = 0 + 3 - 3 = 0$ and $w \cdot (
 
 The folder `Mathlib.LinearAlgebra.ExteriorPower` also has the pairing $\Lambda^k \times \Lambda^{n-k} \to \Lambda^n$ in `WedgePairing`, the Hodge star `exteriorPower.hodgeStar`, and `exteriorPower.volOrientation`, the orientation of an isomorphism $\Lambda^n(M) \cong R$.
 
-The exterior powers commute with base change as well: `exteriorPower.baseChangeEquiv R M S i` is an $S$-linear isomorphism $S \otimes_R \Lambda^i_R(M) \cong \Lambda^i_S(S \otimes_R M)$, with $s \otimes (m_1 \wedge \dots \wedge m_i) \mapsto s \cdot (1 \otimes m_1) \wedge \dots \wedge (1 \otimes m_i)$ (`exteriorPower.baseChangeEquiv_tmul_ιMulti`). The file `Mathlib.LinearAlgebra.ExteriorPower.BilinForm` extends a bilinear form $B$ on $M$ to each exterior power. The form `LinearMap.BilinForm.exteriorPower B n` takes the Gram determinant $\det\big(B(v_j, w_i)\big)_{i, j}$ at the pair $(v_1 \wedge \dots \wedge v_n, \; w_1 \wedge \dots \wedge w_n)$ (`LinearMap.BilinForm.bilinForm_ιMulti_ιMulti`). For a finite free module, `LinearMap.BilinForm.bijective_exteriorPower` says that the extended form is perfect when $B$ is perfect, that is, when $B : M \to M^*$ is bijective.
+Section 1 treats the base change of exterior powers. The file `Mathlib.LinearAlgebra.ExteriorPower.BilinForm` extends a bilinear form $B$ on $M$ to each exterior power. The form `LinearMap.BilinForm.exteriorPower B n` takes the Gram determinant $\det\big(B(v_j, w_i)\big)_{i, j}$ at the pair $(v_1 \wedge \dots \wedge v_n, \; w_1 \wedge \dots \wedge w_n)$ (`LinearMap.BilinForm.bilinForm_ιMulti_ιMulti`). For a finite free module, `LinearMap.BilinForm.bijective_exteriorPower` says that the extended form is perfect when $B$ is perfect, that is, when $B : M \to M^*$ is bijective.
 
 ### Exercises
 

@@ -5,9 +5,11 @@ modules:
   - Mathlib.LinearAlgebra.BilinearForm.Orthogonal
   - Mathlib.LinearAlgebra.SesquilinearForm.Orthogonal
 explains:
-  E3: [LinearMap.BilinForm.iIsOrtho, LinearMap.BilinForm.orthogonal, LinearMap.BilinForm.isCompl_orthogonal_of_restrict_nondegenerate, LinearMap.BilinForm.finrank_add_finrank_orthogonal]
+  E3: [LinearMap.BilinForm.iIsOrtho, LinearMap.BilinForm.orthogonal, LinearMap.BilinForm.isCompl_orthogonal_of_restrict_nondegenerate, LinearMap.BilinForm.finrank_add_finrank_orthogonal, LinearMap.BilinForm.exists_orthogonal_basis]
   E2: [LinearMap.BilinForm.mem_orthogonal_iff, LinearMap.BilinForm.linearIndependent_of_iIsOrtho, LinearMap.BilinForm.isCompl_span_singleton_orthogonal, LinearMap.BilinForm.orthogonal_orthogonal, LinearMap.BilinForm.finrank_orthogonal, LinearMap.BilinForm.restrict_nondegenerate_iff_isCompl_orthogonal, LinearMap.BilinForm.iIsOrtho.nondegenerate_iff_not_isOrtho_basis_self, LinearMap.BilinForm.le_orthogonal_orthogonal, LinearMap.BilinForm.orthogonal_top_eq_ker, LinearMap.BilinForm.span_singleton_inf_orthogonal_eq_bot, Submodule.orthogonalBilin]
   E1: auto
+lower:
+  Submodule.orthogonalBilin: "the sesquilinear form of LinearMap.BilinForm.orthogonal, for maps on two different modules"
 families: []
 requires: [V08.C01, V07.C06]
 reads_with: []
@@ -50,7 +52,15 @@ For a reflexive form the side does not matter; the orthogonal $M^{\perp}$ is the
 
 <?decl LinearMap.BilinForm.orthogonal_top_eq_ker?>
 
+**Definition (Orthogonal for a sesquilinear map).** For a sesquilinear map $B$ from $M_1 \times M_2$ to $M$ and a submodule $S \subseteq M_1$, the orthogonal of $S$ is the submodule of the $y \in M_2$ with $B(x, y) = 0$ for all $x \in S$. It gives $N^{\perp}$ for maps that are semilinear in each argument and have two different source modules.
+
+::: mathlib
+`Submodule.orthogonalBilin` · `Mathlib.LinearAlgebra.SesquilinearForm.Orthogonal`
+
+For `B : M₁ →ₛₗ[I₁] M₂ →ₛₗ[I₂] M` and `S : Submodule R₁ M₁`, the submodule `{y | ∀ x ∈ S, B x y = 0}` of `M₂`. Membership unfolds with `Submodule.mem_orthogonalBilin`.
+
 <?decl Submodule.orthogonalBilin?>
+:::
 
 **Definition (Orthogonal family).** A family $(v_i)_{i \in I}$ in $M$ is orthogonal if $B(v_i, v_j) = 0$ for all $i \neq j$. An orthogonal basis is a basis that is an orthogonal family.
 
