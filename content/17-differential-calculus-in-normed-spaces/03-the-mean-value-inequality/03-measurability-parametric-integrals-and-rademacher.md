@@ -10,8 +10,11 @@ modules:
   - Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
   - Mathlib.Analysis.Calculus.Rademacher
 explains:
-  E2: [measurableSet_of_differentiableAt, measurable_fderiv, measurable_deriv, hasFDerivAt_integral_of_dominated_of_fderiv_le, hasFDerivAt_integral_of_dominated_loc_of_lip, ContDiff.parametric_integral, intervalIntegral.hasFDerivAt_integral_of_dominated_of_fderiv_le, integral_bilinear_hasFDerivAt_right_eq_neg_left_of_integrable, LipschitzWith.ae_differentiableAt]
+  E2: [measurableSet_of_differentiableAt, measurable_fderiv, measurable_deriv, hasFDerivAt_integral_of_dominated_loc_of_lip, ContDiff.parametric_integral, intervalIntegral.hasFDerivAt_integral_of_dominated_of_fderiv_le, integral_bilinear_hasFDerivAt_right_eq_neg_left_of_integrable, LipschitzWith.ae_differentiableAt]
   E1: auto
+lower:
+  hasFDerivAt_integral_of_dominated_loc_of_lip: "the lemma behind hasFDerivAt_integral_of_dominated_of_fderiv_le, with a Lipschitz condition in place of the bound on the derivative"
+  integral_bilinear_hasFDerivAt_right_eq_neg_left_of_integrable: "the case of Fréchet derivatives of integral_bilinear_hasLineDerivAt_right_eq_neg_left_of_integrable"
 families: []
 requires: [V17.C01, V17.C02, V18]
 reads_with: []
@@ -70,7 +73,7 @@ The module `Mathlib.Analysis.Calculus.ParametricIntegral` takes $F : H \to \alph
 | `hasDerivAt_integral_of_dominated_loc_of_deriv_le` | the version of the first line for $x$ in $𝕜$, with `HasDerivAt` |
 | `hasFDerivAt_integral_of_contDiffOn` | $F$ of class $C^1$ on $u \times k$, $k$ compact, the integral over $s \subseteq k$ with $\mu(s) < \infty$ |
 
-The conclusion is `HasFDerivAt (fun x ↦ ∫ a, F x a ∂μ) (∫ a, F' x₀ a ∂μ) x₀`. The versions with a Lipschitz condition also give the integrability of the derivative, so their conclusion is a conjunction. The proof applies the mean value inequality of Section 1 to the difference quotients and then dominated convergence.
+The conclusion is `HasFDerivAt (fun x ↦ ∫ a, F x a ∂μ) (∫ a, F' x₀ a ∂μ) x₀`. The versions with a Lipschitz condition also give the integrability of the derivative, so their conclusion is a conjunction. The proof applies the mean value inequality of Section 1 to the difference quotients and then dominated convergence. Section 5 of this chapter proves the first line of the table in full, with the Lipschitz form as a lemma, and derives the forms in one variable and on a compact set.
 
 For the higher derivatives, `hasFTaylorSeriesUpToOn_integral_of_le_bound` integrates a family of Taylor series under integrable bounds on each term, and `ContDiff.parametric_integral` gives the common case: if $(x, a) \mapsto f(x, a)$ is of class $C^n$, then $x \mapsto \int_{s_0} f(x, a) \, d\mu(a)$ is of class $C^n$ for every set $s_0$ of finite measure inside a compact set. The local form is `ContDiffOn.parametric_integral`.
 
@@ -80,7 +83,7 @@ The module `Mathlib.Analysis.Calculus.ParametricIntervalIntegral` gives the same
 
 The module `Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts` works on a finite-dimensional real space $E$ with an additive Haar measure $\mu$. For a continuous bilinear map $B$ and a direction $v$, the theorem `integral_bilinear_hasFDerivAt_right_eq_neg_left_of_integrable` states
 $$\int B(f(x), Dg(x)\,v) \, d\mu = -\int B(Df(x)\,v, g(x)) \, d\mu.$$
-Its hypotheses are: the three functions $B(Df\,v, g)$, $B(f, Dg\,v)$ and $B(f, g)$ are integrable, $f$ has the derivative $f'$ at each point of the closed support of $g$, and $g$ has the derivative $g'$ at each point of the closed support of $f$. There is no boundary term, because the integrability of $B(f, g)$ makes the boundary terms tend to $0$. The forms `integral_bilinear_fderiv_right_eq_neg_left_of_integrable`, `integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable` and `integral_smul_fderiv_eq_neg_fderiv_smul_of_integrable` use `fderiv`, multiplication and scalar multiplication. The proof reduces to $E \times \mathbb{R}$ with $v$ the last direction and uses Fubini and the one-dimensional formula.
+Its hypotheses are: the three functions $B(Df\,v, g)$, $B(f, Dg\,v)$ and $B(f, g)$ are integrable, $f$ has the derivative $f'$ at each point of the closed support of $g$, and $g$ has the derivative $g'$ at each point of the closed support of $f$. There is no boundary term, because the integrability of $B(f, g)$ makes the boundary terms tend to $0$. The forms `integral_bilinear_fderiv_right_eq_neg_left_of_integrable`, `integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable` and `integral_smul_fderiv_eq_neg_fderiv_smul_of_integrable` use `fderiv`, multiplication and scalar multiplication. The proof reduces to $E \times \mathbb{R}$ with $v$ the last direction and uses Fubini and the one-dimensional formula. Section 5 of this chapter states the form with line derivatives and gives the steps of this proof.
 
 #### The theorem of Rademacher
 

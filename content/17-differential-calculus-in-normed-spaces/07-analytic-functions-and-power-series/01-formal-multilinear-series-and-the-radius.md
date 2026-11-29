@@ -11,8 +11,15 @@ modules:
   - Mathlib.Analysis.Analytic.Within
 explains:
   E3: [FormalMultilinearSeries, FormalMultilinearSeries.radius, HasFPowerSeriesOnBall, AnalyticAt, FormalMultilinearSeries.radius_inv_eq_limsup, HasFPowerSeriesOnBall.continuousOn]
-  E2: [FormalMultilinearSeries.le_radius_of_bound, FormalMultilinearSeries.summable_norm_mul_pow, FormalMultilinearSeries.not_summable_norm_of_radius_lt_nnNorm, HasFPowerSeriesAt, AnalyticOnNhd, FormalMultilinearSeries.ofScalars, FormalMultilinearSeries.ofScalars_radius_eq_inv_of_tendsto, AnalyticAt.continuousAt, HasFPowerSeriesOnBall.coeff_zero, FormalMultilinearSeries.radius_eq_top_of_forall_image_add_eq_zero]
+  E2: [FormalMultilinearSeries.le_radius_of_bound, FormalMultilinearSeries.summable_norm_mul_pow, FormalMultilinearSeries.not_summable_norm_of_radius_lt_nnNorm, HasFPowerSeriesAt, AnalyticOnNhd, FormalMultilinearSeries.ofScalars, FormalMultilinearSeries.ofScalars_radius_eq_inv_of_tendsto, AnalyticAt.continuousAt, HasFPowerSeriesOnBall.coeff_zero, FormalMultilinearSeries.radius_eq_top_of_forall_image_add_eq_zero, HasFPowerSeriesAt.continuousAt, FormalMultilinearSeries.hasFPowerSeriesOnBall, binomialSeries_radius_eq_one, binomialSeries_radius_eq_top_of_nat]
   E1: auto
+lower:
+  AnalyticAt.continuousAt: "the form for AnalyticAt of HasFPowerSeriesAt.continuousAt, after the choice of an expansion"
+  AnalyticOnNhd: "AnalyticAt at each point of the set, the set form of AnalyticAt"
+  HasFPowerSeriesAt.continuousAt: "continuity at the center of the ball, a special case of HasFPowerSeriesOnBall.continuousOn"
+  FormalMultilinearSeries.hasFPowerSeriesOnBall: "the expansion of the sum of a series on the ball of its radius, from the convergence in FormalMultilinearSeries.summable_norm_mul_pow"
+  binomialSeries_radius_eq_one: "the ratio test FormalMultilinearSeries.ofScalars_radius_eq_inv_of_tendsto for the binomial coefficients"
+  binomialSeries_radius_eq_top_of_nat: "a finite series, as in FormalMultilinearSeries.radius_eq_top_of_forall_image_add_eq_zero"
 families: []
 requires: [V17.C04, V15.C01]
 reads_with: ["MIL"]
@@ -133,6 +140,12 @@ It states `p.radius⁻¹ = limsup (fun n ↦ ((‖p n‖₊ ^ (1 / (n : ℝ)) : 
 
 This form is the one for estimates: $1/R$ is the exponential rate of growth of $\|p_n\|$. For example, if $\|p_n\| \le C n^k a^n$ for all $n$, then $\|p_n\|^{1/n} \le C^{1/n}n^{k/n}a \to a$, so $1/R \le a$ and $R \ge 1/a$. A polynomial factor never changes the radius.
 
+**Proposition (The sum of a series).** Let $F$ be complete and $R(p) > 0$. Then the sum $y \mapsto \sum_n p_n(y^n)$ has the expansion $p$ on the ball $B(0, R(p))$.
+
+*Proof.* Let $\|y\| < R(p)$. By part 1 of the first theorem, $\sum_n \|p_n\|\,\|y\|^n$ converges, so $\sum_n p_n(y^n)$ converges absolutely. Since $F$ is complete, the series converges, and its sum is the value of the sum at $0 + y$. The other two conditions, $R(p) \le R(p)$ and $R(p) > 0$, hold. $\square$
+
+- `FormalMultilinearSeries.hasFPowerSeriesOnBall`: with `[CompleteSpace F]`, `0 < p.radius → HasFPowerSeriesOnBall p.sum p 0 p.radius`, where `p.sum` is the sum of the series, with the junk value outside the ball.
+
 **Theorem (Continuity on the ball).** If $f$ has the expansion $p$ on $B(x, r)$, then $f$ is continuous on $B(x, r)$.
 
 ::: mathlib
@@ -164,7 +177,7 @@ The proof gives more: $\|f(x + y) - f(x) - p_1(y)\| = O(\|y\|^2)$. Section 2 use
 ::: mathlib
 `AnalyticAt.continuousAt` · `Mathlib.Analysis.Analytic.Basic`
 
-From `AnalyticAt 𝕜 f x` it gives `ContinuousAt f x`. The value at the center is `HasFPowerSeriesOnBall.coeff_zero`: `p 0 v = f x` for each `v : Fin 0 → E`.
+From `AnalyticAt 𝕜 f x` it gives `ContinuousAt f x`. The theorem for an expansion `HasFPowerSeriesAt f p x` is `HasFPowerSeriesAt.continuousAt`. The value at the center is `HasFPowerSeriesOnBall.coeff_zero`: `p 0 v = f x` for each `v : Fin 0 → E`.
 
 <?decl AnalyticAt.continuousAt?>
 :::
@@ -195,13 +208,20 @@ So $f$ has the expansion $p_0 = B(x, x)$, $p_1(y) = B(x, y) + B(y, x)$, $p_2 = B
 <?decl FormalMultilinearSeries.ofScalars_radius_eq_inv_of_tendsto?>
 :::
 
+**Proposition (Radius of the binomial series).** Let $\mathbb{K}$ be $\mathbb{R}$ or $\mathbb{C}$, let $\mathbb{A}$ be a normed division ring that is a normed algebra over $\mathbb{K}$, and let $a \in \mathbb{K}$. Let $p$ be the binomial series, with $p_n(y^n) = \binom{a}{n}y^n$. If $a \notin \mathbb{N}$, then $R(p) = 1$. If $a \in \mathbb{N}$, then $R(p) = \infty$.
+
+*Proof.* In a normed division ring $\|y_1 \cdots y_n\| = \|y_1\| \cdots \|y_n\|$, so $\|p_n\| = |\binom{a}{n}|$. If $a \notin \mathbb{N}$, no factor of $\binom{a}{n} = a(a - 1) \cdots (a - n + 1)/n!$ is $0$, and $|\binom{a}{n+1}|/|\binom{a}{n}| = |a - n|/(n + 1) \to 1$. The ratio test gives $R(p) = 1$. If $a = m \in \mathbb{N}$, the factor $a - m$ gives $\binom{a}{n} = 0$ for $n > m$. So the series is finite, and $\sup_n \|p_n\| r^n < \infty$ for every $r$. $\square$
+
+- `binomialSeries_radius_eq_one`: `(∀ (k : ℕ), a ≠ ↑k) → (binomialSeries 𝔸 a).radius = 1`, over `RCLike 𝕂` with `[NormedDivisionRing 𝔸]`.
+- `binomialSeries_radius_eq_top_of_nat`: `(binomialSeries 𝔸 ↑a).radius = ⊤` for `a : ℕ`.
+
 ### The library around it
 
 The type is in `Mathlib.Analysis.Calculus.FormalMultilinearSeries`, the radius and the sum `p.sum` in `Mathlib.Analysis.Analytic.ConvergenceRadius`, and the expansions in `Mathlib.Analysis.Analytic.Basic`. The predicates come in a family: `HasFPowerSeriesOnBall`, `HasFPowerSeriesAt`, `AnalyticAt`, `AnalyticOnNhd`, and their versions within a set.
 
 The module `Mathlib.Analysis.Analytic.RadiusLiminf` holds the formula of Cauchy and Hadamard above, `FormalMultilinearSeries.radius_eq_liminf`, and its form for the inverse, `FormalMultilinearSeries.radius_inv_eq_limsup`, which the corollary above proves.
 
-The module `Mathlib.Analysis.Analytic.Binomial` gives the binomial series. For a field $\mathbb{K}$ of characteristic $0$ and a $\mathbb{K}$-algebra $\mathbb{A}$, `binomialSeries 𝔸 a` has the term of degree $n$ equal to $\binom{a}{n} x^n$, with the generalized binomial coefficient `Ring.choose a n` (`binomialSeries_apply`). Its radius is at least $1$ (`binomialSeries_radius_ge_one`), exactly $1$ when $a$ is not a natural number (`binomialSeries_radius_eq_one`), and $\infty$ when it is (`binomialSeries_radius_eq_top_of_nat`). Over $\mathbb{R}$ and $\mathbb{C}$ it is the series of $(1 + x)^a$ on the unit ball: `Real.one_add_rpow_hasFPowerSeriesOnBall_zero` and `Complex.one_add_cpow_hasFPowerSeriesOnBall_zero`. The module also gives the series at $0$ of $1/(r - x)$, $1/(r - x)^2$ and $1/(r - x)^{a+1}$, for example `Real.one_div_sub_hasFPowerSeriesOnBall_zero` with radius $|r|$, and it writes the binomial series as a hypergeometric series (`binomialSeries_eq_ordinaryHypergeometricSeries`).
+The module `Mathlib.Analysis.Analytic.Binomial` gives the binomial series. For a field $\mathbb{K}$ of characteristic $0$ and a $\mathbb{K}$-algebra $\mathbb{A}$, `binomialSeries 𝔸 a` has the term of degree $n$ equal to $\binom{a}{n} x^n$, with the generalized binomial coefficient `Ring.choose a n` (`binomialSeries_apply`). Its radius is at least $1$ (`binomialSeries_radius_ge_one`), with the exact values of the proposition above. Over $\mathbb{R}$ and $\mathbb{C}$ it is the series of $(1 + x)^a$ on the unit ball: `Real.one_add_rpow_hasFPowerSeriesOnBall_zero` and `Complex.one_add_cpow_hasFPowerSeriesOnBall_zero`. The module also gives the series at $0$ of $1/(r - x)$, $1/(r - x)^2$ and $1/(r - x)^{a+1}$, for example `Real.one_div_sub_hasFPowerSeriesOnBall_zero` with radius $|r|$, and it writes the binomial series as a hypergeometric series (`binomialSeries_eq_ordinaryHypergeometricSeries`).
 
 The module `Mathlib.Analysis.Analytic.Within` explains the versions within a set by the versions at a point. A function is analytic within $s$ at $x$ if and only if it agrees near $x$ in $s \cup \{x\}$ with a function that is analytic at $x$ (`analyticWithinAt_iff_exists_analyticAt`); the same holds for power series (`hasFPowerSeriesWithinAt_iff_exists_hasFPowerSeriesAt`). On an open set the two notions agree: `IsOpen.analyticOn_iff_analyticOnNhd`. Analyticity within $s$ is local: `analyticOn_of_locally_analyticOn`, and `AnalyticWithinAt.eventually_analyticWithinAt` says that it holds at all points of $s$ near $x$. Most of these results need $F$ complete.
 

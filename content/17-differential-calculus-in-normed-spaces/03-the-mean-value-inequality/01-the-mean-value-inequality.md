@@ -6,8 +6,12 @@ modules:
   - Mathlib.Analysis.ConstantSpeed
 explains:
   E3: []
-  E2: [not_differentiableAt_norm_zero, norm_fderiv_norm, DifferentiableAt.fderiv_norm_self, fderiv_norm_smul, differentiableAt_norm_smul]
+  E2: [not_differentiableAt_norm_zero, norm_fderiv_norm, DifferentiableAt.fderiv_norm_self, fderiv_norm_smul, differentiableAt_norm_smul, has_unit_speed_naturalParameterization, edist_naturalParameterization_eq_zero, unique_unit_speed_on_Icc_zero]
   E1: [Convex.norm_image_sub_le_of_norm_fderiv_le, Convex.norm_image_sub_le_of_norm_fderiv_le', Convex.norm_image_sub_le_of_norm_hasFDerivWithin_le, Convex.lipschitzOnWith_of_nnNorm_fderiv_le, lipschitzWith_of_nnNorm_fderiv_le, IsOpen.is_const_of_fderiv_eq_zero, is_const_of_fderiv_eq_zero, IsOpen.eqOn_of_fderiv_eq, norm_image_sub_le_of_norm_deriv_le_segment', image_le_of_deriv_right_lt_deriv_boundary, HasFDerivAt.le_of_lipschitz]
+lower:
+  has_unit_speed_naturalParameterization: "the existence part of the arc length parametrization, a consequence of the additivity variationOnFromTo.add of the variation"
+  edist_naturalParameterization_eq_zero: "the companion of has_unit_speed_naturalParameterization that says the new path runs through the points of the old one"
+  unique_unit_speed_on_Icc_zero: "the case of unique_unit_speed on two intervals that start at 0, where the translation is zero"
 families: []
 requires: [V17.C01, V17.C02, V15.C03]
 reads_with: ["MIL"]
@@ -126,6 +130,22 @@ The connectedness is needed: on $U = (0, 1) \cup (2, 3)$ the function equal to $
 <?decl differentiableAt_norm_smul?>
 <?decl fderiv_norm_smul?>
 :::
+
+A path need not be differentiable to have a length. The variation measures the length without a derivative, and the next results give the parametrization by arc length. Let $f : \mathbb{R} \to E$ have locally bounded variation on $s$ (Volume 15, Chapter 3, Section 5), and fix $a \in s$. Let $\varphi(x)$ be the variation of $f$ on $s \cap [a, x]$ for $x \ge a$, and minus the variation on $s \cap [x, a]$ for $x < a$. Then $\varphi$ is monotone, and the variation of $f$ on $s \cap [x, y]$ is $\varphi(y) - \varphi(x)$ for $x \le y$ in $s$. A path $g$ has *unit speed* on a set $t$ if its variation on $t \cap [u, w]$ is $w - u$ for all $u \le w$ in $t$.
+
+**Proposition (Parametrization by arc length).** For each $u \in \varphi(s)$ choose $x_u \in s$ with $\varphi(x_u) = u$, and let $g(u) = f(x_u)$. Then $g$ has unit speed on $\varphi(s)$, and $\|g(\varphi(b)) - f(b)\| = 0$ for each $b \in s$.
+
+*Proof.* Let $b \in s$ and $c = x_{\varphi(b)}$. Then $\varphi(c) = \varphi(b)$, so the variation of $f$ between $b$ and $c$ is $0$, and $\|f(c) - f(b)\|$ is at most this variation. This is the second claim. For $u \le w$ in $\varphi(s)$, the points $x_v$ with $v \in \varphi(s) \cap [u, w]$ give the same sums of distances as the points of $s \cap [x_u, x_w]$, up to points at distance $0$. So the variation of $g$ on $\varphi(s) \cap [u, w]$ is $\varphi(x_w) - \varphi(x_u) = w - u$. $\square$
+
+**Proposition (Uniqueness of the unit-speed parametrization).** Let $\psi$ be monotone on $[0, \sigma]$ with $\psi([0, \sigma]) = [0, \tau]$. If $f \circ \psi$ has unit speed on $[0, \sigma]$ and $f$ has unit speed on $[0, \tau]$, then $\psi(y) = y$ for all $y \in [0, \sigma]$.
+
+*Proof.* A monotone change of variable does not change the variation. So for $0 \le y \le \sigma$ the variation of $f \circ \psi$ on $[0, y]$, which is $y$, equals the variation of $f$ on $[\psi(0), \psi(y)]$, which is $\psi(y) - \psi(0)$. The point $\psi(0)$ is the least value of $\psi$, so $\psi(0) = 0$ and $\psi(y) = y$. $\square$
+
+In Mathlib, $g$ is `naturalParameterization f s a`, with the choice made by `Function.invFunOn`, and $\varphi$ is `variationOnFromTo f s a`. The results are these:
+
+- `has_unit_speed_naturalParameterization`: the path `naturalParameterization f s a` has unit speed on `variationOnFromTo f s a '' s`.
+- `edist_naturalParameterization_eq_zero`: the distance from `naturalParameterization f s a (variationOnFromTo f s a b)` to `f b` is `0`, in a pseudo-emetric space.
+- `unique_unit_speed_on_Icc_zero`: the second proposition, from the general `unique_unit_speed`.
 
 ### Examples
 

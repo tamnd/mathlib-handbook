@@ -9,6 +9,8 @@ explains:
   E3: [FormalMultilinearSeries.changeOrigin, HasFPowerSeriesOnBall.changeOrigin, HasFPowerSeriesOnBall.fderiv, AnalyticAt.contDiffAt, HasFPowerSeriesOnBall.differentiableOn]
   E2: [HasFPowerSeriesOnBall.analyticAt_of_mem, HasFPowerSeriesOnBall.analyticOnNhd, isOpen_analyticAt, FormalMultilinearSeries.changeOrigin_radius, HasFPowerSeriesAt.hasStrictFDerivAt, HasFPowerSeriesAt.fderiv_eq, AnalyticAt.fderiv, AnalyticAt.differentiableAt, HasFPowerSeriesOnBall.factorial_smul, HasFPowerSeriesOnBall.hasSum_iteratedFDeriv, HasFPowerSeriesOnBall.iteratedFDeriv_eq_sum, FormalMultilinearSeries.derivSeries, AnalyticOnNhd.iteratedFDeriv]
   E1: auto
+lower:
+  isOpen_analyticAt: "a corollary of HasFPowerSeriesOnBall.changeOrigin, through HasFPowerSeriesOnBall.analyticAt_of_mem on a ball around each point"
 families: []
 requires: [V17.C04, V17.C05, V15.C04]
 reads_with: ["MIL"]
