@@ -4,7 +4,7 @@ kind: theory
 modules:
   - Mathlib.Geometry.Manifold.ChartedSpace
 explains:
-  E3: [ChartedSpace, chartAt, atlas]
+  E3: [ChartedSpace, chartAt, atlas, ChartedSpace.discreteTopology]
   E2: [mem_chart_source, chart_mem_atlas, chart_source_mem_nhds, chartedSpaceSelf, chartAt_self_eq, ModelProd, prodChartedSpace, prodChartedSpace_chartAt, piChartedSpace, ChartedSpace.comp, ChartedSpace.locallyCompactSpace, ChartedSpace.t1Space, ChartedSpace.secondCountable_of_countable_cover, ChartedSpaceCore, ChartedSpaceCore.toChartedSpace]
   E1: auto
 families: []
@@ -88,6 +88,18 @@ The same proof gives local connectedness and local path connectedness. The separ
 
 *Proof.* Let $z \neq y$ in $M$. It is enough to find an open set that contains $z$ and not $y$. Write $\varphi = \varphi_z$. If $y \notin \varphi.\mathrm{source}$, the source is such a set. If $y \in \varphi.\mathrm{source}$, then $\varphi(y) \neq \varphi(z)$, since $\varphi$ is injective on its source. Since $H$ is $T_1$, the set $W = H \setminus \{\varphi(y)\}$ is open and contains $\varphi(z)$. The set $\varphi.\mathrm{source} \cap \varphi^{-1}(W)$ is open, contains $z$, and does not contain $y$. $\square$
 
+**Theorem (Discreteness passes to charted spaces).** Let $M$ be a charted space modelled on $H$. If $H$ is discrete, then $M$ is discrete.
+
+::: mathlib
+`ChartedSpace.discreteTopology` · `Mathlib.Geometry.Manifold.ChartedSpace`
+
+`ChartedSpace.discreteTopology H M` gives `DiscreteTopology M` under `[DiscreteTopology H]`. The model and the space are explicit arguments, as in the other transfer theorems.
+
+<?decl ChartedSpace.discreteTopology?>
+:::
+
+*Proof.* Let $x \in M$ and write $\varphi = \varphi_x$. Since $H$ is discrete, the set $\{\varphi(x)\}$ is open in $H$. By the lemma, the set $S = \varphi.\mathrm{source} \cap \varphi^{-1}(\{\varphi(x)\})$ is open in $M$. It contains $x$. Let $y \in S$. Then $y$ is in the source and $\varphi(y) = \varphi(x)$. By condition 2, $y = \varphi^{-1}(\varphi(y)) = \varphi^{-1}(\varphi(x)) = x$. So $S = \{x\}$, and every singleton of $M$ is open. $\square$
+
 **Example (The line with two origins).** The Hausdorff property does not pass. Let $M = (\mathbb{R} \times \{0, 1\}) / \sim$, where $(t, 0) \sim (t, 1)$ for $t \neq 0$, with the quotient topology. Let $0_0$ and $0_1$ be the classes of $(0, 0)$ and $(0, 1)$. For $i \in \{0, 1\}$, the map $\varphi_i : t \mapsto [(t, i)]$ is a homeomorphism from $\mathbb{R}$ onto the open set $M \setminus \{0_{1-i}\}$, and the two inverses make $M$ a charted space over $\mathbb{R}$. Each neighbourhood of $0_0$ contains $\varphi_0((-\varepsilon, \varepsilon))$ for some $\varepsilon > 0$, and each neighbourhood of $0_1$ contains $\varphi_1((-\varepsilon, \varepsilon))$. These two sets meet in $\varphi_0(\varepsilon / 2) = \varphi_1(\varepsilon / 2)$. So $0_0$ and $0_1$ have no disjoint neighbourhoods, and $M$ is not Hausdorff. The change of charts is the identity of $\mathbb{R} \setminus \{0\}$, so $M$ is even a smooth manifold in the sense of Chapter 2.
 
 **Theorem (Products of charted spaces).** Let $M$ and $M'$ be charted spaces modelled on $H$ and $H'$. The products $e \times e'$ of charts, with the preferred charts $\varphi_x \times \psi_y$, make $M \times M'$ a charted space modelled on $H \times H'$.
@@ -114,6 +126,10 @@ The theorem above is `ChartedSpaceCore H M`: a structure with `atlas : Set (Part
 **Example (The circle).** Let $S^1 = \{(u, v) \in \mathbb{R}^2 : u^2 + v^2 = 1\}$, with $N = (0, 1)$ and $S = (0, -1)$. The stereographic projection from $N$ is $\sigma_N(u, v) = u / (1 - v)$, a homeomorphism from $S^1 \setminus \{N\}$ onto $\mathbb{R}$. Its inverse is $t \mapsto (2t, t^2 - 1) / (t^2 + 1)$. The projection from $S$ is $\sigma_S(u, v) = u / (1 + v)$. On $S^1 \setminus \{N, S\}$, $\sigma_N(u, v)\, \sigma_S(u, v) = u^2 / (1 - v^2) = 1$. So the change of charts is $t \mapsto 1/t$ on $\mathbb{R} \setminus \{0\}$. The two charts make $S^1$ a charted space over $\mathbb{R}$, with the preferred chart $\sigma_N$ at $(u, v)$ when $v \le 0$ and $\sigma_S$ when $v > 0$.
 
 **Example (Change of model).** If $M$ is a charted space over $H'$ and $H'$ over $H$, then $M$ is a charted space over $H$, with the chart $\varphi_x \gg \chi_{\varphi_x(x)}$ at $x$, where $\chi$ is the preferred chart of $H'$. This is the definition `ChartedSpace.comp H H' M`.
+
+**Example (Charted spaces over a point).** Let $H = \{*\}$. A partial homeomorphism from $M$ to $H$ is injective on its source, so its source has at most one point. The chart $\varphi_x$ has the open source $\{x\}$, and $M$ is discrete, as the theorem says. Conversely, every discrete space $M$ is a charted space over $\{*\}$: the chart at $x$ has the source $\{x\}$ and the target $\{*\}$. This is the definition `ChartedSpace.ofDiscreteTopology`, which asks for `[DiscreteTopology M]` and `[Unique H]`. It is not an instance.
+
+**Example (The integers).** Give $\mathbb{Z}$ the discrete topology. With the definition above, $\mathbb{Z}$ is a charted space over a point. It is also a charted space over the discrete space $\{0, 1\}$: the chart at $n$ has the source $\{n\}$ and sends $n$ to $0$. The theorem then gives back the discrete topology on $\mathbb{Z}$. A topology on $\mathbb{Z}$ that is not discrete admits no charted space structure over a discrete model.
 
 ### The library around it
 
@@ -146,6 +162,7 @@ Common errors of a learner:
 5. (B) Let $U \subseteq M$ be open. Write the charts of the charted space on $U$ and prove the conditions.
 6. (B) Let $M$ be the line with two origins. Show that $M$ is $T_1$, locally compact and second countable, and that the classes of $(1/n, 0)$ have two limits.
 7. (C) Show that the projective line $\mathbb{RP}^1 = (\mathbb{R}^2 \setminus \{0\}) / \mathbb{R}^\times$ is a charted space over $\mathbb{R}$ with the two charts $[x : y] \mapsto y/x$ and $[x : y] \mapsto x/y$, built with the theorem on topology from charts. Show that this topology is the quotient topology. Hint: the change of charts is $t \mapsto 1/t$.
+8. (B) Give a charted space $M$ that is discrete over a model $H$ that is not discrete. So the converse of the theorem on discreteness fails. Hint: a chart target only needs to be an open subset of $H$, so take $H = [0, 1] \cup \{2\} \subseteq \mathbb{R}$.
 
 ### Notes and history
 

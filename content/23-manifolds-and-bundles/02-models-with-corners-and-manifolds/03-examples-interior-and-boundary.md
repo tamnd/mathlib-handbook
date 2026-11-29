@@ -12,8 +12,8 @@ modules:
   - Mathlib.Geometry.Manifold.Metrizable
   - Mathlib.Geometry.Manifold.Bordism
 explains:
-  E3: [ModelWithCorners.IsInteriorPoint, ModelWithCorners.boundary, modelWithCornersEuclideanHalfSpace, ModelWithCorners.isInteriorPoint_iff_of_mem_atlas]
-  E2: [EuclideanHalfSpace, EuclideanQuadrant, modelWithCornersEuclideanQuadrant, range_modelWithCornersEuclideanHalfSpace, interior_range_modelWithCornersEuclideanHalfSpace, frontier_range_modelWithCornersEuclideanHalfSpace, modelWithCornersEuclideanHalfSpace_symm_apply, range_modelWithCornersEuclideanQuadrant, interior_range_modelWithCornersEuclideanQuadrant, IccLeftChart, IccRightChart, instIccChartedSpace, instIsManifoldIcc, boundary_Icc, Icc_isBoundaryPoint_bot, Icc_isInteriorPoint_interior, stereographic, stereographic', EuclideanSpace.instIsManifoldSphere, Units.instChartedSpace, Units.instIsManifoldModelWithCornersSelf, Units.contMDiff_val, MulAction.instChartedSpaceQuotient, ModelWithCorners.IsBoundaryPoint, ModelWithCorners.interior, ModelWithCorners.isInteriorPoint_iff, ModelWithCorners.isInteriorPoint_or_isBoundaryPoint, ModelWithCorners.compl_interior, ModelWithCorners.mem_interior_range_of_mem_interior_range_of_mem_atlas, ModelWithCorners.isBoundaryPoint_iff_of_mem_atlas, ModelWithCorners.isOpen_interior, ModelWithCorners.isClosed_boundary, DifferentiableAt.mem_interior_convex_of_surjective_fderiv, BoundarylessManifold, ModelWithCorners.instBoundarylessManifold, ModelWithCorners.Boundaryless.iff_boundary_eq_empty, ModelWithCorners.interior_prod, ModelWithCorners.boundary_prod, MDifferentiable.exists_eq_const_of_compactSpace, MDifferentiable.apply_eq_of_compactSpace, Manifold.metrizableSpace]
+  E3: [ModelWithCorners.IsInteriorPoint, ModelWithCorners.boundary, modelWithCornersEuclideanHalfSpace, ModelWithCorners.isInteriorPoint_iff_of_mem_atlas, ModelWithCorners.interior, instIsManifoldIcc]
+  E2: [EuclideanHalfSpace, EuclideanQuadrant, modelWithCornersEuclideanQuadrant, range_modelWithCornersEuclideanHalfSpace, interior_range_modelWithCornersEuclideanHalfSpace, frontier_range_modelWithCornersEuclideanHalfSpace, modelWithCornersEuclideanHalfSpace_symm_apply, range_modelWithCornersEuclideanQuadrant, interior_range_modelWithCornersEuclideanQuadrant, IccLeftChart, IccRightChart, instIccChartedSpace, boundary_Icc, Icc_isBoundaryPoint_bot, Icc_isInteriorPoint_interior, stereographic, stereographic', Units.instChartedSpace, Units.instIsManifoldModelWithCornersSelf, Units.contMDiff_val, MulAction.instChartedSpaceQuotient, ModelWithCorners.IsBoundaryPoint, ModelWithCorners.isInteriorPoint_iff, ModelWithCorners.isInteriorPoint_or_isBoundaryPoint, ModelWithCorners.compl_interior, ModelWithCorners.mem_interior_range_of_mem_interior_range_of_mem_atlas, ModelWithCorners.isBoundaryPoint_iff_of_mem_atlas, ModelWithCorners.isOpen_interior, ModelWithCorners.isClosed_boundary, DifferentiableAt.mem_interior_convex_of_surjective_fderiv, BoundarylessManifold, ModelWithCorners.instBoundarylessManifold, ModelWithCorners.Boundaryless.iff_boundary_eq_empty, ModelWithCorners.interior_prod, ModelWithCorners.boundary_prod, MDifferentiable.exists_eq_const_of_compactSpace, MDifferentiable.apply_eq_of_compactSpace, Manifold.metrizableSpace]
   E1: auto
 families: []
 requires: [V23.C01, V16.C01, V16.C05, V17.C04]
@@ -65,6 +65,19 @@ The target is the intersection of $\mathrm{range}\, I$ with an open set that con
 <?decl BoundarylessManifold?>
 :::
 
+The interior is the part of $M$ where the manifold looks like an open subset of $E$. Its first properties come from the remark above. The interior and the boundary are complementary, so their union is $M$. If $U \subseteq M$ is open, the chart of $U$ at $x$ is the restriction of $\varphi_x$, with the same value at $x$, so the interior of $U$ is $U \cap \mathrm{int}\, M$. If $M$ is boundaryless, its interior is $M$. On a $C^n$ manifold with $n \ge 1$ the interior is open, by the corollary below.
+
+::: mathlib
+`ModelWithCorners.interior` · `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary`
+
+`I.interior M` is the set `{x : M | I.IsInteriorPoint x}`, with the manifold `M` explicit. The first properties are `interior_union_boundary_eq_univ`, `interior_open` for an open subset `u : Opens M`, `interior_eq_univ` under `[BoundarylessManifold I M]`, and `isOpen_interior` under `[IsManifold I n M]` with `n ≠ 0`.
+
+<?decl ModelWithCorners.interior?>
+<?decl ModelWithCorners.interior_union_boundary_eq_univ?>
+<?decl ModelWithCorners.interior_open?>
+<?decl ModelWithCorners.interior_eq_univ?>
+:::
+
 ### Theorems and proofs
 
 **Theorem (The half space).** The range of $\mathcal{R}\partial^n$ is $\{y_0 \ge 0\}$, its interior is $\{y_0 > 0\}$ and its frontier is $\{y_0 = 0\}$.
@@ -89,6 +102,17 @@ Let $z = e_I(x)$ and $\Phi = \Phi_{e, e'}$, with source $S = e_I.\mathrm{target}
 
 *Proof.* The charts map $[a, b)$ and $(a, b]$ homeomorphically onto $[0, b - a)$, which is open in $H^1$. The change of charts on $(a, b)$ is $t \mapsto (b - a) - t$ on $(0, b - a)$, an affine map, so it is $C^\infty$. Apply the corollary. The first chart sends $a$ to $0$, in the frontier of $[0, b - a)$, and the second sends $b$ to $0$. So $a$ and $b$ are boundary points. A point $p$ with $a < p < b$ goes to $p - a \in (0, b - a)$, an interior point of the target. $\square$
 
+The change of charts $t \mapsto (b - a) - t$ is affine, so it is analytic, and the same proof gives a $C^n$ manifold for every order $n$, with $n = \omega$ included.
+
+::: mathlib
+`instIsManifoldIcc` · `Mathlib.Geometry.Manifold.Instances.Real`
+
+`instIsManifoldIcc x y` is an instance `IsManifold (𝓡∂ 1) n (Icc x y)` for every `n`, under `[Fact (x < y)]`. The charted space is `instIccChartedSpace`, with the two charts `IccLeftChart` and `IccRightChart`. The interior points are given by `Icc_isInteriorPoint_interior`.
+
+<?decl instIsManifoldIcc?>
+<?decl Icc_isInteriorPoint_interior?>
+:::
+
 ::: mathlib
 `ModelWithCorners.isInteriorPoint_iff_of_mem_atlas` · `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary`
 
@@ -102,15 +126,19 @@ The theorem has the hypotheses `[IsManifold I n M]`, `n ≠ 0`, `e ∈ atlas H M
 
 ### Examples
 
-**Example (The sphere).** Let $E$ be a real inner product space of dimension $n + 1$ and $S$ its unit sphere. For a unit vector $v$, the stereographic projection from $v$ maps $S \setminus \{v\}$ onto the hyperplane $v^\perp$ by $x \mapsto \frac{2}{1 - \langle v, x \rangle}\, p(x)$, with $p$ the orthogonal projection onto $v^\perp$. After an isometry $v^\perp \cong \mathbb{R}^n$, the projections from $v$ and $-v$ cover $S$, and the changes of charts are analytic. Mathlib uses the projection from $-x$ as the chart at $x$, and `EuclideanSpace.instIsManifoldSphere` gives an analytic manifold with model $\mathcal{R}^n$.
+**Example (The sphere).** Let $E$ be a real inner product space of dimension $n + 1$ and $S$ its unit sphere. For a unit vector $v$, the stereographic projection from $v$ maps $S \setminus \{v\}$ onto the hyperplane $v^\perp$ by $x \mapsto \frac{2}{1 - \langle v, x \rangle}\, p(x)$, with $p$ the orthogonal projection onto $v^\perp$. After an isometry $v^\perp \cong \mathbb{R}^n$, the projections from $v$ and $-v$ cover $S$, and the changes of charts are analytic. Mathlib uses the projection from $-x$ as the chart at $x$, and `EuclideanSpace.instIsManifoldSphere` gives an analytic manifold with model $\mathcal{R}^n$. Section 5 of this chapter proves it in full.
 
-**Example (Units of a Banach algebra).** Let $R$ be a complete normed ring. The units $R^\times$ form an open subset of $R$, and the inclusion $R^\times \to R$ is a single chart with source $R^\times$ (`Units.chartAt_source`). The changes of charts are identities, so $R^\times$ is a manifold with the trivial model of $R$ for every $n$ (`Units.instIsManifoldModelWithCornersSelf`).
+**Example (Units of a Banach algebra).** Let $R$ be a complete normed ring. The units $R^\times$ form an open subset of $R$, and the inclusion $R^\times \to R$ is a single chart with source $R^\times$ (`Units.chartAt_source`). The changes of charts are identities, so $R^\times$ is a manifold with the trivial model of $R$ for every $n$ (`Units.instIsManifoldModelWithCornersSelf`). Section 5 of this chapter proves that $R^\times$ is a Lie group.
 
 **Example (Quotients).** If a group $G$ acts on a charted space $M$ freely, properly discontinuously and continuously, and $M$ is Hausdorff and locally compact, the quotient map is a covering map. So it is a local homeomorphism, and the charts of $M$ give charts of the quotient (`MulAction.instChartedSpaceQuotient`). The index of this edition has no declaration for the manifold structure of the quotient of a smooth action.
 
 **Example (Products).** The boundary of $M \times N$ is $(\partial M \times N) \cup (M \times \partial N)$ (`boundary_prod`), and the interior is the product of the interiors (`interior_prod`).
 
 **Example (A boundaryless manifold with a boundary model).** The open half space $\{y_0 > 0\}$ is an open subset of $H^n$ and a manifold with model $\mathcal{R}\partial^n$. It is a `BoundarylessManifold`, but the model is not `Boundaryless`.
+
+**Example (The unit interval).** Take $a = 0$ and $b = 1$. The instance `instIsManifoldIcc 0 1` makes $[0, 1]$ a $C^\infty$ manifold with model $\mathcal{R}\partial^1$, with the charts $z \mapsto z$ on $[0, 1)$ and $z \mapsto 1 - z$ on $(0, 1]$. Its interior is $(0, 1)$ and its boundary is $\{0, 1\}$, by the theorem on the interval.
+
+**Example (Interiors).** The interior of $\mathbb{R}^n$ with the model $\mathcal{R}^n$ is $\mathbb{R}^n$, since the model is boundaryless. The interior of $H^n$ with the model $\mathcal{R}\partial^n$ is $\{y_0 > 0\}$ by the theorem on the half space, since the chart of $H^n$ is the identity. The interior of the open set $(0, 1] \subseteq [0, 1]$ is $(0, 1) \cap (0, 1] = (0, 1)$, by the property of open subsets.
 
 ### The library around it
 
@@ -136,6 +164,8 @@ Common errors of a learner:
 6. (B) Compute the stereographic projection of the circle from $(0, 1)$ and from $(0, -1)$, and the change of charts.
 7. (C) Show that the half space $H^1$ and the line $\mathbb{R}$ are not diffeomorphic as $C^1$ manifolds, with the boundary.
 8. (C) Show that if $M$ is a $C^1$ manifold with model $\mathcal{R}\partial^n$, then $\partial M$ with the restrictions of the charts is a charted space over $\mathbb{R}^{n-1}$, for $n \ge 2$.
+9. (A) Let $U \subseteq M$ be open. Prove that the interior of $U$ is $U \cap \mathrm{int}\, M$, from the definition of interior points. Deduce the interior of $[0, 1) \subseteq [0, 1]$.
+10. (B) Let $h : [a, b] \to [0, 1]$, $h(z) = (z - a)/(b - a)$. Read $h$ in each of the four pairs of charts of the theorem, where it is defined, and show that it is affine there. Deduce that $h$ and $h^{-1}$ are $C^\infty$ in charts.
 
 ### Notes and history
 

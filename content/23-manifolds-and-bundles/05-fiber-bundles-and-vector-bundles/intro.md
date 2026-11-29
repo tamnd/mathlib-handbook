@@ -8,4 +8,6 @@ Section 2 adds linear structure. It defines topological vector bundles, the line
 
 Section 3 adds smoothness. A vector bundle over a manifold is smooth if its transition functions are smooth. Its total space is then a manifold. The tangent bundle of a manifold is the main example: its transition functions are the derivatives of the changes of charts. The section proves that the tangent map of a $C^{n}$ map is $C^{n-1}$ and closes with a short account of Riemannian manifolds.
 
+Section 4 proves that the trivial bundle, the Whitney sum, the bundle of continuous linear maps and the pullback along a smooth map are smooth vector bundles. Section 5 defines Riemannian metrics of class $C^n$ and Riemannian manifolds, proves that the Riemannian distance satisfies the triangle inequality, and proves that an inner product space is a Riemannian manifold.
+
 The chapter needs Chapters 2 and 3 and the derivative of Chapter 4, the topology of Volume 13, and the normed spaces of continuous linear maps of Volume 16. Chapter 6 uses smooth vector bundles to glue sections with partitions of unity. Chapter 8 studies smooth sections of the tangent bundle, which are the vector fields.

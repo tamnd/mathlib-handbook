@@ -6,8 +6,8 @@ modules:
   - Mathlib.Geometry.Manifold.MFDeriv.Basic
   - Mathlib.Geometry.Manifold.MFDeriv.UniqueDifferential
 explains:
-  E3: [mfderiv, MDifferentiableAt, HasMFDerivAt]
-  E2: [MDifferentiableWithinAt, HasMFDerivWithinAt, mfderivWithin, MDifferentiable, UniqueMDiffWithinAt, UniqueMDiffOn, tangentMap, tangentMapWithin, mdifferentiableAt_iff, MDifferentiableAt.continuousAt, mfderiv_zero_of_not_mdifferentiableAt, MDifferentiableAt.hasMFDerivAt, HasMFDerivAt.mfderiv, UniqueMDiffWithinAt.eq, uniqueMDiffWithinAt_univ, uniqueMDiffOn_univ, IsOpen.uniqueMDiffOn, mfderivWithin_eq_mfderiv, HasMFDerivAt.comp, HasMFDerivWithinAt.comp, mfderiv_comp, MDifferentiableAt.comp, tangentMap_comp, writtenInExtChartAt_comp, ContMDiffAt.mdifferentiableAt, ContMDiff.mdifferentiable, mdifferentiableWithinAt_iff_of_mem_source, OpenPartialHomeomorph.MDifferentiable, UniqueMDiffOn.uniqueMDiffOn_preimage, UniqueMDiffOn.uniqueDiffOn_target_inter]
+  E3: [mfderiv, MDifferentiableAt, HasMFDerivAt, tangentMap]
+  E2: [MDifferentiableWithinAt, HasMFDerivWithinAt, mfderivWithin, MDifferentiable, UniqueMDiffWithinAt, UniqueMDiffOn, tangentMapWithin, mdifferentiableAt_iff, MDifferentiableAt.continuousAt, mfderiv_zero_of_not_mdifferentiableAt, MDifferentiableAt.hasMFDerivAt, HasMFDerivAt.mfderiv, UniqueMDiffWithinAt.eq, uniqueMDiffWithinAt_univ, uniqueMDiffOn_univ, IsOpen.uniqueMDiffOn, mfderivWithin_eq_mfderiv, HasMFDerivAt.comp, HasMFDerivWithinAt.comp, mfderiv_comp, MDifferentiableAt.comp, tangentMap_comp, writtenInExtChartAt_comp, ContMDiffAt.mdifferentiableAt, ContMDiff.mdifferentiable, mdifferentiableWithinAt_iff_of_mem_source, OpenPartialHomeomorph.MDifferentiable, UniqueMDiffOn.uniqueMDiffOn_preimage, UniqueMDiffOn.uniqueDiffOn_target_inter]
   E1: auto
 families: []
 requires: [V23.C02, V23.C03, V17.C01, V17.C02]
@@ -52,8 +52,6 @@ The derivative in charts is taken within $R$. When $M$ has a boundary, $R$ is a 
 
 **Definition (Unique differentials).** A set $s \subseteq M$ has unique differentials at $x$ if $\varphi_x^{-1}(s) \cap R$ has unique differentials at $\varphi_x(x)$ in the sense of Volume 17: its tangent cone spans a dense subspace of $E$.
 
-**Definition (Tangent map).** The tangent map of $f$ sends a pair $(x, v)$ with $v \in T_xM$ to $(f(x), Df(x)v)$. It acts between the tangent bundles of Chapter 5.
-
 ::: mathlib
 `mfderiv` · `Mathlib.Geometry.Manifold.MFDeriv.Defs`
 
@@ -64,8 +62,21 @@ The derivative in charts is taken within $R$. When $M$ has a boundary, $R$ is a 
 <?decl HasMFDerivAt?>
 <?decl mfderiv?>
 <?decl UniqueMDiffWithinAt?>
-<?decl tangentMap?>
 :::
+
+**Definition (Tangent map).** The tangent map of $f : M \to M'$ is the map $Tf : TM \to TM'$ that sends a pair $(x, v)$ with $v \in T_xM$ to $(f(x), Df(x)v)$.
+
+::: mathlib
+`tangentMap` · `Mathlib.Geometry.Manifold.MFDeriv.Defs`
+
+`tangentMap I I' f` is a map `TangentBundle I M → TangentBundle I' M'` between the tangent bundles of Chapter 2, Section 1. It sends `p` to the pair of `f p.proj` and `mfderiv I I' f p.proj p.snd`. The lemma `tangentMap_snd` says that the second component is the value of `mfderiv`, by definition. `tangentMapWithin` uses `mfderivWithin` in the same way. The notation of Chapter 3 writes `tangentMap% f`.
+
+<?decl tangentMap?>
+<?decl tangentMap_snd?>
+<?decl tangentMapWithin?>
+:::
+
+The tangent map collects the derivatives of $f$ at all points in one map. A point of $TM$ is a point of $M$ together with a velocity at that point, and $Tf$ moves both: the point by $f$ and the velocity by $Df$. So $Tf$ is a map between spaces, and one can ask if it is continuous or smooth. Chapter 5 gives $TM$ its manifold structure and proves that $Tf$ is $C^m$ when $f$ is $C^n$ with $m + 1 \le n$. The tangent map commutes with the projections: the base point of $Tf(x, v)$ is $f(x)$. It is linear on each fiber, because $Df(x)$ is linear. Where $f$ is not differentiable at $x$, $Tf$ sends the fiber at $x$ to the zero vector at $f(x)$, by the junk value of `mfderiv`. The theorem below says that $T$ preserves identities and compositions.
 
 ### Theorems and proofs
 
@@ -96,7 +107,25 @@ The source of $\psi$ is an open neighbourhood of $f(x)$, and $f$ is continuous a
 
 The formula follows: by uniqueness $Df(x)$ and $Dg(f(x))$ are derivatives, so $Dg(f(x)) \circ Df(x)$ is a derivative of $g \circ f$, and by uniqueness again it is $D(g \circ f)(x)$. $\square$
 
-The proof uses only the preferred charts, and the chart $\psi$ cancels. So Mathlib proves the chain rule without the class `IsManifold`. The version within sets needs $s \subseteq f^{-1}(u)$, and the formula for `mfderivWithin` needs unique differentials of $s$ at $x$.
+**Theorem (Functoriality of the tangent map).** The tangent map of the identity of $M$ is the identity of $TM$. If $f : M \to M'$ and $g : M' \to M''$ are differentiable at every point, then $T(g \circ f) = Tg \circ Tf$.
+
+*Proof.* Let $x \in M$. The identity of $M$ written in the charts at $x$ is $\varphi_x \circ \varphi_x^{-1}$, which is the identity on the target of $\varphi_x$. The target of $\varphi_x$ is a neighbourhood of $\varphi_x(x)$ within $R$. So the identity of $M$ has derivative $\mathrm{id}_E$ at $x$, and $D\,\mathrm{id}(x) = \mathrm{id}_E$ by uniqueness, as in the chain rule. So $T\,\mathrm{id}(x, v) = (x, v)$. For the second claim let $(x, v) \in TM$. By the chain rule, $D(g \circ f)(x) = Dg(f(x)) \circ Df(x)$. So
+$$T(g \circ f)(x, v) = (g(f(x)), Dg(f(x))(Df(x)v)) = Tg(f(x), Df(x)v) = Tg(Tf(x, v)).$$
+$\square$
+
+Mathlib proves `tangentMap_id` by the computation of `mfderiv_id` of Section 2, and `tangentMap_comp` from `tangentMap_comp_at`, the same identity at one point of $TM$.
+
+::: mathlib
+`tangentMap_comp` · `Mathlib.Geometry.Manifold.MFDeriv.Basic`
+
+`tangentMap_comp` takes `MDifferentiable I' I'' g` and `MDifferentiable I I' f` and gives the equation of functions. `tangentMap_comp_at` asks for differentiability only at the base point. Without these hypotheses the formula can fail, because the junk value $0$ does not compose.
+
+<?decl tangentMap_id?>
+<?decl tangentMap_comp?>
+<?decl tangentMap_comp_at?>
+:::
+
+The proof of the chain rule uses only the preferred charts, and the chart $\psi$ cancels. So Mathlib proves the chain rule without the class `IsManifold`. The version within sets needs $s \subseteq f^{-1}(u)$, and the formula for `mfderivWithin` needs unique differentials of $s$ at $x$.
 
 **Theorem ($C^n$ maps are differentiable).** Let $n \ge 1$ in `WithTop ℕ∞`. If $f$ is $C^n$ at $x$, then $f$ is differentiable at $x$.
 
@@ -115,6 +144,12 @@ This is where `IsManifold` enters. Mathlib states the theorem as `mdifferentiabl
 **Example (The junk value).** Let $f(t) = |t|$ on $\mathbb{R}$. It is not differentiable at $0$, so `mfderiv` of $f$ at $0$ is $0$, although $0$ is not a derivative of $f$ at $0$.
 
 **Example (A point of the boundary).** Let $M = [0, \infty)$ with the model of the half-line, so that $R = [0, \infty)$ and the charts are inclusions. Let $f(t) = t^2 + 3t$, with values in $\mathbb{R}$. At $0$ the difference quotients along $R$ are $(h^2 + 3h)/h = h + 3 \to 3$ for $h \to 0^+$. So $f$ has derivative $v \mapsto 3v$ within $R$. The tangent cone of $R$ at $0$ is $[0, \infty)$, which spans $\mathbb{R}$, so the derivative is unique. It is defined on all of $T_0M = \mathbb{R}$, also on the vectors $v < 0$ that point out of $M$.
+
+**Example (The tangent map of a map between normed spaces).** Let $f : \mathbb{R}^2 \to \mathbb{R}$, $f(u, w) = u^2 w$, with the trivial models. Then $Df(u, w)(h, k) = 2uw\,h + u^2 k$, and
+$$Tf((u, w), (h, k)) = (u^2 w, 2uw\,h + u^2 k).$$
+At the point $(1, 2)$ with the velocity $(1, 0)$ the result is $(2, 4)$: the point $2$ of $\mathbb{R}$ with the velocity $4$.
+
+**Example (The tangent map of a non-differentiable map).** Let $f(t) = |t|$ on $\mathbb{R}$. For $t \neq 0$, $Tf(t, v) = (|t|, \operatorname{sign}(t)v)$. At $t = 0$ the junk value gives $Tf(0, v) = (0, 0)$ for each $v$. The map $Tf$ is not continuous at $(0, 1)$: the points $(t, 1)$ with $t > 0$ go to $(t, 1)$, which tends to $(0, 1)$ and not to $(0, 0)$. So $Tf$ need not be continuous when $f$ is not $C^1$.
 
 **Example (A set without unique differentials).** Let $s = \mathbb{R} \times \{0\} \subseteq \mathbb{R}^2$ and $f(u, w) = uw$. For each $c \in \mathbb{R}$, the map $L_c(h, k) = ck$ is a derivative of $f$ at $0$ within $s$, because $f$ and $L_c$ both vanish on $s$. The tangent cone of $s$ at $0$ is the line $s$, which does not span $\mathbb{R}^2$. The value of `mfderivWithin` within $s$ is one of these maps, chosen by the definition, and no lemma identifies it.
 
@@ -149,7 +184,8 @@ Common errors of a learner:
 3. (B) Prove the chain rule within sets: if $f$ has derivative $A$ at $x$ within $s$, $g$ has derivative $B$ at $f(x)$ within $u$, and $s \subseteq f^{-1}(u)$, then $g \circ f$ has derivative $B \circ A$ at $x$ within $s$. Hint: check that $f_x$ maps $\varphi_x^{-1}(s) \cap R$ into $\psi^{-1}(u) \cap R'$ near $\varphi_x(x)$.
 4. (B) Let $s$ and $t$ have unique differentials at $x$ and $y$. Prove that $s \times t$ has unique differentials at $(x, y)$. Hint: the extended chart of a product is the product of the extended charts.
 5. (B) Give a map $f : \mathbb{R} \to \mathbb{R}$ with `mfderiv f 0 = 0` that is not differentiable at $0$, and one that is. Explain why the equation alone does not decide between them.
-6. (C) Let $M$ be of class $C^1$ and $e$ a chart of its atlas. Prove that $e : M \to H$, with the model $I$ on $H$, is differentiable on its source. Hint: apply the independence of the charts with the chart $e$ at the source.
+6. (B) Let $f, g : \mathbb{R} \to \mathbb{R}$ with $f(t) = |t|$ and $g(t) = t^2$. Compute $T(g \circ f)$ and $Tg \circ Tf$ at the point $(0, 1)$ of $T\mathbb{R}$. Explain why they agree here. Then let $f(t) = t^{1/3}$ be the real cube root and $g(t) = t^3$, and show that $T(g \circ f)(0, 1) \neq Tg(Tf(0, 1))$. Hint: $g \circ f$ is the identity, and $f$ is not differentiable at $0$.
+7. (C) Let $M$ be of class $C^1$ and $e$ a chart of its atlas. Prove that $e : M \to H$, with the model $I$ on $H$, is differentiable on its source. Hint: apply the independence of the charts with the chart $e$ at the source.
 
 ### Notes and history
 
