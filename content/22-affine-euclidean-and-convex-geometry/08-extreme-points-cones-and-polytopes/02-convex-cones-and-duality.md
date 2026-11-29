@@ -252,7 +252,7 @@ The module on tensor products of cones has the definitions and the theorem on te
 
 ### Notes and history
 
-Farkas published his lemma on linear inequalities in 1902. Minkowski studied cones and polyhedra in his geometry of numbers, and Weyl proved the equivalence of the two descriptions of polyhedral cones in 1935. The file on convex cones names Yury Kudryashov and Frédéric Dupuis as authors. The file on pointed cones names Apurva Nakade, the dual cone Yaël Dillies, the duals of finite sets Martin Winter, the faces Olivia Röhrig, and the simplicial cones and tensor products Bjørn Solheim.
+The lemma on linear inequalities carries the name of Farkas. The equivalence of the two descriptions of polyhedral cones carries the names of Minkowski and Weyl in the textbooks. The file on convex cones names Yury Kudryashov and Frédéric Dupuis as authors. The file on pointed cones names Apurva Nakade, the dual cone Yaël Dillies, the duals of finite sets Martin Winter, the faces Olivia Röhrig, and the simplicial cones and tensor products Bjørn Solheim.
 
 ### Reference
 

@@ -10,6 +10,9 @@ explains:
   E3: [IsExtreme, Set.extremePoints, IsExposed, Set.exposedPoints, closure_convexHull_extremePoints, IsCompact.extremePoints_nonempty, intrinsicInterior, Set.Nonempty.intrinsicInterior]
   E2: [mem_extremePoints, IsExtreme.trans, isExtreme_sInter, IsExtreme.extremePoints_eq, extremePoints_convexHull_subset, Convex.mem_extremePoints_iff_convex_sdiff, IsExposed.isExtreme]
   E1: auto
+lower:
+  Convex.mem_extremePoints_iff_convex_sdiff: "a test for extreme points of a convex set, used to prove extremePoints_convexHull_subset"
+  IsExposed.isExtreme: "a first property of the definition IsExposed: it relates exposed sets to the sets of IsExtreme"
 families: []
 requires: [V07, V13, V16.C05, V22.C02, V22.C06, V22.C07]
 reads_with: ["MIL"]
@@ -48,11 +51,15 @@ Let $E$ be a real vector space and $A \subseteq E$. The open segment $]x, y[$ is
 
 *Proof.* (1) Let $x, y \in A$ and $z \in C$ with $z \in\, ]x, y[$. Since $C \subseteq B$ and $B$ is extreme, $x, y \in B$. Since $C$ is extreme in $B$, $x, y \in C$. (2) is immediate from the definition. (3) Apply (1) with $C = \{x\}$ for one inclusion. For the other, a point of $B$ that is extreme in $A$ is extreme in the smaller set $B$. $\square$
 
-For convex $A$ and $x \in A$, $x \in \mathrm{ext}(A)$ if and only if $A \setminus \{x\}$ is convex: a segment of $A \setminus \{x\}$ cannot pass through an extreme point $x$, and conversely $x \in\, ]x_1, x_2[$ with $x_1, x_2 \ne x$ breaks the convexity of $A \setminus \{x\}$. By Chapter 7, Section 1, this is also $x \notin \mathrm{conv}(A \setminus \{x\})$.
+**Proposition.** Let $A$ be convex and $x \in A$. Then $x \in \mathrm{ext}(A)$ if and only if $A \setminus \{x\}$ is convex.
+
+*Proof.* Let $x$ be extreme and $y, z \in A \setminus \{x\}$. The segment $[y, z]$ lies in $A$. If it contained $x$, then $x$ would be in $]y, z[$, because $x \ne y, z$, and extremality would give $y = z = x$, which is false. So $[y, z] \subseteq A \setminus \{x\}$. Conversely, let $A \setminus \{x\}$ be convex and $x \in\, ]x_1, x_2[$ with $x_1, x_2 \in A$. If $x_1, x_2 \ne x$, convexity puts $x$ in $A \setminus \{x\}$, which is false, so $x_1 = x$ or $x_2 = x$. $\square$
+
+By Chapter 7, Section 1, the condition is also $x \notin \mathrm{conv}(A \setminus \{x\})$.
 
 **Lemma (extreme points of a hull).** $\mathrm{ext}(\mathrm{conv}(A)) \subseteq A$.
 
-*Proof.* Let $x \in \mathrm{conv}(A) \setminus A$. Then $A \subseteq \mathrm{conv}(A) \setminus \{x\}$. If $x$ were extreme in $\mathrm{conv}(A)$, the remark above would make $\mathrm{conv}(A) \setminus \{x\}$ a convex set that contains $A$, so it would contain $\mathrm{conv}(A)$ and therefore $x$. $\square$
+*Proof.* Let $x \in \mathrm{conv}(A) \setminus A$. Then $A \subseteq \mathrm{conv}(A) \setminus \{x\}$. If $x$ were extreme in $\mathrm{conv}(A)$, the proposition above would make $\mathrm{conv}(A) \setminus \{x\}$ a convex set that contains $A$, so it would contain $\mathrm{conv}(A)$ and therefore $x$. $\square$
 
 **Lemma (exposed is extreme).** An exposed subset is extreme. In particular an exposed point is extreme.
 
@@ -85,7 +92,7 @@ Sketch of the Mathlib proof. Zorn's lemma gives a minimal nonempty closed extrem
 ::: mathlib
 `IsExtreme` · `Mathlib.Analysis.Convex.Extreme`
 
-`Set.extremePoints 𝕜 A` is defined by `mem_extremePoints`. The lemma on extreme sets is `IsExtreme.trans`, `isExtreme_sInter` and `IsExtreme.extremePoints_eq`. `Convex.mem_extremePoints_iff_convex_sdiff` is the remark after it, and `extremePoints_convexHull_subset` is the lemma on hulls.
+`Set.extremePoints 𝕜 A` is defined by `mem_extremePoints`. The lemma on extreme sets is `IsExtreme.trans`, `isExtreme_sInter` and `IsExtreme.extremePoints_eq`. `Convex.mem_extremePoints_iff_convex_sdiff` is the proposition after it, and `extremePoints_convexHull_subset` is the lemma on hulls.
 
 <?decl IsExtreme?>
 :::
@@ -135,7 +142,7 @@ The docstring of the file states that the theorem of Minkowski is not in Mathlib
 
 ### Notes and history
 
-Minkowski proved the finite-dimensional theorem in his work on convex bodies, published after his death in 1911. Krein and Milman proved the general theorem in 1940. The Mathlib files on extreme and exposed sets name Yaël Dillies and Bhavik Mehta as authors, the file on Krein-Milman names Yaël Dillies, and the file on the intrinsic interior names Paul Reichert and Yaël Dillies.
+The finite-dimensional theorem carries the name of Minkowski in the textbooks, and the general theorem carries the names of Krein and Milman. The Mathlib files on extreme and exposed sets name Yaël Dillies and Bhavik Mehta as authors, the file on Krein-Milman names Yaël Dillies, and the file on the intrinsic interior names Paul Reichert and Yaël Dillies.
 
 ### Reference
 

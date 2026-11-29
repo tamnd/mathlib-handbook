@@ -7,8 +7,10 @@ modules:
   - Mathlib.Geometry.Euclidean.Angle.Unoriented.RightAngle
 explains:
   E3: [EuclideanGeometry.exterior_angle_eq_angle_add_angle, EuclideanGeometry.dist_sq_mul_dist_add_dist_sq_mul_dist, EuclideanGeometry.dist_sq_add_dist_sq_eq_two_mul_dist_midpoint_sq_add_half_dist_sq, EuclideanGeometry.dist_sq_add_dist_sq_eq_dist_sq_add_dist_sq_of_angle_eq_pi_div_two, EuclideanGeometry.dist_sq_eq_dist_mul_dist_of_angle_eq_pi_div_two]
-  E2: []
+  E2: [EuclideanGeometry.dist_sq_add_dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two]
   E1: auto
+lower:
+  EuclideanGeometry.dist_sq_add_dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two: "the if and only if form of the British flag theorem EuclideanGeometry.dist_sq_add_dist_sq_eq_dist_sq_add_dist_sq_of_angle_eq_pi_div_two, with the same proof"
 families: []
 requires: [V07, V13, V15.C06, V16.C06, V22.C01, V22.C02]
 reads_with: ["MIL"]
@@ -106,6 +108,14 @@ The hypotheses say that $a, b, c, d$ are the vertices of a rectangle in this ord
 
 <?decl EuclideanGeometry.dist_sq_add_dist_sq_eq_dist_sq_add_dist_sq_of_angle_eq_pi_div_two?>
 :::
+
+**Corollary (converse of the British flag theorem).** Let $a, b, c, d \in P$ with $\operatorname{mid}(a, c) = \operatorname{mid}(b, d)$, and let $p \in P$. Then $d(p, a)^2 + d(p, c)^2 = d(p, b)^2 + d(p, d)^2$ if and only if $\angle bad = \pi/2$.
+
+*Proof.* With the notation of the proof above, the two sides differ by $\tfrac12\big(d(a, c)^2 - d(b, d)^2\big) = \tfrac12\big(\|u + w\|^2 - \|u - w\|^2\big) = 2\langle u, w\rangle$. So the equation holds if and only if $\langle u, w\rangle = 0$, that is, if and only if $\angle bad = \pi/2$ by Section 1. $\square$
+
+So among parallelograms, the equation of the British flag for one point $p$ characterizes the rectangles. In Mathlib the angle with the zero vector is $\pi/2$, so the corollary also holds for a degenerate parallelogram with $b = a$ or $d = a$. This uses `InnerProductGeometry.inner_eq_zero_iff_angle_eq_pi_div_two`.
+
+- `EuclideanGeometry.dist_sq_add_dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two`: for `h : midpoint ℝ a c = midpoint ℝ b d` and each `p`, the equation of the British flag holds if and only if `∠ b a d = π / 2`.
 
 **Theorem (altitude of a right triangle).** Let $p_1, p_2, p_3, p_4 \in P$ with $p_4$ strictly between $p_1$ and $p_3$, $\angle p_1 p_4 p_2 = \pi/2$ and $\angle p_1 p_2 p_3 = \pi/2$. Then
 $$d(p_2, p_4)^2 = d(p_1, p_4)\, d(p_3, p_4).$$

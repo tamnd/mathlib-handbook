@@ -9,8 +9,13 @@ modules:
   - Mathlib.LinearAlgebra.AffineSpace.Homogenization
 explains:
   E3: [AffineMap, AffineMap.mk', AffineMap.lineMap, AffineMap.homothety, AffineEquiv, AffineEquiv.ofBijective, AffineEquiv.group, AffineEquiv.linearHom, slope, map_le_lineMap_iff_slope_le_slope, Homogenization, Homogenization.lift]
-  E2: [AffineMap.map_vadd, AffineMap.ext_linear, AffineMap.const, AffineMap.linear_injective_iff, AffineMap.lineMap_apply, AffineMap.decomp, AffineMap.linearHom, AffineEquiv.symm, AffineEquiv.trans, AffineEquiv.constVAdd, AffineMap.slope_comp, lineMap_le_map_iff_slope_le_slope, Homogenization.ofPoint, Homogenization.weight]
+  E2: [AffineMap.map_vadd, AffineMap.ext_linear, AffineMap.const, AffineMap.linear_injective_iff, AffineMap.lineMap_apply, AffineMap.decomp, AffineMap.linearHom, AffineEquiv.symm, AffineEquiv.trans, AffineEquiv.constVAdd, AffineMap.slope_comp, lineMap_le_map_iff_slope_le_slope, Homogenization.ofPoint, Homogenization.weight, Homogenization.ofVector]
   E1: auto
+lower:
+  AffineMap.const: "a basic example of the definition AffineMap: the constant map, with linear part zero"
+  AffineEquiv.constVAdd: "a basic example of the definition AffineEquiv: the translations, the kernel of AffineEquiv.linearHom"
+  Homogenization.ofPoint: "the canonical embedding that comes with the definition Homogenization and serves to state Homogenization.lift"
+  Homogenization.ofVector: "the linear part of Homogenization.ofPoint, by Homogenization.ofPoint_linear"
 families: []
 requires: [V05.C06, V07]
 reads_with: ["MIL"]
@@ -73,6 +78,10 @@ The line map is affine with linear part $c \mapsto c(p_1 -_v p_0)$, and $\ell(0)
 <?decl slope?>
 :::
 
+**Definition (the embeddings into the homogenization).** Let $\widehat{P}$ be the homogenization of $P$ over $R$, with the linear form $w : \widehat{P} \to R$, the *weight*. The *point embedding* $\iota : P \to \widehat{P}$ is an injective affine map onto the hyperplane $w = 1$. The *vector embedding* $j : V \to \widehat{P}$ is an injective linear map onto the hyperplane $w = 0$, and $j(p -_v q) = \iota(p) - \iota(q)$.
+
+The two maps fix the picture of $P$ inside a module: points have weight $1$ and vectors have weight $0$. The last equation says that $j$ is the linear part of $\iota$.
+
 ### Theorems and proofs
 
 **Theorem (construction from a base point).** Let $f : P_1 \to P_2$ be a map, $L : V_1 \to V_2$ linear and $p \in P_1$, with $f(q) = L(q -_v p) +_v f(p)$ for all $q$. Then $f$ is affine with linear part $L$. The linear part of an affine map is unique, and two affine maps with the same linear part and the same value at one point are equal.
@@ -88,6 +97,12 @@ The line map is affine with linear part $c \mapsto c(p_1 -_v p_0)$, and $\ell(0)
 :::
 
 For modules, the theorem with $p = 0$ gives $f = L + f(0)$. This is `AffineMap.decomp`.
+
+**Proposition (constant maps and translations).** For $q \in P_2$, the constant map $c_q : P_1 \to P_2$, $c_q(p) = q$, is affine with linear part $0$. For $v \in V_1$, the translation $t_v : P_1 \to P_1$, $t_v(p) = v +_v p$, is an affine equivalence with linear part $\mathrm{id}$, and $t_v^{-1} = t_{-v}$.
+
+*Proof.* For the constant map, $c_q(u +_v p) = q = 0 +_v q = 0(u) +_v c_q(p)$. For the translation, $t_v(u +_v p) = v +_v (u +_v p) = (v + u) +_v p = u +_v t_v(p)$, since addition in $V_1$ is commutative. Also $t_{-v}(t_v(p)) = (-v + v) +_v p = p$, and in the same way $t_v \circ t_{-v} = \mathrm{id}$. $\square$
+
+The constant maps show that the affine endomorphisms of $P$ are not all invertible. The translations are the kernel of the map to $GL(V)$ in the theorem on the affine group below.
 
 **Theorem (injective, surjective, bijective).** An affine map $f$ is injective, surjective or bijective if and only if its linear part $L$ is.
 
@@ -158,6 +173,11 @@ The statement needs instances such as `PosSMulReflectLE k E`. The reverse form i
 ### The library around it
 
 The file `Mathlib.LinearAlgebra.AffineSpace.Homogenization` embeds $P$, by `Homogenization.ofPoint`, into a module, the *homogenization*, as the hyperplane where the linear form `Homogenization.weight` is $1$. An affine map into a module extends uniquely to a linear map. The docstring says that the homogenization is isomorphic to `V × R`, but not canonically unless `P = V`.
+
+- `AffineMap.const`: `AffineMap.const k P1 q` is the constant affine map with value `q`, and `AffineMap.const_linear` says that its linear part is `0`.
+- `AffineEquiv.constVAdd`: `AffineEquiv.constVAdd k P₁ v` is the translation by `v`, with `AffineEquiv.linear_constVAdd` for its linear part and `AffineEquiv.constVAdd_symm` for its inverse.
+- `Homogenization.ofPoint`: the affine embedding `P →ᵃ[R] Homogenization R P`, with `Homogenization.weight_ofPoint` for the weight $1$ and `Homogenization.ofPoint_injective`.
+- `Homogenization.ofVector`: the linear embedding `V →ₗ[R] Homogenization R P`, with `Homogenization.ofPoint_linear : Homogenization.ofPoint.linear = Homogenization.ofVector` and `Homogenization.ofVector_vsub`.
 
 ::: mathlib
 `Homogenization.lift` · `Mathlib.LinearAlgebra.AffineSpace.Homogenization`

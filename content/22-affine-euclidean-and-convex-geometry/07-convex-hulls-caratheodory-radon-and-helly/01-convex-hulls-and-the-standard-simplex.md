@@ -10,8 +10,11 @@ modules:
   - Mathlib.Geometry.Convex.ConvexSpace.PathConnectedSpaceStdSimplex
 explains:
   E3: [Convexity.convexHull, Convexity.mem_convexHull_iff, Set.convexHull_eq_range_iConvexComb, Convexity.IsAffineMap.image_convexHull, ConvexIndependent, convexIndependent_set_iff_notMem_convexHull_sdiff, Convexity.StdSimplex.barycenter, Convexity.StdSimplex.compactSpace]
-  E2: [Convexity.convexHull_min, Convexity.convexHull_eq_iInter, Convexity.convexHull_convexHull_union, Convexity.IsConvexSet.sdiff_singleton_iff_notMem_convexHull, Convexity.ConvexSpace.AffineMap.convex_range, convexIndependent_iff_finset, Convexity.StdSimplex.subBarycenter, Convexity.StdSimplex.weights_barycenter_apply, Convexity.StdSimplex.pathConnectedSpace, Convexity.StdSimplex.homeomorphI]
+  E2: [Convexity.convexHull_min, Convexity.convexHull_eq_iInter, Convexity.convexHull_convexHull_union, Convexity.IsConvexSet.sdiff_singleton_iff_notMem_convexHull, Convexity.ConvexSpace.AffineMap.convex_range, convexIndependent_iff_finset, Convexity.StdSimplex.subBarycenter, Convexity.StdSimplex.weights_barycenter_apply, Convexity.StdSimplex.pathConnectedSpace, Convexity.StdSimplex.homeomorphI, Convex.convexIndependent_extremePoints]
   E1: auto
+lower:
+  convexIndependent_iff_finset: "a variant of the definition ConvexIndependent that tests only finite sets of indices"
+  Convex.convexIndependent_extremePoints: "an example of ConvexIndependent that follows in a few lines from convexIndependent_set_iff_notMem_convexHull_sdiff"
 families: []
 requires: [V07, V13, V16.C05, V22.C01, V22.C02, V22.C06]
 reads_with: ["MIL"]
@@ -74,6 +77,14 @@ Chapter 8 calls such a point $x$ of $S$ an extreme point.
 
 *Proof.* Let $J \subseteq I$ and suppose $p_i \in \mathrm{conv}\{p_j : j \in J\}$. Write $p_i = \sum_{j \in J_0} w_j p_j$ with $J_0 \subseteq J$ finite, $w_j \ge 0$ and $\sum w_j = 1$. Suppose $i \notin J$. Then the coefficients $1$ at $i$ and $-w_j$ at $j \in J_0$ give an affine relation $p_i - \sum_j w_j p_j = 0$ whose coefficients sum to $1 - 1 = 0$. The coefficient at $i$ is $1 \ne 0$. This contradicts affine independence. So $i \in J$. $\square$
 
+**Proposition.** A family $(p_i)_{i \in I}$ in $E$ is convex independent if and only if, for every finite $s \subseteq I$ and $i \in I$, $p_i \in \mathrm{conv}\{p_j : j \in s\}$ implies $i \in s$.
+
+*Proof.* The condition for all $J$ contains the condition for finite $J$. Conversely, let $p_i \in \mathrm{conv}\{p_j : j \in J\}$. A point of a hull is a convex combination of finitely many of the points, so $p_i \in \mathrm{conv}\{p_j : j \in s\}$ for a finite $s \subseteq J$. The finite condition gives $i \in s \subseteq J$. $\square$
+
+**Proposition.** Let $S \subseteq E$ be convex. Then its extreme points are convex independent: no extreme point $x$ of $S$ lies in the hull of the other extreme points.
+
+*Proof.* An extreme point of $S$ (Chapter 8, Section 1) is a point $x \in S$ such that $x \in\, ]y, z[$ with $y, z \in S$ forces $y = z = x$. So a segment between two points of $S \setminus \{x\}$ lies in $S$ and misses $x$, and $S \setminus \{x\}$ is convex. It contains the other extreme points, so it contains their hull. Thus $x$ is not in that hull, and the set form of convex independence gives the claim. $\square$
+
 ### Examples
 
 **Example (barycentric coordinates in a triangle).** Let $a = (0,0)$, $b = (4, 0)$ and $c = (0, 2)$ in $\mathbb{R}^2$. The point $x = (1, 1)$ is $w_a a + w_b b + w_c c$ with $4 w_b = 1$ and $2 w_c = 1$. So $w_b = \tfrac14$, $w_c = \tfrac12$ and $w_a = 1 - \tfrac14 - \tfrac12 = \tfrac14$. All three weights are positive, so $x$ lies in the interior of the triangle.
@@ -131,6 +142,8 @@ The instance `CompactSpace (StdSimplex R M)` for finite `M` and a ring `R` with 
 :::
 
 The source of `Mathlib.Analysis.Convex.Independent` lists the theorem that affine independence implies convex independence as a TODO, and the index of this edition has no declaration for it.
+
+- `Convex.convexIndependent_extremePoints`: the extreme points of a convex set, as a family indexed by the set of extreme points, are convex independent.
 
 ### Exercises
 

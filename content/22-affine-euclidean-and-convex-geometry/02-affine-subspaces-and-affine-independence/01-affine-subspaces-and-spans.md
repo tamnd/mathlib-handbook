@@ -10,8 +10,15 @@ modules:
   - Mathlib.LinearAlgebra.AffineSpace.Restrict
 explains:
   E3: [AffineSubspace, vectorSpan, affineSpan, AffineSubspace.direction, AffineSubspace.mk', AffineSubspace.inter_nonempty_of_nonempty_of_sup_direction_eq_top, AffineSubspace.direction_sup, AffineSubspace.Parallel]
-  E2: [spanPoints, direction_affineSpan, AffineSubspace.coe_direction_eq_vsub_set, AffineSubspace.mem_mk', AffineSubspace.ext_of_direction_eq, AffineSubspace.inter_eq_singleton_of_nonempty_of_isCompl, AffineSubspace.instCompleteLattice, affineSpan_le, vectorSpan_pair, AffineSubspace.direction_affineSpan_insert, AffineSubspace.parallel_iff_direction_eq_and_eq_bot_iff_eq_bot, AffineSubspace.map, AffineSubspace.map_direction, AffineSubspace.map_span, AffineSubspace.comap, AffineMap.restrict]
+  E2: [spanPoints, direction_affineSpan, AffineSubspace.coe_direction_eq_vsub_set, AffineSubspace.mem_mk', AffineSubspace.ext_of_direction_eq, AffineSubspace.inter_eq_singleton_of_nonempty_of_isCompl, AffineSubspace.instCompleteLattice, affineSpan_le, vectorSpan_pair, AffineSubspace.direction_affineSpan_insert, AffineSubspace.parallel_iff_direction_eq_and_eq_bot_iff_eq_bot, AffineSubspace.map, AffineSubspace.map_direction, AffineSubspace.map_span, AffineSubspace.comap, AffineMap.restrict, AffineSubspace.shift, AffineSubspace.shift_eq, AffineSubspace.shift_eq_map_homothety, Set.Nonempty.affineSpan, AffineSubspace.subtype]
   E1: auto
+lower:
+  spanPoints: "the carrier of affineSpan, described by the theorem on the affine span"
+  AffineSubspace.shift: "a translate of a subspace by AffineEquiv.constVAdd, a variant of AffineSubspace.map with a parameter"
+  AffineSubspace.shift_eq: "the API of the definition AffineSubspace.shift: the shift does not depend on the chosen point"
+  AffineSubspace.shift_eq_map_homothety: "the API of the definition AffineSubspace.shift: the shift as the image under AffineMap.homothety"
+  Set.Nonempty.affineSpan: "a direct consequence of subset_affineSpan"
+  AffineSubspace.subtype: "the inclusion of a subspace as an affine map, with linear part given by AffineSubspace.subtype_linear"
 families: []
 requires: [V07, V22.C01]
 reads_with: ["MIL"]
@@ -65,6 +72,10 @@ In Lean this is `AffineSubspace.mk' p D`, with `AffineSubspace.mem_mk'`.
 
 <?decl AffineSubspace.Parallel?>
 :::
+
+**Definition (shift towards a point).** Let $s$ be an affine subspace, $c \in P$ and $r \in k$. If $s$ is nonempty, pick $p \in s$ and put $\operatorname{sh}_{c, r}(s) = (1 - r)(c -_v p) + s$, the translate of $s$ that moves $p$ to the point $(1 - r)(c -_v p) +_v p$ on the line through $p$ and $c$. The shift of the empty subspace is empty.
+
+The shift is parallel to $s$. For $r = 1$ it is $s$, and for $r = 0$ it is the subspace through $c$ with the direction of $s$. The shift serves to move a face of a simplex towards the opposite vertex.
 
 ### Theorems and proofs
 
@@ -122,6 +133,16 @@ The hypotheses are `(s₁ : Set P).Nonempty`, `(s₂ : Set P).Nonempty` and `s�
 
 The Lean form is `AffineSubspace.parallel_iff_direction_eq_and_eq_bot_iff_eq_bot`.
 
+**Proposition (the shift).** Let $s$ be a nonempty affine subspace with direction $D$, $c \in P$ and $r \in k$. (1) The shift $\operatorname{sh}_{c, r}(s)$ does not depend on the choice of $p \in s$. (2) If $k$ is commutative and $r$ is a unit, then $\operatorname{sh}_{c, r}(s) = h_{c, r}(s)$, the image of $s$ under the homothety with center $c$ and ratio $r$.
+
+*Proof.* (1) For $p, p' \in s$, the two vectors differ by $(1 - r)(c -_v p) - (1 - r)(c -_v p') = (1 - r)(p' -_v p) \in D$. A translate $u + s$ depends only on the class of $u$ modulo $D$, since $d + s = s$ for $d \in D$ by the theorem on the direction. (2) Fix $p \in s$. By the theorem on the direction, $s = \{d +_v p : d \in D\}$. A computation with the rules of Chapter 1 gives $h_{c, r}(d +_v p) = r d +_v h_{c, r}(p)$ and $h_{c, r}(p) = (1 - r)(c -_v p) +_v p$. Since $r$ is a unit, $r D = D$. So $h_{c, r}(s) = \{d +_v h_{c, r}(p) : d \in D\} = (1 - r)(c -_v p) + s$. $\square$
+
+The proposition gives two descriptions of the same subspace: a translation and a homothety. The translation form works over each ring, and the homothety form needs $r$ to be a unit.
+
+**Proposition (two basic facts).** (1) If $S \subseteq P$ is nonempty, then $\operatorname{aff}(S)$ is nonempty. (2) A nonempty affine subspace $s$ with direction $D$ is an affine space over $D$, and the inclusion $s \to P$ is an affine map with the inclusion $D \to V$ as its linear part.
+
+*Proof.* (1) $S \subseteq \operatorname{aff}(S)$ by the definition of the affine span. (2) By the theorem on the direction, $d +_v p \in s$ and $p -_v q \in D$ for $d \in D$ and $p, q \in s$. So the action and the difference of $P$ restrict to $s$, and the axioms of a torsor hold in $s$ because they hold in $P$. The inclusion $\iota$ satisfies $\iota(d +_v p) = d +_v \iota(p)$. $\square$
+
 ### Examples
 
 **Example (a plane in space).** Let $S = \{(1, 0, 0), (0, 1, 0), (0, 0, 1)\} \subseteq \mathbb{R}^3$. The differences from $a = (1, 0, 0)$ are $(-1, 1, 0)$ and $(-1, 0, 1)$, so $\operatorname{vs}(S)$ is the plane $D = \{v : v_1 + v_2 + v_3 = 0\}$. By the theorem on affine spans, $\operatorname{aff}(S) = a + D = \{x : x_1 + x_2 + x_3 = 1\}$.
@@ -133,6 +154,12 @@ The Lean form is `AffineSubspace.parallel_iff_direction_eq_and_eq_bot_iff_eq_bot
 ### The library around it
 
 Affine maps move subspaces. For $f : P_1 \to P_2$ affine, `AffineSubspace.map f s` is the image and `AffineSubspace.comap f s` the preimage. The direction of the image is the image of the direction under the linear part, by `AffineSubspace.map_direction`, and `AffineSubspace.map_span` says that the image of an affine span is the affine span of the image. Maps restrict to subspaces by `AffineMap.restrict`.
+
+- `AffineSubspace.shift`: `s.shift c r` is the shift of the definition, with `AffineSubspace.shift_one`, `AffineSubspace.shift_zero` and `AffineSubspace.direction_shift`.
+- `AffineSubspace.shift_eq`: for each point `p` of `s`, `s.shift c r` is the image of `s` under `AffineEquiv.constVAdd k P ((1 - r) • (c -ᵥ p))`.
+- `AffineSubspace.shift_eq_map_homothety`: for a unit `r`, `s.shift c r = AffineSubspace.map (AffineMap.homothety c r) s`.
+- `Set.Nonempty.affineSpan`: if `s` is nonempty, then so is the affine span `affineSpan k s`.
+- `AffineSubspace.subtype`: the inclusion `↥s →ᵃ[k] P` of a nonempty subspace, with `AffineSubspace.subtype_linear` for its linear part.
 
 ### Exercises
 

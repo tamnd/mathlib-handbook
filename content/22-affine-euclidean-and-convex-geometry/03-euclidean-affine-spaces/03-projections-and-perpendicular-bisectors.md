@@ -8,8 +8,11 @@ modules:
   - Mathlib.Geometry.Euclidean.Angle.Unoriented.Projection
 explains:
   E3: [EuclideanGeometry.orthogonalProjection, EuclideanGeometry.coe_orthogonalProjection_eq_iff_mem, EuclideanGeometry.dist_sq_eq_dist_orthogonalProjection_sq_add_dist_orthogonalProjection_sq, EuclideanGeometry.reflection, AffineSubspace.perpBisector, AffineSubspace.mem_perpBisector_iff_dist_eq, signedDist]
-  E2: [EuclideanGeometry.dist_orthogonalProjection_eq_infDist, EuclideanGeometry.reflection_perpBisector_left, AffineSubspace.mem_perpBisector_iff_inner_eq_zero, AffineSubspace.perpBisector_eq_top, EuclideanGeometry.dist_lt_of_sbtw_of_mem_perpBisector, signedDist_apply_apply, signedDist_triangle, abs_signedDist_le_dist]
+  E2: [EuclideanGeometry.dist_orthogonalProjection_eq_infDist, EuclideanGeometry.reflection_perpBisector_left, AffineSubspace.mem_perpBisector_iff_inner_eq_zero, AffineSubspace.perpBisector_eq_top, EuclideanGeometry.dist_lt_of_sbtw_of_mem_perpBisector, signedDist_apply_apply, signedDist_triangle, abs_signedDist_le_dist, AffineSubspace.signedInfDist, Affine.Simplex.signedInfDist]
   E1: auto
+lower:
+  AffineSubspace.signedInfDist: "a construction from signedDist and EuclideanGeometry.orthogonalProjection that fixes the direction of signedDist"
+  Affine.Simplex.signedInfDist: "the case of AffineSubspace.signedInfDist for the face of a simplex opposite a vertex"
 families: []
 requires: [V07, V13, V15.C06, V16.C06, V16.C07, V22.C01, V22.C02]
 reads_with: ["MIL"]
@@ -46,6 +49,10 @@ Throughout, $s$ is a nonempty affine subspace of $P$ with direction $W$.
 **Definition (Perpendicular bisector).** For $a, b \in P$ with midpoint $m$, the *perpendicular bisector* is the affine subspace $\{x \in P : \langle x - m, b - a\rangle = 0\}$. It passes through $m$ and has direction $(\mathbb{R}(b - a))^\perp$.
 
 **Definition (Signed distance).** Let $v \in V$ and $p, q \in P$. The *signed distance* from $p$ to $q$ along $v$ is $\sigma_v(p, q) = \langle v/\|v\|, q - p\rangle$ for $v \ne 0$, and $0$ for $v = 0$.
+
+**Definition (Signed distance to a subspace and to a face).** Let $W$ be complete, $p \in P$ and $q = \pi_s(p)$. The *signed distance* from $s$ in the direction of $p$ is the map $\delta_{s, p}(x) = \sigma_{p - q}(o, x)$, for a point $o \in s$. For an $n$-simplex with $n \ge 1$ and a vertex $p_i$, the map $\delta_i$ is the signed distance from the affine span of the face opposite $p_i$, in the direction of $p_i$.
+
+The sign of $\delta_{s, p}(x)$ tells on which side of $s$ the point $x$ lies, when $x$ is in the affine span of $s$ and $p$. For a triangle, the three values $\delta_0(x), \delta_1(x), \delta_2(x)$ are the *trilinear coordinates* of $x$.
 
 ### Theorems and proofs
 
@@ -98,6 +105,15 @@ The left side is $0$ if and only if $x$ is on the bisector. For the reflection l
 
 <?decl signedDist?>
 :::
+
+**Proposition (Signed distance to a subspace).** Let $W$ be complete and $p \in P$. (1) The value $\delta_{s, p}(x)$ does not depend on the choice of $o \in s$, and $\delta_{s, p}(x) = 0$ for $x \in s$. (2) $\delta_{s, p}(p) = d(p, \pi_s(p))$. (3) Let $h_i$ be the distance from the vertex $p_i$ of an $n$-simplex to the affine span of the opposite face. If $x = \sum_j w_j p_j$ with $\sum_j w_j = 1$, then $\delta_i(x) = w_i h_i$.
+
+*Proof.* Put $v = p - \pi_s(p) \in W^\perp$. (1) For $o, o' \in s$, part (1) of the theorem gives $\sigma_v(o, x) = \sigma_v(o, o') + \sigma_v(o', x)$, and $\sigma_v(o, o') = 0$ since $o' - o \in W$. For $x \in s$, take $o = x$. (2) Take $o = \pi_s(p)$: then $\sigma_v(o, p) = \langle v/\|v\|, v\rangle = \|v\|$, and both sides are $0$ for $v = 0$. (3) The map $\delta_i$ is affine, since $x \mapsto \langle v/\|v\|, x - o\rangle$ is affine. Affine maps preserve affine combinations, by Chapter 2, so $\delta_i(x) = \sum_j w_j \delta_i(p_j)$. By (1), $\delta_i(p_j) = 0$ for $j \ne i$, and by (2), $\delta_i(p_i) = h_i$. $\square$
+
+Part (3) says that the signed distances to the faces are the barycentric coordinates, each scaled by a height. Mathlib uses these distances in `Mathlib.Geometry.Euclidean.Incenter.Basic` for the incentre and the excentres of Chapter 5.
+
+- `AffineSubspace.signedInfDist`: `s.signedInfDist p : P →ᴬ[ℝ] ℝ`, with `AffineSubspace.signedInfDist_apply_of_mem` for part (1) and `AffineSubspace.signedInfDist_apply_self` for part (2).
+- `Affine.Simplex.signedInfDist`: `s.signedInfDist i`, the signed distance from the face opposite vertex `i`, with `Affine.Simplex.signedInfDist_affineCombination` for part (3).
 
 **Theorem (Angles at the foot).** Let $p \in P$, $q = \pi_s(p)$ and $x \in s$. Then $\angle pqx = \pi/2$ and $d(p, q) = \sin(\angle pxq)\, d(p, x)$.
 

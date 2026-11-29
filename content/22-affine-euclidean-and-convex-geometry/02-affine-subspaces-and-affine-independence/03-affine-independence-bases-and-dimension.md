@@ -11,8 +11,22 @@ modules:
   - Mathlib.LinearAlgebra.AffineSpace.Simplex.Centroid
 explains:
   E3: [AffineIndependent, affineIndependent_iff_linearIndependent_vsub, AffineIndependent.affineCombination_eq_iff_eq, AffineBasis, AffineBasis.coord, AffineIndependent.card_le_finrank_succ, Collinear, affineIndependent_iff_not_collinear_set, Affine.Simplex, Affine.Simplex.point_vsub_centroid_eq_smul_vsub]
-  E2: [affineIndependent_iff_of_fintype, AffineIndependent.injective, AffineIndependent.mono, AffineEquiv.affineIndependent_iff, AffineBasis.coord_apply, AffineBasis.sum_coord_apply_eq_one, AffineBasis.exists_affineBasis, AffineBasis.card_eq_finrank_add_one, AffineBasis.toMatrix, AffineSubspace.dim, AffineIndependent.affineSpan_eq_top_iff_card_eq_finrank_add_one, collinear_iff_of_mem, Coplanar, Affine.Triangle, Affine.Simplex.faceOpposite, Affine.Simplex.closedInterior, Affine.Simplex.median, Affine.Simplex.centroid_mem_median]
+  E2: [affineIndependent_iff_of_fintype, AffineIndependent.injective, AffineIndependent.mono, AffineEquiv.affineIndependent_iff, AffineBasis.coord_apply, AffineBasis.sum_coord_apply_eq_one, AffineBasis.exists_affineBasis, AffineBasis.card_eq_finrank_add_one, AffineBasis.toMatrix, AffineSubspace.dim, AffineIndependent.affineSpan_eq_top_iff_card_eq_finrank_add_one, collinear_iff_of_mem, Coplanar, Affine.Triangle, Affine.Simplex.faceOpposite, Affine.Simplex.closedInterior, Affine.Simplex.median, Affine.Simplex.centroid_mem_median, AffineBasis.coord_apply_eq, AffineBasis.coord_apply_ne, fintypeAffineCoords, finsuppAffineCoords, AffineSubspace.finDim, Affine.Simplex.face, Affine.Simplex.centroid, Affine.Simplex.faceOppositeCentroid, Affine.Simplex.medial]
   E1: auto
+lower:
+  AffineBasis.coord_apply: "the API of AffineBasis.coord: the value at a point of the basis is the Kronecker delta"
+  AffineBasis.coord_apply_eq: "the case i = j of AffineBasis.coord_apply"
+  AffineBasis.coord_apply_ne: "the case i different from j of AffineBasis.coord_apply"
+  fintypeAffineCoords: "the form of finsuppAffineCoords for a finite index type"
+  finsuppAffineCoords: "the space of weights of sum one, a tool for the API of AffineBasis and of affine combinations"
+  AffineSubspace.dim: "a convention that extends the rank of the direction to the empty subspace, with the value bottom"
+  AffineSubspace.finDim: "the form of AffineSubspace.dim with Module.finrank in place of Module.rank"
+  Affine.Simplex.face: "the restriction of a simplex to a subset of its vertices, the general form of Affine.Simplex.faceOpposite"
+  Affine.Triangle: "an abbreviation for Affine.Simplex with n = 2"
+  Affine.Simplex.centroid: "an abbreviation for Finset.centroid on all vertices of the simplex"
+  Affine.Simplex.faceOppositeCentroid: "the centroid of Affine.Simplex.faceOpposite, a step towards Affine.Simplex.point_vsub_centroid_eq_smul_vsub"
+  Affine.Simplex.medial: "a construction from Affine.Simplex.faceOppositeCentroid, whose independence follows from Affine.Simplex.point_vsub_centroid_eq_smul_vsub"
+  Affine.Simplex.median: "the line through a vertex and Affine.Simplex.faceOppositeCentroid, the object of Affine.Simplex.point_vsub_centroid_eq_smul_vsub"
 families: []
 requires: [V07, V22.C01]
 reads_with: ["MIL"]
@@ -72,6 +86,18 @@ Throughout, $k$ is a ring, $P$ is an affine space over a $k$-module $V$, and $p 
 
 <?decl Affine.Simplex?>
 :::
+
+**Definition (face, centroid, median and medial simplex).** Let $s$ be an $n$-simplex with vertices $p_0, \dots, p_n$. For a set $F \subseteq \{0, \dots, n\}$ with $m + 1$ elements, the *face* of $s$ on $F$ is the $m$-simplex with the vertices $p_i$, $i \in F$, in increasing order of $i$. The *centroid* $g$ of $s$ is the centroid of its $n + 1$ vertices. For $n \ge 1$, let $f_i$ be the centroid of the face opposite $p_i$. The *median* of $s$ at $i$ is the line through $p_i$ and $f_i$. If $k$ has characteristic $0$, the *medial simplex* of $s$ is the $n$-simplex with the vertices $f_0, \dots, f_n$.
+
+A face is a simplex, because a subfamily of an affinely independent family is affinely independent. The medial simplex is a simplex by the corollary on the medial simplex below. In a triangle, the medial simplex is the triangle of the midpoints of the sides.
+
+**Definition (the space of affine coordinates).** Let $\iota$ be finite. The set $A_\iota = \{w \in k^\iota : \sum_i w_i = 1\}$ is an affine subspace of $k^\iota$, the preimage of the point $1$ under the linear form $w \mapsto \sum_i w_i$. For an arbitrary $\iota$, the same condition defines an affine subspace of the finitely supported functions $\iota \to k$.
+
+The space $A_\iota$ holds the possible weights of an affine combination. For an affinely independent family $p$, the map $w \mapsto \sum_i w_i p_i$ is injective on $A_\iota$, by the theorem on unique weights below.
+
+**Definition (dimension of an affine subspace).** The *dimension* of an affine subspace $s$ is $\bot$ if $s$ is empty, and the rank of its direction otherwise. The *finite dimension* is $\bot$ for the empty subspace and the finite rank of the direction otherwise, with the value $0$ for an infinite dimensional direction.
+
+A point has dimension $0$ and a line has dimension $1$. The value $\bot$ separates the empty subspace from a point, since both have the direction $0$.
 
 ### Theorems and proofs
 
@@ -147,6 +173,10 @@ The statement is `AffineIndependent k ![p₁, p₂, p₃] ↔ ¬Collinear k {p�
 <?decl Affine.Simplex.point_vsub_centroid_eq_smul_vsub?>
 :::
 
+**Corollary (the medial simplex).** Let $k$ have characteristic $0$ and $n \ge 1$. Then $f_i = -\tfrac1n (p_i -_v g) +_v g$ for each $i$. So the points $f_0, \dots, f_n$ are affinely independent, and they are the images of the vertices under the map $\varphi(q) = -\tfrac1n (q -_v g) +_v g$.
+
+*Proof.* By the theorem on medians, $g -_v f_i = \tfrac1n (p_i -_v g)$, so $f_i = -\tfrac1n (p_i -_v g) +_v g = \varphi(p_i)$. The map $\varphi$ is affine with linear part $-\tfrac1n \mathrm{id}$, by the construction theorem of Chapter 1, Section 2. Its linear part is bijective, so $\varphi$ is an affine equivalence. An affine equivalence maps an affinely independent family to an affinely independent family, by `AffineEquiv.affineIndependent_iff`. $\square$
+
 ### Examples
 
 **Example (coordinates in a triangle).** Let $b_0 = (0, 0)$, $b_1 = (1, 0)$, $b_2 = (0, 1)$ in $\mathbb{R}^2$. Then $(x, y) = (1 - x - y) b_0 + x b_1 + y b_2$, so $\lambda_0 = 1 - x - y$, $\lambda_1 = x$, $\lambda_2 = y$. The centroid $(\tfrac13, \tfrac13)$ has coordinates $(\tfrac13, \tfrac13, \tfrac13)$. The point $(1, 1)$ has coordinates $(-1, 1, 1)$, so it is outside the closed triangle. For the medians, $f_0 = (\tfrac12, \tfrac12)$ and $p_0 -_v g = 2(g -_v f_0)$.
@@ -156,6 +186,16 @@ The statement is `AffineIndependent k ![p₁, p₂, p₃] ↔ ¬Collinear k {p�
 ### The library around it
 
 The file `Mathlib.LinearAlgebra.AffineSpace.Dimension` defines `AffineSubspace.dim s`, which is `⊥` for the empty subspace and the rank of the direction otherwise.
+
+- `AffineBasis.coord_apply_eq`: `b.coord i (b i) = 1`, the case $i = j$ of the theorem on barycentric coordinates.
+- `AffineBasis.coord_apply_ne`: `b.coord i (b j) = 0` for `i ≠ j`. The two cases together are `AffineBasis.coord_apply`.
+- `fintypeAffineCoords`: the affine subspace of `ι → k` where the coordinates have sum `1`, with `mem_fintypeAffineCoords_iff_sum` and `AffineIndependent.injOn_affineCombination_fintypeAffineCoords`.
+- `finsuppAffineCoords`: the same subspace of `ι →₀ k`, with `mem_finsuppAffineCoords_iff_linearCombination`.
+- `AffineSubspace.finDim`: the finite dimension with values in `WithBot ℕ`, with `AffineSubspace.finDim_eq_finrank` for a nonempty subspace.
+- `Affine.Simplex.face`: the face of a simplex on a `Finset` of indices with `m + 1` elements, with `Affine.Simplex.face_points` for its vertices.
+- `Affine.Simplex.centroid`: an abbreviation for `Finset.univ.centroid k s.points`.
+- `Affine.Simplex.faceOppositeCentroid`: the centroid of `s.faceOpposite i`, with `Affine.Simplex.faceOppositeCentroid_mem_affineSpan_face`.
+- `Affine.Simplex.medial`: the simplex of the points `s.faceOppositeCentroid i`, with `Affine.Simplex.medial_points`.
 
 Chapter 3 builds the Euclidean geometry of triangles on these simplices.
 

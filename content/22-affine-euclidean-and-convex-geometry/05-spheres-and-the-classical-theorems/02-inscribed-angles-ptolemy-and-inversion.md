@@ -10,8 +10,12 @@ modules:
   - Mathlib.Geometry.Euclidean.Inversion.Calculus
 explains:
   E3: [EuclideanGeometry.Sphere.oangle_center_eq_two_zsmul_oangle, EuclideanGeometry.Sphere.two_zsmul_oangle_eq, EuclideanGeometry.Sphere.angle_eq_pi_div_two_iff_mem_sphere_of_isDiameter, EuclideanGeometry.Sphere.thales_theorem, EuclideanGeometry.mul_dist_add_mul_dist_eq_mul_dist_of_cospherical, EuclideanGeometry.inversion, EuclideanGeometry.dist_inversion_inversion, EuclideanGeometry.mul_dist_le_mul_dist_add_mul_dist, EuclideanGeometry.dist_sq_add_dist_sq_add_dist_sq_add_dist_sq_eq_dist_sq_add_dist_sq_add_four_mul_dist_sq]
-  E2: [EuclideanGeometry.concyclic_or_collinear_of_two_zsmul_oangle_eq, EuclideanGeometry.Sphere.angle_center_eq_two_mul_angle_of_two_mul_angle_le_pi, EuclideanGeometry.Cospherical.two_zsmul_oangle_eq, EuclideanGeometry.cospherical_of_two_zsmul_oangle_eq_of_not_collinear, EuclideanGeometry.Sphere.isDiameter_of_angle_eq_pi_div_two, EuclideanGeometry.Sphere.IsDiameter, EuclideanGeometry.Sphere.IsTangentAt_iff_angle_eq_pi_div_two, Affine.Triangle.dist_div_sin_angle_eq_two_mul_circumradius, EuclideanGeometry.inversion_inversion, EuclideanGeometry.dist_inversion_center, EuclideanGeometry.inversion_of_mem_sphere, EuclideanGeometry.image_inversion_perpBisector, EuclideanGeometry.image_inversion_sphere_dist_center, EuclideanGeometry.hasFDerivAt_inversion, EuclideanGeometry.dist_sq_add_dist_sq_add_dist_sq_add_dist_sq_eq_dist_sq_add_dist_sq_iff_midpoint_eq]
+  E2: [EuclideanGeometry.concyclic_or_collinear_of_two_zsmul_oangle_eq, EuclideanGeometry.Sphere.angle_center_eq_two_mul_angle_of_two_mul_angle_le_pi, EuclideanGeometry.Cospherical.two_zsmul_oangle_eq, EuclideanGeometry.cospherical_of_two_zsmul_oangle_eq_of_not_collinear, EuclideanGeometry.Sphere.isDiameter_of_angle_eq_pi_div_two, EuclideanGeometry.Sphere.IsDiameter, EuclideanGeometry.Sphere.IsTangentAt_iff_angle_eq_pi_div_two, Affine.Triangle.dist_div_sin_angle_eq_two_mul_circumradius, EuclideanGeometry.inversion_inversion, EuclideanGeometry.dist_inversion_center, EuclideanGeometry.inversion_of_mem_sphere, EuclideanGeometry.image_inversion_perpBisector, EuclideanGeometry.image_inversion_sphere_dist_center, EuclideanGeometry.hasFDerivAt_inversion, EuclideanGeometry.dist_sq_add_dist_sq_add_dist_sq_add_dist_sq_eq_dist_sq_add_dist_sq_iff_midpoint_eq, EuclideanGeometry.Sphere.ofDiameter]
   E1: auto
+lower:
+  EuclideanGeometry.dist_sq_add_dist_sq_add_dist_sq_add_dist_sq_eq_dist_sq_add_dist_sq_iff_midpoint_eq: "a corollary of Euler's quadrilateral theorem EuclideanGeometry.dist_sq_add_dist_sq_add_dist_sq_add_dist_sq_eq_dist_sq_add_dist_sq_add_four_mul_dist_sq: the correction term vanishes for a parallelogram"
+  EuclideanGeometry.Sphere.IsDiameter: "a predicate used to state the theorem of Thales, EuclideanGeometry.Sphere.angle_eq_pi_div_two_iff_mem_sphere_of_isDiameter"
+  EuclideanGeometry.Sphere.ofDiameter: "a constructor for EuclideanGeometry.Sphere from a diameter, with the basic lemma isDiameter_iff_ofDiameter_eq"
 families: []
 requires: [V07, V15.C06, V16.C06, V22.C02, V22.C03, V22.C04]
 reads_with: ["MIL"]
@@ -32,7 +36,7 @@ The inscribed angle theorem uses the oriented angle $\measuredangle$ of Chapter 
 
 ### Definitions
 
-**Definition (Diameter).** Let $s = S(c, r)$ be a sphere. Two points $a, b$ are the *ends of a diameter* of $s$ if $a \in s$ and $c$ is the midpoint of $a$ and $b$. Then $b \in s$ and $d(a, b) = 2r$.
+**Definition (Diameter).** Let $s = S(c, r)$ be a sphere. Two points $a, b$ are the *ends of a diameter* of $s$ if $a \in s$ and $c$ is the midpoint of $a$ and $b$. Then $b \in s$ and $d(a, b) = 2r$. Conversely, two points $a, b$ are the ends of a diameter of exactly one sphere, the *sphere on the diameter* $a b$, with centre the midpoint of $a$ and $b$ and radius $d(a, b)/2$.
 
 ::: mathlib
 `EuclideanGeometry.Sphere.IsDiameter` · `Mathlib.Geometry.Euclidean.Sphere.Basic`
@@ -41,6 +45,8 @@ The inscribed angle theorem uses the oriented angle $\measuredangle$ of Chapter 
 
 <?decl EuclideanGeometry.Sphere.IsDiameter?>
 :::
+
+- `EuclideanGeometry.Sphere.ofDiameter`: the sphere on the diameter $a b$; `isDiameter_iff_ofDiameter_eq` says that it is the only sphere with this diameter.
 
 **Definition (Inversion).** Let $c \in P$ and $R \in \mathbb{R}$. The *inversion* with centre $c$ and radius $R$ is the map $\iota : P \to P$ with
 $$\iota(x) = c + \frac{R^2}{d(x, c)^2}\,(x - c) \quad (x \ne c), \qquad \iota(c) = c.$$
@@ -189,6 +195,12 @@ The statement has no hypothesis. The companion `dist_sq_add_dist_sq_add_dist_sq_
 
 <?decl EuclideanGeometry.dist_sq_add_dist_sq_add_dist_sq_add_dist_sq_eq_dist_sq_add_dist_sq_add_four_mul_dist_sq?>
 :::
+
+**Corollary (a characterization of parallelograms).** For any four points $a, b, c, d$, the equation $d(a, b)^2 + d(b, c)^2 + d(c, d)^2 + d(d, a)^2 = d(a, c)^2 + d(b, d)^2$ holds if and only if $\operatorname{mid}(a, c) = \operatorname{mid}(b, d)$.
+
+*Proof.* By Euler's quadrilateral theorem, the two sides of the equation differ by $4\, d(m, n)^2$. This term is $0$ if and only if $m = n$. $\square$
+
+So a quadrilateral is a parallelogram exactly when the sum of the squares of its sides is the sum of the squares of its diagonals.
 
 ### Examples
 

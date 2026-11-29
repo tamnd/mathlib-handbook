@@ -10,8 +10,14 @@ modules:
   - Mathlib.Algebra.AddTorsor.Defs
 explains:
   E3: [Affine.termAffineSpace, midpoint, midpoint_eq_iff, midpoint_midpoint_midpoint_rotate, AddMonoidHom.ofMapMidpoint, IsOrderedVAdd, IsOrderedCancelVAdd]
-  E2: [midpoint_vsub_left, midpoint_vsub_midpoint, midpoint_eq_midpoint_iff_vsub_eq_vsub, AffineMap.map_midpoint, lineMap_one_half, homothety_one_half, IsOrderedSMul]
+  E2: [midpoint_vsub_left, midpoint_vsub_midpoint, midpoint_eq_midpoint_iff_vsub_eq_vsub, AffineMap.map_midpoint, lineMap_one_half, homothety_one_half, IsOrderedSMul, midpoint_unique, Equiv.pointReflection_midpoint_left, Equiv.pointReflection_midpoint_right, AffineEquiv.pointReflection_midpoint_left, AffineEquiv.pointReflection_midpoint_right]
   E1: auto
+lower:
+  midpoint_unique: "a property of the definition midpoint: the value does not depend on the ring of scalars"
+  Equiv.pointReflection_midpoint_left: "a corollary of midpoint_eq_iff with the midpoint as the centre of the reflection"
+  Equiv.pointReflection_midpoint_right: "the form of Equiv.pointReflection_midpoint_left for the second point, by midpoint_comm"
+  AffineEquiv.pointReflection_midpoint_left: "the form of Equiv.pointReflection_midpoint_left for the affine equivalence AffineEquiv.pointReflection"
+  AffineEquiv.pointReflection_midpoint_right: "the form of Equiv.pointReflection_midpoint_right for the affine equivalence AffineEquiv.pointReflection"
 families: []
 requires: [V05.C06, V07]
 reads_with: ["MIL"]
@@ -84,6 +90,18 @@ After `open Affine`, the scoped notation `AffineSpace V P` stands for `AddTorsor
 <?decl midpoint_eq_iff?>
 :::
 
+**Proposition.** Let $R$ and $R'$ be rings in which $2$ is invertible, and let $V$ be a module over both. Then for $x, y \in P$ the midpoint of $x$ and $y$ over $R$ is equal to the midpoint over $R'$.
+
+*Proof.* Let $m$ and $m'$ be the two midpoints, and put $u = m -_v x$ and $u' = m' -_v x$. By the characterization of the midpoint, $u + u = y -_v x = u' + u'$. In the $R$-module $V$, $\tfrac12 (u + u) = (\tfrac12 + \tfrac12) u = u$, and the same holds for $u'$. So $u = \tfrac12(u + u) = \tfrac12(u' + u') = u'$, and $m = m'$ by rule (5). $\square$
+
+The midpoint is thus a notion of the additive group alone. For this reason the ring in `midpoint R x y` is only a parameter of the construction.
+
+**Corollary.** Let $m = \operatorname{mid}(x, y)$ and let $\sigma_m$ be the point reflection $p \mapsto (m -_v p) +_v m$. Then $\sigma_m(x) = y$ and $\sigma_m(y) = x$.
+
+*Proof.* The first equality is the characterization of the midpoint with $z = m$. The map $\sigma_m$ is an involution: by rules (4), (1) and (3), $\sigma_m(\sigma_m(p)) = \big(m -_v ((m -_v p) +_v m)\big) +_v m = -(m -_v p) +_v m = (p -_v m) +_v m = p$. So $\sigma_m(y) = \sigma_m(\sigma_m(x)) = x$. $\square$
+
+The corollary holds for the permutation `Equiv.pointReflection` and for the affine equivalence `AffineEquiv.pointReflection` with the same proof, since the two maps agree on each point.
+
 **Theorem (midpoints and vectors).** For $x, y, x', y' \in P$:
 
 1. $\operatorname{mid}(x, y) -_v x = \tfrac12(y -_v x)$ and $\operatorname{mid}(x, y) -_v y = \tfrac12 (x -_v y)$;
@@ -140,6 +158,14 @@ Affine maps preserve midpoints, by `AffineMap.map_midpoint`.
 ### The library around it
 
 The class `AddTorsor` lives in `Mathlib.Algebra.Torsor.Defs`. The old modules `Mathlib.Algebra.AddTorsor.Defs` and `Mathlib.Algebra.AddTorsor.Basic` are deprecated stubs that only import `Mathlib.Algebra.Torsor.Defs` and `Mathlib.Algebra.Torsor.Basic`.
+
+Four lemmas of `Mathlib.LinearAlgebra.AffineSpace.Midpoint` state the corollary on point reflections, and one more lemma states the proposition on rings:
+
+- `midpoint_unique`: for two rings `R` and `R'` with `2` invertible, `midpoint R x y = midpoint R' x y`.
+- `Equiv.pointReflection_midpoint_left`: the point reflection in `midpoint R x y` maps `x` to `y`.
+- `Equiv.pointReflection_midpoint_right`: the point reflection in `midpoint R x y` maps `y` to `x`.
+- `AffineEquiv.pointReflection_midpoint_left`: the affine point reflection `AffineEquiv.pointReflection R (midpoint R x y)` maps `x` to `y`.
+- `AffineEquiv.pointReflection_midpoint_right`: the same affine point reflection maps `y` to `x`.
 
 In `Mathlib.LinearAlgebra.AffineSpace.MidpointZero`, `lineMap_one_half` restates the definition in a division ring, and `homothety_one_half` says that the homothety of ratio one half with center $a$ maps $b$ to $\operatorname{mid}(a, b)$.
 
