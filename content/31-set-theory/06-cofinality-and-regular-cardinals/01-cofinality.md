@@ -9,8 +9,11 @@ modules:
   - Mathlib.SetTheory.Cardinal.Cofinality.Club
 explains:
   E3: [Order.cof, Ordinal.cof, Ordinal.exists_ord_cof_eq, Cardinal.lt_power_cof_ord, Order.enum]
-  E2: [Order.cof_le, Order.le_cof_iff, Order.cof_le_cardinalMk, Order.cof_eq_one_iff, Order.cof_lt_aleph0_iff, Order.cof_congr_of_strictMono, Order.cof_nat, Ordinal.cof_le_card, Ordinal.cof_add_one, Ordinal.one_lt_cof_iff, Ordinal.cof_omega0, Ordinal.cof_ord_cof, Ordinal.cof_add, Ordinal.cof_map_of_isNormal, Ordinal.iSup_lt_of_lt_cof, Ordinal.cof_omega, Cardinal.lt_cof_ord_power, Order.type_eq_of_isCofinal, IsRegularCardinalOrder]
+  E2: [Order.cof_le, Order.le_cof_iff, Order.cof_le_cardinalMk, Order.cof_eq_one_iff, Order.cof_lt_aleph0_iff, Order.cof_congr_of_strictMono, Order.cof_nat, Ordinal.cof_le_card, Ordinal.cof_add_one, Ordinal.one_lt_cof_iff, Ordinal.cof_omega0, Ordinal.cof_ord_cof, Ordinal.cof_add, Ordinal.cof_map_of_isNormal, Ordinal.iSup_lt_of_lt_cof, Ordinal.cof_omega, Cardinal.lt_cof_ord_power, Order.type_eq_of_isCofinal, IsRegularCardinalOrder, Order.enum_eq_iff, Order.isNormal_enum_iff_dirSupClosed]
   E1: auto
+lower:
+  Order.enum_eq_iff: "the characterization of Order.enum as the unique strictly increasing map onto s, the step that identifies Order.enum with Ordinal.enumOrd of Chapter 4"
+  Order.isNormal_enum_iff_dirSupClosed: "the form for Order.enum of the theorem on normal functions and clubs, Ordinal.isNormal_enumOrd, of Chapter 4, Section 1"
 families: []
 requires: [V31.C01, V31.C02, V31.C04, V31.C05]
 reads_with: []
@@ -100,6 +103,16 @@ On $T$, the two orders agree. If $x, y \in T$ and $y \prec x$, then $y < x$ by t
 
 *Proof.* Put $\mu = b^a$, which is infinite. If $\operatorname{cf} \mu \le a$, then $\mu^{\operatorname{cf} \mu} \le \mu^a = b^{a \cdot a} = b^a = \mu$ by the theorem $a \cdot a = a$ of Chapter 5. This contradicts König. $\square$
 
+Let $W$ be a regular cardinal order and $S \subseteq W$ cofinal. Each cofinal subset of $W$ has the order type of $W$ (`Order.type_eq_of_isCofinal`), so there is a unique order isomorphism of $W$ with $S$. Its composition with the inclusion of $S$ is a map $e_S : W \to W$, the *enumeration* of $S$.
+
+**Proposition (Characterization of the enumeration).** Let $f : W \to W$. Then $e_S = f$ if and only if $f$ is strictly increasing and its range is $S$.
+
+*Proof.* The map $e_S$ is strictly increasing with range $S$, as an isomorphism onto $S$. Conversely, let $f$ be strictly increasing with range $S$, and assume $f \ne e_S$. Let $a$ be the least element with $f(a) \ne e_S(a)$. By symmetry, assume $f(a) < e_S(a)$. As $f(a) \in S$, $f(a) = e_S(b)$ for some $b$, and $b < a$ because $e_S$ reflects the order. Then $f(b) = e_S(b) = f(a)$, which contradicts the injectivity of $f$. $\square$
+
+**Proposition (Normal enumerations).** The map $e_S$ is normal if and only if $S$ is closed under suprema: for each nonempty $T \subseteq S$ with a least upper bound $\sigma$ in $W$, $\sigma \in S$.
+
+*Proof idea.* A strictly increasing map $f : W \to W$ is normal if and only if its range is closed under suprema. The proof is the proof of the theorem on normal functions and clubs of Chapter 4, Section 1, with $W$ in place of the ordinals. Apply it to $f = e_S$, whose range is $S$. $\square$
+
 ### Examples
 
 **Example (Computations).** By the theorem on ordinals, $\operatorname{cf}(\omega \cdot 2 + 7) = 1$ and $\operatorname{cf}(\omega_1 + \omega) = \operatorname{cf} \omega = \aleph_0$. The map $x \mapsto \omega \cdot x$ is normal, so $\operatorname{cf}(\omega^2) = \operatorname{cf}(\omega \cdot \omega) = \aleph_0$. The map $\alpha \mapsto \omega_\alpha$ is normal, so $\operatorname{cf}(\omega_\omega) = \aleph_0$ while $|\omega_\omega| = \aleph_\omega$. The cofinality of $\omega_{\omega_1}$ is $\operatorname{cf}(\omega_1)$, which Section 2 shows to be $\aleph_1$. Outside the well-orders, $\mathbb{Z}$, $\mathbb{Q}$ and $\mathbb{R}$ all have cofinality $\aleph_0$, because $\mathbb{N}$ is cofinal in each of them and none has a largest element.
@@ -153,6 +166,9 @@ For a well-order `α` with `[IsRegularCardinalOrder α]` and a cofinal set `s`, 
 
 <?decl Order.enum?>
 :::
+
+- `Order.enum_eq_iff`: `Subtype.val ∘ enum s hs = f` holds if and only if `StrictMono f ∧ range f = s`, the characterization of the enumeration.
+- `Order.isNormal_enum_iff_dirSupClosed`: `IsNormal (Subtype.val ∘ enum s hs)` holds if and only if `DirSupClosed s`. In a linear order each subset is directed, so `DirSupClosed s` is the closure under suprema of the proposition. The proof uses `Order.isNormal_iff_dirSupClosed_range`, and `StrictMono.range_inj_of_wellFoundedLT` gives the uniqueness of the first item.
 
 <?decl IsRegularCardinalOrder?>
 

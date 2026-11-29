@@ -4,9 +4,14 @@ kind: theory
 modules:
   - Mathlib.SetTheory.Ordinal.Basic
 explains:
-  E3: [Ordinal, Ordinal.type, Ordinal.typein, Ordinal.enum, Ordinal.lt_wf, Cardinal.ord]
-  E2: [WellOrder, Ordinal.isEquivalent, Ordinal.type_eq, Ordinal.type_le_iff, Ordinal.type_lt_iff, Ordinal.typein_lt_typein, Ordinal.typein_surj, Ordinal.typein_enum, Ordinal.enum_typein, Ordinal.typein_top, Ordinal.card, Ordinal.card_type, Ordinal.lift, Ordinal.lift_le, Ordinal.omega0, Ordinal.type_nat_lt, Ordinal.type_fin, Cardinal.ord_le, Cardinal.card_ord]
+  E3: [Ordinal, Ordinal.type, Ordinal.typein, Ordinal.enum, Ordinal.lt_wf, Cardinal.ord, Ordinal.omega0]
+  E2: [WellOrder, Ordinal.isEquivalent, Ordinal.type_eq, Ordinal.type_le_iff, Ordinal.type_lt_iff, Ordinal.typein_lt_typein, Ordinal.typein_surj, Ordinal.typein_enum, Ordinal.enum_typein, Ordinal.typein_top, Ordinal.card, Ordinal.card_type, Ordinal.lift, Ordinal.lift_le, Ordinal.liftInitialSeg, Ordinal.type_nat_lt, Ordinal.type_fin, Cardinal.ord_le, Cardinal.card_ord]
   E1: auto
+lower:
+  Ordinal.type_le_iff: "the unfolding of the definition of the order of Ordinal for two representatives, proved in Mathlib by Iff.rfl"
+  Ordinal.type_lt_iff: "the unfolding of the definition of the strict order of Ordinal by principal segments for two representatives, proved in Mathlib by Iff.rfl"
+  Ordinal.lift: "the universe lift of ordinals, the analogue of Cardinal.lift, which Chapter 1, Section 1 treats in full; this section gives its order properties"
+  Ordinal.liftInitialSeg: "the bundled form of Ordinal.lift as an initial segment embedding; its content is the proposition on the lift, with the lemmas Ordinal.lift_le and Ordinal.lt_lift_iff"
 families: []
 requires: [V31.C01, V04.C01, V04.C02]
 reads_with: []
@@ -43,7 +48,19 @@ As for cardinals, $\mathrm{Ordinal}_u$ lives in $\mathrm{Type}\ (u+1)$.
 
 **Definition (Enumeration).** Let $r$ be a well-order on $\alpha$ and let $a \in \alpha$. The ordinal $\mathrm{typein}\,r\,a$ is the type of $r$ restricted to $\{x \mid r\,x\,a\}$. The inverse map $\mathrm{enum}\,r$ sends each ordinal $o < \mathrm{type}\,r$ to the element $a$ with $\mathrm{typein}\,r\,a = o$.
 
-**Definition (Cardinal, lift and $\omega$).** The cardinal of an ordinal is $\mathrm{card}(\mathrm{type}\,r) = \#\alpha$. The lift of $\mathrm{type}\,r$ to a higher universe is the type of $r$ moved along $\mathrm{ULift}$. The ordinal $\omega$ is the lift of the type of $<$ on $\mathbb{N}$.
+**Definition (Cardinal and lift).** The cardinal of an ordinal is $\mathrm{card}(\mathrm{type}\,r) = \#\alpha$. The lift of $\mathrm{type}\,r$ to a higher universe is the type of $r$ moved along $\mathrm{ULift}$.
+
+**Definition (The ordinal $\omega$).** The ordinal $\omega$ is the order type of $<$ on $\mathbb{N}$, lifted to the universe at hand.
+
+::: mathlib
+`Ordinal.omega0` · `Mathlib.SetTheory.Ordinal.Basic`
+
+`omega0 : Ordinal.{u}` is `lift (typeLT ℕ)`, with the notation `ω` in the scope `Ordinal`. `Ordinal.lift_omega0` says that a lift of `ω` is `ω`. The basic facts are `Ordinal.type_nat_lt`, `Ordinal.card_omega0 : card ω = ℵ₀` and `Cardinal.ord_aleph0 : ord ℵ₀ = ω`. Part 1 of the theorem below is `Ordinal.lt_omega0 : o < ω ↔ ∃ n, o = n` in `Mathlib.SetTheory.Ordinal.Arithmetic`. Part 2 is `Ordinal.isSuccLimit_omega0` in the same file.
+
+<?decl Ordinal.omega0?>
+:::
+
+The type $\omega$ of $\mathbb{N}$ is the first infinite ordinal, and the arithmetic of Chapter 3 starts from it. The theorem on the first infinite ordinal below gives its first properties.
 
 **Definition (Initial ordinal of a cardinal).** For a cardinal $c = \#\alpha$, the ordinal $\mathrm{ord}\,c$ is the infimum of $\mathrm{type}\,r$ over all well-orders $r$ on $\alpha$.
 
@@ -71,6 +88,10 @@ As for cardinals, $\mathrm{Ordinal}_u$ lives in $\mathrm{Type}\ (u+1)$.
 
 *Proof.* An isomorphism composes with an initial or principal segment embedding on each side, so the relations are well defined. For antisymmetry, let $f : r \preceq_i s$ and $g : s \preceq_i r$. Then $g \circ f : r \preceq_i r$ is the identity by uniqueness, and in the same way $f \circ g$ is the identity, so $f$ is an isomorphism. By the proposition, $a < b$ holds exactly when $a \le b$ and not $b \le a$: a principal embedding and an initial one in the other direction would compose to a principal embedding $r \prec_i r$. Comparability gives totality. $\square$
 
+**Proposition (The order through segments).** Let $r$ on $\alpha$ and $s$ on $\beta$ be well-orders in one universe. Then $\mathrm{type}\,r \le \mathrm{type}\,s$ if and only if there is an initial segment embedding $r \preceq_i s$, and $\mathrm{type}\,r < \mathrm{type}\,s$ if and only if there is a principal segment embedding $r \prec_i s$.
+
+*Proof.* This is the definition of the order, read for $r$ and $s$. By the theorem above, it does not depend on the choice of the representatives. $\square$
+
 **Theorem (Enumeration of the ordinals below a type).** Let $r$ be a well-order on $\alpha$.
 
 1. $\mathrm{typein}\,r\,a < \mathrm{typein}\,r\,b \iff r\,a\,b$.
@@ -80,6 +101,10 @@ As for cardinals, $\mathrm{Ordinal}_u$ lives in $\mathrm{Type}\ (u+1)$.
 So $\mathrm{typein}\,r$ is an order isomorphism from $\alpha$ onto $\{o \mid o < \mathrm{type}\,r\}$, with inverse $\mathrm{enum}\,r$.
 
 *Proof.* The inclusion of $\{x \mid r\,x\,a\}$ in $\alpha$ is a principal segment embedding with top $a$, which gives 2. If $r\,a\,b$, then the inclusion of the part below $a$ in the part below $b$ is principal with top $a$, which gives one direction of 1. The other direction follows from trichotomy. For 3, let $o = \mathrm{type}\,t$ with $f : t \prec_i r$. Let $a$ be the top of $f$. Then $f$ is an isomorphism from $t$ onto the part below $a$, so $o = \mathrm{typein}\,r\,a$. Uniqueness follows from 1. $\square$
+
+**Proposition (The lift is an initial segment).** For universes $u$ and $v$, the lift $\mathrm{Ordinal}_v \to \mathrm{Ordinal}_{\max(u, v)}$ is injective and preserves and reflects $\le$ and $<$. Each ordinal below $\mathrm{lift}\,o$ is the lift of an ordinal below $o$. So the lift is an initial segment embedding.
+
+*Proof.* Let $o = \mathrm{type}\,r$ for $r$ on $\alpha$, so $\mathrm{lift}\,o$ is the type of the copy of $r$ on $\mathrm{ULift}\,\alpha$. A segment embedding between $r$ and $s$ gives one between their copies, by composition with $\mathrm{ULift}\,\alpha \simeq \alpha$ and $\mathrm{ULift}\,\beta \simeq \beta$, and conversely. This gives the claims on the order, and injectivity follows by antisymmetry. If $p < \mathrm{lift}\,o$, then by the theorem above $p$ is the type of the part of the copy of $r$ below the copy of some $a \in \alpha$. This part is the copy of the part of $r$ below $a$, so $p = \mathrm{lift}(\mathrm{typein}\,r\,a)$ with $\mathrm{typein}\,r\,a < o$. $\square$
 
 **Theorem (The ordinals are well-founded).** The relation $<$ on $\mathrm{Ordinal}_u$ is well-founded.
 
@@ -93,11 +118,27 @@ So $\mathrm{Ordinal}_u$ is itself a well-order. Section 2 computes its order typ
 
 So $\mathrm{ord}$ and $\mathrm{card}$ form a Galois connection in the sense of Volume 4, Chapter 6. Chapter 5 builds the alephs on $\mathrm{ord}$.
 
+**Theorem (The first infinite ordinal).**
+
+1. An ordinal $o$ satisfies $o < \omega$ if and only if $o = n$ for some natural number $n$.
+2. The ordinal $\omega$ is a limit: $\omega \ne 0$, and $n < \omega$ implies $n + 1 < \omega$.
+3. $\mathrm{card}\,\omega = \aleph_0$ and $\mathrm{ord}\,\aleph_0 = \omega$. So $\omega$ is the least ordinal whose cardinal is infinite.
+
+Here $n$ is the type of $<$ on $\mathrm{Fin}\,n$.
+
+*Proof.* (1) By the enumeration theorem, the ordinals below $\omega = \mathrm{type}(<)$ are exactly the ordinals $\mathrm{typein}(<)\,n$ for $n \in \mathbb{N}$. The part of $\mathbb{N}$ below $n$ is $\{0, 1, \ldots, n - 1\}$. The map $k \mapsto k$ is an order isomorphism from $\mathrm{Fin}\,n$ onto this part, so $\mathrm{typein}(<)\,n = n$.
+
+(2) $\mathbb{N}$ is not empty, so $\omega \ne 0$ by Exercise 3. If $n < \omega$, then $n + 1 = \mathrm{typein}(<)(n + 1) < \omega$ by the proof of part 1.
+
+(3) The first claim is $\mathrm{card}(\mathrm{type}(<)) = \#\mathbb{N} = \aleph_0$. By the proposition on cardinals and ordinals, $\aleph_0 \le \mathrm{card}\,\omega$ gives $\mathrm{ord}\,\aleph_0 \le \omega$. Suppose that $\mathrm{ord}\,\aleph_0 < \omega$. Then $\mathrm{ord}\,\aleph_0 = n$ by part 1, and $\aleph_0 = \mathrm{card}(\mathrm{ord}\,\aleph_0) = \mathrm{card}\,n = n$. This is false, because $n < \aleph_0$ (Chapter 1, Section 3). So $\mathrm{ord}\,\aleph_0 = \omega$. Finally, if $\mathrm{card}\,o$ is infinite, then $\aleph_0 \le \mathrm{card}\,o$, so $\omega = \mathrm{ord}\,\aleph_0 \le o$ by the Galois property. $\square$
+
 ### Examples
 
 **Example (Finite order types).** For $n \in \mathbb{N}$, the order type of $<$ on $\mathrm{Fin}\,n$ is the ordinal $n$. Any two linear orders on a type of $n$ elements are isomorphic: send the $k$th smallest element to the $k$th smallest. So each well-order on a finite type of $n$ elements has type $n$, and for finite types the ordinal holds no more information than the cardinal.
 
 **Example (Two orders on $\mathbb{N}$).** Let $r$ be the order on $\mathbb{N}$ that puts $0$ above everything and orders the rest as usual: $1, 2, 3, \dots, 0$. The order $r$ has a largest element and $<$ has none, so no isomorphism exists and $\mathrm{type}\,r \ne \omega$. The map $n \mapsto n + 1$ is a principal segment embedding of $<$ in $r$ with top $0$. So $\omega < \mathrm{type}\,r$, while $\mathrm{card}\,\omega = \mathrm{card}(\mathrm{type}\,r) = \aleph_0$. Chapter 3 names this ordinal $\omega + 1$.
+
+**Example (Other well-orders of type $\omega$).** The even numbers with the usual order have type $\omega$: the map $n \mapsto 2n$ is an order isomorphism from $\mathbb{N}$ onto them. Order $\mathbb{Z}$ as $0, 1, -1, 2, -2, 3, \ldots$, that is, compare $|x|$ first and put $x$ before $-x$ for $x > 0$. The map from $\mathbb{N}$ that sends $0$ to $0$, $2k - 1$ to $k$ and $2k$ to $-k$ for $k \ge 1$ is an order isomorphism, so this well-order of $\mathbb{Z}$ has type $\omega$.
 
 **Counterexample (Rigidity needs well-foundedness).** The order $<$ on $\mathbb{Z}$ is linear but not well-founded. The map $n \mapsto n + 1$ is an automorphism other than the identity, so rigidity fails. In $\mathbb{Q}$, the initial part $\{q \mid q < 0\}$ is a countable dense order without end points, so it is isomorphic to $\mathbb{Q}$ by Cantor's theorem on such orders. So a linear order can be isomorphic to a proper initial part of itself.
 
@@ -159,7 +200,7 @@ The instance `Ordinal.lt_wf : WellFoundedLT Ordinal` is the well-foundedness the
 <?decl Cardinal.ord?>
 :::
 
-The lemma `Ordinal.card_type` is `card (type r) = #α`. `Ordinal.lift_le` shows that `Ordinal.lift` preserves the order. `Ordinal.type_fin` and `Ordinal.type_nat_lt` compute the types of `Fin n` and `ℕ`.
+The lemma `Ordinal.card_type` is `card (type r) = #α`. `Ordinal.lift_le` shows that `Ordinal.lift` preserves the order, `Ordinal.lift_inj` that it is injective, and `Ordinal.lt_lift_iff : b < lift a ↔ ∃ a' < a, lift a' = b` that its range is closed downward. The bundled form is `Ordinal.liftInitialSeg : Ordinal.{v} ≤i Ordinal.{max u v}`, and `Ordinal.liftInitialSeg_coe` says that its underlying map is `lift`. `Ordinal.type_fin` and `Ordinal.type_nat_lt` compute the types of `Fin n` and `ℕ`.
 
 Common errors of a learner:
 
@@ -176,7 +217,8 @@ Common errors of a learner:
 4. (B) Show that each order embedding of a well-order $r$ in a well-order $s$ gives $\mathrm{type}\,r \le \mathrm{type}\,s$. Hint: send each $a$ to the least element of $\beta$ that is above the images of all $x$ with $r\,x\,a$.
 5. (B) Show that if $o < \mathrm{type}\,r$ and $o' < \mathrm{type}\,r$, then $\mathrm{enum}\,r\,o$ is below $\mathrm{enum}\,r\,o'$ for $r$ if and only if $o < o'$.
 6. (B) Show that $\mathrm{ord}$ is strictly monotone, and that $\mathrm{ord}\,n = n$ for each natural number $n$.
-7. (C) Let $r$ be a well-order on $\alpha$ and $S \subseteq \alpha$. Show that the type of $r$ restricted to $S$ is at most $\mathrm{type}\,r$. Find all $S \subseteq \mathbb{N}$ whose restricted type is $\omega$, and show that equality can hold with $S \ne \alpha$.
+7. (B) Let $r$ be a well-order on an infinite type $\alpha$ in which each element has finitely many predecessors. Show that $\mathrm{type}\,r = \omega$. Hint: show that each $\mathrm{typein}\,r\,a$ is below $\omega$, and use the theorem on the first infinite ordinal.
+8. (C) Let $r$ be a well-order on $\alpha$ and $S \subseteq \alpha$. Show that the type of $r$ restricted to $S$ is at most $\mathrm{type}\,r$. Find all $S \subseteq \mathbb{N}$ whose restricted type is $\omega$, and show that equality can hold with $S \ne \alpha$.
 
 ### Notes and history
 

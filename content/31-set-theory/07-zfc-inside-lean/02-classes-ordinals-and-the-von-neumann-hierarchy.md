@@ -11,6 +11,9 @@ explains:
   E3: [ZFClass, ZFSet.IsOrdinal, ZFSet.rank, ZFSet.vonNeumann, ZFSet.card]
   E2: [ZFClass.CMem, ZFClass.univ_notCMem_univ, ZFClass.iota, ZFClass.fval, ZFSet.choice, ZFSet.choice_isFunc, ZFSet.choice_cmem, ZFSet.coeEquiv, ZFSet.IsTransitive, ZFSet.IsOrdinal.mem, ZFSet.IsOrdinal.mem_trichotomous, ZFSet.isOrdinal_iff_isWellOrder, Ordinal.toZFSet, Ordinal.toZFSetIso, ZFSet.isOrdinal_notCMem_univ, ZFSet.rank_lt_of_mem, ZFSet.rank_powerset, ZFSet.mem_vonNeumann, ZFSet.vonNeumann_add_one, ZFSet.iUnion_vonNeumann, ZFSet.card_vonNeumann, ZFSet.card_powerset]
   E1: auto
+lower:
+  ZFClass.iota: "a technical device, the definite description, used to define the value ZFClass.fval of a class function"
+  ZFSet.isOrdinal_notCMem_univ: "the form for the von Neumann ordinals in ZFSet of the theorem of Burali-Forti, not_small_ordinal, which Chapter 2, Section 2 treats at E3"
 families: [ZFSet.rank_*, ZFSet.vonNeumann_*, ZFSet.IsOrdinal.*, ZFSet.IsTransitive.*, Ordinal.toZFSet_*, ZFSet.card_*]
 requires: [V01.C01, V01.C03, V04.C01, V31.C02, V31.C03, V31.C05, V31.C06]
 reads_with: []
@@ -40,6 +43,10 @@ A class is a predicate on sets with no bound on its size. The membership relatio
 
 <?decl ZFClass?>
 :::
+
+**Definition (Definite description).** For a class $A$, the class $\iota A$ is the union of the class of the sets $x$ such that $x$ is the only element of $A$. So $\iota A = x$ if $x$ is the only element of $A$, and $\iota A = \emptyset$ if $A$ does not have exactly one element.
+
+The definite description turns a class with one element into that element. Its use is the value of a class function at a set, `ZFClass.fval`. In Mathlib, `ZFClass.iota_val` gives $\iota A = x$ when $A$ has the only element $x$, and `ZFClass.iota_ex` says that $\iota A$ is always a set.
 
 **Definition (Transitive set, ordinal).** A ZFC set $x$ is *transitive* if each element of $x$ is a subset of $x$: $z \in y \in x$ implies $z \in x$. A set $x$ is a *von Neumann ordinal* if $x$ is transitive and membership is transitive on the elements of $x$: for $y, z, w$ with $y \in z \in w \in x$, also $y \in w$.
 
@@ -120,6 +127,8 @@ For surjectivity, let $x$ be a von Neumann ordinal, and prove $\overline{\mathrm
 **Theorem (Burali-Forti).** The von Neumann ordinals form a proper class: the class $\{x \mid x \text{ is an ordinal}\}$ is not a set.
 
 *Proof.* Assume that a ZFC set $x$ has exactly the ordinals as elements. Each element of an ordinal is an ordinal, so each element of $x$ is a subset of $x$, and $x$ is transitive. If $y \in z \in w \in x$, then $w$ is an ordinal and $y \in w$ by its transitivity. So $x$ is an ordinal, hence $x \in x$, which contradicts well-foundedness. $\square$
+
+In Mathlib the theorem is `ZFSet.isOrdinal_notCMem_univ : ¬{x | x.IsOrdinal} ᶜ∈ Set.univ`: the class of the ordinals is not a member of the class of all sets, so it is not a set.
 
 The Burali-Forti argument for the ordinals of Chapter 2 is about universes: the type `Ordinal.{u}` lives in `Type (u + 1)`, and its order type is the ordinal `Ordinal.univ.{u, u+1}` of the next universe. The theorem here is the form of the argument inside one universe of sets.
 

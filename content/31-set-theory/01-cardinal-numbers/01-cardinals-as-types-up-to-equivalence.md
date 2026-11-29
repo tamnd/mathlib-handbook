@@ -10,6 +10,9 @@ explains:
   E3: [Cardinal, Cardinal.mk, Cardinal.lift, Function.Embedding.min_injective, Function.Embedding.total, Function.Embedding.schroeder_bernstein]
   E2: [Cardinal.isEquivalent, Cardinal.sum, Cardinal.prod, Cardinal.add_def, Cardinal.mul_def, Cardinal.power_def, Cardinal.mk_congr, Cardinal.inductionOn, Cardinal.lift_mk_eq', Cardinal.lift_umax, Cardinal.power_add, Cardinal.mk_out, Function.Embedding.antisymm, univLE_iff_cardinal_le]
   E1: auto
+lower:
+  Cardinal.sum: "the dependent form of the sum of two cardinals, the cardinal of a sigma type; its API is Cardinal.mk_sigma, and the main result on it is the theorem of König, Cardinal.sum_lt_prod, in Section 2"
+  Cardinal.prod: "the dependent form of the product of two cardinals, the cardinal of a pi type; its API is Cardinal.mk_pi, and the main result on it is the theorem of König, Cardinal.sum_lt_prod, in Section 2"
 families: []
 requires: [V01.C03, V04.C01, V04.C04]
 reads_with: []

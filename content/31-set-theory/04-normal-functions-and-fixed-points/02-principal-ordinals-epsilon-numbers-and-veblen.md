@@ -9,6 +9,9 @@ explains:
   E3: [Ordinal.IsPrincipal, Ordinal.isPrincipal_add_iff_zero_or_omega0_opow, Ordinal.veblen, Ordinal.epsilon, Ordinal.gamma, Ordinal.IsFundamentalSeq]
   E2: [Ordinal.not_bddAbove_setOfPred_isPrincipal, Ordinal.isPrincipal_add_iff_add_left_eq_self, Ordinal.isPrincipal_add_omega0_opow, Ordinal.add_omega0_opow, Ordinal.isPrincipal_mul_iff_le_two_or_omega0_opow_opow, Ordinal.isPrincipal_opow_iff_zero_or_two_or_omega0_or_epsilon, Ordinal.veblenWith, Ordinal.veblen_zero_apply, Ordinal.isNormal_veblen, Ordinal.veblen_veblen_of_lt, Ordinal.veblen_lt_veblen_iff_right, Ordinal.epsilon_eq_deriv, Ordinal.epsilon_zero_eq_nfp, Ordinal.mem_range_epsilon, Ordinal.lt_epsilon_zero, Ordinal.omega0_lt_epsilon, Ordinal.mem_range_gamma, Ordinal.gamma_zero_eq_nfp, Ordinal.lt_gamma_zero, Ordinal.epsilon_zero_lt_gamma, Ordinal.exists_isFundamentalSeq, Ordinal.IsFundamentalSeq.iSup_add_one_eq]
   E1: auto
+lower:
+  Ordinal.exists_isFundamentalSeq: "a restatement of Ordinal.exists_ord_cof_eq, which Chapter 6, Section 1 treats at E3, as a strictly increasing cofinal map"
+  Ordinal.veblenWith: "the general form of Ordinal.veblen with an arbitrary normal function in place of the map from a to omega to the power a; its theory is the theory of Ordinal.veblen"
 families: []
 requires: [V31.C02, V31.C03]
 reads_with: []
