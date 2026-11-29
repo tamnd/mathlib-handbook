@@ -19,8 +19,12 @@ modules:
   - Mathlib.Algebra.Category.Grp.Shrink
   - Mathlib.Algebra.Category.MonCat.Shrink
 explains:
-  E2: [AddCommGrpCat.biproductIsoPi, AddCommGrpCat.biprodIsoProd, AddCommGrpCat.isZero_iff_subsingleton, AddCommGrpCat.injective_of_divisible, Module.Baer.of_divisible, AddCommGrpCat.enoughInjectives, AddCommGrpCat.coyonedaObjIsoForget, AddCommGrpCat.leftExactFunctorForgetEquivalence]
+  E2: [AddCommGrpCat.biproductIsoPi, AddCommGrpCat.biprodIsoProd, AddCommGrpCat.isZero_iff_subsingleton, AddCommGrpCat.injective_of_divisible, Module.Baer.of_divisible, AddCommGrpCat.enoughInjectives, CommGrpCat.enoughInjectives, AddCommGrpCat.coyonedaObjIsoForget, AddCommGrpCat.leftExactFunctorForgetEquivalence]
   E1: auto
+lower:
+  AddCommGrpCat.injective_of_divisible: "Step 1 of the proof of ModuleCat.enoughInjectives, which Section 2 gives at E3, in the case of the ring of integers"
+  AddCommGrpCat.enoughInjectives: "the case R = Z of ModuleCat.enoughInjectives, which Section 2 proves in full"
+  CommGrpCat.enoughInjectives: "the multiplicative form of AddCommGrpCat.enoughInjectives, transferred along commGroupAddCommGroupEquivalence"
 families: []
 requires: [V24.C03, V24.C04, V24.C08, V25.C01, V25.C02]
 reads_with: []
@@ -71,6 +75,15 @@ Proof: by the criterion of Baer, it suffices to extend each homomorphism $\phi \
 The file `Mathlib.Algebra.Category.Grp.EnoughInjectives` proves `AddCommGrpCat.enoughInjectives` and the multiplicative `CommGrpCat.enoughInjectives`. The embedding is
 $$A \longrightarrow \prod_{\chi \in \operatorname{Hom}(A, \mathbb{Q}/\mathbb{Z})} \mathbb{Q}/\mathbb{Z}, \qquad a \mapsto (\chi(a))_\chi.$$
 The target is a product of divisible groups, so it is divisible and injective. The map is injective because, for $a \neq 0$, the cyclic group $\langle a \rangle$ has a nonzero map to $\mathbb{Q}/\mathbb{Z}$, and this map extends to $A$ by injectivity of $\mathbb{Q}/\mathbb{Z}$.
+
+**Proposition.** The category $\mathbf{Ab}$ has enough injectives, and so has the category of abelian groups written multiplicatively.
+
+*Proof.* The embedding above is a monomorphism into an injective object, so $\mathbf{Ab}$ has enough injectives. The functor `commGroupAddCommGroupEquivalence.functor` is an equivalence from `CommGrpCat` to `AddCommGrpCat`. An equivalence sends injective objects to injective objects and monomorphisms to monomorphisms, so the property transfers back to `CommGrpCat`. This is `CategoryTheory.EnoughInjectives.of_equivalence`. $\square$
+
+Both statements are the case $R = \mathbb{Z}$ of the theorem that $\mathrm{Mod}_R$ has enough injectives, which Section 2 proves in full as `ModuleCat.enoughInjectives`. In fact Step 1 of that proof is the argument above.
+
+- `AddCommGrpCat.enoughInjectives`: the instance `EnoughInjectives AddCommGrpCat`, with the embedding of $A$ into a product of copies of $\mathbb{Q}/\mathbb{Z}$, built from `CharacterModule A`.
+- `CommGrpCat.enoughInjectives`: the instance `EnoughInjectives CommGrpCat`, transferred from `AddCommGrpCat` along `commGroupAddCommGroupEquivalence`.
 
 #### Equivalences of presentation
 

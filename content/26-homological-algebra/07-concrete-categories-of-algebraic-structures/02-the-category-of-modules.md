@@ -13,6 +13,10 @@ explains:
   E3: [ModuleCat.abelian, ModuleCat.normalMono, ModuleCat.normalEpi, ModuleCat.adj, ModuleCat.extendRestrictScalarsAdj, ModuleCat.restrictCoextendScalarsAdj, ModuleCat.enoughProjectives, ModuleCat.enoughInjectives, ModuleCat.monoidalCategory]
   E2: [ModuleCat.of, ModuleCat.ofHom, ModuleCat.Hom, ModuleCat.Hom.hom, ModuleCat.hom_ext, ModuleCat.homEquiv, ModuleCat.isoMk, LinearEquiv.toModuleIso, CategoryTheory.Iso.toLinearEquiv, ModuleCat.instPreadditive, ModuleCat.instLinear, ModuleCat.instHasZeroObject, ModuleCat.homLinearEquiv, ModuleCat.endRingEquiv, ModuleCat.smulNatTrans, ModuleCat.free, ModuleCat.freeMk, ModuleCat.freeDesc, ModuleCat.freeHomEquiv, ModuleCat.restrictScalars, ModuleCat.extendScalars, ModuleCat.coextendScalars, ModuleCat.restrictScalarsEquivalenceOfRingEquiv, ModuleCat.projective_of_free, ModuleCat.projective_of_module_projective, instEnoughInjectivesModuleCatOfSmall, instEnoughInjectivesModuleCatInt, ModuleCat.MonoidalCategory.tensorLift, ModuleCat.instMonoidalPreadditive, ModuleCat.instMonoidalLinear]
   E1: auto
+lower:
+  ModuleCat.restrictScalars: "the middle functor of the adjunctions ModuleCat.extendRestrictScalarsAdj and ModuleCat.restrictCoextendScalarsAdj, which carry the theorem of this section"
+  ModuleCat.extendScalars: "the left adjoint in ModuleCat.extendRestrictScalarsAdj, which this section proves at E3"
+  ModuleCat.coextendScalars: "the right adjoint in ModuleCat.restrictCoextendScalarsAdj, which this section proves at E3"
 families: []
 requires: [V24.C05, V24.C07, V24.C08, V25.C02, V07.C01, V08.C02]
 reads_with: []

@@ -27,8 +27,20 @@ modules:
   - Mathlib.Algebra.Category.ModuleCat.Descent
   - Mathlib.Algebra.Category.ModuleCat.Localization
 explains:
-  E2: [ModuleCat.HasLimits.limitConeIsLimit, ModuleCat.kernelIsoKer, ModuleCat.cokernelIsoRangeQuotient, ModuleCat.epi_iff_surjective, instIsGrothendieckAbelianModuleCat, simple_iff_isSimpleModule, ModuleCat.free_shortExact, Module.injective_iff_injective_object, ModuleCat.finite_ext, comonadicExtendScalars]
+  E2: [ModuleCat.HasLimits.limitConeIsLimit, ModuleCat.kernelIsoKer, ModuleCat.cokernelIsoRangeQuotient, ModuleCat.epi_iff_surjective, instIsGrothendieckAbelianModuleCat, simple_iff_isSimpleModule, ModuleCat.free_shortExact, ModuleCat.linearIndependent_shortExact, ModuleCat.span_rightExact, ModuleCat.hasInjectiveDimensionLE_iff_of_linearEquiv, ModuleCat.hasInjectiveDimensionLE_iff_of_semiLinearEquiv, ModuleCat.injectiveDimension_eq_of_linearEquiv, ModuleCat.injectiveDimension_eq_of_semiLinearEquiv, ModuleCat.hasProjectiveDimensionLE_of_linearEquiv, ModuleCat.hasProjectiveDimensionLE_of_semiLinearEquiv, ModuleCat.projectiveDimension_eq_of_linearEquiv, ModuleCat.projectiveDimension_eq_of_semiLinearEquiv, Module.injective_iff_injective_object, ModuleCat.finite_ext, comonadicExtendScalars]
   E1: auto
+lower:
+  ModuleCat.free_shortExact: "a corollary of the splitting lemma for a short exact sequence with a projective right end; the section gives it with a basis"
+  ModuleCat.linearIndependent_shortExact: "the linear independence half of the proof of ModuleCat.free_shortExact"
+  ModuleCat.span_rightExact: "the spanning half of the proof of ModuleCat.free_shortExact, a special case of ModuleCat.span_exact"
+  ModuleCat.hasInjectiveDimensionLE_iff_of_linearEquiv: "a transport lemma for CategoryTheory.HasInjectiveDimensionLE along a linear bijection across universes, the case of the identity ring map of the semilinear version"
+  ModuleCat.hasInjectiveDimensionLE_iff_of_semiLinearEquiv: "a transport lemma for CategoryTheory.HasInjectiveDimensionLE along a semilinear bijection, proved by dimension shifting"
+  ModuleCat.injectiveDimension_eq_of_linearEquiv: "the form of ModuleCat.hasInjectiveDimensionLE_iff_of_linearEquiv for CategoryTheory.injectiveDimension"
+  ModuleCat.injectiveDimension_eq_of_semiLinearEquiv: "the form of ModuleCat.hasInjectiveDimensionLE_iff_of_semiLinearEquiv for CategoryTheory.injectiveDimension"
+  ModuleCat.hasProjectiveDimensionLE_of_linearEquiv: "a transport lemma for CategoryTheory.HasProjectiveDimensionLE along a linear bijection across universes, the case of the identity ring map of the semilinear version"
+  ModuleCat.hasProjectiveDimensionLE_of_semiLinearEquiv: "a transport lemma for CategoryTheory.HasProjectiveDimensionLE along a semilinear bijection, proved by dimension shifting"
+  ModuleCat.projectiveDimension_eq_of_linearEquiv: "the form of ModuleCat.hasProjectiveDimensionLE_of_linearEquiv for CategoryTheory.projectiveDimension"
+  ModuleCat.projectiveDimension_eq_of_semiLinearEquiv: "the form of ModuleCat.hasProjectiveDimensionLE_of_semiLinearEquiv for CategoryTheory.projectiveDimension"
 families: []
 requires: [V24.C04, V24.C08, V25.C02, V26.C04, V07, V09]
 reads_with: []
@@ -89,11 +101,48 @@ The file `Mathlib.Algebra.Category.ModuleCat.AB` proves AB5, AB4 and AB4*: filte
 
 #### Free modules in exact sequences
 
-The file `Mathlib.Algebra.Category.ModuleCat.Free` treats a short exact sequence $0 \to X_1 \xrightarrow{f} X_2 \xrightarrow{g} X_3 \to 0$. Let $(v_i)$ be a basis of $X_1$ and let $(w_k)$ be a basis of $X_3$. Choose $u_k \in X_2$ with $g(u_k) = w_k$. Then the family $(f(v_i)) \cup (u_k)$ is a basis of $X_2$. Proof: it spans, because for $x \in X_2$ one can subtract a combination of the $u_k$ to get an element of the kernel of $g$, which is the range of $f$. It is linearly independent, because a relation, after $g$, gives a relation among the $w_k$, so the coefficients of the $u_k$ vanish, and then injectivity of $f$ kills the others. The two halves are `ModuleCat.span_exact` and `ModuleCat.linearIndependent_shortExact`. The basis is `ModuleCat.Basis.ofShortExact`, and `ModuleCat.free_shortExact` says that $X_2$ is free. Over a ring with the strong rank condition, ranks add, by `ModuleCat.free_shortExact_rank_add` and `ModuleCat.free_shortExact_finrank_add`.
+The file `Mathlib.Algebra.Category.ModuleCat.Free` treats a short exact sequence $0 \to X_1 \xrightarrow{f} X_2 \xrightarrow{g} X_3 \to 0$. It builds a basis of the middle term from a basis of each end. The construction has two halves, one for linear independence and one for spanning. In both halves, $(v_i)_{i \in I}$ is a family in $X_1$, $(w_k)_{k \in K}$ is a family in $X_3$, and $u_k \in X_2$ is a chosen lift with $g(u_k) = w_k$. Mathlib chooses the lifts with `Function.invFun`.
+
+**Lemma.** Let $0 \to X_1 \xrightarrow{f} X_2 \xrightarrow{g} X_3 \to 0$ be short exact. If $(v_i)$ and $(w_k)$ are linearly independent, then the family $(f(v_i))_{i \in I} \sqcup (u_k)_{k \in K}$, indexed by $I \sqcup K$, is linearly independent in $X_2$.
+
+*Proof.* Let $\sum_i a_i f(v_i) + \sum_k b_k u_k = 0$. Apply $g$. Since $g \circ f = 0$, this gives $\sum_k b_k w_k = 0$, so each $b_k = 0$. Then $f(\sum_i a_i v_i) = 0$. The map $f$ is injective, so $\sum_i a_i v_i = 0$ and each $a_i = 0$. $\square$
+
+**Lemma.** Let $X_1 \xrightarrow{f} X_2 \xrightarrow{g} X_3 \to 0$ be exact, that is, exact at $X_2$ with $g$ surjective. If $(v_i)$ spans $X_1$ and $(w_k)$ spans $X_3$, then $(f(v_i))_{i \in I} \sqcup (u_k)_{k \in K}$ spans $X_2$.
+
+*Proof.* Let $x \in X_2$. Write $g(x) = \sum_k b_k w_k$. Then $x - \sum_k b_k u_k$ is in the kernel of $g$, which is the image of $f$ by exactness. So it is $f(y)$ for some $y = \sum_i a_i v_i$, and $x = \sum_i a_i f(v_i) + \sum_k b_k u_k$. $\square$
+
+**Corollary.** In a short exact sequence $0 \to X_1 \to X_2 \to X_3 \to 0$ of $R$-modules with $X_1$ and $X_3$ free, the module $X_2$ is free, with a basis indexed by $I \sqcup K$.
+
+*Proof.* Apply the two lemmas to a basis of $X_1$ and a basis of $X_3$. $\square$
+
+The corollary also follows from the splitting lemma: a free module is projective, so the sequence splits and $X_2 \cong X_1 \oplus X_3$. The proof above has the advantage that it gives the basis.
+
+- `ModuleCat.linearIndependent_shortExact`: the first lemma, for a `ShortComplex` with `ShortExact`, with the lifts `Function.invFun` of `g` applied to `w`.
+- `ModuleCat.span_rightExact`: the second lemma, with the hypotheses `S.Exact` and `Epi S.g`. It is a special case of the more general `ModuleCat.span_exact`, which takes any family `u` on $I \sqcup K$ that restricts to $f \circ v$ on $I$.
+- `ModuleCat.free_shortExact`: the corollary, with `Module.Free` instances on `S.X₁` and `S.X₃`. The basis itself is `ModuleCat.Basis.ofShortExact`.
+
+Over a ring with the strong rank condition, ranks add, by `ModuleCat.free_shortExact_rank_add` and `ModuleCat.free_shortExact_finrank_add`.
 
 #### Injectives, dimensions and Ext
 
-The file `Mathlib.Algebra.Category.ModuleCat.Injective` proves `Module.injective_iff_injective_object`: the predicate `Module.Injective R M` of linear algebra, defined by extension along injective linear maps, is the predicate `CategoryTheory.Injective` of the object. This is the link between the Baer criterion of linear algebra and the injective resolutions of Chapter 4. The files on dimensions give the invariance of `CategoryTheory.projectiveDimension` and `CategoryTheory.injectiveDimension` under isomorphisms of modules, even along a ring isomorphism, by `ModuleCat.projectiveDimension_eq_of_semiLinearEquiv` and `ModuleCat.injectiveDimension_eq_of_semiLinearEquiv`. A nonzero projective module has projective dimension zero, by `ModuleCat.projectiveDimension_eq_zero_of_projective`.
+The file `Mathlib.Algebra.Category.ModuleCat.Injective` proves `Module.injective_iff_injective_object`: the predicate `Module.Injective R M` of linear algebra, defined by extension along injective linear maps, is the predicate `CategoryTheory.Injective` of the object. This is the link between the Baer criterion of linear algebra and the injective resolutions of Chapter 4. The files `Mathlib.Algebra.Category.ModuleCat.ProjectiveDimension` and `Mathlib.Algebra.Category.ModuleCat.InjectiveDimension` prove that the projective and the injective dimension of Chapter 4, Section 3 do not depend on the presentation of a module. An isomorphism in `ModuleCat R` preserves both dimensions by general category theory. The new point is that a linear bijection $M \cong N$ is enough even when $M$ and $N$ live in different universes, so that they are not objects of the same category. The files also allow a change of the ring along a ring isomorphism.
+
+**Proposition.** Let $\sigma \colon R \to R'$ be an isomorphism of rings, and let $e \colon M \to N$ be a $\sigma$-semilinear bijection from an $R$-module $M$ to an $R'$-module $N$, that is, $e(rm) = \sigma(r) e(m)$. Then for each $n \geq 0$, $\operatorname{pd}_R M \leq n$ if and only if $\operatorname{pd}_{R'} N \leq n$, and $\operatorname{id}_R M \leq n$ if and only if $\operatorname{id}_{R'} N \leq n$. So $\operatorname{pd}_R M = \operatorname{pd}_{R'} N$ and $\operatorname{id}_R M = \operatorname{id}_{R'} N$. The case $R = R'$ and $\sigma = \mathrm{id}$ is the statement for a linear bijection.
+
+*Proof idea.* Induction on $n$. For $n = 0$ the claim is that $M$ is projective (or injective) if and only if $N$ is. The bijection $e$ transports each lifting problem for $M$ to one for $N$, and for injectivity Baer's criterion reduces the problem to ideals, which $\sigma$ matches. For the step, take the surjection $F \to M$ from the free module on the elements of $M$, with kernel $K$. The map $e$ induces a semilinear bijection from $F$ to the free module $F'$ on the elements of $N$, and it restricts to a bijection from $K$ to the kernel $K'$ of $F' \to N$. By dimension shifting (Chapter 4, Section 3), $\operatorname{pd} M \leq n + 1$ if and only if $\operatorname{pd} K \leq n$, and induction applies to $K \cong K'$. The injective case is dual: embed $M$ into an injective module $I$ and use the cokernel $I / M$. $\square$
+
+The statement does not hold by a formal argument, because the dimension is defined by Ext groups, and Ext groups in two universes are groups of morphisms in two different derived categories.
+
+- `ModuleCat.hasProjectiveDimensionLE_of_semiLinearEquiv`: if $M$ has projective dimension at most $n$ and $e$ is a semilinear bijection along a ring isomorphism, then so has $N$.
+- `ModuleCat.hasProjectiveDimensionLE_of_linearEquiv`: the same for a linear bijection over one ring $R$, with $M$ and $N$ in two universes.
+- `ModuleCat.projectiveDimension_eq_of_semiLinearEquiv`: the equality of `CategoryTheory.projectiveDimension` along a semilinear bijection.
+- `ModuleCat.projectiveDimension_eq_of_linearEquiv`: the equality of `CategoryTheory.projectiveDimension` along a linear bijection.
+- `ModuleCat.hasInjectiveDimensionLE_iff_of_semiLinearEquiv`: $M$ has injective dimension at most $n$ if and only if $N$ has, along a semilinear bijection.
+- `ModuleCat.hasInjectiveDimensionLE_iff_of_linearEquiv`: the same for a linear bijection over one ring.
+- `ModuleCat.injectiveDimension_eq_of_semiLinearEquiv`: the equality of `CategoryTheory.injectiveDimension` along a semilinear bijection.
+- `ModuleCat.injectiveDimension_eq_of_linearEquiv`: the equality of `CategoryTheory.injectiveDimension` along a linear bijection.
+
+All eight statements assume that $R$ is small in the universes of the modules, `Small.{v} R`, so that the categories have enough projectives and the Ext groups exist. A nonzero projective module has projective dimension zero, by `ModuleCat.projectiveDimension_eq_zero_of_projective`.
 
 The instance `instHasExtModuleCatOfSmall` gives the Ext groups of Chapter 5 for modules, through enough projectives. Over a commutative Noetherian ring, `ModuleCat.finite_ext` proves that $\operatorname{Ext}^i(N, M)$ is a finitely generated $R$-module when $N$ and $M$ are. Proof sketch: by induction on $i$. Choose a surjection $R^n \to N$ with kernel $K$, finitely generated because $R$ is Noetherian. The long exact sequence gives a surjection $\operatorname{Ext}^{i}(K, M) \to \operatorname{Ext}^{i+1}(N, M)$, since $\operatorname{Ext}^{i+1}(R^n, M) = 0$, and the source is finitely generated by induction. The lemma `CategoryTheory.Abelian.Ext.postcomp_smul_id_eq_zero_of_mem_annihilator` says that an element $r$ that kills $N$ also kills each $\operatorname{Ext}^n(N, M)$. The definition `ModuleCat.projectiveResolution` gives a functorial projective resolution: each module is a quotient of the free module on its elements.
 

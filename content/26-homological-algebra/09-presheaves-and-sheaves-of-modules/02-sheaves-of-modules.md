@@ -18,8 +18,13 @@ modules:
   - Mathlib.Algebra.Category.ModuleCat.Sheaf.Submodule
   - Mathlib.Algebra.Category.ModuleCat.Stalk
 explains:
-  E2: [SheafOfModules, SheafOfModules.instAbelian, SheafOfModules.freeHomEquiv, SheafOfModules.GeneratingSections, SheafOfModules.IsFiniteType, SheafOfModules.IsQuasicoherent, SheafOfModules.IsLocallyFree, SheafOfModules.pullbackPushforwardAdjunction, SheafOfModules.Submodule, PresheafOfModules.germ_smul]
+  E2: [SheafOfModules, SheafOfModules.instAbelian, SheafOfModules.freeHomEquiv, SheafOfModules.GeneratingSections, SheafOfModules.IsFiniteType, SheafOfModules.IsQuasicoherent, SheafOfModules.IsLocallyFree, SheafOfModules.pullbackPushforwardAdjunction, SheafOfModules.Submodule, PresheafOfModules.germ_smul, SheafOfModules.LocalGeneratorsData.IsLocallyFreeData, SheafOfModules.Submodule.toSheafOfModules]
   E1: auto
+lower:
+  SheafOfModules.IsLocallyFree: "a definition for the ringed site of the Stacks project, with only the basic links to SheafOfModules.IsQuasicoherent and to free sheaves in the library, so a statement with its meaning suffices"
+  SheafOfModules.LocalGeneratorsData.IsLocallyFreeData: "the data behind the predicate SheafOfModules.IsLocallyFree, treated with it in one definition"
+  SheafOfModules.Submodule: "a definition of subsheaf with a short sheaf argument, the same form as PresheafOfModules.Submodule in Section 1"
+  SheafOfModules.Submodule.toSheafOfModules: "the sheaf of modules of a SheafOfModules.Submodule, a construction whose only content is the short gluing argument given here"
 families: []
 requires: [V24.C04, V25.C02, V25.C04, V25.C06, V26.C07]
 reads_with: []
@@ -91,6 +96,12 @@ A structure `SheafOfModules.QuasicoherentData M` is a cover $X_i$ of the termina
 
 A sheaf is locally free when it is locally isomorphic to a free sheaf. The class `SheafOfModules.LocalGeneratorsData.IsLocallyFreeData` asks that each map $\pi$ of local generators is an isomorphism, and `SheafOfModules.IsLocallyFree M` asks that such data exists. A free sheaf is locally free, by `SheafOfModules.instIsLocallyFreeFree`, with the generators `SheafOfModules.free.generatingSections`. A locally free sheaf is quasicoherent, by `SheafOfModules.instIsQuasicoherentOfIsLocallyFree`: its local presentations have no relations.
 
+**Definition (Locally free sheaf of modules).** Let $M$ be a sheaf of $R$-modules. Data of local freeness is a family $X_i$ that covers the terminal object, with for each $i$ a family of sections of $M$ over $X_i$ such that the map $\pi_i$ from the free sheaf on these sections to the restriction of $M$ to $X_i$ is an isomorphism. The sheaf $M$ is locally free when such data exists.
+
+- `SheafOfModules.LocalGeneratorsData.IsLocallyFreeData`: each map $\pi_i$ of the local generators is an isomorphism.
+- `SheafOfModules.IsLocallyFree`: some local generators satisfy `IsLocallyFreeData`.
+- `SheafOfModules.LocalGeneratorsData.isLocallyFree`: local generators with this property make $M$ locally free.
+
 #### Pushforward and pullback
 
 Let $F \colon C \to D$ be a continuous functor from a site $(C, J)$ to a site $(D, K)$. Let $S$ be a sheaf of rings on $C$, $R$ a sheaf of rings on $D$, and $\varphi$ a map from $S$ to the pushforward of $R$, made with `CategoryTheory.Functor.sheafPushforwardContinuous`. The functor `SheafOfModules.pushforward φ` sends a sheaf of $R$-modules $M$ to $M \circ F^{\mathrm{op}}$, a sheaf of $S$-modules by restriction of scalars along $\varphi$. It is compatible with identities and compositions, by `SheafOfModules.pushforwardId` and `SheafOfModules.pushforwardComp`. An adjunction $F \dashv G$ of sites gives an adjunction of pushforwards, `SheafOfModules.pushforwardPushforwardAdj`, and an equivalence of sites gives `SheafOfModules.pushforwardPushforwardEquivalence`. The slice functors `SheafOfModules.overMap` and `SheafOfModules.overPullback` are special pushforwards.
@@ -102,6 +113,15 @@ The unit object corresponds under the adjunction to `SheafOfModules.unitToPushfo
 #### Subsheaves of modules
 
 A structure `SheafOfModules.Submodule M` is a submodule of the presheaf of modules `SheafOfModules.val M` whose membership is local: a section is in it when its restrictions to a covering family are in it. The sheaf condition holds for such a submodule, so `SheafOfModules.Submodule.toSheafOfModules` is a sheaf of modules with the monomorphism `SheafOfModules.Submodule.ι` into $M$. The submodules form a complete lattice, `SheafOfModules.Submodule.instCompleteLattice`. The infimum is computed as the infimum of presheaf submodules, by `SheafOfModules.Submodule.toSubmodule_sInf`, since an intersection of local conditions is local.
+
+**Definition (Subsheaf of modules).** A subsheaf of a sheaf of modules $M$ is a family of submodules $N(X) \subseteq M(X)$, stable under the restriction maps, such that a section $s \in M(X)$ lies in $N(X)$ when the sieve of maps $f \colon Y \to X$ with $M(f)(s) \in N(Y)$ covers $X$.
+
+**Proposition.** Let $N$ be a subsheaf of modules of $M$. Then the presheaf of modules $X \mapsto N(X)$ is a sheaf.
+
+*Proof.* Let $(s_f)$ be a compatible family of sections of $N$ over a covering sieve of $X$. These are sections of $M$, so they glue to a unique $s \in M(X)$. Each restriction $M(f)(s) = s_f$ lies in $N$, so the sieve of the definition contains the covering sieve and $s \in N(X)$. Uniqueness holds in $M$, so it holds in $N$. $\square$
+
+- `SheafOfModules.Submodule`: the subsheaves of modules of $M$, with the local membership condition.
+- `SheafOfModules.Submodule.toSheafOfModules`: the sheaf of modules of a subsheaf, by the proposition above.
 
 #### Stalks
 

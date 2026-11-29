@@ -22,8 +22,10 @@ modules:
   - Mathlib.Algebra.Category.ModuleCat.Pseudofunctor
   - Mathlib.Algebra.Category.ModuleCat.Differentials.Presheaf
 explains:
-  E2: [PresheafOfModules, PresheafOfModules.instAbelian, PresheafOfModules.unitHomEquiv, PresheafOfModules.epi_iff_surjective, PresheafOfModules.freeAdjunction, PresheafOfModules.freeYoneda.isSeparating, PresheafOfModules.pushforward, PresheafOfModules.pullbackPushforwardAdjunction, PresheafOfModules.sheafificationAdjunction, PresheafOfModulesOfCommRing.monoidalCategory]
+  E2: [PresheafOfModules, PresheafOfModules.instAbelian, PresheafOfModules.unitHomEquiv, PresheafOfModules.epi_iff_surjective, PresheafOfModules.freeAdjunction, PresheafOfModules.freeYoneda.isSeparating, PresheafOfModules.pushforward, PresheafOfModules.pullbackPushforwardAdjunction, PresheafOfModules.sheafificationAdjunction, PresheafOfModulesOfCommRing.monoidalCategory, PresheafOfModules.Submodule.toPresheafOfModules]
   E1: auto
+lower:
+  PresheafOfModules.Submodule.toPresheafOfModules: "the presheaf of modules of a subobject, a construction that the subobject API needs, with no textbook theorem of its own; the subobject PresheafOfModules.Submodule carries the content"
 families: []
 requires: [V24.C02, V24.C03, V24.C04, V25.C06, V26.C07]
 reads_with: []
@@ -60,7 +62,15 @@ Proof: a morphism $\varphi \colon R \to M$ gives the family $(\varphi_X(1))$, wh
 
 Limits and colimits are computed objectwise. For a diagram $F \colon J \to$ `PresheafOfModules R`, the limit at $X$ is the limit of the modules $F(j)(X)$, and the restriction maps are induced by the universal property. The cone is `PresheafOfModules.limitCone` and `PresheafOfModules.isLimitLimitCone` proves the universal property. The same holds for colimits, with `PresheafOfModules.colimitCocone` and `PresheafOfModules.isColimitColimitCocone`. Hence the evaluation functors preserve limits and colimits, and they jointly reflect them, by `PresheafOfModules.evaluationJointlyReflectsLimits` and `PresheafOfModules.evaluationJointlyReflectsColimits`. The forgetful functor `PresheafOfModules.toPresheaf R` preserves both.
 
-The abelian structure follows. The file `Mathlib.Algebra.Category.ModuleCat.Presheaf.EpiMono` proves that a morphism is a monomorphism or an epimorphism exactly when each component is injective or surjective, by `PresheafOfModules.mono_iff_surjective` and `PresheafOfModules.epi_iff_surjective`. (The first name is a typo of the library: its statement is about injective components.) Proof for epimorphisms: the cokernel is computed objectwise, and $\varphi$ is an epimorphism if and only if its cokernel is zero, if and only if each component has zero cokernel. Then each monomorphism is the kernel of its cokernel, because this holds objectwise in each `ModuleCat (R.obj X)`. So the category is normal, `PresheafOfModules.instIsNormalMonoCategory` and `PresheafOfModules.instIsNormalEpiCategory`, and `PresheafOfModules.instAbelian` gives the abelian structure. Subobjects have the concrete form `PresheafOfModules.Submodule M`: a family of submodules $N(X) \subseteq M(X)$ that the restriction maps send into each other, by `PresheafOfModules.Submodule.map_mem`. The morphism `PresheafOfModules.Submodule.ι` is the inclusion.
+The abelian structure follows. The file `Mathlib.Algebra.Category.ModuleCat.Presheaf.EpiMono` proves that a morphism is a monomorphism or an epimorphism exactly when each component is injective or surjective, by `PresheafOfModules.mono_iff_surjective` and `PresheafOfModules.epi_iff_surjective`. (The first name says "surjective", but its statement is about injective components.) Proof for epimorphisms: the cokernel is computed objectwise, and $\varphi$ is an epimorphism if and only if its cokernel is zero, if and only if each component has zero cokernel. Then each monomorphism is the kernel of its cokernel, because this holds objectwise in each `ModuleCat (R.obj X)`. So the category is normal, `PresheafOfModules.instIsNormalMonoCategory` and `PresheafOfModules.instIsNormalEpiCategory`, and `PresheafOfModules.instAbelian` gives the abelian structure. Subobjects have the concrete form `PresheafOfModules.Submodule M`: a family of submodules $N(X) \subseteq M(X)$ that the restriction maps send into each other, by `PresheafOfModules.Submodule.map_mem`. The morphism `PresheafOfModules.Submodule.ι` is the inclusion.
+
+**Definition (Presheaf of a subobject).** Let $N$ be a `PresheafOfModules.Submodule M`. The presheaf of modules $N$ has the module $N(X)$ at $X$, and its restriction map along $f \colon X \to Y$ is the restriction of $M(f)$ to $N(X)$, which takes values in $N(Y)$ by `PresheafOfModules.Submodule.map_mem`.
+
+The library gives this presheaf as `PresheafOfModules.Submodule.toPresheafOfModules N`, and `PresheafOfModules.Submodule.ι` goes from it to $M$.
+
+- `PresheafOfModules.Submodule.toPresheafOfModules`: the presheaf of modules $X \mapsto N(X)$ with the restriction maps of $M$.
+- `PresheafOfModules.Submodule.instMonoι`: the inclusion of a subobject is a monomorphism.
+- `PresheafOfModules.Submodule.instCompleteLattice`: the subobjects form a complete lattice, with meets and joins computed objectwise.
 
 #### Free presheaves of modules and generators
 

@@ -8,8 +8,14 @@ modules:
   - Mathlib.Algebra.Homology.ShortComplex.ExactFunctor
   - Mathlib.Algebra.Homology.ShortComplex.QuasiIso
 explains:
-  E2: [CategoryTheory.ShortComplex.Homotopy, CategoryTheory.ShortComplex.Homotopy.homologyMap_congr, CategoryTheory.ShortComplex.homologyMap_add, CategoryTheory.Functor.PreservesHomology, CategoryTheory.ShortComplex.mapHomologyIso, CategoryTheory.Functor.exact_tfae, CategoryTheory.ShortComplex.QuasiIso, CategoryTheory.ShortComplex.quasiIso_of_epi_of_isIso_of_mono]
+  E2: [CategoryTheory.ShortComplex.Homotopy, CategoryTheory.ShortComplex.Homotopy.homologyMap_congr, CategoryTheory.ShortComplex.homologyMap_add, CategoryTheory.Functor.PreservesHomology, CategoryTheory.ShortComplex.mapHomologyIso, CategoryTheory.Functor.exact_tfae, CategoryTheory.Functor.preservesFiniteLimits_tfae, CategoryTheory.Functor.preservesFiniteColimits_tfae, CategoryTheory.Functor.preservesFiniteLimits_of_preservesHomology, CategoryTheory.Functor.preservesFiniteColimits_of_preservesHomology, CategoryTheory.ShortComplex.QuasiIso, CategoryTheory.ShortComplex.quasiIso_of_epi_of_isIso_of_mono]
   E1: auto
+lower:
+  CategoryTheory.Functor.exact_tfae: "a characterization of exact functors whose proof here takes a few lines from CategoryTheory.Functor.preservesFiniteLimits_tfae and its dual, which carry the work"
+  CategoryTheory.Functor.preservesFiniteLimits_tfae: "the one sided form of CategoryTheory.Functor.exact_tfae, with a short proof idea here"
+  CategoryTheory.Functor.preservesFiniteColimits_tfae: "the dual of CategoryTheory.Functor.preservesFiniteLimits_tfae"
+  CategoryTheory.Functor.preservesFiniteLimits_of_preservesHomology: "a step of CategoryTheory.Functor.exact_tfae, with a three line proof"
+  CategoryTheory.Functor.preservesFiniteColimits_of_preservesHomology: "the dual of CategoryTheory.Functor.preservesFiniteLimits_of_preservesHomology"
 families: []
 requires: [V24.C08, V25.C02]
 reads_with: []
@@ -89,14 +95,39 @@ The lemmas `CategoryTheory.ShortComplex.mapHomologyIso_hom_naturality` and `Cate
 
 #### Exact functors
 
-The module `Mathlib.Algebra.Homology.ShortComplex.ExactFunctor` characterizes exact functors. Let $F : C \to D$ be an additive functor between abelian categories. Then `CategoryTheory.Functor.exact_tfae` says that the following are equivalent.
+The module `Mathlib.Algebra.Homology.ShortComplex.ExactFunctor` characterizes exact functors. In this subsection $F : C \to D$ is an additive functor.
+
+**Proposition.** Let $C$ be preadditive with a zero object and finite products, and let $C$ have kernels. If $F$ preserves homology, then $F$ preserves finite limits. The dual statement holds for finite coproducts, cokernels and finite colimits.
+
+*Proof.* By definition, $F$ preserves kernels. An additive functor preserves finite biproducts, so it preserves finite products. Each equalizer of $f, g$ is the kernel of $f - g$, so $F$ preserves equalizers. Finite limits are built from finite products and equalizers. $\square$
+
+**Proposition (Left exact functors).** Let $C$ and $D$ be abelian. The following are equivalent.
+
+1. For each short exact sequence $0 \to X_1 \to X_2 \to X_3 \to 0$, the sequence $0 \to F X_1 \to F X_2 \to F X_3$ is exact.
+2. For each exact short complex $S$ with $f$ a monomorphism, `S.map F` is exact and $F f$ is a monomorphism.
+3. $F$ preserves the kernel of each morphism.
+4. $F$ preserves finite limits.
+
+*Proof idea.* For 1 to 2, factor $g$ as $X_2 \to \operatorname{im} g \to X_3$ and apply 1 to $0 \to X_1 \to X_2 \to \operatorname{im} g \to 0$ and to $0 \to \operatorname{im} g \to X_3 \to \operatorname{coker} g \to 0$. For 2 to 3, a kernel $K \to X$ of $f \colon X \to Y$ gives an exact short complex $K \to X \to Y$ with a monomorphism on the left, and its image under $F$ shows that $F K$ is a kernel of $F f$. Statement 3 gives 4 by the proposition above, and 4 gives 1 because $f$ is a kernel of $g$ in a short exact sequence. $\square$
+
+The dual proposition characterizes right exact functors, with $F X_1 \to F X_2 \to F X_3 \to 0$, cokernels and finite colimits.
+
+**Theorem (Exact functors).** Let $C$ and $D$ be abelian. The following are equivalent.
 
 1. $F$ sends short exact sequences to short exact sequences.
 2. $F$ sends exact short complexes to exact short complexes.
 3. $F$ preserves homology.
 4. $F$ preserves finite limits and finite colimits.
 
-The one sided forms are `CategoryTheory.Functor.preservesFiniteLimits_tfae` and `CategoryTheory.Functor.preservesFiniteColimits_tfae`. For example, `CategoryTheory.Functor.preservesFiniteLimits_iff_forall_exact_map_and_mono` says that $F$ is left exact if and only if, for each short exact sequence $0 \to A \to B \to C \to 0$, the sequence $0 \to F A \to F B \to F C$ is exact. The lemma `CategoryTheory.Functor.preservesMonomorphisms_of_preserves_shortExact_left` extracts the preservation of monomorphisms. The direction from 4 to 3 is the instance of the last subsection. The direction from 2 to 4 uses that a kernel of $f$ is the same as an exact sequence $0 \to K \to X \to Y$ with a mono on the left.
+*Proof.* Statement 1 gives 4 by the proposition on left exact functors and its dual. Statement 4 gives 3 by the instance `CategoryTheory.Functor.preservesHomologyOfExact`. Statement 3 gives 2, because $S$ is exact when $H(S)$ is zero, and $H(F S) \cong F(H(S))$ with $F$ additive. For 2 to 1, apply 2 to $0 \to X_1 \to X_2$ and to $X_2 \to X_3 \to 0$: the exactness of the images says that $F f$ is a monomorphism and $F g$ is an epimorphism. $\square$
+
+- `CategoryTheory.Functor.exact_tfae`: the theorem on exact functors.
+- `CategoryTheory.Functor.preservesFiniteLimits_tfae`: the proposition on left exact functors.
+- `CategoryTheory.Functor.preservesFiniteColimits_tfae`: its dual, for right exact functors.
+- `CategoryTheory.Functor.preservesFiniteLimits_of_preservesHomology`: a functor that preserves homology preserves finite limits.
+- `CategoryTheory.Functor.preservesFiniteColimits_of_preservesHomology`: a functor that preserves homology preserves finite colimits.
+
+The library has other forms of these statements. For example, `CategoryTheory.Functor.preservesFiniteLimits_iff_forall_exact_map_and_mono` says that $F$ is left exact if and only if, for each short exact sequence $0 \to A \to B \to C \to 0$, the sequence $0 \to F A \to F B \to F C$ is exact. The lemma `CategoryTheory.Functor.preservesMonomorphisms_of_preserves_shortExact_left` extracts the preservation of monomorphisms.
 
 #### Quasi-isomorphisms
 
