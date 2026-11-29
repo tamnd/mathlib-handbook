@@ -11,9 +11,10 @@ modules:
   - Mathlib.GroupTheory.GroupAction.OfQuotient
   - Mathlib.GroupTheory.GroupAction.Support
   - Mathlib.GroupTheory.GroupAction.Ring
+  - Mathlib.Algebra.Torsor.Defs
 explains:
-  E3: [MulAction.card_orbit_mul_card_stabilizer_eq_card_group]
-  E2: [MulAction, MulAction.orbit, MulAction.stabilizer, MulAction.mem_orbit_iff, MulAction.mem_stabilizer_iff, MulAction.orbitEquivQuotientStabilizer, MulAction.orbitRel, MulAction.toPermHom, MulAction.stabilizer_smul_eq_stabilizer_map_conj]
+  E3: [MulAction.card_orbit_mul_card_stabilizer_eq_card_group, MulAction, MulAction.orbit, MulAction.stabilizer, MulAction.orbitEquivQuotientStabilizer, MulAction.selfEquivSigmaOrbitsQuotientStabilizer, IsScalarTower, SMulCommClass, AddTorsor]
+  E2: [MulAction.mem_orbit_iff, MulAction.mem_stabilizer_iff, MulAction.orbitRel, MulAction.toPermHom, MulAction.stabilizer_smul_eq_stabilizer_map_conj]
   E1: auto
 families: []
 requires: [V05.C04]
@@ -86,6 +87,46 @@ The membership: `g ∈ stabilizer G x ↔ g • x = x`. It is a `simp` lemma.
 
 In Mathlib these are the classes `MulAction.IsPretransitive` and `FaithfulSMul`. The prefix "pre" means that $X$ may be empty.
 
+The same set often carries several actions at once. A vector space over $\mathbb{R}$ is also acted on by $\mathbb{Z}$ and by $\mathbb{Q}$, and a group acts on itself from the left and from the right. The next two definitions say when such actions fit together.
+
+**Definition (Scalar tower).** Let $M$ act on $N$, let $N$ act on $X$, and let $M$ act on $X$. The three actions form a scalar tower if $(m \cdot n) \cdot x = m \cdot (n \cdot x)$ for all $m \in M$, $n \in N$ and $x \in X$.
+
+The condition says that the action of $M$ on $X$ is the action of $N$, seen through the action of $M$ on $N$. A first case is $N = M$, with $M$ acting on itself by multiplication: then the condition is $(m n) \cdot x = m \cdot (n \cdot x)$, which is the second axiom of an action. A second case is $N = X$ a monoid on which $M$ acts: then the condition is $(m \cdot y) z = m \cdot (y z)$, so a scalar moves out of a product on the left.
+
+::: mathlib
+`IsScalarTower` · `Mathlib.Algebra.Group.Action.Defs`
+
+A class in `Prop` over three `SMul` instances, with the field `smul_assoc : (x • y) • z = x • y • z`. Mathlib asks only for `SMul`, not for actions, so the class also serves for modules and algebras. The instance `IsScalarTower.left` is the first case above, and `smul_mul_assoc` is the second.
+
+<?decl IsScalarTower?>
+:::
+
+**Definition (Commuting actions).** Let $M$ and $N$ act on the same set $X$. The actions commute if $m \cdot (n \cdot x) = n \cdot (m \cdot x)$ for all $m \in M$, $n \in N$ and $x \in X$.
+
+The condition says that each map $x \mapsto m \cdot x$ respects the action of $N$. The relation is symmetric in $M$ and $N$. If $M$ is commutative, then the action of $M$ commutes with itself. If the actions commute, then $M$ maps the fixed points of $N$ to fixed points of $N$: if $n \cdot x = x$ for each $n$, then $n \cdot (m \cdot x) = m \cdot (n \cdot x) = m \cdot x$.
+
+::: mathlib
+`SMulCommClass` · `Mathlib.Algebra.Group.Action.Defs`
+
+A class in `Prop` over two `SMul` instances on the same type, with the field `SMulCommClass.smul_comm`. The symmetry is `SMulCommClass.symm`. For a monoid with an action, `SMulCommClass M β β` gives `mul_smul_comm : x * s • y = s • (x * y)`.
+
+<?decl SMulCommClass?>
+:::
+
+**Definition (Torsor).** Let $G$ be an additive group. A torsor of $G$ is a nonempty set $P$ with an action $(g, p) \mapsto g +_v p$ of $G$ and a difference map $P \times P \to G$, $(p, q) \mapsto p -_v q$, such that
+$$(p -_v q) +_v q = p \quad \text{and} \quad (g +_v p) -_v p = g$$
+for all $p, q \in P$ and $g \in G$.
+
+A torsor is a copy of $G$ with no chosen zero. The model is the plane of points, acted on by the vectors: two points have a difference vector, a vector moves a point, but two points have no sum. The first properties: $p -_v p = 0$, $(p_1 -_v p_2) + (p_2 -_v p_3) = p_1 -_v p_3$, and for a fixed $p_0 \in P$ the map $g \mapsto g +_v p_0$ is a bijection $G \to P$. The theorem on torsors below proves them, and shows that a torsor is the same thing as a free and transitive action on a nonempty set.
+
+::: mathlib
+`AddTorsor` · `Mathlib.Algebra.Torsor.Defs`
+
+The class `AddTorsor G P` extends `AddAction G P` and `VSub G P` and asks for `Nonempty P`, with the axioms `vsub_vadd` and `vadd_vsub`. The group `G` is an `outParam`, so instance search finds it from `P`. Each additive group is a torsor of itself by `AddGroup.instAddTorsor`, and the multiplicative form `Torsor` is the subject of Section 3 of this chapter.
+
+<?decl AddTorsor?>
+:::
+
 ### Theorems and proofs
 
 **Theorem (Actions are homomorphisms).** Let $G$ act on $X$. For $g \in G$, the map $\sigma_g : X \to X$, $x \mapsto g \cdot x$, is a bijection, and $g \mapsto \sigma_g$ is a homomorphism $G \to \operatorname{Sym}(X)$. Its kernel is the kernel of the action. Conversely, each homomorphism $\rho : G \to \operatorname{Sym}(X)$ gives an action $g \cdot x = \rho(g)(x)$.
@@ -147,6 +188,20 @@ The counting form: `card (orbit G x) * card (stabilizer G x) = card G`, with `Fi
 <?decl MulAction.card_orbit_mul_card_stabilizer_eq_card_group?>
 :::
 
+**Theorem (Decomposition into orbits).** Let $G$ act on $X$. Choose a point $x_\omega$ in each orbit $\omega$. Then the map
+$$X \to \bigsqcup_{\omega} G/G_{x_\omega}, \qquad x \mapsto (\omega, g G_{x_\omega}) \text{ where } \omega = G x \text{ and } g \cdot x_\omega = x,$$
+is a well defined bijection onto the disjoint union of the coset spaces.
+
+*Proof.* By the theorem that orbits partition the set, each $x$ lies in exactly one orbit $\omega$. Then $x \in G x_\omega$, so some $g$ has $g \cdot x_\omega = x$. By the theorem of orbit and stabilizer, the class $g G_{x_\omega}$ does not depend on the choice of $g$, and $\Phi_\omega : G/G_{x_\omega} \to \omega$, $g G_{x_\omega} \mapsto g \cdot x_\omega$, is a bijection. So the map of the theorem sends $x \in \omega$ to $(\omega, \Phi_\omega^{-1}(x))$. Its inverse sends $(\omega, g G_{x_\omega})$ to $g \cdot x_\omega$. Both composites are the identity, because each $\Phi_\omega$ is a bijection and the orbits are disjoint. $\square$
+
+::: mathlib
+`MulAction.selfEquivSigmaOrbitsQuotientStabilizer` · `Mathlib.GroupTheory.GroupAction.Quotient`
+
+The bijection as an equivalence `X ≃ Σ ω, G ⧸ stabilizer G ω.out`, where `ω` runs over `Quotient (MulAction.orbitRel G X)` and `ω.out` is the chosen point. The variant `MulAction.selfEquivSigmaOrbitsQuotientStabilizer'` takes any choice of points, and `MulAction.selfEquivSigmaOrbits` uses the orbits themselves in place of the coset spaces.
+
+<?decl MulAction.selfEquivSigmaOrbitsQuotientStabilizer?>
+:::
+
 **Corollary (Orbit sizes divide).** If $G$ is finite, the size of each orbit divides $|G|$. If $X$ is finite with orbits $G x_1, \ldots, G x_k$, then $|X| = \sum_{i=1}^{k} [G : G_{x_i}]$.
 
 *Proof.* The first claim is the theorem with Lagrange's theorem. The second claim follows because the orbits partition $X$. $\square$
@@ -159,7 +214,29 @@ The counting form: `card (orbit G x) * card (stabilizer G x) = card G`, with `Fi
 
 *Proof.* The rule is well defined: if $x H = y H$, then $x^{-1} y \in H$, and $(g x)^{-1}(g y) = x^{-1} y \in H$. The axioms hold by associativity. If $g \in \ker \rho$, then $g H = H$, so $g \in H$. $\square$
 
+**Theorem (Torsors).** Let $G$ be an additive group and $P$ a torsor of $G$. (1) $p -_v p = 0$ and $(p_1 -_v p_2) + (p_2 -_v p_3) = p_1 -_v p_3$ for all points. (2) The action of $G$ on $P$ is free and transitive, and for each $p_0 \in P$ the map $g \mapsto g +_v p_0$ is a bijection $G \to P$. (3) Conversely, let $G$ act freely and transitively on a nonempty set $P$. For $p, q \in P$ let $p -_v q$ be the unique $g$ with $g +_v q = p$. This makes $P$ a torsor of $G$.
+
+*Proof.* (1) The second axiom with $g = 0$ gives $p -_v p = (0 +_v p) -_v p = 0$. For the second identity, put $g = p_1 -_v p_2$ and $h = p_2 -_v p_3$. By the first axiom twice, $(g + h) +_v p_3 = g +_v (h +_v p_3) = g +_v p_2 = p_1$. Apply $-_v\, p_3$ and the second axiom: $g + h = ((g + h) +_v p_3) -_v p_3 = p_1 -_v p_3$.
+
+(2) Transitive: for $p, q \in P$ the element $p -_v q$ moves $q$ to $p$, by the first axiom. Free: if $g +_v p = h +_v p$, then $g = (g +_v p) -_v p = (h +_v p) -_v p = h$, by the second axiom. So the map $g \mapsto g +_v p_0$ is injective, and it is onto because the action is transitive.
+
+(3) The element $p -_v q$ exists because the action is transitive, and it is unique because the action is free. The first axiom is its definition. For the second, $g$ is an element that moves $p$ to $g +_v p$, so by uniqueness $(g +_v p) -_v p = g$. $\square$
+
 ### Examples
+
+**Example (Scalar towers of numbers).** The integers act on $\mathbb{Q}$ by multiplication, $\mathbb{Q}$ acts on $\mathbb{R}^2$ by scalars, and $\mathbb{Z}$ acts on $\mathbb{R}^2$ by scalars. For $n \in \mathbb{Z}$, $q \in \mathbb{Q}$ and $v \in \mathbb{R}^2$, $(n q) v = n (q v)$ by the associativity of the product of real numbers. So the three actions form a scalar tower. The tower says that the action of $\mathbb{Z}$ on $\mathbb{R}^2$ is the restriction of the action of $\mathbb{Q}$.
+
+**Counterexample (Three actions that are not a tower).** Let $M = N = X = \mathbb{Z}$ as monoids under multiplication. Let $M$ act on $N$ and $N$ act on $X$ by multiplication, and let $M$ act on $X$ trivially, $m \cdot x = x$. This last rule is an action: $1 \cdot x = x$ and $m \cdot (m' \cdot x) = x = (m m') \cdot x$. For $m = 2$, $n = 1$ and $x = 1$, the left side of the tower condition is $(2 \cdot 1) \cdot 1 = 2$ and the right side is $2 \cdot (1 \cdot 1) = 1$. So the condition fails. A tower depends on all three actions, not only on two of them.
+
+**Example (Left and right multiplication commute).** Let $G$ act on itself from the left by $g \cdot x = g x$, and let a second copy of $G$ act by $h * x = x h^{-1}$. The second rule is an action: $h * (k * x) = x k^{-1} h^{-1} = x (h k)^{-1} = (h k) * x$. The two actions commute: $g \cdot (h * x) = g x h^{-1} = h * (g \cdot x)$, by associativity. In the same way, the scalars of $\mathbb{R}$ and the matrices of $\mathrm{GL}_2(\mathbb{R})$ act on $\mathbb{R}^2$, and the two actions commute, since $A (c v) = c (A v)$.
+
+**Counterexample (An action that does not commute with itself).** Let $S_3$ act on itself by left multiplication, twice. With $g = (1\,2)$, $h = (1\,3)$ and $x = e$, the two sides of the condition are $g h = (1\,3\,2)$ and $h g = (1\,2\,3)$, as in the counterexample on right multiplication below. So the action does not commute with itself. In general the left action of a monoid commutes with itself if and only if the monoid is commutative.
+
+**Example (Torsors).** The plane $P = \mathbb{R}^2$ of points is a torsor of $G = \mathbb{R}^2$, with $g +_v p = g + p$ and $p -_v q = p - q$. The line $L = \{(x, y) \in \mathbb{R}^2 : x + y = 1\}$ is a torsor of $V = \{(a, b) : a + b = 0\}$ under translation. Indeed, $v + p \in L$ for $v \in V$ and $p \in L$, and $p - q \in V$ for $p, q \in L$, so the two axioms are the identities of vector addition. The set $1 + 3\mathbb{Z}$ is a torsor of $3\mathbb{Z}$ in the same way. In each case no point is special: $L$ has no natural origin.
+
+**Counterexample (Transitive but not a torsor).** The group $(\mathbb{Z}, +)$ acts on $\mathbb{Z}/5$ by $n \cdot x = x + n$. The action is transitive, but it is not free: $0$ and $5$ move each point in the same way. So the element that moves $q$ to $p$ is not unique, and there is no difference map with $(g +_v p) -_v p = g$ for all $g$. The same set is a torsor of $\mathbb{Z}/5$.
+
+**Example (A decomposition into orbits).** Let $S_3$ act on $X = \{1, 2, 3, 4\}$, with $\sigma \cdot 4 = 4$. The orbits are $\{1, 2, 3\}$ and $\{4\}$. Choose the points $1$ and $4$. The stabilizer of $1$ is $\{e, (2\,3)\}$ and the stabilizer of $4$ is $S_3$. The theorem on the decomposition gives a bijection of $X$ with $S_3/\{e, (2\,3)\} \sqcup S_3/S_3$. The two coset spaces have $3$ and $1$ elements, and $3 + 1 = 4 = |X|$. The point $2$ goes to the coset $(1\,2) \{e, (2\,3)\}$, since $(1\,2) \cdot 1 = 2$.
 
 **Example (Symmetric groups and dihedral groups).** The group $S_n$ acts on $\{1, \ldots, n\}$ by $\sigma \cdot i = \sigma(i)$. The action is transitive. The stabilizer of $n$ is the group of the permutations of $\{1, \ldots, n-1\}$, a copy of $S_{n-1}$. The theorem gives $n \cdot (n-1)! = n!$. The group $D_n$ acts on the $n$ vertices of the regular $n$-gon, transitively. The stabilizer of a vertex is $\{1, t\}$, where $t$ is the reflection in the line through that vertex and the center. So $|D_n| = n \cdot 2 = 2 n$.
 
@@ -217,6 +294,10 @@ Common errors of a learner:
 6. (L) Prove that $g \cdot x$ is in the orbit of $x$. The solution is `smul_mem_orbit_example`.
 7. (L) Prove that $1$ is in the stabilizer of $x$. The solution is `one_mem_stabilizer_example`.
 8. (C) Let $G$ be finite and let $p$ be the least prime that divides $|G|$. Show that a subgroup of index $p$ is normal. Hint: the image of $G$ in $S_p$ has order dividing $p!$ and $|G|$.
+9. (A) Write the bijection of the theorem on the decomposition into orbits for the action of $D_4$ on the set of the $4$ vertices and the $4$ edges of a square.
+10. (A) Let $M$ act on a monoid $\beta$, and suppose that $M$, $\beta$, $\beta$ form a scalar tower. Show that $(m \cdot y)(z w) = m \cdot (y z w)$ for $m \in M$ and $y, z, w \in \beta$.
+11. (B) Let $M$ and $N$ act on $X$ with commuting actions. Show that $M$ acts on the set of the orbits of $N$ by $m \cdot (N x) = N (m \cdot x)$.
+12. (B) Let $P$ be a torsor of an additive group $G$. Prove that $(g +_v p) -_v q = g + (p -_v q)$ and $p -_v (g +_v q) = (p -_v q) - g$ for all $g \in G$ and $p, q \in P$.
 
 ### Notes and history
 

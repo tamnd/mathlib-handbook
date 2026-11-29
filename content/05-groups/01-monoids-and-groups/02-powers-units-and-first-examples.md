@@ -9,8 +9,9 @@ modules:
   - Mathlib.Algebra.Group.NatPowAssoc
   - Mathlib.Algebra.Group.PNatPowAssoc
   - Mathlib.GroupTheory.SpecificGroups.Quaternion
+  - Mathlib.Algebra.Group.Invertible.Defs
 explains:
-  E3: [Units]
+  E3: [Units, Invertible]
   E2: [IsUnit, Units.ext, pow_add, pow_mul, zpow_add, Commute, Commute.mul_pow, DihedralGroup, DihedralGroup.r_mul_sr, DihedralGroup.card]
   E1: auto
 families: []
@@ -80,6 +81,18 @@ The type `Units M`, with the notation `Mˣ`, is a structure with four fields: th
 The predicate `IsUnit a` says that there is `u : Mˣ` with `↑u = a`. Use it to state that an element of `M` is invertible, and use `Units` to compute with the inverse. The term `h.unit` turns a proof `h : IsUnit a` into the unit. The lemma `isUnit_iff_exists_inv` gives the one-sided form in a monoid of the class `IsDedekindFiniteMonoid`, which contains each commutative monoid.
 
 <?decl IsUnit?>
+:::
+
+**Definition (Invertible element with a chosen inverse).** Let $M$ be a set with a product and an element $1$, and let $a \in M$. An inverse structure on $a$ is an element $b \in M$ together with the two equations $b a = 1$ and $a b = 1$. One writes $⅟a$ for the chosen inverse $b$.
+
+The notion is a unit seen from the side of the element. A unit is a new object that carries its inverse. An inverse structure keeps the element $a$ of $M$ and adds its inverse as extra data. This is useful when a formula needs the inverse of one fixed element, such as $⅟2$ in a ring where $2$ is invertible, and no group of units is in sight. In a monoid the data is unique: if $b$ and $b'$ are two chosen inverses of $a$, then $b = b (a b') = (b a) b' = b'$, by the lemma on left and right inverses of the previous section. So an element has at most one inverse structure, and it has one exactly when it is a unit. Two first rules follow from the computation in the proof of the theorem below that the units are a group: $⅟1 = 1$, and if $a$ and $b$ have inverse structures, then so has $a b$, with $⅟(a b) = ⅟b \cdot ⅟a$.
+
+::: mathlib
+`Invertible` · `Mathlib.Algebra.Group.Invertible.Defs`
+
+The class `Invertible a` is a structure with the field `invOf`, written `⅟a`, and the two proofs `invOf_mul_self : ⅟a * a = 1` and `mul_invOf_self : a * ⅟a = 1`. It is a class on an element, not on a type, so instance search can find `⅟2` in a ring where `Invertible (2 : R)` holds. It is data, not a proposition; the instance `Invertible.subsingleton` says that it is unique in a monoid, and `nonempty_invertible_iff_isUnit` links it with `IsUnit`. The product rule is `invOf_mul`.
+
+<?decl Invertible?>
 :::
 
 **Definition (Dihedral group).** Let $n \ge 3$. The dihedral group $D_n$ is the group of the symmetries of a regular polygon with $n$ sides, under composition. Let $r$ be the rotation by the angle $2\pi/n$, and let $s$ be a reflection in a line through the center and a vertex.
@@ -205,6 +218,10 @@ So each unit modulo $7$ is a power of $3$. The inverse of $3$ is $3^5 = 5$, and 
 $$(s r)(s r^2) = s (r s) r^2 = s (s r^{-1}) r^2 = s^2 r = r, \qquad (s r^2)(s r) = s (r^2 s) r = s s r^{-2} r = r^{-1} = r^3.$$
 The two products differ, so $D_4$ is not commutative. In the notation of Mathlib, the first product is `sr 1 * sr 2 = r (2 - 1) = r 1`, as the rule `sr_mul_sr` says.
 
+**Example (Inverse structures on numbers).** In $\mathbb{Q}$ the element $2$ has the inverse structure $⅟2 = 1/2$, since $\frac{1}{2} \cdot 2 = 1 = 2 \cdot \frac{1}{2}$. In $\mathbb{Z}$ the element $2$ has no inverse structure: $2 b = 1$ has no integer solution, since $2 b$ is even. In $\mathbb{Z}/7$ the element $2$ has the inverse structure $⅟2 = 4$, since $2 \cdot 4 = 8 = 1$ modulo $7$. By uniqueness, $4$ is the only choice: the other classes give $2 \cdot 0 = 0$, $2 \cdot 1 = 2$, $2 \cdot 2 = 4$, $2 \cdot 3 = 6$, $2 \cdot 5 = 3$ and $2 \cdot 6 = 5$.
+
+**Example (An inverse structure on a matrix).** Let $a = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$ in the monoid of real $2 \times 2$ matrices. The determinant is $2 - 1 = 1$, and the formula for the inverse gives $b = \begin{pmatrix} 1 & -1 \\ -1 & 2 \end{pmatrix}$. Check both sides: $a b = \begin{pmatrix} 2 - 1 & -2 + 2 \\ 1 - 1 & -1 + 2 \end{pmatrix} = 1$ and $b a = \begin{pmatrix} 2 - 1 & 1 - 1 \\ -2 + 2 & -1 + 2 \end{pmatrix} = 1$. So $b$ is an inverse structure on $a$. Both equations are needed in general: in the monoid of the maps $\mathbb{N} \to \mathbb{N}$ of the previous section, the shift $s$ has a left inverse but no inverse structure.
+
 **Counterexample (The power of a product needs commuting factors).** In $D_3$, take $a = r$ and $b = s$. The product $r s = s r^{-1}$ is a reflection, so $(r s)^2 = 1$. But $r^2 s^2 = r^2 \neq 1$. So $(a b)^2 \neq a^2 b^2$. The theorem on the power of a product fails without the hypothesis that $a$ and $b$ commute.
 
 ### The library around it
@@ -228,7 +245,8 @@ The laws of exponents need less than a monoid. The module `Mathlib.Algebra.Group
 5. (B) Show that $(a^{-1})^n = (a^n)^{-1}$ in a group, for $n \in \mathbb{N}$. Hint: $a^{-1}$ and $a$ commute, so use the theorem on the power of a product with $a \cdot a^{-1}$.
 6. (B) Show that the elements $r^k$ and $s r^k$ for $0 \le k < n$ are $2n$ distinct elements of $D_n$. Hint: a rotation keeps the cyclic order of the vertices, and a reflection reverses it.
 7. (B) Let $M$ be a monoid and let $a \in M$ have a left inverse $b$ and a right inverse $c$. Show that $a$ is a unit.
-8. (C) Show that $(\mathbb{Z}/2^k)^\times$ is not of the form $\{a^m : m \in \mathbb{Z}\}$ for any $a$, when $k \ge 3$. Hint: show that $1$, $-1$, $2^{k-1} + 1$ and $2^{k-1} - 1$ all have square $1$, and that a group of powers of one element has at most two elements with square $1$.
+8. (A) Let $M$ be a monoid and let $a, b \in M$ have inverse structures. Show that $⅟b \cdot ⅟a$ is an inverse structure on $a b$, and deduce $⅟(a b) = ⅟b \cdot ⅟a$ from the uniqueness of inverse structures.
+9. (C) Show that $(\mathbb{Z}/2^k)^\times$ is not of the form $\{a^m : m \in \mathbb{Z}\}$ for any $a$, when $k \ge 3$. Hint: show that $1$, $-1$, $2^{k-1} + 1$ and $2^{k-1} - 1$ all have square $1$, and that a group of powers of one element has at most two elements with square $1$.
 
 ### Notes and history
 

@@ -8,7 +8,7 @@ modules:
   - Mathlib.GroupTheory.Presentation
   - Mathlib.GroupTheory.FinitelyPresentedGroup
 explains:
-  E2: [FreeGroupBasis.ofUniqueLift, Subgroup.isFreeGroupOfIsFreeGroup, PresentedGroup.mk_eq_one_iff, PresentedGroup.toGroup, PresentedGroup.coprodPresentations, Group.Presentation.presentedGroupEquiv, Group.Presentation.isFinitelyPresented_iff_exists_finite_presentation, Group.IsFinitelyPresented.quotient]
+  E2: [FreeGroupBasis.ofUniqueLift, PresentedGroup.mk_eq_one_iff, PresentedGroup.toGroup, PresentedGroup.coprodPresentations, Group.Presentation.presentedGroupEquiv, Group.Presentation.isFinitelyPresented_iff_exists_finite_presentation, Group.IsFinitelyPresented.quotient]
   E1: auto
 families: []
 requires: [V01, V05.C01, V05.C02, V05.C03, V05.C04, V05.C05, V05.C06]
@@ -48,7 +48,7 @@ The chosen generating type is unique up to bijection: `Equiv.ofIsFreeGroupEquiv`
 
 #### The Nielsen-Schreier theorem
 
-**Theorem.** Each subgroup of a free group is free. This is the instance `Subgroup.isFreeGroupOfIsFreeGroup`.
+**Theorem.** Each subgroup of a free group is free. This is the instance `Subgroup.isFreeGroupOfIsFreeGroup`. Section 7 of this chapter proves it in full, with Schreier transversals.
 
 *Proof sketch.* The proof replaces the covering spaces of the topological proof by groupoids. A groupoid is free when its functors to groups are given freely by their values on a set of generating arrows, the class `IsFreeGroupoid`. Let the free group $G$ act on the cosets $G/H$. The action groupoid has the cosets as objects and an arrow $g : x \to g \cdot x$ for each $g$ and $x$, and it is free with the arrows of the generators (`IsFreeGroupoid.actionGroupoidIsFree`). The action is transitive, so the groupoid is connected, and the loops at the coset $H$ form a group isomorphic to the stabilizer, which is $H$. In a connected free groupoid, choose a spanning tree of the generating graph. Each generating arrow outside the tree gives one loop at the root: go along the tree, take the arrow, and go back along the tree. These loops form a free basis of the group of loops (`IsFreeGroupoid.SpanningTree.endIsFree`), and `IsFreeGroupoid.endIsFreeOfConnectedFree` states the result for connected groupoids. $\square$
 

@@ -4,8 +4,8 @@ kind: theory
 modules:
   - Mathlib.GroupTheory.Sylow
 explains:
-  E3: [card_sylow_modEq_one, Sylow.isPretransitive_of_finite]
-  E2: [Sylow.card_dvd_index, Sylow.card_eq_index_normalizer, Sylow.smul_eq_iff_mem_normalizer, Sylow.unique_of_normal, Sylow.normal_of_subsingleton, Sylow.not_dvd_index, Sylow.card_coprime_index, Sylow.ext]
+  E3: [card_sylow_modEq_one, Sylow.isPretransitive_of_finite, Sylow.card_dvd_index]
+  E2: [Sylow.card_eq_index_normalizer, Sylow.smul_eq_iff_mem_normalizer, Sylow.unique_of_normal, Sylow.normal_of_subsingleton, Sylow.not_dvd_index, Sylow.card_coprime_index, Sylow.ext]
   E1: auto
 families: []
 requires: [V05.C06]
@@ -101,7 +101,7 @@ The equation `Nat.card (Sylow p G) = (normalizer P).index`.
 ::: mathlib
 `Sylow.card_dvd_index` · `Mathlib.GroupTheory.Sylow`
 
-The divisibility `Nat.card (Sylow p G) ∣ P.index`, that is, $n_p \mid m$.
+The divisibility `Nat.card (Sylow p G) ∣ P.index`, that is, $n_p \mid m$. The hypothesis is `[Finite (Sylow p G)]`, not that `G` is finite. If $P$ has infinite index, then `P.index` is $0$ by the convention of Chapter 4, and the statement holds because each number divides $0$.
 
 <?decl Sylow.card_dvd_index?>
 :::
@@ -142,6 +142,8 @@ Let $|G| = 56 = 2^3 \cdot 7$. Then $n_7 \mid 8$ and $n_7 \equiv 1 \pmod 7$, so $
 
 **Example (Sylow numbers of $S_4$).** Here $24 = 2^3 \cdot 3$. The last section found $n_3 = 4$ and $n_2 = 3$. Check: $4 \mid 8$, $4 \equiv 1 \pmod 3$, $3 \mid 3$, $3 \equiv 1 \pmod 2$. The normalizer of $\langle (1\,2\,3) \rangle$ has index $4$, so order $6$; it is the copy of $S_3$ on $\{1, 2, 3\}$. The normalizer of a Sylow $2$-subgroup has index $3$, so order $8$; the subgroup is its own normalizer.
 
+**Example (The divisibility $n_p \mid [G : P]$ in $A_5$).** Here $|A_5| = 60 = 2^2 \cdot 3 \cdot 5$. A Sylow $5$-subgroup is $\langle c \rangle$ for a $5$-cycle $c$, of index $12$. There are $24$ $5$-cycles, and each subgroup of order $5$ contains $4$ of them, so $n_5 = 6$, and $6 \mid 12$. A Sylow $3$-subgroup has order $3$ and index $20$. There are $20$ $3$-cycles, two in each subgroup, so $n_3 = 10$, and $10 \mid 20$. The quotients $12 / 6 = 2$ and $20 / 10 = 2$ are the indices $[N_G(P) : P]$ in the tower law of the proof.
+
 **Example (Order $15$).** For $p = 3$, $q = 5$: $3 \nmid 4$, so each group of order $15$ is cyclic. The same holds for orders $33 = 3 \cdot 11$, $35 = 5 \cdot 7$ and $51 = 3 \cdot 17$.
 
 **Counterexample (Order $6$).** For $p = 2$, $q = 3$, $p \mid q - 1$, and $S_3$ is not cyclic. Its Sylow $3$-subgroup $A_3$ is normal, as the theorem says, but $n_2 = 3$: the three subgroups $\langle (1\,2) \rangle$, $\langle (1\,3) \rangle$, $\langle (2\,3) \rangle$. The same happens for $D_q$ of order $2q$.
@@ -162,7 +164,7 @@ Let $|G| = 56 = 2^3 \cdot 7$. Then $n_7 \mid 8$ and $n_7 \equiv 1 \pmod 7$, so $
 
 ### The library around it
 
-The rest of `Mathlib.GroupTheory.Sylow` builds on these theorems. `Sylow.normalizer_normalizer` states that the normalizer of a Sylow subgroup is its own normalizer. The Frattini argument is `Sylow.normalizer_sup_eq_top`. The file `Mathlib.GroupTheory.SpecificGroups.Alternating.Simple` proves that $A_n$ is simple for $n \ge 5$, as `alternatingGroup.isSimpleGroup`. The theorem of Schur and Zassenhaus, in `Mathlib.GroupTheory.SchurZassenhaus`, gives a complement to a normal subgroup of coprime order.
+The rest of `Mathlib.GroupTheory.Sylow` builds on these theorems. `Sylow.normalizer_normalizer` states that the normalizer of a Sylow subgroup is its own normalizer. The Frattini argument is `Sylow.normalizer_sup_eq_top`. The file `Mathlib.GroupTheory.SpecificGroups.Alternating.Simple` proves that $A_n$ is simple for $n \ge 5$, as `alternatingGroup.isSimpleGroup`. The theorem of Schur and Zassenhaus, in `Mathlib.GroupTheory.SchurZassenhaus`, gives a complement to a normal subgroup of coprime order. Section 4 of this chapter proves it in full.
 
 ::: mathlib
 `Sylow.ext` · `Mathlib.GroupTheory.Sylow`
@@ -187,7 +189,8 @@ Common errors of a learner:
 5. (B) Let $P \in \operatorname{Syl}_p(G)$ and $P \le H \le G$. Show that $P \in \operatorname{Syl}_p(H)$ and that $n_p(H) \le n_p(G)$.
 6. (C) Prove the Frattini argument: if $N \trianglelefteq G$ and $P \in \operatorname{Syl}_p(N)$, then $G = N_G(P) N$. Hint: for $g \in G$, $g P g^{-1}$ is a Sylow subgroup of $N$; apply Sylow II in $N$.
 7. (C) Show that a simple group of order $60$ has $n_5 = 6$, and that it has a subgroup of index $6$.
-8. (L) Prove that two Sylow subgroups with the same underlying subgroup are equal. The solution is `sylow_ext_example`.
+8. (A) Let $|G| = 200 = 2^3 \cdot 5^2$. Use $n_5 \mid [G : P]$ and $n_5 \equiv 1 \pmod 5$ to show that the Sylow $5$-subgroup of $G$ is normal.
+9. (L) Prove that two Sylow subgroups with the same underlying subgroup are equal. The solution is `sylow_ext_example`.
 
 ### Notes and history
 

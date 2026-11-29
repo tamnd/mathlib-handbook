@@ -7,8 +7,8 @@ modules:
   - Mathlib.GroupTheory.Perm.Basic
   - Mathlib.GroupTheory.Perm.Subgroup
 explains:
-  E3: [Equiv.Perm.sign]
-  E2: [Equiv.Perm.sign_swap, Equiv.Perm.sign_mul, Equiv.Perm.signAux, Equiv.Perm.swap_induction_on, Equiv.Perm.closure_isSwap, Equiv.Perm.sign_surjective, alternatingGroup, Equiv.Perm.mem_alternatingGroup, alternatingGroup.index_eq_two, two_mul_card_alternatingGroup]
+  E3: [Equiv.Perm.sign, Equiv.Perm.subgroupOfMulAction, Equiv.Perm.truncSwapFactors, alternatingGroup]
+  E2: [Equiv.Perm.sign_swap, Equiv.Perm.sign_mul, Equiv.Perm.signAux, Equiv.Perm.swap_induction_on, Equiv.Perm.closure_isSwap, Equiv.Perm.sign_surjective, Equiv.Perm.mem_alternatingGroup, alternatingGroup.index_eq_two, two_mul_card_alternatingGroup]
   E1: auto
 families: []
 requires: [V05.C05]
@@ -59,7 +59,35 @@ The sign as a bundled homomorphism `Perm α →* ℤˣ`, for a finite type `α` 
 <?decl Equiv.Perm.sign?>
 :::
 
+**Definition (Factorization into transpositions).** Let $X$ be finite and $\sigma \in \operatorname{Sym}(X)$. A factorization of $\sigma$ into transpositions is a finite list $(\tau_1, \ldots, \tau_k)$ of transpositions with $\tau_1 \tau_2 \cdots \tau_k = \sigma$. The empty list is a factorization of the identity.
+
+A factorization turns a statement about all permutations into a statement about transpositions: if a property holds for the identity and passes from $\rho$ to $\tau \rho$ for each transposition $\tau$, it holds for $\sigma$. The theorem on products of transpositions below shows that each $\sigma$ has a factorization. The factorization is not unique, but the parity of $k$ is unique, by the corollary on parity. The length $k$ can be any number of the right parity that is at least the least length: a factorization of length $k$ gives one of length $k + 2$, by the extra factors $\tau \tau = e$ for a transposition $\tau$.
+
+::: mathlib
+`Equiv.Perm.truncSwapFactors` · `Mathlib.GroupTheory.Perm.Sign`
+
+A list `l` with `l.prod = f` and `g.IsSwap` for each `g ∈ l`, for a permutation `f` of a finite type with decidable equality. The result is in `Trunc`, the quotient of the type of such lists by the relation that makes all elements equal. So the list is computable, but a proof can use it only for a statement that does not depend on the choice of the list. The version without `Trunc` is `Equiv.Perm.swapFactors`, which needs a linear order on the type to fix the choice.
+
+<?decl Equiv.Perm.truncSwapFactors?>
+:::
+
+**Definition (Permutation representation).** Let a group $G$ act on a set $X$. For $g \in G$, let $\lambda_g : X \to X$ be the map $x \mapsto g \cdot x$. Then $\lambda_g$ is a bijection with inverse $\lambda_{g^{-1}}$, and $\lambda_{gh} = \lambda_g \lambda_h$. So $\lambda : G \to \operatorname{Sym}(X)$ is a homomorphism, the permutation representation of the action. The action is faithful if $\lambda$ is injective, that is, if only $g = 1$ fixes each point of $X$. For a faithful action, $\lambda$ is an isomorphism of $G$ onto the subgroup $\lambda(G)$ of $\operatorname{Sym}(X)$.
+
+The permutation representation makes each faithful action a way to see $G$ as a group of permutations. Its first properties are the two facts in the definition: $\lambda_1 = e$ and $\lambda_{gh} = \lambda_g \lambda_h$. Its kernel is the set of the elements that act trivially, a normal subgroup of $G$.
+
+::: mathlib
+`Equiv.Perm.subgroupOfMulAction` · `Mathlib.GroupTheory.Perm.Subgroup`
+
+The isomorphism `G ≃* (MulAction.toPermHom G H).range` for a faithful action, given by the class `FaithfulSMul G H`. The homomorphism `MulAction.toPermHom G H : G →* Equiv.Perm H` is $\lambda$. The type that the action moves is called `H` here, and it is a type, not a subgroup.
+
+<?decl Equiv.Perm.subgroupOfMulAction?>
+:::
+
 ### Theorems and proofs
+
+**Theorem (Cayley).** Each group $G$ is isomorphic to a subgroup of $\operatorname{Sym}(G)$. If $|G| = n$ is finite, then $G$ is isomorphic to a subgroup of $S_n$.
+
+*Proof.* Let $G$ act on itself by left multiplication, $g \cdot x = g x$. The axioms of an action hold: $1 x = x$ and $(g h) x = g (h x)$. This action is faithful. Indeed, if $\lambda_g = e$, then $g = g \cdot 1 = \lambda_g(1) = 1$. So the permutation representation $\lambda : G \to \operatorname{Sym}(G)$ is an injective homomorphism, and $G \cong \lambda(G)$. If $|G| = n$, choose a bijection $\beta : G \to \{1, \ldots, n\}$. The map $\pi \mapsto \beta \pi \beta^{-1}$ is an isomorphism $\operatorname{Sym}(G) \to S_n$, and it maps $\lambda(G)$ to a subgroup of $S_n$ that is isomorphic to $G$. $\square$
 
 **Theorem (Product formula).** For $\sigma \in S_n$,
 $$\operatorname{sgn}(\sigma) = \prod_{1 \le i < j \le n} \frac{\sigma(j) - \sigma(i)}{j - i}.$$
@@ -168,6 +196,16 @@ The count `2 * card (alternatingGroup α) = card (Perm α)` for a nontrivial fin
 
 **Example (The elements of $A_4$).** The group $A_4$ has $12$ elements: the identity, the three products $(1\,2)(3\,4)$, $(1\,3)(2\,4)$, $(1\,4)(2\,3)$, and the eight $3$-cycles. Each $3$-cycle $(a\,b\,c) = (a\,c)(a\,b)$ is even. A $4$-cycle $(a\,b\,c\,d) = (a\,d)(a\,c)(a\,b)$ is odd, and so is a transposition. The count $1 + 3 + 8 = 12 = 4!/2$ agrees with the theorem.
 
+**Example (The alternating group as a kernel and as a set).** In $S_3$ the even permutations are $e$, $(1\,2\,3)$ and $(1\,3\,2)$, by the first example. So $A_3$ is cyclic of order $3$, generated by $(1\,2\,3)$. For $n = 2$ the group $S_2 = \{e, (1\,2)\}$ has $A_2 = \{e\}$, and for $n = 1$ also $A_1 = \{e\} = S_1$. So the formula $|A_n| = n!/2$ needs $n \ge 2$, and $A_n$ is not trivial only for $n \ge 3$.
+
+**Example (A factorization by the proof).** Let $\sigma \in S_3$ be $2\,3\,1$ in one-line form. The proof of the theorem on products of transpositions looks at $\sigma(3) = 1 \ne 3$ and forms $\rho = (3\,1) \sigma$. Then $\rho(1) = (3\,1)(2) = 2$, $\rho(2) = (3\,1)(3) = 1$ and $\rho(3) = (3\,1)(1) = 3$. So $\rho = (1\,2)$, and $\sigma = (1\,3)(1\,2)$. Check: the product sends $1 \mapsto 2 \mapsto 2$, $2 \mapsto 1 \mapsto 3$ and $3 \mapsto 3 \mapsto 1$. So $((1\,3), (1\,2))$ is a factorization of $\sigma$ into transpositions. The list $((1\,2), (2\,3))$ is another one, by the counterexample below.
+
+**Example (Cayley's theorem for $\mathbb{Z}/3$).** Let $G = \mathbb{Z}/3 = \{0, 1, 2\}$ act on itself by addition. The element $1$ gives $\lambda_1 : 0 \mapsto 1 \mapsto 2 \mapsto 0$, the $3$-cycle $(0\,1\,2)$. The element $2$ gives $\lambda_2 = (0\,2\,1)$, and $\lambda_0 = e$. So the image of $G$ in $\operatorname{Sym}(\{0, 1, 2\})$ is the alternating group of this set, and $G \cong A_3$.
+
+**Example (Cayley's theorem for the Klein four-group).** Let $V = \{e, a, b, c\}$ with $a^2 = b^2 = c^2 = e$ and $a b = c$. Left multiplication by $a$ sends $e \mapsto a$, $a \mapsto e$, $b \mapsto c$ and $c \mapsto b$. So $\lambda_a = (e\,a)(b\,c)$. In the same way $\lambda_b = (e\,b)(a\,c)$ and $\lambda_c = (e\,c)(a\,b)$. With the labels $e, a, b, c \mapsto 1, 2, 3, 4$, the image is $\{e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3)\}$, the normal subgroup of $S_4$ in the example of $A_4$.
+
+**Counterexample (A faithful action is needed).** Let an abelian group $G \ne 1$ act on itself by conjugation, $g \cdot x = g x g^{-1}$. Each $\lambda_g$ is the identity, since $g x g^{-1} = x$. So $\lambda$ is the trivial homomorphism, and its image says nothing about $G$. This is why the Mathlib box asks for `FaithfulSMul`.
+
 **Counterexample (The factorization is not unique).** The $3$-cycle $(1\,2\,3)$ is $(1\,3)(1\,2)$ and also $(1\,2)(2\,3)$: the second product sends $3 \mapsto 2 \mapsto 1$, $1 \mapsto 2$, and $2 \mapsto 3$. It is also $(1\,3)(1\,2)(2\,3)(2\,3)$, with four factors. The factors and their number change, and only the parity is fixed. So a definition of the sign as "$(-1)^{\text{number of factors}}$" needs the theorem of this section to be a definition at all.
 
 **Example (The fifteen puzzle).** In the $4 \times 4$ sliding puzzle, label the cells $1$ to $16$ and the blank $16$. A move exchanges the blank with a neighbour, which is a transposition of the $16$ labels. Colour the cells like a chess board. Each move changes the colour of the cell of the blank. If the blank starts and ends in the corner, the number of moves is even, so the final arrangement is an even permutation. The arrangement with $14$ and $15$ exchanged is the odd permutation $(14\,15)$. So no sequence of moves reaches it.
@@ -214,7 +252,9 @@ Common errors of a learner:
 6. (L) Prove that $\sigma$ and $\sigma^{-1}$ have the same sign. The solution is `sign_inv_example`.
 7. (L) Prove that a product of two transpositions of `Fin 4` is in $A_4$. The solution is `mem_alternating_example`.
 8. (L) Prove that $A_4$ has $12$ elements. The solution is `card_alternating_example`.
-9. (C) Show that the sign is the only surjective homomorphism $S_n \to \{\pm 1\}$. Hint: all transpositions are conjugate, so they have the same image.
+9. (A) Write the permutation representation of $\mathbb{Z}/4$ acting on itself by addition, and show that its image is generated by a $4$-cycle. Is the image inside $A_4$?
+10. (B) Let $c(\sigma)$ be the number of cycles of $\sigma \in S_n$, with the fixed points counted as cycles of length $1$. Show that the shortest factorization of $\sigma$ into transpositions has length $n - c(\sigma)$. Hint: show that $c(\tau \sigma) = c(\sigma) \pm 1$ for a transposition $\tau$.
+11. (C) Show that the sign is the only surjective homomorphism $S_n \to \{\pm 1\}$. Hint: all transpositions are conjugate, so they have the same image.
 
 ### Notes and history
 

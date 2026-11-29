@@ -5,9 +5,11 @@ modules:
   - Mathlib.GroupTheory.ClassEquation
   - Mathlib.GroupTheory.PGroup
   - Mathlib.GroupTheory.GroupAction.CardCommute
+  - Mathlib.Algebra.Group.Conj
+  - Mathlib.GroupTheory.GroupAction.Quotient
 explains:
-  E3: [Group.card_center_add_sum_card_noncenter_eq_card, IsPGroup.card_modEq_card_fixedPoints]
-  E2: [ConjAct, ConjAct.smul_def, ConjAct.stabilizer_eq_centralizer, IsConj, IsPGroup, IsPGroup.center_nontrivial, IsPGroup.commGroupOfCardEqPrimeSq, MulAction.fixedPoints, MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group]
+  E3: [Group.card_center_add_sum_card_noncenter_eq_card, IsPGroup.card_modEq_card_fixedPoints, ConjClasses, MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group]
+  E2: [ConjAct, ConjAct.smul_def, ConjAct.stabilizer_eq_centralizer, IsConj, IsPGroup, IsPGroup.center_nontrivial, IsPGroup.commGroupOfCardEqPrimeSq, MulAction.fixedPoints]
   E1: auto
 families: []
 requires: [V05.C05]
@@ -40,6 +42,18 @@ For a group whose order is a power of a prime $p$, each class outside the center
 The relation `IsConj a b`: there is a unit `c` with `SemiconjBy c a b`, that is, `c * a = b * c`. In a group this is `∃ c, c * a * c⁻¹ = b`, by `isConj_iff`. The type of the classes is `ConjClasses G`.
 
 <?decl IsConj?>
+:::
+
+**Definition (Set of conjugacy classes).** The set of the conjugacy classes of $G$ is $\operatorname{Cl}(G) = \{\operatorname{cl}(x) : x \in G\}$.
+
+The classes are the pieces into which conjugation cuts the group, and their number is the first invariant of a finite group after its order. The first properties: conjugacy is an equivalence relation, so $\operatorname{Cl}(G)$ is a partition of $G$. Indeed, $x = 1 x 1^{-1}$; if $y = g x g^{-1}$, then $x = g^{-1} y g$; and if also $z = h y h^{-1}$, then $z = (h g) x (h g)^{-1}$. Two classes $\operatorname{cl}(x)$ and $\operatorname{cl}(y)$ are equal if and only if $x$ and $y$ are conjugate. If $G$ is commutative, then $g x g^{-1} = x$, so each class has one element and $|\operatorname{Cl}(G)| = |G|$. A homomorphism $f : G \to H$ maps $\operatorname{cl}(x)$ into $\operatorname{cl}(f(x))$, since $f(g x g^{-1}) = f(g) f(x) f(g)^{-1}$.
+
+::: mathlib
+`ConjClasses` · `Mathlib.Algebra.Group.Conj`
+
+The type `ConjClasses α` is the quotient of a monoid `α` by `IsConj`, so it is defined for monoids and conjugation is by units. The class of `a` is `ConjClasses.mk a`, and `ConjClasses.mk_eq_mk_iff_isConj` says that two classes are equal exactly when the elements are conjugate. The class as a set is `ConjClasses.carrier`, and `ConjClasses.card_carrier` gives its size as the index of the centralizer.
+
+<?decl ConjClasses?>
 :::
 
 **Definition (Centralizer).** The centralizer of $x$ is $C(x) = \{g \in G : g x = x g\}$. It is a subgroup, and $Z(G) = \bigcap_x C(x)$.
@@ -156,7 +170,7 @@ $$\frac{1}{|G|} \sum_{g \in G} |\operatorname{Fix}(g)|.$$
 ::: mathlib
 `MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group` · `Mathlib.GroupTheory.GroupAction.Quotient`
 
-Burnside's lemma without division: the sum of the sizes of the sets `fixedBy X g` is the number of orbits times the order of `G`.
+Burnside's lemma without division: the sum of the sizes of the sets `fixedBy X g` is the number of orbits times the order of `G`. The orbits form the type `Quotient (MulAction.orbitRel G X)`, and the sizes are `Fintype.card`.
 
 <?decl MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group?>
 :::
@@ -170,6 +184,10 @@ $$\{1\}, \ \{r^2\}, \ \{r, r^3\}, \ \{s, s r^2\}, \ \{s r, s r^3\}.$$
 So $8 = 2 + 2 + 2 + 2$, with center $\{1, r^2\}$ of order $2$. This agrees with the theorem on $p$-groups for $p = 2$.
 
 **Example (Necklaces).** Count the necklaces of $4$ beads in $2$ colours, where two necklaces are the same if a rotation maps one to the other. The group $\mathbb{Z}/4$ of rotations acts on the $2^4 = 16$ colourings. The rotation by $0$ fixes $16$. The rotations by $1$ and by $3$ fix only the $2$ constant colourings. The rotation by $2$ fixes the colourings with bead $1$ equal to bead $3$ and bead $2$ equal to bead $4$, which are $4$. Burnside's lemma gives $(16 + 2 + 4 + 2)/4 = 6$ necklaces: all white, all black, one black, three black, two adjacent black, and two opposite black.
+
+**Example (Counting the classes of $S_3$ with Burnside's lemma).** Let $S_3$ act on itself by conjugation. The orbits are the conjugacy classes, and the fixed points of $g$ form the centralizer $C(g)$. The identity has $C(e) = S_3$ with $6$ elements. Each of the three transpositions has a centralizer with $2$ elements, and each of the two $3$-cycles has $C(c) = A_3$ with $3$ elements. Burnside's lemma gives $|\operatorname{Cl}(S_3)| = (6 + 2 + 2 + 2 + 3 + 3)/6 = 18/6 = 3$, which agrees with the class equation of $S_3$ above. In general the number of classes of a finite group is $\frac{1}{|G|} \sum_{g \in G} |C(g)|$.
+
+**Example (Classes in a commutative group and in a quotient).** In $\mathbb{Z}/6$ each class has one element, so $\operatorname{Cl}(\mathbb{Z}/6)$ has $6$ elements. The sign $S_3 \to \{\pm 1\}$ maps the class of transpositions to $\{-1\}$ and the other two classes to $\{1\}$. So the map $\operatorname{Cl}(S_3) \to \operatorname{Cl}(\{\pm 1\})$ is onto but not injective. In $D_4$ the five classes above show that two elements of the same order need not be conjugate: $r^2$ and $s$ both have order $2$, and they lie in different classes.
 
 **Counterexample (The theorems need prime powers).** The group $S_3$ has order $6$, not a prime power, and its center is trivial. So the theorem on the center fails for other orders. The group $D_4$ has order $8 = 2^3$ and is not commutative. So the theorem on order $p^2$ does not extend to $p^3$.
 
@@ -194,7 +212,9 @@ Common errors of a learner:
 3. (B) Show that a group of order $p^n$ has a normal subgroup of order $p^k$ for each $0 \le k \le n$. Hint: use induction, with a subgroup of order $p$ in the center.
 4. (B) Show that no group of order $10$ has a center of order $2$ or $5$. Hint: the quotient by the center would be cyclic.
 5. (B) Count the necklaces of $6$ beads in $3$ colours up to rotation.
-6. (C) Let $N \trianglelefteq P$ with $N \ne \{1\}$ and $|P| = p^n$. Show that $N \cap Z(P) \ne \{1\}$. Hint: $P$ acts on $N$ by conjugation.
+6. (A) Find the conjugacy classes of $D_5$ and check that their number is $\frac{1}{10} \sum_{g} |C(g)|$.
+7. (B) Use Burnside's lemma to count the colourings of the $4$ vertices of a square in $3$ colours up to the symmetries of $D_4$.
+8. (C) Let $N \trianglelefteq P$ with $N \ne \{1\}$ and $|P| = p^n$. Show that $N \cap Z(P) \ne \{1\}$. Hint: $P$ acts on $N$ by conjugation.
 
 ### Notes and history
 

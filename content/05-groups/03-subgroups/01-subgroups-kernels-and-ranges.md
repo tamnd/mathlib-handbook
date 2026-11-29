@@ -6,8 +6,8 @@ modules:
   - Mathlib.Algebra.Group.Subgroup.Lattice
   - Mathlib.Algebra.Group.Subgroup.Ker
 explains:
-  E3: [Subgroup, MonoidHom.ker_eq_bot_iff]
-  E2: [Subgroup.closure, Subgroup.mem_closure, Subgroup.closure_le, MonoidHom.ker, MonoidHom.range, Subgroup.mul_mem, Subgroup.inv_mem, Subgroup.one_mem, Subgroup.div_mem, Subgroup.mem_inf]
+  E3: [Subgroup, MonoidHom.ker_eq_bot_iff, Subgroup.closure]
+  E2: [Subgroup.mem_closure, Subgroup.closure_le, MonoidHom.ker, MonoidHom.range, Subgroup.mul_mem, Subgroup.inv_mem, Subgroup.one_mem, Subgroup.div_mem, Subgroup.mem_inf]
   E1: auto
 families: []
 requires: [V05.C02]
@@ -195,6 +195,10 @@ So a subgroup with no $3$-cycle has at most one transposition, by fact 1, and it
 **Example (Kernels).** The kernel of $\det : \mathrm{GL}_2(\mathbb{R}) \to \mathbb{R}^\times$ is the special linear group $\mathrm{SL}_2(\mathbb{R})$ of the matrices with determinant $1$. In Mathlib this group is `Matrix.SpecialLinearGroup`, defined as a type, not as a kernel. The kernel of the reduction $\mathbb{Z} \to \mathbb{Z}/n$ is $n\mathbb{Z}$. The kernel of $\exp : (\mathbb{C}, +) \to \mathbb{C}^\times$ is $2 \pi i \mathbb{Z}$, so $\exp$ is not injective on $\mathbb{C}$. It is injective on $\mathbb{R}$, because its kernel there is $\{0\}$.
 
 **Counterexample (Closed under products, not a subgroup).** The set $\mathbb{N} \subseteq \mathbb{Z}$ contains $0$ and is closed under $+$. It is not a subgroup, since $-1 \notin \mathbb{N}$. So the finite test fails for an infinite set. The union $2\mathbb{Z} \cup 3\mathbb{Z}$ is not a subgroup: it contains $2$ and $3$ but not $5$. This agrees with the theorem on unions, because neither $2\mathbb{Z} \le 3\mathbb{Z}$ nor $3\mathbb{Z} \le 2\mathbb{Z}$.
+
+**Example (Closures in $\mathbb{Z}$).** Compute $\langle \{4, 6\} \rangle$ in $(\mathbb{Z}, +)$ with the theorem on words. In additive notation a word is a sum $x_1 + \cdots + x_n$ in which each $x_k$ is one of $4, -4, 6, -6$. Such a sum is $4 a + 6 b$ with $a, b \in \mathbb{Z}$, and each $4 a + 6 b$ is such a sum. So the closure is $\{4 a + 6 b : a, b \in \mathbb{Z}\}$. Each element is even. The element $2 = 6 - 4$ is in it, so each even number $2 m = m(6 - 4)$ is in it. So $\langle \{4, 6\} \rangle = 2\mathbb{Z}$. The closure of the empty set is $\{0\}$, the set of the empty word. The closure of the set $n\mathbb{Z}$ is $n\mathbb{Z}$ itself, by the theorem on the smallest subgroup with $K = n\mathbb{Z}$: the closure of a subgroup is the subgroup.
+
+**Example (Closures in $S_3$).** Let $t = (1\,2)$ and $c = (1\,2\,3)$. The closure $\langle \{t, c\} \rangle$ contains a transposition and a $3$-cycle, so it is $S_3$ by facts 2 and 3 of the example on the subgroups of $S_3$. The closure of $\{(1\,2), (1\,3)\}$ is also $S_3$: by fact 1 it contains the product $(1\,2)(1\,3)$, which is a $3$-cycle. The closure of $\{c\}$ is $A_3 = \{e, c, c^2\}$, the powers of $c$, by Exercise 5. So two elements that do not commute can generate a group that is larger than the closures of each of them.
 
 **Example (The closure axioms in Lean).**
 

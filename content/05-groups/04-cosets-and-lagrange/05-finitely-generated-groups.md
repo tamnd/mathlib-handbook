@@ -12,7 +12,7 @@ modules:
   - Mathlib.GroupTheory.ResiduallyFinite
   - Mathlib.GroupTheory.SpecificGroups.VirtuallyCyclic
 explains:
-  E2: [Subgroup.closure_mul_image_eq, Subgroup.fg_of_index_ne_zero, Subgroup.rank_le_index_mul_rank, Group.fg_of_surjective, Group.Generators.hom_ext, Group.residuallyFinite_iff_exists_finiteIndex, instIsDedekindFiniteMonoidOfFinite]
+  E2: [Subgroup.fg_of_index_ne_zero, Subgroup.rank_le_index_mul_rank, Group.fg_of_surjective, Group.Generators.hom_ext, Group.residuallyFinite_iff_exists_finiteIndex, instIsDedekindFiniteMonoidOfFinite]
   E1: auto
 families: []
 requires: [V05.C03]
@@ -73,7 +73,7 @@ Let $H$ be a subgroup of $G$ and let $R$ be a right transversal of $H$ that cont
 
 $$H = \langle\, r s\, \overline{r s}^{-1} \mid r \in R,\ s \in S \,\rangle.$$
 
-This is `Subgroup.closure_mul_image_eq`. Each element $r s \overline{r s}^{-1}$ is in $H$ by the definition of $\bar{\cdot}$. Proof sketch for the other inclusion: let $K$ be the subgroup on the right. The set $K R$ contains $1$ and is closed under right multiplication by each $s \in S$, because $k r s = k (r s \overline{r s}^{-1}) \overline{r s}$. A similar computation gives closure under $s^{-1}$. So $K R$ is all of $G$, and an element $h \in H$ is $k r$ with $k \in K$, so $r = k^{-1} h \in H \cap R = \{1\}$ and $h = k$.
+This is `Subgroup.closure_mul_image_eq`. Section 1 of this chapter proves it in full, with examples. Each element $r s \overline{r s}^{-1}$ is in $H$ by the definition of $\bar{\cdot}$. Proof sketch for the other inclusion: let $K$ be the subgroup on the right. The set $K R$ contains $1$ and is closed under right multiplication by each $s \in S$, because $k r s = k (r s \overline{r s}^{-1}) \overline{r s}$. A similar computation gives closure under $s^{-1}$. So $K R$ is all of $G$, and an element $h \in H$ is $k r$ with $k \in K$, so $r = k^{-1} h \in H \cap R = \{1\}$ and $h = k$.
 
 When $H$ has finite index, $R$ is finite with $|R| = [G : H]$. So there are at most $[G : H]\,|S|$ Schreier generators. The library states this as `Subgroup.exists_finset_card_le_mul` and draws two results.
 

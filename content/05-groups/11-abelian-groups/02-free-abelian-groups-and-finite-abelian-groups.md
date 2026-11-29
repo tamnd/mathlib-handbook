@@ -60,7 +60,7 @@ The main theorem of `Mathlib.GroupTheory.FiniteAbelian.Basic` is the structure t
 
 $$G \cong \mathbb{Z}^n \times \bigoplus_{i} \mathbb{Z}/p_i^{e_i}\mathbb{Z}.$$
 
-This is `AddCommGroup.equiv_free_prod_directSum_zmod`. The statement is an existence statement: it gives `Nonempty (G ≃+ (Fin n →₀ ℤ) × ⨁ i, ZMod (p i ^ e i))`, and the isomorphism is a choice. The proof views $G$ as a finitely generated module over $\mathbb{Z}$ and applies the structure theorem for finitely generated modules over a principal ideal domain. The multiplicative form is `CommGroup.equiv_free_prod_prod_multiplicative_zmod`, with products of `Multiplicative ℤ` and `Multiplicative (ZMod (p i ^ e i))`.
+This is `AddCommGroup.equiv_free_prod_directSum_zmod`. Section 3 of this chapter proves it in full. The statement is an existence statement: it gives `Nonempty (G ≃+ (Fin n →₀ ℤ) × ⨁ i, ZMod (p i ^ e i))`, and the isomorphism is a choice. The proof views $G$ as a finitely generated module over $\mathbb{Z}$ and applies the structure theorem for finitely generated modules over a principal ideal domain. The multiplicative form is `CommGroup.equiv_free_prod_prod_multiplicative_zmod`, with products of `Multiplicative ℤ` and `Multiplicative (ZMod (p i ^ e i))`.
 
 For a finite group the free part is trivial, because $\mathbb{Z}^n$ is infinite for $n > 0$.
 

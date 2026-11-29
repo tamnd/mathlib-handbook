@@ -38,7 +38,7 @@ The class `Torsor G P` extends `MulAction G P` and `SDiv G P`. The field `SDiv.s
 
 The first axiom says that the action is transitive, with an explicit element that moves $q$ to $p$. The second axiom says that the action is free: if $g \cdot p = h \cdot p$, then $g = (g \cdot p) /_s p = (h \cdot p) /_s p = h$. This is `smul_right_cancel_iff`, and `smul_right_injective'` says that the orbit map $g \mapsto g \cdot p$ is injective. The group $G$ is an `outParam` of the class, so the instance search finds $G$ from $P$.
 
-The class `AddTorsor G P` is the additive form, for an additive group $G$. The action is `VAdd.vadd`, with the notation `g +ᵥ p`, and the difference is `VSub.vsub`, with the notation `p -ᵥ q`. The axioms are `vsub_vadd` and `vadd_vsub`. The attribute `to_additive` gives each multiplicative lemma its additive copy, so the two APIs match name for name: `sdiv` becomes `vsub`, `smul` becomes `vadd`, `one` becomes `zero` and `div` becomes `sub`.
+The class `AddTorsor G P` is the additive form, for an additive group $G$. The action is `VAdd.vadd`, with the notation `g +ᵥ p`, and the difference is `VSub.vsub`, with the notation `p -ᵥ q`. The axioms are `vsub_vadd` and `vadd_vsub`. Section 1 of this chapter defines `AddTorsor` in full, with proofs and examples. The attribute `to_additive` gives each multiplicative lemma its additive copy, so the two APIs match name for name: `sdiv` becomes `vsub`, `smul` becomes `vadd`, `one` becomes `zero` and `div` becomes `sub`.
 
 | Multiplicative | Additive | Statement |
 |---|---|---|

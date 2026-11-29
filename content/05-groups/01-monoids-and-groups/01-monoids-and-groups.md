@@ -12,7 +12,7 @@ modules:
   - Mathlib.Algebra.Group.IsCommutative
   - Mathlib.Algebra.Group.Ext
 explains:
-  E3: [Group]
+  E3: [Group, CommMonoid]
   E2: [Monoid, Semigroup, CommGroup, inv_mul_cancel, mul_inv_cancel, mul_inv_rev, mul_left_cancel, left_inv_eq_right_inv]
   E1: auto
 families: []
@@ -76,7 +76,19 @@ The class extends `DivInvMonoid`, which has the inverse `a⁻¹`, the division `
 <?decl Group?>
 :::
 
-**Definition (Commutative group).** A group $G$ is commutative, or abelian, if $a \cdot b = b \cdot a$ for all $a, b \in G$. A commutative monoid is defined in the same way.
+**Definition (Commutative monoid).** A monoid $M$ is commutative if $a \cdot b = b \cdot a$ for all $a, b \in M$.
+
+In a commutative monoid the order of the factors does not matter. This is the setting of finite products: the product $\prod_{i \in I} a_i$ over a finite set $I$ has a meaning only when the result does not depend on the order in which the factors are taken. Two first properties follow at once. First, any two products of the same finite list of factors, in any order, are equal. The proof is by induction on the length of the list. Take the last factor of the second order, and move it to the end of the first product by exchanges of neighbours. Then apply the hypothesis of induction to the other factors. Second, the power of a product is the product of the powers: $(a b)^n = a^n b^n$ for each $n \in \mathbb{N}$. For $n = 0$ both sides are $1$. If the claim holds for $n$, then $(a b)^{n+1} = (a b)^n (a b) = a^n b^n a b = a^n a b^n b = a^{n+1} b^{n+1}$, where the third step moves $a$ past $b^n$ by commutativity. The identity fails in a monoid that is not commutative, as an example below shows. The next section proves it for two elements that commute in any monoid.
+
+::: mathlib
+`CommMonoid` · `Mathlib.Algebra.Group.Monoid`
+
+The class extends `Monoid` and `CommSemigroup`, so its one new field is `mul_comm`. Each finite product of Mathlib asks for it: `Finset.prod` and `Multiset.prod` take an argument `[CommMonoid M]`. The identity above is `mul_pow`. The additive copy is `AddCommMonoid`, the class of the finite sums.
+
+<?decl CommMonoid?>
+:::
+
+**Definition (Commutative group).** A group $G$ is commutative, or abelian, if $a \cdot b = b \cdot a$ for all $a, b \in G$. So a commutative group is a group whose monoid is a commutative monoid.
 
 ::: mathlib
 `CommGroup` · `Mathlib.Algebra.Group.Defs`
@@ -180,6 +192,10 @@ by the theorem on the inverse of a product. $\square$
 
 **Example (Numbers).** The integers $(\mathbb{Z}, +)$ are a commutative group with unit $0$ and inverse $-a$. The nonzero rationals $(\mathbb{Q} \setminus \{0\}, \cdot)$ are a commutative group with inverse $1/a$. The natural numbers $(\mathbb{N}, +)$ are a commutative monoid but not a group: $1$ has no additive inverse in $\mathbb{N}$. The integers under multiplication are a monoid, and only $1$ and $-1$ have inverses.
 
+**Example (Commutative monoids of numbers).** The natural numbers are a commutative monoid in two ways: under addition with unit $0$, and under multiplication with unit $1$. In $(\mathbb{N}, \cdot)$ the identity $(a b)^n = a^n b^n$ is the familiar rule $(2 \cdot 3)^2 = 36 = 4 \cdot 9$. The set $\{0, 1\}$ under the product $a \cdot b = \max(a, b)$ is a commutative monoid with unit $0$: the maximum is associative and commutative, and $\max(0, a) = a$. It is not a group, because $\max(1, b) = 1 \neq 0$ for each $b$.
+
+**Counterexample (A monoid that is not commutative).** The real $2 \times 2$ matrices form a monoid under the product, with the identity matrix as unit. Let $a = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ and $b = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$. Then $a b = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$ and $b a = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix}$, so $a b \neq b a$. The rule for powers fails too. Here $a^2 = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$ and $b^2 = \begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix}$, so $a^2 b^2 = \begin{pmatrix} 5 & 2 \\ 2 & 1 \end{pmatrix}$, while $(a b)^2 = \begin{pmatrix} 5 & 3 \\ 3 & 2 \end{pmatrix}$.
+
 **Example (A table).** Let $V = \{e, a, b, c\}$ with the table below, where the row gives the left factor.
 
 | $\cdot$ | $e$ | $a$ | $b$ | $c$ |
@@ -248,6 +264,7 @@ The module `Mathlib.Algebra.Group.MinimalAxioms` builds a group from the left ax
 9. (L) Prove that $a \cdot b = 1$ gives $a^{-1} = b$. The solution is `inv_unique_example`.
 10. (L) Prove that $-(a + b) = -b + -a$ in an additive group. The solution is `add_neg_rev_example`.
 11. (L) Prove that conjugation by $g$ respects products. The solution is `conj_mul_example`.
+12. (B) Show that a monoid in which $(a b)^2 = a^2 b^2$ for all $a, b$ need not be commutative. Hint: add a unit $1$ to the set $\{x, y\}$ with the product $s t = s$, check associativity, and compare $x y$ with $y x$. Exercise 4 of the next section shows that a group with this property is commutative.
 
 ### Notes and history
 

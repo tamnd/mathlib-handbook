@@ -10,7 +10,7 @@ modules:
   - Mathlib.Algebra.IsPrimePow
   - Mathlib.Algebra.Squarefree.Basic
 explains:
-  E2: [Associated, Associates, dvd_dvd_iff_associated, Associates.mk_eq_mk_iff_associated, Prime, Prime.irreducible, Irreducible.prime, prime_mul_iff, Squarefree, squarefree_mul_iff]
+  E2: [Associated, Associates, dvd_dvd_iff_associated, Associates.mk_eq_mk_iff_associated, Prime.irreducible, Irreducible.prime, prime_mul_iff, Squarefree, squarefree_mul_iff]
   E1: auto
 families: []
 requires: [V02.C02, V05.C01]
@@ -71,7 +71,7 @@ For the integers, the class of $n$ is $\{n, -n\}$, so `Associates ℤ` is in bij
 
 #### Prime and irreducible elements
 
-The definition `Prime p` says three things: $p \neq 0$, $p$ is not a unit, and $p \mid a b$ implies $p \mid a$ or $p \mid b$. The first lemmas unpack it: `Prime.ne_zero`, `Prime.not_isUnit`, `Prime.ne_one`, `Prime.dvd_or_dvd` and `Prime.dvd_mul`. An induction on $n$ gives `Prime.dvd_of_dvd_pow`: if $p \mid a^n$, then $p \mid a$. The elements $0$ and $1$ are not prime (`not_prime_zero`, `not_prime_one`).
+The definition `Prime p` says three things: $p \neq 0$, $p$ is not a unit, and $p \mid a b$ implies $p \mid a$ or $p \mid b$. The first lemmas unpack it: `Prime.ne_zero`, `Prime.not_isUnit`, `Prime.ne_one`, `Prime.dvd_or_dvd` and `Prime.dvd_mul`. An induction on $n$ gives `Prime.dvd_of_dvd_pow`: if $p \mid a^n$, then $p \mid a$. The elements $0$ and $1$ are not prime (`not_prime_zero`, `not_prime_one`). Section 7 of this chapter treats `Prime` in full.
 
 An irreducible element is a non-unit $p$ such that $p = a b$ forces $a$ or $b$ to be a unit. The class `Irreducible` comes from the monoid library. The two notions are related in both directions.
 
