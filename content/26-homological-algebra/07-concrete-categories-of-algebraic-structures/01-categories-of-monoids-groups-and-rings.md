@@ -14,6 +14,11 @@ explains:
   E3: [GrpCat.surjective_of_epi, GrpCat.epi_iff_surjective, GrpCat.mono_iff_injective, RingCat.limitConeIsLimit, RingCat.forget_preservesLimits, MonCat.adj, GrpCat.adj, GrpCat.abelianizeAdj, GrpCat.forget₂MonAdj, AddCommGrpCat.instAbelian]
   E2: [MonCat, MonCat.of, MonCat.ofHom, MonCat.Hom, MonCat.Hom.hom, MonCat.hom_ext, MonCat.hom_ofHom, MonCat.coe_comp, GrpCat, CommGrpCat, AddCommGrpCat, Ab, RingCat.ofHom, RingEquiv.toRingCatIso, GrpCat.hasForgetToMonCat, GrpCat.fullyFaithfulForget₂ToMonCat, RingCat.sectionsSubring, RingCat.limitCone, RingCat.hasLimits, CommRingCat.hasLimits, CommRingCat.limitConeIsLimit, MonCat.free, MonCat.adjoinOneAdj, GrpCat.free, AddCommGrpCat.free, AddCommGrpCat.adj, GrpCat.abelianize, MonCat.units, AddCommGrpCat.epi_iff_surjective, AddCommGrpCat.normalMono, GrpCat.SurjectiveOfEpiAuxs.agree, GrpCat.SurjectiveOfEpiAuxs.g_ne_h]
   E1: auto
+lower:
+  GrpCat.free: "the left adjoint functor of the adjunction GrpCat.adj, which is the E3 statement of this section"
+  AddCommGrpCat.free: "the left adjoint functor of AddCommGrpCat.adj, the free abelian group form of GrpCat.adj"
+  AddCommGrpCat.adj: "the form of GrpCat.adj for abelian groups, with FreeAddCommGroup in place of FreeGroup and the same proof"
+  GrpCat.abelianize: "the left adjoint functor of the adjunction GrpCat.abelianizeAdj, which is the E3 statement of this section"
 families: []
 requires: [V24.C01, V24.C04, V24.C05, V24.C08, V05.C04]
 reads_with: []
@@ -125,6 +130,13 @@ This is the theorem above. The proof in the file follows the permutation argumen
 
 <?decl MonCat.adj?>
 :::
+
+The functors of the free constructions and of the abelianization have these names in the file `Mathlib.Algebra.Category.Grp.Adjunctions`:
+
+- `GrpCat.free`: the functor $\mathbf{Set} \to \mathbf{Grp}$ that sends a type $S$ to the free group `FreeGroup S` and a map to the induced homomorphism.
+- `AddCommGrpCat.free`: the functor $\mathbf{Set} \to \mathbf{Ab}$ that sends a type $S$ to the free abelian group `FreeAddCommGroup S`, that is, $\mathbb{Z}^{(S)}$.
+- `AddCommGrpCat.adj`: the adjunction `AddCommGrpCat.free ⊣ forget AddCommGrpCat`, the case of abelian groups in the proposition above.
+- `GrpCat.abelianize`: the functor from `GrpCat` to `CommGrpCat`, the commutative groups written multiplicatively, that sends $G$ to $G^{\mathrm{ab}}$, built on `Abelianization G`.
 
 ::: mathlib
 `RingCat.limitConeIsLimit` · `Mathlib.Algebra.Category.Ring.Limits`

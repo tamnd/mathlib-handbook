@@ -12,8 +12,10 @@ modules:
   - Mathlib.RepresentationTheory.Homological.TateCohomology.Basic
 explains:
   E3: [groupCohomology.map, groupCohomology.δ, groupCohomology.isIso_δ_of_isZero, Rep.FiniteCyclicGroup.groupCohomologyIsoEven, Rep.FiniteCyclicGroup.groupCohomologyIsoOdd, groupCohomology.coindIso, tateCohomology, TateCohomology.isoGroupCohomology]
-  E2: [groupCohomology.H1InfRes_exact, Rep.FiniteCyclicGroup.groupHomologyIsoOdd, groupCohomology.map_cochainsFunctor_shortExact, Rep.FiniteCyclicGroup.resolution, groupCohomology.cochainsMap, groupCohomology.map_id, groupCohomology.map_comp, groupCohomology.map_eq_zero, groupCohomology.HInfRes, groupCohomology.functor, groupCohomology.resNatTrans, groupCohomology.infNatTrans, groupCohomology.mapShortComplex₂_exact, groupCohomology.δ_naturality, groupHomology.δ, groupHomology.mapShortComplex₂_exact, Rep.FiniteCyclicGroup.leftRegular.range_norm_eq_ker_applyAsHom_sub, Rep.FiniteCyclicGroup.leftRegular.range_applyAsHom_sub_eq_ker_norm, Rep.FiniteCyclicGroup.normHomCompSub, Rep.FiniteCyclicGroup.subCompNormHom, Rep.FiniteCyclicGroup.groupCohomologyIso₀, Rep.FiniteCyclicGroup.groupHomologyIso₀, Rep.FiniteCyclicGroup.groupHomologyIsoEven, Rep.tateNorm, Rep.tateNorm_eq, Rep.tateNorm_comp_d, tateComplex, tateComplexFunctor, tateCohomologyFunctor, tateComplex_d_neg_one, TateCohomology.δ, TateCohomology.exact₁, TateCohomology.exact₃, TateCohomology.map_tateComplexFunctor_shortExact, TateCohomology.isoGroupHomology]
+  E2: [TateCohomology.δ_naturality, groupCohomology.H1InfRes_exact, Rep.FiniteCyclicGroup.groupHomologyIsoOdd, groupCohomology.map_cochainsFunctor_shortExact, Rep.FiniteCyclicGroup.resolution, groupCohomology.cochainsMap, groupCohomology.map_id, groupCohomology.map_comp, groupCohomology.map_eq_zero, groupCohomology.HInfRes, groupCohomology.functor, groupCohomology.resNatTrans, groupCohomology.infNatTrans, groupCohomology.mapShortComplex₂_exact, groupCohomology.δ_naturality, groupHomology.δ, groupHomology.mapShortComplex₂_exact, Rep.FiniteCyclicGroup.leftRegular.range_norm_eq_ker_applyAsHom_sub, Rep.FiniteCyclicGroup.leftRegular.range_applyAsHom_sub_eq_ker_norm, Rep.FiniteCyclicGroup.normHomCompSub, Rep.FiniteCyclicGroup.subCompNormHom, Rep.FiniteCyclicGroup.groupCohomologyIso₀, Rep.FiniteCyclicGroup.groupHomologyIso₀, Rep.FiniteCyclicGroup.groupHomologyIsoEven, Rep.tateNorm, Rep.tateNorm_eq, Rep.tateNorm_comp_d, tateComplex, tateComplexFunctor, tateCohomologyFunctor, tateComplex_d_neg_one, TateCohomology.δ, TateCohomology.exact₁, TateCohomology.exact₃, TateCohomology.map_tateComplexFunctor_shortExact, TateCohomology.isoGroupHomology]
   E1: auto
+lower:
+  TateCohomology.δ_naturality: "a case of HomologicalComplex.HomologySequence.δ_naturality in Chapter 2, Section 3, applied to the Tate complex functor"
 families: []
 requires: [V25.C02, V26.C02, V26.C03, V26.C04, V26.C07]
 reads_with: []
@@ -129,6 +131,12 @@ Now let $G$ be a finite cyclic group of order $n$ with generator $g$. Then $k[G]
 
 <?decl TateCohomology.isoGroupCohomology?>
 :::
+
+**Proposition.** The connecting maps of Tate cohomology are natural. For a morphism $\tau$ from a short exact sequence $0 \to A \to B \to C \to 0$ to a short exact sequence $0 \to A' \to B' \to C' \to 0$, the maps satisfy $\delta' \circ \hat{H}^n(\tau_3) = \hat{H}^{n+1}(\tau_1) \circ \delta$.
+
+*Proof idea.* The Tate complex functor sends $\tau$ to a morphism of short exact sequences of complexes. The connecting map of the homology sequence is natural for such morphisms, by Chapter 2, Section 3. $\square$
+
+- `TateCohomology.δ_naturality`: the naturality of the connecting maps of Tate cohomology.
 
 ### Examples
 

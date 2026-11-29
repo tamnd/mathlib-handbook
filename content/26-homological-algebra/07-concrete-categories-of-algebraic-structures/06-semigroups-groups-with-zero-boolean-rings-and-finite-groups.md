@@ -10,6 +10,8 @@ modules:
 explains:
   E2: [Semigrp, MagmaCat, MulEquiv.toSemigrpIso, mulEquivIsoSemigrpIso, GrpWithZero, BoolRing, boolRingCatEquivBoolAlg, FiniteGrp, AddCommGrpCat.instIsSerreClassIsFinite]
   E1: auto
+lower:
+  FiniteGrp: "the full subcategory of GrpCat on the finite groups, a bundling of GrpCat with the predicate Finite and no theorem of its own beyond the API of a concrete category"
 families: []
 requires: [V24.C01, V24.C02, V25.C02, V05, V04]
 reads_with: []

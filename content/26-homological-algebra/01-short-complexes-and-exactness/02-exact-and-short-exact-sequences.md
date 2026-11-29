@@ -14,6 +14,9 @@ explains:
   E3: [CategoryTheory.ShortComplex.Exact, CategoryTheory.ShortComplex.ShortExact, CategoryTheory.ShortComplex.Splitting, CategoryTheory.ShortComplex.HomologyData.ofAbelian, CategoryTheory.ShortComplex.moduleCat_exact_iff, Function.Exact, LinearMap.exact_iff, Function.Exact.split_tfae]
   E2: [CategoryTheory.ShortComplex.exact_iff_isZero_homology, CategoryTheory.ShortComplex.exact_of_iso, CategoryTheory.ShortComplex.Exact.op, CategoryTheory.ShortComplex.Exact.map, CategoryTheory.ShortComplex.exact_iff_epi_toCycles, CategoryTheory.ShortComplex.exact_iff_mono_fromOpcycles, CategoryTheory.ShortComplex.exact_iff_kernel_ι_comp_cokernel_π_zero, CategoryTheory.ShortComplex.exact_iff_mono, CategoryTheory.ShortComplex.exact_iff_epi, CategoryTheory.ShortComplex.Exact.lift, CategoryTheory.ShortComplex.Exact.fIsKernel, CategoryTheory.ShortComplex.Exact.gIsCokernel, CategoryTheory.ShortComplex.Splitting.exact, CategoryTheory.ShortComplex.Splitting.isoBinaryBiproduct, CategoryTheory.ShortComplex.Splitting.ofExactOfRetraction, CategoryTheory.ShortComplex.Splitting.ofExactOfSection, CategoryTheory.ShortComplex.ShortExact.mk', CategoryTheory.ShortComplex.Splitting.shortExact, CategoryTheory.ShortComplex.isIso₂_of_shortExact_of_isIso₁₃, CategoryTheory.ShortComplex.ShortExact.splittingOfInjective, CategoryTheory.ShortComplex.ShortExact.splittingOfProjective, CategoryTheory.ShortComplex.LeftHomologyData.ofAbelian, CategoryTheory.ShortComplex.RightHomologyData.ofAbelian, CategoryTheory.categoryWithHomology_of_abelian, CategoryTheory.ShortComplex.homologyIsoImageICyclesCompPOpcycles, CategoryTheory.ShortComplex.moduleCat_exact_iff_range_eq_ker, CategoryTheory.ShortComplex.ShortExact.moduleCat_injective_f, CategoryTheory.ShortComplex.ShortExact.moduleCat_surjective_g, CategoryTheory.ShortComplex.moduleCatHomologyIso, CategoryTheory.ShortComplex.ab_exact_iff, CategoryTheory.ShortComplex.ab_exact_iff_function_exact, CategoryTheory.ShortComplex.abHomologyIso, LinearMap.exact_subtype_mkQ, LinearMap.exact_zero_iff_injective, AddMonoidHom.exact_iff]
   E1: auto
+lower:
+  CategoryTheory.ShortComplex.ab_exact_iff: "the case R = Z of CategoryTheory.ShortComplex.moduleCat_exact_iff, with the same proof"
+  CategoryTheory.ShortComplex.abHomologyIso: "the case of abelian groups of CategoryTheory.ShortComplex.moduleCatHomologyIso, an identification of the homology with no separate textbook content"
 families: []
 requires: [V07, V24.C08, V25.C02]
 reads_with: []
@@ -73,6 +76,8 @@ The dual argument in $C^{\mathrm{op}}$, which is again abelian, shows that $m$ i
 
 *Proof.* The kernel of $g$ is the submodule $\ker g$ with its inclusion, and $f'$ is $f$ with its codomain restricted to $\ker g$. By condition 3 of the previous corollary, $S$ is exact if and only if $f'$ is surjective, which is the stated condition. Since $g \circ f = 0$ gives $\operatorname{im} f \subseteq \ker g$, the condition is $\ker g = \operatorname{im} f$. For each $y$, the equivalence $g(y) = 0 \iff y \in \operatorname{im} f$ is the same statement. $\square$
 
+For $R = \mathbb{Z}$ this is the case of abelian groups. The same argument with the left homology data of the kernel gives $H(S) \cong \ker g / \operatorname{im} f$ for modules and for abelian groups.
+
 **Proposition (Special cases).** Let $C$ be abelian and $S$ a short complex.
 
 1. If $f = 0$, then $S$ is exact if and only if $g$ is a monomorphism.
@@ -131,6 +136,9 @@ For `S : ShortComplex (ModuleCat R)`, exactness is `∀ x₂, S.g x₂ = 0 → �
 
 <?decl CategoryTheory.ShortComplex.moduleCat_exact_iff?>
 :::
+
+- `CategoryTheory.ShortComplex.ab_exact_iff`: a short complex of abelian groups is exact if and only if each $x_2$ with $g(x_2) = 0$ is some $f(x_1)$.
+- `CategoryTheory.ShortComplex.abHomologyIso`: the homology of a short complex of abelian groups is isomorphic to the quotient of $\ker g$ by the image of $X_1$.
 
 ::: mathlib
 `Function.Exact` · `Mathlib.Algebra.Exact.Basic`

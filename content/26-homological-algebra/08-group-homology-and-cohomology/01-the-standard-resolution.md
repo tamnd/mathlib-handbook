@@ -9,6 +9,9 @@ explains:
   E3: [Rep.standardResolution, Rep.barResolution, Rep.barComplex.isoStandardComplex, Rep.standardComplex.forget₂ToModuleCatHomotopyEquiv, inhomogeneousCochains.d, groupCohomology, groupCohomologyIsoExt, groupCohomologyIso, groupHomology, groupHomologyIsoTor]
   E2: [Rep.standardComplex, Rep.standardComplex.d, Rep.standardComplex.d_eq, Rep.standardComplex.ε, Rep.standardComplex.d_comp_ε, Rep.standardComplex.x_projective, Rep.standardComplex.quasiIso_forget₂_εToSingle₀, classifyingSpaceUniversalCover, classifyingSpaceUniversalCover.extraDegeneracyAugmentedCechNerve, classifyingSpaceUniversalCover.cechNerveTerminalFromIso, Rep.standardResolution.extIso, Rep.barComplex, Rep.barComplex.d, Rep.barComplex.d_single, Rep.barResolution.extIso, Rep.instHasExt, inhomogeneousCochains.d_eq, groupCohomology.inhomogeneousCochains, groupCohomology.inhomogeneousCochains.d_def, groupCohomology.inhomogeneousCochains.d_comp_d, groupCohomology.inhomogeneousCochainsIso, groupCohomology.cocycles, groupCohomology.cocyclesMk, groupCohomology.π, isZero_groupCohomology_succ_of_subsingleton, groupHomology.inhomogeneousChains, groupHomology.inhomogeneousChains.d, groupHomology.inhomogeneousChainsIso, groupHomology.cycles, groupHomology.π, Rep.Tor, groupHomologyIso, Rep.isZero_Tor_succ_of_projective, isZero_groupHomology_succ_of_subsingleton]
   E1: auto
+lower:
+  Rep.standardComplex: "the complex of the Definition (Standard complex), whose main result is the resolution Rep.standardResolution at E3"
+  classifyingSpaceUniversalCover: "a simplicial G-set used only to build Rep.standardComplex, whose resolution property is Rep.standardResolution at E3"
 families: []
 requires: [V05.C06, V25.C02, V26.C03, V26.C04, V26.C07]
 reads_with: []
@@ -116,6 +119,9 @@ the homology of $C_\bullet(G, A)$ is $\mathrm{Tor}_n^{k[G]}(A, k)$, where $A$ is
 
 <?decl Rep.standardResolution?>
 :::
+
+- `Rep.standardComplex`: the standard complex $P_\bullet$ of the definition, as a chain complex of representations.
+- `classifyingSpaceUniversalCover`: the simplicial $G$-set $EG$ with $n$-simplices $G^{n+1}$, $G$ acting on the left of each coordinate, and the faces that drop one coordinate.
 
 ::: mathlib
 `Rep.barResolution` · `Mathlib.RepresentationTheory.Homological.Resolution`

@@ -6,6 +6,7 @@ Each release has a section. The newest release is first.
 
 ### Changed
 
+- Volume 26 gives each of its 59 open docstring candidates E2 text with a reason in `lower` (#119).
 - Volume 1 gives each open docstring candidate an E3 treatment or E2 text with a reason in `lower`: 3 names at E3 and 49 lowered, with 5 new theory sections (#118).
 - Volume 33 gives each open docstring candidate an E3 treatment or E2 text with a reason in `lower`: 2 names at E3 and 51 lowered, with 3 new theory sections (#117).
 - Volume 31 gives each open docstring candidate an E3 treatment or E2 text with a reason in `lower`: 3 names at E3 and 20 lowered (#116).

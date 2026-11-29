@@ -11,6 +11,10 @@ modules:
 explains:
   E2: [groupHomology.chainsMap, groupHomology.map, groupHomology.coresNatTrans, groupHomology.coinfNatTrans, groupHomology.H1CoresCoinf_exact, groupHomology.indIso, TopRep.homogeneousCochains, continuousCohomology, ContinuousCohomology.map, ContinuousCohomology.tateShafarevich]
   E1: auto
+lower:
+  TopRep.homogeneousCochains: "the complex that defines continuousCohomology, with no textbook theorem in the library beyond d_comp_d and the degree 0 case ContinuousCohomology.zeroIso"
+  continuousCohomology: "a definition with only the degree 0 identification ContinuousCohomology.zeroIso and functoriality in the library, so a definition with its meaning suffices"
+  ContinuousCohomology.tateShafarevich: "a definition as an infimum of kernels, with only the reformulations ContinuousCohomology.tateShafarevich_eq_iInf and ContinuousCohomology.tateShafarevich_eq_ker_pi in the library"
 families: []
 requires: [V05.C06, V11.C05, V13.C01, V26.C02, V26.C04]
 reads_with: []
@@ -69,6 +73,11 @@ where $C(G, -)$ is the representation of continuous maps of `TopRep.coind₁Func
 
 The complex `TopRep.homogeneousCochains` $X$ is the image of this complex, from degree $1$, under the functor of invariants `TopRep.invariantsFunctor`. Its terms are invariant continuous maps $G \to C(G, \dots, C(G, X))$, the homogeneous cochains. They are iterated continuous maps and not maps on $G^{n+1}$, so the definition works for topological groups that are not locally compact. The object `continuousCohomology` $n$ $X$ is the homology of this complex in degree $n$, an object of `TopModuleCat` $k$. The cocycles are `ContinuousCohomology.cocycles` and the projection is `ContinuousCohomology.π`.
 
+**Definition (Continuous cohomology).** Let $X$ be a topological representation of a topological group $G$. Put $C_0 = X$ and $C_{m+1} = C(G, C_m)$. The homogeneous cochains of degree $n$ are the invariants $C_{n+1}^G$, with the differentials of the resolution restricted to the invariants. The continuous cohomology $H^n(G, X)$ is the cohomology of this complex in degree $n$, computed in the category of topological modules.
+
+- `TopRep.homogeneousCochains`: the cochain complex of invariants $C_{n+1}^G$, in the category `TopModuleCat` $k$.
+- `continuousCohomology`: its cohomology in degree $n$, an object of `TopModuleCat` $k$.
+
 In degree $0$, `ContinuousCohomology.zeroIso` is an isomorphism from `continuousCohomology` $0$ $X$ to the invariants of $X$, and `ContinuousCohomology.d₀kerIso` is the continuous linear equivalence between the kernel of the first differential and the invariants.
 
 #### Functoriality and the Tate-Shafarevich group
@@ -76,6 +85,10 @@ In degree $0$, `ContinuousCohomology.zeroIso` is an isomorphism from `continuous
 For topological groups $G$ and $H$, a continuous group morphism $\varphi : H \to G$, $X$ in `TopRep` $k$ $G$, $Y$ in `TopRep` $k$ $H$ and a morphism $f$ from `TopRep.res` $\varphi$ $X$ to $Y$, the cochain map `ContinuousCohomology.cochainsMap` $\varphi$ $f$ sends an invariant cochain $\sigma$ to $f \circ \sigma \circ \varphi$. The map on cohomology is `ContinuousCohomology.map` $\varphi$ $f$ $n$, from $H^n(G, X)$ to $H^n(H, Y)$. The lemmas `ContinuousCohomology.map_id` and `ContinuousCohomology.map_comp` give the functoriality, and `ContinuousCohomology.π_map` the compatibility with the cocycles.
 
 Let $K$ be a field, $A$ a topological representation of the absolute Galois group `Field.absoluteGaloisGroup` $K$ over $\mathbb{Z}$, and $f$ a family of field extensions $K_v$ of $K$ indexed by a type $V$. The subgroup `ContinuousCohomology.tateShafarevich` $f$ $A$ $n$ of $H^n(G_K, A)$ is the intersection of the kernels of the maps $H^n(G_K, A) \to H^n(G_{K_v}, A)$ that `Field.absoluteGaloisGroup.map` induces. The lemma `ContinuousCohomology.mem_tateShafarevich` says that a class is in it iff each of these maps sends it to zero, and `ContinuousCohomology.tateShafarevich_eq_iInf` and `ContinuousCohomology.tateShafarevich_eq_ker_pi` give the two other forms. For a number field and its completions this is the classical Tate-Shafarevich group.
+
+**Definition (Tate-Shafarevich group).** Let $A$ be a topological representation of $G_K$ and $(K_v)_{v \in V}$ a family of extensions of $K$. The Tate-Shafarevich group of degree $n$ is the intersection over $v \in V$ of the kernels of the restriction maps $H^n(G_K, A) \to H^n(G_{K_v}, A)$.
+
+- `ContinuousCohomology.tateShafarevich`: this subgroup of $H^n(G_K, A)$, defined as an infimum of kernels.
 
 #### Common errors
 
