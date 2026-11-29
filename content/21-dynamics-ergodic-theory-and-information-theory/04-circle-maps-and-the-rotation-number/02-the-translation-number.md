@@ -4,8 +4,8 @@ kind: theory
 modules:
   - Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
 explains:
-  E3: [CircleDeg1Lift.translationNumber, CircleDeg1Lift.tendsto_translationNumber, CircleDeg1Lift.dist_pow_map_zero_mul_translationNumber_le, CircleDeg1Lift.translationNumber_eq_of_semiconj, CircleDeg1Lift.exists_eq_add_translationNumber, CircleDeg1Lift.translationNumber_eq_rat_iff, CircleDeg1Lift.semiconj_of_group_action_of_forall_translationNumber_eq]
-  E2: [CircleDeg1Lift.transnumAuxSeq, CircleDeg1Lift.transnumAuxSeq_dist_lt, CircleDeg1Lift.translationNumber_eq_of_tendsto₀, CircleDeg1Lift.translationNumber_pow, CircleDeg1Lift.translationNumber_zpow, CircleDeg1Lift.translationNumber_mul_of_commute, CircleDeg1Lift.translationNumber_units_inv, CircleDeg1Lift.translationNumber_translate, CircleDeg1Lift.translationNumber_one, CircleDeg1Lift.dist_map_zero_lt_of_semiconj, CircleDeg1Lift.translationNumber_conj_eq, CircleDeg1Lift.translationNumber_mono, CircleDeg1Lift.translationNumber_eq_of_dist_bounded, CircleDeg1Lift.translationNumber_le_of_le_add, CircleDeg1Lift.le_translationNumber_of_add_le, CircleDeg1Lift.floor_sub_le_translationNumber, CircleDeg1Lift.map_lt_add_translationNumber_add_one, CircleDeg1Lift.translationNumber_of_map_pow_eq_add_int, CircleDeg1Lift.translationNumber_eq_int_iff, CircleDeg1Lift.units_semiconj_of_translationNumber_eq, CircleDeg1Lift.semiconj_of_bijective_of_translationNumber_eq]
+  E3: [CircleDeg1Lift.translationNumber, CircleDeg1Lift.tendsto_translationNumber, CircleDeg1Lift.dist_pow_map_zero_mul_translationNumber_le, CircleDeg1Lift.translationNumber_eq_of_semiconj, CircleDeg1Lift.exists_eq_add_translationNumber, CircleDeg1Lift.translationNumber_eq_rat_iff, CircleDeg1Lift.semiconj_of_group_action_of_forall_translationNumber_eq, CircleDeg1Lift.semiconj_of_bijective_of_translationNumber_eq]
+  E2: [CircleDeg1Lift.transnumAuxSeq, CircleDeg1Lift.transnumAuxSeq_dist_lt, CircleDeg1Lift.translationNumber_eq_of_tendsto₀, CircleDeg1Lift.translationNumber_pow, CircleDeg1Lift.translationNumber_zpow, CircleDeg1Lift.translationNumber_mul_of_commute, CircleDeg1Lift.translationNumber_units_inv, CircleDeg1Lift.translationNumber_translate, CircleDeg1Lift.translationNumber_one, CircleDeg1Lift.dist_map_zero_lt_of_semiconj, CircleDeg1Lift.translationNumber_conj_eq, CircleDeg1Lift.translationNumber_mono, CircleDeg1Lift.translationNumber_eq_of_dist_bounded, CircleDeg1Lift.translationNumber_le_of_le_add, CircleDeg1Lift.le_translationNumber_of_add_le, CircleDeg1Lift.floor_sub_le_translationNumber, CircleDeg1Lift.map_lt_add_translationNumber_add_one, CircleDeg1Lift.translationNumber_of_map_pow_eq_add_int, CircleDeg1Lift.translationNumber_eq_int_iff, CircleDeg1Lift.units_semiconj_of_translationNumber_eq]
   E1: []
 families: []
 requires: [V13, V15, V21.C01]
@@ -97,6 +97,26 @@ So $x \le H(x) \le x + 2$, where the lower bound is the term $g = 1$. Each term 
 $$H(\rho_1(h)(x)) = \sup_{g'} \rho_2(h)\,\rho_2(g'^{-1})\,\rho_1(g')(x) = \rho_2(h)(H(x)),$$
 because the order isomorphism $\rho_2(h)$ preserves suprema. $\square$
 
+For one map the group is $\mathbb{Z}$, and the theorem gives the classical form for circle homeomorphisms.
+
+**Theorem (Semiconjugacy of two homeomorphisms).** Let $F_1$ and $F_2$ be bijective lifts of degree one with $\tau(F_1) = \tau(F_2)$. Then there is a lift $H$ of degree one with $H \circ F_1 = F_2 \circ H$.
+
+::: mathlib
+`CircleDeg1Lift.semiconj_of_bijective_of_translationNumber_eq` · `Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber`
+
+The hypotheses are `Function.Bijective ⇑f₁`, `Function.Bijective ⇑f₂` and `f₁.translationNumber = f₂.translationNumber`, and the conclusion is `∃ F, Function.Semiconj ⇑F ⇑f₁ ⇑f₂`, that is $F(f_1(x)) = f_2(F(x))$ for all $x$. The proof turns the bijections into units by `isUnit_iff_bijective` and applies `units_semiconj_of_translationNumber_eq`, the same statement for units. The lift `F` is only monotone: Mathlib gives no continuity and no injectivity.
+
+<?decl CircleDeg1Lift.semiconj_of_bijective_of_translationNumber_eq?>
+:::
+
+*Proof.* By the proposition on units of Section 1, a bijective lift is a unit of the monoid of lifts. So $F_1$ and $F_2$ have inverses $F_1^{-1}$ and $F_2^{-1}$, and the integer powers $F_i^k$ for $k \in \mathbb{Z}$ are defined in the group of units. For $i = 1, 2$ the map $\rho_i : \mathbb{Z} \to$ (lifts), $\rho_i(k) = F_i^k$, is a homomorphism from the additive group $\mathbb{Z}$ to the monoid of lifts, because $F_i^{j+k} = F_i^j \circ F_i^k$ and $F_i^0 = \mathrm{id}$.
+
+Next, $\tau(\rho_1(k)) = \tau(\rho_2(k))$ for all $k \in \mathbb{Z}$. For $k \ge 0$, part (1) of the proposition on powers gives $\tau(F_i^k) = k\,\tau(F_i)$. For $k < 0$, $F_i^k = (F_i^{-1})^{-k}$, so parts (1) and (3) give $\tau(F_i^k) = -k\,\tau(F_i^{-1}) = k\,\tau(F_i)$. Since $\tau(F_1) = \tau(F_2)$, the two values are equal for each $k$.
+
+The theorem of Poincaré and Ghys, applied to $\Gamma = \mathbb{Z}$, gives a lift $H$ with $H \circ \rho_1(k) = \rho_2(k) \circ H$ for all $k$. Take $k = 1$: $H \circ F_1 = F_2 \circ H$. $\square$
+
+The converse is the theorem on semiconjugacy invariance: if a lift $H$ satisfies $H \circ F_1 = F_2 \circ H$, then $\tau(F_1) = \tau(F_2)$. So two bijective lifts have the same translation number if and only if a lift semiconjugates one to the other. The hypothesis of bijectivity is used to form $F_i^{-1}$: the construction of $H$ takes a supremum over negative powers as well as positive ones. The theorem does not give a conjugacy. The example below shows that $H$ can be constant on intervals, and then it is not injective.
+
 ### Examples
 
 **Example (A rational number by computation).** Let $F(x) = x + \tfrac12 + \tfrac{b}{2\pi}\sin(4\pi x)$ with $|b| \le \tfrac12$. Then $F'(x) = 1 + 2b\cos(4\pi x) \ge 0$, so $F$ is a continuous lift. Now $F(0) = \tfrac12$ and $F(\tfrac12) = 1 + \tfrac{b}{2\pi}\sin(2\pi) = 1$. So $F^2(0) = 0 + 1$, and $\tau(F) = \tfrac12$ by part (1) of the theorem on rational numbers.
@@ -104,6 +124,12 @@ because the order isomorphism $\rho_2(h)$ preserves suprema. $\square$
 **Example (Rotations).** $\tau(H \circ T_a \circ H^{-1}) = a$ for a unit $H$. So for $a \notin \mathbb{Q}$ no conjugate of $T_a$ has a periodic orbit.
 
 **Counterexample (Continuity is needed).** Let $F(x) = \lfloor x \rfloor + \tfrac12(\operatorname{fract}(x) + 1)$. It is a strictly increasing lift, not continuous. On $[0, 1)$, $F(x) = (x+1)/2$, so $F(x) - x = (1 - x)/2 \in (0, \tfrac12]$. The orbit of $0$ is $\tfrac12, \tfrac34, \tfrac78, \dots$, always in $[0, 1)$, so $\tau(F) = 0$. But $F^n(x) - x \in (0, 1)$ for all $x$ and $n \ge 1$, so $F^n(x) = x + m$ has no solution. Part (2) of the theorem fails without continuity.
+
+**Example (A semiconjugacy that is not a conjugacy).** Let $F_1 = \mathrm{id}$ and $F_2(x) = x + \tfrac{1}{4\pi}\sin(2\pi x)$. Then $F_2'(x) = 1 + \tfrac12\cos(2\pi x) \ge \tfrac12$, so $F_2$ is a continuous strictly increasing lift, and it is bijective by the theorem on continuity and surjectivity of Section 1. The fixed points of $F_2$ are the points with $\sin(2\pi x) = 0$, that is the set $\tfrac12\mathbb{Z}$. So $\tau(F_2) = 0 = \tau(F_1)$ by part (1) of the theorem on rational numbers. The construction of the theorem of Poincaré and Ghys gives
+$$H(x) = \sup_{k \in \mathbb{Z}} F_2^{-k}(F_1^k(x)) = \sup_{k \in \mathbb{Z}} F_2^{k}(x).$$
+Take $x \in (0, \tfrac12)$. There $\sin(2\pi x) > 0$, so $F_2(x) > x$, and $F_2(x) < F_2(\tfrac12) = \tfrac12$. So the forward orbit $F_2^k(x)$, $k \ge 0$, increases and stays below $\tfrac12$. Its limit is a fixed point in $(x, \tfrac12]$ by continuity, so it is $\tfrac12$. The backward orbit decreases. Hence $H(x) = \tfrac12$. For $x \in (\tfrac12, 1)$ the same argument shows that the backward orbit increases to $1$, so $H(x) = 1$. At the fixed points, $H(0) = 0$ and $H(\tfrac12) = \tfrac12$. With $H(x + 1) = H(x) + 1$ this gives
+$$H(x) = \tfrac12 \lceil 2x \rceil \quad \text{for all } x \in \mathbb{R}.$$
+Check the relation directly: $H$ takes values in $\tfrac12\mathbb{Z}$, the fixed points of $F_2$, so $F_2(H(x)) = H(x) = H(F_1(x))$. The lift $H$ is constant on each interval $(\tfrac{j}{2}, \tfrac{j+1}{2}]$. No conjugacy is possible: if $H'$ were a bijection with $H' \circ F_1 = F_2 \circ H'$, then each point $H'(x)$ would be fixed by $F_2$, and $F_2$ would fix every point. But $F_2(\tfrac14) = \tfrac14 + \tfrac{1}{4\pi} \ne \tfrac14$.
 
 ### The library around it
 
@@ -154,6 +180,8 @@ Common errors of a learner:
 3. (B) Let $F$ be continuous with $\tau(F) \notin \mathbb{Q}$. Show that $F^n(x) - x \notin \mathbb{Z}$ for all $x$ and $n \ge 1$, and that for each $n$ some $x$ has $F^n(x) = x + n\tau(F)$.
 4. (B) Let $F_a(x) = x + a + \tfrac{1}{4\pi}\sin(2\pi x)$. Show that $a \mapsto \tau(F_a)$ is continuous, monotone, and takes every real value.
 5. (C) For $F_a$ as in Exercise 4, show that $\{a : \tau(F_a) = 0\}$ is an interval of positive length. Hint: $F_a$ has a fixed point if and only if $|a| \le \tfrac{1}{4\pi}$.
+6. (B) Let $a \in \mathbb{R} \setminus \mathbb{Q}$ and let $H$ be a lift with $H \circ T_a = T_a \circ H$. Show that $H = T_c$ with $c = H(0)$. So every semiconjugacy from the rotation $T_a$ to itself is a translation. Hint: $H(x) - x$ is constant on the dense set $\{m + na : m, n \in \mathbb{Z}\}$, and $H$ is monotone.
+7. (B) In the example of a semiconjugacy that is not a conjugacy, find a lift $H'$ with $H' \circ F_2 = F_1 \circ H'$, that is $H' \circ F_2 = H'$. Hint: $F_2$ maps $[0, 1)$ onto $[0, 1)$, so try $H'(x) = \lfloor x \rfloor$.
 
 ### Notes and history
 
