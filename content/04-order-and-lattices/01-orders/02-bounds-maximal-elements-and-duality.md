@@ -12,7 +12,7 @@ modules:
   - Mathlib.Order.OrderDual
 explains:
   E3: [IsLUB, upperBounds, IsGreatest, IsMax, OrderDual]
-  E2: [IsGLB, IsLeast, lowerBounds, BddAbove, BddBelow, Maximal, IsTop, IsLUB.unique, isLUB_le_iff, IsGreatest.isLUB, IsGreatest.maximal, maximal_iff, IsMax.not_lt, NoMaxOrder]
+  E2: [IsGLB, IsLeast, lowerBounds, BddAbove, BddBelow, IsTop, IsLUB.unique, isLUB_le_iff, IsGreatest.isLUB, IsGreatest.maximal, maximal_iff, IsMax.not_lt, NoMaxOrder]
   E1: auto
 families: []
 requires: [V01]
@@ -82,7 +82,7 @@ It is an element with no element of $S$ strictly above it. In a preorder this is
 ::: mathlib
 `IsMax` · `Mathlib.Order.Max`
 
-`IsMax a` says `∀ b, a ≤ b → b ≤ a`: maximal in the whole type. For a subset or a predicate, Mathlib uses `Maximal P a`, defined in `Mathlib.Order.Defs.Unbundled` as `P a ∧ ∀ ⦃b⦄, P b → a ≤ b → b ≤ a`. So a maximal element of a set `s` is `Maximal (· ∈ s) a`. The lemma `maximal_iff` gives the form with an equality in a partial order. The class `NoMaxOrder α` says that no element is maximal, and `IsMax.not_lt` says that nothing is strictly above a maximal element. The form with `b ≤ a` and not `b = a` makes the definition correct in a preorder.
+`IsMax a` says `∀ b, a ≤ b → b ≤ a`: maximal in the whole type. For a subset or a predicate, Mathlib uses `Maximal P a`, defined in `Mathlib.Order.Defs.Unbundled` as `P a ∧ ∀ ⦃b⦄, P b → a ≤ b → b ≤ a`. So a maximal element of a set `s` is `Maximal (· ∈ s) a`. Section 14 of this chapter treats `Maximal` in full. The lemma `maximal_iff` gives the form with an equality in a partial order. The class `NoMaxOrder α` says that no element is maximal, and `IsMax.not_lt` says that nothing is strictly above a maximal element. The form with `b ≤ a` and not `b = a` makes the definition correct in a preorder.
 
 <?decl IsMax?>
 :::

@@ -8,7 +8,7 @@ modules:
   - Mathlib.Order.PrimeSeparator
 explains:
   E3: [Order.Ideal, Order.PFilter, Order.Ideal.IsPrime]
-  E2: [Order.IsIdeal, Order.IsPFilter, Order.Ideal.principal, Order.PFilter.principal, Order.Ideal.mem_principal, Order.PFilter.mem_principal, Order.Ideal.IsProper, Order.Ideal.IsMaximal, Order.Ideal.IsProper.exists_le_maximal, Order.PFilter.IsPrime, Order.Ideal.isPrime_iff_mem_or_mem, Order.Ideal.IsMaximal.isPrime, Order.Ideal.sup_mem, Order.PFilter.inf_mem, DistribLattice.prime_ideal_of_disjoint_filter_ideal]
+  E2: [Order.IsIdeal, Order.IsPFilter, Order.Ideal.principal, Order.PFilter.principal, Order.Ideal.mem_principal, Order.PFilter.mem_principal, Order.Ideal.IsProper, Order.Ideal.IsMaximal, Order.Ideal.IsProper.exists_le_maximal, Order.PFilter.IsPrime, Order.Ideal.isPrime_iff_mem_or_mem, Order.Ideal.IsMaximal.isPrime, Order.Ideal.sup_mem, Order.PFilter.inf_mem]
   E1: auto
 families: []
 requires: [V04.C01]
@@ -120,7 +120,7 @@ The bound $\bot$ is used in the step "$U$ is proper". In $(\mathbb{Z}, \le)$, wh
 ::: mathlib
 `Order.Ideal.IsProper.exists_le_maximal` · `Mathlib.Order.Ideal`
 
-This is the dual form, for ideals: in an order with `⊤`, each proper ideal is below a maximal ideal. For filters of sets the lemma is `Ultrafilter.exists_le`. In a distributive lattice, `DistribLattice.prime_ideal_of_disjoint_filter_ideal` separates a filter from a disjoint ideal by a prime ideal.
+This is the dual form, for ideals: in an order with `⊤`, each proper ideal is below a maximal ideal. For filters of sets the lemma is `Ultrafilter.exists_le`. In a distributive lattice, `DistribLattice.prime_ideal_of_disjoint_filter_ideal` separates a filter from a disjoint ideal by a prime ideal. Section 11 of this chapter proves it in full.
 
 <?decl Order.Ideal.IsProper.exists_le_maximal?>
 :::

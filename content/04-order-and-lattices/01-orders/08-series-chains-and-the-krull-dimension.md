@@ -8,7 +8,7 @@ modules:
   - Mathlib.Order.NonemptyFiniteChains
   - Mathlib.Order.Preorder.PairwiseChain
 explains:
-  E2: [LTSeries.length_lt_card, Order.krullDim_le_of_strictMono, Order.krullDim_orderDual, Order.height_add_one_le, Order.height_nat, Order.krullDim_le_one_iff, CompositionSeries.jordan_holder, IsChain.pairwise_sUnion]
+  E2: [LTSeries.length_lt_card, Order.krullDim_le_of_strictMono, Order.krullDim_orderDual, Order.height_add_one_le, Order.height_nat, Order.krullDim_le_one_iff, IsChain.pairwise_sUnion]
   E1: auto
 families: []
 requires: [V01]
@@ -114,6 +114,8 @@ A composition series `CompositionSeries X` is a `RelSeries` for the relation `Jo
 **Theorem (Jordan and Hölder).** Two composition series with the same head and the same last entry are equivalent (`CompositionSeries.jordan_holder`). In particular they have the same length (`CompositionSeries.Equivalent.length_eq`).
 
 *Proof sketch.* The key step is `CompositionSeries.exists_last_eq_snoc_equivalent`. Let $s$ be a composition series and let $x$ be maximal below the last entry of $s$, with $x$ above the head. Then there is a composition series $t$ from the head of $s$ to $x$, one step shorter than $s$, such that $s$ is equivalent to $t$ followed by the step from $x$ to the last entry. This lemma is proved by induction on the length of $s$. Let $y$ be the entry of $s$ before the last entry $z$. If $y = x$, take $t$ to be $s$ without its last step. If $y \ne x$, then $x \sqcup y = z$ by the second axiom, and $x \sqcap y$ is maximal in $y$ by the third. The induction hypothesis gives a series to $x \sqcap y$, and `CompositionSeries.Equivalent.snoc_snoc_swap` exchanges the two top steps $x \sqcap y < y < z$ and $x \sqcap y < x < z$, because they are related by the second isomorphism theorem. The theorem follows by induction on the length of $s_1$: apply the key step to $s_1$ and to the entry of $s_2$ before its last entry, use the induction hypothesis on the shorter series, and add the common last step with `CompositionSeries.Equivalent.snoc`. $\square$
+
+Section 15 of this chapter proves the theorem in full.
 
 For modules, `JordanHolderLattice.Iso.linearEquiv` turns the relation `JordanHolderLattice.Iso` into a linear isomorphism of the quotient modules. So two composition series of a module have the same simple factors up to isomorphism and order.
 
