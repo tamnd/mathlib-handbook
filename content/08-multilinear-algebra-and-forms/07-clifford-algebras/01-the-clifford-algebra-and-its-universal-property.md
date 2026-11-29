@@ -7,8 +7,13 @@ modules:
   - Mathlib.LinearAlgebra.CliffordAlgebra.Fold
 explains:
   E3: [CliffordAlgebra, CliffordAlgebra.lift, CliffordAlgebraComplex.equiv, CliffordAlgebraQuaternion.equiv]
-  E2: [CliffordAlgebra.ι, CliffordAlgebra.ι_sq_scalar, CliffordAlgebra.ι_mul_ι_add_swap, CliffordAlgebra.ι_mul_ι_add_swap_of_isOrtho, CliffordAlgebra.hom_ext, CliffordAlgebra.map, CliffordAlgebraComplex.Q, CliffordAlgebraQuaternion.Q, CliffordAlgebraQuaternion.quaternionBasis, CliffordAlgebraDualNumber.equiv, CliffordAlgebraRing.equiv]
+  E2: [CliffordAlgebra.ι, CliffordAlgebra.ι_sq_scalar, CliffordAlgebra.ι_mul_ι_add_swap, CliffordAlgebra.ι_mul_ι_add_swap_of_isOrtho, CliffordAlgebra.hom_ext, CliffordAlgebra.map, CliffordAlgebraComplex.Q, CliffordAlgebraQuaternion.Q, CliffordAlgebraQuaternion.quaternionBasis, CliffordAlgebraDualNumber.equiv, CliffordAlgebraRing.equiv, CliffordAlgebra.foldr, CliffordAlgebra.foldl, CliffordAlgebra.right_induction, CliffordAlgebra.left_induction]
   E1: auto
+lower:
+  CliffordAlgebra.foldr: "the universal property `CliffordAlgebra.lift` applied to the algebra `Module.End R N`, a tool for building linear maps"
+  CliffordAlgebra.foldl: "the form of `CliffordAlgebra.foldr` that folds from the left, through the reversion `CliffordAlgebra.reverse`"
+  CliffordAlgebra.right_induction: "a variant of the induction principle `CliffordAlgebra.induction` that adds one generator on the right at each step"
+  CliffordAlgebra.left_induction: "a variant of the induction principle `CliffordAlgebra.induction` that adds one generator on the left at each step"
 families: []
 requires: [V08.C03, V08.C04, V08.C05, V08.C06]
 reads_with: []
@@ -125,7 +130,38 @@ where $S \triangle T$ is the symmetric difference. The sign $\varepsilon$ is mul
 $$f(x)^2 = \sum_i x_i^2 q_i + \sum_{i < j} x_i x_j (b_{\{i\}} b_{\{j\}} + b_{\{j\}} b_{\{i\}}) = \sum_i x_i^2 q_i = Q(x),$$
 since $b_{\{j\}} b_{\{i\}} = -b_{\{i, j\}}$ for $i < j$, and $Q(x) = \sum_i x_i^2 q_i$ for an orthogonal basis. The lift $\bar f$ sends $e_S$ to $b_S$, and the $b_S$ are independent. So the $e_S$ are independent. $\square$
 
-When $2$ is a unit in a field $R$, each quadratic form has an orthogonal basis (Chapter 5), so the theorem gives the rank $2^n$ for all forms over such a field. When $2$ is a unit in $R$, the linear isomorphism `CliffordAlgebra.equivExterior` with $\Lambda(M)$ (Section 2) gives the rank for any free $M$.
+When $2$ is a unit in a field $R$, each quadratic form has an orthogonal basis (Chapter 5), so the theorem gives the rank $2^n$ for all forms over such a field. When $2$ is a unit in $R$, the linear isomorphism `CliffordAlgebra.equivExterior` with $\Lambda(M)$ (Section 3) gives the rank for any free $M$.
+
+The universal property builds algebra maps. Many constructions need linear maps out of $\mathrm{Cl}(Q)$ that are not multiplicative, such as the contraction of Section 3. The next two results give these maps and the induction principle for proofs about them.
+
+**Proposition (Folds).** Let $N$ be an $R$-module and $f : M \times N \to N$ a bilinear map with $f(m, f(m, n)) = Q(m) n$ for all $m$ and $n$. There is a unique map $F : N \times \mathrm{Cl}(Q) \to N$, linear in each argument, with $F(n, 1) = n$, $F(n, \iota(m)) = f(m, n)$ and $F(n, ab) = F(F(n, b), a)$. On a product of generators,
+$$F(n, \iota(m_1) \cdots \iota(m_k)) = f(m_1, f(m_2, \dots f(m_k, n) \dots)).$$
+
+*Proof.* For each $m$, let $f_m = f(m, \cdot) \in \mathrm{End}_R(N)$. Then $f_m^2 = Q(m) \cdot \mathrm{id}$, and $m \mapsto f_m$ is linear. By the universal property, it lifts to an algebra map $\varphi : \mathrm{Cl}(Q) \to \mathrm{End}_R(N)$. Put $F(n, a) = \varphi(a)(n)$. The three rules follow from $\varphi(1) = \mathrm{id}$, $\varphi(\iota(m)) = f_m$ and $\varphi(ab) = \varphi(a) \circ \varphi(b)$, and the formula on products follows by induction on $k$. The rules fix $F$ on products of generators, which span $\mathrm{Cl}(Q)$, so $F$ is unique. $\square$
+
+The map $G(n, a) = F(n, \beta(a))$, with the reversion $\beta$ of Section 2, folds from the left: $G(n, \iota(m_1) \cdots \iota(m_k)) = f(m_k, \dots f(m_1, n) \dots)$.
+
+::: mathlib
+`CliffordAlgebra.foldr` · `Mathlib.LinearAlgebra.CliffordAlgebra.Fold`
+
+The map `foldr Q f hf : N →ₗ[R] CliffordAlgebra Q →ₗ[R] N` for `f : M →ₗ[R] N →ₗ[R] N` and the proof `hf` of $f(m, f(m, x)) = Q(m) x$. The left fold `foldl` satisfies `CliffordAlgebra.foldl_reverse`.
+
+<?decl CliffordAlgebra.foldr?>
+<?decl CliffordAlgebra.foldl?>
+:::
+
+**Proposition (One-sided induction).** Let $P$ be a property of elements of $\mathrm{Cl}(Q)$. Suppose that $P$ holds for each scalar $r \cdot 1$, that $P(x)$ and $P(y)$ give $P(x + y)$, and that $P(x)$ gives $P(x \, \iota(m))$ for each $m \in M$. Then $P$ holds on all of $\mathrm{Cl}(Q)$. The same is true with $\iota(m) \, x$ in place of $x \, \iota(m)$.
+
+*Proof.* Let $V_k$ be the span of the products of $k$ generators, with $V_0 = R \cdot 1$. Each element of $V_{k+1}$ is a sum of elements $x \, \iota(m)$ with $x \in V_k$, since a scalar factor goes into $m$. So $P$ holds on each $V_k$ by induction on $k$. The $V_k$ span $\mathrm{Cl}(Q)$, so $P$ holds on all sums of their elements. For the second form, apply the first form to the property $x \mapsto P(\beta(x))$. The reversion $\beta$ is a bijection with $\beta(x \, \iota(m)) = \iota(m) \beta(x)$, so this property satisfies the hypotheses. $\square$
+
+::: mathlib
+`CliffordAlgebra.right_induction` · `Mathlib.LinearAlgebra.CliffordAlgebra.Fold`
+
+The hypotheses are stated with `algebraMap R (CliffordAlgebra Q) r` for the scalars. The proof in Mathlib goes through the submodules `LinearMap.range (ι Q) ^ i`.
+
+<?decl CliffordAlgebra.right_induction?>
+<?decl CliffordAlgebra.left_induction?>
+:::
 
 ### Examples
 
@@ -197,7 +233,7 @@ The trivial case: the Clifford algebra of the zero form on the zero module `Unit
 
 The file `Basic` also holds the induction principle `CliffordAlgebra.induction`. The file `Equivs` gives each example with maps in both directions, such as `toQuaternion` and `ofQuaternion`.
 
-The file `Mathlib.LinearAlgebra.CliffordAlgebra.Fold` specializes the universal property to the algebra `Module.End R N`. Let $f : M \times N \to N$ be bilinear with $f(m, f(m, x)) = Q(m) x$. Then `CliffordAlgebra.foldr Q f hf n` is a linear map on $\mathrm{Cl}(Q)$ that folds $f$ along a product of generators from the right: by `CliffordAlgebra.foldr_prod_map_ι`, its value at $\iota(m_1) \cdots \iota(m_k)$ is $f(m_1, f(m_2, \dots f(m_k, n) \dots))$. The rules `CliffordAlgebra.foldr_ι`, `CliffordAlgebra.foldr_one` and `CliffordAlgebra.foldr_mul` give its values on a generator, on $1$ and on a product. The map `CliffordAlgebra.foldl` folds from the left through the reversion of Section 2 (`CliffordAlgebra.foldl_reverse`), and `CliffordAlgebra.foldr'` also passes the rest of the product to $f$. The same file proves the one-sided induction principles `CliffordAlgebra.left_induction` and `CliffordAlgebra.right_induction`: a property that holds on scalars, is closed under sums, and is kept by multiplication with a generator on one side holds on all of $\mathrm{Cl}(Q)$.
+The file `Mathlib.LinearAlgebra.CliffordAlgebra.Fold` holds the folds and the one-sided induction principles of the part on theorems. The rules `CliffordAlgebra.foldr_ι`, `CliffordAlgebra.foldr_one` and `CliffordAlgebra.foldr_mul` give the values of a fold on a generator, on $1$ and on a product, and `CliffordAlgebra.foldr_prod_map_ι` gives its value on a list of generators. The variant `CliffordAlgebra.foldr'` also passes the rest of the product to $f$. Section 3 uses it to build the contraction.
 
 ### Exercises
 

@@ -10,8 +10,11 @@ modules:
   - Mathlib.LinearAlgebra.Projectivization.PSL.Stabilizer
 explains:
   E3: [Projectivization.Subspace, Projectivization.Subspace.span, Projectivization.smul_mk]
-  E2: [Projectivization.Subspace.submodule, Submodule.projectivization, Projectivization.Subspace.mem_add, Projectivization.Subspace.mem_span, Projectivization.Subspace.span_le_subspace_iff, Projectivization.IsCollinear, Projectivization.line_unique, Projectivization.cross, Projectivization.cross_mk, Projectivization.mk_eq_mk_iff_crossProduct_eq_zero, Projectivization.orthogonal_mk, Projectivization.SL_mulAction_ker, Projectivization.PGL.mk_smul_mk, Matrix.ProjectiveSpecialLinearGroup.rank_two_simple]
+  E2: [Projectivization.Subspace.submodule, Submodule.projectivization, Projectivization.Subspace.mem_add, Projectivization.Subspace.mem_span, Projectivization.Subspace.span_le_subspace_iff, Projectivization.IsCollinear, Projectivization.line_unique, Projectivization.cross, Projectivization.cross_mk, Projectivization.mk_eq_mk_iff_crossProduct_eq_zero, Projectivization.orthogonal_mk, Projectivization.SL_mulAction_ker, Projectivization.PGL.mk_smul_mk, Matrix.ProjectiveSpecialLinearGroup.rank_two_simple, Matrix.SpecialLinearGroup.lineStab, PSL.iwasawaT]
   E1: auto
+lower:
+  Matrix.SpecialLinearGroup.lineStab: "a step toward the simplicity of PSL in n variables, which the index does not state; the proved case is Matrix.ProjectiveSpecialLinearGroup.rank_two_simple"
+  PSL.iwasawaT: "the family of subgroups built from Matrix.SpecialLinearGroup.lineStab for the criterion of Iwasawa, a step toward the simplicity of PSL"
 families: []
 requires: [V07.C02, V07.C03, V05.C06]
 reads_with: []
@@ -81,6 +84,14 @@ The action exists for any group acting distributively on $V$ and commuting with 
 :::
 
 <?decl Projectivization.PGL.mk_smul_mk?>
+
+**Definition (Unipotent subgroup of a subspace).** Let $F$ be a field and $L \subseteq F^n$ a subspace. The unipotent subgroup of $L$ is the set of the $A \in \mathrm{SL}_n(F)$ with $A w - w \in L$ for all $w \in F^n$. It is a subgroup, since $A B w - w = A (B w - w) + (A w - w)$ and $A L \subseteq L$.
+
+For a line $L = F v$ it is an abelian group of transvections that fix $v$, as the library part shows.
+
+**Definition (Iwasawa subgroups of $\mathrm{PSL}_n$).** For a point $p = [v]$ of $\mathbb{P}^{n-1}(F)$, its Iwasawa subgroup is the image in $\mathrm{PSL}_n(F)$ of the unipotent subgroup of the line $F v$.
+
+These abelian subgroups, one for each point, are the family that the criterion of Iwasawa asks for in a proof that $\mathrm{PSL}_n(F)$ is simple.
 
 ### Theorems and proofs
 
@@ -181,6 +192,9 @@ The index of this edition has no declaration for the fundamental theorem of proj
 <?decl Projectivization.specialLinearGroup_is_two_pretransitive?>
 
 The file `Mathlib.LinearAlgebra.Projectivization.PSL.Stabilizer` prepares a proof that $\mathrm{PSL}_n(F)$ is simple by the criterion of Iwasawa. For a subspace $L \subseteq F^n$, `Matrix.SpecialLinearGroup.lineStab L` is the subgroup of the $A \in \mathrm{SL}_n(F)$ with $A w - w \in L$ for all $w$ (`Matrix.SpecialLinearGroup.mem_lineStab_iff`). When $L$ is a line $F v$, such an $A$ has the form $w \mapsto w + \alpha(w) v$ for a linear form $\alpha$, and $\det A = 1 + \alpha(v)$. So $\alpha(v) = 0$ and $A v = v$ (`Matrix.SpecialLinearGroup.lineStab_fix_of_span`). Two such matrices commute, because $(1 + v \alpha)(1 + v \beta) = 1 + v (\alpha + \beta)$ when $\alpha(v) = 0$ (`Matrix.SpecialLinearGroup.lineStab_isMulCommutative_of_span`). Conjugation by $g$ carries the subgroup of $L$ to the subgroup of $g L$ (`Matrix.SpecialLinearGroup.lineStab_smul`). The images `PSL.iwasawaT p` in $\mathrm{PSL}_n(F)$, one for each point $p$ of the projective space, are the abelian subgroups that the criterion of Iwasawa needs.
+
+- `Matrix.SpecialLinearGroup.lineStab`: for `L : Submodule F (ι → F)`, the subgroup of `Matrix.SpecialLinearGroup ι F` of the `A` with `A • w - w ∈ L` for all `w`.
+- `PSL.iwasawaT`: for a point `p` of `ℙ F (ι → F)`, the image of `lineStab p.submodule` in `Matrix.ProjectiveSpecialLinearGroup ι F`.
 
 ### Exercises
 

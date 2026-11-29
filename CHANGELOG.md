@@ -4,6 +4,10 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+### Changed
+
+- Volume 8 gives each open docstring candidate an E3 treatment or E2 text with a reason in `lower`: 6 names at E3 and 123 lowered, with 4 new theory sections (#130).
+
 ## v0.8.7 - 2026-11-29
 
 ### Changed

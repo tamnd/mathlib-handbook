@@ -11,6 +11,8 @@ modules:
 explains:
   E2: [LinearMap.algHom_comp_convMul_distrib, LinearMap.convMul_comp_coalgHom_distrib, HopfAlgebra.antipode_one, HopfAlgebra.counit_antipode, HopfAlgebra.antipode_mul_antidistrib, HopfAlgebra.ofAntipodeOfAdjoin, AlgHom.convGroup]
   E1: auto
+lower:
+  HopfAlgebra.antipode_one: "a first property of the antipode, which HopfAlgebra.antipodeAlgHom uses to make the antipode of a commutative Hopf algebra an algebra map"
 families: []
 requires: [V08.C02, V06.C08, V05.C01]
 reads_with: []

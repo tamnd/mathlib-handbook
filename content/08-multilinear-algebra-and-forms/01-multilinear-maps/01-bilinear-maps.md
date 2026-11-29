@@ -7,6 +7,13 @@ explains:
   E3: [LinearMap.mk₂, LinearMap.flip]
   E2: [LinearMap.map_add₂, LinearMap.map_smul₂, LinearMap.map_zero₂, LinearMap.ext₂, LinearMap.flip_flip, LinearMap.lflip, LinearMap.compl₁₂, LinearMap.compl₂, LinearMap.compr₂, LinearMap.lcomp, LinearMap.llcomp, LinearMap.lsmul, IsBilinearMap]
   E1: auto
+lower:
+  LinearMap.lflip: "the form of `LinearMap.flip` as a linear equivalence between two modules of bilinear maps"
+  LinearMap.compl₂: "the special case of `LinearMap.compl₁₂` with the identity map on the first argument"
+  LinearMap.compr₂: "the API of bilinear maps: composition with a linear map on the values, the companion of `LinearMap.compl₁₂`"
+  LinearMap.lcomp: "the map `LinearMap.llcomp` with the inner linear map fixed, a linear map in the outer one"
+  LinearMap.llcomp: "the composition of linear maps as a bilinear map, an example of the curried form of `LinearMap.mk₂`"
+  LinearMap.lsmul: "the scalar multiplication of a module as a bilinear map, an example of the curried form of `LinearMap.mk₂`"
 families: []
 requires: [V07.C01, V07.C02]
 reads_with: []
@@ -86,7 +93,11 @@ If `f m n = g m n` for all `m` and `n`, then `f = g`. The version for spanning s
 
 **Definition (Flip).** The flip of a bilinear map $f : M \times N \to P$ is the bilinear map $f^{\mathrm{flip}} : N \times M \to P$, $f^{\mathrm{flip}}(n, m) = f(m, n)$.
 
-The flip of the flip is $f$, and $f \mapsto f^{\mathrm{flip}}$ is linear, so it is an isomorphism of modules. For a form on $R^m \times R^n$ the flip replaces $A$ by $A^{\mathsf{T}}$, since $y^{\mathsf{T}} A^{\mathsf{T}} x = x^{\mathsf{T}} A y$.
+**Proposition (The flip is an isomorphism).** The map $f \mapsto f^{\mathrm{flip}}$ is an isomorphism of $R$-modules from the bilinear maps $M \times N \to P$ to the bilinear maps $N \times M \to P$, and it is its own inverse.
+
+*Proof.* Both $(f + g)^{\mathrm{flip}}$ and $f^{\mathrm{flip}} + g^{\mathrm{flip}}$ send $(n, m)$ to $f(m, n) + g(m, n)$, and the same computation holds for $c f$. So the map is linear. The flip of $f^{\mathrm{flip}}$ sends $(m, n)$ to $f^{\mathrm{flip}}(n, m) = f(m, n)$, so the flip of the flip is $f$. A linear map with an inverse is an isomorphism. $\square$
+
+For a form on $R^m \times R^n$ the flip replaces $A$ by $A^{\mathsf{T}}$, since $y^{\mathsf{T}} A^{\mathsf{T}} x = x^{\mathsf{T}} A y$.
 
 ::: mathlib
 `LinearMap.flip` · `Mathlib.LinearAlgebra.BilinearMap`
@@ -102,6 +113,10 @@ are bilinear maps $Q \times Q' \to P$ and $M \times N \to P'$.
 
 In each argument this is a composition of linear maps.
 
+**Proposition (Composition on one side).** Let $f : M \times N \to P$ be bilinear. For a linear map $h : Q' \to N$, the map $(m, q') \mapsto f(m, h(q'))$ is bilinear. For a linear map $k : P \to P'$, the map $(m, n) \mapsto k(f(m, n))$ is bilinear.
+
+*Proof.* For fixed $m$, the first map is the composition of the linear maps $h$ and $f(m, \cdot)$. For fixed $q'$, it is the linear map $f(\cdot, h(q'))$. For the second map, $k(f(m, \cdot))$ and $k(f(\cdot, n))$ are compositions of linear maps. $\square$
+
 ::: mathlib
 `LinearMap.compl₁₂` · `Mathlib.LinearAlgebra.BilinearMap`
 
@@ -111,7 +126,13 @@ The map with `f.compl₁₂ g g' q q' = f (g q) (g' q')`; `f.compl₂ g'` acts o
 <?decl LinearMap.compr₂?>
 :::
 
-The composition $(v, u) \mapsto v \circ u$ is a bilinear map $\operatorname{Hom}(N, P) \times \operatorname{Hom}(M, N) \to \operatorname{Hom}(M, P)$: $(v + v') \circ u = v \circ u + v' \circ u$, and $v \circ (u + u') = v \circ u + v \circ u'$ because $v$ is linear.
+**Proposition (Composition is bilinear).** The composition $(v, u) \mapsto v \circ u$ is a bilinear map $\operatorname{Hom}(N, P) \times \operatorname{Hom}(M, N) \to \operatorname{Hom}(M, P)$. In particular, for a fixed $u$, the map $v \mapsto v \circ u$ is linear.
+
+*Proof.* The rules $(v + v') \circ u = v \circ u + v' \circ u$ and $(c v) \circ u = c (v \circ u)$ hold pointwise. The rules $v \circ (u + u') = v \circ u + v \circ u'$ and $v \circ (c u) = c (v \circ u)$ hold because $v$ is linear. $\square$
+
+**Proposition (Scalar multiplication is bilinear).** The map $R \times M \to M$, $(c, m) \mapsto c m$, is bilinear.
+
+*Proof.* Additivity in each argument is a module axiom. For the scalars, $(a c) m = a (c m)$, and $c (a m) = (c a) m = (a c) m = a (c m)$, since $R$ is commutative. $\square$
 
 ::: mathlib
 `LinearMap.llcomp` · `Mathlib.LinearAlgebra.BilinearMap`
@@ -133,7 +154,16 @@ For $x = (1, 2)$ and $y = (3, 1, -1)$: $A y = (3 - 2, -1 - 5) = (1, -6)$, and $x
 
 ### The library around it
 
-The file states these operations in a semilinear generality, for the sesquilinear forms of Chapter 5. The scalar multiplication $R \times M \to M$ is the bilinear map `LinearMap.lsmul R M`. The structure `IsBilinearMap` states the four rules for a plain function `E → F → G`.
+The file states these operations in a semilinear generality, for the sesquilinear forms of Chapter 5. The scalar multiplication $R \times M \to M$ is the bilinear map `LinearMap.lsmul R M`. The other operations of this section have these names:
+
+- `LinearMap.lflip`: the flip as a linear equivalence, with `LinearMap.lflip_apply` for its value `f.flip`.
+- `LinearMap.compl₂`: for `f : M →ₗ N →ₗ P` and `g : Q →ₗ N`, the bilinear map with `f.compl₂ g m q = f m (g q)`.
+- `LinearMap.compr₂`: the bilinear map with `f.compr₂ g m n = g (f m n)`, by `LinearMap.compr₂_apply`.
+- `LinearMap.lcomp`: for a fixed `f : M →ₗ M₂`, the linear map `g ↦ g ∘ₗ f`, with `LinearMap.lcomp_apply`.
+- `LinearMap.llcomp`: the bilinear map `(f, g) ↦ f ∘ₗ g`, with `LinearMap.llcomp_apply`.
+- `LinearMap.lsmul`: the bilinear map with `lsmul R M r m = r • m`, by `LinearMap.lsmul_apply`.
+
+The structure `IsBilinearMap` states the four rules for a plain function `E → F → G`.
 
 ### Exercises
 

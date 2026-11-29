@@ -9,8 +9,12 @@ modules:
   - Mathlib.LinearAlgebra.Multilinear.Pi
 explains:
   E3: [MultilinearMap, MultilinearMap.map_sum, Module.Basis.ext_multilinear]
-  E2: [MultilinearMap.map_update_add, MultilinearMap.map_update_smul, MultilinearMap.map_coord_zero, MultilinearMap.map_smul_univ, MultilinearMap.mkPiRing, MultilinearMap.piRingEquiv, MultilinearMap.curryLeft, multilinearCurryLeftEquiv, MultilinearMap.compLinearMap, MultilinearMap.domDomCongr, Basis.multilinearMap, Module.Free.multilinearMap, Module.Finite.multilinearMap, MultilinearMap.pi_ext]
+  E2: [MultilinearMap.map_update_add, MultilinearMap.map_update_smul, MultilinearMap.map_coord_zero, MultilinearMap.map_smul_univ, MultilinearMap.mkPiRing, MultilinearMap.piRingEquiv, MultilinearMap.curryLeft, multilinearCurryLeftEquiv, MultilinearMap.compLinearMap, MultilinearMap.domDomCongr, Basis.multilinearMap, Module.Free.multilinearMap, Module.Finite.multilinearMap, MultilinearMap.pi_ext, MultilinearMap.piFamily, MultilinearMap.piFamilyₗ]
   E1: auto
+lower:
+  MultilinearMap.pi_ext: "the form of `LinearMap.pi_ext` for multilinear maps on finite products, a consequence of `MultilinearMap.map_sum`"
+  MultilinearMap.piFamily: "a construction of multilinear maps on products from a family of multilinear maps, the analogue for products of `MultilinearMap.dfinsuppFamily`"
+  MultilinearMap.piFamilyₗ: "the map `MultilinearMap.piFamily` as a linear map in the family of multilinear maps"
 families: []
 requires: [V07.C01, V07.C02]
 reads_with: []
@@ -142,7 +146,27 @@ For `f` on a family indexed by `Fin (n + 1)`, `f.curryLeft x` is the map `m ↦ 
 <?decl multilinearCurryLeftEquiv?>
 :::
 
-For linear maps $g_i : M'_i \to M_i$, the map $m \mapsto f((g_i(m_i))_i)$ is multilinear; it is `f.compLinearMap g`. For a bijection $e$ of the index sets, $v \mapsto f(v \circ e)$ is `MultilinearMap.domDomCongr e f`; Section 3 uses it to permute the arguments. The lemma `MultilinearMap.pi_ext` is the uniqueness theorem for the modules $R^{J_i}$.
+For linear maps $g_i : M'_i \to M_i$, the map $m \mapsto f((g_i(m_i))_i)$ is multilinear; it is `f.compLinearMap g`. For a bijection $e$ of the index sets, $v \mapsto f(v \circ e)$ is `MultilinearMap.domDomCongr e f`; Section 3 uses it to permute the arguments.
+
+Now let each argument be itself a finite product: $M_i = \prod_{j \in \kappa_i} M_{i, j}$ with finite sets $\kappa_i$. For $p \in \prod_i \kappa_i$, a choice of one index $p_i \in \kappa_i$ at each place, let $\mathrm{in}_{p_i} : M_{i, p_i} \to M_i$ be the inclusion of the factor $p_i$.
+
+**Proposition (Multilinear maps on products agree on factors).** Let $f, g : \prod_i M_i \to N$ be multilinear. If $f((\mathrm{in}_{p_i}(y_i))_i) = g((\mathrm{in}_{p_i}(y_i))_i)$ for each choice $p$ and all $y_i \in M_{i, p_i}$, then $f = g$.
+
+*Proof.* Each $x_i \in M_i$ is the finite sum $\sum_{j \in \kappa_i} \mathrm{in}_j(x_{i, j})$. The expansion theorem gives $f(x) = \sum_p f((\mathrm{in}_{p_i}(x_{i, p_i}))_i)$, and the same formula holds for $g$. The two sums agree term by term. $\square$
+
+**Proposition (Families of multilinear maps).** For each choice $p$ let $f_p : \prod_i M_{i, p_i} \to N_p$ be multilinear. Then the map $F : \prod_i M_i \to \prod_p N_p$ with $F(x)_p = f_p((x_{i, p_i})_i)$ is multilinear, and $F$ depends linearly on the family $(f_p)$. On a tuple with one nonzero factor at each place, $F((\mathrm{in}_{p_i}(y_i))_i)$ is $f_p(y)$ at the place $p$ and $0$ at the other places.
+
+*Proof.* Each component $F(\cdot)_p$ is $f_p$ composed with the linear projections $x_i \mapsto x_{i, p_i}$, so it is multilinear, and a map into a product is multilinear when each component is. The formula for $F$ is linear in $f_p$. For the last claim, the projection of $\mathrm{in}_{p_i}(y_i)$ to the factor $q_i$ is $0$ when $q_i \neq p_i$, so for $q \neq p$ some argument of $f_q$ is $0$, and $f_q$ vanishes there. $\square$
+
+::: mathlib
+`MultilinearMap.pi_ext` · `Mathlib.LinearAlgebra.Multilinear.Pi`
+
+The first proposition, with finite types `ι` and `κ i`: `f` and `g` agree when `f.compLinearMap (fun i => LinearMap.single R (M i) (p i))` equals the same map for `g`, for every `p`. The map `F` of the second proposition is `MultilinearMap.piFamily f`, with `MultilinearMap.piFamily_apply` and `MultilinearMap.piFamily_single`. The linear map `f ↦ piFamily f` is `MultilinearMap.piFamilyₗ`.
+
+<?decl MultilinearMap.pi_ext?>
+<?decl MultilinearMap.piFamily?>
+<?decl MultilinearMap.piFamilyₗ?>
+:::
 
 ### Examples
 

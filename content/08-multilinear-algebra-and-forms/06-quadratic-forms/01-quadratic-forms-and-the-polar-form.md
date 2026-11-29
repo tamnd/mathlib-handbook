@@ -8,8 +8,16 @@ modules:
   - Mathlib.LinearAlgebra.QuadraticForm.Prod
 explains:
   E3: [QuadraticMap, QuadraticMap.polar, QuadraticMap.associated, QuadraticForm]
-  E2: [QuadraticMap.map_smul, QuadraticMap.polar_self, QuadraticMap.polarBilin, LinearMap.BilinMap.toQuadraticMap, QuadraticMap.toQuadraticMap_associated, QuadraticMap.associated_toQuadraticMap, QuadraticMap.exists_companion, QuadraticMap.IsometryEquiv, QuadraticMap.Equivalent, QuadraticMap.Isometry, QuadraticMap.prod, QuadraticMap.Anisotropic, QuadraticMap.PosDef, QuadraticMap.weightedSumSquares]
+  E2: [QuadraticMap.map_smul, QuadraticMap.polar_self, QuadraticMap.polarBilin, LinearMap.BilinMap.toQuadraticMap, QuadraticMap.toQuadraticMap_associated, QuadraticMap.associated_toQuadraticMap, QuadraticMap.exists_companion, QuadraticMap.IsometryEquiv, QuadraticMap.Equivalent, QuadraticMap.Isometry, QuadraticMap.prod, QuadraticMap.Anisotropic, QuadraticMap.PosDef, QuadraticMap.weightedSumSquares, QuadraticMap.ofPolar, QuadraticMap.IsOrtho, QuadraticMap.associated_rightInverse, QuadraticMap.associated_left_inverse]
   E1: auto
+lower:
+  QuadraticMap.ofPolar: "a constructor of QuadraticMap over a ring that checks the polar in the first argument only"
+  QuadraticMap.IsOrtho: "the orthogonality relation of a quadratic map, equal to the vanishing of QuadraticMap.polarBilin by QuadraticMap.isOrtho_polarBilin"
+  QuadraticMap.associated_rightInverse: "one of the two identities of the bijection given by QuadraticMap.associated, the identity Q of B_Q equals Q"
+  QuadraticMap.associated_left_inverse: "the other identity of the bijection given by QuadraticMap.associated, for symmetric bilinear maps"
+  QuadraticMap.Anisotropic: "a property of a QuadraticMap that QuadraticMap.PosDef implies, as QuadraticMap.PosDef.anisotropic states"
+  QuadraticMap.PosDef: "an order condition on a QuadraticMap that refines QuadraticMap.Anisotropic, by QuadraticMap.posDef_iff_nonneg"
+  QuadraticMap.Isometry: "the map form of QuadraticMap.IsometryEquiv, without the condition that the linear map is bijective"
 families: []
 requires: [V08.C05, V07.C03]
 reads_with: []
@@ -46,6 +54,16 @@ The polar is symmetric by its definition. Taking $a = 0$ gives $Q(0) = 0$, and $
 A structure with `toFun`, the field `toFun_smul : toFun (a • x) = (a * a) • toFun x`, and `exists_companion'`: some bilinear `B` has `Q (x + y) = Q x + Q y + B x y`. The companion replaces the polar so that the definition works over a semiring. The case `N = R` is `QuadraticForm R M`.
 
 <?decl QuadraticMap?>
+:::
+
+**Definition (Quadratic map from its polar).** Let $f : M \to N$ be a function with $f(a x) = a^2 f(x)$ whose polar is additive and $R$-linear in the first argument. Then $f$ is a quadratic map. Over a ring this is the definition above: the polar is symmetric, so linearity in the first argument gives bilinearity.
+
+::: mathlib
+`QuadraticMap.ofPolar` · `Mathlib.LinearAlgebra.QuadraticForm.Basic`
+
+It takes `toFun`, the rule `toFun (a • x) = (a * a) • toFun x` and the two conditions of `polar_add_left` and `polar_smul_left` on `polar toFun`. It needs `CommRing R` and additive groups `M` and `N`, where the companion of the structure is the polar. The value is `toFun` (`QuadraticMap.ofPolar_apply`).
+
+<?decl QuadraticMap.ofPolar?>
 :::
 
 **Definition (Quadratic form).** A quadratic form on $M$ is a quadratic map $Q : M \to R$, with values in the ring of scalars.
@@ -122,6 +140,18 @@ A positive definite form is anisotropic. Over $\mathbb{R}$, the form $x^2 + y^2$
 
 <?decl QuadraticMap.PosDef?>
 
+**Definition (Orthogonal vectors).** Two vectors $x, y \in M$ are orthogonal for a quadratic map $Q$ if $Q(x + y) = Q(x) + Q(y)$, that is, if $\operatorname{polar}_Q(x, y) = 0$.
+
+The condition uses only $Q$, so it makes sense in characteristic 2. It is symmetric in $x$ and $y$. When $2$ is invertible, it says that $x$ and $y$ are orthogonal for the associated form of the polarization theorem below.
+
+::: mathlib
+`QuadraticMap.IsOrtho` · `Mathlib.LinearAlgebra.QuadraticForm.Basic`
+
+`Q.IsOrtho x y` unfolds to `Q (x + y) = Q x + Q y` (`QuadraticMap.isOrtho_def`). `QuadraticMap.IsOrtho.symm` swaps the vectors, `QuadraticMap.isOrtho_polarBilin` restates it with the polar, and `QuadraticMap.associated_isOrtho` with the associated form.
+
+<?decl QuadraticMap.IsOrtho?>
+:::
+
 ### Theorems and proofs
 
 **Proposition (Polar on the diagonal).** For each quadratic map, $\operatorname{polar}_Q(x, x) = 2 Q(x)$.
@@ -159,6 +189,20 @@ The linear map $Q \mapsto B_Q$ under `[Invertible (2 : R)]`. The identity `toQua
 <?decl QuadraticMap.toQuadraticMap_associated?>
 
 <?decl QuadraticMap.associated_toQuadraticMap?>
+
+**Corollary.** Suppose that $2$ is invertible in $R$. For each quadratic map $Q$, $Q_{B_Q} = Q$. For each symmetric bilinear map $B$, $B_{Q_B} = B$.
+
+*Proof.* These are the two identities in the proof of the polarization theorem. $\square$
+
+::: mathlib
+`QuadraticMap.associated_rightInverse` · `Mathlib.LinearAlgebra.QuadraticForm.Basic`
+
+The map $Q \mapsto B_Q$ is `QuadraticMap.associatedHom S`, linear over a ring `S` with `Algebra S R`. `associated_rightInverse` says that `LinearMap.BilinMap.toQuadraticMap` undoes it, that is $Q_{B_Q} = Q$. `associated_left_inverse` takes a bilinear map `B₁` with `B₁ x y = B₁ y x` and gives $B_{Q_{B_1}} = B_1$.
+
+<?decl QuadraticMap.associated_rightInverse?>
+:::
+
+<?decl QuadraticMap.associated_left_inverse?>
 
 **Proposition (Characteristic 2).** Let $K$ be a field of characteristic 2 and $M$ a $K$-vector space. Then the polar of each quadratic form on $M$ is alternating. If $M \neq 0$, the map $Q \mapsto \operatorname{polar}_Q$ is not injective.
 

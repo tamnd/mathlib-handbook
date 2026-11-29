@@ -17,8 +17,14 @@ modules:
   - Mathlib.LinearAlgebra.TensorPower.Symmetric
   - Mathlib.Data.Holor
 explains:
-  E2: [PiTensorProduct.submodule_span_eq_top, MultilinearMap.fromDirectSumEquiv, PiTensorProduct.ofDirectSumEquiv, PiTensorProduct.dualDistribEquiv, SymmetricPower.tprod_equiv, Holor.cprankMax_upper_bound]
+  E2: [PiTensorProduct.submodule_span_eq_top, MultilinearMap.fromDirectSumEquiv, PiTensorProduct.ofDirectSumEquiv, PiTensorProduct.dualDistribEquiv, SymmetricPower.tprod_equiv, Holor.cprankMax_upper_bound, MultilinearMap.dfinsupp_ext, MultilinearMap.dfinsuppFamily, MultilinearMap.dfinsuppFamilyₗ, MultilinearMap.freeDFinsuppEquiv]
   E1: auto
+lower:
+  MultilinearMap.dfinsupp_ext: "the form of `MultilinearMap.directSum_ext` for the type of finitely supported functions"
+  MultilinearMap.dfinsuppFamily: "the form of `MultilinearMap.piFamily` for finitely supported functions"
+  MultilinearMap.dfinsuppFamilyₗ: "the map `MultilinearMap.dfinsuppFamily` as a linear map in the family of multilinear maps"
+  MultilinearMap.freeDFinsuppEquiv: "the coordinates of a multilinear map between free modules, the form of `Basis.multilinearMap` for modules of finitely supported functions"
+  PiTensorProduct.dualDistribEquiv: "the case of PiTensorProduct.dualDistrib with finite free factors, where the map is bijective"
 families: []
 requires: [V08.C01, V08.C02, V07.C06]
 reads_with: []
@@ -60,9 +66,28 @@ $$f(x) = \sum_{p} f_p\big(x_{1, p(1)}, \dots, x_{n, p(n)}\big).$$
 
 *Proof.* Given $f$, restrict it to the summands: $f_p = f \circ \prod_i \operatorname{of}_{p(i)}$. Conversely, for a family $(f_p)$ the sum is finite, because $x_{i, p(i)} = 0$ outside the finite set $\prod_i \operatorname{supp}(x_i)$, and it is multilinear because each term is. The two constructions are inverse: by multilinearity, $f(x) = f\big(\sum_{j} \operatorname{of}_j(x_{1 j}), \dots\big)$ expands into the sum over $p$, and the restriction of the sum to the summand $p$ is $f_p$, since the other terms vanish there. $\square$
 
-This is `MultilinearMap.fromDirectSumEquiv` in `Mathlib.LinearAlgebra.Multilinear.DirectSum`, with `MultilinearMap.fromDirectSumEquiv_apply` for the formula and `MultilinearMap.fromDirectSumEquiv_symm_apply` for the restriction by `MultilinearMap.compLinearMap`. The extensionality rule `MultilinearMap.directSum_ext` checks equality on each family of summands. The module `Mathlib.LinearAlgebra.Multilinear.DFinsupp` has the same results for the type `Π₀ j, M i j` of finitely supported functions: `MultilinearMap.fromDFinsuppEquiv` and `MultilinearMap.dfinsupp_ext`, with `DFinsupp.lsingle` in the place of `DirectSum.lof`. It also has `MultilinearMap.dfinsuppFamily`, which turns a family of multilinear maps $f_p$ with values in $N_p$ into one multilinear map with values in `Π₀ p, N p`, by $x \mapsto (f_p(x_{\cdot, p(\cdot)}))_p$.
+This is `MultilinearMap.fromDirectSumEquiv` in `Mathlib.LinearAlgebra.Multilinear.DirectSum`, with `MultilinearMap.fromDirectSumEquiv_apply` for the formula and `MultilinearMap.fromDirectSumEquiv_symm_apply` for the restriction by `MultilinearMap.compLinearMap`. The extensionality rule `MultilinearMap.directSum_ext` checks equality on each family of summands. The module `Mathlib.LinearAlgebra.Multilinear.DFinsupp` has the same results for the type `Π₀ j, M i j` of finitely supported functions, with `DFinsupp.lsingle` in the place of `DirectSum.lof`. The equivalence is `MultilinearMap.fromDFinsuppEquiv`. The next three statements are its companions. Here $\iota$ is finite, but the sets $\kappa_i$ can be infinite.
 
-For free modules this gives coordinates. `MultilinearMap.freeDFinsuppEquiv` and its form for `Finsupp`, `MultilinearMap.freeFinsuppEquiv` in `Mathlib.LinearAlgebra.Multilinear.Finsupp`, identify multilinear maps $\prod_i R^{(\kappa_i)} \to R^{(\iota')}$ with finitely supported functions on $(\prod_i \kappa_i) \times \iota'$. The coefficient at $(p, k)$ is the coordinate $k$ of the value at the basis vectors $p$. The rule `MultilinearMap.freeFinsuppEquiv_apply` states $f(x) = \sum_p \sum_k c_{p k} \big(\prod_i x_{i, p(i)}\big) e_k$, the formula of a multilinear map in coordinates.
+**Proposition.** Two multilinear maps $f, g : \prod_i \bigoplus_{j \in \kappa_i} M_{i j} \to N$ are equal if $f \circ \prod_i \operatorname{of}_{p(i)} = g \circ \prod_i \operatorname{of}_{p(i)}$ for each choice $p \in \prod_i \kappa_i$.
+
+*Proof.* Each $x_i$ is a finite sum $\sum_{j} \operatorname{of}_j(x_{i j})$. Expand $f(x)$ and $g(x)$ by multilinearity into finite sums over $p$. The terms agree by hypothesis. $\square$
+
+**Proposition.** Let $f_p : \prod_i M_{i, p(i)} \to N_p$ be multilinear for each $p \in \prod_i \kappa_i$. Then $F(x) = (f_p(x_{1, p(1)}, \dots, x_{n, p(n)}))_p$ is a finitely supported family, $F$ is multilinear, and $F$ is linear in the family $(f_p)$. On $(\operatorname{of}_{p(i)}(m_i))_i$ its value is $f_p(m)$ at $p$ and $0$ elsewhere.
+
+*Proof.* The term $p$ of $F(x)$ is $0$ unless $p(i) \in \operatorname{supp}(x_i)$ for each $i$, and these $p$ form the finite set $\prod_i \operatorname{supp}(x_i)$. Each component is multilinear, so $F$ is. The last claim holds because $f_q$ has a zero argument for $q \neq p$. $\square$
+
+**Proposition.** Let each $\kappa_i$ be finite. A multilinear map $f : \prod_i R^{(\kappa_i)} \to R^{(\iota')}$ is the same as a finitely supported function $c$ on $(\prod_i \kappa_i) \times \iota'$, where $c(p, k)$ is the coordinate $k$ of $f(e_{p(1)}, \dots, e_{p(n)})$. This correspondence is a linear isomorphism.
+
+*Proof idea.* By the theorem on multilinear maps on free modules (Chapter 1, Section 2), $f$ is fixed by its values on the finitely many basis tuples, and these values can be any elements of $R^{(\iota')}$. A finite family of finitely supported functions on $\iota'$ is a finitely supported function on the product. $\square$
+
+In Mathlib these are `MultilinearMap.dfinsupp_ext`, `MultilinearMap.dfinsuppFamily` with its linear form `MultilinearMap.dfinsuppFamilyₗ` and the rule `MultilinearMap.dfinsuppFamily_single`, and `MultilinearMap.freeDFinsuppEquiv`.
+
+<?decl MultilinearMap.dfinsupp_ext?>
+<?decl MultilinearMap.dfinsuppFamily?>
+<?decl MultilinearMap.dfinsuppFamilyₗ?>
+<?decl MultilinearMap.freeDFinsuppEquiv?>
+
+For free modules this gives coordinates. The form of the last proposition for `Finsupp`, `MultilinearMap.freeFinsuppEquiv` in `Mathlib.LinearAlgebra.Multilinear.Finsupp`, identifies multilinear maps $\prod_i R^{(\kappa_i)} \to R^{(\iota')}$ with finitely supported functions on $(\prod_i \kappa_i) \times \iota'$. The coefficient at $(p, k)$ is the coordinate $k$ of the value at the basis vectors $p$. The rule `MultilinearMap.freeFinsuppEquiv_apply` states $f(x) = \sum_p \sum_k c_{p k} \big(\prod_i x_{i, p(i)}\big) e_k$, the formula of a multilinear map in coordinates.
 
 #### Tensor products of direct sums
 

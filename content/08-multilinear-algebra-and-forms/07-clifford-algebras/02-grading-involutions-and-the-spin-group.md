@@ -14,8 +14,20 @@ modules:
   - Mathlib.LinearAlgebra.CliffordAlgebra.BaseChange
 explains:
   E3: [CliffordAlgebra.evenOdd, CliffordAlgebra.involute, CliffordAlgebra.equivEven, spinGroup]
-  E2: [CliffordAlgebra.ι_mem_evenOdd_one, CliffordAlgebra.evenOdd_isCompl, CliffordAlgebra.gradedAlgebra, CliffordAlgebra.involute_ι, CliffordAlgebra.reverse, CliffordAlgebra.reverse_ι, CliffordAlgebra.reverse.map_mul, CliffordAlgebra.even, CliffordAlgebra.EquivEven.Q', CliffordAlgebra.toEven_ι, lipschitzGroup, pinGroup, spinGroup.mem_iff, spinGroup.conjAct_smul_ι_mem_range_ι, CliffordAlgebra.changeForm]
+  E2: [CliffordAlgebra.ι_mem_evenOdd_one, CliffordAlgebra.evenOdd_isCompl, CliffordAlgebra.gradedAlgebra, CliffordAlgebra.involute_ι, CliffordAlgebra.reverse, CliffordAlgebra.reverse_ι, CliffordAlgebra.reverse.map_mul, CliffordAlgebra.even, CliffordAlgebra.EquivEven.Q', CliffordAlgebra.toEven_ι, lipschitzGroup, pinGroup, spinGroup.mem_iff, spinGroup.conjAct_smul_ι_mem_range_ι, CliffordAlgebra.changeForm, CliffordAlgebra.involute_involutive, CliffordAlgebra.reverse_involutive, CliffordAlgebra.reverse_involute_commute, CliffordAlgebra.involute_mem_evenOdd_iff, CliffordAlgebra.reverse_mem_evenOdd_iff]
   E1: auto
+lower:
+  CliffordAlgebra.reverse: "the anti-automorphism that comes with the grade involution `CliffordAlgebra.involute`, used to define the Clifford conjugate"
+  CliffordAlgebra.even: "the subalgebra form of the even part `CliffordAlgebra.evenOdd Q 0`"
+  CliffordAlgebra.EquivEven.Q': "the auxiliary form of `CliffordAlgebra.equivEven`, the orthogonal sum of Q and the negated square on R"
+  lipschitzGroup: "the group that `pinGroup` and `spinGroup` are cut out of, a step towards the definition of `spinGroup`"
+  pinGroup: "the intermediate group between `lipschitzGroup` and `spinGroup`, used to define `spinGroup`"
+  CliffordAlgebra.changeForm: "the technical tool of the proof of `CliffordAlgebra.equivExterior`, treated in Section 3"
+  CliffordAlgebra.involute_involutive: "a basic property of `CliffordAlgebra.involute`: it is its own inverse"
+  CliffordAlgebra.reverse_involutive: "a basic property of `CliffordAlgebra.reverse`: it is its own inverse"
+  CliffordAlgebra.reverse_involute_commute: "a basic property of `CliffordAlgebra.reverse` and `CliffordAlgebra.involute`: the two maps commute"
+  CliffordAlgebra.involute_mem_evenOdd_iff: "the compatibility of `CliffordAlgebra.involute` with the grading `CliffordAlgebra.evenOdd`"
+  CliffordAlgebra.reverse_mem_evenOdd_iff: "the compatibility of `CliffordAlgebra.reverse` with the grading `CliffordAlgebra.evenOdd`"
 families: []
 requires: [V08.C03, V08.C05, V08.C06]
 reads_with: []
@@ -128,6 +140,22 @@ The instance `GradedAlgebra (evenOdd Q)`. The lemma `CliffordAlgebra.ι_mem_even
 <?decl CliffordAlgebra.evenOdd_isCompl?>
 :::
 
+**Proposition (The involutions and the grading).** The maps $\alpha$ and $\beta$ satisfy $\alpha \circ \alpha = \mathrm{id}$, $\beta \circ \beta = \mathrm{id}$ and $\alpha \circ \beta = \beta \circ \alpha$. For $i \in \mathbb{Z}/2$, $\alpha(x) \in \mathrm{Cl}^i(Q)$ if and only if $x \in \mathrm{Cl}^i(Q)$, and the same holds for $\beta$.
+
+*Proof.* On a product of $k$ vectors, $\alpha$ gives the factor $(-1)^k$ and $\beta$ reverses the order of the factors. So $\alpha \circ \alpha$ and $\beta \circ \beta$ fix each product, and $\alpha \circ \beta$ and $\beta \circ \alpha$ both send $\iota(x_1) \cdots \iota(x_k)$ to $(-1)^k \iota(x_k) \cdots \iota(x_1)$. The products span $\mathrm{Cl}(Q)$, which gives the three identities. Both maps send a product of $k$ vectors to $\pm$ a product of $k$ vectors, so they map $\mathrm{Cl}^i(Q)$ into itself. Each map is its own inverse, which gives the converse. $\square$
+
+::: mathlib
+`CliffordAlgebra.involute_involutive` · `Mathlib.LinearAlgebra.CliffordAlgebra.Conjugation`
+
+The identities are stated with `Function.Involutive` and `Function.Commute`. The grading statements use the submodules `evenOdd Q n` for `n : ZMod 2`.
+
+<?decl CliffordAlgebra.involute_involutive?>
+<?decl CliffordAlgebra.reverse_involutive?>
+<?decl CliffordAlgebra.reverse_involute_commute?>
+<?decl CliffordAlgebra.involute_mem_evenOdd_iff?>
+<?decl CliffordAlgebra.reverse_mem_evenOdd_iff?>
+:::
+
 **Theorem (The even part is a Clifford algebra).** Let $Q'$ be the form on $M \times R$ with $Q'(m, r) = Q(m) - r^2$. There is an algebra isomorphism $\mathrm{Cl}(Q) \cong \mathrm{Cl}^0(Q')$ with $\iota(m) \mapsto e_0\, v(m)$, where $e_0 = \iota'(0, 1)$ and $v(m) = \iota'(m, 0)$.
 
 *Proof, for $M$ free with an orthogonal basis $e_1, \dots, e_n$.* The vectors $(0,1)$ and $(m, 0)$ are orthogonal for $Q'$, so $e_0 v(m) = -v(m) e_0$, and $e_0^2 = Q'(0,1) = -1$. Let $f(m) = e_0 v(m)$, which lies in $\mathrm{Cl}^0(Q')$. Then
@@ -164,6 +192,18 @@ For a unit `x` with `↑x ∈ spinGroup Q` and `[Invertible (2 : R)]`, the conju
 <?decl spinGroup.conjAct_smul_ι_mem_range_ι?>
 :::
 
+**Proposition (Change of form).** Let $Q$ and $Q'$ be quadratic forms on $M$, and let $F$ be a bilinear form with $F(x, x) = Q'(x) - Q(x)$. There is a linear bijection $\lambda_F : \mathrm{Cl}(Q) \to \mathrm{Cl}(Q')$ with $\lambda_F(1) = 1$, $\lambda_F(\iota(x)) = \iota'(x)$ and $\lambda_F(\iota(x)\iota(y)) = \iota'(x)\iota'(y) - F(x, y)$, where $\iota'$ is the map into $\mathrm{Cl}(Q')$.
+
+*Proof idea.* Section 3 of this chapter builds $\lambda_F$ with the fold of Section 1 and proves that $\lambda_{-F}$ is its inverse. $\square$
+
+::: mathlib
+`CliffordAlgebra.changeForm` · `Mathlib.LinearAlgebra.CliffordAlgebra.Contraction`
+
+The map `changeForm h` takes a proof `h` of `B.toQuadraticMap = Q' - Q`. It is a linear map, not an algebra map.
+
+<?decl CliffordAlgebra.changeForm?>
+:::
+
 ### Examples
 
 **Example (The spin group of the plane).** Let $Q(x, y) = -x^2 - y^2$ on $\mathbb{R}^2$, so $\mathrm{Cl}(Q) = \mathbb{H}$ with $i = \iota(1,0)$ and $j = \iota(0,1)$, and the even part is $\{a + b k\}$. On $k = ij$, $\alpha(k) = k$ and $\beta(k) = ji = -k$, so $\overline{a + bk} = a - bk$ and $\overline{x} x = a^2 + b^2$. For $a^2 + b^2 = 1$ write $x = \cos\theta + \sin\theta\, k$. Then $x = (\cos\theta\, i + \sin\theta\, j)(-i)$, a product of two unit vectors, so $x \in \Gamma(Q)$ and $x$ lies in the spin group. The spin group is the circle $a^2 + b^2 = 1$. From $ki = j$ and $kj = -i$,
@@ -176,9 +216,7 @@ So $x$ acts on the plane by the rotation through $2\theta$, and $x$ and $-x$ giv
 
 ### The library around it
 
-From the contraction by a linear form, the file `Contraction` builds `CliffordAlgebra.changeForm`, a linear map $\mathrm{Cl}(Q) \to \mathrm{Cl}(Q')$ for each bilinear form $B'$ with $B'(x, x) = Q'(x) - Q(x)$. It is bijective. When $2$ is a unit, the choice $B' = -\frac12 B$ gives $Q' = 0$ and the linear isomorphism `CliffordAlgebra.equivExterior` with the exterior algebra of Chapter 4.
-
-<?decl CliffordAlgebra.changeForm?>
+Section 3 of this chapter treats the file `Contraction`. It proves the change of form and the linear isomorphism `CliffordAlgebra.equivExterior` with the exterior algebra of Chapter 4.
 
 ::: mathlib
 `CliffordAlgebra.prodEquiv` · `Mathlib.LinearAlgebra.CliffordAlgebra.Prod`
@@ -196,8 +234,8 @@ The file `Mathlib.LinearAlgebra.CliffordAlgebra.BaseChange` shows that the Cliff
 
 ### Exercises
 
-1. (A) Show that $\alpha \circ \alpha = \mathrm{id}$ and $\beta \circ \beta = \mathrm{id}$. Hint: check on products of vectors.
-2. (A) Show that $\alpha \circ \beta = \beta \circ \alpha$. Hint: both send $\iota(x_1)\cdots\iota(x_k)$ to $(-1)^k \iota(x_k) \cdots \iota(x_1)$.
+1. (A) Show that $\alpha(x) = x$ for $x \in \mathrm{Cl}^0(Q)$ and $\alpha(x) = -x$ for $x \in \mathrm{Cl}^1(Q)$. Hint: check on products of vectors.
+2. (A) Show that the Clifford conjugate satisfies $\overline{ab} = \bar b \, \bar a$ and $\bar{\bar a} = a$. Hint: use the proposition on the involutions and the grading.
 3. (A) In $\mathrm{Cl}(Q)$ for $Q = x^2 + y^2 + z^2$ on $\mathbb{R}^3$, compute $\alpha$, $\beta$ and the conjugate of $e_1 e_2 e_3$. Hint: use the sign $(-1)^{p(p-1)/2}$.
 4. (B) For the dual numbers $\mathrm{Cl}(0)$ on $R$, find the even and odd parts and the Lipschitz group. Hint: $\iota(u)^2 = 0$, so no $\iota(u)$ is a unit.
 5. (B) Show that $\mathrm{Cl}^0(Q) \cong \mathrm{Cl}^0(-Q)$ when $M$ has an orthogonal basis. Hint: send $e_S$ to $(-1)^{|S|/2} e_S$, and check the product rule of the model of Section 1.

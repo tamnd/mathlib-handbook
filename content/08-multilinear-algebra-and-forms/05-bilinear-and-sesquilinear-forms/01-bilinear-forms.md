@@ -8,8 +8,11 @@ modules:
   - Mathlib.LinearAlgebra.SesquilinearForm.Star
 explains:
   E3: [LinearMap.BilinForm.IsSymm, LinearMap.BilinForm.Nondegenerate, LinearMap.BilinForm, LinearMap.BilinForm.IsAlt]
-  E2: [LinearMap.BilinForm.IsRefl, LinearMap.BilinForm.IsAlt.neg_eq, LinearMap.BilinForm.IsSymm.polarization, LinearMap.BilinForm.flip, LinearMap.BilinForm.isSymm_iff_flip, LinearMap.BilinForm.restrict, LinearMap.BilinForm.add_left, LinearMap.SeparatingLeft, LinearMap.Nondegenerate, LinearMap.IsSymm, LinearMap.isAlt_iff_eq_neg_flip, LinearMap.BilinForm.toDual, LinearMap.BilinForm.dualBasis, LinearMap.BilinForm.Nondegenerate.ker_eq_bot]
+  E2: [LinearMap.BilinForm.IsRefl, LinearMap.BilinForm.IsAlt.neg_eq, LinearMap.BilinForm.IsSymm.polarization, LinearMap.BilinForm.flip, LinearMap.BilinForm.isSymm_iff_flip, LinearMap.BilinForm.restrict, LinearMap.BilinForm.add_left, LinearMap.SeparatingLeft, LinearMap.Nondegenerate, LinearMap.IsSymm, LinearMap.isAlt_iff_eq_neg_flip, LinearMap.BilinForm.toDual, LinearMap.BilinForm.dualBasis, LinearMap.BilinForm.Nondegenerate.ker_eq_bot, LinearMap.IsAlt]
   E1: auto
+lower:
+  LinearMap.IsAlt: "the general form behind LinearMap.BilinForm.IsAlt, for sesquilinear maps with values in a module"
+  LinearMap.IsSymm: "the sesquilinear form of LinearMap.BilinForm.IsSymm, with the twist by the ring map I"
 families: []
 requires: [V08.C01, V07.C03, V07.C04, V07.C06]
 reads_with: []
@@ -187,6 +190,16 @@ In a basis $B(x, y) = \sigma(x)^{\mathsf{T}} A y$, and $B$ is Hermitian exactly 
 A sesquilinear form is `B : M →ₛₗ[I] M →ₗ[R] R`, semilinear in the first argument. `LinearMap.IsSymm B` asks `I (B x y) = B y x`.
 
 <?decl LinearMap.IsSymm?>
+:::
+
+**Definition (Alternating sesquilinear form).** A sesquilinear map $B$ from $M_1 \times M_1$ to $M$ is alternating if $B(x, x) = 0$ for all $x \in M_1$. This is the condition behind alternating bilinear forms, stated for maps that are semilinear in each argument and take values in any module.
+
+::: mathlib
+`LinearMap.IsAlt` · `Mathlib.LinearAlgebra.SesquilinearForm.Basic`
+
+The form is `B : M₁ →ₛₗ[I₁] M₁ →ₛₗ[I₂] M`. The lemma `LinearMap.IsAlt.neg` gives $-B(x, y) = B(y, x)$ when $M$ is an additive group, and `LinearMap.IsAlt.isRefl` says that $B$ is reflexive.
+
+<?decl LinearMap.IsAlt?>
 :::
 
 ### Examples

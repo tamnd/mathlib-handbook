@@ -11,8 +11,11 @@ modules:
   - Mathlib.LinearAlgebra.QuadraticForm.QuadraticModuleCat.Symmetric
   - Mathlib.LinearAlgebra.CliffordAlgebra.CategoryTheory
 explains:
-  E2: [LinearMap.BilinForm.tensorDistrib_tmul, LinearMap.IsSymm.tmul, QuadraticForm.tensorDistrib_tmul, QuadraticForm.polarBilin_tmul, QuadraticForm.baseChange_tmul, baseChange_ext, QuadraticForm.tmul_comp_tensorComm, QuadraticForm.toDualProd, LinearMap.separatingLeft_dualProd, LinearMap.BilinForm.linearIndependent_of_pairwise_le_zero]
+  E2: [LinearMap.BilinForm.tensorDistrib_tmul, LinearMap.IsSymm.tmul, QuadraticForm.tensorDistrib_tmul, QuadraticForm.polarBilin_tmul, QuadraticForm.baseChange_tmul, baseChange_ext, QuadraticForm.tmul_comp_tensorComm, QuadraticForm.toDualProd, LinearMap.separatingLeft_dualProd, LinearMap.BilinForm.linearIndependent_of_pairwise_le_zero, LinearMap.BilinForm.tensorDistrib, QuadraticModuleCat.cliffordAlgebra]
   E1: auto
+lower:
+  LinearMap.BilinForm.tensorDistrib: "the case of `LinearMap.BilinMap.tensorDistrib` for forms with values in the scalars, described on pure tensors by `LinearMap.BilinForm.tensorDistrib_tmul`"
+  QuadraticModuleCat.cliffordAlgebra: "the functor form of `CliffordAlgebra.map`, with functoriality from `CliffordAlgebra.map_id` and `CliffordAlgebra.map_comp_map`"
 families: []
 requires: [V08.C02, V08.C05, V24.C01, V24.C07]
 reads_with: []
@@ -46,6 +49,12 @@ The shorthand `LinearMap.BilinMap.tmul B₁ B₂` is the image of `B₁ ⊗ₜ B
 $$(B_1 \otimes B_2)(m_1 \otimes m_2, m_1' \otimes m_2') = B_2(m_2, m_2') \cdot B_1(m_1, m_1').$$
 
 The factor of $B_2$ comes first, as a scalar of $R$ that acts on the value in $A$. When $A = R$ this is the product $B_2(m_2, m_2') B_1(m_1, m_1')$.
+
+**Proposition (Tensor product of bilinear forms).** Let $B_1$ be an $A$-bilinear form on $M_1$ and $B_2$ an $R$-bilinear form on $M_2$. There is a unique $A$-bilinear form $B_1 \otimes B_2$ on $M_1 \otimes M_2$ with the value $B_2(m_2, m_2') \cdot B_1(m_1, m_1')$ on the pair $(m_1 \otimes m_2, m_1' \otimes m_2')$, and it depends linearly on $B_1 \otimes B_2$.
+
+*Proof.* The value is $R$-linear in each of $m_1, m_2, m_1', m_2'$. By the universal property of the tensor product, applied twice, it defines a bilinear form on $M_1 \otimes M_2$. Uniqueness holds because pure tensors span $M_1 \otimes M_2$. The value is bilinear in $(B_1, B_2)$, so the universal property gives the linear map on $B_1 \otimes B_2$. $\square$
+
+- `LinearMap.BilinForm.tensorDistrib`: the $A$-linear map from `BilinForm A M₁ ⊗[R] BilinForm R M₂` to `BilinForm A (M₁ ⊗[R] M₂)` of the proposition.
 
 **Theorem.** If $B_1$ and $B_2$ are symmetric, then $B_1 \otimes B_2$ is symmetric.
 
@@ -126,6 +135,12 @@ Isomorphisms in the category are isometry equivalences. The function `QuadraticM
 When $2$ is invertible, the module `Mathlib.LinearAlgebra.QuadraticForm.QuadraticModuleCat.Monoidal` makes the category monoidal (`QuadraticModuleCat.instMonoidalCategory`). The tensor of objects is `of (X.form.tmul Y.form)`, the unit is `of (sq (R := R))`, and the associator and the unitors are `ofIso` of the isometries of the table above. The coherence conditions are not checked by hand: the structure is induced from the monoidal structure of `ModuleCat R` along the forgetful functor, which is faithful. So the forgetful functor is monoidal, and lemmas such as `QuadraticModuleCat.toModuleCat_tensor` and `QuadraticModuleCat.forget₂_map_associator_hom` say that the tensor and the associator lie over those of modules. The lemmas `QuadraticModuleCat.toIsometry_tensorHom` and `QuadraticModuleCat.hom_hom_associator` give the underlying isometries. The module `Mathlib.LinearAlgebra.QuadraticForm.QuadraticModuleCat.Symmetric` adds the braiding `ofIso (tensorComm X.form Y.form)` and the instance `QuadraticModuleCat.instSymmetricCategory`, again by transport along the faithful forgetful functor.
 
 The module `Mathlib.LinearAlgebra.CliffordAlgebra.CategoryTheory` defines the functor `QuadraticModuleCat.cliffordAlgebra` from `QuadraticModuleCat R` to `AlgCat R`. It sends a quadratic module to its Clifford algebra, and an isometry $f$ to the algebra map `CliffordAlgebra.map f` of Chapter 7 (`QuadraticModuleCat.cliffordAlgebra_map`). Functoriality is the uniqueness part of the universal property of the Clifford algebra.
+
+**Proposition (The Clifford functor).** The Clifford algebra is a functor from quadratic modules to $R$-algebras: an isometry $f$ gives the algebra map $\mathrm{Cl}(f)$ with $\mathrm{Cl}(f)(\iota(x)) = \iota(f(x))$, and $\mathrm{Cl}(\mathrm{id}) = \mathrm{id}$ and $\mathrm{Cl}(g \circ f) = \mathrm{Cl}(g) \circ \mathrm{Cl}(f)$ for isometries $f$ and $g$.
+
+*Proof.* Both sides of each equation are algebra maps out of a Clifford algebra. They agree on the image of $\iota$: both sides of the second equation send $\iota(x)$ to $\iota(g(f(x)))$. An algebra map out of a Clifford algebra is fixed by its values on $\iota(M)$, which generates the algebra. $\square$
+
+- `QuadraticModuleCat.cliffordAlgebra`: the functor from `QuadraticModuleCat R` to `AlgCat R`, with its action on maps in `QuadraticModuleCat.cliffordAlgebra_map`.
 
 #### Common errors
 

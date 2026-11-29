@@ -10,4 +10,6 @@ Section 3 defines the convolution algebra of linear maps from a coalgebra to an 
 
 Section 4 studies group-like and primitive elements. The group-like elements are linearly independent, they form a monoid in a bialgebra and a group in a Hopf algebra, and the primitive elements are closed under the commutator. For the monoid algebra $R[M]$ over a domain, the group-like elements are the elements of $M$, so bialgebra maps between group algebras are group homomorphisms. The section ends with the Hopf algebra of a group and of the Laurent polynomials.
 
+Section 5 gives the theory behind the first definitions in textbook form: the coalgebra axioms and the dual algebra, quotients by coideals, the bialgebras $R$ and $A[T, T^{-1}]$, the uniqueness of the antipode, the construction of an antipode from generators in the commutative case, and the antipode of a primitive element.
+
 The chapter needs the tensor product of modules and of algebras from Chapter 2, the symmetric algebra of Chapter 3, and the algebras over a commutative ring of Volume 6. Section 2 uses the nondegenerate bilinear forms of Chapter 5, and Section 4 uses monoids and groups from Volume 5 and the monoid algebra $R[M]$: the free module on $M$, with the product that extends the product of $M$.

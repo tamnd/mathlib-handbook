@@ -8,10 +8,16 @@ modules:
   - Mathlib.LinearAlgebra.ExteriorAlgebra.Basis
   - Mathlib.LinearAlgebra.ExteriorAlgebra.Product
   - Mathlib.LinearAlgebra.ExteriorAlgebra.BaseChange
+  - Mathlib.LinearAlgebra.ExteriorPower.BaseChange
 explains:
   E3: [ExteriorAlgebra, ExteriorAlgebra.lift, Module.Basis.ExteriorAlgebra]
-  E2: [ExteriorAlgebra.ι, ExteriorAlgebra.ι_sq_zero, ExteriorAlgebra.ι_add_mul_swap, ExteriorAlgebra.exteriorPower, ExteriorAlgebra.ιMulti, ExteriorAlgebra.ιMulti_mul_ιMulti_anticomm, ExteriorAlgebra.gradedAlgebra, ExteriorAlgebra.basis_mul_of_disjoint, ExteriorAlgebra.map]
+  E2: [ExteriorAlgebra.ι, ExteriorAlgebra.ι_sq_zero, ExteriorAlgebra.ι_add_mul_swap, ExteriorAlgebra.exteriorPower, ExteriorAlgebra.ιMulti, ExteriorAlgebra.ιMulti_mul_ιMulti_anticomm, ExteriorAlgebra.gradedAlgebra, ExteriorAlgebra.basis_mul_of_disjoint, ExteriorAlgebra.map, ExteriorAlgebra.liftAlternating, ExteriorAlgebra.liftAlternatingEquiv, ExteriorAlgebra.lhom_ext, exteriorPower.baseChangeEquiv]
   E1: auto
+lower:
+  ExteriorAlgebra.liftAlternating: "the form of `exteriorPower.alternatingMapLinearEquiv` for all degrees at once, through the grading `ExteriorAlgebra.gradedAlgebra`"
+  ExteriorAlgebra.liftAlternatingEquiv: "the bijective form of `ExteriorAlgebra.liftAlternating`, a consequence of `exteriorPower.alternatingMapLinearEquiv` in each degree"
+  ExteriorAlgebra.lhom_ext: "the uniqueness part of `ExteriorAlgebra.liftAlternatingEquiv`: products of vectors span the exterior algebra"
+  exteriorPower.baseChangeEquiv: "the form of `ExteriorAlgebra.baseChangeEquiv` in one degree"
 families: []
 requires: [V08.C01, V08.C03]
 reads_with: []
@@ -162,6 +168,26 @@ The product rule for disjoint sets.
 <?decl ExteriorAlgebra.basis_mul_of_disjoint?>
 :::
 
+**Proposition (Linear maps out of the exterior algebra).** Let $N$ be an $R$-module. For each family $(f_k)_{k \ge 0}$ of alternating maps $f_k : M^k \to N$ there is a unique linear map $F : \Lambda(M) \to N$ with $F(x_1 \wedge \dots \wedge x_k) = f_k(x_1, \dots, x_k)$ for all $k$ and all $x_i$. The map $(f_k) \mapsto F$ is a linear bijection. In particular, two linear maps $\Lambda(M) \to N$ that agree on all products of vectors are equal.
+
+*Proof idea.* By the grading, $\Lambda(M) = \bigoplus_k \Lambda^k(M)$, so a linear map on $\Lambda(M)$ is the same as a family of linear maps on the $\Lambda^k(M)$. By the universal property of the exterior power (Section 2 of this chapter), a linear map on $\Lambda^k(M)$ is the same as an alternating map on $M^k$. Uniqueness also follows directly: the products of vectors span $\Lambda(M)$. $\square$
+
+::: mathlib
+`ExteriorAlgebra.liftAlternating` · `Mathlib.LinearAlgebra.ExteriorAlgebra.OfAlternating`
+
+The map `liftAlternating` takes a family `f : (i : ℕ) → M [⋀^Fin i]→ₗ[R] N` to a linear map `ExteriorAlgebra R M →ₗ[R] N`. The equivalence `liftAlternatingEquiv` is the bijection, and `lhom_ext` is the uniqueness, stated with `ExteriorAlgebra.ιMulti`.
+
+<?decl ExteriorAlgebra.liftAlternating?>
+<?decl ExteriorAlgebra.liftAlternatingEquiv?>
+<?decl ExteriorAlgebra.lhom_ext?>
+:::
+
+**Proposition (Base change in one degree).** Let $S$ be a commutative $R$-algebra and $k \ge 0$. There is an $S$-linear isomorphism $S \otimes_R \Lambda^k_R(M) \cong \Lambda^k_S(S \otimes_R M)$ that sends $s \otimes (m_1 \wedge \dots \wedge m_k)$ to $s \cdot (1 \otimes m_1) \wedge \dots \wedge (1 \otimes m_k)$.
+
+*Proof idea.* The isomorphism $S \otimes_R \Lambda_R(M) \cong \Lambda_S(S \otimes_R M)$ in the part The library around it (`ExteriorAlgebra.baseChangeEquiv`) sends a product of $k$ vectors to a product of $k$ vectors, and so does its inverse. So it maps the piece of degree $k$ onto the piece of degree $k$. $\square$
+
+- `exteriorPower.baseChangeEquiv`: the isomorphism `S ⊗[R] ⋀[R]^i M ≃ₗ[S] ⋀[S]^i (S ⊗[R] M)`, with its value on products in `exteriorPower.baseChangeEquiv_tmul_ιMulti`.
+
 ### Examples
 
 **Example (Two vectors in the plane).** In $\Lambda(\mathbb{Q}^2)$ with basis $1, e_1, e_2, e_1 \wedge e_2$,
@@ -174,7 +200,7 @@ The coefficient is the determinant of the matrix with the columns $(a, b)$ and $
 
 ### The library around it
 
-The file `OfAlternating` gives `ExteriorAlgebra.liftAlternating`, a linear map $\Lambda(M) \to N$ built from alternating maps $M^k \to N$. The map `TensorAlgebra.toExterior` is the quotient map of this section.
+The file `OfAlternating` holds `ExteriorAlgebra.liftAlternating`, the map of the proposition on linear maps out of $\Lambda(M)$. The map `TensorAlgebra.toExterior` is the quotient map of this section.
 
 The file `Mathlib.LinearAlgebra.ExteriorAlgebra.BaseChange` shows that the exterior algebra commutes with base change. For an $R$-algebra $S$, `ExteriorAlgebra.baseChangeEquiv R M S` is an $S$-algebra isomorphism $S \otimes_R \Lambda_R(M) \cong \Lambda_S(S \otimes_R M)$ that sends $s \otimes \iota(m)$ to $\iota(s \otimes m)$ (`ExteriorAlgebra.baseChangeEquiv_apply`). The inverse sends a product $\iota(s_1 \otimes m_1) \cdots \iota(s_k \otimes m_k)$ to $s_1 \cdots s_k \otimes m_1 \wedge \dots \wedge m_k$ (`ExteriorAlgebra.baseChangeEquiv_symm_ιMulti_tmul`).
 

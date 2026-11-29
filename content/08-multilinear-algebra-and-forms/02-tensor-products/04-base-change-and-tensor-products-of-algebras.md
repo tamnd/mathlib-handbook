@@ -11,8 +11,14 @@ modules:
   - Mathlib.LinearAlgebra.TensorProduct.Opposite
 explains:
   E3: [Algebra.TensorProduct.lift, LinearMap.baseChange, IsBaseChange, Algebra.TensorProduct.instAlgebra]
-  E2: [Algebra.TensorProduct.includeLeft, Algebra.TensorProduct.includeRight, Algebra.TensorProduct.tmul_mul_tmul, Algebra.TensorProduct.lift_tmul, Algebra.TensorProduct.productMap, Algebra.TensorProduct.basis, Algebra.TensorProduct.basis_apply, LinearMap.baseChange_tmul, TensorProduct.isBaseChange, IsBaseChange.lift, IsBaseChange.lift_eq, LinearMap.toMatrix_baseChange, TensorProduct.AlgebraTensorModule.cancelBaseChange]
+  E2: [Algebra.TensorProduct.includeLeft, Algebra.TensorProduct.includeRight, Algebra.TensorProduct.tmul_mul_tmul, Algebra.TensorProduct.lift_tmul, Algebra.TensorProduct.productMap, Algebra.TensorProduct.basis, Algebra.TensorProduct.basis_apply, LinearMap.baseChange_tmul, TensorProduct.isBaseChange, IsBaseChange.lift, IsBaseChange.lift_eq, LinearMap.toMatrix_baseChange, TensorProduct.AlgebraTensorModule.cancelBaseChange, Algebra.TensorProduct.liftEquiv, Algebra.TensorProduct.leftAlgebra, Algebra.TensorProduct.instFree]
   E1: auto
+lower:
+  Algebra.TensorProduct.basis: "the extension of scalars of a basis, the API behind LinearMap.toMatrix_baseChange"
+  TensorProduct.isBaseChange: "the basic example of IsBaseChange: the map from M to the tensor product with S"
+  Algebra.TensorProduct.liftEquiv: "the form of Algebra.TensorProduct.lift as a bijection, with the inverse given by composition with the inclusions"
+  Algebra.TensorProduct.leftAlgebra: "the API of Algebra.TensorProduct.instAlgebra: the scalars of the left factor act on the tensor product"
+  Algebra.TensorProduct.instFree: "a corollary of Algebra.TensorProduct.basis"
 families: []
 requires: [V07.C01, V07.C02, V06.C01, V06.C08]
 reads_with: []
@@ -39,6 +45,8 @@ The action exists: for fixed $s'$, multiplication by $s'$ is an $R$-linear map $
 
 **Definition (Tensor product of algebras).** Let $A$ and $B$ be $R$-algebras. The algebra $A \otimes B$ is the module $A \otimes B$ with the product given on pure tensors by $(a \otimes b)(a' \otimes b') = a a' \otimes b b'$ and the unit $1 \otimes 1$. The maps $\iota_A(a) = a \otimes 1$ and $\iota_B(b) = 1 \otimes b$ are the inclusions.
 
+**Definition (Scalars from the left factor).** Let $S$ be a commutative ring, and let $A$ be an $S$-algebra such that the actions of $R$ and $S$ on $A$ commute. Then $A \otimes B$ is an $S$-algebra, with $s \cdot (a \otimes b) = (s a) \otimes b$ and the algebra map $s \mapsto (s \cdot 1) \otimes 1$. This structure lets the universal property below produce $S$-algebra maps. For $A = S$ it is the $S$-algebra $S \otimes B$ of the base change of $B$.
+
 **Definition (Base change, abstract form).** An $R$-linear map $g : M \to N$ to an $S$-module $N$ is a base change of $M$ to $S$ if the $S$-linear map $S \otimes M \to N$, $s \otimes m \mapsto s \cdot g(m)$, is bijective.
 
 ::: mathlib
@@ -64,7 +72,7 @@ The predicate `IsBaseChange S f` for `f : M →ₗ[R] N`, defined through `IsTen
 
 *Proof.* The map $(s, m) \mapsto s \cdot h(m)$ is $R$-bilinear, so it induces an $R$-linear map $\bar h$ by Section 1. It is $S$-linear: $\bar h(s'(s \otimes m)) = s' s \cdot h(m) = s' \cdot \bar h(s \otimes m)$ on pure tensors, and both sides are additive. Uniqueness: an $S$-linear map with $\bar h(1 \otimes m) = h(m)$ satisfies $\bar h(s \otimes m) = \bar h(s \cdot (1 \otimes m)) = s \cdot h(m)$, and pure tensors generate. $\square$
 
-So $\operatorname{Hom}_S(S \otimes M, P) \cong \operatorname{Hom}_R(M, P)$, and $\iota : M \to S \otimes M$ is a base change in the abstract sense.
+So $\operatorname{Hom}_S(S \otimes M, P) \cong \operatorname{Hom}_R(M, P)$, and $\iota : M \to S \otimes M$ is a base change in the abstract sense: the induced map $s \otimes m \mapsto s \cdot (1 \otimes m) = s \otimes m$ is the identity.
 
 ::: mathlib
 `IsBaseChange.lift` · `Mathlib.RingTheory.IsTensorProduct`
@@ -87,6 +95,10 @@ From `b : Basis ι R M`, the `A`-basis `Algebra.TensorProduct.basis A b` of `A �
 <?decl Algebra.TensorProduct.basis?>
 <?decl LinearMap.toMatrix_baseChange?>
 :::
+
+**Corollary.** If $M$ is a free $R$-module, then $S \otimes M$ is a free $S$-module.
+
+*Proof.* Choose a basis of $M$ and apply the theorem. $\square$
 
 **Theorem (The algebra $A \otimes B$).** The product of the definition exists, and it makes $A \otimes B$ an $R$-algebra with the unit $1 \otimes 1$ and the algebra map $\eta(r) = r \cdot (1 \otimes 1)$. The inclusions $\iota_A$ and $\iota_B$ are algebra maps, and their images commute: $\iota_A(a) \, \iota_B(b) = a \otimes b = \iota_B(b) \, \iota_A(a)$. If $A$ and $B$ are commutative, so is $A \otimes B$.
 
@@ -122,6 +134,10 @@ The rule `a₁ ⊗ₜ b₁ * a₂ ⊗ₜ b₂ = (a₁ * a₂) ⊗ₜ (b₁ * b�
 
 **Corollary (Coproduct).** If $A$, $B$ and $C$ are commutative, the hypothesis holds always. So $A \otimes B$, with $\iota_A$ and $\iota_B$, is the coproduct of $A$ and $B$ in the category of commutative $R$-algebras.
 
+**Corollary.** The map $h \mapsto (h \circ \iota_A, h \circ \iota_B)$ is a bijection from the algebra maps $A \otimes B \to C$ to the pairs $(f, g)$ of algebra maps with commuting images.
+
+*Proof.* The pair $(h \circ \iota_A, h \circ \iota_B)$ has commuting images, since $\iota_A(a)$ and $\iota_B(b)$ commute. The theorem gives the inverse map, and its uniqueness part shows that the two maps are inverse. $\square$
+
 ::: mathlib
 `Algebra.TensorProduct.lift` · `Mathlib.RingTheory.TensorProduct.Maps`
 
@@ -151,7 +167,11 @@ since $2 = 0$ in $\mathbb{Z}/2$. So the tensor product of a field and a ring wit
 
 ### The library around it
 
-Mathlib states most results on base change with `IsBaseChange`, so that a localization can be used where a tensor product is expected. The universal property of the algebra is also an equivalence, `Algebra.TensorProduct.liftEquiv`.
+Mathlib states most results on base change with `IsBaseChange`, so that a localization can be used where a tensor product is expected. The universal property of the algebra is also an equivalence:
+
+- `Algebra.TensorProduct.liftEquiv`: the bijection of the last corollary, from the subtype of pairs `(f, g)` with `∀ x y, Commute (f x) (g y)` to `A ⊗[R] B →ₐ[S] C`.
+- `Algebra.TensorProduct.leftAlgebra`: the instance `Algebra S (A ⊗[R] B)` for an `S`-algebra `A` with `SMulCommClass R S A`.
+- `Algebra.TensorProduct.instFree`: the instance `Module.Free A (A ⊗[R] M)` for a free `R`-module `M`, built from `Algebra.TensorProduct.basis`.
 
 The universal property of extension of scalars has its own names in the module `Mathlib.LinearAlgebra.TensorProduct.Lift`. For an $A$-module $N$ and an $R$-linear map $l : M \to N$, the $A$-linear map `LinearMap.liftBaseChange A l` is the map $\bar l$ of the theorem above, with `LinearMap.liftBaseChange_tmul` for $\bar l(a \otimes m) = a \cdot l(m)$. The bijection $l \mapsto \bar l$ is the $A$-linear equivalence `LinearMap.liftBaseChangeEquiv`. The lemma `LinearMap.range_liftBaseChange` says that the range of $\bar l$ is the $A$-span of the range of $l$, and `LinearMap.liftBaseChange_comp` says that $\overline{l \circ l'} = \bar l \circ l'_A$.
 

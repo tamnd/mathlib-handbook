@@ -8,8 +8,13 @@ modules:
   - Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
 explains:
   E3: [AlternatingMap, AlternatingMap.map_perm, MultilinearMap.alternatization]
-  E2: [AlternatingMap.map_eq_zero_of_eq, AlternatingMap.map_swap, AlternatingMap.map_eq_zero_of_not_injective, AlternatingMap.map_linearDependent, MultilinearMap.alternatization_apply, AlternatingMap.coe_alternatization, AlternatingMap.domCoprod, Equiv.Perm.ModSumCongr, MultilinearMap.domCoprod_alternatization_eq, Module.Basis.ext_alternating, AlternatingMap.domDomCongr, AlternatingMap.curryLeft, AlternatingMap.alternatizeUncurryFin]
+  E2: [AlternatingMap.alternatizeUncurryFin_curryLeft, AlternatingMap.alternatizeUncurryFin_alternatizeUncurryFinLM_comp_of_symmetric, AlternatingMap.map_eq_zero_of_eq, AlternatingMap.map_swap, AlternatingMap.map_eq_zero_of_not_injective, AlternatingMap.map_linearDependent, MultilinearMap.alternatization_apply, AlternatingMap.coe_alternatization, AlternatingMap.domCoprod, Equiv.Perm.ModSumCongr, MultilinearMap.domCoprod_alternatization_eq, Module.Basis.ext_alternating, AlternatingMap.domDomCongr, AlternatingMap.curryLeft, AlternatingMap.alternatizeUncurryFin]
   E1: auto
+lower:
+  AlternatingMap.domDomCongr: "the renaming of the places of an alternating map along a bijection, the alternating form of `MultilinearMap.domDomCongr`"
+  AlternatingMap.curryLeft: "the alternating form of `MultilinearMap.curryLeft`, inverse to `AlternatingMap.alternatizeUncurryFin` up to the factor n + 1"
+  AlternatingMap.alternatizeUncurryFin_curryLeft: "the round trip formula between `AlternatingMap.curryLeft` and `AlternatingMap.alternatizeUncurryFin`, a consequence of `AlternatingMap.map_perm`"
+  AlternatingMap.alternatizeUncurryFin_alternatizeUncurryFinLM_comp_of_symmetric: "the algebraic step of the rule d d = 0 for the exterior derivative, a special case of `AlternatingMap.alternatizeUncurryFin_alternatizeUncurryFinLM_comp_apply`"
 families: []
 requires: [V07.C02, V07.C04, V05.C07]
 reads_with: []
@@ -140,6 +145,44 @@ The determinant `e.det : M [⋀^ι]→ₗ[R] R` of a basis. The lemma `Alternati
 <?decl AlternatingMap.map_basis_eq_zero_iff?>
 :::
 
+### Renaming, currying and uncurrying
+
+These results move between alternating maps with different sets of places. The exterior derivative of differential forms (Volume 23, Chapter 8, Section 1) uses them.
+
+**Proposition (Renaming the places).** Let $e : \iota \to \iota'$ be a bijection. For $f \in \operatorname{Alt}^\iota_R(M; N)$, the map $v \mapsto f(v \circ e)$ on $M^{\iota'}$ is alternating, and $f \mapsto f(\cdot \circ e)$ is an isomorphism $\operatorname{Alt}^\iota_R(M; N) \cong \operatorname{Alt}^{\iota'}_R(M; N)$.
+
+*Proof.* The map is multilinear, since each place of $v \circ e$ is one place of $v$. If $v_i = v_j$ with $i \neq j$, then $v \circ e$ has equal entries at the two places $e^{-1}(i) \neq e^{-1}(j)$, so $f(v \circ e) = 0$. The map built from $e^{-1}$ is the inverse. $\square$
+
+**Proposition (Currying).** Let $f \in \operatorname{Alt}^{n+1}_R(M; N)$ and $x \in M$. Then $f_x(v_1, \dots, v_n) = f(x, v_1, \dots, v_n)$ lies in $\operatorname{Alt}^n_R(M; N)$, and $x \mapsto f_x$ is linear.
+
+*Proof.* By the currying theorem of Section 2, $f_x$ is multilinear and linear in $x$. If $v_i = v_j$ with $i \neq j$, then $(x, v_1, \dots, v_n)$ has equal entries at the places $i$ and $j$ of the second block, so $f_x(v) = 0$. $\square$
+
+To go back, let $g : M \to \operatorname{Alt}^n_R(M; N)$ be linear. For a tuple $v = (v_0, \dots, v_n)$ write $v^{(i)}$ for the tuple of $n$ vectors with $v_i$ removed. Put
+$$U(g)(v) = \sum_{i = 0}^{n} (-1)^i \, g(v_i)(v^{(i)}).$$
+The map $U(g)$ is alternating of $n + 1$ arguments: if $v_i = v_j$ with $i < j$, each term with $k \neq i, j$ vanishes, and the two remaining terms cancel, since $v^{(i)}$ and $v^{(j)}$ differ by a cyclic permutation of $j - i$ entries, of sign $(-1)^{j - i - 1}$.
+
+**Proposition (The round trip).** For $f \in \operatorname{Alt}^{n+1}_R(M; N)$, $U(x \mapsto f_x) = (n + 1) f$.
+
+*Proof.* The term $i$ of the sum is $(-1)^i f(v_i, v^{(i)})$. The tuple $(v_i, v^{(i)})$ is $v$ composed with a cycle of $i + 1$ places, which is a product of $i$ transpositions. By the theorem on permutations, $f(v_i, v^{(i)}) = (-1)^i f(v)$. So each of the $n + 1$ terms equals $f(v)$. $\square$
+
+**Proposition (Symmetric maps uncurry to zero).** Let $g : M \times M \to \operatorname{Alt}^n_R(M; N)$ be bilinear with $g(x, y) = g(y, x)$, and let $G(x) = U(g(x, \cdot))$, a linear map $M \to \operatorname{Alt}^{n+1}_R(M; N)$. Then $U(G) = 0$.
+
+*Proof.* Expand $U(G)(v)$ for $v = (v_0, \dots, v_{n+1})$ twice. For $i < j$, let $w$ be $v$ with both $v_i$ and $v_j$ removed. The outer index $i$ with the inner vector $v_j$, at the place $j - 1$ of $v^{(i)}$, gives $(-1)^{i + j - 1} g(v_i, v_j)(w)$. The outer index $j$ with the inner vector $v_i$, at the place $i$ of $v^{(j)}$, gives $(-1)^{i + j} g(v_j, v_i)(w)$. By the symmetry of $g$, the two terms cancel. Each term of the double sum is one of these, so $U(G)(v) = 0$. $\square$
+
+For the exterior derivative, $g$ is the second derivative of a form, which is symmetric by the theorem of Schwarz. The proposition then gives $d \circ d = 0$.
+
+::: mathlib
+`AlternatingMap.curryLeft` · `Mathlib.LinearAlgebra.Alternating.Curry`
+
+The map $f \mapsto (x \mapsto f_x)$ for `f : M [⋀^Fin n.succ]→ₗ[R] N`, with `curryLeft f x v = f (Matrix.vecCons x v)`. The map $U$ is `AlternatingMap.alternatizeUncurryFin`, over a commutative ring. The round trip is `AlternatingMap.alternatizeUncurryFin_curryLeft`, with the factor `(n + 1) •`. The last proposition is `AlternatingMap.alternatizeUncurryFin_alternatizeUncurryFinLM_comp_of_symmetric`, where `AlternatingMap.alternatizeUncurryFinLM` is $U$ as a linear map. The renaming is `AlternatingMap.domDomCongr`.
+
+<?decl AlternatingMap.curryLeft?>
+<?decl AlternatingMap.alternatizeUncurryFin?>
+<?decl AlternatingMap.alternatizeUncurryFin_curryLeft?>
+<?decl AlternatingMap.alternatizeUncurryFin_alternatizeUncurryFinLM_comp_of_symmetric?>
+<?decl AlternatingMap.domDomCongr?>
+:::
+
 ### Examples
 
 **Example (The product of two linear forms).** For $k = l = 1$ the subgroup $S_1 \times S_1$ is trivial, so $(\alpha \wedge \beta)(u, v) = \alpha(u) \beta(v) - \alpha(v) \beta(u)$. On $\mathbb{Q}^3$ take $\alpha = x_1 + x_2$ and $\beta = x_3$, with $u = (1, 0, 2)$ and $v = (0, 1, 1)$. Then $\alpha(u) = 1$, $\beta(v) = 1$, $\alpha(v) = 1$ and $\beta(u) = 2$, so $(\alpha \wedge \beta)(u, v) = 1 - 2 = -1$.
@@ -150,7 +193,7 @@ The determinant `e.det : M [⋀^ι]→ₗ[R] R` of a basis. The lemma `Alternati
 
 ### The library around it
 
-The map `AlternatingMap.curryLeft` turns $f \in \operatorname{Alt}^{n+1}(M; N)$ into a linear map $M \to \operatorname{Alt}^n(M; N)$, and `AlternatingMap.alternatizeUncurryFin` goes back with alternating signs. Chapter 4 turns alternating maps into linear maps on $\bigwedge^n M$.
+Chapter 4 turns alternating maps into linear maps on $\bigwedge^n M$.
 
 ### Exercises
 
