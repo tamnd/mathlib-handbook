@@ -13,6 +13,8 @@ explains:
   E3: [IsDomain]
   E2: [Int.units_eq_one_or, Int.units_ne_iff_eq_neg, isDomain_iff_noZeroDivisors_and_nontrivial, NoZeroDivisors.to_isDomain, IsDomain.to_noZeroDivisors]
   E1: auto
+lower:
+  Int.units_eq_one_or: "the form for the bundled units of the fact Int.isUnit_iff, which states the same result for IsUnit"
 families: []
 requires: [V06.C01, V06.C02, V05.C01]
 reads_with: ["MIL"]

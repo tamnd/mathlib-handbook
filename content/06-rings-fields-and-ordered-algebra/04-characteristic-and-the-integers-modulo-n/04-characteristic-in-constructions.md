@@ -21,6 +21,9 @@ modules:
 explains:
   E2: [CharP.natCast_eq_natCast, RingHom.charP_iff, Prod.charP, CharP.quotient_iff, charP_of_card_eq_prime, charP_zero_or_prime_power, split_by_characteristic, CharP.isUnit_natCast_iff, CharTwo.add_sq]
   E1: auto
+lower:
+  charP_zero_or_prime_power: "the case of a local ring of the dichotomy CharP.char_is_prime_or_zero, with a short proof by coprime factors"
+  split_by_characteristic: "the general rule of proof by cases, which follows from split_equalCharZero_mixedCharZero of Section 6"
 families: []
 requires: [V06.C01, V06.C02, V06.C03, V02]
 reads_with: []
@@ -79,7 +82,7 @@ A local ring has characteristic zero or a prime power: this is `charP_zero_or_pr
 
 #### Equal and mixed characteristic
 
-A commutative ring $R$ of characteristic zero can have quotients of characteristic $p$, as $\mathbb{Z} \to \mathbb{Z}/p$ shows. The class `MixedCharZero R p` records this: $R$ has characteristic zero and some proper ideal $I$ has `CharP (R ⧸ I) p`. The lemma `MixedCharZero.reduce_to_maximal_ideal` says that the ideal can be taken maximal when $p$ is prime. A ring of characteristic zero with no such quotient is of equal characteristic zero, and `EqualCharZero.nonempty_algebraRat_iff` says that this is the case if and only if $R$ is a $\mathbb{Q}$-algebra. The theorem `split_by_characteristic` puts the cases together: to prove a statement $P$ about $R$, it suffices to prove $P$ when $R$ has characteristic $p \ne 0$, when $R$ is a $\mathbb{Q}$-algebra, and when $R$ has mixed characteristic $(0, p)$ for a prime $p$. The variants `split_by_characteristic_domain` and `split_by_characteristic_localRing` restrict the first case to a prime $p$ and to a prime power $p$.
+A commutative ring $R$ of characteristic zero can have quotients of characteristic $p$, as $\mathbb{Z} \to \mathbb{Z}/p$ shows. The class `MixedCharZero R p` records this: $R$ has characteristic zero and some proper ideal $I$ has `CharP (R ⧸ I) p`. The lemma `MixedCharZero.reduce_to_maximal_ideal` says that the ideal can be taken maximal when $p$ is prime. A ring of characteristic zero with no such quotient is of equal characteristic zero, and `EqualCharZero.nonempty_algebraRat_iff` says that this is the case if and only if $R$ is a $\mathbb{Q}$-algebra. The theorem `split_by_characteristic` puts the cases together: to prove a statement $P$ about $R$, it suffices to prove $P$ when $R$ has characteristic $p \ne 0$, when $R$ is a $\mathbb{Q}$-algebra, and when $R$ has mixed characteristic $(0, p)$ for a prime $p$. The proof applies `split_equalCharZero_mixedCharZero` when the characteristic is $0$, and reduces $p$ to a prime by `MixedCharZero.reduce_to_p_prime`. Section 6 proves these results in full. The variants `split_by_characteristic_domain` and `split_by_characteristic_localRing` restrict the first case to a prime $p$ and to a prime power $p$.
 
 #### Invertible natural numbers
 

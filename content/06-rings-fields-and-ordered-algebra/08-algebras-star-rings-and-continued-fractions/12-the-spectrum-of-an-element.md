@@ -8,6 +8,11 @@ modules:
 explains:
   E2: [spectrum.mem_iff, spectrum.zero_mem_iff, spectrum.nonzero_mul_comm, spectrum.add_singleton_eq, spectrum.resolvent_sub_resolvent, AlgHom.spectrum_apply_subset, AlgHom.apply_mem_spectrum, isQuasiregular_iff_isUnit, Unitization.quasispectrum_eq_spectrum_inr, Pi.spectrum_eq]
   E1: auto
+lower:
+  spectrum.resolvent_sub_resolvent: "an identity for the resolvent of the definition spectrum, a tool of the analytic theory in Volume 16"
+  Pi.spectrum_eq: "the computation of the definition spectrum in a product of algebras, from Pi.isUnit_iff"
+  isQuasiregular_iff_isUnit: "the link between IsQuasiregular and IsUnit in a unital ring, a step of quasispectrum_eq_spectrum_union"
+  Unitization.quasispectrum_eq_spectrum_inr: "the link between quasispectrum and the definition spectrum through Unitization, proved from Unitization.isQuasiregular_inr_iff"
 families: []
 requires: [V06.C01, V06.C03, V05]
 reads_with: []
@@ -57,7 +62,7 @@ The proof of `spectrum.add_singleton_eq` is one line: $\uparrow(s + r) - (a + \u
 
 The spectra of $ab$ and $ba$ agree away from $0$. The theorem `spectrum.nonzero_mul_comm` says $\sigma(ab) \setminus \{0\} = \sigma(ba) \setminus \{0\}$ over a field, and `spectrum.unit_mem_mul_comm` says the same for units of a ring. The proof uses Jacobson's lemma: $1 - ab$ is a unit exactly when $1 - ba$ is. If $c$ is the inverse of $1 - ab$, then $1 + bca$ is the inverse of $1 - ba$, because
 $$(1 - ba)(1 + bca) = 1 - ba + b(1 - ab)ca = 1 - ba + ba = 1,$$
-and in the same way on the other side. For $r \neq 0$ apply this to $r^{-1} a$ and $b$. The value $0$ can differ: the shift operators $S, T$ on sequences with $TS = 1$ and $ST \neq 1$ give $0 \notin \sigma(TS)$ and $0 \in \sigma(ST)$.
+and in the same way on the other side. For $r \neq 0$ apply this to $r^{-1} a$ and $b$. Section 15 gives the full proof. The value $0$ can differ: the shift operators $S, T$ on sequences with $TS = 1$ and $ST \neq 1$ give $0 \notin \sigma(TS)$ and $0 \in \sigma(ST)$.
 
 #### The resolvent identity
 
@@ -79,7 +84,7 @@ A non-unital algebra has no units, so the definition of the spectrum must change
 
 The quasispectrum `quasispectrum R a` is the set of $r$ such that $r$ is not a unit of $R$, or $r$ is a unit and $-r^{-1} a$ is not quasiregular. In a unital algebra, for a unit $r$, $1 - r^{-1} a$ is a unit exactly when $r - a$ is, so the quasispectrum is the spectrum with the nonunits of $R$ added: `quasispectrum_eq_spectrum_union` says this. Over a field this is $\sigma(a) \cup \{0\}$, by `quasispectrum_eq_spectrum_union_zero`, and `mem_quasispectrum_iff` is the pointwise form. So `quasispectrum.zero_mem` says $0$ is always in the quasispectrum, and `spectrum_subset_quasispectrum` says that the spectrum is a subset.
 
-The unitization connects the two notions. The theorem `Unitization.quasispectrum_eq_spectrum_inr` says that the quasispectrum of $a \in A$ equals the spectrum of $(0, a)$ in `Unitization R A`, over a field. Proof sketch: for $r \neq 0$, the element $(r, -a) = r(1, -r^{-1}a)$ is a unit exactly when $-r^{-1}a$ is quasiregular in $A$, by the identity for the circle product; and $0$ is in both sets because $(0, -a)$ is never a unit, its first coordinate being $0$. The more general `Unitization.spectrum_eq_vadd_quasispectrum` says $\sigma((r, a)) = r + \sigma'(a)$. The multiplicative equivalence `Unitization.unitsFstOne_mulEquiv_quasiregular` identifies the units of the unitization with first coordinate $1$ and the quasiregular elements of $A$.
+The unitization connects the two notions. The theorem `Unitization.quasispectrum_eq_spectrum_inr` says that the quasispectrum of $a \in A$ equals the spectrum of $(0, a)$ in `Unitization R A`, over a commutative ring $R$. Proof: for a unit $r$ of $R$, the element $(r, -a) = r(1, -r^{-1}a)$ is a unit exactly when $-r^{-1}a$ is quasiregular in the unitization, by the identity for the circle product, and so exactly when it is quasiregular in $A$, by `Unitization.isQuasiregular_inr_iff` of Section 15. A non-unit $r$ is in both sets: in the quasispectrum by the definition, and in the spectrum because the first coordinate $r$ of $(r, -a)$ is not a unit. $\square$ The more general `Unitization.spectrum_eq_vadd_quasispectrum` says $\sigma((r, a)) = r + \sigma'(a)$. The multiplicative equivalence `Unitization.unitsFstOne_mulEquiv_quasiregular` identifies the units of the unitization with first coordinate $1$ and the quasiregular elements of $A$.
 
 The rest of the quasispectrum API repeats the spectrum API. `quasispectrum.mul_comm` says $\sigma'(ab) = \sigma'(ba)$, with no exception at $0$ since $0$ lies in both. `NonUnitalAlgHom.quasispectrum_apply_subset` says that a non-unital map shrinks the quasispectrum.
 

@@ -11,7 +11,7 @@ modules:
   - Mathlib.Algebra.Order.Round
   - Mathlib.Algebra.Order.Nonneg.Floor
 explains:
-  E2: [Int.floor_add_eq_or, Int.ceil_neg, Int.fract_neg, Int.fract_eq_fract, Int.map_floor, Nat.floor_div_eq_div, Int.sum_floor_add_div, le_floorDiv_iff_smul_le, round_eq, abs_sub_round]
+  E2: [Int.floor_add_eq_or, Int.ceil_neg, Int.fract_neg, Int.fract_eq_fract, Int.map_floor, Nat.floor_div_eq_div, le_floorDiv_iff_smul_le, round_eq, abs_sub_round]
   E1: auto
 families: []
 requires: [V06.C03, V04]
@@ -73,7 +73,7 @@ The norm_num extension `Mathlib.Meta.NormNum.evalNatFloor` computes $\lfloor q \
 
 The module `Mathlib.Algebra.Order.Floor.BigOperators` proves Hermite's identity, `Int.sum_floor_add_div`:
 $$\sum_{i=0}^{n-1} \left\lfloor x + \frac{i}{n} \right\rfloor = \lfloor n x \rfloor.$$
-Proof sketch: both sides increase by $n$ when $x$ increases by $1$, so it is enough to prove the identity for $x \in [0, 1)$. Write $x \in [k/n, (k+1)/n)$. Then $\lfloor x + i/n \rfloor$ is $1$ for $i \ge n - k$ and $0$ otherwise, so the sum is $k$, and $\lfloor nx \rfloor = k$. The integer version `Int.sum_range_add_ediv` says $\sum_{i < n} \lfloor (m + i)/n \rfloor = m$.
+Proof sketch: both sides increase by $n$ when $x$ increases by $1$, so it is enough to prove the identity for $x \in [0, 1)$. Write $x \in [k/n, (k+1)/n)$. Then $\lfloor x + i/n \rfloor$ is $1$ for $i \ge n - k$ and $0$ otherwise, so the sum is $k$, and $\lfloor nx \rfloor = k$. Section 13 proves the identity in full. The integer version `Int.sum_range_add_ediv` says $\sum_{i < n} \lfloor (m + i)/n \rfloor = m$.
 
 #### Rounding
 

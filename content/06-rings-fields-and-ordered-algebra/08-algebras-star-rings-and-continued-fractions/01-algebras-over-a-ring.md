@@ -11,6 +11,8 @@ explains:
   E3: [Algebra, AlgHom, Subalgebra, Module.End.instAlgebra]
   E2: [Algebra.algebraMap, Algebra.smul_def, Algebra.commutes, Algebra.algebraMap_eq_smul_one, Algebra.ofModule, RingHom.toAlgebra, Algebra.id, Ring.toIntAlgebra, algebraMap_int_eq, DivisionRing.toRatAlgebra, AlgHom.commutes, AlgHom.toRingHom, AlgEquiv, Subalgebra.algebraMap_mem, Algebra.adjoin, Algebra.adjoin_le, Algebra.subset_adjoin, Module.algebraMap_end_eq_smul_id]
   E1: auto
+lower:
+  AlgEquiv: "the bijective case of the definition AlgHom, with the inverse bundled"
 families: []
 requires: [V06.C05, V06.C07]
 reads_with: ["MIL"]

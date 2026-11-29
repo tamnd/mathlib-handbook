@@ -16,6 +16,11 @@ modules:
 explains:
   E2: [Algebra.IsCentral.center_eq_bot, Algebra.IsCentral.matrix, Algebra.IsCentral.left_of_tensor, Algebra.IsCentral.baseField_essentially_unique, commute_lmul_rmul, LeftPreLieRing.instLieAdmissibleRing, DualNumber.eps_mul_eps, DualNumber.lift, Quaternion.dualNumberEquiv]
   E1: auto
+lower:
+  Algebra.IsCentral.center_eq_bot: "the equality form of the field Algebra.IsCentral.out of the class Algebra.IsCentral"
+  Algebra.IsCentral.baseField_essentially_unique: "a consequence of Algebra.IsCentral.center_eq_bot for a tower of fields"
+  DualNumber.lift: "the universal property TrivSqZeroExt.liftEquiv of Section 6 in the case M = A, with the map m to f(m)e on the second part"
+  Quaternion.dualNumberEquiv: "a change of the order of two constructions over a commutative ring; its proof is a check on the eight components, as for Matrix.dualNumberEquiv"
 families: []
 requires: [V06.C01, V06.C03, V05]
 reads_with: []
@@ -56,7 +61,7 @@ The module `Mathlib.Algebra.Central.End` treats $\operatorname{End}_R(M)$ for a 
 
 #### Tensor products
 
-The module `Mathlib.Algebra.Central.TensorProduct` proves that the factors of a central tensor product are central. The theorem `Algebra.IsCentral.left_of_tensor` takes $K$-algebras $B$ and $C$ with $B$ flat over $K$ and `algebraMap K C` injective. If $B \otimes_K C$ is central, then $B$ is central. The theorem `Algebra.IsCentral.right_of_tensor` is the mirror form, with $C$ flat and `algebraMap K B` injective. Proof sketch: the map $b \mapsto b \otimes 1$ sends $Z(B)$ into the center of $B \otimes_K C$, by `Algebra.TensorProduct.includeLeft_map_center_le`. So for $b \in Z(B)$ there is $a \in K$ with $b \otimes 1 = a \cdot 1 \otimes 1 = (a \cdot 1) \otimes 1$. The map $b \mapsto b \otimes 1$ is injective, because $B$ is flat and $K \to C$ is injective. So $b = a \cdot 1$. Over a field every module is flat, and a nonzero algebra has an injective structure map, so `Algebra.IsCentral.left_of_tensor_of_field` asks only that $C$ is nontrivial.
+The module `Mathlib.Algebra.Central.TensorProduct` proves that the factors of a central tensor product are central. The theorem `Algebra.IsCentral.left_of_tensor` takes $K$-algebras $B$ and $C$ with $B$ flat over $K$ and `algebraMap K C` injective. If $B \otimes_K C$ is central, then $B$ is central. The theorem `Algebra.IsCentral.right_of_tensor` is the mirror form, with $C$ flat and `algebraMap K B` injective. Proof sketch: the map $b \mapsto b \otimes 1$ sends $Z(B)$ into the center of $B \otimes_K C$, by `Algebra.TensorProduct.includeLeft_map_center_le`. So for $b \in Z(B)$ there is $a \in K$ with $b \otimes 1 = a \cdot 1 \otimes 1 = (a \cdot 1) \otimes 1$. The map $b \mapsto b \otimes 1$ is injective, because $B$ is flat and $K \to C$ is injective. So $b = a \cdot 1$. Over a field every module is flat, and a nonzero algebra has an injective structure map, so `Algebra.IsCentral.left_of_tensor_of_field` asks only that $C$ is nontrivial. Section 18 proves this case on paper.
 
 #### Jordan algebras
 

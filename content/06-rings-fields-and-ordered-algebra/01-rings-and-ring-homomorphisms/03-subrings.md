@@ -15,6 +15,9 @@ explains:
   E3: [Subring, Subring.closure, RingHom.range]
   E2: [Subsemiring, Subring.center, Subring.mem_center_iff, Subring.closure_le, Subring.closure_induction, Subring.mem_closure, Subring.mem_sInf, Subring.mem_bot, RingHom.eqOn_set_closure, RingHom.mem_range, RingHom.rangeRestrict, Subring.map, Subring.comap, Subring.subtype, Subring.toRing]
   E1: auto
+lower:
+  Subsemiring: "the form of Subring without negation, for semirings such as the natural numbers; Subring extends it"
+  Subring.center: "the set Set.center as a subring; its use goes through the rule Subring.mem_center_iff"
 families: []
 requires: [V05.C03]
 reads_with: ["MIL"]
@@ -213,7 +216,7 @@ Common errors of a learner:
 
 The generated subring $\mathbb{Z}[\alpha]$ for an algebraic number $\alpha$ appears in the work of Kummer and Dedekind in the nineteenth century, as the ring of the values of integer polynomials at $\alpha$. Dedekind saw that $\mathbb{Z}[\alpha]$ is often smaller than the ring of all algebraic integers of $\mathbb{Q}(\alpha)$, as in Exercise 1, where $\mathbb{Z}[\sqrt{-3}]$ is strictly smaller than $\mathbb{Z}[\omega]$. The standard references are Dummit and Foote, *Abstract Algebra*, Section 7.1, and Jacobson, *Basic Algebra I*, Chapter 2.
 
-In Mathlib the file `Mathlib/Algebra/Ring/Subring/Basic.lean` has its origin in the Lean 3 file of Ashvni Narayanan (2020), which followed the earlier files on subgroups and subsemirings. The `SetLike` class, which gives the membership and the generic lemmas, came in 2021.
+In Mathlib the file `Mathlib/Algebra/Ring/Subring/Basic.lean` follows the same pattern as the files on subgroups and subsemirings. The `SetLike` class gives the membership and the generic lemmas.
 
 ### Reference
 

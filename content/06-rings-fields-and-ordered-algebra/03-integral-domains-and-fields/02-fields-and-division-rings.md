@@ -22,8 +22,10 @@ modules:
   - Mathlib.Algebra.Field.ULift
 explains:
   E3: [DivisionRing, Field, IsField]
-  E2: [Semifield, IsField.toField, Field.toIsField, Subfield.closure, Field.isDomain, DivisionRing.isDomain]
+  E2: [IsField.toField, Field.toIsField, Subfield.closure, Field.isDomain, DivisionRing.isDomain]
   E1: auto
+lower:
+  Subfield.closure: "the generated subfield is a basic construction; Section 4 proves its properties"
 families: []
 requires: [V06.C01, V06.C02]
 reads_with: ["MIL"]
@@ -64,13 +66,7 @@ So in a division ring the nonzero elements form a group $D^\times = D \setminus 
 <?decl Field?>
 :::
 
-::: mathlib
-`Semifield` · `Mathlib.Algebra.Field.Defs`
-
-A commutative semiring with inverses of nonzero elements. The nonnegative rationals `ℚ≥0` and the nonnegative reals `ℝ≥0` are semifields. Many lemmas about division are proved for a `Semifield` or a `DivisionSemiring`, so that they apply to these types too.
-
-<?decl Semifield?>
-:::
+The weaker classes `DivisionSemiring` and `Semifield`, with the examples $\mathbb{Q}_{\ge 0}$ and $\mathbb{R}_{\ge 0}$, are defined in Section 4 of this chapter.
 
 **Definition (Field as a property).** A commutative ring $R$ *is a field* if $0 \ne 1$ in $R$ and each nonzero $a \in R$ has some $b$ with $a b = 1$.
 

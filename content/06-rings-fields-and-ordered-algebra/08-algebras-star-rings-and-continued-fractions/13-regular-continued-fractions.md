@@ -3,10 +3,23 @@ title: Regular continued fractions
 kind: theory
 modules:
   - Mathlib.Algebra.ContinuedFractions.Euler
+  - Mathlib.Algebra.ContinuedFractions.Basic
+  - Mathlib.Algebra.ContinuedFractions.Computation.Approximations
+  - Mathlib.Algebra.ContinuedFractions.Computation.ApproximationCorollaries
 explains:
   E3: [ContFract]
-  E2: [ContFract.of, SimpContFract.of_isContFract, SimpContFract.IsContFract, "ContFract.convs_eq_convs'", SimpContFract.convs_eq_sum_of_forall_le, "GenContFract.of_one_le_get?_partDen"]
+  E2: [ContFract.of, SimpContFract.of_isContFract, SimpContFract.IsContFract, "ContFract.convs_eq_convs'", SimpContFract.convs_eq_sum_of_forall_le, "GenContFract.of_one_le_get?_partDen", "GenContFract.convs'", "GenContFract.of_convs_eq_convs'", GenContFract.of_partNum_eq_one, GenContFract.exists_int_eq_of_partDen, "GenContFract.le_of_succ_get?_den", GenContFract.abs_sub_convs_le]
   E1: auto
+lower:
+  "ContFract.convs_eq_convs'": "the regular case of the agreement of the two convergents, which Section 16 treats"
+  ContFract.of: "the regular form of GenContFract.of, by the theorem that the algorithm gives a regular continued fraction"
+  "GenContFract.of_one_le_get?_partDen": "the bound on the terms in the proof that the algorithm gives a regular continued fraction"
+  "GenContFract.convs'": "the direct value of a finite fraction, a second definition of the convergents of Section 3"
+  "GenContFract.of_convs_eq_convs'": "the case of the expansion of the agreement of the two convergents, by the regular case"
+  GenContFract.of_partNum_eq_one: "a step of the proof that the algorithm gives a regular continued fraction"
+  GenContFract.exists_int_eq_of_partDen: "the terms of the algorithm are floors, so they are integers"
+  "GenContFract.le_of_succ_get?_den": "a one line consequence of the recurrence for the denominators"
+  GenContFract.abs_sub_convs_le: "the error bound of Section 3 in a general ordered field, with a short proof from the complete quotients"
 families: []
 requires: [V06.C05, V06.C07]
 reads_with: ["MIL"]
@@ -21,7 +34,7 @@ reviewed_by: []
 
 ### Overview
 
-Section 3 develops the algorithm of continued fractions, the convergents $p_n / q_n$ and the determinant identity. Its proofs use one hypothesis on the terms at many places: the terms $a_1, a_2, \dots$ are positive. This section gives a name to the continued fractions with this property, the regular continued fractions, and proves the facts that depend on it. The denominators $q_n$ are positive and grow at least as fast as the Fibonacci numbers. The convergents are the partial sums of an alternating series. The convergents of even index increase, those of odd index decrease, and each infinite regular continued fraction has a value. Last, the algorithm of Section 3 always gives a regular continued fraction.
+Section 3 develops the algorithm of continued fractions, the convergents $p_n / q_n$ and the determinant identity. Its proofs use one hypothesis on the terms at many places: the terms $a_1, a_2, \dots$ are positive. This section gives a name to the continued fractions with this property, the regular continued fractions, and proves the facts that depend on it. The denominators $q_n$ are positive and grow at least as fast as the Fibonacci numbers. The convergents are the partial sums of an alternating series. The convergents of even index increase, those of odd index decrease, and each infinite regular continued fraction has a value. Last, the algorithm of Section 3 always gives a regular continued fraction. Its terms are integers, its two kinds of convergents agree, and its convergents satisfy the error bound of Section 3 in each ordered field with a floor function.
 
 In Mathlib the regular continued fractions over a field $K$ form the type `ContFract K`.
 
@@ -86,6 +99,55 @@ The right side tends to $0$, so $x_e = x_o$. Call this limit $x$. Then $c_n \to 
 The statement `(SimpContFract.of v).IsContFract` for `v : K` in a linearly ordered field with `[FloorRing K]`. With it, `ContFract.of v` is the expansion of `v` as an element of `ContFract K`. The bound $a_n \ge 1$ itself is `GenContFract.of_one_le_get?_partDen`.
 
 <?decl SimpContFract.of_isContFract?>
+:::
+
+The expansion of $v$ has more properties than regularity. The next statements give them.
+
+- `ContFract.of`: the expansion of `v` as an element of `ContFract K`, by the theorem above.
+- `GenContFract.of_one_le_get?_partDen`: each partial denominator of `GenContFract.of v` is at least $1$.
+
+**Definition (Values of a fraction).** Let $h; (a_0, b_0), (a_1, b_1), \dots$ be a generalized continued fraction. Its *$n$-th value* is the value of the finite fraction $h + a_0 / (b_0 + a_1 / (b_1 + \cdots + a_{n-1} / b_{n-1}))$, computed from the inside out.
+
+*Proof idea.* The value is a fold over the first $n$ pairs, from the last pair to the first. It needs no continuants, so it can differ from the convergent $p_n / q_n$ when a denominator is $0$ on the way.
+
+::: mathlib
+`GenContFract.convs'` · `Mathlib.Algebra.ContinuedFractions.Basic`
+
+`g.convs' n : K` is the $n$-th value, and `g.convs : Stream' K` is the sequence of the convergents $p_n / q_n$ of Section 3.
+
+<?decl GenContFract.convs'?>
+:::
+
+**Proposition (The two convergents of the expansion).** For each $v \in K$, the convergents $p_n / q_n$ of the expansion of $v$ equal its $n$-th values, for each $n$.
+
+*Proof.* By the theorem above, the expansion is a regular continued fraction. For a regular continued fraction, the two convergents agree by `ContFract.convs_eq_convs'`, which is the theorem on convergents as values of Section 3. $\square$
+
+- `GenContFract.of_convs_eq_convs'`: the equality `(GenContFract.of v).convs = (GenContFract.of v).convs'`.
+
+**Proposition (Integer terms).** Each partial numerator of the expansion of $v$ is $1$, and each partial denominator is the image of an integer.
+
+*Proof.* The pair of index $n$ is $(1, \lfloor x_{n+1} \rfloor)$, with $x_{n+1}$ the complete quotient. The floor is an integer. $\square$
+
+- `GenContFract.of_partNum_eq_one`: a partial numerator `a` of `GenContFract.of v` is `1`.
+- `GenContFract.exists_int_eq_of_partDen`: a partial denominator `b` of `GenContFract.of v` is `↑z` for some `z : ℤ`.
+
+**Proposition (Growth of the denominators).** If $b$ is the partial denominator of index $n$ of the expansion of $v$, then $b q_n \le q_{n+1}$.
+
+*Proof.* The recurrence gives $q_{n+1} = b q_n + q_{n-1}$, and $q_{n-1} \ge 0$. $\square$
+
+- `GenContFract.le_of_succ_get?_den`: the inequality `b * (GenContFract.of v).dens n ≤ (GenContFract.of v).dens (n + 1)`.
+
+**Theorem (Error bound).** Let $K$ be an ordered field with a floor function and $v \in K$. If the expansion of $v$ does not stop at $n$, then
+$$\left| v - \frac{p_n}{q_n} \right| \le \frac{1}{q_n q_{n+1}}.$$
+
+*Proof.* Section 3 gives $v = [a_0; a_1, \dots, a_n, x_{n+1}]$, so $v = (x_{n+1} p_n + p_{n-1}) / (x_{n+1} q_n + q_{n-1})$ by the recurrences. The determinant identity then gives $v - p_n / q_n = \pm 1 / (q_n (x_{n+1} q_n + q_{n-1}))$. Since $x_{n+1} \ge a_{n+1}$, the second factor is at least $a_{n+1} q_n + q_{n-1} = q_{n+1}$. $\square$
+
+::: mathlib
+`GenContFract.abs_sub_convs_le` · `Mathlib.Algebra.ContinuedFractions.Computation.Approximations`
+
+The hypothesis is `¬(GenContFract.of v).TerminatedAt n`, and the bound is `1 / (dens n * dens (n + 1))`. The proof needs no completeness, so it holds in each ordered field with `[FloorRing K]`.
+
+<?decl GenContFract.abs_sub_convs_le?>
 :::
 
 ### Examples

@@ -7,6 +7,8 @@ modules:
 explains:
   E2: [QuaternionAlgebra.mul_star_eq_coe, QuaternionAlgebra.self_add_star, QuaternionAlgebra.starAe, QuaternionAlgebra.swapEquiv, "Quaternion.normSq_def'", Quaternion.normSq_eq_zero, Quaternion.inv_def, Quaternion.sq_eq_neg_normSq, QuaternionAlgebra.Basis.k_mul_k, QuaternionAlgebra.lift]
   E1: auto
+lower:
+  QuaternionAlgebra.lift: "the universal property of the quaternion algebra as a bijection with QuaternionAlgebra.Basis; it is the quaternion analogue of QuadraticAlgebra.lift"
 families: []
 requires: [V06.C01, V06.C03, V06.C07]
 reads_with: []
