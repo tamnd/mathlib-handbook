@@ -7,8 +7,18 @@ modules:
   - Mathlib.ModelTheory.Graph
 explains:
   E3: [Set.Definable, Set.Definable₁, Set.Definable₂, FirstOrder.Language.DefinableSet, FirstOrder.Language.DefinableSet.instBooleanAlgebra, Set.Definable.image_comp, Set.definable_iff_finitely_definable, Set.DefinableFun, Set.TermDefinable, FirstOrder.Language.order, FirstOrder.Language.IsOrdered, FirstOrder.Language.OrderedStructure, FirstOrder.Language.linearOrderTheory, FirstOrder.Language.dlo, FirstOrder.Language.aleph0_categorical_dlo, FirstOrder.Language.dlo_isComplete, FirstOrder.Language.graph, FirstOrder.Language.Theory.simpleGraph]
-  E2: [Set.Definable.union, Set.Definable.inter, Set.Definable.compl, Set.Definable.mono, Set.empty_definable_iff, Set.Definable.preimage_comp, Set.Definable.image_comp_equiv, Set.Definable.exists_of_finite, Set.Definable.forall_of_finite, Set.Definable.singleton, Set.Definable.diagonal, Set.DefinableMap, Set.DefinableFun.comp, Set.Definable.preimage_map, FirstOrder.Language.Term.definableFun_realize, Set.TermDefinable.definable_tupleGraph, Set.TermDefinable.trans, FirstOrder.Language.Term.le, FirstOrder.Language.Term.lt, FirstOrder.Language.Term.realize_le, FirstOrder.Language.Term.realize_lt, FirstOrder.Language.preorderTheory, FirstOrder.Language.partialOrderTheory, FirstOrder.Language.noTopOrderSentence, FirstOrder.Language.noBotOrderSentence, FirstOrder.Language.denselyOrderedSentence, FirstOrder.Language.orderStructure, FirstOrder.Language.leOfStructure, FirstOrder.Language.linearOrderOfModels, FirstOrder.Language.model_dlo, FirstOrder.Language.realize_denselyOrdered_iff, FirstOrder.Language.HomClass.monotone, FirstOrder.Language.HomClass.strictMono, FirstOrder.Language.dlo_isExtensionPair, FirstOrder.Language.dlo_age, FirstOrder.Language.isFraisseLimit_of_countable_nonempty_dlo, FirstOrder.Language.isFraisse_finite_linear_order, SimpleGraph.structure, FirstOrder.Language.simpleGraphOfStructure, FirstOrder.Language.Theory.simpleGraph_model_iff, FirstOrder.Language.Theory.simpleGraph_isSatisfiable]
+  E2: [Set.Definable.union, Set.Definable.inter, Set.Definable.compl, Set.Definable.mono, Set.empty_definable_iff, Set.Definable.preimage_comp, Set.Definable.image_comp_equiv, Set.Definable.exists_of_finite, Set.Definable.forall_of_finite, Set.Definable.singleton, Set.Definable.diagonal, Set.DefinableMap, Set.DefinableFun.comp, Set.Definable.preimage_map, FirstOrder.Language.Term.definableFun_realize, Set.TermDefinable.definable_tupleGraph, Set.TermDefinable.trans, Set.TermDefinable₁, FirstOrder.Language.Term.le, FirstOrder.Language.Term.lt, FirstOrder.Language.Term.realize_le, FirstOrder.Language.Term.realize_lt, FirstOrder.Language.preorderTheory, FirstOrder.Language.partialOrderTheory, FirstOrder.Language.noTopOrderSentence, FirstOrder.Language.noBotOrderSentence, FirstOrder.Language.denselyOrderedSentence, FirstOrder.Language.orderStructure, FirstOrder.Language.leOfStructure, FirstOrder.Language.preorderOfModels, FirstOrder.Language.partialOrderOfModels, FirstOrder.Language.linearOrderOfModels, FirstOrder.Language.model_dlo, FirstOrder.Language.realize_denselyOrdered_iff, FirstOrder.Language.HomClass.monotone, FirstOrder.Language.HomClass.strictMono, FirstOrder.Language.dlo_isExtensionPair, FirstOrder.Language.dlo_age, FirstOrder.Language.isFraisseLimit_of_countable_nonempty_dlo, FirstOrder.Language.isFraisse_finite_linear_order, SimpleGraph.structure, FirstOrder.Language.simpleGraphOfStructure, FirstOrder.Language.Theory.simpleGraph_model_iff, FirstOrder.Language.Theory.simpleGraph_isSatisfiable]
   E1: auto
+lower:
+  Set.TermDefinable₁: "the case of Set.TermDefinable for functions of one variable"
+  FirstOrder.Language.preorderOfModels: "the preorder that a model of FirstOrder.Language.preorderTheory carries"
+  FirstOrder.Language.partialOrderOfModels: "the partial order that a model of FirstOrder.Language.partialOrderTheory carries"
+  FirstOrder.Language.linearOrderOfModels: "the linear order that a model of FirstOrder.Language.linearOrderTheory carries"
+  FirstOrder.Language.orderStructure: "the order structure of an ordered type, a support definition for FirstOrder.Language.order"
+  FirstOrder.Language.isFraisseLimit_of_countable_nonempty_dlo: "a step of the proof of FirstOrder.Language.aleph0_categorical_dlo"
+  FirstOrder.Language.isFraisse_finite_linear_order: "a step of the proof of FirstOrder.Language.aleph0_categorical_dlo"
+  SimpleGraph.structure: "the graph structure of a simple graph, a support definition for FirstOrder.Language.Theory.simpleGraph"
+  FirstOrder.Language.simpleGraphOfStructure: "the simple graph of a model of FirstOrder.Language.Theory.simpleGraph"
 families: []
 requires: [V03.C08, V04.C01, V30.C01, V32.C01, V32.C02]
 reads_with: []
@@ -37,7 +47,7 @@ A tuple is a function $v \colon \alpha \to M$. Mathlib does not ask $\alpha$ to 
 
 **Definition (The algebra of definable sets).** $\operatorname{Def}_A(M^{\alpha})$ is the type of $A$-definable subsets of $M^{\alpha}$, ordered by inclusion.
 
-**Definition (Definable function).** A function $f \colon M^{\alpha} \to M$ is $A$-definable if its graph $\{(v, y) : f(v) = y\}$ is $A$-definable. A map $F \colon M^{\alpha} \to M^{\beta}$ is $A$-definable if each coordinate $v \mapsto F(v)_i$ is. A function $f$ is term-definable over $A$ if $f(v) = t^M[v]$ for a term $t$ of $L[[A]]$.
+**Definition (Definable function).** A function $f \colon M^{\alpha} \to M$ is $A$-definable if its graph $\{(v, y) : f(v) = y\}$ is $A$-definable. A map $F \colon M^{\alpha} \to M^{\beta}$ is $A$-definable if each coordinate $v \mapsto F(v)_i$ is. A function $f$ is term-definable over $A$ if $f(v) = t^M[v]$ for a term $t$ of $L[[A]]$. For $\alpha$ of one element, this gives the term-definable functions $M \to M$ of one variable.
 
 **Definition (Language of orders).** The language of orders has one binary relation symbol $\leq$ and no function symbols. An ordered language is a language with a chosen binary relation symbol $\leq$, and a structure for it is ordered if the symbol is interpreted as a given relation $\leq$ of $M$. The formula $t_1 < t_2$ abbreviates $t_1 \leq t_2 \wedge \neg (t_2 \leq t_1)$.
 
@@ -69,7 +79,7 @@ This theorem is the main tool to prove that a set is not definable. The index of
 
 *Proof.* For a term $t$, the formula $t(x) = y$ defines the graph of $v \mapsto t^M[v]$. Next, $f(g(v)) = y$ holds if and only if $\exists z\, (\bigwedge_{i \in \alpha} z_i = g(v)_i \wedge f(z) = y)$. Each conjunct defines the graph of a definable function, so Boolean closure and projection apply. $\square$
 
-**Proposition (Models of the theories of orders).** Let $M$ be a structure for an ordered language, with $a \leq b$ the interpretation of the symbol. Then $M$ is a model of the theory of preorders, partial orders or linear orders if and only if $\leq$ is a preorder, a partial order or a linear order. A linear order is a model of $\mathrm{DLO}$ if and only if it is dense and has no top and no bottom element.
+**Proposition (Models of the theories of orders).** Let $M$ be a structure for an ordered language, with $a \leq b$ the interpretation of the symbol. Then $M$ is a model of the theory of preorders, partial orders or linear orders if and only if $\leq$ is a preorder, a partial order or a linear order. So each model of one of these theories carries an order of that kind on $M$. A linear order is a model of $\mathrm{DLO}$ if and only if it is dense and has no top and no bottom element.
 
 *Proof.* Each sentence is the first-order form of one axiom, and the clauses of realization turn it back into the axiom: for example $M \models \forall x\, x \leq x$ if and only if $a \leq a$ for all $a$. In a linear order, the realization of $t_1 < t_2$ is $t_1 < t_2$, so the density sentence holds if and only if the order is dense. The sentence $\forall x \exists y\, \neg(y \leq x)$ says that each $a$ has a $b$ with $a < b$, which is the absence of a top element, and the bottom case is symmetric. $\square$
 
@@ -132,7 +142,7 @@ Step 3. Enumerate $P = \{a_0, a_1, \dots\}$ and $Q = \{b_0, b_1, \dots\}$, with 
 ::: mathlib
 `Set.DefinableFun` · `Mathlib.ModelTheory.Definability`
 
-`A.DefinableFun L f` for `f : (α → M) → M` is `A.Definable L f.tupleGraph`, with the graph indexed by `Option α`, and `A.DefinableMap L F` asks it for each coordinate. The lemmas `Term.definableFun_realize`, `DefinableFun.comp` and `Definable.preimage_map` carry the attribute `fun_prop`, so the tactic `fun_prop` proves many definability goals. `A.TermDefinable L f` asks for a term of `L[[A]]`, with `TermDefinable.definable_tupleGraph` and `TermDefinable.trans`.
+`A.DefinableFun L f` for `f : (α → M) → M` is `A.Definable L f.tupleGraph`, with the graph indexed by `Option α`, and `A.DefinableMap L F` asks it for each coordinate. The lemmas `Term.definableFun_realize`, `DefinableFun.comp` and `Definable.preimage_map` carry the attribute `fun_prop`, so the tactic `fun_prop` proves many definability goals. `A.TermDefinable L f` asks for a term of `L[[A]]`, with `TermDefinable.definable_tupleGraph` and `TermDefinable.trans`. `A.TermDefinable₁ L f` is the form for `f : M → M`.
 
 <?decl Set.DefinableFun?>
 :::
@@ -140,7 +150,7 @@ Step 3. Enumerate $P = \{a_0, a_1, \dots\}$ and $Q = \{b_0, b_1, \dots\}$, with 
 ::: mathlib
 `FirstOrder.Language.order` · `Mathlib.ModelTheory.Order`
 
-`Language.order` has the single relation `orderRel.le`. An ordered language is `[L.IsOrdered]` with the field `leSymb`, and `[L.OrderedStructure M]` says `RelMap leSymb x ↔ x 0 ≤ x 1`. The bounded formulas `t₁.le t₂` and `t₁.lt t₂` have `Term.realize_le` and `Term.realize_lt`. `orderStructure M` makes an ordered type a structure, as a definition and not an instance, and `leOfStructure` and `linearOrderOfModels` go back. `HomClass.monotone` and `HomClass.strictMono` are the proposition on homomorphisms.
+`Language.order` has the single relation `orderRel.le`. An ordered language is `[L.IsOrdered]` with the field `leSymb`, and `[L.OrderedStructure M]` says `RelMap leSymb x ↔ x 0 ≤ x 1`. The bounded formulas `t₁.le t₂` and `t₁.lt t₂` have `Term.realize_le` and `Term.realize_lt`. `orderStructure M` makes an ordered type a structure, as a definition and not an instance, and `leOfStructure`, `preorderOfModels`, `partialOrderOfModels` and `linearOrderOfModels` go back. `HomClass.monotone` and `HomClass.strictMono` are the proposition on homomorphisms.
 
 <?decl FirstOrder.Language.order?>
 :::

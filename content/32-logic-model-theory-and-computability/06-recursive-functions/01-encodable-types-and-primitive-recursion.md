@@ -10,8 +10,11 @@ modules:
   - Mathlib.Computability.Ackermann
 explains:
   E3: [Encodable, Encodable.encode_injective, Encodable.decode₂, Encodable.choose, Encodable.skolem, Nat.Primrec, Primcodable, Primrec, Primrec₂, PrimrecPred, Primrec.nat_iff, Primrec.of_graph, Nat.Primrec', Nat.Primrec'.prim_iff, ack, ack_three, exists_lt_ack_of_nat_primrec, not_primrec₂_ack, computable₂_ack]
-  E2: [Encodable.encodek, Encodable.ofLeftInjection, Encodable.ofEquiv, Encodable.ofCountable, Encodable.choose_spec, Encodable.encode_prod_val, Encodable.encodeSum, Encodable.iUnion_decode₂, Encodable.fintypeArrow, Nat.Primrec.add, Nat.Primrec.mul, Nat.Primrec.pred, Primcodable.prim, Primcodable.prod, Primcodable.list, Primrec.comp, Primrec.nat_rec, Primrec.nat_div, Primrec.nat_findGreatest, Primrec.PrimrecBounded, Primrec.list_foldl, Primrec.list_append, Primrec.nat_strong_rec, PrimrecPred.exists_lt, Primrec.nat_sqrt, ack_two, add_lt_ack, ack_succ_right_le_ack_succ_left, ack_ack_lt_ack_max_add_two, ack_pair_lt, ack_add_one_sq_lt_ack_add_three, not_nat_primrec_ack_self, Nat.Partrec.Code.pappAck, Nat.Partrec.Code.eval_pappAck]
+  E2: [Encodable.encode, Encodable.decode, Encodable.encodek, Encodable.ofLeftInjection, Encodable.ofEquiv, Encodable.ofCountable, Encodable.choose_spec, Encodable.encode_prod_val, Encodable.encodeSum, Encodable.iUnion_decode₂, Encodable.fintypeArrow, Nat.Primrec.add, Nat.Primrec.mul, Nat.Primrec.pred, Primcodable.prim, Primcodable.prod, Primcodable.list, Primrec.comp, Primrec.nat_rec, Primrec.nat_div, Primrec.nat_findGreatest, Primrec.PrimrecBounded, Primrec.list_foldl, Primrec.list_append, Primrec.nat_strong_rec, PrimrecPred.exists_lt, Primrec.nat_sqrt, ack_two, add_lt_ack, ack_succ_right_le_ack_succ_left, ack_ack_lt_ack_max_add_two, ack_pair_lt, ack_add_one_sq_lt_ack_add_three, not_nat_primrec_ack_self, Nat.Partrec.Code.pappAck, Nat.Partrec.Code.eval_pappAck]
   E1: auto
+lower:
+  Encodable.encode: "a field of the class Encodable, which is at E3"
+  Encodable.decode: "a field of the class Encodable, which is at E3"
 families: []
 requires: [V01.C01, V02.C01, V03.C02, V03.C08]
 reads_with: []

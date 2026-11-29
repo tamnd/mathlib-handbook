@@ -8,8 +8,12 @@ modules:
   - Mathlib.ModelTheory.Arithmetic.Presburger.Semilinear.Basic
 explains:
   E3: [FirstOrder.Language.presburger, FirstOrder.presburgerFunc, IsLinearSet, IsSemilinearSet, IsSemilinearSet.definable, FirstOrder.Language.presburger.definable_iff_isSemilinearSet, FirstOrder.Language.presburger.definable₁_iff_ultimately_periodic, FirstOrder.Language.presburger.mul_not_definable, Nat.isSemilinearSet_iff_ultimately_periodic, isSemilinearSet_setOfPred_eq, IsSemilinearSet.inter, IsSemilinearSet.compl]
-  E2: [FirstOrder.Language.presburger.instStructure, FirstOrder.Language.presburger.realize_natCast, FirstOrder.Language.presburger.realize_nsmul, FirstOrder.Language.presburger.sum, FirstOrder.Language.presburger.realize_sum, IsLinearSet.definable, FirstOrder.Language.presburger.term_realize_eq_add_dotProduct, FirstOrder.Language.presburger.isSemilinearSet_boundedFormula_realize, isLinearSet_iff, IsLinearSet.isSemilinearSet, IsProperLinearSet, IsSemilinearSet.isProperSemilinearSet, IsSemilinearSet.union, IsSemilinearSet.image, IsSemilinearSet.proj, IsSemilinearSet.add, IsSemilinearSet.of_finite, IsSemilinearSet.sdiff, IsSemilinearSet.preimage, Nat.isSemilinearSet_setOfPred_mulVec_eq]
+  E2: [FirstOrder.Language.presburger.instStructure, IsProperSemilinearSet, FirstOrder.Language.presburger.realize_natCast, FirstOrder.Language.presburger.realize_nsmul, FirstOrder.Language.presburger.sum, FirstOrder.Language.presburger.realize_sum, IsLinearSet.definable, FirstOrder.Language.presburger.term_realize_eq_add_dotProduct, FirstOrder.Language.presburger.isSemilinearSet_boundedFormula_realize, isLinearSet_iff, IsLinearSet.isSemilinearSet, IsProperLinearSet, IsSemilinearSet.isProperSemilinearSet, IsSemilinearSet.union, IsSemilinearSet.image, IsSemilinearSet.proj, IsSemilinearSet.add, IsSemilinearSet.of_finite, IsSemilinearSet.sdiff, IsSemilinearSet.preimage, Nat.isSemilinearSet_setOfPred_mulVec_eq]
   E1: auto
+lower:
+  IsProperLinearSet: "a support notion for the proper decomposition of IsSemilinearSet"
+  IsProperSemilinearSet: "a support notion for the proper decomposition of IsSemilinearSet"
+  IsSemilinearSet.isProperSemilinearSet: "a decomposition step that Mathlib uses for the complement of an IsSemilinearSet"
 families: []
 requires: [V03.C03, V05.C01, V32.C01, V32.C03]
 reads_with: []
@@ -40,7 +44,7 @@ Each type $M$ with $0$, $1$ and $+$ is an $L_{\mathrm{Pr}}$-structure, with each
 
 **Definition (Semilinear set).** A set is semilinear if it is a finite union of linear sets.
 
-**Definition (Proper linear set).** A linear set is proper if its periods are linearly independent over $\mathbb{N}$.
+**Definition (Proper linear set).** A linear set is proper if its periods are linearly independent over $\mathbb{N}$. A set is proper semilinear if it is a finite union of proper linear sets.
 
 **Definition (Ultimately periodic set).** A set $S \subseteq \mathbb{N}$ is ultimately periodic if there are $k$ and $p > 0$ with $x \in S \iff x + p \in S$ for all $x \geq k$.
 
@@ -63,6 +67,10 @@ Each type $M$ with $0$, $1$ and $+$ is an $L_{\mathrm{Pr}}$-structure, with each
 *Proof.* Unions hold by definition. An additive map $f$ sends $a + \langle T \rangle$ to $f(a) + \langle f(T) \rangle$, and a projection is an additive map. Intersection distributes over union, so it is enough to intersect two linear sets $a + \langle p_1, \dots, p_m \rangle$ and $b + \langle q_1, \dots, q_n \rangle$. A point is in both if and only if it is $a + \sum_j \lambda_j p_j$ for a solution $(\lambda, \mu) \in \mathbb{N}^{m+n}$ of the system $a + \sum_j \lambda_j p_j = b + \sum_l \mu_l q_l$ in $\mathbb{N}^k$. The solutions form a semilinear set by the previous theorem, and the intersection is its image under the map $(\lambda, \mu) \mapsto a + \sum_j \lambda_j p_j$. This map is additive followed by a translation by $a$, and a translate of a linear set is linear. $\square$
 
 **Remark (Complements).** Semilinear subsets of $\mathbb{N}^k$ are also closed under complements. Mathlib proves this through closure under set difference, with $S^{c} = \mathbb{N}^k \setminus S$. That proof decomposes semilinear sets into finer pieces and is several hundred lines long in `Semilinear.Basic`, and this section does not reproduce it. In dimension one, complements are immediate from the theorem below, since the complement of an ultimately periodic set is ultimately periodic.
+
+**Theorem (Proper decomposition).** Let $M$ be a commutative monoid with cancellation. Each semilinear subset of $M$ is proper semilinear.
+
+*Proof idea.* It is enough to treat one linear set $a + \langle T \rangle$, by induction on $|T|$. If $T$ is not independent, there are $T' \subseteq T$ and coefficients $f_j \in \mathbb{N}$ with $\sum_{j \in T'} f_j j = \sum_{j \in T \setminus T'} f_j j$ and $f_i > 0$ for some $i \in T'$. Then $a + \langle T \rangle$ is the union of the sets $a + k j + \langle T \setminus \{j\} \rangle$ for $j \in T'$ and $k < f_j$. For a point $a + \sum_j g_j j$: if $g_j \geq f_j$ for each $j \in T'$, the relation lowers $g_i$ and keeps the point, and otherwise some $j \in T'$ has $g_j < f_j$. Cancellation makes the rewritten sums equal. Each piece has fewer periods, so the induction applies. $\square$
 
 **Theorem (Definable sets are semilinear).** Let $\alpha$ be finite and $A \subseteq \mathbb{N}$. A set $S \subseteq \mathbb{N}^{\alpha}$ is $A$-definable in $\mathbb{N}$ if and only if it is semilinear.
 
@@ -103,7 +111,7 @@ Each type $M$ with $0$, $1$ and $+$ is an $L_{\mathrm{Pr}}$-structure, with each
 ::: mathlib
 `IsSemilinearSet` · `Mathlib.ModelTheory.Arithmetic.Presburger.Semilinear.Defs`
 
-`IsLinearSet s` is `∃ a t, t.Finite ∧ s = a +ᵥ (closure t : Set M)` in an `AddCommMonoid`, and `isLinearSet_iff` uses a `Finset`. `IsSemilinearSet s` asks for a finite set of linear sets with union `s`. The closure lemmas include `union`, `image` (for an `AddMonoidHomClass`), `proj`, `add` and `of_finite`. `IsSemilinearSet.isProperSemilinearSet` needs `IsCancelAdd M`, and `Nat.isSemilinearSet_iff_ultimately_periodic` is the theorem in dimension one.
+`IsLinearSet s` is `∃ a t, t.Finite ∧ s = a +ᵥ (closure t : Set M)` in an `AddCommMonoid`, and `isLinearSet_iff` uses a `Finset`. `IsSemilinearSet s` asks for a finite set of linear sets with union `s`. The closure lemmas include `union`, `image` (for an `AddMonoidHomClass`), `proj`, `add` and `of_finite`. `IsProperLinearSet` and `IsProperSemilinearSet` are the proper forms, and `IsSemilinearSet.isProperSemilinearSet` needs `IsCancelAdd M`, and `Nat.isSemilinearSet_iff_ultimately_periodic` is the theorem in dimension one.
 
 <?decl IsSemilinearSet?>
 

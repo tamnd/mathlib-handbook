@@ -4,14 +4,17 @@ kind: theory
 modules:
   - Mathlib.ModelTheory.ElementaryMaps
   - Mathlib.ModelTheory.ElementarySubstructures
+  - Mathlib.ModelTheory.Skolem
   - Mathlib.ModelTheory.DirectLimit
   - Mathlib.ModelTheory.PartialEquiv
   - Mathlib.ModelTheory.Types
   - Mathlib.ModelTheory.Topology.Types
 explains:
-  E3: [FirstOrder.Language.ElementaryEmbedding, FirstOrder.Language.Embedding.isElementary_of_exists, FirstOrder.Language.Substructure.IsElementary, FirstOrder.Language.ElementarySubstructure, FirstOrder.Language.elementaryDiagram, FirstOrder.Language.ElementaryEmbedding.ofModelsElementaryDiagram, FirstOrder.Language.DirectLimit, FirstOrder.Language.PartialEquiv, FirstOrder.Language.IsExtensionPair, FirstOrder.Language.equiv_between_cg, FirstOrder.Language.Theory.CompleteType, FirstOrder.Language.Theory.typeOf, FirstOrder.Language.Theory.exists_modelType_is_realized_in, CompleteType.isTopologicalBasis_range_typesWith]
-  E2: [FirstOrder.Language.ElementaryEmbedding.map_formula, FirstOrder.Language.ElementaryEmbedding.map_boundedFormula, FirstOrder.Language.ElementaryEmbedding.map_sentence, FirstOrder.Language.ElementaryEmbedding.elementarilyEquivalent, FirstOrder.Language.ElementaryEmbedding.injective, FirstOrder.Language.ElementaryEmbedding.toEmbedding, FirstOrder.Language.ElementaryEmbedding.comp, FirstOrder.Language.ElementaryEmbedding.theory_model_iff, FirstOrder.Language.Embedding.toElementaryEmbedding, FirstOrder.Language.Equiv.toElementaryEmbedding, FirstOrder.Language.ElementarySubstructure.subtype, FirstOrder.Language.ElementarySubstructure.realize_sentence, FirstOrder.Language.ElementarySubstructure.elementarilyEquivalent, FirstOrder.Language.Substructure.isElementary_of_exists, FirstOrder.Language.Substructure.toElementarySubstructure, FirstOrder.Language.MeetsDefinable, FirstOrder.Language.MeetsDefinable.isElementary_closure, FirstOrder.Language.DirectLimit.of, FirstOrder.Language.DirectLimit.exists_of, FirstOrder.Language.DirectLimit.lift, FirstOrder.Language.DirectLimit.lift_unique, FirstOrder.Language.DirectLimit.cg, FirstOrder.Language.DirectedSystem.natLERec, FirstOrder.Language.DirectLimit.partialEquivLimit, FirstOrder.Language.PartialEquiv.symm, FirstOrder.Language.PartialEquiv.toEquivOfEqTop, FirstOrder.Language.Embedding.toPartialEquiv, FirstOrder.Language.FGEquiv, FirstOrder.Language.embedding_from_cg, FirstOrder.Language.Theory.typesWith, FirstOrder.Language.Theory.CompleteType.mem_or_not_mem, FirstOrder.Language.Theory.CompleteType.nonempty_iff, FirstOrder.Language.Theory.CompleteType.typesWith_inf, FirstOrder.Language.Theory.CompleteType.typesWith_not, FirstOrder.Language.Theory.CompleteType.mem_typeOf, FirstOrder.Language.Theory.realizedTypes, CompleteType.instTopologicalSpaceCompleteType, CompleteType.isClopen_typesWith, CompleteType.instTotallySeparatedSpaceCompleteType]
+  E3: [FirstOrder.Language.ElementaryEmbedding, FirstOrder.Language.Embedding.isElementary_of_exists, FirstOrder.Language.Substructure.IsElementary, FirstOrder.Language.ElementarySubstructure, FirstOrder.Language.exists_elementarySubstructure_card_eq, FirstOrder.Language.elementaryDiagram, FirstOrder.Language.ElementaryEmbedding.ofModelsElementaryDiagram, FirstOrder.Language.DirectLimit, FirstOrder.Language.PartialEquiv, FirstOrder.Language.IsExtensionPair, FirstOrder.Language.equiv_between_cg, FirstOrder.Language.Theory.CompleteType, FirstOrder.Language.Theory.typeOf, FirstOrder.Language.Theory.exists_modelType_is_realized_in, CompleteType.isTopologicalBasis_range_typesWith]
+  E2: [FirstOrder.Language.ElementaryEmbedding.map_formula, FirstOrder.Language.ElementaryEmbedding.map_boundedFormula, FirstOrder.Language.ElementaryEmbedding.map_sentence, FirstOrder.Language.ElementaryEmbedding.elementarilyEquivalent, FirstOrder.Language.ElementaryEmbedding.injective, FirstOrder.Language.ElementaryEmbedding.toEmbedding, FirstOrder.Language.ElementaryEmbedding.comp, FirstOrder.Language.ElementaryEmbedding.theory_model_iff, FirstOrder.Language.Embedding.toElementaryEmbedding, FirstOrder.Language.Equiv.toElementaryEmbedding, FirstOrder.Language.ElementarySubstructure.subtype, FirstOrder.Language.ElementarySubstructure.realize_sentence, FirstOrder.Language.ElementarySubstructure.elementarilyEquivalent, FirstOrder.Language.Substructure.isElementary_of_exists, FirstOrder.Language.Substructure.toElementarySubstructure, FirstOrder.Language.MeetsDefinable, FirstOrder.Language.MeetsDefinable.isElementary_closure, FirstOrder.Language.DirectLimit.of, FirstOrder.Language.DirectLimit.exists_of, FirstOrder.Language.DirectLimit.lift_unique, FirstOrder.Language.DirectLimit.cg, FirstOrder.Language.DirectedSystem.natLERec, FirstOrder.Language.DirectLimit.partialEquivLimit, FirstOrder.Language.PartialEquiv.symm, FirstOrder.Language.PartialEquiv.toEquivOfEqTop, FirstOrder.Language.Embedding.toPartialEquiv, FirstOrder.Language.Theory.typesWith, FirstOrder.Language.Theory.CompleteType.mem_or_not_mem, FirstOrder.Language.Theory.CompleteType.typesWith_inf, FirstOrder.Language.Theory.CompleteType.typesWith_not, FirstOrder.Language.Theory.CompleteType.mem_typeOf, CompleteType.instTopologicalSpaceCompleteType, CompleteType.isClopen_typesWith, CompleteType.instTotallySeparatedSpaceCompleteType]
   E1: auto
+lower:
+  FirstOrder.Language.Substructure.isElementary_of_exists: "the form of FirstOrder.Language.Embedding.isElementary_of_exists for a substructure"
 families: []
 requires: [V32.C01, V13.C05, V13.C04, V03.C08]
 reads_with: []
@@ -52,7 +55,19 @@ An elementary map is injective, since it preserves the formula $x_0 = x_1$ and i
 
 *Proof.* Prove by induction on a bounded formula $\varphi$ with no free variables, at level $n$, that $N \models \varphi(g \circ \bar a) \Leftrightarrow M \models \varphi(\bar a)$ for each $\bar a \in M^n$. A formula in the free variables $\mathrm{Fin}\, n$ is first relabeled into such a bounded formula. For $\bot$, equations and relations, the claim holds because $g$ is an embedding: terms commute with $g$, $g$ is injective, and $g$ reflects relations. The case of $\Rightarrow$ follows from the two induction hypotheses. Let $\varphi = \forall y\, \psi(\bar x, y)$. If $N \models \forall y\, \psi(g \bar a, y)$, then for each $c \in M$, $N \models \psi(g \bar a, g c)$, so $M \models \psi(\bar a, c)$ by induction. Conversely, let $M \models \forall y\, \psi(\bar a, y)$, and suppose $N \models \neg \psi(g \bar a, b)$ for some $b \in N$. Apply the hypothesis to the formula $\neg \psi$: some $c \in M$ has $N \models \neg\psi(g \bar a, g c)$. By induction, $M \models \neg\psi(\bar a, c)$, a contradiction. $\square$
 
+**Corollary (Test for substructures).** A substructure $S \subseteq M$ is elementary if each formula $\varphi(\bar a, y)$ with $\bar a$ in $S$ that has a witness in $M$ has a witness in $S$.
+
+*Proof.* Apply the theorem to the inclusion $S \hookrightarrow M$. $\square$
+
 **Theorem (Downward Löwenheim-Skolem).** Let $M$ be an $L$-structure, $s \subseteq M$, and $\kappa$ a cardinal with $\aleph_0 \le \kappa$, $\#s \le \kappa$, $\#L \le \kappa$ and $\kappa \le \#M$. Then there is an elementary substructure $S \preceq M$ with $s \subseteq S$ and $\#S = \kappa$.
+
+::: mathlib
+`FirstOrder.Language.exists_elementarySubstructure_card_eq` · `Mathlib.ModelTheory.Skolem`
+
+The statement gives `S : L.ElementarySubstructure M` with `s ⊆ S` and the cardinality `κ`, under the four hypotheses of the text, all stated through `Cardinal.lift` because `M`, `κ` and `L` can live in different universes. The upward theorem is `exists_elementaryEmbedding_card_eq_of_ge` in `Satisfiability`, Section 3 combines the two, and the Łoś-Vaught test is `Cardinal.Categorical.isComplete`.
+
+<?decl FirstOrder.Language.exists_elementarySubstructure_card_eq?>
+:::
 
 *Proof.* Since $\#s \le \kappa \le \#M$, choose $s' \subseteq M$ with $s \subseteq s'$ and $\#s' = \kappa$. Since $M$ is infinite, it is nonempty, so it carries the Skolem functions of Section 1. Let $S$ be the closure of $s'$ in the language $L \oplus L^{\mathrm{sk}}$. This language has at most $\max(\aleph_0, \#L) \le \kappa$ function symbols, so by the size of a closure (Chapter 1, Section 2), $\#S \le \max(\aleph_0, \kappa + \kappa) = \kappa$. Also $\#S \ge \#s' = \kappa$. The set $S$ is closed under the functions of $L$, so it is an $L$-substructure. It satisfies the Tarski-Vaught test: if $M \models \varphi(\bar a, b)$ with $\bar a$ in $S$, then $c = f_\varphi(\bar a)$ lies in $S$, and $M \models \varphi(\bar a, c)$ by the choice of $f_\varphi$. $\square$
 
@@ -88,6 +103,8 @@ In Mathlib the union of the chain is a direct limit, `DirectLimit.partialEquivLi
 
 **Example (The rationals in the reals).** The inclusion $(\mathbb{Q}, <) \subseteq (\mathbb{R}, <)$ is elementary. Apply the Tarski-Vaught test. Let $\bar a$ be rationals $a_1 < \cdots < a_k$ and $b \in \mathbb{R}$ with $\mathbb{R} \models \varphi(\bar a, b)$. If $b = a_i$, then $a_i$ is a rational witness. Otherwise $b$ lies in one of the open intervals $(-\infty, a_1)$, $(a_i, a_{i+1})$ or $(a_k, \infty)$, and there is a rational $q$ in the same interval. A map that is the identity outside this interval and piecewise linear inside, with $b \mapsto q$, is an order automorphism of $\mathbb{R}$ that fixes each $a_i$. Automorphisms preserve formulas, so $\mathbb{R} \models \varphi(\bar a, q)$.
 
+**Example (A countable elementary subfield of the reals).** In the language of rings, the theorem with $s = \{\pi\}$ and $\kappa = \aleph_0$ gives a countable $S \preceq \mathbb{R}$ with $\pi \in S$. A real algebraic number $r$ is the unique solution in $\mathbb{R}$ of some formula $\varphi(y)$ without parameters. The formula has a witness in $S$, and this witness solves $\varphi$ in $\mathbb{R}$, so it is $r$. So $S$ contains $\pi$ and all real algebraic numbers, and $S \ne \mathbb{R}$.
+
 **Counterexample (An embedding that is not elementary).** Let $M = \{1, 2, 3, \dots\}$ and $N = \mathbb{N}$, with $<$. The inclusion is an embedding, and $M \cong N$ by $n \mapsto n - 1$, so $M \equiv N$. The formula $\exists y\, (y < x)$ fails at $1$ in $M$ and holds at $1$ in $N$. So the inclusion is not elementary, although the two structures are elementarily equivalent.
 
 **Example (Back-and-forth for dense orders).** Let $M, N$ be countable dense linear orders without endpoints. Let $p$ be a finite order-preserving bijection $a_1 < \cdots < a_k \mapsto b_1 < \cdots < b_k$, and $m \in M$. If $a_i < m < a_{i+1}$, density in $N$ gives $n$ with $b_i < n < b_{i+1}$. If $m$ is above all $a_i$, the absence of a top in $N$ gives $n > b_k$, and the case below is the same. The extension $p \cup \{m \mapsto n\}$ is again a partial equivalence. In this relational language a finitely generated substructure is finite, so $(M, N)$ and $(N, M)$ are extension pairs, and $M \cong N$. This is Cantor's theorem; Chapter 3 proves it for Mathlib's orders.
@@ -121,17 +138,9 @@ The Tarski-Vaught test, with the hypothesis for `φ : L.BoundedFormula Empty (n 
 :::
 
 ::: mathlib
-`FirstOrder.Language.exists_elementarySubstructure_card_eq` · `Mathlib.ModelTheory.Skolem`
-
-Downward Löwenheim-Skolem, with the four cardinal hypotheses of the text, in the file of Skolem functions. Upward Löwenheim-Skolem is `exists_elementaryEmbedding_card_eq_of_ge` in `Satisfiability`, proved through `elementaryDiagram` as above; `exists_elementaryEmbedding_card_eq` combines the two directions, and Section 3 of this chapter proves it in full. The Łoś-Vaught test is `Cardinal.Categorical.isComplete`, with `Cardinal.Categorical κ T` for $\kappa$-categoricity.
-
-<?decl FirstOrder.Language.exists_elementarySubstructure_card_eq?>
-:::
-
-::: mathlib
 `FirstOrder.Language.DirectLimit` · `Mathlib.ModelTheory.DirectLimit`
 
-`DirectLimit G f` needs `[DirectedSystem G fun i j h => f i j h]` and `[IsDirectedOrder ι]`. `DirectLimit.of` is the embedding of a component, `exists_of` says each element comes from a component, and `lift` with `lift_unique` is the universal property. `DirectedSystem.natLERec` builds a system from a chain indexed by ℕ, and `DirectLimit.cg` shows that a countable limit of countably generated structures is countably generated. The index of this edition has no declaration for the union of an elementary chain.
+`DirectLimit G f` needs `[DirectedSystem G fun i j h => f i j h]` and `[IsDirectedOrder ι]`. `DirectLimit.of` is the embedding of a component, `exists_of` says each element comes from a component, and `lift` with `lift_unique` is the universal property, which Section 3 proves. `DirectedSystem.natLERec` builds a system from a chain indexed by ℕ, and `DirectLimit.cg` shows that a countable limit of countably generated structures is countably generated. The index of this edition has no declaration for the union of an elementary chain.
 
 <?decl FirstOrder.Language.DirectLimit?>
 :::
@@ -139,7 +148,7 @@ Downward Löwenheim-Skolem, with the four cardinal hypotheses of the text, in th
 ::: mathlib
 `FirstOrder.Language.equiv_between_cg` · `Mathlib.ModelTheory.PartialEquiv`
 
-`M ≃ₚ[L] N` is `PartialEquiv`, with fields `dom`, `cod` and `toEquiv`, a partial order and `PartialEquiv.symm`. `L.FGEquiv M N` is the subtype of partial equivalences with finitely generated domain, and `IsExtensionPair` is the condition of the text. `embedding_from_cg` gives the forth half alone, an embedding of `M` into `N`; `equiv_between_cg` is the back-and-forth theorem. `Embedding.toPartialEquiv` and `PartialEquiv.toEquivOfEqTop` pass between total and partial maps.
+`M ≃ₚ[L] N` is `PartialEquiv`, with fields `dom`, `cod` and `toEquiv`, a partial order and `PartialEquiv.symm`. `L.FGEquiv M N` is the subtype of partial equivalences with finitely generated domain, and `IsExtensionPair` is the condition of the text. `embedding_from_cg` gives the forth half alone, an embedding of `M` into `N`, which Section 3 states; `equiv_between_cg` is the back-and-forth theorem. `Embedding.toPartialEquiv` and `PartialEquiv.toEquivOfEqTop` pass between total and partial maps.
 
 <?decl FirstOrder.Language.equiv_between_cg?>
 :::
@@ -147,7 +156,7 @@ Downward Löwenheim-Skolem, with the four cardinal hypotheses of the text, in th
 ::: mathlib
 `FirstOrder.Language.Theory.CompleteType` · `Mathlib.ModelTheory.Types`
 
-`T.CompleteType α` has the fields `toTheory`, `subset'` and `isMaximal'`. `T.typesWith φ` is the set $[\varphi]$, with `typesWith_inf` and `typesWith_not`. `CompleteType.mem_or_not_mem` and `nonempty_iff` (types exist if and only if `T` is satisfiable) are the basic facts. `T.typeOf v` is the type of a tuple, with `mem_typeOf`, `T.realizedTypes M α` is the set of types realized in `M`, and `exists_modelType_is_realized_in` is the proposition on realization.
+`T.CompleteType α` has the fields `toTheory`, `subset'` and `isMaximal'`. `T.typesWith φ` is the set $[\varphi]$, with `typesWith_inf` and `typesWith_not`. `CompleteType.mem_or_not_mem` and `nonempty_iff` (types exist if and only if `T` is satisfiable, as Section 3 proves) are the basic facts. `T.typeOf v` is the type of a tuple, with `mem_typeOf`, `T.realizedTypes M α` is the set of types realized in `M`, and `exists_modelType_is_realized_in` is the proposition on realization.
 
 <?decl FirstOrder.Language.Theory.CompleteType?>
 :::
@@ -171,6 +180,7 @@ Common errors of a learner: The first error is to conclude $M \preceq N$ from $M
 5. (B) Show that the theory of infinite sets in the empty language is complete, and identify its type space in one variable over $\varnothing$. Hint: compare `Cardinal.empty_infinite_Theory_isComplete`; there is one type.
 6. (B) Prove that a union of a chain $M_0 \preceq M_1 \preceq \cdots$ of elementary substructures is an elementary extension of each $M_k$. Hint: induction on formulas; a witness for an existential formula lies in some $M_j$.
 7. (C) Let $L$ be countable and let $T$ be complete with infinite models. Show that if $S_n(T)$ is finite for each $n$, then each countable model of $T$ realizes all types. Hint: an isolated type contains a formula that generates it, and a finite Hausdorff space is discrete.
+8. (B) Show that $(\mathbb{R}, <)$ has a countable elementary substructure that contains $\mathbb{Q} \cup \{\sqrt 2\}$, and that it is a dense linear order without endpoints. Hint: downward Löwenheim-Skolem with $\kappa = \aleph_0$.
 
 ### Notes and history
 

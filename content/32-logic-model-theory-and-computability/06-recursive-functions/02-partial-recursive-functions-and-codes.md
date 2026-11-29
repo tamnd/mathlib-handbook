@@ -8,8 +8,14 @@ modules:
   - Mathlib.Logic.Godel.GodelBetaFunction
 explains:
   E3: [Nat.rfind, Nat.Partrec, Partrec, Computable, Nat.Partrec.Code, Nat.Partrec.Code.eval, Nat.Partrec.Code.exists_code, Nat.Partrec.Code.evaln, Nat.Partrec.Code.eval_eq_rfindOpt, Nat.Partrec.Code.eval_part, Nat.Partrec.Code.smn, Nat.Partrec.Code.fixed_point, Nat.Partrec.Code.fixed_point₂, Nat.Partrec', Nat.beta, Nat.beta_unbeta_coe]
-  E2: [Nat.rfind_spec, Nat.rfind_min, Nat.rfindOpt, Nat.Partrec.of_primrec, Nat.Partrec.none, Partrec₂, Computable₂, Primrec.to_comp, Partrec.comp, Partrec.rfind, Partrec.fix, Nat.Partrec.Code.curry, Nat.Partrec.Code.eval_curry, Nat.Partrec.Code.encodeCode, Nat.Partrec.Code.evaln_sound, Nat.Partrec.Code.evaln_complete, Nat.Partrec.Code.evaln_mono, Nat.Partrec.Code.primrec_evaln, Nat.Partrec'.part_iff, Nat.unbeta, Nat.coprime_mul_succ]
+  E2: [Nat.rfind_spec, Nat.rfind_min, Nat.rfindOpt, Nat.Partrec.of_primrec, Nat.Partrec.none, Partrec₂, Computable₂, Primrec.to_comp, Partrec.comp, Partrec.rfind, Partrec.fix, Nat.Partrec.Code.curry, Nat.Partrec.Code.eval_curry, Nat.Partrec.Code.encodeCode, Nat.Partrec.Code.ofNatCode, Nat.Partrec.Code.primrec_recOn, Nat.Partrec.Code.computable_recOn, Nat.Partrec.Code.evaln_sound, Nat.Partrec.Code.evaln_complete, Nat.Partrec.Code.evaln_mono, Nat.Partrec.Code.primrec_evaln, Nat.Partrec'.part_iff, Nat.unbeta, Nat.coprime_mul_succ]
   E1: auto
+lower:
+  Nat.Partrec.Code.encodeCode: "a support definition, the encoding of Nat.Partrec.Code as numbers"
+  Nat.Partrec.Code.ofNatCode: "the inverse of Nat.Partrec.Code.encodeCode"
+  Nat.Partrec.Code.primrec_recOn: "a recursion principle on Nat.Partrec.Code, a support tool for its primitive recursive operations"
+  Nat.Partrec.Code.computable_recOn: "the computable form of Nat.Partrec.Code.primrec_recOn"
+  Nat.Partrec.Code.primrec_evaln: "a step of the proof of Nat.Partrec.Code.eval_part"
 families: []
 requires: [V01.C01, V02.C02, V03.C08]
 reads_with: []
@@ -60,7 +66,7 @@ The search $\mathrm{rfind'}$ starts at $m$ instead of $0$. A search from $0$ is 
 
 Codes are numbers. The encoding sends $\mathrm{zero}, \mathrm{succ}, \mathrm{left}, \mathrm{right}$ to $0, 1, 2, 3$, and the compound codes to $4 + 4k + r$ with $r \in \{0, 1, 2, 3\}$ for the four other constructors, where $k$ is the pair of the codes of the parts or the code of the part:
 $$\mathrm{pair}(c, d) \mapsto 4\langle c, d\rangle + 4, \quad \mathrm{comp}(c, d) \mapsto 4\langle c, d\rangle + 6, \quad \mathrm{prec}(c, d) \mapsto 4\langle c, d\rangle + 5, \quad \mathrm{rfind'}(c) \mapsto 4c + 7.$$
-This is a bijection $\mathrm{Code} \simeq \mathbb{N}$, and $\mathrm{Code}$ is a denumerable type.
+This is a bijection $\mathrm{Code} \simeq \mathbb{N}$, and $\mathrm{Code}$ is a denumerable type. The inverse map reads the remainder $r$ and the parts back from a number.
 
 **Definition (Bounded evaluation).** For $k \in \mathbb{N}$, $\mathrm{evaln}\ k\ c\ n : \mathrm{Option}\ \mathbb{N}$ runs the code $c$ on $n$, but it fails as soon as an argument, or the depth of a recursion, reaches $k$. It is a total function, and $\mathrm{evaln}\ k\ c\ n = \mathrm{some}\ x$ means that $c$ computes $x$ on $n$ with all intermediate inputs below $k$.
 
@@ -80,6 +86,10 @@ $$\beta(n, i) = a \bmod ((i + 1) b + 1).$$
 **Theorem (Codes describe the partial recursive functions).** A partial function $f : \mathbb{N} \to \mathrm{Part}\ \mathbb{N}$ is partial recursive if and only if $f = \mathrm{eval}\ c$ for some code $c$.
 
 *Proof.* If $f$ is partial recursive, induction on the derivation produces a code: the four basic functions are the four atomic codes, pairing, composition and recursion are the three binary constructors, and the search from $0$ is $\mathrm{comp}(\mathrm{rfind'}(c), \mathrm{pair}(\mathrm{id}, \mathrm{zero}))$, with $\mathrm{id} = \mathrm{pair}(\mathrm{left}, \mathrm{right})$. Conversely, induction on $c$ shows that $\mathrm{eval}\ c$ is partial recursive. The only new case is $\mathrm{rfind'}$. On input $\mathrm{pair}(a, m)$ it is the search over $n$ of $\mathrm{eval}\ c\ \mathrm{pair}(a, n + m)$, followed by the addition of $m$. Both parts are partial recursive. $\square$
+
+**Proposition (Recursion on codes).** Let $\alpha$ and $\sigma$ be primcodable. Let $F : \alpha \to \mathrm{Code} \to \sigma$ be defined by recursion on the code, with one step function for each constructor, and with the parameter $a \in \alpha$. If the step functions are primitive recursive, then $(a, c) \mapsto F\, a\, c$ is primitive recursive. If they are computable, then it is computable.
+
+*Proof idea.* Through the encoding, the recursion is a course-of-values recursion on $\mathbb{N}$: the parts of a compound code have numbers smaller than the number of the code, because $c, d \leq \langle c, d \rangle < 4\langle c, d \rangle + 4$. A course-of-values recursion keeps the list of all earlier values and reads the values of the parts from it, and this list is built by primitive recursion. The computable case is the same argument with computable steps. $\square$
 
 **Lemma (Bounded evaluation).** For all $k$, $c$, $n$, $x$:
 
@@ -154,7 +164,7 @@ The function $\beta$ uses only pairing, multiplication, addition and the remaind
 ::: mathlib
 `Nat.Partrec.Code.eval` · `Mathlib.Computability.PartrecCode`
 
-`Nat.Partrec.Code` is the type of codes, with `Nat.Partrec.Code.const`, `Nat.Partrec.Code.id` and `Nat.Partrec.Code.curry`. `Nat.Partrec.Code.encodeCode` and `Nat.Partrec.Code.ofNatCode` are the bijection with ℕ, packaged in `Nat.Partrec.Code.instDenumerable`. `Nat.Partrec.Code.exists_code` is the theorem `Nat.Partrec f ↔ ∃ c, eval c = f`.
+`Nat.Partrec.Code` is the type of codes, with `Nat.Partrec.Code.const`, `Nat.Partrec.Code.id` and `Nat.Partrec.Code.curry`. `Nat.Partrec.Code.encodeCode` and `Nat.Partrec.Code.ofNatCode` are the bijection with ℕ, packaged in `Nat.Partrec.Code.instDenumerable`. `Nat.Partrec.Code.primrec_recOn` and `Nat.Partrec.Code.computable_recOn` are the recursion on codes. `Nat.Partrec.Code.exists_code` is the theorem `Nat.Partrec f ↔ ∃ c, eval c = f`.
 
 <?decl Nat.Partrec.Code.eval?>
 :::

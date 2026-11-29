@@ -10,6 +10,8 @@ explains:
   E3: [DFA, DFA.evalFrom, DFA.evalFrom_of_append, DFA.accepts, Language.IsRegular, DFA.union, DFA.accepts_union, DFA.pumping_lemma, NFA, NFA.stepSet, NFA.toDFA, NFA.toDFA_correct, εNFA, εNFA.εClosure, εNFA.toNFA_correct, NFA.reverse, NFA.mem_accepts_reverse, Language.leftQuotient, Language.leftQuotient_append, Language.leftQuotient_accepts_apply, Language.toDFA, Language.accepts_toDFA, Language.isRegular_iff_finite_range_leftQuotient]
   E2: [DFA.eval, DFA.acceptsFrom, DFA.mem_accepts, DFA.eval_append_singleton, DFA.evalFrom_split, DFA.inter, DFA.accepts_inter, DFA.accepts_compl, DFA.comap, DFA.reindex, Language.isRegular_iff, Language.IsRegular.compl, Language.IsRegular.add, Language.IsRegular.inf, Language.IsRegular.reverse, Language.isRegular_reverse_iff, NFA.evalFrom, NFA.accepts, NFA.Path, NFA.accepts_iff_exists_path, NFA.pumping_lemma, DFA.toNFA, DFA.toNFA_correct, εNFA.toNFA, εNFA.εClosure_min, εNFA.IsPath, εNFA.mem_accepts_iff_exists_path, NFA.toεNFA, NFA.toεNFA_correct, Language.mem_leftQuotient, Language.IsRegular.finite_range_leftQuotient, Language.IsRegular.of_finite_range_leftQuotient]
   E1: auto
+lower:
+  NFA.pumping_lemma: "the form of DFA.pumping_lemma for NFA, through NFA.toDFA"
 families: []
 requires: [V01.C02, V03.C02, V03.C04, V03.C05]
 reads_with: []
@@ -72,7 +74,11 @@ Mathlib proves the statement on paths as a statement on disjointness: the set ru
 
 *Proof.* Consider the $k + 1$ states $q_j = \delta^{*}(s_0, x_{<j})$ for $j = 0, \dots, k$, where $x_{<j}$ is the prefix of length $j$. By the pigeonhole principle, $q_m = q_n$ for some $m < n \leq k$. Let $u = x_{<m}$, let $v$ be the letters of $x$ at positions $m, \dots, n - 1$, and let $w$ be the rest. Then $|u| + |v| = n \leq k$ and $v \neq [\,]$. Put $q = q_m$. By the proposition on concatenations, $\delta^{*}(q, v) = q_n = q$, and by induction on $i$, $\delta^{*}(q, v^i) = q$. So $$\delta^{*}(s_0, u v^i w) = \delta^{*}(\delta^{*}(q, v^i), w) = \delta^{*}(q, w) = \delta^{*}(s_0, x) \in F. \qquad \square$$
 
-Mathlib states the conclusion as `{u} * {v}∗ * {w} ≤ M.accepts`, which covers all $i$ at once. The NFA version applies the DFA version to the subset construction, so its bound is $2^k$ for an NFA with $k$ states.
+Mathlib states the conclusion as `{u} * {v}∗ * {w} ≤ M.accepts`, which covers all $i$ at once.
+
+**Corollary (Pumping lemma for NFA).** Let $N$ be an NFA with a finite set of $k$ states, and let $x \in L(N)$ with $|x| \geq 2^k$. Then $x = u v w$ with $|u| + |v| \leq 2^k$, $v \neq [\,]$, and $u v^{i} w \in L(N)$ for all $i \geq 0$.
+
+*Proof.* The subset construction gives a DFA with $2^k$ states and the same language as $N$. The theorem applies to this DFA. $\square$
 
 **Lemma (Quotients and runs).** For each $x, y$: $(x \mathbin{+\!\!+} y)^{-1} L = y^{-1}(x^{-1} L)$. For a DFA $M$, $x^{-1} L(M)$ is the language of $M$ from the state $\delta^{*}(s_0, x)$.
 

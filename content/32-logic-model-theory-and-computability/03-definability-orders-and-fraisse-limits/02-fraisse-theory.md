@@ -7,6 +7,10 @@ explains:
   E3: [FirstOrder.Language.age, FirstOrder.Language.Hereditary, FirstOrder.Language.JointEmbedding, FirstOrder.Language.Amalgamation, FirstOrder.Language.IsFraisse, FirstOrder.Language.IsUltrahomogeneous, FirstOrder.Language.IsFraisseLimit, FirstOrder.Language.IsFraisseLimit.nonempty_equiv, FirstOrder.Language.exists_countable_is_age_of_iff, FirstOrder.Language.isUltrahomogeneous_iff_IsExtensionPair, FirstOrder.Language.IsUltrahomogeneous.amalgamation_age]
   E2: [FirstOrder.Language.age.is_equiv_invariant, FirstOrder.Language.Embedding.age_subset_age, FirstOrder.Language.Equiv.age_eq_age, FirstOrder.Language.age.nonempty, FirstOrder.Language.age.hereditary, FirstOrder.Language.age.jointEmbedding, FirstOrder.Language.age.fg_substructure, FirstOrder.Language.age.countable_quotient, FirstOrder.Language.age_directLimit, FirstOrder.Language.exists_cg_is_age_of, FirstOrder.Language.IsUltrahomogeneous.extend_embedding, FirstOrder.Language.IsUltrahomogeneous.age_isFraisse, FirstOrder.Language.IsFraisseLimit.isFraisse, FirstOrder.Language.IsFraisseLimit.isExtensionPair, FirstOrder.Language.IsFraisse.is_equiv_invariant, FirstOrder.Language.Hereditary.is_equiv_invariant_of_fg, FirstOrder.Language.empty.isFraisseLimit_of_countable_infinite, FirstOrder.Language.empty.isFraisse_finite]
   E1: auto
+lower:
+  FirstOrder.Language.age.countable_quotient: "a step of the proof of FirstOrder.Language.exists_countable_is_age_of_iff"
+  FirstOrder.Language.empty.isFraisseLimit_of_countable_infinite: "the case of the empty language, an example for FirstOrder.Language.IsFraisseLimit"
+  FirstOrder.Language.empty.isFraisse_finite: "the case of the empty language, an example for FirstOrder.Language.IsFraisse"
 families: []
 requires: [V03.C08, V04.C01, V32.C01, V32.C02]
 reads_with: []
@@ -82,6 +86,10 @@ Fix a language $L$. A class of structures is a set $K$ of $L$-structures, and a 
 **Corollary (Cantor's theorem again).** Let $K$ be the class of finite linear orders, as structures in the language of orders. Each countable nonempty model of $\mathrm{DLO}$ is a Fraïssé limit of $K$. So two countable nonempty models of $\mathrm{DLO}$ are isomorphic, and $\mathrm{DLO}$ is $\aleph_0$-categorical.
 
 *Proof.* The language has no function symbols, so finitely generated substructures are finite subsets. Let $P$ be a countable nonempty model of $\mathrm{DLO}$. A finite linear order of size $n$ embeds into $P$, because $P$ is infinite and each $n$-element subset is order isomorphic to it, and each finite subset of $P$ is a finite linear order. So $\operatorname{age}(P) = K$. Step 1 of the proof of Cantor's theorem in Section 1 says that $(P, P)$ is an extension pair, so $P$ is ultrahomogeneous by the theorem above. The uniqueness theorem gives the isomorphism. $\square$
+
+**Proposition (Pure sets).** In the empty language, the class of finite sets is a Fraïssé class, and each countably infinite set is a Fraïssé limit of it.
+
+*Proof.* With no symbols, a substructure is a subset, it is finitely generated if and only if it is finite, and an embedding is an injection. An infinite set $M$ contains a copy of each finite set, so $\operatorname{age}(M)$ is the class of finite sets. An injection between finite subsets of $M$ is a bijection between two finite sets of the same size, and the complements in $M$ are both countably infinite, so it extends to a permutation of $M$. So $M$ is ultrahomogeneous and a Fraïssé limit, and its age is a Fraïssé class by the two propositions on ages and the amalgamation theorem above. $\square$
 
 ### Examples
 
