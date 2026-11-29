@@ -11,8 +11,14 @@ modules:
   - Mathlib.Topology.CWComplex.Classical.Subcomplex
 explains:
   E3: [HomotopicalAlgebra.AttachCells, HomotopicalAlgebra.RelativeCellComplex, TopCat.RelativeCWComplex, TopCat.CWComplex, Topology.RelCWComplex, Topology.CWComplex, Topology.RelCWComplex.closedCell, Topology.RelCWComplex.skeletonLT, Topology.RelCWComplex.Finite, Topology.RelCWComplex.Subcomplex, Topology.CWComplex.OneSkeletonGraph]
-  E2: [HomotopicalAlgebra.AttachCells.cell, HomotopicalAlgebra.AttachCells.hom_ext, HomotopicalAlgebra.AttachCells.pushouts_coproducts, HomotopicalAlgebra.nonempty_attachCells_iff, HomotopicalAlgebra.RelativeCellComplex.Cells, HomotopicalAlgebra.RelativeCellComplex.Cells.ι, HomotopicalAlgebra.RelativeCellComplex.hom_ext, HomotopicalAlgebra.RelativeCellComplex.transfiniteCompositionOfShape, TopCat.RelativeCWComplex.basicCell, Topology.RelCWComplex.openCell, Topology.RelCWComplex.cellFrontier, Topology.RelCWComplex.skeleton, Topology.RelCWComplex.closed, Topology.RelCWComplex.isClosed, Topology.RelCWComplex.isCompact_closedCell, Topology.RelCWComplex.closure_openCell_eq_closedCell, Topology.RelCWComplex.closedCell_zero_eq_singleton, Topology.RelCWComplex.cellFrontier_zero_eq_empty, Topology.RelCWComplex.cellFrontier_one_eq, Topology.CWComplex.exists_cellFrontier_one_eq, Topology.RelCWComplex.FiniteDimensional, Topology.RelCWComplex.FiniteType, Topology.RelCWComplex.finite_iff_finite_cells, Topology.RelCWComplex.mkFinite, Topology.RelCWComplex.Subcomplex.instRelCWComplex, Topology.RelCWComplex.Subcomplex.finite_subcomplex_of_finite, Topology.CWComplex.OneSkeletonGraph.exists_isLoopAt_iff_subsingleton, Topology.CWComplex.ofDiscreteTopology]
+  E2: [HomotopicalAlgebra.AttachCells.cell, HomotopicalAlgebra.AttachCells.hom_ext, HomotopicalAlgebra.AttachCells.pushouts_coproducts, HomotopicalAlgebra.nonempty_attachCells_iff, HomotopicalAlgebra.RelativeCellComplex.Cells, HomotopicalAlgebra.RelativeCellComplex.Cells.ι, HomotopicalAlgebra.RelativeCellComplex.hom_ext, HomotopicalAlgebra.RelativeCellComplex.transfiniteCompositionOfShape, TopCat.RelativeCWComplex.basicCell, Topology.RelCWComplex.openCell, Topology.RelCWComplex.cellFrontier, Topology.RelCWComplex.skeleton, Topology.RelCWComplex.closed, Topology.RelCWComplex.isClosed, Topology.RelCWComplex.isCompact_closedCell, Topology.RelCWComplex.closure_openCell_eq_closedCell, Topology.RelCWComplex.closedCell_zero_eq_singleton, Topology.RelCWComplex.cellFrontier_zero_eq_empty, Topology.RelCWComplex.cellFrontier_one_eq, Topology.CWComplex.exists_cellFrontier_one_eq, Topology.RelCWComplex.FiniteDimensional, Topology.RelCWComplex.FiniteType, Topology.RelCWComplex.finite_iff_finite_cells, Topology.RelCWComplex.mkFinite, Topology.RelCWComplex.Subcomplex.instRelCWComplex, Topology.RelCWComplex.Subcomplex.finite_subcomplex_of_finite, Topology.CWComplex.OneSkeletonGraph.exists_isLoopAt_iff_subsingleton, Topology.CWComplex.ofDiscreteTopology, Topology.RelCWComplex.cellFrontier_subset_finite_openCell, Topology.CWComplex.cellFrontier_subset_finite_openCell, Topology.RelCWComplex.iUnion_openCell_eq_skeleton, Topology.CWComplex.iUnion_openCell_eq_skeleton]
   E1: auto
+lower:
+  Topology.RelCWComplex.Subcomplex.instRelCWComplex: "the instance that makes a Topology.RelCWComplex.Subcomplex a complex"
+  Topology.RelCWComplex.cellFrontier_subset_finite_openCell: "a refinement of the closure finiteness axiom of Topology.RelCWComplex"
+  Topology.CWComplex.cellFrontier_subset_finite_openCell: "the absolute form of Topology.RelCWComplex.cellFrontier_subset_finite_openCell"
+  Topology.RelCWComplex.iUnion_openCell_eq_skeleton: "a description of Topology.RelCWComplex.skeletonLT by open cells"
+  Topology.CWComplex.iUnion_openCell_eq_skeleton: "the absolute form of Topology.RelCWComplex.iUnion_openCell_eq_skeleton"
 families: []
 requires: [V13.C01, V13.C05, V24.C04, V25.C03, V27.C01]
 reads_with: []
@@ -122,6 +128,16 @@ The lemmas are `closedCell_zero_eq_singleton`, `cellFrontier_zero_eq_empty`, `ce
 
 *Proof.* Apply property 4 to $A = C$. The set $C \cap D = D$ is closed by property 5. For each cell, $C \cap \Phi_i(\bar{B}^n) = \Phi_i(\bar{B}^n)$ is closed by the previous proposition. So $C$ is closed. $\square$
 
+**Proposition (Frontiers and open cells).** For each $i \in \mathrm{cell}(n)$ there are finite sets $I_m \subseteq \mathrm{cell}(m)$ for $m < n$ with $$\Phi_i(S^{n-1}) \subseteq D \cup \bigcup_{m < n} \bigcup_{j \in I_m} \Phi_j(B^m).$$ For a CW complex the set $D$ is empty and drops out.
+
+*Proof.* Use strong induction on $n$. Property 3 puts $\Phi_i(S^{n-1})$ in the union of $D$ and finitely many closed cells $\Phi_j(\bar{B}^m)$ with $m < n$. Since $\bar{B}^m = B^m \cup S^{m-1}$, each closed cell is $\Phi_j(B^m) \cup \Phi_j(S^{m-1})$. By induction each $\Phi_j(S^{m-1})$ lies in $D$ and finitely many open cells of dimension less than $m$. Collect the finite sets. $\square$
+
+**Proposition (Skeleta from open cells).** Let $X$ be Hausdorff and $n \in \mathbb{N} \cup \{\infty\}$. The $n$-skeleton is $D \cup \bigcup_{m < n + 1} \bigcup_{j} \Phi_j(B^m)$.
+
+*Proof.* The $n$-skeleton is the union of $D$ and the closed cells of dimension $m < n + 1$. Each open cell lies in its closed cell, so the right side is in the skeleton. Conversely, a closed cell is its open cell together with its frontier. The previous proposition puts the frontier in $D$ and open cells of lower dimension. $\square$
+
+Mathlib needs the Hausdorff condition here only to make the skeleton a subcomplex.
+
 **Theorem (Finiteness).** A complex is finite if and only if it has finitely many cells in total.
 
 *Proof.* Let the complex be finite. Then $\mathrm{cell}(m)$ is empty for $m \ge N$, and each $\mathrm{cell}(m)$ with $m < N$ is finite. The set of all cells is the disjoint union of the $\mathrm{cell}(m)$ for $m < N$, which is finite. Conversely, let the set of all cells be finite. Each $\mathrm{cell}(n)$ injects into it, so it is finite. If there are no cells, all $\mathrm{cell}(n)$ are empty. If not, let $N$ be the largest dimension of a cell. Then $\mathrm{cell}(m)$ is empty for $m > N$. $\square$ This is `finite_iff_finite_cells`.
@@ -160,10 +176,13 @@ The classical files contain many lemmas on skeletons, for example that the union
 ::: mathlib
 `Topology.RelCWComplex.cellFrontier_subset_finite_openCell` · `Mathlib.Topology.CWComplex.Classical.Basic`
 
-The frontier of a cell lies in the union of $D$ and finitely many open cells of lower dimension.
+The frontier of a cell lies in the union of $D$ and finitely many open cells of lower dimension. `Topology.CWComplex.cellFrontier_subset_finite_openCell` is the form for `CWComplex C`, without $D$.
 
 <?decl Topology.RelCWComplex.cellFrontier_subset_finite_openCell?>
 :::
+
+- `Topology.RelCWComplex.iUnion_openCell_eq_skeleton`: the skeleton `skeleton C n` as the union of $D$ and the open cells of dimension less than $n + 1$.
+- `Topology.CWComplex.iUnion_openCell_eq_skeleton`: the same statement for `CWComplex C`, without $D$.
 
 Common errors of a learner: The first error is to use a Euclidean ball for the classical cells. The classical definition uses the sup norm on `Fin n → ℝ`, so the cells are cubes, while the abstract definition uses Euclidean disks. The second error is to expect a map between the two definitions; the source file of the abstract definition lists this equivalence as future work. The third error is to forget that `RelCWComplex C D` is a structure on a subset `C` of `X`. A space $Y$ is a CW complex by `CWComplex (univ : Set Y)`. The fourth error is to forget `[T2Space X]`, which many lemmas need.
 

@@ -21,8 +21,14 @@ modules:
   - Mathlib.Condensed.Solid
 explains:
   E3: [Condensed, CondensedSet, Condensed.equalizerCondition, Condensed.ofSheafStonean, Condensed.StoneanCompHaus.equivalence, topCatToCondensedSet, CondensedSet.topCatAdjunction, CondensedSet.topCatAdjunctionCounit_bijective, CondensedSet.epi_iff_surjective_on_stonean, CondensedMod, Condensed.hasExactColimitsOfShape, Condensed.discrete, CondensedSet.LocallyConstant.iso, CondensedSet.isDiscrete_tfae, CondensedMod.IsSolid]
-  E2: [Condensed.hom_ext, Condensed.ofSheafCompHaus, Condensed.ofSheafProfinite, Condensed.ProfiniteCompHaus.equivalence, Condensed.isSheafProfinite, Condensed.isSheafStonean, compHausToCondensed, profiniteToCondensed, CompHaus.toCondensed, Condensed.ulift, TopCat.toCondensedSet, factorsThrough_of_pullbackCondition, equalizerCondition_yonedaPresheaf, condensedSetToTopCat, CondensedSet.toTopCat, CondensedSet.compactlyGeneratedAdjunction, CondensedSet.fullyFaithfulCompactlyGeneratedToCondensedSet, CondensedSet.epi_iff_locallySurjective_on_compHaus, CondensedMod.epi_iff_surjective_on_stonean, CondensedAb, Condensed.free, Condensed.forget, Condensed.freeForgetAdjunction, Condensed.hasExactLimitsOfShape, Condensed.underlying, Condensed.discreteUnderlyingAdj, Condensed.IsDiscrete, CondensedMod.isDiscrete_tfae, CondensedSet.LocallyConstant.functor, CondensedSet.LocallyConstant.functorFullyFaithful, CompHausLike.LocallyConstant.functor, CompHausLike.LocallyConstant.adjunction, Condensed.isoLocallyConstantOfIsColimit, CondensedMod.LocallyConstant.functor, Condensed.finFree, Condensed.profiniteFree, Condensed.profiniteSolid, Condensed.profiniteSolidification]
+  E2: [Condensed.hom_ext, Condensed.ofSheafCompHaus, Condensed.ofSheafProfinite, Condensed.ProfiniteCompHaus.equivalence, Condensed.isSheafProfinite, Condensed.isSheafStonean, compHausToCondensed, profiniteToCondensed, CompHaus.toCondensed, Condensed.ulift, TopCat.toCondensedSet, factorsThrough_of_pullbackCondition, equalizerCondition_yonedaPresheaf, condensedSetToTopCat, CondensedSet.toTopCat, CondensedSet.compactlyGeneratedAdjunction, CondensedSet.fullyFaithfulCompactlyGeneratedToCondensedSet, CondensedSet.epi_iff_locallySurjective_on_compHaus, CondensedMod.epi_iff_surjective_on_stonean, CondensedAb, Condensed.free, Condensed.forget, Condensed.freeForgetAdjunction, Condensed.hasExactLimitsOfShape, Condensed.underlying, Condensed.discreteUnderlyingAdj, Condensed.IsDiscrete, CondensedMod.isDiscrete_tfae, CondensedSet.LocallyConstant.functor, CondensedSet.LocallyConstant.functorFullyFaithful, CompHausLike.LocallyConstant.functor, CompHausLike.LocallyConstant.adjunction, Condensed.isoLocallyConstantOfIsColimit, CondensedMod.LocallyConstant.functor, Condensed.finFree, Condensed.profiniteFree, Condensed.profiniteSolid, Condensed.profiniteSolidification, Condensed.StoneanProfinite.equivalence]
   E1: auto
+lower:
+  Condensed.ProfiniteCompHaus.equivalence: "a case of the comparison lemma, the profinite form of Condensed.StoneanCompHaus.equivalence"
+  Condensed.StoneanProfinite.equivalence: "a case of the comparison lemma, the step between Condensed.StoneanCompHaus.equivalence and Condensed.ProfiniteCompHaus.equivalence"
+  CompHausLike.LocallyConstant.functor: "the general form of CondensedSet.LocallyConstant.functor"
+  CompHausLike.LocallyConstant.adjunction: "the adjunction behind CondensedSet.LocallyConstant.iso"
+  CondensedSet.LocallyConstant.functor: "the functor of CondensedSet.LocallyConstant.iso"
 families: []
 requires: [V07, V24.C05, V25.C02, V25.C06, V27.C07]
 reads_with: []
@@ -71,6 +77,10 @@ Conversely, let $X$ have both properties, and let $(f_i : S_i \to S)_{i \in F}$ 
 
 The same comparison lemma gives the equivalence with sheaves on `Profinite`, because a profinite set covers each compact Hausdorff space.
 
+**Corollary (Profinite sets).** Restriction gives equivalences between sheaves on `Stonean`, sheaves on `Profinite` and condensed objects.
+
+*Proof.* The inclusions of `Stonean` in `Profinite` and of `Profinite` in `CompHaus` are fully faithful and preserve finite coproducts. They preserve and reflect surjections, which are the effective epimorphisms by Section 7.2. For a space $X$ of the larger category, the surjection $\beta X \to X$ of Section 7.2 has a Stonean source. So the comparison lemma of Volume 25, Chapter 6 applies to each inclusion. $\square$
+
 **Theorem (Spaces give condensed sets).** For every topological space $Y$, $\underline{Y}$ is a condensed set.
 
 *Proof.* Use the explicit condition. A continuous map out of $\bigsqcup_i S_i$ is a family of continuous maps out of the $S_i$, and there is one map out of $\emptyset$. Let $\pi : S' \to S$ be surjective. It is a closed map, so a quotient map. A continuous $g : S' \to Y$ has the form $h \circ \pi$ for a continuous $h$ exactly when $g$ is constant on the fibres of $\pi$. Since $S' \times_S S'$ is the set of pairs $(a, b)$ with $\pi(a) = \pi(b)$, this says $g \circ p_1 = g \circ p_2$. The map $h$ is unique because $\pi$ is surjective. $\square$
@@ -96,6 +106,10 @@ For the counit, $\underline{Y}(\ast) = C(\ast, Y)$ is the set $Y$. Its topology 
 **Theorem (Discrete objects are locally constant).** For a set $M$, the discrete condensed set on $M$ is isomorphic to $S \mapsto \mathrm{LC}(S, M)$, the set of locally constant maps.
 
 *Proof.* The presheaf $L(S) = \mathrm{LC}(S, M)$ is $\underline{M}$ for the discrete space $M$, so it is a sheaf. It suffices to show that maps $L \to F$ to a sheaf $F$ correspond to maps $M \to F(\ast)$, because the discrete object is left adjoint to $F \mapsto F(\ast)$. A map $L \to F$ gives $M = L(\ast) \to F(\ast)$. Conversely, let $g : M \to F(\ast)$. A locally constant $u : S \to M$ on a compact space has finitely many values $m_1, \ldots, m_n$, and its fibres $S_j$ are clopen, so $S = \bigsqcup_j S_j$. As $F(S) = \prod_j F(S_j)$, there is a unique element of $F(S)$ whose restriction to $S_j$ is the pullback of $g(m_j)$ along $S_j \to \ast$. This defines a natural map $L \to F$, and the two constructions are inverse. $\square$
+
+**Proposition (Locally constant sheaves in general).** Let $\mathcal{C}$ be `CompHausLike P` with explicit finite coproducts and pullbacks, that contains the point and the subspaces of its objects, and in which effective epimorphisms are surjective. Then $M \mapsto \mathrm{LC}(-, M)$ is a functor from sets to sheaves on $\mathcal{C}$, left adjoint to the evaluation at the point.
+
+*Proof.* The proof of the theorem uses the explicit sheaf condition, the point and the clopen fibres $S_j$ of $u$. The hypotheses give these in $\mathcal{C}$, so the same proof applies. $\square$
 
 ### Examples
 
@@ -170,6 +184,12 @@ The class asks that `Hom(-, A)` sends `(Condensed.profiniteSolidification R).app
 
 <?decl CondensedMod.IsSolid?>
 :::
+
+- `Condensed.ProfiniteCompHaus.equivalence`: the equivalence of the corollary between sheaves on `Profinite` and condensed objects.
+- `Condensed.StoneanProfinite.equivalence`: the equivalence between sheaves on `Stonean` and on `Profinite`, from `CategoryTheory.coherentTopology.equivalence'` along `Stonean.toProfinite`.
+- `CompHausLike.LocallyConstant.functor`: the functor $M \mapsto \mathrm{LC}(-, M)$ of the proposition, for a predicate `P`.
+- `CompHausLike.LocallyConstant.adjunction`: the adjunction of the proposition, with the right adjoint `CategoryTheory.sheafSections` at the point.
+- `CondensedSet.LocallyConstant.functor`: the case of `CompHaus`.
 
 Common errors of a learner:
 

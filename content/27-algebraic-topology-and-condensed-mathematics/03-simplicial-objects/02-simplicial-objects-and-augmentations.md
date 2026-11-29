@@ -20,6 +20,11 @@ explains:
   E3: [CategoryTheory.SimplicialObject, CategoryTheory.SimplicialObject.δ, CategoryTheory.SimplicialObject.σ, CategoryTheory.SimplicialObject.Augmented, CategoryTheory.Arrow.augmentedCechNerve, CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy, CategoryTheory.SimplicialObject.Homotopy, CategoryTheory.Arrow.AugmentedCechNerve.extraDegeneracy]
   E2: [CategoryTheory.CosimplicialObject, CategoryTheory.CosimplicialObject.Augmented, CategoryTheory.simplicialCosimplicialEquiv, CategoryTheory.SimplicialObject.δ_comp_δ, CategoryTheory.SimplicialObject.δ_comp_σ_self, CategoryTheory.SimplicialObject.δ_comp_σ_succ, CategoryTheory.SimplicialObject.δ_comp_σ_of_le, CategoryTheory.SimplicialObject.δ_comp_σ_of_gt, CategoryTheory.SimplicialObject.σ_comp_σ, CategoryTheory.SimplicialObject.δ_naturality, CategoryTheory.SimplicialObject.whiskering, CategoryTheory.SimplicialObject.Truncated, CategoryTheory.SimplicialObject.truncation, CategoryTheory.SimplicialObject.Truncated.sk, CategoryTheory.SimplicialObject.Truncated.cosk, CategoryTheory.SimplicialObject.skAdj, CategoryTheory.SimplicialObject.coskAdj, CategoryTheory.SimplicialObject.Augmented.drop, CategoryTheory.SimplicialObject.Augmented.point, CategoryTheory.SimplicialObject.Augmented.toArrow, CategoryTheory.SimplicialObject.augment, CategoryTheory.Arrow.cechNerve, CategoryTheory.SimplicialObject.cechNerveEquiv, CategoryTheory.SimplicialObject.cechNerveAdjunction, CategoryTheory.Arrow.cechConerve, CategoryTheory.cechNerveTerminalFrom, CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy.homotopyEquiv, CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy.map, CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy.homotopy, CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy.section_, SSet.Augmented.StandardSimplex.extraDegeneracy, CategoryTheory.SimplicialObject.Homotopy.refl, CategoryTheory.SimplicialObject.Homotopy.toChainHomotopy, CategoryTheory.SimplicialObject.Splitting, CategoryTheory.SimplicialObject.Splitting.N, CategoryTheory.SimplicialObject.Splitting.IndexSet, CategoryTheory.SimplicialObject.Splitting.isColimit', CategoryTheory.SimplicialObject.Splitting.ofIso, CategoryTheory.SimplicialObject.Split, CategoryTheory.SimplicialObject.IsCoskeletal, CategoryTheory.SimplicialObject.isoCoskOfIsCoskeletal, HomotopicalAlgebra.ReedyStructure, HomotopicalAlgebra.ReedyStructure.deg, HomotopicalAlgebra.ReedyStructure.op, SimplexCategory.reedyStructure, CategoryTheory.SimplicialCategory, CategoryTheory.SimplicialCategory.sHom, CategoryTheory.SimplicialCategory.sHomComp, CategoryTheory.SimplicialObject.instSimplicialCategory, SimplexCategory.II, SimplicialObject.opFunctor, SimplicialObject.opEquivalence, CategoryTheory.SimplicialObject.δ₀Iter]
   E1: auto
+lower:
+  CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy.homotopyEquiv: "the chain form of CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy"
+  CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy.map: "transport of CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy along a functor"
+  CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy.homotopy: "the simplicial contraction of CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy"
+  SSet.Augmented.StandardSimplex.extraDegeneracy: "an example of CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy"
 families: []
 requires: [V24.C01, V24.C02, V24.C04, V24.C05, V24.C08, V26.C02, V26.C03]
 reads_with: []
@@ -95,6 +100,18 @@ In degree $0$: $\partial e_0 = d_0 e_0 - d_1 e_0 = \mathrm{id} - e' \varepsilon$
 In degree $n \geq 1$: $$\partial e_n = d_0 e_n + \sum_{i=0}^{n} (-1)^{i+1} d_{i+1} e_n = \mathrm{id} - \sum_{i=0}^{n} (-1)^i e_{n-1} d_i = \mathrm{id} - e_{n-1} \partial,$$ by the rules $d_0 e_n = \mathrm{id}$ and $d_{i+1} e_n = e_{n-1} d_i$. So $\partial h_n + h_{n-1} \partial = \mathrm{id}$. $\square$
 
 The proof uses only the face rules of the extra degeneracy. The rule with the degeneracies of $X$ is what makes the maps $e_n$ into a simplicial homotopy, and not only a chain homotopy.
+
+**Corollary.** Let $C$ be preadditive with a zero object, and let $\varepsilon : X \to X_{-1}$ have an extra degeneracy. Then the map from the alternating face map complex of $X$ to $X_{-1}$ in degree $0$, given by $\varepsilon$, is a homotopy equivalence.
+
+*Proof.* The inverse is $e'$ in degree $0$, with $\varepsilon e' = \mathrm{id}$. The identities $\partial e_0 = \mathrm{id} - e' \varepsilon$ and $\partial e_n + e_{n-1} \partial = \mathrm{id}$ from the proof of the theorem say that $(e_n)$ is a homotopy from $e' \varepsilon$ to the identity. $\square$
+
+**Proposition (Extra degeneracies and functors).** Let $F : C \to D$ be a functor and let $(e', e_n)$ be an extra degeneracy of $\varepsilon : X \to X_{-1}$. Then $(F e', F e_n)$ is an extra degeneracy of $F \varepsilon : F X \to F X_{-1}$.
+
+*Proof.* Each rule is an equation between composites and identities, and $F$ preserves both. $\square$
+
+**Proposition (Extra degeneracies give simplicial homotopies).** Let $(e', e_n)$ be an extra degeneracy of $\varepsilon : X \to X_{-1}$, and let $\sigma : \mathrm{const}\, X_{-1} \to X$ be the section with $\sigma_n = s_0^n e'$. Then $\sigma \varepsilon : X \to X$ is simplicially homotopic to the identity of $X$.
+
+*Proof idea.* Put $h_i = s_0^i\, e_{n-i}\, d_0^i : X_n \to X_{n+1}$ for $0 \leq i \leq n$. Then $d_0 h_0 = d_0 e_n = \mathrm{id}$, and $d_{n+1} h_n = s_0^n e_0 d_0^n$ reduces to $\sigma_n \varepsilon_n$ by the rule $d_1 e_0 = e' \varepsilon$. The other rules follow from the rules of $e$ and the simplicial identities, as in Goerss and Jardine, *Simplicial homotopy theory*. $\square$
 
 **Theorem (Čech nerve of a split epimorphism).** Let $f : Y \to Z$ have a section $t : Z \to Y$, $f t = \mathrm{id}_Z$. Then the augmented Čech nerve of $f$ has an extra degeneracy, given by $e' = t$ and $$e_n(y_0, \dots, y_n) = (t f y_0, y_0, \dots, y_n).$$
 

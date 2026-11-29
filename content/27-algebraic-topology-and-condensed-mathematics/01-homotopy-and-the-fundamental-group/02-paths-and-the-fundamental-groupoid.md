@@ -15,8 +15,11 @@ modules:
   - Mathlib.Topology.Homotopy.TopCat.ZerothHomotopy
 explains:
   E3: [Path.Homotopy, Path.Homotopic, Path.Homotopic.Quotient, FundamentalGroupoid, FundamentalGroup, FundamentalGroupoid.map, FundamentalGroupoidFunctor.homotopicMapsNatIso, SimplyConnectedSpace]
-  E2: [Path.Homotopy.hcomp, Path.Homotopy.reparam, ContinuousMap.Homotopy.evalAt, Path.Homotopic.Quotient.trans, Path.Homotopic.Quotient.symm, Path.Homotopic.Quotient.trans_assoc, Path.Homotopic.Quotient.trans_symm, Path.Homotopy.reflTransSymm, Path.Homotopy.transRefl, Path.Homotopy.transAssoc, FundamentalGroupoid.fundamentalGroupoidFunctor, FundamentalGroup.mul_def, FundamentalGroup.map, FundamentalGroup.fundamentalGroupMulEquivOfPath, Path.Homotopic.map_trans_evalAt, FundamentalGroupoidFunctor.equivOfHomotopyEquiv, FundamentalGroupoidFunctor.prodIso, FundamentalGroupoid.punitEquivDiscretePUnit, simply_connected_iff_paths_homotopic, simply_connected_iff_loops_nullhomotopic, SimplyConnectedSpace.ofContractible, ContinuousMap.HomotopyEquiv.simplyConnectedSpace, IsSimplyConnected, TopCat.Homotopy, TopCat.Path, TopCat.Homotopy.toSSet, TopCat.zerothHomotopyEquiv]
+  E2: [Path.Homotopy.hcomp, Path.Homotopy.reparam, ContinuousMap.Homotopy.evalAt, Path.Homotopic.Quotient.trans, Path.Homotopic.Quotient.symm, Path.Homotopic.Quotient.trans_assoc, Path.Homotopic.Quotient.trans_symm, Path.Homotopy.reflTransSymm, Path.Homotopy.transRefl, Path.Homotopy.transAssoc, FundamentalGroupoid.fundamentalGroupoidFunctor, FundamentalGroup.mul_def, FundamentalGroup.map, FundamentalGroup.fundamentalGroupMulEquivOfPath, Path.Homotopic.map_trans_evalAt, FundamentalGroupoidFunctor.equivOfHomotopyEquiv, FundamentalGroupoidFunctor.prodIso, FundamentalGroupoid.punitEquivDiscretePUnit, simply_connected_iff_paths_homotopic, simply_connected_iff_loops_nullhomotopic, SimplyConnectedSpace.ofContractible, simply_connected_iff_unique_homotopic, ContinuousMap.HomotopyEquiv.simplyConnectedSpace, IsSimplyConnected, TopCat.Homotopy, TopCat.Path, TopCat.Homotopy.toSSet, TopCat.zerothHomotopyEquiv]
   E1: auto
+lower:
+  SimplyConnectedSpace.ofContractible: "the last claim of the theorem on simply connected spaces, an instance for SimplyConnectedSpace"
+  simply_connected_iff_unique_homotopic: "the Hom set form of the definition of SimplyConnectedSpace"
 families: []
 requires: [V05.C01, V13.C01, V13.C06, V24.C01, V24.C02]
 reads_with: []
@@ -96,6 +99,10 @@ So the classes $[h_x]$ form a natural isomorphism $f_* \cong g_*$.
 A contractible space is simply connected.
 
 *Proof.* (1) and (2) say the same thing: $\Pi_1(X)$ is equivalent to the trivial groupoid exactly when it is nonempty and each Hom set has one element. (2) gives (3) at once. For (3) implies (2), let $\alpha$ and $\beta$ be paths from $x$ to $y$. The loop $\alpha \cdot \bar\beta$ is homotopic to $c_x$, so $\alpha \simeq \alpha \cdot \bar\beta \cdot \beta \simeq c_x \cdot \beta \simeq \beta$ by the groupoid laws. A contractible space is homotopy equivalent to a point. By the corollary its groupoid is equivalent to the groupoid of a point, which is trivial. $\square$
+
+**Proposition.** A space $X$ is simply connected if and only if $X$ is nonempty and, for all $x, y \in X$, the set of homotopy classes of paths from $x$ to $y$ has exactly one element.
+
+*Proof.* A groupoid $G$ is equivalent to the trivial groupoid exactly when it has an object and each Hom set $G(x, y)$ has one element. For $G = \Pi_1(X)$ the objects are the points of $X$ and $G(x, y)$ is the set of classes of paths from $x$ to $y$. $\square$
 
 ### Examples
 

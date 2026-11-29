@@ -17,10 +17,14 @@ modules:
   - Mathlib.Condensed.Light.Monoidal
   - Mathlib.Condensed.Light.InternallyProjective
   - Mathlib.Condensed.Light.Sequence
+  - Mathlib.Condensed.Discrete.LocallyConstant
 explains:
   E3: [LightCondensed, LightCondSet, LightCondensed.equalizerCondition, LightCondSet.epi_iff_locallySurjective_on_lightProfinite, LightCondensed.equivSmall, LightCondSet.topCatAdjunction, LightCondSet.fullyFaithfulSequentialToLightCondSet, LightCondMod, LightCondensed.instCountableAB4StarLightCondMod, LightCondensed.instMonoidalClosedLightCondMod, LightCondensed.internallyProjective_iff_tensor_condition, LightCondensed.internallyProjective_free_natUnionInfty]
-  E2: [LightCondensed.ofSheafLightProfinite, LightCondMod.epi_iff_locallySurjective_on_lightProfinite, LightCondMod.factorsThru_lightProfinite_epi_of_epi, lightProfiniteToLightCondSet, LightProfinite.toCondensed, lightProfiniteToLightCondSetFullyFaithful, TopCat.toLightCondSet, topCatToLightCondSet, lightCondSetToTopCat, LightCondSet.toTopCat, LightCondSet.topCatAdjunctionCounit_bijective, LightCondSet.sequentialAdjunction, LightCondSet.sequentialAdjunctionHomeo, LightCondAb, LightCondensed.free, LightCondensed.forget, LightCondensed.freeForgetAdjunction, LightCondensed.instIsGrothendieckAbelianLightCondMod, LightCondensed.instSmallHom, LightProfinite.hasSheafify, LightCondensed.ihomPoints, LightCondensed.free_lightProfinite_internallyProjective_iff_tensor_condition]
+  E2: [LightCondensed.ofSheafLightProfinite, LightCondMod.epi_iff_locallySurjective_on_lightProfinite, LightCondMod.factorsThru_lightProfinite_epi_of_epi, lightProfiniteToLightCondSet, LightProfinite.toCondensed, lightProfiniteToLightCondSetFullyFaithful, TopCat.toLightCondSet, topCatToLightCondSet, lightCondSetToTopCat, LightCondSet.toTopCat, LightCondSet.topCatAdjunctionCounit_bijective, LightCondSet.sequentialAdjunction, LightCondSet.sequentialAdjunctionHomeo, LightCondAb, LightCondensed.free, LightCondensed.forget, LightCondensed.freeForgetAdjunction, LightCondensed.instIsGrothendieckAbelianLightCondMod, LightCondensed.instSmallHom, LightProfinite.hasSheafify, LightCondensed.ihomPoints, LightCondensed.free_lightProfinite_internallyProjective_iff_tensor_condition, LightCondSet.LocallyConstant.functor, LightCondSet.LocallyConstant.iso]
   E1: auto
+lower:
+  LightCondSet.LocallyConstant.functor: "the light form of CondensedSet.LocallyConstant.functor, a case of CompHausLike.LocallyConstant.functor"
+  LightCondSet.LocallyConstant.iso: "the light form of CondensedSet.LocallyConstant.iso"
 families: []
 requires: [V24.C07, V25.C02, V25.C06, V27.C07]
 reads_with: []
@@ -78,6 +82,10 @@ The proof needs countability at one place: an uncountable product of light profi
 **Corollary (Grothendieck abelian).** Light condensed $R$-modules form a Grothendieck abelian category, and the morphisms between two of them form a set in `Type u`.
 
 *Proof.* Sheaves of modules on a small site form a Grothendieck abelian category: they have exact filtered colimits, and the sheafified free modules on the representable presheaves form a generating set (Volume 25). The smallness of the morphisms follows from the equivalence. $\square$
+
+**Proposition (Discrete light condensed sets).** For a set $M$ in `Type u`, the discrete light condensed set on $M$ is isomorphic to $S \mapsto \mathrm{LC}(S, M)$.
+
+*Proof.* Light profinite sets form a category `CompHausLike P`, for $P$ the property of being totally disconnected and second countable. Each subspace of such a space has $P$. The category has explicit finite coproducts and pullbacks, and its effective epimorphisms are the surjections by Section 7.2. So the proposition on locally constant sheaves of Section 1 applies: $M \mapsto \mathrm{LC}(-, M)$ is left adjoint to the evaluation at the point. The discrete functor is also left adjoint to this evaluation. Two left adjoints of one functor are isomorphic. $\square$
 
 **Theorem (Sequential spaces embed).** The functor $Y \mapsto \underline{Y}$ from `TopCat.{u}` to light condensed sets has a left adjoint. The counit $\underline{Y}(\ast) \to Y$ is a continuous bijection, and it is a homeomorphism if and only if $Y$ is sequential. So $Y \mapsto \underline{Y}$ is fully faithful on sequential spaces.
 
@@ -156,6 +164,9 @@ The statement `InternallyProjective ((free R).obj (ℕ∪{∞}).toCondensed)` fo
 
 <?decl LightCondensed.internallyProjective_free_natUnionInfty?>
 :::
+
+- `LightCondSet.LocallyConstant.functor`: the functor $M \mapsto \mathrm{LC}(-, M)$ from `Type u` to `LightCondSet.{u}`.
+- `LightCondSet.LocallyConstant.iso`: the isomorphism of the proposition, with `LightCondensed.discrete (Type u)`.
 
 Common errors of a learner:
 

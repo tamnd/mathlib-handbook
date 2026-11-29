@@ -29,6 +29,9 @@ explains:
   E3: [TopCat, TopCat.adj₁, TopCat.adj₂, TopCat.limitCone, TopCat.epi_iff_surjective, TopCat.mono_iff_injective, TopCat.effectiveEpi_iff_isQuotientMap, TopCat.nonempty_limitCone_of_compact_t2_cofiltered_system, TopologicalSpace.Opens.map, IsOpenMap.adjunction]
   E2: [TopCat.of, TopCat.discrete, TopCat.trivial, TopCat.isoOfHomeo, TopCat.Hom.equivContinuousMap, TopCat.limitConeIsLimit, TopCat.isColimitCoconeOfForget, TopCat.prod_topology, TopCat.piIsoPi, TopCat.sigmaIsoSigma, TopCat.pullback_topology, TopCat.pullbackIsoProdSubtype, TopCat.coequalizer_isOpen_iff, TopCat.isTopologicalBasis_cofiltered_limit, IsOpenMap.functor, TopologicalSpace.OpenNhds, TopCat.grothendieckTopology, TopCat.precoverage, TopCat.I, TopCat.uliftFunctor, ContinuousMap.yonedaPresheaf, Sequential, CompactlyGenerated, DeltaGenerated, UniformSpaceCat, UniformSpaceCat.adj, CpltSepUniformSpace, Born, Locale, topToLocale, FinTopCat, TopCommRingCat]
   E1: auto
+lower:
+  TopologicalSpace.OpenNhds: "the index category of TopCat.Presheaf.stalk, a full subcategory of TopologicalSpace.Opens"
+  topToLocale: "a side functor from TopCat to Locale, built from topCatOpToFrm"
 families: []
 requires: [V13.C01, V13.C05, V13.C07, V24.C04, V24.C05, V24.C07, V25.C06]
 reads_with: []
@@ -68,6 +71,10 @@ $$\text{for all } g_1, g_2 : Z \to X, \quad f \circ g_1 = f \circ g_2 \implies e
 there is a unique $d : B \to W$ with $d \circ f = e$. 
 
 **Definition (Functor of open sets).** For a space $X$, the open sets form a complete lattice $\mathcal{O}(X)$, which is a category with one morphism $U \to V$ when $U \subseteq V$. A continuous $f : X \to Y$ gives the monotone map $f^{-1} : \mathcal{O}(Y) \to \mathcal{O}(X)$. In Mathlib this functor is `Opens.map f`.
+
+**Definition (Open neighbourhoods of a point).** For $x \in X$, the open sets that contain $x$ form a full subcategory of $\mathcal{O}(X)$. This category indexes the colimit that defines the stalk of a presheaf at $x$, and it is cofiltered: $U \cap V$ lies below $U$ and $V$.
+
+**Definition (Locale of a space).** The lattice $\mathcal{O}(X)$ is a frame: finite meets distribute over arbitrary joins. A continuous $f$ gives the frame map $f^{-1}$. A locale is an object of the opposite of the category of frames, so $X \mapsto \mathcal{O}(X)$ is a functor from spaces to locales. It forgets the points. For example, all indiscrete spaces with at least one point have the same frame $\{\varnothing, X\}$.
 
 **Definition (Sequential, compactly generated and delta-generated spaces).** A space $X$ is *sequential* if each set that is closed under limits of convergent sequences is closed. It is *compactly generated* if a set $A$ is closed whenever $g^{-1}(A)$ is closed for every continuous map $g : K \to X$ from a compact Hausdorff space $K$. It is *delta-generated* if a set is open whenever its preimage under each continuous map $\mathbb{R}^n \to X$ is open.
 
