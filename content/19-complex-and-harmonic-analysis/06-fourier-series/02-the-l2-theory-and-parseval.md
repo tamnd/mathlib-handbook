@@ -5,8 +5,8 @@ modules:
   - Mathlib.Analysis.Fourier.AddCircle
   - Mathlib.Analysis.Fourier.AddCircleMulti
 explains:
-  E3: [AddCircle.span_fourier_closure_eq_top, AddCircle.fourierBasis, AddCircle.tsum_sq_fourierCoeff, AddCircle.hasSum_fourier_series_of_summable, UnitAddTorus.mFourierBasis]
-  E2: [AddCircle.fourierSubalgebra, AddCircle.fourierSubalgebra_separatesPoints, AddCircle.fourierSubalgebra_closure_eq_top, AddCircle.fourierSubalgebra_coe, AddCircle.span_fourierLp_closure_eq_top, AddCircle.fourierLp, AddCircle.coe_fourierBasis, AddCircle.fourierBasis_repr, AddCircle.hasSum_fourier_series_L2, AddCircle.hasSum_sq_fourierCoeff, AddCircle.tsum_sq_fourierCoeffOn, AddCircle.hasSum_fourier_series_apply_of_summable, AddCircle.fourierCoeff_toLp, UnitAddTorus.mFourier, UnitAddTorus.mFourierCoeff, UnitAddTorus.span_mFourier_closure_eq_top, UnitAddTorus.hasSum_sq_mFourierCoeff, UnitAddTorus.hasSum_mFourier_series_of_summable]
+  E3: [AddCircle.span_fourier_closure_eq_top, AddCircle.fourierBasis, AddCircle.tsum_sq_fourierCoeff, AddCircle.hasSum_fourier_series_of_summable, UnitAddTorus.mFourierBasis, AddCircle.hasSum_fourier_series_L2]
+  E2: [AddCircle.fourierSubalgebra, AddCircle.fourierSubalgebra_separatesPoints, AddCircle.fourierSubalgebra_closure_eq_top, AddCircle.fourierSubalgebra_coe, AddCircle.span_fourierLp_closure_eq_top, AddCircle.fourierLp, AddCircle.coe_fourierBasis, AddCircle.fourierBasis_repr, AddCircle.hasSum_sq_fourierCoeff, AddCircle.tsum_sq_fourierCoeffOn, AddCircle.hasSum_fourier_series_apply_of_summable, AddCircle.fourierCoeff_toLp, UnitAddTorus.mFourier, UnitAddTorus.mFourierCoeff, UnitAddTorus.span_mFourier_closure_eq_top, UnitAddTorus.hasSum_sq_mFourierCoeff, UnitAddTorus.hasSum_mFourier_series_of_summable]
   E1: auto
 families: []
 requires: [V13, V15, V16.C06, V18.C05, V18.C07, V18.C08, V19.C01]
@@ -85,7 +85,7 @@ $$\sum_{n \in \mathbb{Z}} |\hat f(n)|^2 = \int |f|^2\,d\mu_T = \frac{1}{T}\int_0
 ::: mathlib
 `AddCircle.tsum_sq_fourierCoeff` · `Mathlib.Analysis.Fourier.AddCircle`
 
-For `f : Lp ℂ 2 haarAddCircle`, `AddCircle.tsum_sq_fourierCoeff` states `∑' i, ‖fourierCoeff f i‖ ^ 2 = ∫ t, ‖f t‖ ^ 2 ∂haarAddCircle`, and `AddCircle.hasSum_sq_fourierCoeff` is the same with `HasSum`. The convergence of the series in $L^2$ is `AddCircle.hasSum_fourier_series_L2`. The form on an interval is `AddCircle.tsum_sq_fourierCoeffOn`.
+For `f : Lp ℂ 2 haarAddCircle`, `AddCircle.tsum_sq_fourierCoeff` states `∑' i, ‖fourierCoeff f i‖ ^ 2 = ∫ t, ‖f t‖ ^ 2 ∂haarAddCircle`, and `AddCircle.hasSum_sq_fourierCoeff` is the same with `HasSum`. The convergence of the series in $L^2$ is `AddCircle.hasSum_fourier_series_L2`: for `f : Lp ℂ 2 haarAddCircle` it gives `HasSum (fun i ↦ fourierCoeff f i • fourierLp 2 i) f` in the space `Lp`. `HasSum` is convergence of the sums over the finite sets $F \subseteq \mathbb{Z}$, the convergence $s_F \to v$ of the proof, so it does not depend on an order of the terms. The form on an interval is `AddCircle.tsum_sq_fourierCoeffOn`.
 
 <?decl AddCircle.tsum_sq_fourierCoeff?>
 <?decl AddCircle.hasSum_sq_fourierCoeff?>
@@ -145,6 +145,10 @@ $$\sum_{n \ge 1}\frac{1}{n^2} = \frac{\pi^2}{6}.$$
 
 **Example (A uniformly convergent series).** Let $f(x) = |x|$ on $[-\frac12, \frac12]$, with period $1$. Exercise 3 of Section 1 gives $\hat f(0) = \frac14$, $\hat f(n) = 0$ for even $n \ne 0$, and $\hat f(n) = -\frac{1}{\pi^2 n^2}$ for odd $n$. The coefficients are absolutely summable and $f$ is continuous, so the series converges uniformly to $f$. At $x = 0$ it gives $0 = \frac14 - \frac{2}{\pi^2}\sum_{n \text{ odd}, n > 0}\frac{1}{n^2}$, so $\sum_{n \text{ odd}} n^{-2} = \frac{\pi^2}{8}$ over the positive odd $n$.
 
+**Example (Convergence in $L^2$ without uniform convergence).** Let $f(x) = x$ on $[0, 1)$, with period $1$, and let $S_N = \sum_{|n| \le N} \hat f(n) e_n$. The function $f - S_N$ is in $L^2(\mu_1)$, and its coefficients are $\hat f(n)$ for $|n| > N$ and $0$ for $|n| \le N$, by orthonormality. Parseval for $f - S_N$ gives
+$$\int_0^1 |f - S_N|^2\,dx = \sum_{|n| > N}\frac{1}{4\pi^2 n^2} = \frac{1}{2\pi^2}\sum_{n > N}\frac{1}{n^2} \le \frac{1}{2\pi^2}\int_N^\infty\frac{dx}{x^2} = \frac{1}{2\pi^2 N}.$$
+So $\|f - S_N\|_2 \le 1/(\pi\sqrt{2N}) \to 0$, as the theorem says. The convergence is not uniform. Each $S_N$ is continuous on the circle, and a uniform limit of continuous functions is continuous, but the periodic function $f$ jumps from $1$ to $0$ at the integers.
+
 ### The library around it
 
 Everything on one variable sits in `Mathlib.Analysis.Fourier.AddCircle`, and the torus in `Mathlib.Analysis.Fourier.AddCircleMulti`. The index of this edition has no declaration for the pointwise convergence theorem of Dirichlet for piecewise smooth functions, for Fejér's theorem on Cesàro means, or for Carleson's theorem.
@@ -160,7 +164,8 @@ Common errors of a learner:
 2. (B) Let $f$ be $C^2$ and periodic. Show that its Fourier series converges uniformly to $f$. Hint: Exercise 4 of Section 1.
 3. (B) Show that $f \mapsto (\hat f(n))_n$ is an isometry from $L^2(\mu_T)$ onto $\ell^2(\mathbb{Z})$. Hint: a Hilbert basis.
 4. (B) Apply Parseval to $f(x) = x^2$ on $[0, 1]$ and deduce $\sum_{n \ge 1} n^{-4} = \frac{\pi^4}{90}$. Hint: $\hat f(n) = \frac{1}{2\pi^2 n^2} + \frac{i}{2\pi n}$ for $n \ne 0$.
-5. (C) Let $f$ be $C^1$ and periodic, with $\int_0^1 f = 0$. Prove Wirtinger's inequality $\int_0^1 |f|^2 \le \frac{1}{4\pi^2}\int_0^1 |f'|^2$. Hint: Parseval for $f$ and $f'$.
+5. (A) Let $f \in L^2(\mu_T)$ and $S_N = \sum_{|n| \le N}\hat f(n) e_n$. Prove that $\|f - S_N\|_2^2 = \sum_{|n| > N}|\hat f(n)|^2$, and deduce that $S_N \to f$ in $L^2$ from the convergence of the series of Parseval.
+6. (C) Let $f$ be $C^1$ and periodic, with $\int_0^1 f = 0$. Prove Wirtinger's inequality $\int_0^1 |f|^2 \le \frac{1}{4\pi^2}\int_0^1 |f'|^2$. Hint: Parseval for $f$ and $f'$.
 
 ### Notes and history
 

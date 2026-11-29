@@ -6,9 +6,10 @@ modules:
   - Mathlib.Analysis.Fourier.LpSpace
   - Mathlib.Analysis.Fourier.PoissonSummation
   - Mathlib.Analysis.SpecialFunctions.Gaussian.PoissonSummation
+  - Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
 explains:
-  E3: [MeasureTheory.Integrable.fourierInv_fourier_eq, MeasureTheory.Lp.fourierTransformₗᵢ, Real.tsum_eq_tsum_fourier_of_rpow_decay]
-  E2: [Continuous.fourierInv_fourier_eq, Continuous.fourier_fourierInv_eq, Real.tendsto_integral_gaussian_smul, Real.tendsto_integral_cexp_sq_smul, MeasureTheory.Lp.norm_fourier_eq, MeasureTheory.Lp.inner_fourier_eq, MeasureTheory.Lp.instFourierTransform, SchwartzMap.toLp_fourier_eq, Real.fourierCoeff_tsum_comp_add, Real.tsum_eq_tsum_fourier, Real.tsum_eq_tsum_fourier_of_rpow_decay_of_summable, SchwartzMap.tsum_eq_tsum_fourier]
+  E3: [MeasureTheory.Integrable.fourierInv_fourier_eq, MeasureTheory.Lp.fourierTransformₗᵢ, Real.tsum_eq_tsum_fourier_of_rpow_decay, Continuous.fourierInv_fourier_eq, SchwartzMap.integral_inner_fourier_fourier, SchwartzMap.tsum_eq_tsum_fourier]
+  E2: [Continuous.fourier_fourierInv_eq, Real.tendsto_integral_gaussian_smul, Real.tendsto_integral_cexp_sq_smul, MeasureTheory.Lp.norm_fourier_eq, MeasureTheory.Lp.inner_fourier_eq, MeasureTheory.Lp.instFourierTransform, SchwartzMap.toLp_fourier_eq, Real.fourierCoeff_tsum_comp_add, Real.tsum_eq_tsum_fourier, Real.tsum_eq_tsum_fourier_of_rpow_decay_of_summable]
   E1: auto
 families: []
 requires: [V15, V16.C06, V18.C05, V18.C06, V18.C07, V19.C06]
@@ -72,11 +73,9 @@ Step 4: by the lemma, $I_\varepsilon(x) \to f(x)$. Limits are unique, so $\mathc
 ::: mathlib
 `MeasureTheory.Integrable.fourierInv_fourier_eq` · `Mathlib.Analysis.Fourier.Inversion`
 
-The statement is `𝓕⁻ (𝓕 f) v = f v` under `Integrable f`, `Integrable (𝓕 f)` and `ContinuousAt f v`. The global forms for continuous `f` are `Continuous.fourierInv_fourier_eq` and `Continuous.fourier_fourierInv_eq`. Mathlib proves Steps 1 to 3 as `Real.tendsto_integral_gaussian_smul`. Its parameter is $c = \varepsilon^{-2}/\pi$, with the kernel $(\pi c)^{d/2}e^{-\pi^2 c\|v - w\|^2}$. Step 1 alone is `Real.tendsto_integral_cexp_sq_smul`. The relation $\mathcal{F}^{-1}g(w) = \mathcal{F}g(-w)$ is `Real.fourierInv_eq_fourier_neg`.
+The statement is `𝓕⁻ (𝓕 f) v = f v` under `Integrable f`, `Integrable (𝓕 f)` and `ContinuousAt f v`. Mathlib proves Steps 1 to 3 as `Real.tendsto_integral_gaussian_smul`. Its parameter is $c = \varepsilon^{-2}/\pi$, with the kernel $(\pi c)^{d/2}e^{-\pi^2 c\|v - w\|^2}$. Step 1 alone is `Real.tendsto_integral_cexp_sq_smul`. The relation $\mathcal{F}^{-1}g(w) = \mathcal{F}g(-w)$ is `Real.fourierInv_eq_fourier_neg`.
 
 <?decl MeasureTheory.Integrable.fourierInv_fourier_eq?>
-<?decl Continuous.fourierInv_fourier_eq?>
-<?decl Continuous.fourier_fourierInv_eq?>
 <?decl Real.tendsto_integral_gaussian_smul?>
 <?decl Real.tendsto_integral_cexp_sq_smul?>
 <?decl Real.fourierInv_eq_fourier_neg?>
@@ -90,6 +89,19 @@ The transform of $x \mapsto e^{-b\|x\|^2}$ on an inner product space, for `0 < b
 <?decl fourier_gaussian_innerProductSpace?>
 <?decl fourier_gaussian_pi?>
 <?decl integral_gaussian?>
+:::
+
+**Corollary (Inversion for continuous functions).** Let $f : V \to E$ be continuous, with $f$ and $\mathcal{F}f$ integrable. Then $\mathcal{F}^{-1}\mathcal{F}f = f$ as functions, that is, $f(x) = \int e^{2\pi i\langle x, \xi\rangle}\mathcal{F}f(\xi)\,d\xi$ for every $x \in V$.
+
+*Proof.* The function $f$ is continuous at every $x$. The theorem gives $\mathcal{F}^{-1}\mathcal{F}f(x) = f(x)$ for each $x$, and two functions with the same value at every point are equal. $\square$
+
+::: mathlib
+`Continuous.fourierInv_fourier_eq` · `Mathlib.Analysis.Fourier.Inversion`
+
+The hypotheses are `Continuous f`, `Integrable f` and `Integrable (𝓕 f)`, and the conclusion is the equality of functions `𝓕⁻ (𝓕 f) = f`. The other order is `Continuous.fourier_fourierInv_eq`: `𝓕 (𝓕⁻ f) = f` under the same hypotheses with `𝓕⁻ f`.
+
+<?decl Continuous.fourierInv_fourier_eq?>
+<?decl Continuous.fourier_fourierInv_eq?>
 :::
 
 **Theorem (Plancherel).** For $f$ in the Schwartz space, $\int\|\mathcal{F}f\|^2 = \int\|f\|^2$. The map $\mathcal{F}$ extends uniquely to a linear isometry of $L^2(V)$ onto itself, and it preserves inner products.
@@ -110,6 +122,29 @@ Extension. The Schwartz functions are dense in $L^2$ (Section 2). A linear isome
 <?decl SchwartzMap.integral_norm_sq_fourier?>
 :::
 
+**Theorem (Parseval on Schwartz space).** Let $H$ be a complex Hilbert space, with the inner product conjugate-linear in the first variable, and let $f, g \in \mathcal{S}(V, H)$. Then
+$$\int_V\langle\mathcal{F}f(\xi), \mathcal{F}g(\xi)\rangle\,d\xi = \int_V\langle f(x), g(x)\rangle\,dx.$$
+
+*Proof.* Step 1: inversion. The function $g$ is continuous, and $g$ and $\mathcal{F}g$ are Schwartz functions, so they are integrable (Section 2). The corollary gives $g(x) = \int e^{2\pi i\langle x, \xi\rangle}\mathcal{F}g(\xi)\,d\xi$.
+
+Step 2: the inner product and the integral. For fixed $x$, the map $y \mapsto \langle f(x), y\rangle$ is continuous and linear, so it commutes with the Bochner integral. With Step 1,
+$$\langle f(x), g(x)\rangle = \int\langle f(x), e^{2\pi i\langle x, \xi\rangle}\mathcal{F}g(\xi)\rangle\,d\xi = \int\langle e^{-2\pi i\langle x, \xi\rangle}f(x), \mathcal{F}g(\xi)\rangle\,d\xi.$$
+The second equality moves the scalar to the first variable, where it becomes its conjugate.
+
+Step 3: Fubini. The integrand of Step 2 has absolute value at most $\|f(x)\|\,\|\mathcal{F}g(\xi)\|$, which is integrable on $V \times V$ with integral $\|f\|_1\|\mathcal{F}g\|_1$. Fubini lets the two integrals change places:
+$$\int\langle f(x), g(x)\rangle\,dx = \int\Big(\int\langle e^{-2\pi i\langle x, \xi\rangle}f(x), \mathcal{F}g(\xi)\rangle\,dx\Big)\,d\xi.$$
+Step 4: the map $y \mapsto \langle y, \mathcal{F}g(\xi)\rangle$ is continuous and conjugate-linear, so it also commutes with the integral over $x$. The inner integral is $\langle\mathcal{F}f(\xi), \mathcal{F}g(\xi)\rangle$. $\square$
+
+With $f = g$ this is the identity of Plancherel on Schwartz space, for values in $H$.
+
+::: mathlib
+`SchwartzMap.integral_inner_fourier_fourier` · `Mathlib.Analysis.Distribution.SchwartzSpace.Fourier`
+
+For `f g : 𝓢(V, H)` with `H` a complete complex inner product space, the statement is `∫ ξ, ⟪𝓕 f ξ, 𝓕 g ξ⟫ = ∫ x, ⟪f x, g x⟫`. Mathlib's inner product `inner ℂ` is conjugate-linear in the first variable, as in the theorem. The case `f = g` is `SchwartzMap.integral_norm_sq_fourier`, and the form on `Lp` is `Lp.inner_fourier_eq`.
+
+<?decl SchwartzMap.integral_inner_fourier_fourier?>
+:::
+
 **Theorem (Poisson summation).** Let $f : \mathbb{R} \to \mathbb{C}$ be continuous, and let $b > 1$ and $C$ satisfy $|f(x)| \le C(1 + |x|)^{-b}$ and $|\mathcal{F}f(\xi)| \le C(1 + |\xi|)^{-b}$. Then for every $x \in \mathbb{R}$,
 $$\sum_{n \in \mathbb{Z}}f(x + n) = \sum_{n \in \mathbb{Z}}\mathcal{F}f(n)\,e^{2\pi i n x}.$$
 In particular $\sum_n f(n) = \sum_n\mathcal{F}f(n)$.
@@ -125,12 +160,25 @@ Step 3: the series. By hypothesis $\sum_m|\hat F(m)| = \sum_m|\mathcal{F}f(m)| \
 ::: mathlib
 `Real.tsum_eq_tsum_fourier_of_rpow_decay` · `Mathlib.Analysis.Fourier.PoissonSummation`
 
-The hypotheses are `Continuous f`, `1 < b`, `f =O[cocompact ℝ] fun x ↦ |x| ^ (-b)` and the same for `𝓕 f`. The conclusion is `∑' n : ℤ, f (x + n) = ∑' n : ℤ, 𝓕 f n * fourier n (x : UnitAddCircle)`. Step 2 is `Real.fourierCoeff_tsum_comp_add`. The most general form is `Real.tsum_eq_tsum_fourier`. The variant `..._of_summable` replaces the decay of `𝓕 f` by its summability, and `SchwartzMap.tsum_eq_tsum_fourier` is the case of a Schwartz function.
+The hypotheses are `Continuous f`, `1 < b`, `f =O[cocompact ℝ] fun x ↦ |x| ^ (-b)` and the same for `𝓕 f`. The conclusion is `∑' n : ℤ, f (x + n) = ∑' n : ℤ, 𝓕 f n * fourier n (x : UnitAddCircle)`. Step 2 is `Real.fourierCoeff_tsum_comp_add`. The most general form is `Real.tsum_eq_tsum_fourier`. The variant `..._of_summable` replaces the decay of `𝓕 f` by its summability.
 
 <?decl Real.tsum_eq_tsum_fourier_of_rpow_decay?>
 <?decl Real.fourierCoeff_tsum_comp_add?>
 <?decl Real.tsum_eq_tsum_fourier?>
 <?decl Real.tsum_eq_tsum_fourier_of_rpow_decay_of_summable?>
+:::
+
+**Corollary (Poisson summation for Schwartz functions).** Let $f \in \mathcal{S}(\mathbb{R}, \mathbb{C})$. Then $\sum_{n \in \mathbb{Z}}f(x + n) = \sum_{n \in \mathbb{Z}}\mathcal{F}f(n)\,e^{2\pi i n x}$ for every $x \in \mathbb{R}$, and both series converge absolutely.
+
+*Proof.* A Schwartz function is continuous. The lemma of Section 2 with $d = 1$ gives, for every $h \in \mathcal{S}(\mathbb{R}, \mathbb{C})$,
+$$|h(x)| \le 4\big(p_{0,0}(h) + p_{2,0}(h)\big)(1 + |x|)^{-2}.$$
+Apply it to $h = f$, and to $h = \mathcal{F}f$, which is a Schwartz function by the theorem of Section 2. With $b = 2 > 1$ and $C$ the larger of the two constants, the hypotheses of the theorem hold, and the theorem gives the formula. The bounds by $C(1 + |n|)^{-2}$ give the absolute convergence. $\square$
+
+::: mathlib
+`SchwartzMap.tsum_eq_tsum_fourier` · `Mathlib.Analysis.Fourier.PoissonSummation`
+
+For `f : 𝓢(ℝ, ℂ)` and `x : ℝ`, the statement is `∑' n : ℤ, f (x + n) = ∑' n : ℤ, 𝓕 f n * fourier n (x : UnitAddCircle)`. Here `fourier n` is the character $e^{2\pi i n x}$ of Chapter 6. The proof applies `Real.tsum_eq_tsum_fourier_of_rpow_decay` with the decay of `f` and of `𝓕 f`.
+
 <?decl SchwartzMap.tsum_eq_tsum_fourier?>
 :::
 
@@ -148,6 +196,18 @@ For `0 < a`: `∑' n : ℤ, exp (-π * a * n ^ 2) = 1 / a ^ (1 / 2) * ∑' n : �
 <?decl Real.tsum_exp_neg_mul_int_sq?>
 <?decl Complex.tsum_exp_neg_mul_int_sq?>
 :::
+
+**Example (Inversion for the two-sided exponential).** Let $f(x) = e^{-|x|}$ on $\mathbb{R}$. It is continuous and integrable, and Section 1 found $\mathcal{F}f(\xi) = \frac{2}{1 + 4\pi^2\xi^2}$, which is integrable. The corollary gives, for every $x$,
+$$e^{-|x|} = \int_{\mathbb{R}}\frac{2e^{2\pi i x\xi}}{1 + 4\pi^2\xi^2}\,d\xi.$$
+At $x = 0$ this states $\int\frac{2\,d\xi}{1 + 4\pi^2\xi^2} = 1$. The substitution $u = 2\pi\xi$ confirms it: the integral is $\frac{1}{\pi}\int\frac{du}{1 + u^2} = \frac{1}{\pi}\cdot\pi = 1$.
+
+**Example (Parseval for two Gaussians).** Let $f(x) = e^{-\pi x^2}$ and $g(x) = e^{-2\pi x^2}$ on $\mathbb{R}$, with $H = \mathbb{C}$ and $\langle a, b\rangle = \bar a b$. Then $\int f g = \int e^{-3\pi x^2}\,dx = 3^{-1/2}$. The transforms are $\mathcal{F}f(\xi) = e^{-\pi\xi^2}$ and $\mathcal{F}g(\xi) = 2^{-1/2}e^{-\pi\xi^2/2}$, so
+$$\int\mathcal{F}f\,\mathcal{F}g = 2^{-1/2}\int e^{-3\pi\xi^2/2}\,d\xi = 2^{-1/2}(3/2)^{-1/2} = 3^{-1/2},$$
+as the theorem states.
+
+**Example (Poisson summation at a half period).** Let $\gamma(x) = e^{-\pi x^2}$, so $\mathcal{F}\gamma = \gamma$. The corollary at $x = \frac12$ gives, since $e^{\pi i n} = (-1)^n$,
+$$\sum_{n \in \mathbb{Z}}e^{-\pi(n + 1/2)^2} = \sum_{n \in \mathbb{Z}}(-1)^n e^{-\pi n^2}.$$
+The left side is positive, so $1 - 2e^{-\pi} + 2e^{-4\pi} - \dots > 0$, which is also clear from the alternating series.
 
 **Example (Plancherel for an indicator).** Let $f = \mathbf{1}_{[-1/2, 1/2]}$. It is in $L^2$ but not continuous, and Section 1 found $\mathcal{F}f(\xi) = \frac{\sin\pi\xi}{\pi\xi}$, which is not integrable. The integral formula for $\mathcal{F}f$ agrees with the $L^2$ transform, since $f$ lies in $L^1 \cap L^2$ (Exercise 4). Plancherel gives
 $$\int_{\mathbb{R}}\frac{\sin^2\pi\xi}{\pi^2\xi^2}\,d\xi = \int|f|^2 = 1, \qquad\text{that is}\qquad \int_{\mathbb{R}}\frac{\sin^2 u}{u^2}\,du = \pi.$$
@@ -172,6 +232,10 @@ Common errors of a learner:
 4. (B) Let $f \in L^1 \cap L^2$. Show that the $L^2$ transform of $f$ is the integral $\mathcal{F}f$ almost everywhere. Hint: approximate $f$ by Schwartz functions in both norms at once, by convolution with $\varphi_\varepsilon$ and truncation.
 5. (B) Prove the convolution theorem $\mathcal{F}(f * g) = \mathcal{F}f\,\mathcal{F}g$ for $f, g \in \mathcal{S}$, then show $\int f\bar g = \int\mathcal{F}f\,\overline{\mathcal{F}g}$ directly from it.
 6. (C) Let $f \in L^1(\mathbb{R})$ with $\mathcal{F}f = 0$. Show that $f = 0$ almost everywhere. Hint: $\varphi_\varepsilon * f$ is continuous and integrable with transform $0$, so it is $0$ by inversion; then let $\varepsilon \to 0$ in $L^1$.
+
+7. (A) Deduce from the example on the two-sided exponential that $\int_{\mathbb{R}}\frac{\cos(2\pi x\xi)}{1 + 4\pi^2\xi^2}\,d\xi = \frac12 e^{-|x|}$.
+8. (A) Show that the theorem of Parseval on Schwartz space with $f = g$ gives the identity of Plancherel, and that the identity of Plancherel for $f + g$ and $f + ig$ gives back the theorem of Parseval.
+9. (B) Let $t > 0$. Apply the corollary on Schwartz functions to $e^{-\pi t x^2}$ at $x = \frac12$ to show $\sum_n e^{-\pi t(n + 1/2)^2} = t^{-1/2}\sum_n(-1)^n e^{-\pi n^2/t}$.
 
 ### Notes and history
 

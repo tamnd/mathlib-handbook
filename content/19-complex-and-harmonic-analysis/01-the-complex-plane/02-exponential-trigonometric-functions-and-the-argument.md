@@ -10,7 +10,7 @@ modules:
   - Mathlib.Analysis.Complex.ExponentialBounds
 explains:
   E3: [Complex.exp, Complex.exp_add, Complex.exp_mul_I, Complex.norm_add_eq_iff, Circle]
-  E2: [Complex.exp_def, Complex.isCauSeq_exp, Complex.exp_zero, Complex.exp_ne_zero, Complex.exp_neg, Complex.exp_conj, Complex.exp_bound, Complex.expMonoidHom, Complex.ofReal_exp, Real.exp, Complex.norm_exp, Complex.exp_re, Complex.cos, Complex.sin, Complex.cosh, Complex.sinh, Complex.two_cos, Complex.two_sin, Complex.cos_mul_I, Complex.cos_add, Complex.sin_add, Complex.cos_sq_add_sin_sq, Complex.cosh_sq_sub_sinh_sq, Complex.cos_add_sin_mul_I_pow, Real.cos, Real.sin, Complex.sameRay_iff, Complex.angle_eq_abs_arg, Complex.norm_sub_le_angle, Complex.mul_angle_le_norm_sub, Circle.exp, Circle.coe_exp, Circle.exp_add, Circle.instCompactSpace, Circle.coe_inv_eq_conj]
+  E2: [Complex.exp_def, Complex.isCauSeq_exp, Complex.exp_zero, Complex.exp_ne_zero, Complex.exp_neg, Complex.exp_conj, Complex.exp_bound, Complex.expMonoidHom, Complex.ofReal_exp, Complex.norm_exp, Complex.exp_re, Complex.cosh, Complex.sinh, Complex.two_cos, Complex.two_sin, Complex.cos_mul_I, Complex.cos_add, Complex.sin_add, Complex.cos_sq_add_sin_sq, Complex.cosh_sq_sub_sinh_sq, Real.cos, Complex.sameRay_iff, Complex.angle_eq_abs_arg, Complex.norm_sub_le_angle, Complex.mul_angle_le_norm_sub, Circle.exp, Circle.coe_exp, Circle.exp_add, Circle.instCompactSpace, Circle.coe_inv_eq_conj]
   E1: auto
 families: []
 requires: [V15.C01, V15.C05, V15.C06, V16.C01]
@@ -74,7 +74,7 @@ With $n = 1$ it gives $|e^z - 1| \le 2|z|$ for $|z| \le 1$, so $\exp$ is continu
 $$1 = e^{iz}e^{-iz} = (\cos z + i\sin z)(\cos z - i \sin z) = \cos^2 z + \sin^2 z.$$
 Next $\cos(iz) = \tfrac12(e^{-z} + e^{z}) = \cosh z$. For real $y$, the addition formula for conjugates gives $\overline{e^{iy}} = e^{-iy}$, so $\overline{\cos y} = \cos y$ and $\overline{\sin y} = \sin y$. Then $|e^{iy}|^2 = e^{iy}\overline{e^{iy}} = e^0 = 1$. Finally $|e^{x+iy}| = |e^x||e^{iy}| = e^x$, because $e^x$ is a positive real for real $x$. $\square$
 
-The addition formulas for $\cos$ and $\sin$ follow from $e^{i(z+w)} = e^{iz}e^{iw}$ and the definitions. De Moivre's formula $(\cos z + i \sin z)^n = \cos nz + i \sin nz$ is $(e^{iz})^n = e^{inz}$.
+The addition formulas for $\cos$ and $\sin$ follow from $e^{i(z+w)} = e^{iz}e^{iw}$ and the definitions. De Moivre's formula $(\cos z + i \sin z)^n = \cos nz + i \sin nz$ is $(e^{iz})^n = e^{inz}$. Section 5 of this chapter proves the addition formulas, de Moivre's formula and the properties of the real functions in full.
 
 ::: mathlib
 `Complex.exp_mul_I` · `Mathlib.Analysis.Complex.Trigonometric`

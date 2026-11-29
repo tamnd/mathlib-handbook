@@ -16,8 +16,8 @@ modules:
   - Mathlib.Analysis.Complex.Tietze
   - Mathlib.Analysis.Complex.Spectrum
 explains:
-  E3: [Complex.instNormedField, Complex.instCompleteSpace, Complex.ringHom_eq_id_or_conj_of_continuous, Complex.le_def, linear_isometry_complex]
-  E2: [Complex.norm_def, Complex.norm_mul, Complex.norm_conj, Complex.abs_re_le_norm, Complex.abs_im_le_norm, Complex.norm_le_abs_re_add_abs_im, Complex.dist_eq_re_im, Complex.norm_le_sqrt_two_mul_max, Complex.equivRealProdCLM, Complex.lipschitz_equivRealProd, Complex.antilipschitz_equivRealProd, Complex.instProperSpace, Complex.conjLIE, Complex.isometry_conj, Complex.continuous_re, Complex.continuous_im, Complex.isOpenMap_re, Complex.closure_reProdIm, Complex.interior_reProdIm, Complex.frontier_reProdIm, Complex.closure_setOfPred_re_lt, Complex.partialOrder, Complex.lt_def, Complex.nonneg_iff, Complex.not_le_iff, Complex.sq_nonneg_iff, Complex.re_eq_norm, Complex.real_le_real, rotation, rotation_apply, LinearIsometry.re_apply_eq_re]
+  E3: [Complex.instNormedField, Complex.instCompleteSpace, Complex.ringHom_eq_id_or_conj_of_continuous, Complex.le_def, linear_isometry_complex, rotation]
+  E2: [Complex.norm_def, Complex.norm_mul, Complex.norm_conj, Complex.abs_re_le_norm, Complex.abs_im_le_norm, Complex.norm_le_abs_re_add_abs_im, Complex.dist_eq_re_im, Complex.norm_le_sqrt_two_mul_max, Complex.equivRealProdCLM, Complex.lipschitz_equivRealProd, Complex.antilipschitz_equivRealProd, Complex.instProperSpace, Complex.conjLIE, Complex.isometry_conj, Complex.continuous_re, Complex.continuous_im, Complex.isOpenMap_re, Complex.closure_reProdIm, Complex.interior_reProdIm, Complex.frontier_reProdIm, Complex.closure_setOfPred_re_lt, Complex.partialOrder, Complex.lt_def, Complex.nonneg_iff, Complex.not_le_iff, Complex.sq_nonneg_iff, Complex.re_eq_norm, Complex.real_le_real, rotation_apply, LinearIsometry.re_apply_eq_re]
   E1: auto
 families: []
 requires: [V16.C01, V13]
@@ -46,6 +46,16 @@ A complex number is a pair $z = (x, y)$ of real numbers, written $z = x + iy$, w
 Two numbers are comparable only when they lie on the same horizontal line, and $0 \le z$ means that $z$ is a nonnegative real number.
 
 **Definition (Rotation).** For $a \in \mathbb{C}$ with $|a| = 1$, the *rotation* by $a$ is the map $z \mapsto a z$.
+
+::: mathlib
+`rotation` · `Mathlib.Analysis.Complex.Isometry`
+
+Mathlib packs all rotations into one group homomorphism `rotation : Circle →* ℂ ≃ₗᵢ[ℝ] ℂ` from the unit circle to the real linear isometric equivalences of `ℂ`, with `rotation_apply : rotation a z = ↑a * z`. The group laws are `rotation_symm : (rotation a).symm = rotation a⁻¹` and `rotation_trans : (rotation a).trans (rotation b) = rotation (b * a)`, and `rotation_injective` says that different points of the circle give different rotations.
+
+<?decl rotation?>
+:::
+
+The rotations are the motions of the plane that fix $0$ and keep the orientation. The first properties are these. The map $z \mapsto az$ is real linear, and $|az| = |a||z| = |z|$, so it is a real linear isometry. It is onto, with inverse the rotation by $\bar a = a^{-1}$. The rotation by $ab$ is the rotation by $b$ after the rotation by $a$, so $a \mapsto (z \mapsto az)$ is a group homomorphism. It is injective, since the image of $1$ is $a$.
 
 ::: mathlib
 `Complex.instNormedField` · `Mathlib.Analysis.Complex.Basic`
@@ -115,6 +125,10 @@ The statement is `z ≤ w ↔ z.re ≤ w.re ∧ z.im = w.im`. The instance `Comp
 
 ### Examples
 
+**Example.** The rotation by $i$ sends $x + iy$ to $-y + ix$. In the real basis $1, i$ its matrix is $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$. More generally, for $a = \cos\theta + i \sin\theta$ with $\theta$ real, the rotation by $a$ has the matrix $\begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}$, since $a(x + iy) = (x\cos\theta - y\sin\theta) + i(x\sin\theta + y\cos\theta)$.
+
+**Example.** The number $a = (3 + 4i)/5$ has $|a| = 1$. The rotation by $a$ sends $5$ to $3 + 4i$, and its inverse is the rotation by $\bar a = (3 - 4i)/5$, which sends $3 + 4i$ back to $(9 + 16)/5 = 5$.
+
 **Example.** $|3 + 4i| = 5$ and $|1 - i| = \sqrt 2$. The product is $(3 + 4i)(1 - i) = 7 + i$, and $|7 + i| = \sqrt{50} = 5\sqrt 2$, as the multiplicative norm predicts.
 
 **Example.** Let $R = [0, 1] \times [0, 2]$ in the plane, that is the set of $z$ with $\operatorname{Re} z \in [0,1]$ and $\operatorname{Im} z \in [0,2]$. Its interior is $(0,1) \times (0,2)$, and its frontier is
@@ -157,6 +171,7 @@ Common errors of a learner:
 4. (B) Show that the partial order of $\mathbb{C}$ is closed: the set $\{(z, w) : z \le w\}$ is closed in $\mathbb{C} \times \mathbb{C}$. Hint: write it with continuous functions.
 5. (C) Let $f : \mathbb{C} \to \mathbb{C}$ be a map with $|f(z) - f(w)| = |z - w|$ for all $z, w$, not assumed linear. Show that $f(z) = az + b$ or $f(z) = a\bar z + b$ with $|a| = 1$. Hint: $g = f - f(0)$ preserves norms and distances, so it preserves $\operatorname{Re}(z \bar w)$. Deduce that $g$ is real linear, then use the classification.
 6. (C) Show that no total order on $\mathbb{C}$ makes $\mathbb{C}$ an ordered field. Hint: in an ordered field, $i^2 \ge 0$.
+7. (A) Show that the rotation by $a$ is the identity map if and only if $a = 1$. Deduce that the rotations by $a$ and by $b$ are equal only when $a = b$.
 
 ### Notes and history
 

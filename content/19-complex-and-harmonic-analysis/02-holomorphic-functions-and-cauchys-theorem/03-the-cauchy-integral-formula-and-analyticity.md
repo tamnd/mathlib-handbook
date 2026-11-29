@@ -7,8 +7,8 @@ modules:
   - Mathlib.Analysis.Complex.AbelLimit
   - Mathlib.Analysis.Complex.Positivity
 explains:
-  E3: [Complex.circleIntegral_sub_inv_smul_of_differentiable_on_off_countable, DifferentiableOn.hasFPowerSeriesOnBall, Complex.analyticOnNhd_iff_differentiableOn, Complex.hasSum_taylorSeries_on_ball]
-  E2: [Complex.two_pi_I_inv_smul_circleIntegral_sub_inv_smul_of_differentiable_on_off_countable, DiffContOnCl.circleIntegral_sub_inv_smul, DiffContOnCl.two_pi_i_inv_smul_circleIntegral_sub_inv_smul, Complex.hasFPowerSeriesOnBall_of_differentiable_off_countable, DiffContOnCl.hasFPowerSeriesOnBall, Differentiable.hasFPowerSeriesOnBall, DifferentiableOn.analyticAt, DifferentiableOn.analyticOnNhd, Differentiable.analyticAt, Complex.analyticAt_iff_eventually_differentiableAt, DifferentiableOn.contDiffOn, Differentiable.contDiff, DifferentiableOn.deriv, DiffContOnCl.circleIntegral_one_div_sub_center_pow_smul, DiffContOnCl.deriv_eq_smul_circleIntegral, Complex.taylorSeries_eq_on_ball, Complex.hasSum_taylorSeries_of_entire, Complex.taylorSeries_eq_of_entire']
+  E3: [Complex.circleIntegral_sub_inv_smul_of_differentiable_on_off_countable, DifferentiableOn.hasFPowerSeriesOnBall, Complex.analyticOnNhd_iff_differentiableOn, Complex.hasSum_taylorSeries_on_ball, Complex.two_pi_I_inv_smul_circleIntegral_sub_inv_smul_of_differentiable_on_off_countable, DiffContOnCl.circleIntegral_sub_inv_smul, DifferentiableOn.analyticAt]
+  E2: [DiffContOnCl.two_pi_i_inv_smul_circleIntegral_sub_inv_smul, Complex.hasFPowerSeriesOnBall_of_differentiable_off_countable, DiffContOnCl.hasFPowerSeriesOnBall, Differentiable.hasFPowerSeriesOnBall, DifferentiableOn.analyticOnNhd, Differentiable.analyticAt, Complex.analyticAt_iff_eventually_differentiableAt, DifferentiableOn.contDiffOn, Differentiable.contDiff, DifferentiableOn.deriv, DiffContOnCl.circleIntegral_one_div_sub_center_pow_smul, DiffContOnCl.deriv_eq_smul_circleIntegral, Complex.taylorSeries_eq_on_ball, Complex.hasSum_taylorSeries_of_entire, Complex.taylorSeries_eq_of_entire']
   E1: auto
 families: []
 requires: [V19.C01, V17.C07, V18.C05, V18.C08]
@@ -77,6 +77,32 @@ The statement, for `f : ℂ → E` with `E` a complex Banach space, takes `s.Cou
 <?decl Complex.circleIntegral_sub_inv_smul_of_differentiable_on_off_countable?>
 :::
 
+**Corollary (Closure form).** Let $f$ be complex differentiable on the open disc $D(c, R)$ and continuous on its closure, and let $w \in D(c, R)$. Then
+$$\oint_{C(c,R)} \frac{f(z)}{z - w}\,dz = 2\pi i\, f(w).$$
+
+*Proof.* The disc contains $w$, so it is not empty and $R > 0$. The closure of $D(c, R)$ is then the closed disc $\bar D(c, R)$, by the closure form of Cauchy's theorem in Section 2. So $f$ is continuous on $\bar D(c, R)$ and holomorphic on $D(c, R)$. Multiply the Cauchy integral formula by $2\pi i$. $\square$
+
+::: mathlib
+`DiffContOnCl.circleIntegral_sub_inv_smul` · `Mathlib.Analysis.Complex.CauchyIntegral`
+
+The statement is `DiffContOnCl ℂ f (ball c R) → w ∈ ball c R → ∮ z in C(c, R), (z - w)⁻¹ • f z = (2 * π * I) • f w`. Mathlib derives it from the off-countable form with `s = ∅`.
+
+<?decl DiffContOnCl.circleIntegral_sub_inv_smul?>
+:::
+
+**Corollary (The formula solved for $f(w)$).** Let $s \subseteq \mathbb{C}$ be countable. Let $f$ be continuous on $\bar D(c, R)$ and complex differentiable at every point of $D(c, R) \setminus s$, and let $w \in D(c, R)$. Then
+$$f(w) = \frac{1}{2\pi i}\oint_{C(c,R)} \frac{f(z)}{z - w}\,dz.$$
+
+*Proof.* For $s = \emptyset$ this is the Cauchy integral formula above. For a general countable $s$, the box of the Cauchy integral formula states the identity $\oint_{C(c,R)} (z - w)^{-1} f(z)\,dz = 2\pi i\, f(w)$ under these hypotheses. Its proof in Mathlib goes through Goursat's theorem off a countable set, which rests on the divergence theorem with a countable exceptional set (stated in Volume 18, Chapter 8, Section 4). Multiply both sides by $(2\pi i)^{-1}$, which is defined since $2\pi i \ne 0$. $\square$
+
+::: mathlib
+`Complex.two_pi_I_inv_smul_circleIntegral_sub_inv_smul_of_differentiable_on_off_countable` · `Mathlib.Analysis.Complex.CauchyIntegral`
+
+The conclusion is `(2 * π * I : ℂ)⁻¹ • ∮ z in C(c, R), (z - w)⁻¹ • f z = f w`, with the same hypotheses as `Complex.circleIntegral_sub_inv_smul_of_differentiable_on_off_countable`. This is the form to use when the goal is a statement about `f w`.
+
+<?decl Complex.two_pi_I_inv_smul_circleIntegral_sub_inv_smul_of_differentiable_on_off_countable?>
+:::
+
 **Theorem (Holomorphic functions are analytic).** Let $f$ be continuous on $\bar D(c, R)$ and holomorphic on $D(c, R)$, and let $(a_n)$ be its Cauchy coefficients. Then the radius of convergence of $\sum a_n (w - c)^n$ is at least $R$, and
 $$f(w) = \sum_{n=0}^{\infty} a_n (w - c)^n \qquad \text{for } |w - c| < R.$$
 
@@ -100,10 +126,22 @@ The statement is `DifferentiableOn ℂ f (closedBall c R) → 0 < R → HasFPowe
 ::: mathlib
 `Complex.analyticOnNhd_iff_differentiableOn` · `Mathlib.Analysis.Complex.CauchyIntegral`
 
-For an open `s`, `AnalyticOnNhd ℂ f s ↔ DifferentiableOn ℂ f s`. The pointwise form is `Complex.analyticAt_iff_eventually_differentiableAt : AnalyticAt ℂ f c ↔ ∀ᶠ z in 𝓝 c, DifferentiableAt ℂ f z`. The consequences are `DifferentiableOn.analyticAt`, `Differentiable.analyticAt`, `DifferentiableOn.contDiffOn` (with `IsOpen s`) and `DifferentiableOn.deriv`.
+For an open `s`, `AnalyticOnNhd ℂ f s ↔ DifferentiableOn ℂ f s`. The pointwise form is `Complex.analyticAt_iff_eventually_differentiableAt : AnalyticAt ℂ f c ↔ ∀ᶠ z in 𝓝 c, DifferentiableAt ℂ f z`. The consequences are `Differentiable.analyticAt`, `DifferentiableOn.contDiffOn` (with `IsOpen s`) and `DifferentiableOn.deriv`.
 
 <?decl Complex.analyticOnNhd_iff_differentiableOn?>
 <?decl AnalyticAt?>
+:::
+
+**Theorem (Analyticity at a point).** Let $f$ be complex differentiable on a set $s \subseteq \mathbb{C}$, and let $s$ be a neighbourhood of $z$. Then $f$ is analytic at $z$.
+
+*Proof.* Since $s$ is a neighbourhood of $z$, there is $\rho > 0$ with $D(z, \rho) \subseteq s$. Let $x \in D(z, \rho)$. Then $s$ is a neighbourhood of $x$, so the derivative of $f$ at $x$ within $s$ is a derivative at $x$, and $f$ is complex differentiable at $x$. So $f$ is holomorphic on $D(z, \rho)$. Put $R = \rho/2$. The closed disc $\bar D(z, R)$ lies in $D(z, \rho)$, and $f$ is continuous there, since it is differentiable. By the theorem that holomorphic functions are analytic, $f$ is the sum of a power series on $D(z, R)$, so $f$ is analytic at $z$. $\square$
+
+::: mathlib
+`DifferentiableOn.analyticAt` · `Mathlib.Analysis.Complex.CauchyIntegral`
+
+The statement is `DifferentiableOn ℂ f s → s ∈ 𝓝 z → AnalyticAt ℂ f z`, for `f : ℂ → E` with `E` a complex Banach space. The hypothesis `s ∈ 𝓝 z` is the neighbourhood condition; it is weaker than `IsOpen s ∧ z ∈ s`. The version on a whole open set is `DifferentiableOn.analyticOnNhd`.
+
+<?decl DifferentiableOn.analyticAt?>
 :::
 
 **Theorem (Taylor series).** Let $f$ be holomorphic on the open disc $D(c, r)$. Then for every $z \in D(c, r)$,
@@ -128,9 +166,15 @@ The statement is `DifferentiableOn ℂ f (ball c r) → z ∈ ball c r → HasSu
 
 **Example.** The function $f(x) = 1/(1 + x^2)$ is analytic on all of $\mathbb{R}$, but its Taylor series at $0$, $\sum (-1)^n x^{2n}$, has radius $1$. The complex view explains this. The extension $1/(1 + z^2)$ is holomorphic on $D(0, 1)$, so the radius is at least $1$. It is unbounded near $\pm i$, so the radius is not more than $1$.
 
+**Example.** The function $f(z) = 1/(1 - z)$ is differentiable on $s = \mathbb{C} \setminus \{1\}$, which is a neighbourhood of $1/2$. So $f$ is analytic at $1/2$. Explicitly,
+$$\frac{1}{1 - z} = \frac{1}{\frac12 - (z - \frac12)} = \frac{2}{1 - 2(z - \frac12)} = \sum_{n=0}^{\infty} 2^{n+1}\Big(z - \frac12\Big)^n,$$
+with radius $1/2$, the distance from $1/2$ to the singular point $1$.
+
+**Counterexample.** The function $f(z) = |z|^2$ is complex differentiable at $0$, since $|f(h) - f(0)| = |h|^2$. At $z \ne 0$ it is not: along $h$ real, $(f(z + h) - f(z))/h \to 2\operatorname{Re} z$, and along $h = it$, the quotient tends to $-2i \operatorname{Im} z$, and the two limits differ. So $f$ is differentiable on $s = \{0\}$, which is not a neighbourhood of $0$. And $f$ is not analytic at $0$, because an analytic function at $0$ is differentiable on a disc around $0$.
+
 ### The library around it
 
-Abel's limit theorem is in `Mathlib.Analysis.Complex.AbelLimit`. If $\sum a_n$ converges to $l$, then $\sum a_n z^n \to l$ as $z \to 1$ inside a Stolz set $\{|z| < 1,\ |1 - z| < M(1 - |z|)\}$, the set `Complex.stolzSet` $M$. This is `Complex.tendsto_tsum_powerSeries_nhdsWithin_stolzSet`. The version `Complex.tendsto_tsum_powerSeries_nhdsWithin_stolzCone` uses a cone `Complex.stolzCone` with vertex $1$, and `Real.tendsto_tsum_powerSeries_nhdsWithin_lt` is the real case with $x \to 1^-$. A typical use is $\log 2 = \sum_{n \ge 1} (-1)^{n+1}/n$. The module `Mathlib.Analysis.Complex.Positivity` uses the Taylor series to prove positivity. If $f$ is entire and each derivative $f^{(n)}(c)$ is nonnegative in the order of $\mathbb{C}$, then $f(z) \ge 0$ for each $z \ge c$, by `Differentiable.nonneg_of_iteratedDeriv_nonneg`, and `DifferentiableOn.nonneg_of_iteratedDeriv_nonneg` is the version on a disc. The variants `Differentiable.apply_le_of_iteratedDeriv_nonneg` and `Differentiable.apply_le_of_iteratedDeriv_alternating` compare $f(z)$ with $f(c)$.
+Abel's limit theorem, in `Mathlib.Analysis.Complex.AbelLimit`, is proved in Section 4 of this chapter. The module `Mathlib.Analysis.Complex.Positivity` uses the Taylor series to prove positivity. If $f$ is entire and each derivative $f^{(n)}(c)$ is nonnegative in the order of $\mathbb{C}$, then $f(z) \ge 0$ for each $z \ge c$, by `Differentiable.nonneg_of_iteratedDeriv_nonneg`, and `DifferentiableOn.nonneg_of_iteratedDeriv_nonneg` is the version on a disc. The variants `Differentiable.apply_le_of_iteratedDeriv_nonneg` and `Differentiable.apply_le_of_iteratedDeriv_alternating` compare $f(z)$ with $f(c)$.
 
 Common errors of a learner:
 

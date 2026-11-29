@@ -12,7 +12,7 @@ modules:
   - Mathlib.Analysis.Distribution.Sobolev
   - Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 explains:
-  E3: [TestFunction, Distribution, Distribution.ofFun, TemperedDistribution, Distribution.dsupport, ae_eq_zero_of_integral_contDiff_smul_eq_zero]
+  E3: [TestFunction, Distribution, Distribution.ofFun, TemperedDistribution, Distribution.dsupport, ae_eq_zero_of_integral_contDiff_smul_eq_zero, MeasureTheory.Lp.toTemperedDistributionCLM, TemperedDistribution.smulLeftCLM, TemperedDistribution.instLineDeriv]
   E2: [ContDiffMapSupportedIn, TestFunction.topologicalSpace, TestFunction.continuous_iff_continuous_comp, Distribution.delta, Distribution.delta_apply, Distribution.ofFun_apply, Distribution.ofFun_injective, Distribution.ofFun_dirac_eq_delta, Distribution.lineDerivOp_apply_apply, Distribution.IsVanishingOn, Distribution.notMem_dsupport_iff, Distribution.dsupport_delta, Distribution.dsupport_lineDerivOp_subset, TemperedDistribution.delta, TemperedDistribution.fourier_apply, TemperedDistribution.fourier_delta_zero, TemperedDistribution.fourier_lineDerivOp_eq, TemperedDistribution.lineDerivOp_apply_apply, SchwartzMap.toTemperedDistributionCLM, TemperedDistribution.fourier_toTemperedDistributionCLM_eq, Function.HasTemperateGrowth.toTemperedDistribution, MeasureTheory.Lp.toTemperedDistribution, MeasureTheory.Measure.toTemperedDistribution, LineDeriv, Laplacian, TemperedDistribution.fourierMultiplierCLM, TemperedDistribution.laplacian_eq_fourierMultiplierCLM, TemperedDistribution.MemSobolev, TemperedDistribution.besselPotential, TemperedDistribution.memSobolev_iff_exists_smulLeftCLM_fourier, TemperedDistribution.MemSobolev.lineDerivOp]
   E1: auto
 families: []
@@ -31,7 +31,7 @@ reviewed_by: []
 
 Many functions of analysis have no derivative and no Fourier transform in the classical sense. A distribution is a continuous linear form on a space of test functions. A locally integrable function $f$ gives the distribution $\varphi \mapsto \int\varphi f$, and the integration by parts formula turns into a definition: the derivative of a distribution $T$ is $\varphi \mapsto -T(\varphi')$. Every distribution then has derivatives of all orders.
 
-The same idea with the Schwartz space of Section 2 in place of the test functions gives the tempered distributions. The multiplication formula of Section 1 turns into a definition: $(\mathcal{F}T)(g) = T(\mathcal{F}g)$. So every tempered distribution has a Fourier transform, and the constant $1$ and the Dirac mass $\delta_0$ are transforms of each other.
+The same idea with the Schwartz space of Section 2 in place of the test functions gives the tempered distributions. The multiplication formula of Section 1 turns into a definition: $(\mathcal{F}T)(g) = T(\mathcal{F}g)$. So every tempered distribution has a Fourier transform, and the constant $1$ and the Dirac mass $\delta_0$ are transforms of each other. Every $L^p$ function is a tempered distribution, and a tempered distribution can be multiplied by a smooth function of temperate growth and differentiated.
 
 ### Definitions
 
@@ -142,6 +142,65 @@ $$\mathcal{F}(\partial_m T)(g) = T(-\partial_m\mathcal{F}g) = T\big(\mathcal{F}(
 <?decl MeasureTheory.Lp.fourier_toTemperedDistribution_eq?>
 :::
 
+**Theorem ($L^p$ functions as tempered distributions).** Let $\mu$ be a Borel measure on $E$ of temperate growth, that is, $c_N = \int(1 + \|x\|)^{-N}\,d\mu < \infty$ for some $N$. Let $1 \le p \le \infty$ and $f \in L^p(\mu, F)$. Then $T_f(g) = \int g(x)f(x)\,d\mu(x)$ is a tempered distribution, and the map $f \mapsto T_f$ from $L^p(\mu, F)$ to the tempered distributions is linear and continuous. If $\mu$ is the Lebesgue measure, the map is injective.
+
+*Proof.* Let $q$ be the conjugate exponent, $\frac1p + \frac1q = 1$.
+
+Step 1: Schwartz functions are in $L^q(\mu)$. The argument of the lemma of Section 2 gives $(1 + \|x\|)^N|g(x)| \le 2^N\big(p_{0,0}(g) + p_{N,0}(g)\big)$. For $q = \infty$, $\|g\|_\infty \le p_{0,0}(g)$. For $q < \infty$, $(1 + \|x\|)^{-Nq} \le (1 + \|x\|)^{-N}$, so
+$$\|g\|_q \le c_N^{1/q}\,2^N\big(p_{0,0}(g) + p_{N,0}(g)\big).$$
+Step 2: $T_f$ is a tempered distribution. It is linear in $g$, and Hölder's inequality (Volume 18, Chapter 7) gives $\|T_f(g)\| \le \|g\|_q\|f\|_p$. With Step 1, $T_f$ is bounded by a constant times $p_{0,0} + p_{N,0}$, so it is continuous on $\mathcal{S}(E, \mathbb{C})$.
+
+Step 3: continuity. The map $f \mapsto T_f$ is linear. The topology of tempered distributions is the topology of pointwise convergence, so it is sufficient that $f \mapsto T_f(g)$ is continuous for each $g$. This follows from the bound $\|T_f(g)\| \le \|g\|_q\|f\|_p$ of Step 2.
+
+Step 4: injectivity. Let $T_f = 0$. A function in $L^p$ is locally integrable, by Hölder's inequality on each compact set. Every smooth real $\varphi$ with compact support is a Schwartz function, so $\int\varphi f = T_f(\varphi) = 0$. The fundamental lemma gives $f = 0$ almost everywhere. $\square$
+
+::: mathlib
+`MeasureTheory.Lp.toTemperedDistributionCLM` · `Mathlib.Analysis.Distribution.TemperedDistribution`
+
+`Lp.toTemperedDistributionCLM F μ p : Lp F p μ →L[ℂ] 𝓢'(E, F)` needs `[μ.HasTemperateGrowth]` and `[Fact (1 ≤ p)]`, and `toTemperedDistribution_apply` gives the value `∫ x, g x • f x ∂μ`. The definition pairs `f` with `g.toLp (1 - p⁻¹)⁻¹ μ` by `ContinuousLinearMap.lpPairing`, the pairing of Hölder with the conjugate exponent. Mathlib proves the injectivity, `ker_toTemperedDistributionCLM_eq_bot`, for every locally finite `μ` on a finite-dimensional space, with the form of the fundamental lemma for a general measure.
+
+<?decl MeasureTheory.Lp.toTemperedDistributionCLM?>
+<?decl MeasureTheory.Lp.toTemperedDistribution_apply?>
+<?decl MeasureTheory.Lp.ker_toTemperedDistributionCLM_eq_bot?>
+<?decl ContinuousLinearMap.lpPairing?>
+:::
+
+**Definition (Multiplication by a function of temperate growth).** Let $h : E \to \mathbb{C}$ have temperate growth and let $T$ be a tempered distribution. The product $hT$ is the tempered distribution $(hT)(g) = T(hg)$.
+
+The definition extends the product of functions: for $f \in L^p$, $(hT_f)(g) = \int h g f = T_{hf}(g)$ whenever $hf \in L^p$. It is well defined, because $g \mapsto hg$ is a continuous linear map of the Schwartz space (Section 2, Exercise 3), and $T$ composed with it is continuous. First properties: $T \mapsto hT$ is a continuous linear map of the tempered distributions, since for each $g$ the map $T \mapsto T(hg)$ is an evaluation; for a constant $c$, $cT$ is the scalar multiple; and $h_2(h_1T) = (h_1h_2)T$, since $(h_2(h_1T))(g) = T(h_1h_2g)$.
+
+::: mathlib
+`TemperedDistribution.smulLeftCLM` · `Mathlib.Analysis.Distribution.TemperedDistribution`
+
+`smulLeftCLM F h : 𝓢'(E, F) →L[ℂ] 𝓢'(E, F)` composes with `SchwartzMap.smulLeftCLM ℂ h`, and `smulLeftCLM_apply_apply` states `smulLeftCLM F h f g = f (SchwartzMap.smulLeftCLM ℂ h g)`. If `h` does not have temperate growth, `SchwartzMap.smulLeftCLM` is `0`, so the product is `0`. The rules are `smulLeftCLM_const` and `smulLeftCLM_smulLeftCLM_apply`, and `Lp.toTemperedDistribution_smul_eq` is the link with the product of functions.
+
+<?decl TemperedDistribution.smulLeftCLM?>
+<?decl TemperedDistribution.smulLeftCLM_apply_apply?>
+<?decl TemperedDistribution.smulLeftCLM_const?>
+<?decl TemperedDistribution.smulLeftCLM_smulLeftCLM_apply?>
+<?decl MeasureTheory.Lp.toTemperedDistribution_smul_eq?>
+:::
+
+**Theorem (Derivatives of tempered distributions).** Let $m \in E$, and for a tempered distribution $T$ put $(\partial_m T)(g) = T(-\partial_m g)$. Then $\partial_m T$ is a tempered distribution, and $T \mapsto \partial_m T$ is a continuous linear map. It is additive in $m$. For a Schwartz function $f$ and the Lebesgue measure, $\partial_m T_f = T_{\partial_m f}$.
+
+*Proof.* Step 1: $g \mapsto \partial_m g$ is continuous on $\mathcal{S}(E, \mathbb{C})$. Here $\partial_m g(x) = Dg(x)(m)$, so $\|D^n\partial_m g(x)\| \le \|m\|\,\|D^{n+1}g(x)\|$ and $p_{k,n}(\partial_m g) \le \|m\|\,p_{k,n+1}(g)$, by the theorem on differentiation of Section 2. So $\partial_m T = T \circ (-\partial_m)$ is continuous.
+
+Step 2: the map $T \mapsto \partial_m T$ is linear, and for each $g$ the map $T \mapsto T(-\partial_m g)$ is an evaluation, so it is continuous for the topology of pointwise convergence. Additivity in $m$: $\partial_{m + m'}g = \partial_m g + \partial_{m'}g$, since $Dg(x)$ is linear.
+
+Step 3: integration by parts. Put $u = gf$, a Schwartz function. For every $t$, $\int u(x + tm)\,dx = \int u(x)\,dx$ by translation invariance. By the mean value theorem, $\big\|\frac{u(x + tm) - u(x)}{t}\big\| \le \sup_{|s| \le 1}\|\partial_m u(x + sm)\|$ for $0 < |t| \le 1$. From $1 + \|x\| \le (1 + \|x + sm\|)(1 + \|m\|)$ and the bound of the lemma of Section 2 for $\partial_m u$, this is at most a constant times $(1 + \|x\|)^{-(d+1)}$, which is integrable. Dominated convergence gives $\int\partial_m u = \frac{d}{dt}\int u(x + tm)\,dx = 0$. With $\partial_m u = (\partial_m g)f + g\,\partial_m f$,
+$$(\partial_m T_f)(g) = -\int(\partial_m g)f = \int g\,\partial_m f = T_{\partial_m f}(g). \qquad\square$$
+
+::: mathlib
+`TemperedDistribution.instLineDeriv` · `Mathlib.Analysis.Distribution.TemperedDistribution`
+
+The instance `LineDeriv E 𝓢'(E, F) 𝓢'(E, F)` gives the notation `∂_{m} f`, defined by composition with `-lineDerivOpCLM ℂ 𝓢(E, ℂ) m`. The rule is `lineDerivOp_apply_apply`: `∂_{m} f g = f (-∂_{m} g)`. The instances `LineDerivAdd`, `LineDerivSMul` and `ContinuousLineDeriv` record linearity and continuity, and `lineDerivOp_toTemperedDistributionCLM_eq` is the last claim, for any additive Haar measure.
+
+<?decl TemperedDistribution.instLineDeriv?>
+<?decl TemperedDistribution.instLineDerivAdd?>
+<?decl TemperedDistribution.instContinuousLineDeriv?>
+<?decl TemperedDistribution.lineDerivOp_toTemperedDistributionCLM_eq?>
+:::
+
 **Definition (Fourier multiplier and Sobolev space).** For $\sigma$ of temperate growth, the Fourier multiplier with symbol $\sigma$ is $T \mapsto \mathcal{F}^{-1}(\sigma\,\mathcal{F}T)$. The Bessel potential $J^s$ is the multiplier with $\sigma(\xi) = (1 + \|\xi\|^2)^{s/2}$. A tempered distribution $T$ lies in the Sobolev space $H^{s,p}$ if $J^sT$ is an element of $L^p$.
 
 By part (c), $\partial_m$ is the multiplier with symbol $2\pi i\langle\xi, m\rangle$, and the Laplacian is the multiplier with symbol $-4\pi^2\|\xi\|^2$.
@@ -172,6 +231,12 @@ since $|\langle\xi, m\rangle| \le \|m\|(1 + \|\xi\|^2)^{1/2}$. So $(1 + \|\xi\|^
 $$(T_H)'(\varphi) = -\int_0^\infty\varphi'(x)\,dx = \varphi(0) - \lim_{x \to \infty}\varphi(x) = \varphi(0).$$
 So $(T_H)' = \delta_0$. The classical derivative is $0$ almost everywhere, and $T_0 = 0 \ne \delta_0$: the weak derivative sees the jump.
 
+**Example (The sign function).** Let $s(x) = 1$ for $x \ge 0$ and $s(x) = -1$ for $x < 0$, an element of $L^\infty(\mathbb{R})$. By the theorem on $L^p$ functions, $T_s$ is a tempered distribution. For a Schwartz $g$,
+$$(T_s)'(g) = -\int_0^\infty g' + \int_{-\infty}^0 g' = g(0) + g(0) = 2g(0),$$
+since $g(x) \to 0$ as $|x| \to \infty$. So $(T_s)' = 2\delta_0$.
+
+**Example (Products with the variable).** Let $h(x) = x$ on $\mathbb{R}$, which has temperate growth, and $T_1$ the constant $1 \in L^\infty$. Then $(hT_1)(g) = \int x g(x)\,dx$, so $hT_1$ is the distribution of the function $x$. Its derivative is $T_1$: $(hT_1)'(g) = -\int x g'(x)\,dx = \int g$, by integration by parts. For the Dirac mass, $(h\delta_0)(g) = 0\cdot g(0) = 0$, so $x\delta_0 = 0$ also in the tempered sense, while $\delta_0 \ne 0$.
+
 **Example (The transform of a constant).** By part (b), $\mathcal{F}\delta_0 = 1$. Apply the same argument to $\mathcal{F}^{-1}$: $\mathcal{F}^{-1}\delta_0 = 1$, so $\mathcal{F}1 = \delta_0$ by the inversion theorem on $\mathcal{S}$. More generally $\mathcal{F}(e^{2\pi i\langle x, a\rangle}) = \delta_a$.
 
 ### The library around it
@@ -192,6 +257,9 @@ Common errors of a learner:
 4. (B) Compute $\mathcal{F}(\partial_m\delta_0)$ and $\mathcal{F}(x_m)$ as tempered distributions.
 5. (B) Show that $T_f \in H^{0,2}$ if and only if $f \in L^2$. Hint: Plancherel and the injectivity of $L^2 \to \mathcal{S}'$.
 6. (C) Show that $\mathbf{1}_{[-1/2, 1/2]}$ lies in $H^{s,2}(\mathbb{R})$ for every $s < 1/2$ and not for $s = 1/2$. Hint: use the transform $\frac{\sin\pi\xi}{\pi\xi}$ of Section 1.
+7. (A) Let $h$ have temperate growth. Show that $h\delta_a = h(a)\delta_a$.
+8. (A) Show the Leibniz rule $\partial_m(hT) = (\partial_m h)T + h\,\partial_m T$ for $h$ of temperate growth.
+9. (B) Let $f_j(x) = \sin(jx)$ in $L^\infty(\mathbb{R})$. Show that $T_{f_j} \to 0$ as tempered distributions, while $\|f_j\|_\infty = 1$. So the injective continuous map $L^\infty \to \mathcal{S}'$ does not have a continuous inverse on its range. Hint: the Riemann-Lebesgue lemma.
 
 ### Notes and history
 

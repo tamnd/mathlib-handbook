@@ -7,8 +7,9 @@ modules:
   - Mathlib.Analysis.Meromorphic.FactorizedRational
   - Mathlib.Analysis.Meromorphic.TrailingCoefficient
   - Mathlib.Analysis.Complex.JensenFormula
+  - Mathlib.Analysis.Complex.ValueDistribution.FirstMainTheorem
 explains:
-  E3: [MeromorphicOn.divisor, MeromorphicOn.logDeriv_mul_eventuallyEq, Function.factorizedRational, MeromorphicOn.extract_zeros_poles, AnalyticOnNhd.circleAverage_log_norm, MeromorphicOn.circleAverage_log_norm]
+  E3: [MeromorphicOn.divisor, MeromorphicOn.logDeriv_mul_eventuallyEq, Function.factorizedRational, MeromorphicOn.extract_zeros_poles, AnalyticOnNhd.circleAverage_log_norm, MeromorphicOn.circleAverage_log_norm, ValueDistribution.characteristic_sub_characteristic_inv_le]
   E2: [MeromorphicOn.divisor_def, MeromorphicOn.divisor_mul, MeromorphicOn.divisor_inv, MeromorphicOn.AnalyticOnNhd.divisor_nonneg, MeromorphicOn.logDeriv_zpow_eventuallyEq, Function.FactorizedRational.meromorphicOrderAt_eq, meromorphicTrailingCoeffAt, MeromorphicAt.tendsto_nhds_meromorphicTrailingCoeffAt, AnalyticOnNhd.circleAverage_log_norm_of_ne_zero, AnalyticOnNhd.sum_divisor_le, MeromorphicOn.log_norm_meromorphicTrailingCoeffAt]
   E1: auto
 families: []
@@ -25,7 +26,7 @@ reviewed_by: []
 
 ### Overview
 
-This section collects the orders of Section 1 into the divisor and uses it in three ways. The logarithmic derivative $f'/f$ turns products into sums. On a disc, the zeros and poles come out as a finite product $\prod (z - u)^{d(u)}$ times a zero free analytic factor. Jensen's formula computes the average of $\log|f|$ on a circle from the value at the centre and the zeros inside.
+This section collects the orders of Section 1 into the divisor and uses it in three ways. The logarithmic derivative $f'/f$ turns products into sums. On a disc, the zeros and poles come out as a finite product $\prod (z - u)^{d(u)}$ times a zero free analytic factor. Jensen's formula computes the average of $\log|f|$ on a circle from the value at the centre and the zeros inside. Its first consequence in value distribution theory is the first main theorem for the values $0$ and $\infty$, which ends the section.
 
 ### Definitions
 
@@ -38,6 +39,12 @@ By the theorem on isolated zeros and poles of Section 1, the support of $D_f$ is
 **Definition (Factorized rational function).** For $d : \mathbb{K} \to \mathbb{Z}$ with finite support, $R_d(z) = \prod_u (z - u)^{d(u)}$.
 
 **Definition (Trailing coefficient).** If $f = (z - x)^n g$ off $x$ near $x$, with $g$ analytic and $g(x) \ne 0$, the trailing coefficient of $f$ at $x$ is $g(x) = \lim_{z \to x} (z - x)^{-n} f(z)$.
+
+**Definition (Nevanlinna functions).** Let $f$ be meromorphic on $\mathbb{C}$ with divisor $D$, and let $r \ge 0$. Write $\log^+ x = \max(0, \log x)$. For a function $d : \mathbb{C} \to \mathbb{Z}$ with locally finite support, put
+$$N_d(r) = \sum_{0 < |z| \le r} d(z) \log\frac{r}{|z|} + d(0) \log r.$$
+The counting function of the poles is $N(r, \infty, f) = N_{D^-}(r)$, with $D^- = \max(-D, 0)$. The proximity function is $m(r, \infty, f) = \frac{1}{2\pi}\int_0^{2\pi} \log^+|f(re^{i\theta})|\,d\theta$. The characteristic function is $T(r, \infty, f) = m(r, \infty, f) + N(r, \infty, f)$.
+
+The function $m$ is large when $|f|$ is large on much of the circle, and $N$ is large when $f$ has many poles in the disc. Section 3 studies these functions for every value, not only $\infty$. Two first properties follow from the definitions. The poles of $1/f$ are the zeros of $f$, with the same orders, so $N(r, \infty, 1/f) = N_{D^+}(r)$ with $D^+ = \max(D, 0)$. Since $D = D^+ - D^-$, the function $N_d$ is additive in $d$, and $N(r, \infty, 1/f) - N(r, \infty, f) = N_D(r)$. In Lean the convention $\log 0 = 0$ makes $N_d(0) = 0$.
 
 ### Theorems and proofs
 
@@ -134,9 +141,39 @@ For `R ≠ 0`, this is the formula above. The term `u = c` of the sum is `log 0 
 <?decl MeromorphicOn.circleAverage_log_norm?>
 :::
 
+**Theorem (First main theorem for $0$ and $\infty$).** Let $f : \mathbb{C} \to \mathbb{C}$ be meromorphic on $\mathbb{C}$, and let $t_0$ be its trailing coefficient at $0$. Then for every $r > 0$,
+$$T(r, \infty, f) - T(r, \infty, 1/f) = \log|t_0|,$$
+and at $r = 0$ the difference is $\log|f(0)|$. So $|T(r, \infty, f) - T(r, \infty, 1/f)| \le \max(|\log|f(0)||, |\log|t_0||)$ for all $r \ge 0$.
+
+The idea: the proximity terms give the average of $\log|f|$ on the circle, the counting terms give the sum over the divisor, and Jensen's formula says that the two differ by the constant $\log|t_0|$.
+
+*Proof.* Step 1, the proximity terms. For $x > 0$, $\log^+ x - \log^+(1/x) = \log x$: if $x \ge 1$ the left side is $\log x - 0$, and if $x < 1$ it is $0 - \log(1/x)$. The identity also holds at $x = 0$ with the conventions $1/0 = 0$ and $\log 0 = 0$ of Lean, so it holds at every point of the circle, whatever value $f$ takes at a pole. Average over the circle $|z| = r$:
+$$m(r, \infty, f) - m(r, \infty, 1/f) = \frac{1}{2\pi}\int_0^{2\pi} \log|f(re^{i\theta})|\,d\theta.$$
+
+Step 2, the counting terms. By the first properties above, $N(r, \infty, f) - N(r, \infty, 1/f) = -N_D(r)$. Add Step 1 and Step 2:
+$$T(r, \infty, f) - T(r, \infty, 1/f) = \frac{1}{2\pi}\int_0^{2\pi} \log|f(re^{i\theta})|\,d\theta - N_D(r).$$
+
+Step 3, the case $r > 0$. If $f = 0$ off a discrete set, then $\log|f| = 0$ on the circle off a finite set, $D = 0$ and $t_0 = 0$, so both sides are $0$ with $\log 0 = 0$. Otherwise all orders of $f$ are finite. The function $f$ is meromorphic on a neighbourhood of $\overline{B}(0, r)$. The formula for meromorphic functions after the counting theorem, with $c = 0$ and $R = r$, says that the average of $\log|f|$ on the circle is $\log|t_0| + N_D(r)$, because its sum is exactly $N_D(r)$. So the difference is $\log|t_0|$.
+
+Step 4, the case $r = 0$. The circle of radius $0$ is the point $0$, so the average is $\log|f(0)|$, and $N_D(0) = 0$. So the difference is $\log|f(0)|$. The bound follows from Steps 3 and 4, since each value is at most the maximum of the two absolute values. $\square$
+
+The value at $r = 0$ depends on the value of $f$ at $0$, which is a convention when $0$ is a zero or a pole. The theorem says that the growth of $T(r, \infty, f)$ and the growth of $T(r, 0, f) = T(r, \infty, 1/f)$ are the same up to a constant.
+
+::: mathlib
+`ValueDistribution.characteristic_sub_characteristic_inv_le` · `Mathlib.Analysis.Complex.ValueDistribution.FirstMainTheorem`
+
+`ValueDistribution.characteristic f ⊤ R` is $T(R, \infty, f)$, where the value `⊤ : WithTop ℂ` plays the role of $\infty$. The hypothesis `Meromorphic f` asks meromorphy at every point of $\mathbb{C}$. The radius `R` runs over all of $\mathbb{R}$, and each term depends only on $|R|$. The exact values of Steps 3 and 4 are `ValueDistribution.characteristic_sub_characteristic_inv_of_ne_zero` and `ValueDistribution.characteristic_sub_characteristic_inv_at_zero`, and Step 1 is `ValueDistribution.proximity_sub_proximity_inv_eq_circleAverage`.
+
+<?decl ValueDistribution.characteristic_sub_characteristic_inv_le?>
+:::
+
 ### Examples
 
 **Example (One zero).** Let $f(z) = z - a$ with $0 < |a| < 1$, $c = 0$, $R = 1$. The right side of Jensen's formula is $\log|a| + \log(1/|a|) = 0$, and the left side is $0$ by Step 3.
+
+**Example (First main theorem for $3z^2$).** Let $f(z) = 3z^2$. It has no poles, so $N(r, \infty, f) = 0$ and $T(r, \infty, f) = \log^+(3r^2)$. The function $1/f$ has a pole of order $2$ at $0$, so $N(r, \infty, 1/f) = 2\log r$, and $m(r, \infty, 1/f) = \log^+(1/(3r^2))$. For $r > 0$,
+$$T(r, \infty, f) - T(r, \infty, 1/f) = \log^+(3r^2) - \log^+\frac{1}{3r^2} - 2\log r = \log(3r^2) - 2\log r = \log 3.$$
+The trailing coefficient at $0$ is $t_0 = 3$, as the theorem says. At $r = 0$ the difference is $\log|f(0)| = \log 0 = 0$ in Lean. The bound of Mathlib is $\max(0, \log 3) = \log 3$.
 
 **Example (The cotangent).** The sine has simple zeros at $k\pi$, so $(\sin)'/\sin = \cot$ has simple poles with residue $1$ there. On the circle $|z| = 4$, the argument principle counts the zeros $0, \pm\pi$: $\frac{1}{2\pi i}\oint \cot z\, dz = 3$.
 
@@ -156,6 +193,8 @@ Common errors of a learner:
 3. (B) Prove the identity $\int_0^{2\pi} \log|1 - e^{i\theta}|\, d\theta = 0$. Hint: use $|1 - e^{i\theta}| = 2|\sin(\theta/2)|$.
 4. (C) Let $f$ be entire with $|f(z)| \le e^{|z|}$ and $f(0) = 1$. Show that the number of zeros in $|z| \le r$ is at most $2r/\log 2$. Hint: take $R = 2r$.
 5. (C) Show that $\log|f|$ is subharmonic for holomorphic $f$: its value at the centre of a disc is at most its average on the circle.
+6. (A) Let $f(z) = 2/z$. Compute $T(r, \infty, f)$ and $T(r, \infty, 1/f)$ for $r > 0$, and check that their difference is $\log|t_0|$ for the trailing coefficient $t_0$ of $f$ at $0$.
+7. (B) Let $f$ be entire with $f(0) = 1$. Show that $T(r, \infty, 1/f) \le T(r, \infty, f)$ for all $r > 0$, and that $N(r, \infty, 1/f) \le T(r, \infty, f)$. Deduce a bound for the number of zeros of $f$ in $|z| \le r/2$.
 
 ### Notes and history
 

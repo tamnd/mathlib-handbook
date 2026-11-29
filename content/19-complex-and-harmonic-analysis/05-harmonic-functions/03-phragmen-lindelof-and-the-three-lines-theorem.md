@@ -5,8 +5,8 @@ modules:
   - Mathlib.Analysis.Complex.PhragmenLindelof
   - Mathlib.Analysis.Complex.Hadamard
 explains:
-  E3: [PhragmenLindelof.vertical_strip, PhragmenLindelof.eqOn_vertical_strip, "Complex.HadamardThreeLines.norm_le_interp_of_mem_verticalClosedStrip₀₁'"]
-  E2: [PhragmenLindelof.horizontal_strip, PhragmenLindelof.eqOn_horizontal_strip, PhragmenLindelof.quadrant_I, PhragmenLindelof.right_half_plane_of_tendsto_zero_on_real, PhragmenLindelof.right_half_plane_of_bounded_on_real, PhragmenLindelof.isBigO_sub_exp_exp, Complex.HadamardThreeLines.verticalStrip, Complex.HadamardThreeLines.verticalClosedStrip, Complex.HadamardThreeLines.sSupNormIm, Complex.HadamardThreeLines.interpStrip, Complex.HadamardThreeLines.norm_le_interpStrip_of_mem_verticalClosedStrip₀₁, "Complex.HadamardThreeLines.norm_le_interp_of_mem_verticalClosedStrip'"]
+  E3: [PhragmenLindelof.vertical_strip, PhragmenLindelof.eqOn_vertical_strip, "Complex.HadamardThreeLines.norm_le_interp_of_mem_verticalClosedStrip₀₁'", PhragmenLindelof.horizontal_strip, Complex.HadamardThreeLines.norm_le_interpStrip_of_mem_verticalClosedStrip]
+  E2: [PhragmenLindelof.eqOn_horizontal_strip, PhragmenLindelof.quadrant_I, PhragmenLindelof.right_half_plane_of_tendsto_zero_on_real, PhragmenLindelof.right_half_plane_of_bounded_on_real, PhragmenLindelof.isBigO_sub_exp_exp, Complex.HadamardThreeLines.verticalStrip, Complex.HadamardThreeLines.verticalClosedStrip, Complex.HadamardThreeLines.sSupNormIm, Complex.HadamardThreeLines.interpStrip, Complex.HadamardThreeLines.norm_le_interpStrip_of_mem_verticalClosedStrip₀₁, "Complex.HadamardThreeLines.norm_le_interp_of_mem_verticalClosedStrip'"]
   E1: auto
 families: []
 requires: [V19.C02, V19.C03, V15.C06]
@@ -73,6 +73,20 @@ The growth condition is `∃ c < π / (b - a), ∃ B, f =O[comap (abs ∘ im) at
 <?decl PhragmenLindelof.eqOn_vertical_strip?>
 :::
 
+**Corollary (Phragmen-Lindelof in a horizontal strip).** Let $a < b$ and let $f$ be holomorphic up to the boundary on the horizontal strip $H(a, b) = \{z : a < \operatorname{Im} z < b\}$. Suppose $|f| \le C$ on the two lines $\operatorname{Im} z = a$ and $\operatorname{Im} z = b$, and suppose there are $c < \pi/(b - a)$, $A$ and $B$ with
+$$|f(z)| \le A \exp\big(B e^{c|\operatorname{Re} z|}\big)$$
+for $z \in H(a, b)$ with $|\operatorname{Re} z|$ large. Then $|f| \le C$ on the closed strip $a \le \operatorname{Im} z \le b$.
+
+*Proof.* Rotate the strip by a quarter turn. For $w = x + iy$, $iw = -y + ix$. So $\operatorname{Im}(iw) = \operatorname{Re} w$ and $|\operatorname{Re}(iw)| = |\operatorname{Im} w|$. The map $w \mapsto iw$ sends the vertical strip $S(a, b)$ onto $H(a, b)$ and the closed vertical strip onto the closed horizontal strip. Let $g(w) = f(iw)$. Step 1: $g$ is holomorphic on $S(a, b)$ and continuous on $\overline{S}(a, b)$, as a composition with an entire map that sends the closure onto the closure. Step 2: on the lines $\operatorname{Re} w = a$ and $\operatorname{Re} w = b$, the point $iw$ lies on the line $\operatorname{Im} z = a$ or $\operatorname{Im} z = b$, so $|g(w)| \le C$. Step 3: for $w \in S(a, b)$ with $|\operatorname{Im} w|$ large, $|\operatorname{Re}(iw)| = |\operatorname{Im} w|$ is large, so $|g(w)| \le A \exp(B e^{c|\operatorname{Im} w|})$. Step 4: the theorem in a vertical strip gives $|g| \le C$ on $\overline{S}(a, b)$. Each $z$ of the closed horizontal strip is $iw$ with $w = -iz$ in $\overline{S}(a, b)$, so $|f(z)| = |g(w)| \le C$. $\square$
+
+::: mathlib
+`PhragmenLindelof.horizontal_strip` · `Mathlib.Analysis.Complex.PhragmenLindelof`
+
+The domain is `im ⁻¹' Ioo a b` and the growth filter is `comap (abs ∘ re) atTop ⊓ 𝓟 (im ⁻¹' Ioo a b)`, that is, large $|\operatorname{Re} z|$ inside the strip. The conclusion holds for each `z` with `a ≤ z.im` and `z.im ≤ b`. Mathlib proves this form first and deduces `PhragmenLindelof.vertical_strip` from it by the same rotation in the other direction.
+
+<?decl PhragmenLindelof.horizontal_strip?>
+:::
+
 The same method works on other domains. On a sector of opening $\pi/\alpha$ the allowed growth is $\exp(B|z|^c)$ with $c < \alpha$, and the auxiliary function is $\exp(-\varepsilon z^{d})$ with $c < d < \alpha$. For a quadrant, $\alpha = 2$. For the right half plane, $\alpha = 1$, but Mathlib allows $c < 2$ by asking a little more on the real axis: the function must be bounded there, or tend to $0$. One proof splits the half plane into two quadrants.
 
 ::: mathlib
@@ -100,11 +114,35 @@ With `BddAbove (norm ∘ f '' verticalClosedStrip 0 1)` and bounds `a`, `b` on t
 <?decl Complex.HadamardThreeLines.norm_le_interp_of_mem_verticalClosedStrip₀₁'?>
 :::
 
+The theorem above needs positive bounds. The next form uses the suprema $M(l)$ and $M(u)$ themselves, on any strip, and it also covers the case where a supremum is $0$.
+
+**Theorem (Three lines with the suprema).** Let $l < u$ and let $f$ be holomorphic up to the boundary on $S(l, u)$ and bounded on $\overline{S}(l, u)$. For $z \in \overline{S}(l, u)$ put $t = (\operatorname{Re} z - l)/(u - l) \in [0, 1]$. Then
+$$|f(z)| \le M(l)^{1 - t} M(u)^{t}$$
+if $M(l) > 0$ and $M(u) > 0$, and $f(z) = 0$ if $M(l) = 0$ or $M(u) = 0$.
+
+*Proof.* Step 1, the reduction to $S(0, 1)$. Let $g(w) = f(l + (u - l)w)$. The map $w \mapsto l + (u - l)w$ is affine with a real positive factor, so it sends $S(0, 1)$ onto $S(l, u)$, the closed strip onto the closed strip, and the line $\operatorname{Re} w = s$ onto the line $\operatorname{Re} z = l + (u - l)s$. So $g$ is holomorphic up to the boundary and bounded on $\overline{S}(0, 1)$, with $M_g(0) = M(l)$ and $M_g(1) = M(u)$. The point $z$ is the image of $w = (z - l)/(u - l)$, and $\operatorname{Re} w = t$.
+
+Step 2, the case $M(l) > 0$ and $M(u) > 0$. The theorem of Hadamard on $S(0, 1)$ with $M_0 = M(l)$ and $M_1 = M(u)$ gives $|f(z)| = |g(w)| \le M(l)^{1 - t} M(u)^{t}$.
+
+Step 3, the case $M(l) = 0$. Then $g = 0$ on the line $\operatorname{Re} w = 0$. Let $\varepsilon > 0$ and $M_1 = M(u) + 1 > 0$. The theorem of Hadamard with $M_0 = \varepsilon$ and $M_1$ gives $|g(w')| \le \varepsilon^{1 - s} M_1^{s}$ for $\operatorname{Re} w' = s \in [0, 1]$. For $s < 1$, let $\varepsilon \to 0$: then $g(w') = 0$. So $g = 0$ on the half open strip $0 \le \operatorname{Re} w' < 1$. Each point of the line $\operatorname{Re} w' = 1$ is a limit of points of this set, and $g$ is continuous on the closed strip, so $g = 0$ there too. So $f(z) = g(w) = 0$. The case $M(u) = 0$ is the same, with the roles of the two lines exchanged. $\square$
+
+::: mathlib
+`Complex.HadamardThreeLines.norm_le_interpStrip_of_mem_verticalClosedStrip` · `Mathlib.Analysis.Complex.Hadamard`
+
+The bound is `‖f z‖ ≤ ‖interpStrip' f l u z‖`, where `interpStrip' f l u z` is $0$ if `sSupNormIm f l = 0 ∨ sSupNormIm f u = 0`, and $M(l)^{1 - w} M(u)^{w}$ with the complex power and $w = (z - l)/(u - l)$ otherwise. For $M > 0$ the norm of $M^w$ is $M^{\operatorname{Re} w}$, so the norm is the bound of the theorem. The proof in Mathlib applies `Complex.HadamardThreeLines.norm_le_interpStrip_of_mem_verticalClosedStrip₀₁` to the rescaled function, as in Step 1.
+
+<?decl Complex.HadamardThreeLines.norm_le_interpStrip_of_mem_verticalClosedStrip?>
+:::
+
 ### Examples
 
 **Example (The growth limit is sharp).** On $S(-\pi/2, \pi/2)$, of width $\pi$, let $f(z) = \exp(e^{-iz})$. For $z = \pm\pi/2 + iy$, $e^{-iz} = e^{y} e^{\mp i\pi/2} = \mp i e^{y}$, so $|f(z)| = |\exp(\mp i e^y)| = 1$. On the imaginary axis, $f(iy) = \exp(e^{y})$, which is unbounded. Here $|f(z)| \le \exp(e^{|\operatorname{Im} z|})$, the growth with $c = 1 = \pi/(b - a)$. So the condition $c < \pi/(b - a)$ cannot be relaxed to $c \le \pi/(b - a)$.
 
 **Example (Three lines for a Gaussian).** Let $f(z) = e^{z^2}$. Then $|f(x + iy)| = e^{x^2 - y^2}$, which is bounded on $\overline{S}(0, 1)$, and $M(x) = e^{x^2}$. The theorem gives $e^{x^2} \le e^{0 \cdot (1 - x)} e^{1 \cdot x} = e^x$, which holds for $0 \le x \le 1$. Here $\log M(x) = x^2$ is convex, as the corollary says.
+
+**Example (A horizontal strip).** On $H(0, \pi)$ let $f(z) = \exp(-\cosh(z/2))$. For $z = x + iy$, $\cosh(z/2) = \cosh(x/2)\cos(y/2) + i \sinh(x/2)\sin(y/2)$, so $|f(z)| = \exp(-\cosh(x/2)\cos(y/2))$. For $0 \le y \le \pi$, $\cos(y/2) \ge 0$, so $|f| \le 1$ on the closed strip, and the growth condition holds with $B = 0$. On the line $y = \pi$, $|f| = 1$, and on the line $y = 0$, $|f(x)| = \exp(-\cosh(x/2)) \le e^{-1}$. So $C = 1$, and the corollary gives the bound $|f| \le 1$ that the formula shows. The function $\exp(\cosh z)$ on the same strip has $|\exp(\cosh(x + iy))| = \exp(\cosh x \cos y)$. It is unbounded on the line $y = 0$ already, so the corollary does not apply.
+
+**Example (Equality for an exponential).** On $S(0, 2)$ let $f(z) = e^{z}$. Then $|f(x + iy)| = e^{x}$, so $f$ is bounded on the closed strip, $M(0) = 1$ and $M(2) = e^2$. For $\operatorname{Re} z = x$, $t = x/2$ and the theorem with the suprema gives $|f(z)| \le 1^{1 - x/2} (e^2)^{x/2} = e^{x}$. This is an equality. So the bound is the best possible bound that depends only on $M(0)$, $M(2)$ and $\operatorname{Re} z$. For $f = 0$ both suprema are $0$, and the theorem gives $f(z) = 0$, which is the bound $\|f(z)\| \le 0$ of Mathlib.
 
 ### The library around it
 
@@ -125,6 +163,8 @@ Common errors of a learner:
 5. (B) Let $f$ be holomorphic up to the boundary on the right half plane, bounded there, and $|f(iy)| \le 1$ for all real $y$. Show that $|f| \le 1$ on the half plane.
 6. (C) Prove the Hadamard three circles theorem: for $f$ holomorphic on an annulus $r_1 < |z| < r_2$ and continuous on its closure, $\log \max_{|z| = r} |f(z)|$ is a convex function of $\log r$. Hint: apply the maximum principle to $z^k f(z)^m$ for suitable integers.
 7. (C) Let $\varphi(s) = \sum_{n=1}^N a_n n^{-s}$ be a finite Dirichlet sum, not identically $0$. Show that $\log \sup_y |\varphi(x + iy)|$ is a convex function of $x \in \mathbb{R}$. Hint: $\varphi$ is bounded on every closed vertical strip.
+8. (A) Let $f$ be holomorphic up to the boundary on $H(0, 1)$, with $|f(z)| \le \exp(e^{3|\operatorname{Re} z|})$ in the strip and $|f| \le 1$ on both boundary lines. Show that $|f| \le 1$ on the closed strip. Which value of $c$ does the horizontal strip theorem allow here?
+9. (B) Let $f$ be bounded and holomorphic up to the boundary on $S(1, 3)$, with $M(1) = 4$ and $M(3) = 1$. Find the best bound that the three lines theorem with the suprema gives for $|f(2 + iy)|$, and show that $f(z) = 4^{(3 - z)/2}$ attains it.
 
 ### Notes and history
 
