@@ -4,12 +4,15 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+## v0.8.4 - 2026-11-29
+
 ### Fixed
 
 - The build of a tag waits up to 60 minutes for the highlighted Lean of the release commit of mathlib-lean. Before, the build failed when the tarball was not there yet, and the releases v0.8.3, v0.8.1 and v0.8.0 got no books (#107).
 
 ### Changed
 
+- `EDITION` pins mathlib at `e0efb9b0cd`, mathlib-lean at `3c33959b08` and mathlib-agent at `3644727c67`, the commits of their release v0.8.4.
 - V25 gives an E3 treatment to each of its 2 curated names (spec 04.4). A new theory section proves the lemma of Schur over an algebraically closed field. An existing section gets a full treatment of preadditive categories (#108).
 - V34 gives an E3 treatment to each of its 2 curated names (spec 04.4). 2 new theory sections treat the tactic finiteness with the arithmetic of the extended nonnegative reals, and the commands theorem and lemma (#106).
 - V32 gives an E3 treatment to each of its 2 curated names (spec 04.4). A new theory section proves that a structure with an infinite model has elementary extensions and substructures of each infinite cardinality. An existing section gets a full treatment of first-order structures (#105).
