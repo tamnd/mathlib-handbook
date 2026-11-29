@@ -8,4 +8,6 @@ Section 2 studies the ways to compare two graphs. It defines subgraphs, induced 
 
 Section 3 collects the constructions of new graphs: box products, disjoint sums, the addition of an edge and the replacement of a vertex, line graphs, Cayley and circulant graphs, Hasse diagrams and path graphs, star graphs, unit-distance embeddings and strongly regular graphs.
 
+Section 4 studies the strongly regular graphs. It proves the relation $k(k - \ell - 1) = (n - k - 1)\mu$ between their parameters and the theorem that the complement of a strongly regular graph is strongly regular, and it computes the parameters of the pentagon, the Petersen graph and the graphs $K_{m,m}$.
+
 The chapter needs finite sets, finite types and big operators from Volume 3, Chapters 3, 4 and 6, and lattices from Volume 4, Chapter 3. Section 2 uses matrices from Volume 7, Chapter 3. Chapter 2 builds walks and connectivity on these definitions, and Chapter 3 builds colourings and cliques.

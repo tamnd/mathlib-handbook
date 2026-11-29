@@ -6,8 +6,8 @@ modules:
   - Mathlib.Combinatorics.Compactness
   - Mathlib.Combinatorics.SimpleGraph.Coloring.EdgeLabeling
 explains:
-  E3: [Finset.exists_lt_card_fiber_of_mul_lt_card_of_maps_to, SimpleGraph.EdgeLabeling, SimpleGraph.TopEdgeLabeling, SimpleGraph.EdgeLabeling.labelGraph, SimpleGraph.card_topEdgeLabeling, Finset.rado_selection]
-  E2: [Fintype.exists_lt_card_fiber_of_mul_lt_card, Finset.exists_le_card_fiber_of_mul_le_card_of_maps_to, Fintype.exists_le_card_fiber_of_mul_le_card, Finset.exists_card_fiber_lt_of_card_lt_mul, Finset.exists_lt_card_fiber_of_nsmul_lt_card_of_maps_to, Finset.exists_lt_sum_fiber_of_maps_to_of_nsmul_lt_sum, Nat.exists_lt_modEq_of_infinite, SimpleGraph.EdgeLabeling.get, SimpleGraph.EdgeLabeling.mk, SimpleGraph.EdgeLabeling.pullback, SimpleGraph.EdgeLabeling.labelGraph_adj, SimpleGraph.TopEdgeLabeling.labelGraph_adj, SimpleGraph.toTopEdgeLabeling, SimpleGraph.toTopEdgeLabeling_labelGraph, SimpleGraph.toTopEdgeLabeling_labelGraph_compl, SimpleGraph.EdgeLabeling.pairwise_disjoint_labelGraph, SimpleGraph.EdgeLabeling.iSup_labelGraph, Set.Finite.rado_selection, Finset.rado_selection_subtype, Set.Finite.rado_selection_subtype]
+  E3: [Finset.exists_lt_card_fiber_of_mul_lt_card_of_maps_to, Fintype.exists_lt_card_fiber_of_mul_lt_card, SimpleGraph.EdgeLabeling, SimpleGraph.TopEdgeLabeling, SimpleGraph.EdgeLabeling.labelGraph, SimpleGraph.card_topEdgeLabeling, Finset.rado_selection]
+  E2: [Finset.exists_le_card_fiber_of_mul_le_card_of_maps_to, Fintype.exists_le_card_fiber_of_mul_le_card, Finset.exists_card_fiber_lt_of_card_lt_mul, Finset.exists_lt_card_fiber_of_nsmul_lt_card_of_maps_to, Finset.exists_lt_sum_fiber_of_maps_to_of_nsmul_lt_sum, Nat.exists_lt_modEq_of_infinite, SimpleGraph.EdgeLabeling.get, SimpleGraph.EdgeLabeling.mk, SimpleGraph.EdgeLabeling.pullback, SimpleGraph.EdgeLabeling.labelGraph_adj, SimpleGraph.TopEdgeLabeling.labelGraph_adj, SimpleGraph.toTopEdgeLabeling, SimpleGraph.toTopEdgeLabeling_labelGraph, SimpleGraph.toTopEdgeLabeling_labelGraph_compl, SimpleGraph.EdgeLabeling.pairwise_disjoint_labelGraph, SimpleGraph.EdgeLabeling.iSup_labelGraph, Set.Finite.rado_selection, Finset.rado_selection_subtype, Set.Finite.rado_selection_subtype]
   E1: auto
 families: []
 requires: [V30.C01, V30.C03, V03.C03, V03.C05]
@@ -74,6 +74,20 @@ If `∀ a ∈ s, f a ∈ t` and `t.card * n < s.card`, then `∃ y ∈ t, n < {x
 
 <?decl Finset.exists_lt_card_fiber_of_mul_lt_card_of_maps_to?>
 :::
+
+**Theorem (Pigeonhole principle for finite types).** Let $\alpha$ and $\beta$ be finite sets, let $f : \alpha \to \beta$ be a map, and let $n$ be a natural number with $|\beta| \cdot n < |\alpha|$. Then there is a $y \in \beta$ whose fibre $f^{-1}(y)$ has more than $n$ elements.
+
+::: mathlib
+`Fintype.exists_lt_card_fiber_of_mul_lt_card` · `Mathlib.Combinatorics.Pigeonhole`
+
+For `[Fintype α] [Fintype β]` and `f : α → β`, the hypothesis `Fintype.card β * n < Fintype.card α` gives `∃ y, n < {x | f x = y}.card`, where the fibre is a finset of `α`. It is the case `s = univ` and `t = univ` of the form for finsets, so no hypothesis `maps_to` is needed.
+
+<?decl Fintype.exists_lt_card_fiber_of_mul_lt_card?>
+:::
+
+*Proof.* The fibres $f^{-1}(y)$ for $y \in \beta$ are pairwise disjoint, since each $x$ has one image. Their union is $\alpha$. So $|\alpha| = \sum_{y \in \beta} |f^{-1}(y)|$. Suppose that $|f^{-1}(y)| \le n$ for each $y$. Then the sum has $|\beta|$ terms, each at most $n$, and $|\alpha| \le |\beta| \cdot n$. This contradicts the hypothesis. So some fibre has more than $n$ elements. $\square$
+
+The hypothesis is sharp. If $|\alpha| = |\beta| \cdot n$, a map with all fibres of size exactly $n$ exists: split $\alpha$ into $|\beta|$ blocks of size $n$, and send each block to its own $y$.
 
 **Theorem (Erdős and Szekeres).** Let $r, s \ge 1$. Each sequence of $rs + 1$ distinct real numbers has an increasing subsequence of length $r + 1$ or a decreasing subsequence of length $s + 1$.
 
@@ -150,6 +164,8 @@ For a transitive relation `r` and a sequence `f : ℕ → α`, there is a strict
 
 **Example (Counting the colourings of $K_4$).** By `card_topEdgeLabeling` there are $2^6 = 64$ colourings of the edges of $K_4$ with two colours. For a fixed triangle, $2 \cdot 2^3 = 16$ colourings make it monochromatic. There are 4 triangles, so at most $64$ colourings have a monochromatic triangle. The union bound gives nothing here: a colouring of $K_4$ without a monochromatic triangle exists by the $K_5$ example, but the count does not show it.
 
+**Example (Birth months).** Among $25$ people, at least three have their birthday in the same month. Take $\alpha$ the set of the people, $\beta$ the set of the $12$ months, $f$ the month of the birthday, and $n = 2$. Then $|\beta| \cdot n = 24 < 25 = |\alpha|$, and the pigeonhole principle for finite types gives a month with more than $2$ people. With $24$ people the claim fails: two people for each month is possible.
+
 ### The library around it
 
 The file `Pigeonhole` has about forty forms of the principle; Volume 3, Chapter 3 explains how to choose among them.
@@ -169,6 +185,7 @@ The file `Compactness` proves Rado's selection principle. Section 2 uses a diffe
 7. (B) Prove Schur's theorem: for each $r$ there is $N$ such that each colouring of $\{1, \dots, N\}$ with $r$ colours has a monochromatic solution of $x + y = z$. Hint: colour the edge $ij$ of $K_{N+1}$ by the colour of $|i - j|$.
 8. (C) Show that $R(k,k) \le 4^k$ and $R(k,k) > 2^{k/2}$, and conclude that $\sqrt 2 \le \liminf R(k,k)^{1/k} \le \limsup R(k,k)^{1/k} \le 4$.
 9. (C) Use Rado selection to prove that an infinite graph is $k$-colourable if each finite subgraph is $k$-colourable.
+10. (A) Show that among $5$ points of $\mathbb{Z}^2$ there are two whose midpoint is in $\mathbb{Z}^2$. Hint: apply the pigeonhole principle for finite types to the map that sends a point to its coordinates modulo $2$, with $\beta = (\mathbb{Z}/2)^2$ and $n = 1$.
 
 ### Notes and history
 

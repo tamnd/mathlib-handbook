@@ -11,7 +11,7 @@ modules:
   - Mathlib.Combinatorics.Enumerative.DoubleCounting
 explains:
   E3: [Nat.stirlingSecond, Nat.stirlingFirst, Nat.pow_eq_sum_stirlingSecond_mul_descFactorial, Nat.bell, Multiset.bell, Multiset.bell_mul_eq, Nat.bell_eq_sum_partition, derangements, numDerangements, card_derangements_eq_numDerangements, numDerangements_sum, numDerangements_tendsto_inv_e, Finset.inclusion_exclusion_card_biUnion, Finset.inclusion_exclusion_card_inf_compl, Finset.sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow]
-  E2: [Nat.stirlingSecond_succ_succ, Nat.stirlingSecond_self, Nat.stirlingSecond_one_right, Nat.stirlingSecond_succ_self_left, Nat.stirlingSecond_eq_zero_of_lt, Nat.stirlingFirst_succ_succ, Nat.stirlingFirst_self, Nat.stirlingFirst_one_right, Nat.stirlingFirst_succ_self_left, Nat.bell_succ, Nat.bell_succ', Nat.bell_two, Multiset.bell_eq, Nat.uniformBell, Nat.uniformBell_mul_eq, Nat.uniformBell_eq_div, Nat.bell_eq_sum_erase, mem_derangements_iff_fixedPoints_eq_empty, Equiv.derangementsCongr, derangements.derangementsRecursionEquiv, derangements.atMostOneFixedPointEquivSum_derangements, card_derangements_fin_add_two, numDerangements_add_two, numDerangements_succ, Finset.inclusion_exclusion_sum_biUnion, Finset.inclusion_exclusion_sum_inf_compl, Finset.indicator_biUnion_eq_sum_powerset, Finset.bipartiteAbove, Finset.bipartiteBelow, Finset.card_mul_eq_card_mul, Finset.card_mul_le_card_mul]
+  E2: [Nat.stirlingSecond_succ_succ, Nat.stirlingSecond_self, Nat.stirlingSecond_one_right, Nat.stirlingSecond_succ_self_left, Nat.stirlingSecond_eq_zero_of_lt, Nat.stirlingFirst_succ_succ, Nat.stirlingFirst_self, Nat.stirlingFirst_one_right, Nat.stirlingFirst_succ_self_left, Nat.bell_succ, Nat.bell_succ', Nat.bell_two, Multiset.bell_eq, Nat.uniformBell, Nat.uniformBell_mul_eq, Nat.uniformBell_eq_div, Nat.bell_eq_sum_erase, mem_derangements_iff_fixedPoints_eq_empty, Equiv.derangementsCongr, derangements.derangementsRecursionEquiv, derangements.atMostOneFixedPointEquivSum_derangements, card_derangements_fin_add_two, numDerangements_add_two, numDerangements_succ, Finset.indicator_biUnion_eq_sum_powerset, Finset.bipartiteAbove, Finset.bipartiteBelow, Finset.card_mul_eq_card_mul, Finset.card_mul_le_card_mul]
   E1: auto
 families: []
 requires: [V03.C03, V03.C06, V05.C07, V15.C05]
@@ -218,7 +218,7 @@ The proof is a computation with indicator functions: $1 - \mathbf{1}_{\bigcup A_
 ::: mathlib
 `Finset.inclusion_exclusion_card_biUnion` · `Mathlib.Combinatorics.Enumerative.InclusionExclusion`
 
-`#(s.biUnion S) = ∑ t : s.powerset.filter (·.Nonempty), (-1 : ℤ) ^ (#t.val + 1) * #(t.val.inf' _ S)`. The sets are a family `S : ι → Finset α` indexed by a finset `s`. The sum runs over a subtype, because the intersection `Finset.inf'` needs a proof that `t` is non-empty. The general form is `Finset.inclusion_exclusion_sum_biUnion` for a function `f : α → G` to an additive commutative group, and its proof is `Finset.indicator_biUnion_eq_sum_powerset`, the computation with indicators.
+`#(s.biUnion S) = ∑ t : s.powerset.filter (·.Nonempty), (-1 : ℤ) ^ (#t.val + 1) * #(t.val.inf' _ S)`. The sets are a family `S : ι → Finset α` indexed by a finset `s`. The sum runs over a subtype, because the intersection `Finset.inf'` needs a proof that `t` is non-empty. The general form is `Finset.inclusion_exclusion_sum_biUnion` for a function `f : α → G` to an additive commutative group, and its proof is `Finset.indicator_biUnion_eq_sum_powerset`, the computation with indicators. Section 6 of this chapter proves `Finset.inclusion_exclusion_sum_biUnion` in full.
 
 <?decl Finset.inclusion_exclusion_card_biUnion?>
 :::
@@ -226,7 +226,7 @@ The proof is a computation with indicator functions: $1 - \mathbf{1}_{\bigcup A_
 ::: mathlib
 `Finset.inclusion_exclusion_card_inf_compl` · `Mathlib.Combinatorics.Enumerative.InclusionExclusion`
 
-`#(s.inf fun i ↦ (S i)ᶜ) = ∑ t ∈ s.powerset, (-1 : ℤ) ^ #t * #(t.inf S)` for a `Fintype α`. Here `Finset.inf` over the empty finset is `univ`, so no subtype is necessary. `Finset.inclusion_exclusion_sum_inf_compl` is the form for sums.
+`#(s.inf fun i ↦ (S i)ᶜ) = ∑ t ∈ s.powerset, (-1 : ℤ) ^ #t * #(t.inf S)` for a `Fintype α`. Here `Finset.inf` over the empty finset is `univ`, so no subtype is necessary. `Finset.inclusion_exclusion_sum_inf_compl` is the form for sums, and Section 6 of this chapter proves it in full.
 
 <?decl Finset.inclusion_exclusion_card_inf_compl?>
 :::

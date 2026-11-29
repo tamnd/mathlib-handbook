@@ -13,7 +13,7 @@ modules:
   - Mathlib.Combinatorics.SimpleGraph.UnitDistance.Basic
   - Mathlib.Combinatorics.SimpleGraph.StronglyRegular
 explains:
-  E2: [SimpleGraph.degree_boxProd, SimpleGraph.chromaticNumber_sum, SimpleGraph.card_edgeFinset_replaceVertex_of_not_adj, SimpleGraph.mulCayley_adj, SimpleGraph.hasse_prod, SimpleGraph.IsSRGWith.param_eq]
+  E2: [SimpleGraph.degree_boxProd, SimpleGraph.chromaticNumber_sum, SimpleGraph.card_edgeFinset_replaceVertex_of_not_adj, SimpleGraph.mulCayley_adj, SimpleGraph.hasse_prod]
   E1: auto
 families: []
 requires: [V03.C03, V03.C06, V04.C03, V05]
@@ -127,7 +127,7 @@ The module `Mathlib.Combinatorics.SimpleGraph.StronglyRegular` defines `G.IsSRGW
 
 *Proof.* Fix a vertex $v$. Count the pairs $(w, x)$ with $w \sim v$, $x \sim w$, $x \neq v$ and $x \not\sim v$. Each of the $k$ neighbours $w$ of $v$ has $k$ neighbours: $v$ itself, $\ell$ common neighbours with $v$, and $k - \ell - 1$ others. So the count is $k(k - \ell - 1)$. On the other side, there are $n - k - 1$ vertices $x \neq v$ with $x \not\sim v$, and each has $\mu$ common neighbours with $v$. So the count is $(n - k - 1)\mu$. $\square$
 
-This is `SimpleGraph.IsSRGWith.param_eq`. The complement of a strongly regular graph is strongly regular with the parameters $(n, n - k - 1, n - 2 - 2k + \mu, n - 2k + \ell)$ (`SimpleGraph.IsSRGWith.compl`), stated in `ℕ` as `n - (2 * k - μ) - 2` and `n - (2 * k - ℓ)`. In the language of the adjacency matrix of Section 2, the definition says $A^2 = kI + \ell A + \mu A'$, where $A'$ is the adjacency matrix of the complement (`SimpleGraph.IsSRGWith.matrix_eq`). A strongly regular graph with $\mu \neq 0$ that is not complete has diameter $2$ (`SimpleGraph.IsSRGWith.ediam_eq_two`).
+This is `SimpleGraph.IsSRGWith.param_eq`. Section 4 of this chapter proves it in full, with the theorem on the complement. The complement of a strongly regular graph is strongly regular with the parameters $(n, n - k - 1, n - 2 - 2k + \mu, n - 2k + \ell)$ (`SimpleGraph.IsSRGWith.compl`), stated in `ℕ` as `n - (2 * k - μ) - 2` and `n - (2 * k - ℓ)`. In the language of the adjacency matrix of Section 2, the definition says $A^2 = kI + \ell A + \mu A'$, where $A'$ is the adjacency matrix of the complement (`SimpleGraph.IsSRGWith.matrix_eq`). A strongly regular graph with $\mu \neq 0$ that is not complete has diameter $2$ (`SimpleGraph.IsSRGWith.ediam_eq_two`).
 
 #### Common errors
 
