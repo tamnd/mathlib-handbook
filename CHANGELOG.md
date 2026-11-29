@@ -4,6 +4,10 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+### Fixed
+
+- The build of a tag waits up to 60 minutes for the highlighted Lean of the release commit of mathlib-lean. Before, the build failed when the tarball was not there yet, and the releases v0.8.3, v0.8.1 and v0.8.0 got no books (#107).
+
 ### Changed
 
 - V34 gives an E3 treatment to each of its 2 curated names (spec 04.4). 2 new theory sections treat the tactic finiteness with the arithmetic of the extended nonnegative reals, and the commands theorem and lemma (#106).
