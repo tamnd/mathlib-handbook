@@ -57,7 +57,7 @@ The module `Mathlib.Basic.Opposite` defines the structure `Opposite α`, written
 
 *Proof.* If $\mathrm{op}(x) = \mathrm{op}(y)$, apply $\mathrm{unop}$ to both sides; the rule $\mathrm{unop}(\mathrm{op}(x)) = x$ gives $x = y$. The converse is congruence. $\square$
 
-This is `Opposite.op_inj_iff`, with the twin `Opposite.unop_inj_iff`. The cancellation rules are `Opposite.unop_op` and `Opposite.op_unop`, and the rewriting rules `Opposite.op_eq_iff_eq_unop` and `Opposite.unop_eq_iff_eq_op` move an `op` to the other side of an equation. The equivalence `Opposite.equivToOpposite : α ≃ αᵒᵖ` bundles the two maps. Three other wrappers follow the same pattern for other purposes: `MulOpposite` reverses a multiplication, `AddOpposite` reverses an addition, and `OrderDual` reverses an order. The module `Mathlib.Data.Opposite` has no live declarations; it only imports `Mathlib.Basic.Opposite`.
+This is `Opposite.op_inj_iff`, with the twin `Opposite.unop_inj_iff`. The cancellation rules are `Opposite.unop_op` and `Opposite.op_unop`, and the rewriting rules `Opposite.op_eq_iff_eq_unop` and `Opposite.unop_eq_iff_eq_op` move an `op` to the other side of an equation. The equivalence `Opposite.equivToOpposite : α ≃ αᵒᵖ` bundles the two maps. Three other wrappers follow the same pattern for other purposes: `MulOpposite` reverses a multiplication, `AddOpposite` reverses an addition, and `OrderDual` reverses an order. The module `Mathlib.Data.Opposite` has no live declarations; it only imports `Mathlib.Basic.Opposite`. Section 5 of this chapter treats the opposite type in full.
 
 #### Small types
 

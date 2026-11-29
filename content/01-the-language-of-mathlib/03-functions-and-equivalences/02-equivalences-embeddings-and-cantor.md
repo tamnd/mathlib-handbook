@@ -4,9 +4,10 @@ kind: theory
 modules:
   - Mathlib.Logic.Equiv.Defs
   - Mathlib.Logic.Embedding.Basic
+  - Mathlib.Logic.Function.Basic
 explains:
-  E3: [Equiv, Function.Embedding]
-  E2: [Equiv.bijective, Equiv.symm_apply_apply, Equiv.apply_symm_apply, Equiv.symm, Equiv.trans, Equiv.refl, Equiv.ofBijective, Equiv.Perm, Equiv.ext, Equiv.symm_symm, Function.Embedding.injective, Equiv.toEmbedding, Function.Embedding.trans, Function.cantor_injective]
+  E3: [Equiv, Function.Embedding, Equiv.Perm, Function.cantor_surjective]
+  E2: [Equiv.bijective, Equiv.symm_apply_apply, Equiv.apply_symm_apply, Equiv.symm, Equiv.trans, Equiv.refl, Equiv.ofBijective, Equiv.ext, Equiv.symm_symm, Function.Embedding.injective, Equiv.toEmbedding, Function.Embedding.trans, Function.cantor_injective]
   E1: auto
 families: []
 requires: [V01.C02]
@@ -57,6 +58,16 @@ The structure `Equiv α β` has the fields `toFun`, `invFun`, `left_inv` and `ri
 The order in `e.trans e'` is the order of application: first $e$, then $e'$. This is the reverse of the order in $e' \circ e$.
 
 **Definition (Permutation).** A *permutation* of $\alpha$ is an equivalence $\alpha \simeq \alpha$. The type of permutations is `Equiv.Perm α`.
+
+A permutation rearranges the elements of $\alpha$ and loses none of them. The symmetries of a finite set, the shuffles of a deck of cards and the translations $x \mapsto x + c$ of $\mathbb{Z}$ are permutations. The first properties come from the operations above: the identity is a permutation, the inverse of a permutation is a permutation, and the composite of two permutations is a permutation. The groupoid laws below make the permutations of $\alpha$ a group, the *symmetric group* of $\alpha$.
+
+::: mathlib
+`Equiv.Perm` · `Mathlib.Logic.Equiv.Defs`
+
+`Equiv.Perm α` is an abbreviation of `α ≃ α`, so every lemma on equivalences applies to it. The group instance `Equiv.Perm.permGroup` has `1 = Equiv.refl α` (`Equiv.Perm.one_def`) and `σ * τ = τ.trans σ` (`Equiv.Perm.mul_def`). So `σ * τ` applies $\tau$ first, as in $\sigma \circ \tau$, and `Equiv.Perm.mul_apply` states `(σ * τ) x = σ (τ x)`.
+
+<?decl Equiv.Perm?>
+:::
 
 **Definition (Embedding).** An *embedding* of $\alpha$ into $\beta$ is a structure with a function $\mathrm{toFun} : \alpha \to \beta$ and a proof that it is injective. The type of embeddings is written $\alpha \hookrightarrow \beta$.
 
@@ -119,6 +130,14 @@ Assume that $f$ is surjective. Then there is $a$ with $f(a) = D$. By the definit
 
 The proof does not use the excluded middle: the last step is a constructive argument about $p \leftrightarrow \lnot p$.
 
+::: mathlib
+`Function.cantor_surjective` · `Mathlib.Logic.Function.Basic`
+
+The statement is `¬Function.Surjective f` for `f : α → Set α` with `α : Type u`. The Mathlib proof is the proof above: it applies the surjectivity to the set `{a | a ∉ f a}`. The theorem says nothing about equivalences; the consequence for `α ≃ Set α` follows from `Equiv.surjective`.
+
+<?decl Function.cantor_surjective?>
+:::
+
 **Theorem (Cantor, injective form).** For every type $\alpha$, there is no injective function $g : \texttt{Set}\ \alpha \to \alpha$.
 
 *Proof.* Let $g$ be injective. Define $f : \alpha \to \texttt{Set}\ \alpha$ by $f(x) = \{y \mid \exists s,\ g(s) = x \land y \in s\}$, the union of all sets that $g$ sends to $x$. For every set $s$, injectivity of $g$ gives $f(g(s)) = s$: if $g(s') = g(s)$, then $s' = s$, so the only set in the union is $s$. So $f$ has the right inverse $g$, and $f$ is surjective. This contradicts the previous theorem. $\square$
@@ -165,7 +184,13 @@ The statement is `Injective f → Injective g → ∃ h, Bijective h` for `f : �
 
 **Example (Cantor's diagonal for $\mathbb{N}$).** Let $f : \mathbb{N} \to \texttt{Set}\ \mathbb{N}$ be $f(n) = \{k \mid n \mid k\}$, the multiples of $n$. The diagonal set is $D = \{n \mid n \notin f(n)\} = \{n \mid \lnot(n \mid n)\}$. Every $n$ divides itself, so $D = \emptyset$. The proof says that $D$ is not of the form $f(a)$. Indeed, $f(a)$ always contains $0$, and $D$ does not.
 
+**Example (Cantor's diagonal for a finite type).** Let $\alpha = \mathrm{Bool}$, and let $f(\mathrm{true}) = \{\mathrm{true}\}$ and $f(\mathrm{false}) = \{\mathrm{true}, \mathrm{false}\}$. Then $\mathrm{true} \in f(\mathrm{true})$ and $\mathrm{false} \in f(\mathrm{false})$, so the diagonal set is $D = \emptyset$. The range of $f$ has the two sets above, and neither is empty. So $D$ is not in the range, as the proof predicts. The set $\texttt{Set}\ \mathrm{Bool}$ has $4$ elements, and no map from the $2$ elements of $\mathrm{Bool}$ reaches all of them.
+
 **Example (Schröder-Bernstein on intervals).** Let $\alpha = [0, 1]$ and $\beta = [0, 1)$ in $\mathbb{R}$. The map $f(x) = x/2$ from $\alpha$ to $\beta$ and the inclusion $g$ from $\beta$ to $\alpha$ are injective. The construction of the proof gives $C_0 = \alpha \setminus g(\beta) = \{1\}$, then $C_1 = g(f(C_0)) = \{1/2\}$, and in general $C_n = \{1/2^n\}$. So $C = \{1, 1/2, 1/4, \ldots\}$. The bijection $h$ sends $1/2^n$ to $f(1/2^n) = 1/2^{n + 1}$, and it sends every other $x$ to $g^{-1}(x) = x$. So $h(1) = 1/2$, $h(1/2) = 1/4$, and so on, and $h$ fixes all other points.
+
+**Example (Permutations of three points do not commute).** Let $\alpha$ have the three elements $0, 1, 2$. Let $\sigma$ exchange $0$ and $1$, and let $\tau$ exchange $1$ and $2$; in Mathlib these are `Equiv.swap 0 1` and `Equiv.swap 1 2`. Then $(\sigma \tau)(0) = \sigma(\tau(0)) = \sigma(0) = 1$, and $(\tau \sigma)(0) = \tau(\sigma(0)) = \tau(1) = 2$. So $\sigma \tau \neq \tau \sigma$, and the symmetric group of a set with three elements is not commutative. It has $3! = 6$ elements, by `Fintype.card_perm`.
+
+**Example (A translation of the integers).** Let $\sigma : \mathbb{Z} \to \mathbb{Z}$ be $\sigma(x) = x + 1$, with the inverse $x \mapsto x - 1$. The two inverse laws are $(x + 1) - 1 = x$ and $(x - 1) + 1 = x$, so $\sigma$ is a permutation of $\mathbb{Z}$. In Mathlib it is `Equiv.addRight 1`. By induction on $n$, the power $\sigma^n$ sends $0$ to $n$. So $\sigma^n \neq 1$ for $n \geq 1$, and $\sigma$ has infinite order in the group of permutations of $\mathbb{Z}$.
 
 **Counterexample (Bijective is not an equivalence).** A proof `hf : Function.Bijective f` and an equivalence `e : α ≃ β` with `⇑e = f` hold the same mathematical content, but they are different terms. From `hf`, the inverse function is `Function.surjInv hf.2`, and Lean cannot evaluate it. From an explicit `e`, the inverse `e.symm` has the formula that the definition gave. For example, the inverse of `Equiv.prodComm` is again a swap, and `(Equiv.prodComm ℕ ℤ).symm (-1, 1) = (1, -1)` holds by `rfl`. The same equation for `Equiv.ofBijective` does not hold by `rfl`.
 
@@ -205,6 +230,8 @@ The module `Mathlib.Logic.Embedding.Basic` defines `Function.Embedding`. The mod
 6. (C) Use Schröder-Bernstein to prove that $\mathbb{N} \times \mathbb{N}$ and $\mathbb{N}$ are equivalent. Find injections in both directions.
 7. (C) Use Schröder-Bernstein to prove that $\mathbb{R}$ and $\texttt{Set}\ \mathbb{N}$ are equivalent. Hint: binary and ternary expansions.
 8. (L) Prove that an equivalence undoes its inverse, $e(e^{-1}(y)) = y$. The solution is `apply_symm_apply_example` in `Solutions.lean`.
+9. (A) Let $\sigma$ be the permutation of $\{0, 1, 2\}$ with $\sigma(0) = 1$, $\sigma(1) = 2$ and $\sigma(2) = 0$. Compute $\sigma^2$, $\sigma^3$ and $\sigma^{-1}$.
+10. (B) Let $f : \mathbb{N} \to \texttt{Set}\ \mathbb{N}$ be $f(n) = \{k \mid k < n\}$. Compute the diagonal set $D$ of the proof of Cantor's theorem, and check directly that $D \neq f(a)$ for every $a$.
 
 ### Notes and history
 

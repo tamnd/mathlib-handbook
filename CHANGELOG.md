@@ -6,6 +6,7 @@ Each release has a section. The newest release is first.
 
 ### Changed
 
+- V01 gives an E3 treatment to each of its 4 curated names (spec 04.4). A new theory section treats the opposite of a type. Existing sections get full treatments of the class Fact, the group of permutations and the theorem of Cantor (#95).
 - V06 gives an E3 treatment to each of its 11 curated names (spec 04.4). 5 new theory sections treat commutative semirings and rings of functions, subfields and the rationals, even and odd elements, regular continued fractions and the unitary group. Existing sections get full proofs for the algebra of endomorphisms and normal elements (#94).
 - V04 gives an E3 treatment to each of its 9 curated names (spec 04.4). 5 new theory sections treat maximal elements and the theorem of Bourbaki and Witt, the theorem of Jordan and Hölder, countable dense linear orders, the representation of distributive lattices and partitions in a complete lattice (#93).
 - V02 gives an E3 treatment to each of its 12 curated names (spec 04.4). 2 new theory sections treat the theorem of Lucas, digit tests and the representation of Zeckendorf, and the field of complex numbers. Existing sections get full proofs, examples and exercises for the multinomial theorem, the extended Euclidean algorithm, unique factorization, the enumeration of the rationals, the Chinese remainder isomorphism and the field and order of the reals (#92).
