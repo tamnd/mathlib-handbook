@@ -10,8 +10,12 @@ modules:
   - Mathlib.Geometry.Euclidean.Sphere.PolePolar
 explains:
   E3: [EuclideanGeometry.Sphere, EuclideanGeometry.Cospherical, EuclideanGeometry.Sphere.secondInter, EuclideanGeometry.Sphere.orthRadius, EuclideanGeometry.Sphere.IsTangentAt, EuclideanGeometry.Sphere.power, EuclideanGeometry.Sphere.mul_dist_eq_abs_power, EuclideanGeometry.Sphere.dist_sq_eq_mul_dist_of_tangent_and_secant, EuclideanGeometry.mul_dist_eq_mul_dist_of_cospherical_of_angle_eq_pi, EuclideanGeometry.mul_dist_eq_mul_dist_of_cospherical_of_angle_eq_zero]
-  E2: [EuclideanGeometry.mem_sphere, EuclideanGeometry.Sphere.inner_vsub_center_midpoint_vsub, EuclideanGeometry.Cospherical.affineIndependent_of_ne, EuclideanGeometry.Sphere.secondInter_dist, EuclideanGeometry.Sphere.secondInter_mem, EuclideanGeometry.Sphere.secondInter_eq_self_iff, EuclideanGeometry.Sphere.mem_orthRadius_iff_inner_left, EuclideanGeometry.Sphere.inter_orthRadius_eq_singleton_of_dist_eq_radius, EuclideanGeometry.Sphere.IsTangentAt.dist_sq_eq_of_mem, EuclideanGeometry.Sphere.IsTangent, EuclideanGeometry.Sphere.tangentsFrom, EuclideanGeometry.Sphere.ncard_tangentsFrom_eq_two_of_radius_lt_dist, EuclideanGeometry.Sphere.tangentsFrom_eq_empty_of_dist_lt_radius, EuclideanGeometry.Sphere.isExtTangent_iff_dist_center, EuclideanGeometry.Sphere.isIntTangent_iff_dist_center, EuclideanGeometry.Sphere.power_eq_zero_iff_mem_sphere, EuclideanGeometry.Sphere.power_pos_iff_radius_lt_dist_center, EuclideanGeometry.Sphere.polar, EuclideanGeometry.Sphere.pole, EuclideanGeometry.Sphere.mem_polar_iff_inner]
+  E2: [EuclideanGeometry.mem_sphere, EuclideanGeometry.Sphere.inner_vsub_center_midpoint_vsub, EuclideanGeometry.Cospherical.affineIndependent_of_ne, EuclideanGeometry.Sphere.secondInter_dist, EuclideanGeometry.Sphere.secondInter_mem, EuclideanGeometry.Sphere.secondInter_eq_self_iff, EuclideanGeometry.Sphere.mem_orthRadius_iff_inner_left, EuclideanGeometry.Sphere.inter_orthRadius_eq_singleton_of_dist_eq_radius, EuclideanGeometry.Sphere.IsTangentAt.dist_sq_eq_of_mem, EuclideanGeometry.Sphere.IsTangent, EuclideanGeometry.Sphere.ncard_tangentsFrom_eq_two_of_radius_lt_dist, EuclideanGeometry.Sphere.tangentsFrom_eq_empty_of_dist_lt_radius, EuclideanGeometry.Sphere.isExtTangent_iff_dist_center, EuclideanGeometry.Sphere.isIntTangent_iff_dist_center, EuclideanGeometry.Sphere.power_eq_zero_iff_mem_sphere, EuclideanGeometry.Sphere.power_pos_iff_radius_lt_dist_center, EuclideanGeometry.Sphere.mem_polar_iff_inner, EuclideanGeometry.Sphere.center, EuclideanGeometry.Sphere.radius]
   E1: auto
+lower:
+  EuclideanGeometry.Sphere.center: "a field of the structure EuclideanGeometry.Sphere, which has the full treatment"
+  EuclideanGeometry.Sphere.radius: "a field of the structure EuclideanGeometry.Sphere, which has the full treatment"
+  EuclideanGeometry.Sphere.IsTangent: "the existential form of EuclideanGeometry.Sphere.IsTangentAt, which has the full treatment"
 families: []
 requires: [V07, V13, V16.C06, V16.C07, V22.C01, V22.C02, V22.C03]
 reads_with: ["MIL"]
@@ -43,6 +47,8 @@ A sphere with $r < 0$ is empty, and a sphere with $r = 0$ is the single point $c
 
 <?decl EuclideanGeometry.Sphere?>
 :::
+
+- `EuclideanGeometry.Sphere.center` and `EuclideanGeometry.Sphere.radius`: the two fields, the centre $c$ and the radius $r$ of $S(c, r)$.
 
 **Definition (Orthogonal hyperplane at a point).** Let $s = S(c, r)$ and $p \in P$. The *hyperplane orthogonal to the radius at* $p$ is the affine subspace $T_p = \{x \in P : \langle x - p, p - c\rangle = 0\}$, the affine subspace through $p$ with direction $(\mathbb{R}(p - c))^\perp$. An affine subspace $A$ is *tangent to $s$ at $p$* if $p \in s$, $p \in A$ and $A \subseteq T_p$. It is *tangent to* $s$ if it is tangent at some point.
 
@@ -178,7 +184,7 @@ In the files of `Mathlib.Geometry.Euclidean.Sphere` a lemma `*_map` says that an
 
 Two spheres can touch. The lemma `isExtTangent_iff_dist_center` says that they touch from outside if and only if the distance of the centres is the sum of the radii, both radii nonnegative, and `isIntTangent_iff_dist_center` gives the difference of the radii for the inner case. The file `PolePolar` adds `s.pole as`, the inverse of the foot of the perpendicular from the centre to `as`, and `pole_polar` says that the pole of the polar of `p` is `p`.
 
-In the plane, `ncard_tangentsFrom_eq_two_of_radius_lt_dist` says that exactly two tangent lines pass through a point outside a circle of positive radius, and `tangentsFrom_eq_empty_of_dist_lt_radius` says that none passes through a point inside. The points of contact lie on the *polar* `s.polar p`, which is `s.orthRadius (inversion s.center s.radius p)`, and `mem_polar_iff_inner` gives its equation $\langle q - c, p - c\rangle = r^2$. The radius can be negative or zero, and a lemma that ends in `_of_mem` usually gets `0 ≤ s.radius` from `radius_nonneg_of_mem`.
+In the plane, `ncard_tangentsFrom_eq_two_of_radius_lt_dist` says that exactly two tangent lines pass through a point outside a circle of positive radius, and `tangentsFrom_eq_empty_of_dist_lt_radius` says that none passes through a point inside. The points of contact lie on the *polar* `s.polar p`, which is `s.orthRadius (inversion s.center s.radius p)`, and `mem_polar_iff_inner` gives its equation $\langle q - c, p - c\rangle = r^2$. Section 5 of this chapter treats the tangents from a point, the pole and the polar. The radius can be negative or zero, and a lemma that ends in `_of_mem` usually gets `0 ≤ s.radius` from `radius_nonneg_of_mem`.
 
 ### Exercises
 

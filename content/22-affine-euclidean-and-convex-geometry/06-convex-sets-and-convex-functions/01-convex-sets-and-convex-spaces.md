@@ -14,8 +14,17 @@ modules:
   - Mathlib.Analysis.Convex.Visible
 explains:
   E3: [Convexity.ConvexSpace, Convexity.StdSimplex, Convexity.IsConvexSet, Convexity.IsConvexSet.of_convexCombPair_mem, Convexity.IsStarConvexSet, Convexity.IsAffineMap, IsVisible, IsClosed.exists_wbtw_isVisible]
-  E2: [Convexity.convexCombPair, Convexity.ConvexSpace.assoc, Convexity.ConvexSpace.sConvexComb_single, Convexity.StdSimplex.single, Convexity.IsConvexSet.sInter, Convexity.IsConvexSet.sUnion, Convexity.IsConvexSet.preimage, Convexity.IsConvexSet.image, Convexity.IsStarConvexSet.union, Convexity.ConvexSpace.ofModule, Convexity.ConvexSpace.ofAddTorsor, AffineMap.isAffineMap]
+  E2: [Convexity.convexCombPair, Convexity.ConvexSpace.assoc, Convexity.ConvexSpace.sConvexComb_single, Convexity.StdSimplex.single, Convexity.IsConvexSet.sInter, Convexity.IsConvexSet.sUnion, Convexity.IsConvexSet.preimage, Convexity.IsConvexSet.image, Convexity.IsStarConvexSet.union, Convexity.ConvexSpace.ofModule, Convexity.ConvexSpace.ofAddTorsor, AffineMap.isAffineMap, AddTorsor.convexCombPair_eq_lineMap, AddTorsor.sConvexComb_eq_affineCombination, Convexity.StdSimplex.map, Convexity.iConvexComb, Convexity.IsModuleConvexSpace, Convexity.convexSpaceSelf]
   E1: auto
+lower:
+  Convexity.convexCombPair: "a notation for Convexity.ConvexSpace: the combination of two points, a special case of the map sConvexComb"
+  Convexity.iConvexComb: "a notation for Convexity.ConvexSpace: sConvexComb applied to the push-forward of the weights along a family"
+  Convexity.StdSimplex.map: "the functor map of the monad Convexity.StdSimplex, the push-forward of weights used in the axiom of Convexity.ConvexSpace"
+  Convexity.ConvexSpace.ofModule: "the basic example of Convexity.ConvexSpace: a module with weighted sums, not an instance"
+  Convexity.IsModuleConvexSpace: "a compatibility class that says a structure of Convexity.ConvexSpace on a module is Convexity.ConvexSpace.ofModule"
+  Convexity.convexSpaceSelf: "the special case of Convexity.ConvexSpace.ofModule for the ring of scalars itself"
+  AddTorsor.sConvexComb_eq_affineCombination: "the defining equation of the structure Convexity.ConvexSpace.ofAddTorsor, restated for the class Convexity.IsAffineConvexSpace"
+  AddTorsor.convexCombPair_eq_lineMap: "the binary case of AddTorsor.sConvexComb_eq_affineCombination, in terms of AffineMap.lineMap"
 families: []
 requires: [V07, V13, V16.C05, V22.C01, V22.C02]
 reads_with: ["MIL"]
@@ -43,7 +52,15 @@ Fix an ordered semiring $R$, for example $\mathbb{R}$ or $\mathbb{Q}$.
 1. $c(\delta_x) = x$ for each $x \in X$, and
 2. $c(c_* F) = c(\mu(F))$ for each $F \in \Delta_R(\Delta_R(X))$.
 
-So a convex space is an algebra for the monad $\Delta_R$. For $s, t \ge 0$ with $s + t = 1$ write $s x + t y$ for $c(s\delta_x + t\delta_y)$, even when $X$ has no addition.
+So a convex space is an algebra for the monad $\Delta_R$.
+
+**Definition (Binary and indexed combinations).** Let $X$ be a convex space. For $x, y \in X$ and $s, t \ge 0$ with $s + t = 1$, the *binary combination* is $s x + t y = c(s\delta_x + t\delta_y)$. For a family $p : I \to X$ and $w \in \Delta_R(I)$, the *indexed combination* is $\sum_i w_i p_i = c(p_* w)$.
+
+The notation is used even when $X$ has no addition. The indexed form permits repeated points: if $p_i = p_j$ for $i \ne j$, the push-forward $p_* w$ adds the two weights. The theorem on binary combinations below uses the first form.
+
+**Definition (Modules and affine spaces as convex spaces).** Let $M$ be a module over $R$. The *weighted sum* $c(w) = \sum_m w(m)\, m$ makes $M$ a convex space. In particular $R$ is a convex space over itself. A convex space structure on $M$ is *compatible with the module* if it is the weighted sum. For an affine space $P$ over a module $V$ over a ring $R$, the affine combination $c(w) = \sum_p w(p)\, p$ of Chapter 2 makes $P$ a convex space.
+
+These structures make the vector spaces of Volume 16 and the affine spaces of Chapter 1 into examples of the theory. A product of modules also has a structure from its coordinates, so the library keeps the weighted sum as a property of a structure and not as the structure itself.
 
 **Definition (convex set, segment, star-convex set).** A subset $S$ of a convex space $X$ is *convex* if $c(w) \in S$ for each $w$ whose support lies in $S$. The *segment* $[x, y]$ is the set of the points $s x + t y$. A set $S$ is *star-convex at* $x$ if $[x, y] \subseteq S$ for each $y \in S$.
 
@@ -60,6 +77,14 @@ So a convex space is an algebra for the monad $\Delta_R$. For $s, t \ge 0$ with 
 **Theorem (binary combinations suffice).** Over an ordered field, $S \subseteq X$ is convex if and only if $s x + t y \in S$ for all $x, y \in S$ and all $s, t \ge 0$ with $s + t = 1$.
 
 *Proof.* One direction is the definition applied to $s\delta_x + t\delta_y$. Conversely, induct on the number $n$ of points in the support of $w$. If $n = 1$, then $w = \delta_x$ and $c(w) = x \in S$. If $n \ge 2$, pick $x_0$ in the support, so $a = w(x_0) < 1$. The support of $w'$ has $n - 1$ points of $S$, so $c(w') \in S$, and the lemma writes $c(w)$ as a binary combination of $x_0$ and $c(w')$. $\square$
+
+**Proposition.** The weighted sum on a module $M$ satisfies the two axioms of a convex space.
+
+*Proof.* Axiom 1 is $c(\delta_x) = 1 \cdot x = x$. For axiom 2 let $F \in \Delta_R(\Delta_R(M))$. The push-forward $c_* F$ puts the weight $F(v)$ on the point $c(v)$, so $c(c_* F) = \sum_v F(v) \sum_m v(m)\, m$. Exchange the two finite sums: this is $\sum_m \big(\sum_v F(v)\, v(m)\big) m = c(\mu(F))$. $\square$
+
+**Proposition.** Let $P$ be an affine space with the convex space structure of affine combinations. Then $s x + t y = s(x -_v y) +_v y$ for $x, y \in P$, so the binary combination is the point $\mathrm{lineMap}(y, x)(s)$ of Chapter 1.
+
+*Proof.* If $x = y$, the distribution is $\delta_x$ and both sides are $x$. Otherwise expand the affine combination of $s\delta_x + t\delta_y$ at the base point $y$, as in Chapter 2: it is $s(x -_v y) + t(y -_v y) +_v y = s(x -_v y) +_v y$. $\square$
 
 **Theorem (stability of convexity).** Let $f : X \to Y$ be affine.
 
@@ -98,10 +123,18 @@ The predicate `Convex` of Volume 16 lives in a module. The theory in `Mathlib.Ge
 ::: mathlib
 `Convexity.ConvexSpace` · `Mathlib.Geometry.Convex.ConvexSpace.Defs`
 
-The class holds `sConvexComb : StdSimplex R X → X` and the axioms `ConvexSpace.sConvexComb_single` and `ConvexSpace.assoc`. `convexCombPair` is the binary combination. A module is not an instance: `Convexity.ConvexSpace.ofModule` and `Convexity.ConvexSpace.ofAddTorsor` build the structures.
+The class holds `sConvexComb : StdSimplex R X → X` and the axioms `ConvexSpace.sConvexComb_single` and `ConvexSpace.assoc`. `convexCombPair` is the binary combination. A module is not an instance: `Convexity.ConvexSpace.ofModule` and `Convexity.ConvexSpace.ofAddTorsor` build the structures. The class `Convexity.IsModuleConvexSpace R M` says that a given structure on a module is the weighted sum.
 
 <?decl Convexity.ConvexSpace?>
 :::
+
+- `Convexity.convexCombPair`: the binary combination $s x + t y$, with the proofs of $s, t \ge 0$ and $s + t = 1$ as arguments.
+- `Convexity.iConvexComb`: the indexed combination $c(p_* w)$ of a family $p$.
+- `Convexity.StdSimplex.map`: the push-forward $g_* w$ of a distribution along a map $g$.
+- `Convexity.convexSpaceSelf`: the instance that makes $R$ a convex space over itself by the weighted sum.
+- `Convexity.IsModuleConvexSpace`: the class of the convex space structures on a module that are the weighted sum.
+- `AddTorsor.sConvexComb_eq_affineCombination`: in an affine space whose structure is in the class `Convexity.IsAffineConvexSpace`, the combination $c(w)$ is the affine combination of Chapter 2.
+- `AddTorsor.convexCombPair_eq_lineMap`: the second proposition above, $s x + t y = \mathrm{lineMap}(y, x)(s)$.
 
 ::: mathlib
 `Convexity.IsConvexSet` · `Mathlib.Geometry.Convex.Set`

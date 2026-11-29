@@ -10,6 +10,9 @@ explains:
   E3: [Geometry.SimplicialComplex, Geometry.SimplicialComplex.space, Geometry.SimplicialComplex.disjoint_or_exists_inter_eq_convexHull, Geometry.SimplicialComplex.face_subset_face_iff, Geometry.SimplicialComplex.ofAffineIndependent, Polygon, Polygon.HasNondegenerateVertices, Convexity.ConvexSpace.toSSet, Convexity.ConvexSpace.toSSet.extraDegeneracy]
   E2: [Geometry.SimplicialComplex.vertices, Geometry.SimplicialComplex.facets, Geometry.SimplicialComplex.vertex_mem_convexHull_iff, Geometry.SimplicialComplex.convexHull_inter_convexHull, Geometry.SimplicialComplex.ofSimpleGraph, Polygon.boundary, Polygon.edgeSet, Polygon.HasNondegenerateVertices.hasNondegenerateEdges, Polygon.HasNondegenerateVertices.three_le, Convexity.ConvexSpace.toSSet_obj, Convexity.ConvexSpace.toSSet.cone, Convexity.ConvexSpace.toSSet.δ_zero, Convexity.ConvexSpace.toSSet.d_comp_cone_eq_sub]
   E1: auto
+lower:
+  Geometry.SimplicialComplex.vertices: "the API of the structure Geometry.SimplicialComplex: the zero-dimensional faces, used by vertex_mem_convexHull_iff"
+  Geometry.SimplicialComplex.facets: "the API of the structure Geometry.SimplicialComplex: the maximal faces, with only the basic lemmas mem_facets and not_facet_iff_subface"
 families: []
 requires: [V07, V13, V16.C05, V22.C02, V22.C06, V22.C07]
 reads_with: ["MIL"]
@@ -36,7 +39,11 @@ Let $E$ be a vector space over an ordered field $K$.
 2. each face is affinely independent;
 3. for faces $s, t$, $\mathrm{conv}(s) \cap \mathrm{conv}(t) \subseteq \mathrm{conv}(s \cap t)$.
 
-The *vertices* are the points $x$ with $\{x\} \in \mathcal{K}$. The *facets* are the maximal faces. The *space* $|\mathcal{K}|$ is the union of the hulls $\mathrm{conv}(s)$ over all faces.
+The *space* $|\mathcal{K}|$ is the union of the hulls $\mathrm{conv}(s)$ over all faces.
+
+**Definition (Vertices and facets).** The *vertices* of $\mathcal{K}$ are the points $x$ with $\{x\} \in \mathcal{K}$. The *facets* of $\mathcal{K}$ are the maximal faces: the faces $s$ such that each face $t \supseteq s$ is equal to $s$.
+
+By property 1 each point of a face is a vertex, so the vertices are the union of the faces. A complex with finitely many faces is the set of the nonempty subsets of its facets, so the facets fix the complex. Exercise 1 lists them for a square.
 
 **Definition (abstract simplicial complex).** An *abstract simplicial complex* on a set $I$ is a set of nonempty finite subsets of $I$ that is closed under nonempty subsets.
 

@@ -7,8 +7,11 @@ modules:
   - Mathlib.LinearAlgebra.AffineSpace.Ceva
 explains:
   E3: [Finset.weightedVSubOfPoint, Finset.weightedVSub, Finset.affineCombination, Finset.affineCombination_eq_weightedVSubOfPoint_vadd_of_sum_eq_one, Finset.map_affineCombination, mem_affineSpan_iff_eq_affineCombination, Finset.centroid, Affine.Triangle.prod_eq_prod_one_sub_of_mem_line_point_lineMap]
-  E2: [Finset.weightedVSubOfPoint_apply, Finset.weightedVSub_eq_weightedVSubOfPoint_of_sum_eq_zero, Finset.affineCombination_eq_linear_combination, Finset.affineCombination_vsub, mem_vectorSpan_iff_eq_weightedVSub, Finset.centroidWeights, Finset.centroid_pair, centroid_mem_affineSpan_of_card_ne_zero, AffineIndependent.exists_affineCombination_eq_smul_eq_of_fintype, Affine.Triangle.prod_div_one_sub_eq_one_of_mem_line_point_lineMap]
+  E2: [Finset.weightedVSubOfPoint_apply, Finset.weightedVSub_eq_weightedVSubOfPoint_of_sum_eq_zero, Finset.affineCombination_eq_linear_combination, Finset.affineCombination_vsub, mem_vectorSpan_iff_eq_weightedVSub, Finset.centroidWeights, Finset.centroid_pair, centroid_mem_affineSpan_of_card_ne_zero, AffineIndependent.exists_affineCombination_eq_smul_eq_of_fintype, Affine.Triangle.prod_div_one_sub_eq_one_of_mem_line_point_lineMap, AffineMap.weightedVSubOfPoint]
   E1: auto
+lower:
+  Finset.centroidWeights: "the weight function in the definition of Finset.centroid, a constant"
+  AffineMap.weightedVSubOfPoint: "the form of Finset.weightedVSubOfPoint as a function of the points and the base point"
 families: []
 requires: [V07, V22.C01]
 reads_with: ["MIL"]
@@ -67,6 +70,12 @@ By the next lemma neither depends on $b$. The affine combination is written $\su
 
 The difference of two affine combinations is the weighted difference with weights $w - w'$, by `Finset.affineCombination_vsub`.
 
+**Proposition (the weighted sum in the points).** Let $k$ be commutative and fix weights $w$. Then the map $(p, b) \mapsto W_b(w) = \sum_{i \in s} w_i (p_i -_v b)$ is an affine map from the affine space $P^\iota \times P$ to $V$. Its linear part is $(u, v) \mapsto \sum_{i \in s} w_i (u_i - v)$.
+
+*Proof.* The space $P^\iota \times P$ is an affine space over $V^\iota \times V$, with the action in each coordinate. By rule (4) of Chapter 1 and Chasles, $(u_i +_v p_i) -_v (v +_v b) = (u_i - v) + (p_i -_v b)$. Multiply by $w_i$ and sum. The result is $\sum_i w_i (u_i - v) + W_b(w)$, and the first term is linear in $(u, v)$. $\square$
+
+The lemma on the base point looks at $W_b(w)$ as a function of the weights. The proposition looks at it as a function of the points, and so affine maps of the points move it in a controlled way.
+
 **Theorem (affine maps preserve affine combinations).** Let $f : P \to Q$ be affine with linear part $L$ and $\sum_{i \in s} w_i = 1$. Then $f(\sum_i w_i p_i) = \sum_i w_i f(p_i)$.
 
 *Proof.* Fix $b$. Then $f(W_b(w) +_v b) = L(W_b(w)) +_v f(b) = \sum_i w_i L(p_i -_v b) +_v f(b) = \sum_i w_i (f(p_i) -_v f(b)) +_v f(b)$, which is the affine combination of the $f(p_i)$ with base point $f(b)$. $\square$
@@ -122,6 +131,9 @@ If all $r_i \neq 0$, then no $r_i$ is $1$, so $\prod r_i / (1 - r_i) = 1$, with 
 ### The library around it
 
 The file `Mathlib.LinearAlgebra.AffineSpace.Combination` also treats line maps and homotheties of affine combinations. `Finset.centroid` is defined for all `s`, so results about it need `#s ≠ 0` in `k`, often with `CharZero k`. Section 3 defines affine independence, under which the weights of an affine combination are unique.
+
+- `Finset.centroidWeights`: the constant weight function with value `(#s : k)⁻¹`, by `Finset.centroidWeights_apply`. By `Finset.sum_centroidWeights_eq_one_of_cast_card_ne_zero`, its sum over `s` is `1` when `#s ≠ 0` in `k`.
+- `AffineMap.weightedVSubOfPoint`: for fixed weights `w`, the map `(p, b) ↦ s.weightedVSubOfPoint p b w` as an affine map `(ι → P) × P →ᵃ[k] V`, over a commutative ring.
 
 ### Exercises
 

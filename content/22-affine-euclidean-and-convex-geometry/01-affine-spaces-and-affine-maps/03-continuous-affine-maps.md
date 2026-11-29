@@ -9,8 +9,12 @@ modules:
   - Mathlib.Topology.Algebra.AffineSubspace
 explains:
   E3: [AffineMap.continuous_linear_iff, AffineMap.homothety_isOpenMap, ContinuousAffineMap, ContinuousAffineMap.contLinear, ContinuousAffineEquiv, ContinuousAffineMap.decompHomeomorph, AffineSubspace.isClosed_direction_iff]
-  E2: [AffineMap.isOpenMap_linear_iff, AffineMap.lineMap_continuous, eventually_homothety_mem_of_mem_interior, ContinuousAffineMap.decomp, ContinuousAffineMap.comp, ContinuousAffineEquiv.toHomeomorph, ContinuousAffineMap.continuous_rng_iff, AffineSubspace.subtypeA]
+  E2: [AffineMap.isOpenMap_linear_iff, AffineMap.lineMap_continuous, eventually_homothety_mem_of_mem_interior, ContinuousAffineMap.decomp, ContinuousAffineMap.comp, ContinuousAffineEquiv.toHomeomorph, ContinuousAffineMap.continuous_rng_iff, AffineSubspace.subtypeA, ContinuousAffineEquiv.constVAdd, ContinuousLinearEquiv.toContinuousAffineEquiv]
   E1: auto
+lower:
+  AffineSubspace.subtypeA: "the form of the inclusion AffineSubspace.subtype as a continuous affine map, a basic example of ContinuousAffineMap"
+  ContinuousAffineEquiv.constVAdd: "the form of AffineEquiv.constVAdd as a continuous affine equivalence, a basic example of ContinuousAffineEquiv"
+  ContinuousLinearEquiv.toContinuousAffineEquiv: "a coercion: a continuous linear equivalence seen as a ContinuousAffineEquiv"
 families: []
 requires: [V07, V13, V16.C03]
 reads_with: ["MIL"]
@@ -117,6 +121,20 @@ For each $p$, the maps $v \mapsto v +_v p$ and $q \mapsto q -_v p$ are then cont
 <?decl ContinuousAffineMap.decompHomeomorph?>
 :::
 
+**Proposition (three basic continuous affine maps).** (1) Let $s$ be a nonempty affine subspace of a topological torsor $P$, with the subspace topology. Then the inclusion $s \to P$ is a continuous affine map. (2) Let each translation $t_v : P \to P$ be continuous. Then each $t_v$ is a continuous affine equivalence. (3) Let $E$ and $F$ be topological modules. Then each continuous linear equivalence $E \to F$ is a continuous affine equivalence.
+
+*Proof.* (1) By Chapter 2, the inclusion is affine, and its linear part is the inclusion of the direction. It is continuous by the definition of the subspace topology. (2) By Section 2, $t_v$ is an affine equivalence with inverse $t_{-v}$, and both maps are continuous by hypothesis. (3) A linear map $L$ is affine with linear part $L$, since $L(v + p) = L(v) + L(p)$. The map and its inverse are continuous by hypothesis. $\square$
+
+These maps serve as the first examples of the definitions, and Mathlib uses them to build other maps by composition.
+
+::: mathlib
+`ContinuousAffineEquiv.constVAdd` · `Mathlib.Topology.Algebra.ContinuousAffineEquiv`
+
+`ContinuousAffineEquiv.constVAdd k P₁ v : P₁ ≃ᴬ[k] P₁` needs only `[ContinuousConstVAdd V₁ P₁]`, the continuity of each translation. The inclusion of part (1) is `AffineSubspace.subtypeA`, and part (3) is `ContinuousLinearEquiv.toContinuousAffineEquiv`.
+
+<?decl ContinuousAffineEquiv.constVAdd?>
+:::
+
 ### Examples
 
 **Example (a continuous affine equivalence of the plane).** The map $f(x, y) = (2x + y + 1, x - 3)$ of Section 2 has the linear part $L(x, y) = (2x + y, x)$, which is continuous on $\mathbb{R}^2$. So $f$ is continuous. Its inverse $(u, v) \mapsto (v + 3, u - 2v - 7)$ is affine with continuous linear part, so $f$ is a continuous affine equivalence.
@@ -134,6 +152,9 @@ An affine map between normed affine spaces over a complete field, with a finite 
 
 <?decl AffineMap.continuous_of_finiteDimensional?>
 :::
+
+- `AffineSubspace.subtypeA`: the inclusion `↥s →ᴬ[R] P` of a nonempty affine subspace as a continuous affine map.
+- `ContinuousLinearEquiv.toContinuousAffineEquiv`: a continuous linear equivalence `E ≃L[k] F` seen as a continuous affine equivalence `E ≃ᴬ[k] F`.
 
 Chapter 3 uses continuous affine maps for isometries: the Mazur-Ulam theorem says that a surjective isometry of real normed spaces is affine, hence a continuous affine equivalence.
 

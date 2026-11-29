@@ -10,8 +10,10 @@ modules:
   - Mathlib.Geometry.Convex.AffineMap.Module
 explains:
   E3: [Convexity.ConvexSpace.AffineMap, Convexity.StdSimplex.affineMapMk, Convexity.StdSimplex.affineMap_ext, Convexity.StdSimplex.continuous_of_isAffineMap, Convexity.StdSimplex.topologicalSpace, Convexity.ConvexSpace.AffineMap.cone]
-  E2: [Convexity.ConvexSpace.AffineMap.isAffineMap, Convexity.ConvexSpace.AffineMap.comp, Convexity.StdSimplex.affineMapMk_single, Convexity.ConvexSpace.AffineMap.cone_single_zero, Convexity.ConvexSpace.AffineMap.cone_single_succ, Convexity.StdSimplex.continuous_iff]
+  E2: [Convexity.ConvexSpace.AffineMap.isAffineMap, Convexity.ConvexSpace.AffineMap.comp, Convexity.StdSimplex.affineMapMk_single, Convexity.ConvexSpace.AffineMap.cone_single_zero, Convexity.ConvexSpace.AffineMap.cone_single_succ, Convexity.StdSimplex.continuous_iff, Convexity.ConvexSpace.AffineMap.instIsModuleConvexSpace]
   E1: auto
+lower:
+  Convexity.ConvexSpace.AffineMap.instIsModuleConvexSpace: "a compatibility instance for Convexity.ConvexSpace.AffineMap: it says that the pointwise combination of affine maps into a module is the weighted sum"
 families: []
 requires: [V07, V13, V15.C04, V16.C05, V22.C01]
 reads_with: ["MIL"]
@@ -71,6 +73,10 @@ Existence. Put $\hat g(w) = c(g_* w)$. Then $\hat g(\delta_m) = c(\delta_{g(m)})
 $$\hat g(\mu(F)) = c(\mu((g_*)_*F)) = c(c_*(g_*)_*F) = c(\hat g_* F).$$
 So $\hat g$ is affine. $\square$
 
+**Proposition.** Let $X$ be a convex space over $R$. Let $M$ be a module over $R$ and over a second ordered semiring $S$, with commuting actions, and give $M$ the convex space structures of weighted sums over $R$ and over $S$. Let $A$ be the set of the affine maps $X \to M$, with the pointwise operations and the pointwise combination $c(w)(x) = c((\mathrm{ev}_x)_* w)$ for $w \in \Delta_S(A)$. Then $c(w) = \sum_{f} w(f)\, f$.
+
+*Proof.* Fix $x \in X$. The distribution $(\mathrm{ev}_x)_* w$ on $M$ gives the point $y$ the weight $\sum_{f(x) = y} w(f)$. In $M$ a combination is the weighted sum, so $c(w)(x) = \sum_y \big(\sum_{f(x) = y} w(f)\big) y = \sum_f w(f)\, f(x)$. This is the value at $x$ of the pointwise sum $\sum_f w(f)\, f$. The two maps agree at each point, so they are equal. $\square$
+
 **Theorem (continuity on a finite simplex).** Let $\iota$ be finite, $E$ a real topological vector space, and $f : \Delta_\mathbb{R}(\iota) \to E$ affine, where $\Delta_\mathbb{R}(\iota) \subseteq \mathbb{R}^\iota$ has the subspace topology. Then $f$ is continuous.
 
 *Proof.* By the uniqueness above, $f(w) = \sum_{i \in \iota} w(i)\, f(\delta_i)$. Each coordinate $w \mapsto w(i)$ is continuous, and scalar multiplication and finite sums are continuous in $E$. $\square$
@@ -102,6 +108,8 @@ The structure `ConvexSpace.AffineMap R X Y` bundles a function with `isAffineMap
 :::
 
 The module `Mathlib.Geometry.Convex.AffineMap.Module` puts a module structure on `ConvexSpace.AffineMap R X M` when `M` is a module with `IsModuleConvexSpace R M`. The operations are pointwise: the sum of two affine maps is $x \mapsto f(x) + g(x)$, and the instances `Convexity.ConvexSpace.AffineMap.instIsAddApply` and its analogues for zero, negation, subtraction and scalar multiplication make the evaluation lemmas simp lemmas. For a semiring `S` whose action on `M` commutes with the action of `R`, `Convexity.ConvexSpace.AffineMap.instModuleOfSMulCommClass` gives a `Module S` structure, and `Convexity.ConvexSpace.AffineMap.instAddCommGroup` gives the group when `M` is a group. The instance `Convexity.ConvexSpace.AffineMap.instIsModuleConvexSpace` says that the convex space structure on the affine maps, which is pointwise, is the one given by the module: a convex combination of affine maps is their weighted sum.
+
+- `Convexity.ConvexSpace.AffineMap.instIsModuleConvexSpace`: the proposition on combinations of affine maps, as an instance of `Convexity.IsModuleConvexSpace`.
 
 ::: mathlib
 `Convexity.StdSimplex.affineMapMk` · `Mathlib.Geometry.Convex.ConvexSpace.AffineMap`

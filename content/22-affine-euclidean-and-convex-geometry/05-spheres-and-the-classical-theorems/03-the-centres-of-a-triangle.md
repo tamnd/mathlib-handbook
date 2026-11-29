@@ -20,8 +20,16 @@ modules:
   - Mathlib.Geometry.Euclidean.Incenter
 explains:
   E3: [Affine.Simplex.circumsphere, Affine.Simplex.circumcenter, Affine.Simplex.circumradius, Affine.Simplex.altitude, Affine.Simplex.height, Affine.Simplex.mongePoint, Affine.Triangle.orthocenter, Affine.Triangle.orthocenter_mem_altitude, Affine.Simplex.ninePointCircle, Affine.Triangle.altitudeFoot_mem_ninePointCircle, Affine.Simplex.insphere, Affine.Simplex.incenter, Affine.Simplex.volume, Affine.Simplex.volume_eq_inradius_mul, Affine.Triangle.volume_eq_sqrt_mul_sub_mul_sub_mul_sub]
-  E2: [Affine.Simplex.circumsphere_unique_dist_eq, EuclideanGeometry.existsUnique_dist_eq_of_insert, Affine.Simplex.dist_circumcenter_eq_circumradius, Affine.Simplex.circumcenter_mem_affineSpan, EuclideanGeometry.exists_circumsphere_eq_of_cospherical, Affine.Simplex.altitudeFoot, Affine.Simplex.mongePoint_eq_smul_vsub_vadd_circumcenter, Affine.Simplex.mongePlane, Affine.Triangle.orthocenter_eq_mongePoint, Affine.Triangle.orthocenter_eq_smul_vsub_vadd_circumcenter, Affine.Triangle.altitude_eq_mongePlane, Affine.Triangle.dist_orthocenter_reflection_circumcenter, EuclideanGeometry.OrthocentricSystem, Affine.Simplex.AcuteAngled, Affine.Simplex.eulerPoint, Affine.Triangle.eulerPoint_eq_midpoint, Affine.Simplex.faceOppositeCentroid_mem_ninePointCircle, Affine.Simplex.isDiameter_ninePointCircle, Affine.Simplex.ninePointCircle_eq_circumsphere_medial, Affine.Simplex.excenterWeightsUnnorm, Affine.Simplex.ExcenterExists, Affine.Simplex.exsphere, Affine.Simplex.excenter, Affine.Simplex.inradius, Affine.Simplex.touchpoint, Affine.Simplex.dist_incenter, Affine.Simplex.incenter_mem_interior, Affine.Triangle.angle_incenter_eq_angle_div_two, EuclideanGeometry.dist_orthogonalProjection_eq_iff_oangle_eq, Affine.Simplex.southPole, Affine.Triangle.dist_southPole_point_eq_dist_southPole_incenter, Affine.Simplex.volume_eq, Affine.Simplex.volume_pos, Affine.Triangle.volume_eq_height_mul, Affine.Triangle.volume_eq_mul_sin]
+  E2: [Affine.Simplex.circumsphere_unique_dist_eq, EuclideanGeometry.existsUnique_dist_eq_of_insert, Affine.Simplex.dist_circumcenter_eq_circumradius, Affine.Simplex.circumcenter_mem_affineSpan, EuclideanGeometry.exists_circumsphere_eq_of_cospherical, Affine.Simplex.altitudeFoot, Affine.Simplex.mongePoint_eq_smul_vsub_vadd_circumcenter, Affine.Simplex.mongePlane, Affine.Triangle.orthocenter_eq_mongePoint, Affine.Triangle.orthocenter_eq_smul_vsub_vadd_circumcenter, Affine.Triangle.altitude_eq_mongePlane, Affine.Triangle.dist_orthocenter_reflection_circumcenter, EuclideanGeometry.OrthocentricSystem, Affine.Simplex.AcuteAngled, Affine.Simplex.eulerPoint, Affine.Triangle.eulerPoint_eq_midpoint, Affine.Simplex.faceOppositeCentroid_mem_ninePointCircle, Affine.Simplex.isDiameter_ninePointCircle, Affine.Simplex.ninePointCircle_eq_circumsphere_medial, Affine.Simplex.excenterWeightsUnnorm, Affine.Simplex.inradius, Affine.Simplex.dist_incenter, Affine.Simplex.incenter_mem_interior, Affine.Triangle.angle_incenter_eq_angle_div_two, EuclideanGeometry.dist_orthogonalProjection_eq_iff_oangle_eq, Affine.Simplex.southPole, Affine.Triangle.dist_southPole_point_eq_dist_southPole_incenter, Affine.Simplex.volume_pos, Affine.Simplex.eulerPoint_mem_ninePointCircle]
   E1: auto
+lower:
+  Affine.Simplex.altitudeFoot: "an auxiliary point of the definition Affine.Simplex.height, the foot of the altitude"
+  Affine.Simplex.mongePlane: "a tool for the Monge point: for a triangle it is the altitude, by Affine.Triangle.altitude_eq_mongePlane"
+  EuclideanGeometry.OrthocentricSystem: "a predicate built from Affine.Triangle.orthocenter, with only basic API"
+  Affine.Simplex.eulerPoint: "an auxiliary point of Affine.Simplex.ninePointCircle, the midpoint of the orthocentre and a vertex for a triangle"
+  Affine.Simplex.eulerPoint_mem_ninePointCircle: "one of the points of the nine-point sphere, a step towards Affine.Triangle.altitudeFoot_mem_ninePointCircle"
+  Affine.Simplex.faceOppositeCentroid_mem_ninePointCircle: "one of the points of the nine-point sphere, a step towards Affine.Triangle.altitudeFoot_mem_ninePointCircle"
+  Affine.Simplex.inradius: "the radius field of Affine.Simplex.insphere, which has the full treatment"
 families: []
 requires: [V07, V16.C06, V16.C07, V22.C02, V22.C03, V22.C04]
 reads_with: ["MIL"]
@@ -68,6 +76,10 @@ Let $s$ be an $n$-simplex in a Euclidean affine space $P$, with vertices $p_0, \
 
 So the orthocentre is defined by its position on the line through $o$ and $g$, and its property is a theorem. This definition works in each dimension: the Monge point is the common point of the *Monge planes*, which are the altitudes for a triangle.
 
+**Definition (Monge plane, Euler point, orthocentric system).** Let $n \ge 2$ and $i \ne j$. The *Monge plane* of the edge $p_i p_j$ is the set of the points $x \in A$ with $\langle x - c_{ij}, p_i - p_j \rangle = 0$, where $c_{ij}$ is the centroid of the other $n - 1$ vertices. The *Euler point* of $p_i$ is $e_i = m + \frac1n (p_i - m)$, where $m$ is the Monge point. Four points form an *orthocentric system* if they are the vertices and the orthocentre of a triangle, and the orthocentre is not a vertex.
+
+For a triangle, $c_{12} = p_0$, so the Monge plane of $p_1 p_2$ is the altitude from $p_0$, and $e_i$ is the midpoint of $h$ and $p_i$. In an orthocentric system each of the four points is the orthocentre of the triangle of the other three.
+
 ::: mathlib
 `Affine.Simplex.mongePoint` · `Mathlib.Geometry.Euclidean.MongePoint`
 
@@ -88,12 +100,14 @@ Mathlib defines the excentres first. For a finite set `signs` of indices, the un
 <?decl Affine.Simplex.insphere?>
 :::
 
+Section 6 of this chapter treats the exspheres, the excentres, the exradii and the touchpoints.
+
 **Definition (Volume of a simplex).** The *volume* of a 0-simplex is $1$, and the volume of an $(n+1)$-simplex is $\frac{1}{n+1} h_0 \cdot V_0$, where $V_0$ is the volume of the face opposite $p_0$. For a triangle this is half the base times the height, the area.
 
 ::: mathlib
 `Affine.Simplex.volume` · `Mathlib.Geometry.Euclidean.Volume.Def`
 
-The definition is the recursion above. `volume_eq` shows that the base can be the face opposite any vertex, and `volume_pos` that the volume is positive. The file `Mathlib.Geometry.Euclidean.Volume.MeasureSimplex` proves that it is the Hausdorff measure of the closed simplex.
+The definition is the recursion above. `volume_eq` shows that the base can be the face opposite any vertex, and `volume_pos` that the volume is positive. The file `Mathlib.Geometry.Euclidean.Volume.MeasureSimplex` proves that it is the Hausdorff measure of the closed simplex. Section 6 of this chapter proves these facts and the area formulas of a triangle.
 
 <?decl Affine.Simplex.volume?>
 :::
@@ -140,6 +154,10 @@ The statement is `t.altitudeFoot i ∈ t.ninePointCircle` for each vertex. The m
 
 <?decl Affine.Triangle.altitudeFoot_mem_ninePointCircle?>
 :::
+
+**Proposition.** Let $n \ge 2$. For each $i$, the centroid $g_i$ of the face opposite $p_i$ and the Euler point $e_i$ lie on the $3(n+1)$-point sphere, and they are the ends of a diameter.
+
+*Proof.* Write $a_j = p_j - o$. Then $g - o = \frac{1}{n+1} \sum_j a_j$, so the centre is $N = o + \frac1n \sum_j a_j$ and the Monge point is $m = o + \frac{1}{n-1} \sum_j a_j$. So $g_i - N = \frac1n \sum_{j \ne i} a_j - \frac1n \sum_j a_j = -\frac1n a_i$. Also $e_i - o = \frac{n-1}{n}(m - o) + \frac1n a_i$, so $e_i - N = \frac1n a_i$. Both vectors have the length $R/n$, and they are opposite. $\square$
 
 **Theorem (Incentre).** Let $s$ be an $n$-simplex with $n \ge 1$. Put $w_j = h_j^{-1} / \sum_k h_k^{-1}$ and $i = \sum_j w_j p_j$. Then $i$ is in the interior of $s$, and its distance to the span of each face is $r = (\sum_k h_k^{-1})^{-1}$. So $S(i, r)$ is the insphere.
 
@@ -196,6 +214,11 @@ The excentres use a `Finset` of signs, because in dimension $3$ or more the numb
 The module `Mathlib.Geometry.Euclidean.Volume.Measure` gives the measure that matches this volume. The Euclidean Hausdorff measure `MeasureTheory.Measure.euclideanHausdorffMeasure d`, with notation `μHE[d]`, is the $d$-dimensional Hausdorff measure multiplied by a constant. The constant is chosen so that `μHE[d]` is the Lebesgue measure on `EuclideanSpace ℝ (Fin d)`: this is `EuclideanSpace.euclideanHausdorffMeasure_eq_volume`, and `InnerProductSpace.euclideanHausdorffMeasure_eq_volume` gives the same for any inner product space of dimension $d$. The measure is defined on any metric space, so it measures a $d$-dimensional set inside a space of higher dimension. Isometries preserve it (`Isometry.euclideanHausdorffMeasure_image`), and so does the inclusion of an affine subspace (`AffineSubspace.euclideanHausdorffMeasure_coe_image`). A homothety of ratio $c$ multiplies it by $\|c\|^d$ (`MeasureTheory.euclideanHausdorffMeasure_homothety_image`). For $d_1 < d_2$, `MeasureTheory.Measure.euclideanHausdorffMeasure_zero_or_top` says that a set has $d_2$-measure $0$ or $d_1$-measure $\infty$.
 
 The module `Mathlib.Geometry.Euclidean.Volume.MeasureSimplex` connects the two notions. `Affine.Simplex.euclideanHausdorffMeasure_real_closedInterior` proves that the measure of the closed simplex satisfies the recursion of the definition, $\mu(S) = \frac{1}{n+1} h_i \, \mu(F_i)$ for each vertex $i$, and `Affine.Simplex.volume_eq_euclideanHausdorffMeasure_real_closedInterior` concludes that `s.volume` is the `μHE[n]` measure of `s.closedInterior`. When the simplex fills its space, `Affine.Simplex.volume_eq_volume_real_closedInterior` gives the Lebesgue measure.
+
+- `Affine.Simplex.mongePlane`: the Monge plane of an edge; `Affine.Triangle.altitude_eq_mongePlane` makes it an altitude.
+- `EuclideanGeometry.OrthocentricSystem`: the predicate on a set of four points.
+- `Affine.Simplex.eulerPoint`: the Euler point $m + \frac1n (p_i - m)$.
+- `Affine.Simplex.faceOppositeCentroid_mem_ninePointCircle` and `Affine.Simplex.eulerPoint_mem_ninePointCircle`: the two halves of the proposition on $g_i$ and $e_i$.
 
 The index of this edition has no declaration for Feuerbach's theorem, that the nine-point circle touches the incircle and the three excircles.
 
