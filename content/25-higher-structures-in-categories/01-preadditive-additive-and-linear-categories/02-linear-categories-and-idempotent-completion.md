@@ -16,6 +16,10 @@ explains:
   E3: [CategoryTheory.Preadditive, CategoryTheory.Linear, CategoryTheory.Functor.Linear, CategoryTheory.preadditiveYoneda, CategoryTheory.full_preadditiveYoneda, CategoryTheory.IsIdempotentComplete, CategoryTheory.Idempotents.isIdempotentComplete_iff_hasEqualizer_of_id_and_idempotent, CategoryTheory.Idempotents.Karoubi, CategoryTheory.Idempotents.toKaroubi, CategoryTheory.Idempotents.instIsIdempotentCompleteKaroubi, CategoryTheory.Idempotents.toKaroubi_isEquivalence]
   E2: [CategoryTheory.Linear.preadditiveIntLinear, CategoryTheory.Linear.leftComp, CategoryTheory.Linear.instAlgebraEnd, CategoryTheory.Functor.mapLinearMap, CategoryTheory.preadditiveYonedaObj, CategoryTheory.faithful_preadditiveYoneda, CategoryTheory.preadditiveCoyoneda, CategoryTheory.Idempotents.idem_of_id_sub_idem, CategoryTheory.Idempotents.isIdempotentComplete_iff_idempotents_have_kernels, CategoryTheory.Idempotents.isIdempotentComplete_of_abelian, CategoryTheory.Idempotents.isIdempotentComplete_iff_opposite, CategoryTheory.Idempotents.Karoubi.Hom, CategoryTheory.Idempotents.fullyFaithfulToKaroubi, CategoryTheory.Idempotents.Karoubi.decompId, CategoryTheory.Idempotents.Karoubi.retract, CategoryTheory.Idempotents.instPreadditiveKaroubi, CategoryTheory.Idempotents.KaroubiKaroubi.equivalence]
   E1: auto
+lower:
+  CategoryTheory.Idempotents.isIdempotentComplete_iff_idempotents_have_kernels: "the form of Idempotents.isIdempotentComplete_iff_hasEqualizer_of_id_and_idempotent for a preadditive category, where the equalizer of 1 and p is the kernel of 1 - p"
+  CategoryTheory.Idempotents.isIdempotentComplete_iff_opposite: "a duality lemma for the class IsIdempotentComplete: a splitting of p in C is a splitting of p in the opposite category"
+  CategoryTheory.Idempotents.isIdempotentComplete_of_abelian: "a special case of Idempotents.isIdempotentComplete_iff_idempotents_have_kernels, since an abelian category has all kernels"
 families: []
 requires: [V06, V07, V24.C02, V24.C03, V24.C04, V24.C08]
 reads_with: []
@@ -89,6 +93,12 @@ The value $\mathrm{Hom}(-, Y)$ has more structure: $\mathrm{End}(Y)$ acts by $s 
 **Corollary (Kernels of idempotents).** A preadditive category is idempotent complete if and only if each idempotent has a kernel. In particular, an abelian category is idempotent complete.
 
 *Proof.* In a preadditive category, the equalizer of $a$ and $b$ is the kernel of $a - b$. If $p$ is idempotent, then $1 - p$ is idempotent, because $(1 - p)(1 - p) = 1 - 2p + p^2 = 1 - p$. The equalizer of $1$ and $1 - p$ is the kernel of $p$. As $p$ runs over all idempotents, so does $1 - p$. The theorem gives the claim. Abelian categories have all kernels. $\square$
+
+**Proposition (The opposite category).** A category $C$ is idempotent complete if and only if $C^{\mathrm{op}}$ is idempotent complete.
+
+*Proof.* An idempotent $p$ of $X$ in $C$ is an idempotent $p^{\mathrm{op}}$ of $X$ in $C^{\mathrm{op}}$. A splitting $p = i \circ e$ with $e \circ i = 1$ in $C$ gives the splitting $p^{\mathrm{op}} = e^{\mathrm{op}} \circ i^{\mathrm{op}}$ with $i^{\mathrm{op}} \circ e^{\mathrm{op}} = 1$ in $C^{\mathrm{op}}$. Since $(C^{\mathrm{op}})^{\mathrm{op}} = C$, the converse is the same argument. $\square$
+
+So the dual of the corollary also holds: a preadditive category is idempotent complete if and only if each idempotent has a cokernel. In Mathlib the proposition is `Idempotents.isIdempotentComplete_iff_opposite`, in the form that `Cᵒᵖ` is idempotent complete if and only if `C` is.
 
 **Theorem (Karoubi envelope).** The category $\mathrm{Kar}(C)$ is idempotent complete. Each object $(X, p)$ is a retract of $\iota X$. If $C$ is idempotent complete, then $\iota$ is an equivalence.
 

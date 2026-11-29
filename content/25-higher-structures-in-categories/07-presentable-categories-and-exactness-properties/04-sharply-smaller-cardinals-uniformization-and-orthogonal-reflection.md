@@ -12,6 +12,8 @@ modules:
 explains:
   E2: [CategoryTheory.CardinalDirectedPoset, CategoryTheory.CardinalDirectedPoset.isCardinalPresentable_iff, Cardinal.SharplyLT, Cardinal.SharplyLT.tfae, Cardinal.SharplyLT.exists_of_small, CategoryTheory.IsCardinalAccessibleCategory.uniformization, CategoryTheory.Comma.isAccessibleCategory, CategoryTheory.SolutionSetCondition.of_isCardinalAccessible, CategoryTheory.OrthogonalReflection.isIso_toSucc_iff, CategoryTheory.MorphismProperty.isLocallyPresentable_isLocal]
   E1: auto
+lower:
+  CategoryTheory.MorphismProperty.isLocallyPresentable_isLocal: "a consequence of isRightAdjoint_ι_isLocal and of the closure of the local objects under kappa-filtered colimits, through Adjunction.isCardinalLocallyPresentable"
 families: []
 requires: [V24.C02, V24.C04, V24.C05, V25.C03]
 reads_with: []
@@ -56,7 +58,7 @@ This is `IsCardinalAccessibleCategory.uniformization`. The version for a small f
 
 **Orthogonal reflection.** In `Mathlib.CategoryTheory.Presentable.OrthogonalReflection`, let `W : MorphismProperty C`. An object $Z$ is $W$-local (`MorphismProperty.isLocal`) when each $f : X \to Y$ in $W$ gives a bijection $\mathrm{Hom}(Y, Z) \to \mathrm{Hom}(X, Z)$. The construction has two steps for each object $Z$. The morphism `OrthogonalReflection.toStep W Z` attaches, for each $f$ in $W$ and each $X \to Z$, an extension along $f$, by coproducts and a pushout as in the small object argument. The morphism `OrthogonalReflection.fromStep W Z` then coequalizes each pair of morphisms $Y \to$ `OrthogonalReflection.step W Z` that agree after composition with some $f$ in $W$. The composite is `OrthogonalReflection.toSucc W Z`, and `OrthogonalReflection.isIso_toSucc_iff` says that it is an isomorphism if and only if $Z$ is $W$-local. The iteration of this step up to the ordinal of $\kappa$ gives `OrthogonalReflection.reflection W Z κ`, and `OrthogonalReflection.isLocal_reflectionObj` says that its target is $W$-local when the sources and targets of the morphisms in $W$ are $\kappa$-presentable.
 
-The main results are `MorphismProperty.isRightAdjoint_ι_isLocal`, which says that the inclusion of the $W$-local objects has a left adjoint, and `MorphismProperty.isLocallyPresentable_isLocal`, which says that the full subcategory of $W$-local objects is locally $\kappa$-presentable. Both need a small $W$ whose morphisms have $\kappa$-presentable sources and targets. The lemma `MorphismProperty.isClosedUnderCardinalFilteredColimits_isLocal` gives the closure under $\kappa$-filtered colimits that the second result uses, together with `Adjunction.isCardinalLocallyPresentable` of Section 3.
+The main results are `MorphismProperty.isRightAdjoint_ι_isLocal`, which says that the inclusion of the $W$-local objects has a left adjoint, and `MorphismProperty.isLocallyPresentable_isLocal`, which says that the full subcategory of $W$-local objects is locally $\kappa$-presentable. Both need a small $W$ whose morphisms have $\kappa$-presentable sources and targets. Section 6 of this chapter proves the first result in full. The lemma `MorphismProperty.isClosedUnderCardinalFilteredColimits_isLocal` gives the closure under $\kappa$-filtered colimits that the second result uses, together with `Adjunction.isCardinalLocallyPresentable` of Section 3.
 
 #### Common errors
 

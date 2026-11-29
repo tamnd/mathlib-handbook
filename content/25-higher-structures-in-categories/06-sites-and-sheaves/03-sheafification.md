@@ -7,10 +7,15 @@ modules:
   - Mathlib.CategoryTheory.Sites.Sheafification
   - Mathlib.CategoryTheory.Sites.LeftExact
   - Mathlib.CategoryTheory.Sites.Abelian
+  - Mathlib.CategoryTheory.Sites.ConstantSheaf
 explains:
   E3: [CategoryTheory.GrothendieckTopology.plusObj, CategoryTheory.GrothendieckTopology.toPlus, CategoryTheory.GrothendieckTopology.Plus.sep, CategoryTheory.GrothendieckTopology.Plus.isSheaf_of_sep, CategoryTheory.GrothendieckTopology.Plus.isSheaf_plus_plus, CategoryTheory.HasSheafify, CategoryTheory.presheafToSheaf, CategoryTheory.sheafificationAdjunction, CategoryTheory.sheafIsAbelian]
-  E2: [CategoryTheory.GrothendieckTopology.diagram, CategoryTheory.GrothendieckTopology.plusMap, CategoryTheory.GrothendieckTopology.plusFunctor, CategoryTheory.GrothendieckTopology.isIso_toPlus_of_isSheaf, CategoryTheory.GrothendieckTopology.plusLift, CategoryTheory.GrothendieckTopology.toPlus_plusLift, CategoryTheory.GrothendieckTopology.plusLift_unique, CategoryTheory.GrothendieckTopology.plusMap_toPlus, CategoryTheory.Meq, CategoryTheory.GrothendieckTopology.Plus.exists_rep, CategoryTheory.GrothendieckTopology.Plus.toPlus_eq_mk, CategoryTheory.GrothendieckTopology.Plus.inj_of_sep, CategoryTheory.GrothendieckTopology.Plus.exists_of_sep, CategoryTheory.GrothendieckTopology.sheafify, CategoryTheory.GrothendieckTopology.toSheafify, CategoryTheory.GrothendieckTopology.sheafify_isSheaf, CategoryTheory.plusPlusSheaf, CategoryTheory.plusPlusAdjunction, CategoryTheory.HasWeakSheafify, CategoryTheory.sheafify, CategoryTheory.toSheafify, CategoryTheory.isIso_toSheafify, CategoryTheory.isoSheafify, CategoryTheory.sheafifyLift, CategoryTheory.toSheafify_sheafifyLift, CategoryTheory.sheafifyLift_unique, CategoryTheory.GrothendieckTopology.preservesFiniteLimits_plusFunctor, CategoryTheory.GrothendieckTopology.preservesFiniteLimits_sheafification, CategoryTheory.preservesFiniteLimits_presheafToSheaf, CategoryTheory.plusPlusSheafIsoPresheafToSheaf, CategoryTheory.SheafOfTypes.balanced, CategoryTheory.SheafOfTypes.finitary_extensive, CategoryTheory.presheafToSheaf_additive]
+  E2: [CategoryTheory.GrothendieckTopology.diagram, CategoryTheory.GrothendieckTopology.plusMap, CategoryTheory.GrothendieckTopology.plusFunctor, CategoryTheory.GrothendieckTopology.isIso_toPlus_of_isSheaf, CategoryTheory.GrothendieckTopology.plusLift, CategoryTheory.GrothendieckTopology.toPlus_plusLift, CategoryTheory.GrothendieckTopology.plusLift_unique, CategoryTheory.GrothendieckTopology.plusMap_toPlus, CategoryTheory.Meq, CategoryTheory.GrothendieckTopology.Plus.exists_rep, CategoryTheory.GrothendieckTopology.Plus.toPlus_eq_mk, CategoryTheory.GrothendieckTopology.Plus.inj_of_sep, CategoryTheory.GrothendieckTopology.Plus.exists_of_sep, CategoryTheory.GrothendieckTopology.sheafify, CategoryTheory.GrothendieckTopology.toSheafify, CategoryTheory.GrothendieckTopology.sheafify_isSheaf, CategoryTheory.plusPlusSheaf, CategoryTheory.plusPlusAdjunction, CategoryTheory.HasWeakSheafify, CategoryTheory.sheafify, CategoryTheory.toSheafify, CategoryTheory.isIso_toSheafify, CategoryTheory.isoSheafify, CategoryTheory.sheafifyLift, CategoryTheory.toSheafify_sheafifyLift, CategoryTheory.sheafifyLift_unique, CategoryTheory.GrothendieckTopology.preservesFiniteLimits_plusFunctor, CategoryTheory.GrothendieckTopology.preservesFiniteLimits_sheafification, CategoryTheory.preservesFiniteLimits_presheafToSheaf, CategoryTheory.plusPlusSheafIsoPresheafToSheaf, CategoryTheory.SheafOfTypes.balanced, CategoryTheory.SheafOfTypes.finitary_extensive, CategoryTheory.presheafToSheaf_additive, CategoryTheory.Sheaf.isConstant_iff_isIso_counit_app, CategoryTheory.Sheaf.isConstant_iff_forget, CategoryTheory.Sheaf.isConstant_iff_of_equivalence]
   E1: auto
+lower:
+  CategoryTheory.Sheaf.isConstant_iff_isIso_counit_app: "the general test for the essential image of a full and faithful left adjoint, applied to the adjunction constantSheafAdj"
+  CategoryTheory.Sheaf.isConstant_iff_forget: "a transfer of the predicate Sheaf.IsConstant along a functor that commutes with sheafification, proved from isConstant_iff_isIso_counit_app"
+  CategoryTheory.Sheaf.isConstant_iff_of_equivalence: "the invariance of Sheaf.IsConstant under the equivalence of sheaf categories of a dense subsite, a consequence of the uniqueness of left adjoints"
 families: []
 requires: [V24.C04, V24.C05, V24.C08, V25.C02]
 reads_with: []
@@ -59,6 +64,8 @@ For a presheaf with values in a category $D$, the same formulas make sense when 
 <?decl CategoryTheory.GrothendieckTopology.plusObj?>
 :::
 
+**Definition (Constant sheaf).** Let $A$ be an object of $D$. The *constant sheaf* $\Delta A$ is the sheafification of the presheaf with the value $A$ at each object and identity restrictions. A sheaf $F$ is *constant* if $F \cong \Delta A$ for some $A$. Let $C$ have a terminal object $T$. A morphism from the constant presheaf to $F$ is determined by its component at $T$, because each object $X$ has exactly one morphism $X \to T$. With the theorem on the left adjoint below, $\Delta$ is left adjoint to the functor $F \mapsto F(T)$ of global sections. Write $\varepsilon_F : \Delta(F(T)) \to F$ for the counit.
+
 ### Theorems and proofs
 
 The proofs are for presheaves of sets. The first lemma computes the restriction of a class to the morphisms of its sieve.
@@ -103,6 +110,18 @@ The same proofs hold for presheaves with values in a category $D$ of algebraic s
 
 *Proof (outline).* The presheaves with values in $D$ form an abelian category, with kernels and cokernels computed objectwise. The sheaves are a full subcategory that is closed under limits, so the kernel of a morphism of sheaves is the kernel in presheaves. The cokernel of a morphism of sheaves is the sheafification of the cokernel in presheaves, because sheafification is a left adjoint. The reflector preserves finite limits and finite colimits, so it is exact. A general result on such reflective subcategories of an abelian category then gives the axioms of Chapter 2. $\square$
 
+**Proposition.** Let $C$ have a terminal object $T$, and let $\Delta : D \to \mathrm{Sh}(C, J; D)$ be full and faithful. A sheaf $F$ is constant if and only if $\varepsilon_F$ is an isomorphism.
+
+*Proof.* If $\varepsilon_F$ is an isomorphism, then $F \cong \Delta(F(T))$. Conversely, a full and faithful left adjoint has an invertible unit $\eta$. For $F = \Delta A$, the triangle identity $\varepsilon_{\Delta A} \circ \Delta(\eta_A) = 1$ shows that $\varepsilon_{\Delta A}$ is an isomorphism. By naturality of $\varepsilon$, the same holds for each $F \cong \Delta A$. $\square$
+
+**Proposition.** Let $U : D \to B$ be a functor that commutes with sheafification, let $F \mapsto U \circ F$ reflect isomorphisms of sheaves, and let the constant sheaf functors for $D$ and $B$ be full and faithful. Let $C$ have a terminal object. Then a sheaf $F$ with values in $D$ is constant if and only if $U \circ F$ is constant.
+
+*Proof.* The functor $U$ commutes with sheafification and with constant presheaves, so $U \circ \Delta A \cong \Delta(UA)$. This gives the direct implication. Under this isomorphism, $\varepsilon_{U \circ F}$ corresponds to $U \circ \varepsilon_F$. If $U \circ F$ is constant, then $U \circ \varepsilon_F$ is an isomorphism by the previous proposition. So $\varepsilon_F$ is an isomorphism, and $F$ is constant. $\square$
+
+**Proposition.** Let $G : C \to C'$ be a functor such that restriction along $G$ is an equivalence $R : \mathrm{Sh}(C', K; D) \to \mathrm{Sh}(C, J; D)$, as for a dense subsite. Let $T$ be terminal in $C$ and let $G(T)$ be terminal in $C'$. Then a sheaf $F$ on $C'$ is constant if and only if $R(F)$ is constant.
+
+*Proof.* Let $E$ be an inverse of $R$. The functor $E \circ \Delta_J$ is left adjoint to $F \mapsto R(F)(T) = F(G(T))$, which is the functor of global sections on $C'$. By the uniqueness of left adjoints, $E(\Delta_J A) \cong \Delta_K A$, so $R(\Delta_K A) \cong \Delta_J A$. So $R$ and $E$ send constant sheaves to constant sheaves, and $F \cong E(R(F))$ gives the converse. $\square$
+
 ### Examples
 
 **Example (The constant presheaf).** Let $T$ be a space with the topology of open covers, let $A$ be a set with at least two elements, and let $P(U) = A$ for each open $U$, with identity restrictions. The plus construction must be applied two times.
@@ -144,6 +163,12 @@ The instance needs `[Abelian D]` and `[HasSheafify J D]`. The file also gives `p
 :::
 
 The isomorphism `plusPlusSheafIsoPresheafToSheaf` compares the plus construction with the left adjoint that the classes give.
+
+The module `Mathlib.CategoryTheory.Sites.ConstantSheaf` defines `constantSheaf J D`, the adjunction `constantSheafAdj J D hT` for `hT : IsTerminal T`, and the class `Sheaf.IsConstant J F`, which asks that `F` is in the essential image of `constantSheaf J D`.
+
+- `CategoryTheory.Sheaf.isConstant_iff_isIso_counit_app`: if `constantSheaf J D` is full and faithful, then `F.IsConstant J` holds if and only if `(constantSheafAdj J D hT).counit.app F` is an isomorphism.
+- `CategoryTheory.Sheaf.isConstant_iff_forget`: for `U : D ⥤ B` with `J.PreservesSheafification U` and with `sheafCompose J U` reflecting isomorphisms, `F.IsConstant J` holds if and only if `((sheafCompose J U).obj F).IsConstant J`.
+- `CategoryTheory.Sheaf.isConstant_iff_of_equivalence`: for `G.IsDenseSubsite J K` and terminal objects `T` and `G.obj T`, the sheaf `(sheafEquiv J K G D).inverse.obj F` is constant if and only if `F` is constant.
 
 Common errors of a learner:
 

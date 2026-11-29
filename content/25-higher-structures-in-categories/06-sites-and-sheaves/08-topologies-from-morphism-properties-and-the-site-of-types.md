@@ -8,6 +8,8 @@ modules:
 explains:
   E2: [CategoryTheory.MorphismProperty.precoverage, CategoryTheory.MorphismProperty.coverage, CategoryTheory.MorphismProperty.pretopology, CategoryTheory.MorphismProperty.grothendieckTopology, CategoryTheory.MorphismProperty.grothendieckTopology_eq_toGrothendieck_pretopology, CategoryTheory.Precoverage.morphismProperty, CategoryTheory.Precoverage.galoisConnection_morphismProperty_precoverage, CategoryTheory.Precoverage.finite, CategoryTheory.typesGrothendieckTopology, CategoryTheory.typeEquiv]
   E1: auto
+lower:
+  CategoryTheory.Precoverage.finite: "a basic example of a precoverage, whose covers are the presieves with finitely many arrows, used to impose a finiteness condition on the covers of another precoverage"
 families: []
 requires: [V24.C03, V24.C04, V25.C03]
 reads_with: []

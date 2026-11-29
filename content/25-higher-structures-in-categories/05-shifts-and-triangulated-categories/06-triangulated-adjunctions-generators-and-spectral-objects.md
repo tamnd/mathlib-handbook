@@ -12,6 +12,8 @@ modules:
 explains:
   E2: [CategoryTheory.Adjunction.isTriangulated_rightAdjoint, CategoryTheory.Adjunction.isTriangulated_leftAdjoint, CategoryTheory.Adjunction.IsTriangulated, CategoryTheory.Pretriangulated.isWeakLimitKernelForkOfDistTriangle, CategoryTheory.ObjectProperty.isLocal_trW, CategoryTheory.ObjectProperty.IsVerdierRightLocalizing.fullyFaithful, CategoryTheory.ObjectProperty.triangEnvelope_le_iff, CategoryTheory.ObjectProperty.IsStrongTriangulatedGenerator, CategoryTheory.Triangulated.SpectralObject]
   E1: auto
+lower:
+  CategoryTheory.ObjectProperty.triangEnvelope_le_iff: "the universal property of the closure ObjectProperty.triangEnvelope, which says that a closure under shifts, retracts and extensions is the least such property above P"
 families: []
 requires: [V24.C05, V24.C08, V25.C02, V25.C03, V25.C04]
 reads_with: []

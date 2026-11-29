@@ -8,10 +8,15 @@ modules:
   - Mathlib.CategoryTheory.MorphismProperty.Basic
   - Mathlib.CategoryTheory.MorphismProperty.Composition
   - Mathlib.CategoryTheory.MorphismProperty.IsInvertedBy
+  - Mathlib.CategoryTheory.ObjectProperty.Ind
+  - Mathlib.CategoryTheory.ObjectProperty.HasFiniteResolution.Basic
 explains:
   E3: [CategoryTheory.ObjectProperty, CategoryTheory.ObjectProperty.FullSubcategory, CategoryTheory.ObjectProperty.fullyFaithfulι, CategoryTheory.ObjectProperty.isoClosure, CategoryTheory.ObjectProperty.IsClosedUnderIsomorphisms, CategoryTheory.MorphismProperty, CategoryTheory.MorphismProperty.RespectsIso, CategoryTheory.MorphismProperty.IsMultiplicative, CategoryTheory.MorphismProperty.multiplicativeClosure, CategoryTheory.MorphismProperty.IsInvertedBy]
-  E2: [CategoryTheory.ObjectProperty.ι, CategoryTheory.ObjectProperty.lift, CategoryTheory.ObjectProperty.ιOfLE, CategoryTheory.ObjectProperty.inverseImage, CategoryTheory.ObjectProperty.map, CategoryTheory.ObjectProperty.isClosedUnderIsomorphisms_iff_isoClosure_eq_self, CategoryTheory.MorphismProperty.isomorphisms, CategoryTheory.MorphismProperty.monomorphisms, CategoryTheory.MorphismProperty.epimorphisms, CategoryTheory.MorphismProperty.inverseImage, CategoryTheory.MorphismProperty.RespectsIso.of_respects_arrow_iso, CategoryTheory.MorphismProperty.ContainsIdentities, CategoryTheory.MorphismProperty.IsStableUnderComposition, CategoryTheory.MorphismProperty.isomorphisms_le_of_containsIdentities, CategoryTheory.MorphismProperty.multiplicativeClosure_eq_self, CategoryTheory.MorphismProperty.HasTwoOutOfThreeProperty, CategoryTheory.MorphismProperty.HasOfPostcompProperty, CategoryTheory.MorphismProperty.StableUnderInverse, CategoryTheory.MorphismProperty.naturalityProperty, CategoryTheory.MorphismProperty.IsInvertedBy.of_comp, CategoryTheory.MorphismProperty.IsInvertedBy.of_comp_of_reflectsIsomorphisms, CategoryTheory.MorphismProperty.IsInvertedBy.iff_le_inverseImage_isomorphisms, CategoryTheory.MorphismProperty.FunctorsInverting]
+  E2: [CategoryTheory.ObjectProperty.ι, CategoryTheory.ObjectProperty.lift, CategoryTheory.ObjectProperty.ιOfLE, CategoryTheory.ObjectProperty.inverseImage, CategoryTheory.ObjectProperty.map, CategoryTheory.ObjectProperty.isClosedUnderIsomorphisms_iff_isoClosure_eq_self, CategoryTheory.MorphismProperty.isomorphisms, CategoryTheory.MorphismProperty.monomorphisms, CategoryTheory.MorphismProperty.epimorphisms, CategoryTheory.MorphismProperty.inverseImage, CategoryTheory.MorphismProperty.RespectsIso.of_respects_arrow_iso, CategoryTheory.MorphismProperty.ContainsIdentities, CategoryTheory.MorphismProperty.IsStableUnderComposition, CategoryTheory.MorphismProperty.isomorphisms_le_of_containsIdentities, CategoryTheory.MorphismProperty.multiplicativeClosure_eq_self, CategoryTheory.MorphismProperty.HasTwoOutOfThreeProperty, CategoryTheory.MorphismProperty.HasOfPostcompProperty, CategoryTheory.MorphismProperty.StableUnderInverse, CategoryTheory.MorphismProperty.naturalityProperty, CategoryTheory.MorphismProperty.IsInvertedBy.of_comp, CategoryTheory.MorphismProperty.IsInvertedBy.of_comp_of_reflectsIsomorphisms, CategoryTheory.MorphismProperty.IsInvertedBy.iff_le_inverseImage_isomorphisms, CategoryTheory.MorphismProperty.FunctorsInverting, CategoryTheory.ObjectProperty.ind, CategoryTheory.ObjectProperty.hasFiniteResolution]
   E1: auto
+lower:
+  CategoryTheory.ObjectProperty.ind: "a closure operation on properties of objects, the tool of ObjectProperty.ind_ind and of the description of accessible categories in Chapter 7, not a theorem of its own"
+  CategoryTheory.ObjectProperty.hasFiniteResolution: "the union over n of ObjectProperty.hasFiniteResolutionOfLength, so its content is the inductive definition of Section 5 of this chapter"
 families: []
 requires: [V04, V24.C01, V24.C02, V24.C04]
 reads_with: []
@@ -57,6 +62,10 @@ For a functor $F : C \to D$ and a property $Q$ of objects of $D$, the *inverse i
 
 <?decl CategoryTheory.MorphismProperty?>
 :::
+
+**Definition (Ind-closure).** Let $P$ be a property of objects of $C$. The property $\mathrm{ind}(P)$ holds at $X$ when $X$ is the colimit of a small filtered diagram $D : I \to C$ with $P(D(i))$ for each object $i$ of $I$. The one-point category gives $P \le \mathrm{ind}(P)$. Section 4 of this chapter shows that $\mathrm{ind}(\mathrm{ind}(P)) = \mathrm{ind}(P)$ when the objects of $P$ are finitely presentable, and Chapter 7 uses $\mathrm{ind}(P)$ to describe the objects of an accessible category.
+
+**Definition (Finite resolution).** Let $C$ have zero morphisms, and let $P$ be a property of objects. Define $P_0 = P$, and let $P_{n+1}(X)$ hold when there is a short exact sequence $0 \to K \to E \to X \to 0$ with $P(E)$ and $P_n(K)$. An object $X$ has a *finite $P$-resolution* when $P_n(X)$ holds for some $n$, that is, the property is $\bigvee_n P_n$. For the projective objects of an abelian category with enough projectives, it is the property "finite projective dimension" (Section 5 of this chapter).
 
 ### Theorems and proofs
 
@@ -128,6 +137,9 @@ The structure `FullSubcategory P` has the fields `obj : C` and `property : P obj
 :::
 
 In `Mathlib.CategoryTheory.MorphismProperty.Basic`, `RespectsIso P` is the abbreviation `P.Respects (isomorphisms C)`. The class `Respects P Q` asks for stability under composition on both sides with elements of `Q`, and it splits into `RespectsLeft` and `RespectsRight`. In `Mathlib.CategoryTheory.MorphismProperty.Composition`, `HasTwoOutOfThreeProperty W` extends `IsStableUnderComposition W`, `HasOfPostcompProperty W W` and `HasOfPrecompProperty W W`. The file `MorphismProperty.Limits` adds stability under base change and cobase change, which Section 3 and Chapter 6 use.
+
+- `CategoryTheory.ObjectProperty.ind`: `ind.{w} P X` says that some `ColimitPresentation J X` with `J` small and filtered has all its terms in `P`.
+- `CategoryTheory.ObjectProperty.hasFiniteResolution`: `P.hasFiniteResolution` is `⨆ n, P.hasFiniteResolutionOfLength n`, and `hasFiniteResolution_iff` unfolds it to an existential.
 
 Common errors of a learner:
 

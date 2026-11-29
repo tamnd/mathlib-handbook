@@ -9,8 +9,13 @@ modules:
   - Mathlib.CategoryTheory.Sites.Adjunction
   - Mathlib.CategoryTheory.Sites.InducedTopology
 explains:
-  E2: [CategoryTheory.Functor.IsContinuous, CategoryTheory.Functor.sheafPushforwardContinuous, CategoryTheory.Functor.isContinuous_of_coverPreserving, CategoryTheory.Functor.IsCocontinuous, CategoryTheory.ran_isSheaf_of_isCocontinuous, CategoryTheory.Functor.sheafAdjunctionCocontinuous, CategoryTheory.Functor.sheafAdjunctionContinuous, CategoryTheory.Functor.inducedTopology, CategoryTheory.Functor.le_inducedTopology_iff, CategoryTheory.Sheaf.adjunction]
+  E2: [CategoryTheory.Functor.sheafPushforwardContinuous, CategoryTheory.Functor.isContinuous_of_coverPreserving, CategoryTheory.ran_isSheaf_of_isCocontinuous, CategoryTheory.Functor.sheafAdjunctionCocontinuous, CategoryTheory.Functor.sheafAdjunctionContinuous, CategoryTheory.Functor.inducedTopology, CategoryTheory.Functor.le_inducedTopology_iff, CategoryTheory.Sheaf.adjunction]
   E1: auto
+lower:
+  CategoryTheory.Functor.sheafPushforwardContinuous: "the precomposition functor on sheaves of a continuous functor, the construction that Functor.IsContinuous exists for"
+  CategoryTheory.ran_isSheaf_of_isCocontinuous: "the sheaf property of the right Kan extension along a cocontinuous functor, the input of Functor.sheafPushforwardCocontinuous"
+  CategoryTheory.Functor.sheafAdjunctionCocontinuous: "the restriction to sheaves of the adjunction between precomposition and right Kan extension"
+  CategoryTheory.Functor.sheafAdjunctionContinuous: "the adjunction of the chosen left adjoint Functor.sheafPullback, from Adjunction.ofIsRightAdjoint"
 families: []
 requires: [V24.C02, V24.C05, V25.C06]
 reads_with: []
@@ -27,7 +32,7 @@ reviewed_by: []
 
 A continuous map $f : X \to Y$ of topological spaces gives a functor $f^{-1}$ from the open sets of $Y$ to the open sets of $X$. The pushforward of a sheaf $F$ on $X$ is $f_* F = F \circ f^{-1}$, and the pullback $f^*$ is its left adjoint. For general sites, the library starts from a functor $F : C \to D$ between the underlying categories. A sheaf $G$ on $(D, K)$ gives the presheaf $G \circ F^{\mathrm{op}}$ on $C$. The functor $F$ is continuous when this presheaf is always a sheaf for $J$. Then the precomposition is a functor of sheaf categories, and its left adjoint, when it exists, is the pullback.
 
-There is a second notion. A functor $F$ is cocontinuous when it pulls covering sieves back to covering sieves. Then the right Kan extension along $F^{\mathrm{op}}$ sends sheaves to sheaves, and it gives a pushforward in the other direction. The six modules of this section hold these two notions, the cover preserving functors that help to prove continuity, the pullback of sheaves, the adjunctions between sheaf categories with different coefficients, and the topologies that a functor induces on its source.
+There is a second notion. A functor $F$ is cocontinuous when it pulls covering sieves back to covering sieves. Then the right Kan extension along $F^{\mathrm{op}}$ sends sheaves to sheaves, and it gives a pushforward in the other direction. The six modules of this section hold these two notions, the cover preserving functors that help to prove continuity, the pullback of sheaves, the adjunctions between sheaf categories with different coefficients, and the topologies that a functor induces on its source. Section 4 of this chapter treats `Functor.IsContinuous` and `Functor.IsCocontinuous` in full, with proofs of the tests for continuity.
 
 The section uses the sieves, the topologies and the sheafification of Chapter 6, and the adjunctions and Kan extensions of Volume 24. Section 2 uses these notions to study dense subsites, and Section 3 uses them to study points.
 

@@ -9,8 +9,11 @@ modules:
   - Mathlib.CategoryTheory.Abelian.DiagramLemmas.KernelCokernelComp
 explains:
   E3: [CategoryTheory.epi_iff_surjective_up_to_refinements, CategoryTheory.ShortComplex.exact_iff_exact_up_to_refinements, CategoryTheory.Abelian.mono_of_epi_of_mono_of_mono, CategoryTheory.Abelian.epi_of_epi_of_epi_of_mono, CategoryTheory.Abelian.isIso_of_epi_of_isIso_of_isIso_of_mono, CategoryTheory.Abelian.Pseudoelement]
-  E2: [CategoryTheory.surjective_up_to_refinements_of_epi, CategoryTheory.ShortComplex.Exact.exact_up_to_refinements, CategoryTheory.Abelian.mono_of_epi_of_mono_of_mono', CategoryTheory.Abelian.PseudoEqual, CategoryTheory.Abelian.Pseudoelement.pseudoApply, CategoryTheory.Abelian.Pseudoelement.pseudoZero, CategoryTheory.Abelian.Pseudoelement.epi_of_pseudo_surjective, CategoryTheory.Abelian.Pseudoelement.pseudo_surjective_of_epi, CategoryTheory.Abelian.Pseudoelement.pseudo_injective_of_mono, CategoryTheory.Abelian.Pseudoelement.exact_of_pseudo_exact, CategoryTheory.Abelian.Pseudoelement.pseudo_exact_of_exact, CategoryTheory.Abelian.Pseudoelement.sub_of_eq_image]
+  E2: [CategoryTheory.surjective_up_to_refinements_of_epi, CategoryTheory.ShortComplex.Exact.exact_up_to_refinements, CategoryTheory.Abelian.mono_of_epi_of_mono_of_mono', CategoryTheory.Abelian.PseudoEqual, CategoryTheory.Abelian.Pseudoelement.pseudoApply, CategoryTheory.Abelian.Pseudoelement.pseudoZero, CategoryTheory.Abelian.Pseudoelement.epi_of_pseudo_surjective, CategoryTheory.Abelian.Pseudoelement.pseudo_surjective_of_epi, CategoryTheory.Abelian.Pseudoelement.pseudo_injective_of_mono, CategoryTheory.Abelian.Pseudoelement.exact_of_pseudo_exact, CategoryTheory.Abelian.Pseudoelement.pseudo_exact_of_exact, CategoryTheory.Abelian.Pseudoelement.sub_of_eq_image, CategoryTheory.Abelian.Pseudoelement.apply_zero, CategoryTheory.Abelian.Pseudoelement.zero_apply]
   E1: auto
+lower:
+  CategoryTheory.Abelian.Pseudoelement.apply_zero: "a simp lemma of the API of Pseudoelement.pseudoApply: a morphism sends the zero pseudoelement to zero, the first step of each chase"
+  CategoryTheory.Abelian.Pseudoelement.zero_apply: "a simp lemma of the API of Pseudoelement.pseudoApply: the zero morphism sends each pseudoelement to zero, the companion of Pseudoelement.apply_zero"
 families: []
 requires: [V05, V07, V24.C04, V24.C08, V25.C01]
 reads_with: []
@@ -82,6 +85,12 @@ Mathlib proves the epi form directly with refinements, since the duality needs m
 
 The proofs are the arguments above in another language: the surjectivity of an epimorphism is the theorem on refinements.
 
+**Lemma.** Let $f : P \to Q$. Then $f(0) = 0$. The zero morphism $0 : P \to Q$ sends each pseudoelement of $P$ to $0$.
+
+*Proof.* Two zero morphisms $0 : A \to Q$ and $0 : B \to Q$ are pseudo-equal, by the two projections of $A \oplus B$, which are epimorphisms. So the zero pseudoelement of $Q$ is the class of each zero morphism to $Q$. The zero pseudoelement of $P$ is the class of $0 : P \to P$, and $f \circ 0$ is a zero morphism to $Q$. For a pseudoelement with a representative $a : A \to P$, the composite $0 \circ a$ is also a zero morphism to $Q$. $\square$
+
+A chase with pseudoelements uses these two rules at each step. For example, if $g \circ f = 0$, then $g(f(x)) = (g \circ f)(x) = 0$ for each pseudoelement $x$, by the second rule.
+
 ### Examples
 
 **Example (The snake lemma for $\mathbb{Z}$-modules).** Consider a commutative diagram of abelian groups with exact rows $A \xrightarrow{f} B \xrightarrow{g} C \to 0$ and $0 \to A' \xrightarrow{f'} B' \xrightarrow{g'} C'$, and vertical maps $a, b, c$. The snake lemma gives an exact sequence
@@ -128,6 +137,11 @@ The general snake lemma in an abelian category, with the connecting map `SnakeIn
 The file `Abelian.CommSq` gives the exact sequences of a commutative square with top $t : X_1 \to X_2$, left $l : X_1 \to X_3$, right $r : X_2 \to X_4$ and bottom $b : X_3 \to X_4$. If the square is a pushout, `IsPushout.exact_shortComplex` says that $X_1 \to X_2 \oplus X_3 \to X_4$ is exact, and the dual for a pullback is `IsPullback.exact_shortComplex'`. The lemma `IsPushout.mono_of_isPullback_of_mono` and the pair `Abelian.mono_cokernel_map_of_isPullback`, `Abelian.epi_kernel_map_of_isPushout` compare the kernels and the cokernels of the two parallel sides, and `IsPushout.hom_eq_add_up_to_refinements` writes a morphism to $X_4$ as a sum, up to refinements.
 
 The file `Abelian.DiagramLemmas.KernelCokernelComp` proves the kernel-cokernel sequence of a composite. For $f : X \to Y$ and $g : Y \to Z$, the abbreviation `kernelCokernelCompSequence f g` is the sequence $0 \to \ker f \to \ker (f g) \to \ker g \to \mathrm{coker}\, f \to \mathrm{coker}\,(f g) \to \mathrm{coker}\, g \to 0$, as a `ComposableArrows C 5`, and `kernelCokernelCompSequence_exact` says that it is exact. The proof applies the snake lemma to the map $\varphi : X \oplus Y \to Y \oplus Z$ with the matrix $\begin{pmatrix} f & -1 \\ 0 & g \end{pmatrix}$, called `kernelCokernelCompSequence.φ`. The kernel of $\varphi$ is $\ker (f g)$, embedded by $x \mapsto (x, f(x))$ (`kernelCokernelCompSequence.isLimit`), and its cokernel is $\mathrm{coker}\,(f g)$ (`kernelCokernelCompSequence.isColimit`). The input of the snake lemma is `kernelCokernelCompSequence.snakeInput`. The connecting map $\ker g \to \mathrm{coker}\, f$ is `kernelCokernelCompSequence.δ`, and `kernelCokernelCompSequence.δ_fac` says that it is the composite of the inclusion of $\ker g$ in $Y$ and the projection $Y \to \mathrm{coker}\, f$, with a minus sign. The Serre class file of Section 5 uses this sequence to show that the morphisms that are monomorphisms modulo a Serre class are closed under composition.
+
+The lemma on the zero pseudoelement has two names in the file `Abelian.Pseudoelements`:
+
+- `Pseudoelement.apply_zero`: for each `f : P ⟶ Q`, the equation `pseudoApply f 0 = 0`.
+- `Pseudoelement.zero_apply`: for each pseudoelement `a` of `P`, the zero morphism `0 : P ⟶ Q` gives `pseudoApply 0 a = 0`.
 
 Common errors of a learner:
 

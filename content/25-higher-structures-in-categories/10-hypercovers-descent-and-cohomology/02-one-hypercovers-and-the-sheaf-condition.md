@@ -12,6 +12,8 @@ modules:
 explains:
   E2: [CategoryTheory.PreOneHypercover, CategoryTheory.GrothendieckTopology.OneHypercover, CategoryTheory.GrothendieckTopology.OneHypercover.isLimitMultifork, CategoryTheory.GrothendieckTopology.OneHypercoverFamily.isSheaf_iff, CategoryTheory.Presheaf.isSheaf_iff_of_isGeneratedByOneHypercovers, CategoryTheory.PreOneHypercover.Homotopy.isLimitMultiforkEquiv, CategoryTheory.GrothendieckTopology.HOneHypercover.isCofiltered_of_hasPullbacks, CategoryTheory.GrothendieckTopology.OneHypercover.glueMorphisms, CategoryTheory.Presieve.isSheafFor_sigmaDesc_iff]
   E1: auto
+lower:
+  CategoryTheory.GrothendieckTopology.HOneHypercover.isCofiltered_of_hasPullbacks: "a structural fact about the index category HOneHypercover of 1-hypercovers up to homotopy, which makes colimits over it filtered; it follows from OneHypercover.cylinder"
 families: []
 requires: [V24.C04, V25.C06]
 reads_with: []
@@ -66,7 +68,7 @@ The class `GrothendieckTopology.IsGeneratedByOneHypercovers J` says that the 1-h
 
 #### Presheaves of types
 
-For a presheaf of types, the module `Mathlib.CategoryTheory.Sites.Hypercover.SheafOfTypes` gives a version of the condition that is local. The structure `PreOneHypercover.IsStronglySheafFor E F` asks that $F$ is a sheaf for the presieve `presieve₀` of $E$ and separated for each sieve of the 1-part. The weaker `PreOneHypercover.IsStronglySeparatedFor` asks separation for both. The definition `PreOneHypercover.IsStronglySheafFor.amalgamate` glues a compatible family, and `PreOneHypercover.IsStronglySheafFor.isLimitMultifork` gives the limit property. A sheaf satisfies the strong condition for each 1-hypercover, by `GrothendieckTopology.OneHypercover.isStronglySheafFor`.
+For a presheaf of types, the module `Mathlib.CategoryTheory.Sites.Hypercover.SheafOfTypes` gives a version of the condition that is local. The structure `PreOneHypercover.IsStronglySheafFor E F` asks that $F$ is a sheaf for the presieve `presieve₀` of $E$ and separated for each sieve of the 1-part. The weaker `PreOneHypercover.IsStronglySeparatedFor` asks separation for both. The definition `PreOneHypercover.IsStronglySheafFor.amalgamate` glues a compatible family, and `PreOneHypercover.IsStronglySheafFor.isLimitMultifork` gives the limit property. A sheaf satisfies the strong condition for each 1-hypercover, by `GrothendieckTopology.OneHypercover.isStronglySheafFor`. Section 5 of this chapter proves these results and treats the homotopies of refinements.
 
 The lemma `GrothendieckTopology.OneHypercover.isSheafFor_of_pullback` says that the sheaf property for a presieve $R$ is local on the target: if $F$ is a sheaf for $J$, $E$ is a 1-hypercover, and $F$ is a sheaf for the pullbacks of $R$ to the $X_i$ and to the $Y_j$, then $F$ is a sheaf for $R$. With pairwise pullbacks, `PreZeroHypercover.sectionsEquivOfHasPullbacks` identifies the sections of the multicospan with the compatible families on the 0-hypercover.
 

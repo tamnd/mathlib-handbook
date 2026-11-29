@@ -13,6 +13,11 @@ modules:
 explains:
   E2: [CategoryTheory.Functor.IsCoverDense, CategoryTheory.Functor.IsCoverDense.restrictHomEquivHom, CategoryTheory.Functor.IsCoverDense.iso_of_restrict_iso, CategoryTheory.Functor.IsDenseSubsite, CategoryTheory.Functor.IsDenseSubsite.sheafEquiv, CategoryTheory.Functor.isEquivalence_of_isOneHypercoverDense, CategoryTheory.Functor.sheafInducedTopologyEquivOfIsCoverDense, CategoryTheory.Equivalence.sheafCongr, CategoryTheory.GrothendieckTopology.over, CategoryTheory.GrothendieckTopology.mem_over_iff]
   E1: auto
+lower:
+  CategoryTheory.Functor.IsCoverDense.iso_of_restrict_iso: "a consequence of Functor.IsCoverDense.sheafIso, treated in Section 4"
+  CategoryTheory.Functor.IsDenseSubsite: "the hypothesis class of the comparison lemma, a cover dense functor that is locally full and locally faithful and whose topology is induced"
+  CategoryTheory.Functor.IsDenseSubsite.sheafEquiv: "the equivalence packaged from the instance that the pushforward is an equivalence, proved in the modules DenseSubsite.SheafEquiv and DenseSubsite.OneHypercoverDense"
+  CategoryTheory.Equivalence.sheafCongr: "the equivalence of sheaf categories along an equivalence of sites, given by precomposition"
 families: []
 requires: [V24.C02, V24.C05, V25.C06]
 reads_with: []
