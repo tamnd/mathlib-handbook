@@ -9,8 +9,12 @@ modules:
   - Mathlib.Analysis.Calculus.BumpFunction.SmoothApprox
   - Mathlib.Analysis.Calculus.ContDiff.Convolution
 explains:
-  E2: [ContDiffBumpBase, IsOpen.exists_contDiff_support_eq, ContDiffBump.normed, ContDiffBump.integral_normed, HasCompactSupport.hasFDerivAt_convolution_right, ContDiffBump.dist_normed_convolution_le, ContDiffBump.convolution_tendsto_right_of_continuous, ContinuousMap.dense_setOfPred_contDiff]
+  E2: [ContDiffBumpBase, IsOpen.exists_contDiff_support_eq, ContDiffBump.normed, ContDiffBump.integral_normed, HasCompactSupport.hasFDerivAt_convolution_right, ContDiffBump.dist_normed_convolution_le, ContDiffBump.convolution_tendsto_right_of_continuous, ContDiffBump.ae_convolution_tendsto_right_of_locallyIntegrable, ContinuousMap.dense_setOfPred_contDiff]
   E1: auto
+lower:
+  ContDiffBumpBase: "the data behind the class HasContDiffBump, used only through the type ContDiffBump and its coercion to a function"
+  ContDiffBump.convolution_tendsto_right_of_continuous: "a special case of ContDiffBump.convolution_tendsto_right, for one continuous function and a fixed point of evaluation"
+  ContDiffBump.ae_convolution_tendsto_right_of_locallyIntegrable: "the almost everywhere form of ContDiffBump.convolution_tendsto_right, a corollary of the Lebesgue differentiation theorem VitaliFamily.ae_tendsto_average_norm_sub"
 families: []
 requires: [V17.C02, V16, V18]
 reads_with: []
@@ -39,7 +43,13 @@ The section uses the class $C^n$ and the smoothness of compositions of Sections 
 
 #### Where the instances come from
 
-The structure `ContDiffBumpBase E` holds a function `toFun : ℝ → E → ℝ` with these properties, for every $R > 1$: the values are in $[0, 1]$, the function is even in $x$, it is $1$ on the closed unit ball, its support is the open ball of radius $R$, and `uncurry toFun` is smooth on $(1, \infty) \times E$. The class `HasContDiffBump E` says that such a structure exists. A term `f : ContDiffBump c` with radii $r_{\mathrm{in}} < r_{\mathrm{out}}$ then coerces to the function
+**Definition (ContDiffBumpBase).** Let $E$ be a real normed space. A *bump base* on $E$ is a function $\beta : \mathbb{R} \times E \to \mathbb{R}$ such that, for every $R > 1$ and every $x \in E$: $0 \le \beta(R, x) \le 1$, $\beta(R, -x) = \beta(R, x)$, $\beta(R, x) = 1$ if $\|x\| \le 1$, the support of $\beta(R, \cdot)$ is the open ball of radius $R$ at $0$, and $\beta$ is smooth on $(1, \infty) \times E$.
+
+A bump base is the data from which all the bump functions of $E$ are made: one function $\beta(R, \cdot)$ for each ratio $R$ of the two radii, moved by a dilation and a translation.
+
+- `ContDiffBumpBase`: the structure of a function `toFun : ℝ → E → ℝ` with the five properties of the definition as fields.
+
+The field `toFun` of `ContDiffBumpBase E` is the function $\beta$ of the definition in curried form, and the smoothness field is stated for `uncurry toFun` on $(1, \infty) \times E$. The class `HasContDiffBump E` says that such a structure exists. A term `f : ContDiffBump c` with radii $r_{\mathrm{in}} < r_{\mathrm{out}}$ then coerces to the function
 $$x \mapsto \mathrm{toFun}\,(r_{\mathrm{out}} / r_{\mathrm{in}})\,\bigl(r_{\mathrm{in}}^{-1} \cdot (x - c)\bigr).$$
 The joint smoothness in $R$ and $x$ is the reason that a bump function depends smoothly on its radii and its center.
 
@@ -91,6 +101,16 @@ The module `Mathlib.Analysis.Calculus.BumpFunction.Convolution` uses the normed 
 - `ContDiffBump.convolution_tendsto_right_of_continuous`: for continuous $g$ and a family $\varphi_i$ with $r_{\mathrm{out}} \to 0$, the convolutions tend to $g(x_0)$ at every point.
 - `ContDiffBump.convolution_tendsto_right`: a version where the functions $g_i$ and the points of evaluation also vary.
 - `ContDiffBump.ae_convolution_tendsto_right_of_locallyIntegrable`: for a locally integrable $g$, the convergence holds almost everywhere, under the condition $r_{\mathrm{out}} \le K r_{\mathrm{in}}$. This is a form of the differentiation theorem of Lebesgue.
+
+In the two statements below, $G$ is a finite-dimensional real normed space of dimension $d$ with an additive Haar measure $\mu$, $E'$ is a real Banach space, and $(\varphi_i)$ is a family of bump functions at $0$ along a filter $l$, normed to integral $1$, with $r_{\mathrm{out}}(\varphi_i) \to 0$.
+
+**Proposition.** If $g : G \to E'$ is continuous, then $(\varphi_i \star g)(x_0) \to g(x_0)$ along $l$ for every $x_0 \in G$.
+
+*Proof.* Apply `ContDiffBump.convolution_tendsto_right` (Section 6) to the constant family $g_i = g$ and the constant points $x_0$. A continuous function is strongly measurable. The limit $g(y) \to g(x_0)$ as $y \to x_0$ does not depend on $i$, so it is also a limit along the product of $l$ with the filter of neighbourhoods of $x_0$, which is the last hypothesis of that theorem. $\square$
+
+**Proposition.** Let $g : G \to E'$ be locally integrable, and assume that $r_{\mathrm{out}}(\varphi_i) \le K \, r_{\mathrm{in}}(\varphi_i)$ for a constant $K$ and all $i$ near $l$. Then $(\varphi_i \star g)(x_0) \to g(x_0)$ along $l$ for $\mu$-almost every $x_0 \in G$.
+
+*Proof idea.* By the differentiation theorem of Lebesgue for the Besicovitch family of closed balls (`VitaliFamily.ae_tendsto_average_norm_sub` with `Besicovitch.vitaliFamily`), for almost every $x_0$ the average of $\|g(y) - g(x_0)\|$ on the closed ball $\bar B(x_0, r)$ tends to $0$ as $r \to 0$. Fix such a point $x_0$ and put $r_i = r_{\mathrm{out}}(\varphi_i)$. The function $y \mapsto \varphi_i(x_0 - y)$ has integral $1$, its support is in $\bar B(x_0, r_i)$, and it is at most $K^d / \mu(\bar B(x_0, r_i))$ by `ContDiffBump.normed_le_div_measure_closedBall_rOut`. Thus $\|(\varphi_i \star g)(x_0) - g(x_0)\|$ is at most $K^d$ times the average of $\|g(y) - g(x_0)\|$ on $\bar B(x_0, r_i)$, which tends to $0$. The last step is `MeasureTheory.tendsto_integral_smul_of_tendsto_average_norm_sub`.
 
 #### Density of smooth functions
 

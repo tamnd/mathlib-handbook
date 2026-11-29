@@ -8,8 +8,12 @@ modules:
   - Mathlib.Analysis.ODE.Transform
 explains:
   E3: [IsIntegralCurveOn, gronwallBound, norm_le_gronwallBound_of_norm_deriv_right_le, ODE_solution_unique]
-  E2: [IsIntegralCurve, IsIntegralCurveAt, gronwallBound_of_K_ne_0, gronwallBound_ε0, hasDerivAt_gronwallBound, dist_le_of_trajectories_ODE, dist_le_of_approx_trajectories_ODE, ODE_solution_unique_of_mem_Icc, ODE_solution_unique_univ, discrete_gronwall, IsIntegralCurveOn.comp_mul]
+  E2: [IsIntegralCurve, IsIntegralCurveAt, gronwallBound_of_K_ne_0, gronwallBound_ε0, hasDerivAt_gronwallBound, dist_le_of_trajectories_ODE, dist_le_of_approx_trajectories_ODE, ODE_solution_unique_of_mem_Icc, ODE_solution_unique_univ, discrete_gronwall, IsIntegralCurveOn.comp_mul, discrete_gronwall_prod_general, discrete_gronwall_Ico]
   E1: auto
+lower:
+  discrete_gronwall: "the discrete analogue of norm_le_gronwallBound_of_norm_deriv_right_le, proved from discrete_gronwall_prod_general and the bound 1 + c at most exp c"
+  discrete_gronwall_prod_general: "the induction step behind discrete_gronwall, an exact unrolling of the recursive bound"
+  discrete_gronwall_Ico: "discrete_gronwall with the sums taken up to a fixed end index, so that one bound holds on a whole range"
 families: []
 requires: [V13.C03, V15.C03, V15.C05, V17.C01, V17.C03]
 reads_with: ["MIL"]
@@ -143,6 +147,34 @@ The theorem, with the bounds `dist (f' t) (v t (f t)) ≤ εf` and the conclusio
 <?decl dist_le_of_approx_trajectories_ODE?>
 :::
 
+The same argument works for sequences, with sums in place of integrals. This is the form for the error of a numerical method such as Euler's method.
+
+**Lemma (Unrolled recursive bound).** Let $R$ be an ordered commutative semiring and let $u, b, c : \mathbb{N} \to R$. Assume $u_{n+1} \le c_n u_n + b_n$ and $0 \le c_n$ for all $n \ge n_0$. Then for all $n \ge n_0$
+$$u_n \le u_{n_0} \prod_{i=n_0}^{n-1} c_i + \sum_{k=n_0}^{n-1} b_k \prod_{i=k+1}^{n-1} c_i.$$
+
+*Proof.* Induction on $n$. For $n = n_0$ the sum is empty and the product is $1$. For the step, $c_n \ge 0$ lets one multiply the bound for $u_n$ by $c_n$, so $u_{n+1} \le c_n u_n + b_n$ is at most $c_n$ times the right side for $n$, plus $b_n$. The factor $c_n$ goes into each product, and $b_n$ is the new term of the sum, with an empty product. $\square$
+
+::: mathlib
+`discrete_gronwall_prod_general` · `Mathlib.Analysis.ODE.DiscreteGronwall`
+
+The lemma, with `Finset.Ico n₀ n` for the range of the sums and products. The classes are `CommSemiring R`, `PartialOrder R` and `IsOrderedRing R`.
+
+<?decl discrete_gronwall_prod_general?>
+:::
+
+**Proposition (Discrete Grönwall inequality).** Let $u, b, c : \mathbb{N} \to \mathbb{R}$ with $u_{n_0} \ge 0$, and assume $u_{n+1} \le (1 + c_n) u_n + b_n$, $c_n \ge 0$ and $b_n \ge 0$ for all $n \ge n_0$. Then for all $n \ge n_0$
+$$u_n \le \Big(u_{n_0} + \sum_{k=n_0}^{n-1} b_k\Big) \exp\Big(\sum_{i=n_0}^{n-1} c_i\Big).$$
+
+*Proof.* Apply the lemma to the factors $1 + c_n \ge 0$. Since $1 + c \le e^c$, each product of factors $1 + c_i$ over a part of the range is at most $\exp(S)$, with $S = \sum_{i=n_0}^{n-1} c_i$, because all $c_i \ge 0$. With $u_{n_0} \ge 0$ and $b_k \ge 0$ the right side of the lemma is at most $u_{n_0} e^S + \sum_k b_k e^S$. $\square$
+
+::: mathlib
+`discrete_gronwall` · `Mathlib.Analysis.ODE.DiscreteGronwall`
+
+The proposition. The form `discrete_gronwall_Ico` takes the sums up to a fixed index $n_1$ and gives one bound for all $n$ with $n_0 \le n < n_1$, since the terms of the sums are nonnegative.
+
+<?decl discrete_gronwall?>
+:::
+
 ### Examples
 
 **Example (The sine field).** Let $E = \mathbb{R}$ and $v(t, x) = \sin x$. By the mean value theorem $|\sin x - \sin y| \le |x - y|$, so $K = 1$. The constant curve $0$ is a solution. Let $x$ be the solution with $x(0) = 0.01$ (it exists by Section 2). The distance theorem gives $|x(t)| \le 0.01\, e^{t}$ for $t \ge 0$. While $x$ is small, $\sin x \approx x$ and the bound is close to the truth. For large $t$ it is poor: $x(t)$ stays below the constant solution $\pi$, by uniqueness.
@@ -155,7 +187,7 @@ is also a solution: for $t > c$, $x_c'(t) = \frac12(t - c) = \sqrt{x_c(t)}$, and
 
 ### The library around it
 
-The files of `Mathlib.Analysis.ODE` have one pattern. A statement on $[a, b]$ uses `ContinuousOn` on `Set.Icc a b` and right derivatives `HasDerivWithinAt _ _ (Set.Ici t) t` on `Set.Ico a b`. A statement with `_of_mem` assumes the Lipschitz condition only on sets `s t` that the curves stay in. `Mathlib.Analysis.ODE.Transform` shifts time with `IsIntegralCurve.comp_add` and rescales it with `IsIntegralCurveOn.comp_mul`. `Mathlib.Analysis.ODE.DiscreteGronwall` has the discrete inequality `discrete_gronwall`: from $u_{n+1} \le (1 + c_n)u_n + b_n$ with $c_n, b_n \ge 0$ it gives $u_n \le (u_{n_0} + \sum b_k)\exp(\sum c_k)$, the form used for the error of Euler's method.
+The files of `Mathlib.Analysis.ODE` have one pattern. A statement on $[a, b]$ uses `ContinuousOn` on `Set.Icc a b` and right derivatives `HasDerivWithinAt _ _ (Set.Ici t) t` on `Set.Ico a b`. A statement with `_of_mem` assumes the Lipschitz condition only on sets `s t` that the curves stay in. `Mathlib.Analysis.ODE.Transform` shifts time with `IsIntegralCurve.comp_add` and rescales it with `IsIntegralCurveOn.comp_mul`. `Mathlib.Analysis.ODE.DiscreteGronwall` has the discrete inequality `discrete_gronwall` of the last proposition.
 
 Common errors of a learner:
 

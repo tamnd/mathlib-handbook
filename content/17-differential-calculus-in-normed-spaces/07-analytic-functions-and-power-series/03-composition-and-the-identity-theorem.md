@@ -12,8 +12,12 @@ modules:
   - Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic
 explains:
   E3: [AnalyticAt.comp, AnalyticAt.mul, AnalyticAt.eventually_eq_zero_or_eventually_ne_zero, AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq, AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq]
-  E2: [AnalyticAt.add, AnalyticAt.pow, AnalyticAt.inv, AnalyticAt.div, analyticAt_inverse, HasFPowerSeriesAt.comp, FormalMultilinearSeries.comp, HasFPowerSeriesAt.locally_ne_zero, AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero, AnalyticAt.exists_eventuallyEq_pow_smul_ne_zero_iff, AnalyticAt.frequently_zero_iff_eventually_zero, HasFPowerSeriesAt.apply_eq_zero, OpenPartialHomeomorph.hasFPowerSeriesAt_symm, FormalMultilinearSeries.leftInv]
+  E2: [AnalyticAt.add, AnalyticAt.pow, AnalyticAt.inv, AnalyticAt.div, analyticAt_inverse, HasFPowerSeriesAt.comp, FormalMultilinearSeries.comp, HasFPowerSeriesAt.locally_ne_zero, AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero, AnalyticAt.exists_eventuallyEq_pow_smul_ne_zero_iff, AnalyticAt.frequently_zero_iff_eventually_zero, HasFPowerSeriesAt.apply_eq_zero, OpenPartialHomeomorph.hasFPowerSeriesAt_symm, FormalMultilinearSeries.leftInv, FormalMultilinearSeries.comp_assoc]
   E1: auto
+lower:
+  HasFPowerSeriesAt.comp: "the series form of AnalyticAt.comp, with the composite series FormalMultilinearSeries.comp"
+  FormalMultilinearSeries.comp_assoc: "an algebraic identity of FormalMultilinearSeries.comp, a regrouping of the sums over compositions by Composition.sigmaEquivSigmaPi"
+  OpenPartialHomeomorph.hasFPowerSeriesAt_symm: "the series form under OpenPartialHomeomorph.analyticAt_symm, with the formal inverse FormalMultilinearSeries.leftInv"
 families: []
 requires: [V17.C04, V17.C05, V17.C06, V13.C06]
 reads_with: ["MIL"]
@@ -76,6 +80,18 @@ The statement is `AnalyticAt 𝕜 g (f x) → AnalyticAt 𝕜 f x → AnalyticAt
 <?decl AnalyticAt.comp?>
 :::
 
+**Proposition (The composite series).** Let $f$ have the expansion $p$ at $x$ and $g$ the expansion $q$ at $f(x)$. Then $g \circ f$ has at $x$ the expansion $q \circ p$, where $(q \circ p)_n(y_1, \dots, y_n)$ is the sum over the compositions $(n_1, \dots, n_m)$ of $n$ of $q_m$ applied to $p_{n_1}, \dots, p_{n_m}$ on consecutive blocks of the variables.
+
+*Proof.* The proof above works with $p_n(y^n)$ in place of $a_n t^n$ and the norms $\|p_n\|$ in place of $|a_n|$. For small $\|y\|$ the family $q_m\big(p_{n_1}(y^{n_1}), \dots, p_{n_m}(y^{n_m})\big)$, indexed by $m$ and the compositions, is absolutely summable. Summing first over the compositions with $m$ fixed and then over $m$ gives $g(f(x + y))$. Summing with $n = n_1 + \dots + n_m$ fixed gives $\sum_n (q \circ p)_n(y^n)$. $\square$
+
+- `HasFPowerSeriesAt.comp`: `HasFPowerSeriesAt g q (f x) → HasFPowerSeriesAt f p x → HasFPowerSeriesAt (g ∘ f) (q.comp p) x`.
+
+**Proposition (Associativity of the composition).** For formal multilinear series $p$ from $E$ to $F$, $q$ from $F$ to $G$ and $r$ from $G$ to $H$, $(r \circ q) \circ p = r \circ (q \circ p)$.
+
+*Proof.* Fix $n$. The term of degree $n$ on the left is a sum over pairs $(c, d)$: a composition $c$ of $n$ into $m$ blocks and a composition $d$ of $m$ into $k$ groups. On the right it is a sum over a composition $e$ of $n$ into $k$ blocks and a composition of each block of $e$. Merging the blocks of $c$ in each group of $d$ gives $e$, and this is a bijection between the two index sets. Corresponding terms are the same value of $r_k$, so the two sums are equal. $\square$
+
+- `FormalMultilinearSeries.comp_assoc`: `(r.comp q).comp p = r.comp (q.comp p)`. The bijection of the proof is `Composition.sigmaEquivSigmaPi`.
+
 **Corollary (Inverses).** Let $f : E \to \mathcal{A}$ be analytic at $x$ with $f(x)$ invertible. Then $y \mapsto f(y)^{-1}$ is analytic at $x$.
 
 *Proof.* By the composition theorem it suffices that $\mathrm{Inv}$ is analytic at each invertible $u$. For $\|h\| < \|u^{-1}\|^{-1}$,
@@ -128,7 +144,7 @@ From `hf : AnalyticOnNhd 𝕜 f U`, `hg : AnalyticOnNhd 𝕜 g U`, `hU : IsPreco
 
 **Theorem (Analytic inverse function theorem).** Let $E$ and $F$ be Banach spaces, let $f$ be analytic at $a$, and let $Df(a)$ be invertible. Then the local inverse of $f$ from Chapter 6 is analytic at $f(a)$.
 
-This section does not prove the theorem. One proof solves $q \circ p = \mathrm{id}$ for the coefficients of $q$ degree by degree and then bounds them. For $\mathbb{K} = \mathbb{R}$ or $\mathbb{C}$, it also follows from the smooth inverse function theorem of Chapter 6 with $n = \omega$, because Mathlib defines $C^\omega$ as analytic.
+*Proof idea.* Solve $q \circ p = \mathrm{id}$ degree by degree. In degree $n$ the coefficient $q_n$ appears only in the term $q_n(p_1, \dots, p_1)$, so $q_n$ is determined by $q_1, \dots, q_{n-1}$ and the inverse of $p_1$. A bound on $\|q_n\|$ shows that $q$ has a positive radius. By the composite series, the sum of $q$ composed with $f$ is the identity near $a$, so the sum of $q$ is the local inverse of $f$ near $f(a)$. The module `Mathlib.Analysis.Analytic.Inverse` follows this plan, with `FormalMultilinearSeries.leftInv_comp` and `FormalMultilinearSeries.radius_rightInv_pos_of_radius_pos`. For $\mathbb{K} = \mathbb{R}$ or $\mathbb{C}$, it also follows from the smooth inverse function theorem of Chapter 6 with $n = \omega$, because Mathlib defines $C^\omega$ as analytic.
 
 ::: mathlib
 `OpenPartialHomeomorph.hasFPowerSeriesAt_symm` · `Mathlib.Analysis.Analytic.Inverse`

@@ -8,4 +8,6 @@ Section 2 defines directional derivatives, partial derivatives, the Jacobian mat
 
 Section 3 proves Euler's identity $Df(x)x = k f(x)$ for a homogeneous map of degree $k$, in a local form that also covers positively homogeneous maps such as a norm, and shows that a homogeneous map of degree $1$ that is differentiable at $0$ is linear.
 
-The chapter needs Volume 7, the normed spaces and filters of Volume 13, and Volume 15, Chapter 3. Chapter 2 proves the rules of calculus and Chapter 3 the mean value inequality, and the later chapters use both in the inverse function theorem, Taylor's formula and differential equations.
+Section 4 defines the gradient relations along a filter, within a set and at a point, defines conformal maps, and proves that a derivative $f'$ between inner product spaces is conformal exactly when $\langle f'u, f'v\rangle = c\langle u, v\rangle$ for a constant $c > 0$.
+
+The chapter needs Volume 7, the normed spaces and filters of Volume 13, and Volume 15, Chapter 3, and Section 4 also needs Chapters 2, 6 and 7 of Volume 16. Chapter 2 proves the rules of calculus and Chapter 3 the mean value inequality, and the later chapters use both in the inverse function theorem, Taylor's formula and differential equations.

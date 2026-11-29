@@ -16,6 +16,8 @@ explains:
   E3: [HasFDerivAt, fderiv, HasFDerivAt.unique, HasFDerivAt.continuousAt, Differentiable, DifferentiableOn]
   E2: [DifferentiableAt, hasFDerivAt_iff_isLittleO_nhds_zero, HasFDerivAt.fderiv, fderiv_zero_of_not_differentiableAt, ContinuousLinearMap.hasFDerivAt, hasFDerivAt_const, HasFDerivAtFilter]
   E1: auto
+lower:
+  HasFDerivAtFilter: "the common structure under HasFDerivAt, HasFDerivWithinAt and HasStrictFDerivAt, used through these three relations"
 families: []
 requires: [V07, V13, V15.C03]
 reads_with: ["MIL"]
@@ -54,6 +56,8 @@ So $\|f(x + h) - f(x) - Lh\|/\|h\| \to 0$ as $h \to 0$. The next theorem shows t
 <?decl HasFDerivAt?>
 <?decl hasFDerivAt_iff_isLittleO_nhds_zero?>
 :::
+
+**Definition (Derivative along a filter).** Let $L$ be a filter on $E \times E$. A map $f'\in L(E, F)$ is a *derivative of $f$ along $L$* if $f(y) - f(z) - f'(y - z) = o(y - z)$ as $(y, z)$ tends along $L$. In Mathlib this is the structure `HasFDerivAtFilter f f' L`, and the derivative at $x$ is the case $L = \mathcal{N}(x) \times \{x\}$, with the first point near $x$ and the second point equal to $x$.
 
 **Definition (The derivative function in Mathlib).** For $f : E \to F$ and $x \in E$, $\operatorname{fderiv} f\,x \in L(E, F)$ is the derivative of $f$ at $x$ if $f$ is differentiable at $x$, and $0$ otherwise.
 
@@ -197,7 +201,7 @@ The file `FDeriv.Congr` moves a derivative from one function to another that agr
 
 The file `FDeriv.RestrictScalars` compares derivatives over two fields, for example $\mathbb{C}$ and $\mathbb{R}$. `HasFDerivAt.restrictScalars 𝕜` turns a $\mathbb{C}$-derivative into an $\mathbb{R}$-derivative, and `DifferentiableAt.fderiv_restrictScalars` states that the $\mathbb{R}$-derivative is the $\mathbb{C}$-derivative seen as an $\mathbb{R}$-linear map. The converse fails in general: `differentiableAt_iff_restrictScalars` states that a real-differentiable map is complex-differentiable exactly when its real derivative is the restriction of a $\mathbb{C}$-linear map, which is the Cauchy-Riemann condition.
 
-The files `Conformal.NormedSpace` and `Conformal.InnerProduct` define `ConformalAt f x` for maps between real normed spaces: the map is differentiable at $x$ and its derivative is a conformal linear map, as `conformalAt_iff_isConformalMap_fderiv` states with `IsConformalMap`. `ConformalAt.differentiableAt` and `ConformalAt.comp` give the expected closure facts. In an inner product space, `conformalAt_iff` reads the condition from a known derivative $f'$: there is $c > 0$ with $\langle f'u, f'v\rangle = c\langle u, v\rangle$ for all $u, v$. `conformalFactorAt` names this $c$, and `conformalFactorAt_pos` states that it is positive.
+The files `Conformal.NormedSpace` and `Conformal.InnerProduct` define `ConformalAt f x` for maps between real normed spaces: the map is differentiable at $x$ and its derivative is a conformal linear map, as `conformalAt_iff_isConformalMap_fderiv` states with `IsConformalMap`. `ConformalAt.differentiableAt` and `ConformalAt.comp` give the expected closure facts. In an inner product space, `conformalAt_iff` reads the condition from a known derivative $f'$: there is $c > 0$ with $\langle f'u, f'v\rangle = c\langle u, v\rangle$ for all $u, v$. `conformalFactorAt` names this $c$, and `conformalFactorAt_pos` states that it is positive. Section 4 proves this test and gives examples.
 
 The file `DiffContOnCl` defines `DiffContOnCl 𝕜 f s`: $f$ is differentiable on $s$ and continuous on the closure of $s$. This is the hypothesis of the maximum modulus principle and of the Cauchy integral formula in later volumes. `DiffContOnCl.differentiableAt` needs $s$ open, `DiffContOnCl.continuousOn` gives continuity on `closure s`, and `DifferentiableOn.diffContOnCl_ball` gives the property on a ball from differentiability on a set that contains the closed ball. `DiffContOnCl.comp` needs `Set.MapsTo g t s`.
 

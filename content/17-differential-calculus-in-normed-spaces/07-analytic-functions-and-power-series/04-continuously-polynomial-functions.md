@@ -8,8 +8,16 @@ modules:
   - Mathlib.Analysis.Analytic.Polynomial
   - Mathlib.Analysis.Calculus.ContDiff.CPolynomial
 explains:
-  E2: [HasFiniteFPowerSeriesOnBall, CPolynomialAt, FormalMultilinearSeries.sum_of_finite, HasFiniteFPowerSeriesOnBall.changeOrigin, isOpen_cpolynomialAt, ContinuousMultilinearMap.hasFiniteFPowerSeriesOnBall, ContinuousLinearMap.hasFPowerSeriesOnBall_bilinear, CPolynomialAt.contDiffAt, AnalyticOnNhd.eval_polynomial]
+  E2: [HasFiniteFPowerSeriesOnBall, CPolynomialAt, FormalMultilinearSeries.sum_of_finite, HasFiniteFPowerSeriesOnBall.changeOrigin, isOpen_cpolynomialAt, ContinuousMultilinearMap.hasFiniteFPowerSeriesOnBall, ContinuousLinearMap.hasFPowerSeriesOnBall_bilinear, CPolynomialAt.contDiffAt, AnalyticOnNhd.eval_polynomial, CPolynomialAt.analyticAt, CPolynomialOn.analyticOnNhd, FormalMultilinearSeries.changeOrigin_finite_of_finite, FormalMultilinearSeries.hasFiniteFPowerSeriesOnBall_of_finite, HasFiniteFPowerSeriesAt.hasFPowerSeriesAt]
   E1: auto
+lower:
+  CPolynomialAt.analyticAt: "the bridge from CPolynomialAt to AnalyticAt, by HasFiniteFPowerSeriesAt.hasFPowerSeriesAt"
+  CPolynomialOn.analyticOnNhd: "CPolynomialAt.analyticAt at each point of the set"
+  FormalMultilinearSeries.changeOrigin_finite_of_finite: "the vanishing lemma behind HasFiniteFPowerSeriesOnBall.changeOrigin"
+  FormalMultilinearSeries.hasFiniteFPowerSeriesOnBall_of_finite: "the finite case of FormalMultilinearSeries.hasFPowerSeriesOnBall, on the whole space by FormalMultilinearSeries.sum_of_finite"
+  HasFiniteFPowerSeriesAt.hasFPowerSeriesAt: "the projection that forgets the field finite of HasFiniteFPowerSeriesOnBall"
+  HasFiniteFPowerSeriesOnBall.changeOrigin: "the finite form of HasFPowerSeriesOnBall.changeOrigin, which needs no completeness"
+  isOpen_cpolynomialAt: "the finite form of isOpen_analyticAt, a corollary of HasFiniteFPowerSeriesOnBall.changeOrigin"
 families: []
 requires: [V17.C04, V16]
 reads_with: []
@@ -49,15 +57,45 @@ The number $n$ is a strict bound: the series has its nonzero terms among $p_0, \
 
 *Proof.* All terms with index $m \ge n$ are zero. A series with finitely many nonzero terms converges in every normed space to the sum of these terms. The bound $\|p_m\| r^m \le C$ holds for every $r$ with $C = \max_{m < n} \|p_m\| r^m$, so the radius is $\infty$ by Section 1. $\square$
 
-This is `FormalMultilinearSeries.sum_of_finite`, with `FormalMultilinearSeries.hasSum_of_finite` for the convergence and `FormalMultilinearSeries.hasFiniteFPowerSeriesOnBall_of_finite` for the statement that `p.sum` has the finite series `p` on the whole space. The lemma `FormalMultilinearSeries.continuousOn_of_finite` gives the continuity of `p.sum`, again without completeness.
+This is `FormalMultilinearSeries.sum_of_finite`, with `FormalMultilinearSeries.hasSum_of_finite` for the convergence.
+
+**Corollary (The sum of a finite series).** If $p_m = 0$ for $m \ge n$, then the sum of $p$ has the finite series $p$ with bound $n$ at $0$, on the ball of radius $\infty$.
+
+*Proof.* By the theorem the radius of $p$ is $\infty$, and for each $y$ the series $\sum_m p_m(y^m)$ converges to the value of the sum at $0 + y$. The vanishing for $m \ge n$ is the hypothesis. $\square$
+
+- `FormalMultilinearSeries.hasFiniteFPowerSeriesOnBall_of_finite`: `(∀ m, n ≤ m → p m = 0) → HasFiniteFPowerSeriesOnBall p.sum p 0 n ⊤`.
+
+**Proposition (Finite series are power series).** If $f$ has a finite series $p$ at $x$, then $f$ has the expansion $p$ at $x$. So a function that is continuously polynomial at $x$ is analytic at $x$, and a function that is continuously polynomial on a set $s$ is analytic at each point of $s$.
+
+*Proof.* A finite series on a ball is an expansion on this ball with the extra condition $p_m = 0$ for $m \ge n$, so it suffices to forget the condition. Analyticity at $x$ asks for an expansion at $x$, and analyticity on $s$ asks for it at each point of $s$. $\square$
+
+- `HasFiniteFPowerSeriesAt.hasFPowerSeriesAt`: `HasFiniteFPowerSeriesAt f p x n → HasFPowerSeriesAt f p x`.
+- `CPolynomialAt.analyticAt`: `CPolynomialAt 𝕜 f x → AnalyticAt 𝕜 f x`.
+- `CPolynomialOn.analyticOnNhd`: `CPolynomialOn 𝕜 f s → AnalyticOnNhd 𝕜 f s`.
+
+The lemma `FormalMultilinearSeries.continuousOn_of_finite` gives the continuity of `p.sum`, again without completeness.
 
 **Theorem (Change of origin).** Let $f$ have a finite series $p$ at $x$ with bound $n$ on the ball of radius $r$, and let $\|y\| < r$. Then $f$ has the finite series `p.changeOrigin y` at $x + y$ with the same bound $n$ on the ball of radius $r - \|y\|$.
 
-*Proof sketch.* The $k$th coefficient of `p.changeOrigin y` is a sum over $l$ of terms built from $p_{k + l}$ with $l$ arguments equal to $y$. If $k \ge n$, then $k + l \ge n$ for every $l$, so all these terms vanish. This gives the bound $n$ for the new series (`FormalMultilinearSeries.changeOrigin_finite_of_finite`). For $k < n$ the sum over $l$ is finite, so it exists in every normed space. The identity $(p.\mathrm{changeOrigin}\ y)(z) = p(y + z)$ is a rearrangement of a finite sum (`FormalMultilinearSeries.changeOrigin_eval_of_finite`). $\square$
+**Lemma (The bound survives the change of origin).** If $p_m = 0$ for $m \ge n$, then $(p.\mathrm{changeOrigin}\ y)_k = 0$ for each $y$ and each $k \ge n$.
 
-This is `HasFiniteFPowerSeriesOnBall.changeOrigin`. With $r = \infty$ in the main examples, it shows that a function with a finite series on a ball is continuously polynomial at every point of the ball (`HasFiniteFPowerSeriesOnBall.cpolynomialAt_of_mem` and `HasFiniteFPowerSeriesOnBall.cpolynomialOn`). The consequence is `isOpen_cpolynomialAt`: the set of points where $f$ is continuously polynomial is open. The analytic analogue, `AnalyticAt.eventually_analyticAt`, needs `[CompleteSpace F]`; this one does not.
+*Proof.* The $k$th coefficient of `p.changeOrigin y` is a sum over $l$ of terms built from $p_{k + l}$ with $l$ arguments equal to $y$. If $k \ge n$, then $k + l \ge n$ for every $l$, so all these terms vanish. $\square$
 
-The rest of `CPolynomialDef` is the expected API. The lemmas `HasFiniteFPowerSeriesAt.of_le` and `HasFiniteFPowerSeriesOnBall.of_le` raise the bound $n$. The lemmas `HasFiniteFPowerSeriesOnBall.mono` and `HasFiniteFPowerSeriesOnBall.comp_sub` shrink the ball and translate the function. Congruence goes through `CPolynomialAt.congr` and `CPolynomialAt_congr` for functions that agree near $x$, and `CPolynomialOn.congr` for functions that agree on an open set. A series with bound $0$ is zero near $x$ (`HasFiniteFPowerSeriesAt.eventually_zero_of_bound_zero`), and a series with bound $1$ makes $f$ constant near $x$ (`HasFiniteFPowerSeriesAt.eventually_const_of_bound_one`). The implications to the analytic world are `CPolynomialAt.analyticAt`, `CPolynomialOn.analyticOnNhd`, `CPolynomialOn.analyticOn` and `CPolynomialAt.analyticWithinAt`, and the continuity lemmas are `CPolynomialAt.continuousAt`, `CPolynomialOn.continuousOn` and `CPolynomialOn.continuous`.
+- `FormalMultilinearSeries.changeOrigin_finite_of_finite`: `(∀ m, n ≤ m → p m = 0) → ∀ {k}, n ≤ k → p.changeOrigin x k = 0`.
+
+*Proof of the theorem.* The lemma gives the bound $n$ for the new series. For $k < n$ the sum over $l$ is finite, so it exists in every normed space. The identity $(p.\mathrm{changeOrigin}\ y)(z) = p(y + z)$ is a rearrangement of a finite sum (`FormalMultilinearSeries.changeOrigin_eval_of_finite`). $\square$
+
+- `HasFiniteFPowerSeriesOnBall.changeOrigin`: `HasFiniteFPowerSeriesOnBall f p x n r → ‖y‖₊ < r → HasFiniteFPowerSeriesOnBall f (p.changeOrigin y) (x + y) n (r - ‖y‖₊)`, with no completeness of $F$.
+
+With $r = \infty$ in the main examples, it shows that a function with a finite series on a ball is continuously polynomial at every point of the ball (`HasFiniteFPowerSeriesOnBall.cpolynomialAt_of_mem` and `HasFiniteFPowerSeriesOnBall.cpolynomialOn`).
+
+**Corollary (An open set).** The set of the points where $f$ is continuously polynomial is open.
+
+*Proof.* Let $f$ have a finite series at $x$ on the ball $B(x, r)$. By the theorem, $f$ has a finite series at each point $x + y$ with $\|y\| < r$. So the ball $B(x, r)$ lies in the set. $\square$
+
+- `isOpen_cpolynomialAt`: `IsOpen {x | CPolynomialAt 𝕜 f x}`. The analytic analogue, `AnalyticAt.eventually_analyticAt`, needs `[CompleteSpace F]`; this one does not.
+
+The rest of `CPolynomialDef` is the expected API. The lemmas `HasFiniteFPowerSeriesAt.of_le` and `HasFiniteFPowerSeriesOnBall.of_le` raise the bound $n$. The lemmas `HasFiniteFPowerSeriesOnBall.mono` and `HasFiniteFPowerSeriesOnBall.comp_sub` shrink the ball and translate the function. Congruence goes through `CPolynomialAt.congr` and `CPolynomialAt_congr` for functions that agree near $x$, and `CPolynomialOn.congr` for functions that agree on an open set. A series with bound $0$ is zero near $x$ (`HasFiniteFPowerSeriesAt.eventually_zero_of_bound_zero`), and a series with bound $1$ makes $f$ constant near $x$ (`HasFiniteFPowerSeriesAt.eventually_const_of_bound_one`). The other implications to the analytic world are `CPolynomialOn.analyticOn` and `CPolynomialAt.analyticWithinAt`, and the continuity lemmas are `CPolynomialAt.continuousAt`, `CPolynomialOn.continuousOn` and `CPolynomialOn.continuous`.
 
 #### Linear and bilinear maps
 

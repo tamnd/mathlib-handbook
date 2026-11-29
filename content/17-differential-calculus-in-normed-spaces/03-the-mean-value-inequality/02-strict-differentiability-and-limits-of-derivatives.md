@@ -8,8 +8,11 @@ modules:
   - Mathlib.Analysis.Calculus.LogDerivUniformlyOn
 explains:
   E3: [HasStrictFDerivAt, hasFDerivAt_of_tendstoUniformlyOn, hasFDerivAt_tsum, hasFDerivAt_of_tendstoUniformly, differentiable_tsum]
-  E2: [hasStrictFDerivAt_iff_isLittleO, HasStrictFDerivAt.hasFDerivAt, HasStrictFDerivAt.exists_lipschitzOnWith, hasFDerivAt_of_tendstoLocallyUniformlyOn, hasDerivAt_of_tendstoUniformly, hasDerivAt_tsum, hasFDerivAt_tsum_of_isPreconnected, fderiv_tsum]
+  E2: [hasStrictFDerivAt_iff_isLittleO, HasStrictFDerivAt.hasFDerivAt, HasStrictFDerivAt.exists_lipschitzOnWith, hasFDerivAt_of_tendstoLocallyUniformlyOn, hasDerivAt_of_tendstoUniformly, hasDerivAt_tsum, hasFDerivAt_tsum_of_isPreconnected, fderiv_tsum, hasFDerivAt_of_tendstoUniformlyOnFilter, uniformCauchySeqOnFilter_of_fderiv]
   E1: auto
+lower:
+  hasFDerivAt_of_tendstoUniformlyOnFilter: "the local filter form behind hasFDerivAt_of_tendstoUniformlyOn, with the same proof"
+  uniformCauchySeqOnFilter_of_fderiv: "Step 1 of the proof of hasFDerivAt_of_tendstoUniformlyOn, stated as a lemma on uniform Cauchy sequences"
 families: []
 requires: [V17.C01, V17.C02, V15.C01, V15.C03]
 reads_with: ["MIL"]
@@ -109,6 +112,21 @@ The three terms have norms at most $\varepsilon\|h\|$ by Steps 1 and 2 and the c
 <?decl hasFDerivAt_of_tendstoLocallyUniformlyOn?>
 <?decl hasDerivAt_of_tendstoUniformly?>
 :::
+
+The proof uses the sequence only near $x$ and for large $n$. This gives two local forms. In both, fix $x \in E$, and assume that there are $N$ and $r > 0$ such that $f_n$ has the derivative $Df_n(y)$ at each $y \in B(x, r)$ for $n \ge N$.
+
+**Lemma (Uniform Cauchy sequences from derivatives).** Assume that the sequence $Df_n$ is uniformly Cauchy on a ball around $x$ and that $(f_n(x))$ is a Cauchy sequence. Then $(f_n)$ is uniformly Cauchy on a ball around $x$.
+
+*Proof.* Let $\varepsilon > 0$, and shrink $r$ so that $\|Df_m(w) - Df_n(w)\| \le \varepsilon$ for $m, n \ge N$ and $w \in B(x, r)$. Step 1 of the last proof gives $\|(f_m - f_n)(y) - (f_m - f_n)(x)\| \le \varepsilon r$ for $y \in B(x, r)$. Take $N$ larger, with $\|f_m(x) - f_n(x)\| \le \varepsilon$ for $m, n \ge N$. Then $\|f_m(y) - f_n(y)\| \le \varepsilon(r + 1)$ for all $y \in B(x, r)$. $\square$
+
+**Proposition (Limits of derivatives, local form).** Assume that $Df_n \to G$ uniformly on a ball around $x$, and that $f_n(y) \to g(y)$ for each $y$ in a ball around $x$. Then $g$ has the derivative $G(x)$ at $x$.
+
+*Proof.* Steps 1 to 3 of the proof of the theorem use only the points of a ball $B(x, r)$ and the indices $n \ge N$. The hypotheses give such a ball and such indices for each $\varepsilon > 0$, so the same steps apply. $\square$
+
+In Mathlib, "uniformly on a ball around $x$ for large $n$" is uniform convergence on the product filter `l ×ˢ 𝓝 x`:
+
+- `hasFDerivAt_of_tendstoUniformlyOnFilter`: the proposition, from `TendstoUniformlyOnFilter f' g' l (𝓝 x)`. Mathlib derives `hasFDerivAt_of_tendstoLocallyUniformlyOn` from it, and then `hasFDerivAt_of_tendstoUniformlyOn`.
+- `uniformCauchySeqOnFilter_of_fderiv`: the lemma, from `UniformCauchySeqOnFilter f' l (𝓝 x)` and `Cauchy (map (fun n => f n x) l)`.
 
 **Theorem (Limits of derivatives on the whole space).** Let $f_n : E \to F$ be differentiable, with $f_n(z) \to g(z)$ for each $z \in E$ and $Df_n \to G$ uniformly on $E$. Then $g$ is differentiable with $Dg(x) = G(x)$ for each $x \in E$.
 

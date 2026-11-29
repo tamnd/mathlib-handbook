@@ -20,6 +20,8 @@ explains:
   E3: [HasLineDerivAt, HasFDerivWithinAt, tangentConeAt, UniqueDiffWithinAt, lineDeriv, gradient]
   E2: [HasFDerivAt.hasLineDerivAt, DifferentiableAt.lineDeriv_eq_fderiv, hasGradientAt_iff_hasFDerivAt, fderivWithin, HasFDerivWithinAt.fderivWithin, UniqueDiffOn, uniqueDiffOn_convex, mem_tangentConeAt_of_seq, hasFDerivAt_update]
   E1: auto
+lower:
+  UniqueDiffOn: "UniqueDiffWithinAt at each point of the set, the set form used as the hypothesis of the rules for fderivWithin"
 families: []
 requires: [V07, V13, V15.C03]
 reads_with: ["MIL"]
@@ -92,7 +94,7 @@ The motivation is to turn the linear form $Df(x)$ into a vector of $E$, the dire
 
 **Definition (Derivative within a set).** Let $s \subseteq E$, $x \in s$ and $f : s \to F$. A map $L \in L(E, F)$ is a *derivative of $f$ at $x$ within $s$* if $f(y) = f(x) + L(y - x) + o(\|y - x\|)$ as $y \to x$ with $y \in s$.
 
-**Definition (Tangent cone).** The *tangent cone* $T_s(x)$ is the set of the vectors $v \in E$ for which there are sequences $c_n \in \mathbb{K}$ and $d_n \in E$ with $x + d_n \in s$, $d_n \to 0$ and $c_n d_n \to v$. The set $s$ has *unique differentials at $x$* if the linear span of $T_s(x)$ is dense in $E$ and $x \in \overline{s}$.
+**Definition (Tangent cone).** The *tangent cone* $T_s(x)$ is the set of the vectors $v \in E$ for which there are sequences $c_n \in \mathbb{K}$ and $d_n \in E$ with $x + d_n \in s$, $d_n \to 0$ and $c_n d_n \to v$. The set $s$ has *unique differentials at $x$* if the linear span of $T_s(x)$ is dense in $E$ and $x \in \overline{s}$. The set $s$ has *unique differentials* if it has unique differentials at each of its points.
 
 For an open $s$ the tangent cone is all of $E$. For a line $\ell$ in $\mathbb{R}^2$ through $x$ it is $\ell - x$, and its span is not dense.
 

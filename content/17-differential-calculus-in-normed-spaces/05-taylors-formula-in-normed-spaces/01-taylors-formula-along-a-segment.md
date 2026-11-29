@@ -8,6 +8,9 @@ explains:
   E3: [taylorWithinEval, map_add_eq_sum_add_integral_iteratedFDeriv, taylor_mean_remainder_lagrange, taylor_mean_remainder_cauchy, taylor_integral_remainder_of_absolutelyContinuous]
   E2: [taylor_mean_remainder_bound, taylor_integral_remainder, ContDiffAt.deriv_fderiv_add_smul, DifferentiableAt.deriv_comp_add_smul, taylor_isLittleO_univ, taylor_within_apply, exists_taylor_mean_remainder_bound]
   E1: auto
+lower:
+  exists_taylor_mean_remainder_bound: "the form of taylor_mean_remainder_bound with an unknown constant, from the bound on the compact interval"
+  taylor_integral_remainder: "the one-variable form of map_add_eq_sum_add_integral_iteratedFDeriv, by the fundamental theorem of calculus"
 families: []
 requires: [V17.C03, V17.C04, V15.C03, V15.C04, V18]
 reads_with: ["MIL"]
@@ -106,6 +109,16 @@ For `f : ℝ → E` of class $C^{n+1}$ on `Icc a b` and a bound `C` on `iterated
 <?decl taylor_integral_remainder?>
 <?decl taylor_isLittleO_univ?>
 :::
+
+**Corollary (Bound with an unknown constant).** Let $f : \mathbb{R} \to E$ be of class $C^{n+1}$ on $[a, b]$, with the derivatives within $[a, b]$. Then there is $C$ with $\|f(x) - T_n(x)\| \le C(x - a)^{n+1}$ for all $x \in [a, b]$, where $T_n$ has the center $a$.
+
+*Proof.* The derivative $f^{(n+1)}$ is continuous on the compact interval $[a, b]$, so it has a bound $C'$. The bound of `taylor_mean_remainder_bound` gives the claim with $C = C'/n!$. $\square$
+
+**Proposition (Integral remainder in one variable).** Let $F$ be a Banach space, $I$ the closed interval between $x_0$ and $x$, and $f : \mathbb{R} \to F$ of class $C^{n+1}$ on $I$. Then $f(x) - T_n(x) = \int_{x_0}^{x} \frac{(x - t)^n}{n!} f^{(n+1)}(t)\,dt$, with the derivatives within $I$ and the center $x_0$.
+
+*Proof.* Let $G(t) = \sum_{k \le n}\frac{(x - t)^k}{k!}f^{(k)}(t)$. Then $G(x) - G(x_0)$ is the left side, and the same telescoping sum as above gives $G'(t) = \frac{(x - t)^n}{n!}f^{(n+1)}(t)$, a continuous function on $I$. The fundamental theorem of calculus of Volume 18 gives the formula. $\square$
+
+Section 3 proves the Peano form for curves on a convex set, `taylor_isLittleO`, without an intermediate point.
 
 The index of this edition has no declaration for the bound with $(n+1)!$ in several variables, and none for the Peano form for maps on a normed space $E$.
 

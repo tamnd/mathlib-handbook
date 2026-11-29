@@ -6,8 +6,15 @@ modules:
   - Mathlib.Analysis.ODE.ExistUnique
 explains:
   E3: [IsPicardLindelof, ODE.picard, IsPicardLindelof.exists_eq_forall_mem_Icc_hasDerivWithinAt]
-  E2: [ODE.picard_apply, ODE.hasDerivWithinAt_picard_Icc, ODE.FunSpace, ODE.FunSpace.next, ODE.FunSpace.exists_contractingWith_iterate_next, ODE.FunSpace.exists_isFixedPt_next, IsPicardLindelof.exists_eq_forall_mem_Icc_eq_picard, IsPicardLindelof.of_time_independent, IsPicardLindelof.of_contDiffAt_one, IsPicardLindelof.exists_forall_mem_closedBall_eq_hasDerivWithinAt_lipschitzOnWith, ContDiffAt.exists_forall_mem_closedBall_exists_eq_forall_mem_Ioo_hasDerivAt]
+  E2: [ODE.picard_apply, ODE.hasDerivWithinAt_picard_Icc, ODE.FunSpace, ODE.FunSpace.next, ODE.FunSpace.exists_contractingWith_iterate_next, ODE.FunSpace.exists_isFixedPt_next, IsPicardLindelof.exists_eq_forall_mem_Icc_eq_picard, IsPicardLindelof.of_time_independent, IsPicardLindelof.of_contDiffAt_one, IsPicardLindelof.exists_forall_mem_closedBall_eq_hasDerivWithinAt_lipschitzOnWith, ContDiffAt.exists_forall_mem_closedBall_exists_eq_forall_mem_Ioo_hasDerivAt, IsPicardLindelof.exists_forall_mem_closedBall_eq_forall_mem_Icc_hasDerivWithinAt, IsPicardLindelof.exists_forall_mem_closedBall_eq_hasDerivWithinAt_continuousOn, ContDiffAt.exists_forall_mem_closedBall_exists_eq_forall_mem_Ioo_hasDerivAt₀, ContDiffAt.exists_eventually_eq_hasDerivAt]
   E1: auto
+lower:
+  IsPicardLindelof.exists_forall_mem_closedBall_eq_hasDerivWithinAt_lipschitzOnWith: "adds to IsPicardLindelof.exists_forall_mem_closedBall_eq_forall_mem_Icc_hasDerivWithinAt the Lipschitz bound in the initial value that dist_le_of_trajectories_ODE gives"
+  ContDiffAt.exists_forall_mem_closedBall_exists_eq_forall_mem_Ioo_hasDerivAt: "the theorem IsPicardLindelof.exists_eq_forall_mem_Icc_hasDerivWithinAt applied to the constants of IsPicardLindelof.of_contDiffAt_one"
+  IsPicardLindelof.exists_forall_mem_closedBall_eq_forall_mem_Icc_hasDerivWithinAt: "the theorem IsPicardLindelof.exists_eq_forall_mem_Icc_hasDerivWithinAt with one solution chosen for each initial value"
+  IsPicardLindelof.exists_forall_mem_closedBall_eq_hasDerivWithinAt_continuousOn: "a corollary of IsPicardLindelof.exists_forall_mem_closedBall_eq_hasDerivWithinAt_lipschitzOnWith and the bound on the speed of the solutions"
+  ContDiffAt.exists_forall_mem_closedBall_exists_eq_forall_mem_Ioo_hasDerivAt₀: "the case x = x₀ of ContDiffAt.exists_forall_mem_closedBall_exists_eq_forall_mem_Ioo_hasDerivAt"
+  ContDiffAt.exists_eventually_eq_hasDerivAt: "ContDiffAt.exists_forall_mem_closedBall_exists_eq_forall_mem_Ioo_hasDerivAt with the solutions collected in one map near the point and the time"
 families: []
 requires: [V13.C03, V15.C05, V17.C01, V17.C03, V17.C04]
 reads_with: ["MIL"]
@@ -118,7 +125,15 @@ The theorem: from `IsPicardLindelof f t₀ x₀ a r L K` and `x ∈ closedBall x
 <?decl IsPicardLindelof.exists_eq_forall_mem_Icc_hasDerivWithinAt?>
 :::
 
-The solutions depend continuously on the initial value: for two initial values $x, y \in \bar B(x_0, r)$ the distance theorem of Section 1 gives $\|\alpha_x(t) - \alpha_y(t)\| \le e^{K|t - t_0|}\|x - y\|$, since both curves stay in $\bar B$. Mathlib states this as `IsPicardLindelof.exists_forall_mem_closedBall_eq_hasDerivWithinAt_lipschitzOnWith`.
+**Corollary (Solutions for all initial values).** Under the hypotheses of the theorem there is a map $\alpha : \bar B(x_0, r) \times J \to E$ with these properties. For each $x \in \bar B(x_0, r)$ the curve $\alpha_x = \alpha(x, \cdot)$ is a solution on $J$ with $\alpha_x(t_0) = x$. For each $t \in J$ the map $x \mapsto \alpha(x, t)$ is Lipschitz on $\bar B(x_0, r)$. The map $\alpha$ is continuous on $\bar B(x_0, r) \times J$.
+
+*Proof.* For each $x$ choose the solution $\alpha_x$ of the theorem. Both $\alpha_x$ and $\alpha_y$ stay in $\bar B$, so the distance theorem of Section 1 gives $\|\alpha_x(t) - \alpha_y(t)\| \le e^{K|t - t_0|}\|x - y\|$. This is the Lipschitz bound, with the constant $e^{K(t_{\max} - t_{\min})}$. Each $\alpha_x$ has a derivative of norm at most $L$ on $J$, so $\|\alpha_x(t) - \alpha_x(s)\| \le L|t - s|$ by the mean value inequality. Then $\|\alpha(x, t) - \alpha(y, s)\| \le L|t - s| + e^{K(t_{\max} - t_{\min})}\|x - y\|$, and this gives the continuity. $\square$
+
+The three parts of the corollary are three theorems of Mathlib:
+
+- `IsPicardLindelof.exists_forall_mem_closedBall_eq_forall_mem_Icc_hasDerivWithinAt`: one map `α : E → ℝ → E` that gives a solution for each `x ∈ closedBall x₀ r`.
+- `IsPicardLindelof.exists_forall_mem_closedBall_eq_hasDerivWithinAt_lipschitzOnWith`: the same map, with `LipschitzOnWith L'` in `x` for each time.
+- `IsPicardLindelof.exists_forall_mem_closedBall_eq_hasDerivWithinAt_continuousOn`: a map `α : E × ℝ → E` with `ContinuousOn α (closedBall x₀ r ×ˢ Icc tmin tmax)`.
 
 **Theorem (Local flows of $C^1$ fields).** Let $E$ be a Banach space and let $f : E \to E$ be $C^1$ near $x_0$. Then there are $r > 0$ and $\varepsilon > 0$ such that for each $x \in \bar B(x_0, r)$ and each $t_0$ there is a curve $\alpha$ with $\alpha(t_0) = x$ and $\alpha'(t) = f(\alpha(t))$ for $|t - t_0| < \varepsilon$.
 
@@ -131,6 +146,12 @@ The theorem, from `ContDiffAt ℝ 1 f x₀`. The intermediate step is `IsPicardL
 
 <?decl ContDiffAt.exists_forall_mem_closedBall_exists_eq_forall_mem_Ioo_hasDerivAt?>
 :::
+
+**Corollary (The local flow as one map).** Under the hypotheses of the theorem there is a map $\alpha : E \to \mathbb{R} \to E$ with this property: for all $(x, t)$ near $(x_0, t_0)$, $\alpha_x(t_0) = x$ and $\alpha_x'(t) = f(\alpha_x(t))$. In particular there is a solution $\alpha$ with $\alpha(t_0) = x_0$ on an interval $(t_0 - \varepsilon, t_0 + \varepsilon)$.
+
+*Proof.* Take $r$ and $\varepsilon$ from the theorem. For $x \in \bar B(x_0, r)$ choose the curve $\alpha_x$ of the theorem, and for other $x$ let $\alpha_x$ be any curve. The set $B(x_0, r) \times (t_0 - \varepsilon, t_0 + \varepsilon)$ is a neighbourhood of $(x_0, t_0)$, and both properties hold on it. The second claim is the case $x = x_0$. $\square$
+
+The first claim is `ContDiffAt.exists_eventually_eq_hasDerivAt`, with the filter `𝓝 x₀ ×ˢ 𝓝 t₀`. The case $x = x_0$ is `ContDiffAt.exists_forall_mem_closedBall_exists_eq_forall_mem_Ioo_hasDerivAt₀`.
 
 ### Examples
 
