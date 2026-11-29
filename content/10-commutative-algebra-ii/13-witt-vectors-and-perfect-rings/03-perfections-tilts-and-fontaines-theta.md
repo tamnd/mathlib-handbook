@@ -8,7 +8,7 @@ modules:
   - Mathlib.RingTheory.Perfectoid.FontaineTheta
   - Mathlib.RingTheory.Perfectoid.BDeRham
 explains:
-  E2: [Perfection, Perfection.coeff, Perfection.lift, PerfectionMap, PreTilt, Perfection.teichmuller, PreTilt.untilt, WittVector.fontaineTheta, WittVector.fontaineTheta_teichmuller, BDeRhamPlus]
+  E2: [Perfection.coeff, Perfection.lift, PerfectionMap, PreTilt, Perfection.teichmuller, PreTilt.untilt, WittVector.fontaineTheta, WittVector.fontaineTheta_teichmuller, BDeRhamPlus]
   E1: auto
 families: []
 requires: [V10.C03, V10.C06, V10.C08]
@@ -37,7 +37,7 @@ These are the first objects of $p$-adic Hodge theory. Mathlib also defines the p
 
 #### The perfection
 
-The module `Mathlib.RingTheory.Perfection` defines `Perfection R p`. It is the subring `Perfection.subring` of sequences $f : \mathbb{N} \to R$ with $f(n + 1)^p = f(n)$. The ring maps `Perfection.coeff R p n` give the coordinates, and `Perfection.coeff_mk` computes them. The perfection is perfect, by the instance `Perfection.instPerfectRing`. Its Frobenius shifts the coordinates, `Perfection.coeff_iterate_frobenius`, and its inverse is `Perfection.pthRoot`.
+The module `Mathlib.RingTheory.Perfection` defines `Perfection R p`. It is the subring `Perfection.subring` of sequences $f : \mathbb{N} \to R$ with $f(n + 1)^p = f(n)$. The ring maps `Perfection.coeff R p n` give the coordinates, and `Perfection.coeff_mk` computes them. The perfection is perfect, by the instance `Perfection.instPerfectRing`. Its Frobenius shifts the coordinates, `Perfection.coeff_iterate_frobenius`, and its inverse is `Perfection.pthRoot`. Section 4 of this chapter defines the perfection in full and proves these facts.
 
 **Theorem.** Let $P$ be perfect of characteristic $p$ and $S$ of characteristic $p$. Composition with the zeroth coordinate is a bijection from ring maps $P \to \operatorname{Perf}(S)$ to ring maps $P \to S$.
 

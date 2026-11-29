@@ -1,0 +1,201 @@
+---
+title: The Zariski topology from first principles
+kind: theory
+modules:
+  - Mathlib.RingTheory.Spectrum.Prime.Defs
+  - Mathlib.RingTheory.Spectrum.Prime.Basic
+  - Mathlib.RingTheory.Spectrum.Prime.Topology
+explains:
+  E3: [PrimeSpectrum, PrimeSpectrum.zariskiTopology]
+  E1: auto
+families: []
+requires: [V06.C02, V09]
+reads_with: []
+lean: []
+mathlib: e54979a532247ae4eb9d5578a8fd40a1bc332101
+status: drafted
+drafted_by: writer@claude-opus-5-5
+reviewed_by: []
+---
+
+## The Zariski topology from first principles
+
+### Overview
+
+Section 1 of this chapter surveys the library of the prime spectrum. This section builds the space from the start and proves its first properties in full. The set $\operatorname{Spec} R$ of the prime ideals of a commutative ring $R$ becomes a topological space when the closed sets are the zero loci $V(S)$. The proof that these sets satisfy the axioms of the closed sets of a topology uses one property of a prime ideal: if it contains a product of two ideals, then it contains one of them.
+
+The section then proves that the sets $D(f)$ form a basis, that the closed points are the maximal ideals, and that the space is compact. The last fact needs the existence of maximal ideals, which Volume 6, Chapter 2, Section 3 proves with Zorn's lemma.
+
+The examples compute the spectra of $\mathbb{Z}$, $\mathbb{Z}/6$ and $\mathbb{Z}_{(p)}$. They show that the Zariski topology is far from Hausdorff.
+
+### Definitions
+
+Let $R$ be a commutative ring. An ideal $\mathfrak p$ of $R$ is prime if $\mathfrak p \ne R$ and $ab \in \mathfrak p$ implies $a \in \mathfrak p$ or $b \in \mathfrak p$ (Volume 6, Chapter 2, Section 3).
+
+**Definition (Prime spectrum).** The prime spectrum of $R$ is the set
+$$\operatorname{Spec} R = \{\mathfrak p : \mathfrak p \text{ is a prime ideal of } R\}.$$
+It is partially ordered by inclusion of ideals. For a subset $S \subseteq R$, the zero locus of $S$ is $V(S) = \{\mathfrak p \in \operatorname{Spec} R : S \subseteq \mathfrak p\}$. For $f \in R$, the basic open set of $f$ is $D(f) = \operatorname{Spec} R \setminus V(\{f\}) = \{\mathfrak p : f \notin \mathfrak p\}$.
+
+The motivation is geometric. For $R = \mathbb{C}[x]$, a point $a \in \mathbb{C}$ gives the maximal ideal $(x - a)$, and a polynomial $f$ vanishes at $a$ exactly when $f \in (x - a)$. So an element of $R$ is a function on $\operatorname{Spec} R$, and the zero locus $V(S)$ is the set of the common zeros of the functions in $S$. The primes, and not only the maximal ideals, are the points, because primes pull back along ring maps. A ring map $\varphi : R \to A$ gives a map $\operatorname{Spec} A \to \operatorname{Spec} R$, $\mathfrak q \mapsto \varphi^{-1}(\mathfrak q)$, by the theorem on preimages of Volume 6, Chapter 2, Section 3. The preimage of a maximal ideal need not be maximal: the inclusion $\mathbb{Z} \to \mathbb{Q}$ pulls back $(0)$ to $(0)$.
+
+The first properties follow from the definition. The zero ring has no prime ideals, since a prime is a proper ideal. Each maximal ideal is prime, so a maximal ideal is a point. If $S \subseteq T$, then $V(T) \subseteq V(S)$.
+
+::: mathlib
+`PrimeSpectrum` · `Mathlib.RingTheory.Spectrum.Prime.Defs`
+
+`PrimeSpectrum R` is a structure over a commutative semiring `R`, with a field `PrimeSpectrum.asIdeal` and a proof `PrimeSpectrum.isPrime` that this ideal is prime. Two points are equal when their ideals are equal, `PrimeSpectrum.ext`, and the order is inclusion, `PrimeSpectrum.asIdeal_le_asIdeal`. The textbook works with a set of ideals; `PrimeSpectrum.equivSubtype` identifies the structure with the subtype of prime ideals.
+
+<?decl PrimeSpectrum?>
+:::
+
+**Definition (Zariski topology).** The Zariski topology on $\operatorname{Spec} R$ is the topology whose closed sets are the zero loci $V(S)$, for all subsets $S \subseteq R$. The theorem on the Zariski topology below shows that these sets are the closed sets of a topology.
+
+The definition makes each element $f \in R$ behave like a continuous function: the set where $f$ vanishes is closed, and the set $D(f)$ where it does not vanish is open. The first properties: a set $U$ is open if and only if $U = \operatorname{Spec} R \setminus V(S)$ for some $S$, each $D(f)$ is open, $D(1) = \operatorname{Spec} R$ and $D(0) = \emptyset$.
+
+::: mathlib
+`PrimeSpectrum.zariskiTopology` · `Mathlib.RingTheory.Spectrum.Prime.Topology`
+
+The instance `PrimeSpectrum.zariskiTopology` is built with `TopologicalSpace.ofClosed` from the family of the sets `PrimeSpectrum.zeroLocus s`. Its closed sets are given by `PrimeSpectrum.isClosed_iff_zeroLocus` and its open sets by `PrimeSpectrum.isOpen_iff`. Mathlib takes the zero locus of a set, as the textbook does; `PrimeSpectrum.isClosed_iff_zeroLocus_ideal` and `PrimeSpectrum.isClosed_iff_zeroLocus_radical_ideal` give the forms with an ideal and with a radical ideal.
+
+<?decl PrimeSpectrum.zariskiTopology?>
+:::
+
+### Theorems and proofs
+
+Write $(S)$ for the ideal generated by a subset $S$ of $R$.
+
+**Theorem (Rules for zero loci).** Let $S$, $T$ and $S_i$ for $i$ in an index set be subsets of $R$, and let $I$ and $J$ be ideals of $R$.
+
+1. $V(S) = V((S))$.
+2. $V(\emptyset) = V(\{0\}) = \operatorname{Spec} R$ and $V(R) = V(\{1\}) = \emptyset$.
+3. $V(\bigcup_i S_i) = \bigcap_i V(S_i)$.
+4. $V(I) \cup V(J) = V(I \cap J) = V(IJ)$.
+
+*Proof.* (1) A prime $\mathfrak p$ is an ideal. So $\mathfrak p$ contains $S$ if and only if it contains the smallest ideal that contains $S$, which is $(S)$.
+
+(2) Each ideal contains $0$, so each prime is in $V(\{0\})$, and $V(\emptyset) \supseteq V(\{0\})$. A prime is a proper ideal, so it does not contain $1$, and $V(\{1\})$ is empty. Since $\{1\} \subseteq R$, also $V(R) \subseteq V(\{1\}) = \emptyset$.
+
+(3) A prime $\mathfrak p$ contains $\bigcup_i S_i$ if and only if it contains each $S_i$, that is, if and only if $\mathfrak p \in V(S_i)$ for each $i$.
+
+(4) The ideals satisfy $IJ \subseteq I \cap J \subseteq I$ and $I \cap J \subseteq J$. Since $V$ reverses inclusions, $V(I) \cup V(J) \subseteq V(I \cap J) \subseteq V(IJ)$. For the converse, let $\mathfrak p \in V(IJ)$ and assume $\mathfrak p \notin V(I)$. Then there is $a \in I$ with $a \notin \mathfrak p$. Let $b \in J$. Then $ab \in IJ \subseteq \mathfrak p$. Since $\mathfrak p$ is prime and $a \notin \mathfrak p$, $b \in \mathfrak p$. So $J \subseteq \mathfrak p$, and $\mathfrak p \in V(J)$. This gives $V(IJ) \subseteq V(I) \cup V(J)$. $\square$
+
+Rule 4 is the only place where the primality of the points enters. For a set of ideals that are not prime, the union of two zero loci need not be a zero locus.
+
+**Theorem (The Zariski topology is a topology).** The family $\{V(S) : S \subseteq R\}$ contains $\emptyset$ and $\operatorname{Spec} R$, and it is closed under arbitrary intersections and under finite unions. So it is the family of the closed sets of a topology on $\operatorname{Spec} R$.
+
+*Proof.* By Rule 2, $\emptyset = V(\{1\})$ and $\operatorname{Spec} R = V(\emptyset)$. Let $(V(S_i))_i$ be a family of zero loci. By Rule 3, $\bigcap_i V(S_i) = V(\bigcup_i S_i)$, which is a zero locus. Let $V(S)$ and $V(T)$ be two zero loci. By Rule 1 and Rule 4,
+$$V(S) \cup V(T) = V((S)) \cup V((T)) = V((S) \cap (T)),$$
+which is a zero locus. By induction, a finite union of zero loci is a zero locus. The complements of a family of sets with these properties are the open sets of a topology: the complement of an intersection is a union, and the complement of a finite union is a finite intersection. $\square$
+
+::: mathlib
+`PrimeSpectrum.union_zeroLocus` · `Mathlib.RingTheory.Spectrum.Prime.Basic`
+
+The step for finite unions in the construction of `PrimeSpectrum.zariskiTopology` is `PrimeSpectrum.union_zeroLocus`, which states $V(S) \cup V(T) = V((S) \cap (T))$ as in the proof. The other steps are `PrimeSpectrum.zeroLocus_univ` and `PrimeSpectrum.zeroLocus_iUnion`. The forms with ideals are `PrimeSpectrum.zeroLocus_inf` and `PrimeSpectrum.zeroLocus_mul`.
+
+<?decl PrimeSpectrum.union_zeroLocus?>
+:::
+
+**Theorem (Basic open sets).** For $f, g \in R$, $D(fg) = D(f) \cap D(g)$. The sets $D(f)$ for $f \in R$ form a basis of the Zariski topology.
+
+*Proof.* Let $\mathfrak p$ be a prime. If $f \in \mathfrak p$ or $g \in \mathfrak p$, then $fg \in \mathfrak p$, since $\mathfrak p$ is an ideal. Conversely, if $fg \in \mathfrak p$, then $f \in \mathfrak p$ or $g \in \mathfrak p$, since $\mathfrak p$ is prime. So $fg \notin \mathfrak p$ if and only if $f \notin \mathfrak p$ and $g \notin \mathfrak p$. This is $D(fg) = D(f) \cap D(g)$.
+
+Each $D(f)$ is open, as the complement of $V(\{f\})$. Let $U$ be open and let $\mathfrak p \in U$. Write $U = \operatorname{Spec} R \setminus V(S)$. Since $\mathfrak p \notin V(S)$, there is $f \in S$ with $f \notin \mathfrak p$. So $\mathfrak p \in D(f)$. Let $\mathfrak q \in D(f)$. Then $f \notin \mathfrak q$, so $S \not\subseteq \mathfrak q$, and $\mathfrak q \notin V(S)$. So $D(f) \subseteq U$. Each open set is thus a union of basic open sets. $\square$
+
+::: mathlib
+`PrimeSpectrum.isTopologicalBasis_basic_opens` · `Mathlib.RingTheory.Spectrum.Prime.Topology`
+
+In Mathlib, `PrimeSpectrum.basicOpen f` is an element of `TopologicalSpace.Opens`, not only a set, so it carries its openness with it. The basis is the range of these sets, and the product rule is `PrimeSpectrum.basicOpen_mul`, stated with the infimum of open sets.
+
+<?decl PrimeSpectrum.isTopologicalBasis_basic_opens?>
+:::
+
+**Theorem (Closures and closed points).** Let $T \subseteq \operatorname{Spec} R$, and let $I(T) = \bigcap_{\mathfrak p \in T} \mathfrak p$, with $I(\emptyset) = R$.
+
+1. The closure of $T$ is $V(I(T))$.
+2. The closure of $\{\mathfrak p\}$ is $V(\mathfrak p)$. So $\mathfrak q$ is in the closure of $\{\mathfrak p\}$ if and only if $\mathfrak p \subseteq \mathfrak q$.
+3. A point $\mathfrak p$ is closed if and only if $\mathfrak p$ is a maximal ideal.
+4. The space $\operatorname{Spec} R$ is $T_0$: for two distinct points, there is an open set that contains one of them and not the other.
+
+*Proof.* (1) Each $\mathfrak p \in T$ contains $I(T)$, so $T \subseteq V(I(T))$, and $V(I(T))$ is closed. Let $V(S)$ be a closed set that contains $T$. Then $S \subseteq \mathfrak p$ for each $\mathfrak p \in T$, so $S \subseteq I(T)$, and $V(I(T)) \subseteq V(S)$. So $V(I(T))$ is the smallest closed set that contains $T$.
+
+(2) For $T = \{\mathfrak p\}$, $I(T) = \mathfrak p$. Apply (1).
+
+(3) By (2), $\{\mathfrak p\}$ is closed if and only if $V(\mathfrak p) = \{\mathfrak p\}$, that is, if and only if no prime strictly contains $\mathfrak p$. If $\mathfrak p$ is maximal, no proper ideal strictly contains $\mathfrak p$, so no prime does. Conversely, assume that no prime strictly contains $\mathfrak p$. The ideal $\mathfrak p$ is proper, so by Krull's theorem on the existence of maximal ideals (Volume 6, Chapter 2, Section 3) there is a maximal ideal $\mathfrak m \supseteq \mathfrak p$. The ideal $\mathfrak m$ is prime, so $\mathfrak m = \mathfrak p$, and $\mathfrak p$ is maximal.
+
+(4) Let $\mathfrak p \ne \mathfrak q$. Then $\mathfrak p \not\subseteq \mathfrak q$ or $\mathfrak q \not\subseteq \mathfrak p$. Assume $\mathfrak p \not\subseteq \mathfrak q$; the other case is symmetric. By (2), $\mathfrak q$ is not in the closure of $\{\mathfrak p\}$. So the complement of this closure is an open set that contains $\mathfrak q$ and not $\mathfrak p$. $\square$
+
+The order of the points goes up: a point specializes to the points above it. The generic points are the minimal primes, and the closed points are the maximal ideals.
+
+::: mathlib
+`PrimeSpectrum.closure_singleton` · `Mathlib.RingTheory.Spectrum.Prime.Topology`
+
+Part 1 is `PrimeSpectrum.zeroLocus_vanishingIdeal_eq_closure`, with `PrimeSpectrum.vanishingIdeal` for $I(T)$. Part 2 is `PrimeSpectrum.closure_singleton` and `PrimeSpectrum.le_iff_specializes`, part 3 is `PrimeSpectrum.isClosed_singleton_iff_isMaximal`, and part 4 is the instance `PrimeSpectrum.instT0Space`.
+
+<?decl PrimeSpectrum.closure_singleton?>
+:::
+
+**Theorem (Nonempty and compact).** The space $\operatorname{Spec} R$ is nonempty if and only if $R$ is not the zero ring. The space $\operatorname{Spec} R$ is compact: each cover of $\operatorname{Spec} R$ by open sets has a finite subcover.
+
+The idea of the compactness proof is to translate a cover by basic open sets into an equation $1 = r_1 f_1 + \cdots + r_n f_n$. An equation in a ring uses finitely many terms, and these terms give the finite subcover.
+
+*Proof.* If $R = 0$, then $R$ has no proper ideal, so it has no prime ideal. If $R \ne 0$, then $(0)$ is a proper ideal. By Krull's theorem it lies in a maximal ideal, which is prime. So $\operatorname{Spec} R \ne \emptyset$.
+
+For compactness, first let $F \subseteq R$ with $\operatorname{Spec} R = \bigcup_{f \in F} D(f)$. Then no prime contains $F$, so $V(F) = \emptyset$, and by Rule 1 $V((F)) = \emptyset$. If $(F) \ne R$, then $(F)$ lies in a maximal ideal $\mathfrak m$ by Krull's theorem, and $\mathfrak m \in V((F))$, a contradiction. So $(F) = R$, and $1 \in (F)$. An element of $(F)$ is a finite sum, so there are $f_1, \dots, f_n \in F$ and $r_1, \dots, r_n \in R$ with $1 = r_1 f_1 + \cdots + r_n f_n$. Then $(f_1, \dots, f_n) = R$, and
+$$\bigcap_{k=1}^n V(\{f_k\}) = V(\{f_1, \dots, f_n\}) = V((f_1, \dots, f_n)) = V(R) = \emptyset$$
+by Rules 3, 1 and 2. The complement of this intersection is $D(f_1) \cup \cdots \cup D(f_n) = \operatorname{Spec} R$.
+
+Now let $(U_i)_i$ be an open cover. For each point $\mathfrak p$, choose $i$ with $\mathfrak p \in U_i$. By the theorem on basic open sets, there is $f$ with $\mathfrak p \in D(f) \subseteq U_i$. Let $F$ be the set of the elements $f$ chosen in this way. Then the sets $D(f)$ for $f \in F$ cover $\operatorname{Spec} R$. By the first step, finitely many of them, $D(f_1), \dots, D(f_n)$, cover. Each $D(f_k)$ lies in some $U_{i_k}$, so $U_{i_1}, \dots, U_{i_n}$ cover $\operatorname{Spec} R$. $\square$
+
+The space is compact, but it is not Hausdorff in general, as the examples show. In the language of Volume 13, it is quasi-compact. The same argument, applied to the ring $R_f$, proves that each $D(f)$ is compact.
+
+::: mathlib
+`PrimeSpectrum.compactSpace` · `Mathlib.RingTheory.Spectrum.Prime.Topology`
+
+The instance `PrimeSpectrum.compactSpace` is the compactness. The first step of the proof is `PrimeSpectrum.iSup_basicOpen_eq_top_iff`: the sets $D(f_i)$ cover if and only if the $f_i$ generate the unit ideal. Nonemptiness is `PrimeSpectrum.nonempty_iff_nontrivial`, and `PrimeSpectrum.isEmpty_iff_subsingleton` is the form for the zero ring.
+
+<?decl PrimeSpectrum.compactSpace?>
+:::
+
+### Examples
+
+**Example (The spectrum of $\mathbb{Z}$).** By the theorem on the primes of $\mathbb{Z}$ in Volume 6, Chapter 2, Section 3, the points of $\operatorname{Spec} \mathbb{Z}$ are $(0)$ and $(p)$ for the prime numbers $p$. The point $(p)$ is maximal, so it is closed. The point $(0)$ lies in $V(S)$ only for $S \subseteq \{0\}$. Its closure is $V((0)) = \operatorname{Spec} \mathbb{Z}$, so $(0)$ is dense, a generic point. Now compute all closed sets. By Rule 1, each closed set is $V((n))$ for some $n \ge 0$, since $\mathbb{Z}$ is a principal ideal domain. For $n = 0$ it is the whole space. For $n = 1$ it is empty. For $n \ge 2$, $(p) \supseteq (n)$ if and only if $p \mid n$, and $(0) \not\supseteq (n)$. So $V((n))$ is the finite set of the primes that divide $n$. Each finite set $\{(p_1), \dots, (p_k)\}$ of maximal points is $V((p_1 \cdots p_k))$. So the closed sets are $\operatorname{Spec} \mathbb{Z}$ and the finite sets of maximal points, and the nonempty open sets are the complements of finite sets of maximal points. For example, $D(6) = \operatorname{Spec} \mathbb{Z} \setminus \{(2), (3)\}$.
+
+**Counterexample (Not Hausdorff).** Each nonempty open set of $\operatorname{Spec} \mathbb{Z}$ contains $(0)$, by the previous example. So two nonempty open sets always meet, and no two distinct points have disjoint neighbourhoods. The space is $T_0$ but not $T_1$, since $(0)$ is not closed. This agrees with the theorem on closures: a prime that is not maximal is never a closed point.
+
+**Example (The spectrum of $\mathbb{Z}/6$).** The ideals of $\mathbb{Z}/6$ are the images of the ideals $(d)$ of $\mathbb{Z}$ with $d \mid 6$, namely $(0)$, $(2)$, $(3)$ and $(1)$. The quotient $(\mathbb{Z}/6)/(2) \cong \mathbb{Z}/2$ is a field, so $(2)$ is maximal, and in the same way $(3)$ is maximal. The ideal $(0)$ is not prime, since $2 \cdot 3 = 0$ and $2, 3 \ne 0$. So $\operatorname{Spec} \mathbb{Z}/6 = \{(2), (3)\}$. Both points are maximal, so both are closed, and the topology is discrete. The basic open set $D(3) = \{(2)\}$, since $3 \in (3)$ and $3 \notin (2)$. This matches $\mathbb{Z}/6 \cong \mathbb{Z}/2 \times \mathbb{Z}/3$, whose spectrum is the disjoint union of two points.
+
+**Example (The spectrum of $\mathbb{Z}_{(p)}$).** Let $p$ be a prime and $\mathbb{Z}_{(p)}$ the ring of the fractions $a/b$ with $p \nmid b$. Its primes are $(0)$ and $\mathfrak m = (p)$, by the correspondence between the primes of a localization $S^{-1}A$ and the primes of $A$ that do not meet $S$ (Volume 9, Chapter 2, Section 2). Here $A = \mathbb{Z}$ and $S = \mathbb{Z} \setminus (p)$, and the primes of $\mathbb{Z}$ that do not meet $S$ are $(0)$ and $(p)$. The point $\mathfrak m$ is closed. The open set $D(p)$ is $\{(0)\}$, since $p \in \mathfrak m$ and $p \notin (0)$. The only other open sets are $\emptyset$ and the whole space: an open set that contains $\mathfrak m$ contains some $D(f)$ with $f \notin \mathfrak m$, so $f$ is a unit and $D(f)$ is the whole space. So the open sets are $\emptyset$, $\{(0)\}$ and $\operatorname{Spec} \mathbb{Z}_{(p)}$. This is the Sierpiński space with two points. The same holds for each discrete valuation ring (Chapter 3).
+
+**Counterexample (Maximal ideals do not pull back).** The inclusion $\varphi : \mathbb{Z} \to \mathbb{Q}$ gives the map $\operatorname{Spec} \mathbb{Q} \to \operatorname{Spec} \mathbb{Z}$. The only point of $\operatorname{Spec} \mathbb{Q}$ is $(0)$, and $\varphi^{-1}((0)) = (0)$, which is not maximal in $\mathbb{Z}$. So a space built from the maximal ideals alone has no map in this direction. This is the reason for the choice of all primes in the definition of $\operatorname{Spec} R$.
+
+### The library around it
+
+The type `PrimeSpectrum R` and its order are in `Mathlib.RingTheory.Spectrum.Prime.Defs`. The zero loci and the vanishing ideals are in `Mathlib.RingTheory.Spectrum.Prime.Basic`, with `PrimeSpectrum.zeroLocus`, `PrimeSpectrum.mem_zeroLocus`, `PrimeSpectrum.zeroLocus_span` for Rule 1, `PrimeSpectrum.zeroLocus_empty` and `PrimeSpectrum.zeroLocus_singleton_one` for Rule 2, and `PrimeSpectrum.zeroLocus_anti_mono` for the reversal of inclusions. The zero locus of an ideal depends only on its radical, `PrimeSpectrum.zeroLocus_radical`, and two ideals have the same zero locus if and only if they have the same radical, `PrimeSpectrum.zeroLocus_eq_iff`.
+
+The topology is in `Mathlib.RingTheory.Spectrum.Prime.Topology`. Besides the results of this section, the module proves that `PrimeSpectrum R` is sober, `PrimeSpectrum.quasiSober`, and spectral, `PrimeSpectrum.instSpectralSpace`. Each $D(f)$ is compact, `PrimeSpectrum.isCompact_basicOpen`, and $D(f)$ is empty if and only if $f$ is nilpotent, `PrimeSpectrum.basicOpen_eq_bot_iff`. For a domain, the space is irreducible, `PrimeSpectrum.irreducibleSpace`, and it is $T_1$ if and only if $R$ is a field, `PrimeSpectrum.t1Space_iff_isField`.
+
+The map of spectra of a ring map $\varphi$ is `PrimeSpectrum.comap`, with `PrimeSpectrum.comap_asIdeal` for its value and `PrimeSpectrum.continuous_comap` for its continuity. The preimage of a zero locus is a zero locus, `PrimeSpectrum.preimage_comap_zeroLocus`. Section 2 of this chapter treats these maps.
+
+Common errors of a learner:
+
+- A closed set of the Zariski topology is `PrimeSpectrum.zeroLocus s` for a set `s : Set R`. For an ideal `I`, write `PrimeSpectrum.zeroLocus (I : Set R)`.
+- `PrimeSpectrum.basicOpen f` has type `TopologicalSpace.Opens (PrimeSpectrum R)`. Its intersections are written with `⊓`, and a coercion turns it into a set.
+
+### Exercises
+
+1. (A) Find $\operatorname{Spec} \mathbb{Z}/12$ and its topology. Show that it has two points and that the topology is discrete.
+2. (A) Show that $D(f) = \operatorname{Spec} R$ if and only if $f$ is a unit of $R$.
+3. (A) Let $\varphi : R \to A$ be a ring map and $\varphi^* : \operatorname{Spec} A \to \operatorname{Spec} R$ the map $\mathfrak q \mapsto \varphi^{-1}(\mathfrak q)$. Show that $(\varphi^*)^{-1}(V(S)) = V(\varphi(S))$, and deduce that $\varphi^*$ is continuous.
+4. (B) Show that $V(I) = V(J)$ if and only if $\sqrt I = \sqrt J$. Use the theorem that $\sqrt I$ is the intersection of the primes that contain $I$ (Volume 9, Chapter 1, Section 2).
+5. (B) Show that $\operatorname{Spec} R$ is $T_1$ if and only if every prime ideal of $R$ is maximal.
+6. (B) Let $R = \mathbb{C}[x]$. Use that the irreducible polynomials over $\mathbb{C}$ have degree $1$ to show that the points of $\operatorname{Spec} R$ are $(0)$ and $(x - a)$ for $a \in \mathbb{C}$. Describe the closed sets.
+7. (B) Show that $D(f) \subseteq D(g)$ if and only if $f^n \in (g)$ for some $n \ge 1$.
+8. (C) Prove that $D(f)$ is compact. Hint: if $D(f) \subseteq \bigcup_i D(g_i)$, show that $f$ lies in the radical of the ideal generated by the $g_i$, and use that a power of $f$ is a finite combination of the $g_i$.
+
+### Notes and history
+
+The topology carries the name of Oscar Zariski, who used it for algebraic varieties. In the theory of schemes of Grothendieck, the space $\operatorname{Spec} R$ of an arbitrary commutative ring is the underlying space of an affine scheme, and Volume 28 continues in that direction. The proof of compactness through the equation $1 = \sum r_k f_k$ is the standard one of the textbooks, for example the exercises of Chapter 1 of the book of Atiyah and Macdonald.
+
+### Reference
+
+<?reference?>

@@ -6,6 +6,7 @@ Each release has a section. The newest release is first.
 
 ### Changed
 
+- V10 gives an E3 treatment to each of its 3 curated names (spec 04.4). 2 new theory sections treat the Zariski topology on the prime spectrum and the perfection of a ring (#102).
 - V21 gives an E3 treatment to its curated name (spec 04.4): two bijective circle lifts with the same translation number are semiconjugate (#101).
 - V26 gives an E3 treatment to each of its 4 curated names (spec 04.4). A new theory section treats the bundled categories of rings, commutative rings, modules and algebras (#100).
 - V24 gives an E3 treatment to each of its 2 curated names (spec 04.4): small categories and discrete categories, with full proofs, examples and exercises (#99).

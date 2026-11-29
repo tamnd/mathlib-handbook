@@ -10,7 +10,7 @@ modules:
   - Mathlib.RingTheory.Spectrum.Prime.LTSeries
   - Mathlib.RingTheory.Spectrum.Prime.Jacobson
 explains:
-  E2: [PrimeSpectrum, PrimeSpectrum.zeroLocus, PrimeSpectrum.vanishingIdeal, PrimeSpectrum.vanishingIdeal_zeroLocus_eq_radical, PrimeSpectrum.basicOpen, PrimeSpectrum.isTopologicalBasis_basic_opens, PrimeSpectrum.isClosed_singleton_iff_isMaximal, PrimeSpectrum.isIrreducible_iff_vanishingIdeal_isPrime, PrimeSpectrum.isIdempotentElemEquivClopens, PrimeSpectrum.isJacobsonRing_iff_jacobsonSpace]
+  E2: [PrimeSpectrum.zeroLocus, PrimeSpectrum.vanishingIdeal, PrimeSpectrum.vanishingIdeal_zeroLocus_eq_radical, PrimeSpectrum.basicOpen, PrimeSpectrum.isTopologicalBasis_basic_opens, PrimeSpectrum.isClosed_singleton_iff_isMaximal, PrimeSpectrum.isIrreducible_iff_vanishingIdeal_isPrime, PrimeSpectrum.isIdempotentElemEquivClopens, PrimeSpectrum.isJacobsonRing_iff_jacobsonSpace]
   E1: auto
 families: []
 requires: [V09, V10.C02]
@@ -34,7 +34,7 @@ This section describes the type of primes, the zero locus and the vanishing idea
 
 #### Points, zero loci and vanishing ideals
 
-The type `PrimeSpectrum R` in `Mathlib.RingTheory.Spectrum.Prime.Defs` is a structure with an ideal `PrimeSpectrum.asIdeal` and a proof that it is prime. It is ordered by inclusion of ideals, `PrimeSpectrum.asIdeal_le_asIdeal`. The module `Mathlib.RingTheory.Spectrum.Prime.Basic` defines the two maps of the Galois connection.
+The type `PrimeSpectrum R` in `Mathlib.RingTheory.Spectrum.Prime.Defs` is a structure with an ideal `PrimeSpectrum.asIdeal` and a proof that it is prime. It is ordered by inclusion of ideals, `PrimeSpectrum.asIdeal_le_asIdeal`. The module `Mathlib.RingTheory.Spectrum.Prime.Basic` defines the two maps of the Galois connection. Section 4 of this chapter defines the prime spectrum and the Zariski topology in full and proves their first properties.
 
 1. `PrimeSpectrum.zeroLocus s` is the set $V(s)$ of primes that contain the set $s \subseteq R$, `PrimeSpectrum.mem_zeroLocus`.
 2. `PrimeSpectrum.vanishingIdeal t` is the ideal $I(t)$ of elements that are in each prime of $t$, `PrimeSpectrum.mem_vanishingIdeal`.
