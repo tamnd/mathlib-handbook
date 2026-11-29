@@ -14,6 +14,12 @@ explains:
   E3: [RootPairing.RootForm, RootPairing.rootForm_reflection_reflection_apply, RootPairing.four_smul_rootForm_sq_eq_coxeterWeight_smul, RootPairing.rootForm_nondegenerate, RootPairing.rootForm_pos_of_ne_zero, RootPairing.InvariantForm, RootPairing.InvariantForm.two_mul_apply_root_root, RootPairing.coxeterWeightIn_mem_set_of_isCrystallographic, RootPairing.pairingIn_pairingIn_mem_set_of_isCrystallographic, RootPairing.root_sub_root_mem_of_pairingIn_pos, RootPairing.root_add_zsmul_mem_range_iff, RootPairing.chainBotCoeff_sub_chainTopCoeff, RootPairing.chainBotCoeff_add_chainTopCoeff_le_three, RootPairing.Base, RootPairing.Base.pairingIn_le_zero_of_ne, RootPairing.nonempty_base, RootPairing.Base.cartanMatrix, RootPairing.Base.cartanMatrix_isFiniteCartan]
   E2: [RootPairing.Polarization, RootPairing.rootForm_self_sum_of_squares, RootPairing.posRootForm, RootPairing.IsAnisotropic, RootPairing.RootPositiveForm, RootPairing.InvariantForm.pairing_mul_eq_pairing_mul_swap, RootPairing.coxeterWeight_nonneg, RootPairing.coxeterWeightIn_le_four, RootPairing.pairingIn_pairingIn_mem_set_of_isCrystal_of_isRed, RootPairing.root_add_root_mem_of_pairingIn_neg, RootPairing.chainTopCoeff, RootPairing.chainBotCoeff, RootPairing.Base.sub_notMem_range_root, RootPairing.Base.height, RootPairing.Base.IsPos, RootPairing.Base.cartanMatrix_mem_of_ne, RootPairing.Base.cartanMatrix_eq_neg_chainTopCoeff, RootPairing.Base.equivOfCartanMatrixEq, RootPairing.baseOf_pairwise_pairing_le_zero]
   E1: auto
+lower:
+  RootPairing.Polarization: "the linear map behind RootPairing.RootForm, with RootForm x y equal to the pairing of y and Polarization x"
+  RootPairing.rootForm_self_sum_of_squares: "Step 1 of the proof of RootPairing.rootForm_pos_of_ne_zero"
+  RootPairing.root_add_root_mem_of_pairingIn_neg: "the form of RootPairing.root_sub_root_mem_of_pairingIn_pos for sums, applied to a root and a negative root"
+  RootPairing.IsAnisotropic: "the hypothesis class of RootPairing.rootForm_restrict_nondegenerate_of_isAnisotropic; it holds for crystallographic and ordered pairings"
+  RootPairing.Base.equivOfCartanMatrixEq: "the uniqueness half of the classification, a construction that follows from RootPairing.Base.induction_reflect"
 families: []
 requires: [V07.C02, V08.C05, V08.C06]
 reads_with: []
@@ -113,7 +119,7 @@ The coordinates are those of Section 1.
 ::: mathlib
 `RootPairing.rootForm_pos_of_ne_zero` · `Mathlib.LinearAlgebra.RootSystem.Finite.Nondegenerate`
 
-Over a linearly ordered commutative ring, the root form is positive on nonzero vectors of the root span. `rootForm_nondegenerate` needs `IsRootSystem`, and `IsAnisotropic` asks only $B(\alpha_i, \alpha_i) \neq 0$.
+Over a linearly ordered commutative ring, the root form is positive on nonzero vectors of the root span. `rootForm_nondegenerate` needs `IsRootSystem`, and `IsAnisotropic` asks only $B(\alpha_i, \alpha_i) \neq 0$ and the same for the coroot form on the coroots.
 
 <?decl RootPairing.rootForm_pos_of_ne_zero?>
 :::
@@ -145,7 +151,7 @@ The existence theorem, for `[Field R] [CharZero R] [P.IsRootSystem] [P.IsCrystal
 ::: mathlib
 `RootPairing.Base.cartanMatrix_isFiniteCartan` · `Mathlib.LinearAlgebra.RootSystem.CartanMatrix`
 
-`b.cartanMatrix` is the matrix of `P.pairingIn ℤ i j` on `b.support`, and this theorem gives `Matrix.IsFiniteCartan`. The entries are in $\{-3, -2, -1, 0\}$ off the diagonal by `cartanMatrix_mem_of_ne`, and `cartanMatrix_eq_neg_chainTopCoeff` reads $-A_{ij}$ as a top coefficient. By `equivOfCartanMatrixEq`, two reduced root systems with bases of the same Cartan matrix are isomorphic; this text does not prove it.
+`b.cartanMatrix` is the matrix of `P.pairingIn ℤ i j` on `b.support`, and this theorem gives `Matrix.IsFiniteCartan`. The entries are in $\{-3, -2, -1, 0\}$ off the diagonal by `cartanMatrix_mem_of_ne`, and `cartanMatrix_eq_neg_chainTopCoeff` reads $-A_{ij}$ as a top coefficient. By `equivOfCartanMatrixEq`, two reduced root systems with bases of the same Cartan matrix are isomorphic. *Proof idea.* Send each simple root to the matching simple root and extend linearly. This map conjugates each simple reflection to the matching one, since $A$ gives both. Every root is a simple root moved by simple reflections (`Base.induction_reflect`), so roots go to roots, and Section 1 gives the coroots.
 
 <?decl RootPairing.Base.cartanMatrix_isFiniteCartan?>
 :::

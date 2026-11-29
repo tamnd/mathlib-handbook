@@ -10,6 +10,15 @@ explains:
   E3: [CoxeterMatrix, CoxeterMatrix.Group, CoxeterSystem, CoxeterSystem.lift, CoxeterSystem.wordProd_braidWord_eq, CoxeterSystem.length, CoxeterSystem.lengthParity, CoxeterSystem.length_simple, CoxeterSystem.length_mul_simple, CoxeterSystem.not_isReduced_alternatingWord, CoxeterSystem.IsReflection, CoxeterSystem.rightInvSeq, CoxeterSystem.wordProd_mul_getD_rightInvSeq, CoxeterSystem.IsReduced.nodup_rightInvSeq]
   E2: [CoxeterMatrix.M, CoxeterMatrix.isSymm, CoxeterMatrix.diagonal, CoxeterMatrix.off_diagonal, CoxeterMatrix.A, CoxeterMatrix.B, CoxeterMatrix.I, CoxeterMatrix.G₂, CoxeterMatrix.relation, CoxeterMatrix.relationsSet, CoxeterMatrix.simple, CoxeterMatrix.toCoxeterSystem, IsCoxeterGroup, CoxeterSystem.mulEquiv, CoxeterSystem.simple, CoxeterSystem.simple_mul_simple_self, CoxeterSystem.simple_sq, CoxeterSystem.inv_simple, CoxeterSystem.simple_mul_simple_pow, CoxeterSystem.subgroupClosure_range_simple, CoxeterSystem.simple_induction, CoxeterSystem.ext_simple, CoxeterMatrix.IsLiftable, CoxeterSystem.lift_apply_simple, CoxeterSystem.wordProd, CoxeterSystem.wordProd_append, CoxeterSystem.wordProd_surjective, CoxeterSystem.alternatingWord, CoxeterSystem.braidWord, CoxeterSystem.prod_alternatingWord_eq_mul_pow, CoxeterSystem.IsReduced, CoxeterSystem.exists_isReduced, CoxeterSystem.length_inv, CoxeterSystem.length_mul_le, CoxeterSystem.lengthParity_eq_ofAdd_length, CoxeterSystem.length_mul_mod_two, CoxeterSystem.IsReduced.take, CoxeterSystem.IsReduced.drop, CoxeterSystem.IsLeftDescent, CoxeterSystem.IsRightDescent, CoxeterSystem.exists_leftDescent_of_ne_one, CoxeterSystem.isReflection_simple, CoxeterSystem.IsReflection.mul_self, CoxeterSystem.IsReflection.odd_length, CoxeterSystem.IsReflection.length_mul_left_ne, CoxeterSystem.IsRightInversion, CoxeterSystem.IsLeftInversion, CoxeterSystem.isRightInversion_simple_iff_isRightDescent, CoxeterSystem.leftInvSeq, CoxeterSystem.prod_rightInvSeq, CoxeterSystem.isRightInversion_of_mem_rightInvSeq, CoxeterSystem.IsReduced.nodup_leftInvSeq]
   E1: auto
+lower:
+  CoxeterSystem.simple: "the simple reflection of the Definition of a Coxeter group, the generator in every statement of the section"
+  CoxeterSystem.wordProd: "the product of a word in the Definition of length, the map behind CoxeterSystem.length"
+  CoxeterSystem.alternatingWord: "the alternating word of the Proposition on braid relations and of CoxeterSystem.not_isReduced_alternatingWord"
+  IsCoxeterGroup: "the property that a group has some Coxeter system, a wrapper around CoxeterSystem"
+  CoxeterSystem.IsRightInversion: "the right inversion of the Definition, used in the theorem on inversion sequences"
+  CoxeterSystem.IsLeftInversion: "the left inversion of the Definition, the mirror of CoxeterSystem.IsRightInversion"
+  CoxeterSystem.leftInvSeq: "the left inversion sequence, the mirror of CoxeterSystem.rightInvSeq"
+  CoxeterMatrix.G₂: "the dihedral matrix with m12 = 6 of the Example on type G2"
 families: []
 requires: [V05.C01, V05.C02, V05.C03, V05.C05, V05.C07, V29.C07]
 reads_with: []

@@ -10,8 +10,17 @@ modules:
   - Mathlib.Algebra.Lie.Weights.Linear
 explains:
   E3: [LieSubalgebra.IsCartanSubalgebra, LieSubalgebra.isCartanSubalgebra_iff_isUcsLimit, LieAlgebra.exists_isCartanSubalgebra_engel, LieAlgebra.isRegular_iff_finrank_engel_eq_rank, LieModule.genWeightSpace, LieModule.iSupIndep_genWeightSpace, LieModule.iSup_genWeightSpace_eq_top, LieModule.trace_toEnd_genWeightSpace, LieModule.LinearWeights, LieAlgebra.zeroRootSubalgebra_eq_iff_is_cartan, LieAlgebra.lie_mem_genWeightSpace_of_mem_genWeightSpace]
-  E2: [LieSubmodule.IsUcsLimit, LieAlgebra.top_isCartanSubalgebra_of_nilpotent, LieSubalgebra.ne_bot_of_isCartanSubalgebra, LieAlgebra.exists_isCartanSubalgebra_engel_of_finrank_le_card, LieAlgebra.engel_isBot_of_isMin, LieAlgebra.rank, LieModule.rank, LieAlgebra.IsRegular, LieAlgebra.exists_isRegular, LieAlgebra.finrank_engel, LieAlgebra.rank_le_finrank_engel, LieModule.weightSpace, LieModule.genWeightSpaceOf, LieModule.mem_genWeightSpace, LieModule.Weight, LieModule.isCompl_genWeightSpace_zero_posFittingComp, LieModule.IsTriangularizable, LieModule.instLinearWeightsOfCharZero, LieModule.instLinearWeightsOfIsLieAbelian, LieModule.Weight.toLinear, LieModule.exists_forall_lie_eq_smul, LieAlgebra.rootSpace, LieAlgebra.zeroRootSubalgebra, LieAlgebra.rootSpace_zero_eq, LieAlgebra.corootSpace, LieAlgebra.cartan_sup_iSup_rootSpace_eq_top]
+  E2: [LieSubmodule.IsUcsLimit, LieAlgebra.top_isCartanSubalgebra_of_nilpotent, LieSubalgebra.ne_bot_of_isCartanSubalgebra, LieAlgebra.exists_isCartanSubalgebra_engel_of_finrank_le_card, LieAlgebra.engel_isBot_of_isMin, LieAlgebra.rank, LieModule.rank, LieAlgebra.IsRegular, LieAlgebra.exists_isRegular, LieAlgebra.finrank_engel, LieAlgebra.rank_le_finrank_engel, LieModule.weightSpace, LieModule.genWeightSpaceOf, LieModule.mem_genWeightSpace, LieModule.Weight, LieModule.IsTriangularizable, LieModule.instLinearWeightsOfCharZero, LieModule.instLinearWeightsOfIsLieAbelian, LieModule.Weight.toLinear, LieModule.exists_forall_lie_eq_smul, LieAlgebra.rootSpace, LieAlgebra.zeroRootSubalgebra, LieAlgebra.rootSpace_zero_eq, LieAlgebra.corootSpace, LieAlgebra.cartan_sup_iSup_rootSpace_eq_top]
   E1: auto
+lower:
+  LieModule.Weight: "a weight bundled with the proof that its space is nonzero"
+  LieModule.genWeightSpaceOf: "the generalized eigenspace of one element, a step to genWeightSpace"
+  LieAlgebra.rootSpace: "genWeightSpace for the adjoint action of a nilpotent subalgebra"
+  LieAlgebra.corootSpace: "an auxiliary ideal of the Cartan subalgebra, used for the coroots of Section 2"
+  LieModule.exists_forall_lie_eq_smul: "a short consequence of Engel's theorem"
+  LieModule.instLinearWeightsOfCharZero: "an instance of LinearWeights by a short trace argument"
+  LieModule.instLinearWeightsOfIsLieAbelian: "an instance of LinearWeights in the abelian case"
+  LieSubmodule.IsUcsLimit: "the limit condition on the upper central series LieSubmodule.ucs, used through the characterization LieSubalgebra.isCartanSubalgebra_iff_isUcsLimit"
 families: []
 requires: [V07.C03, V07.C05, V29.C04, V29.C05]
 reads_with: []
@@ -46,7 +55,7 @@ For one $x$, write $M_\chi(x)$ for the vectors killed by a power of $\rho(x) - \
 
 **Definition (Weight).** A *weight* of $M$ is a function $\chi : L \to R$ with $M_\chi \neq 0$. The module $M$ has *linear weights* if every weight is linear and vanishes on $[L, L]$. It is *triangularizable* if for each $x$ the generalized eigenspaces of $\rho(x)$ span $M$, which always holds over an algebraically closed field.
 
-**Definition (Root space).** Let $H \subseteq L$ be a nilpotent subalgebra. For $\alpha : H \to R$, the *root space* $L_\alpha$ is the generalized weight space of the $H$-module $L$, and a *root* is a weight of this module. The *zero root subalgebra* is $L_0$.
+**Definition (Root space).** Let $H \subseteq L$ be a nilpotent subalgebra. For $\alpha : H \to R$, the *root space* $L_\alpha$ is the generalized weight space of the $H$-module $L$, and a *root* is a weight of this module. The *zero root subalgebra* is $L_0$. For a Cartan subalgebra $H$, the *coroot space* of $\alpha$ is the span of all $[x, y]$ with $x \in L_\alpha$ and $y \in L_{-\alpha}$, an ideal of $L_0 = H$.
 
 ### Theorems and proofs
 
@@ -57,6 +66,10 @@ For one $x$, write $M_\chi(x)$ for the vectors killed by a power of $\rho(x) - \
 Suppose $H$ is a Cartan subalgebra. Step 1: $H$ is nilpotent, so its own upper central series reaches $H$ at some $k$, and it lies inside that of $L$, so $H \subseteq Z_k$. Step 2: by induction, $Z_j \subseteq H$ for all $j$, since $Z_j \subseteq H$ gives $Z_{j+1} \subseteq N(H) = H$. Step 3: so $Z_k = H$, and $Z_{k+1} = N(H) = H$. By induction $Z_l = H$ for all $l \geq k$.
 
 Conversely, suppose $Z_l = H$ for all $l \geq k$. Step 1: $H = Z_{k+1}$ is the normalizer of $Z_k = H$, so $N(H) = H$. Step 2: by the definition of the normalizer, $[H, Z_{i+1}] \subseteq Z_i$ for all $i$. With $C^0(H) = H = Z_k$ and $C^{j+1}(H) = [H, C^j(H)]$, induction gives $C^j(H) \subseteq Z_{k - j}$ for $j \leq k$. For $j = k$ this gives $C^k(H) \subseteq Z_0 = 0$, so $H$ is nilpotent. $\square$
+
+**Proposition (First facts on Cartan subalgebras).** If $L$ is nilpotent, then $L$ is a Cartan subalgebra of itself. If $L \neq 0$, then each Cartan subalgebra of $L$ is nonzero.
+
+*Proof.* The normalizer of $L$ is $L$, so a nilpotent $L$ satisfies both conditions. The normalizer of $0$ is $\{z : [z, 0] = 0\} = L$, so $0$ is self-normalizing only if $L = 0$. $\square$
 
 **Proposition (Normalizer of an Engel subalgebra).** For every $x \in L$, the normalizer of $E(x)$ is $E(x)$.
 
@@ -92,6 +105,14 @@ Step 3: if $a^K m = 0$, take $n = N + K$. Each term has $k \geq N$ or $n - k > K
 
 *Proof.* Let $d = \dim M_\chi > 0$. In characteristic $0$, $d$ is invertible and $\chi(x) = d^{-1} \operatorname{tr}(\rho(x)|_{M_\chi})$, a linear function of $x$. A commutator has trace $0$, so $\chi([x, y]) = 0$. $\square$
 
+**Proposition (Linear weights of an abelian algebra).** Let $L$ be abelian, $R$ a domain and $M$ torsion free. Then every weight of $M$ is linear.
+
+*Proof.* The maps $\rho(x)$ commute. On $M_\chi$, the maps $\rho(x) - \chi(x)$, $\rho(y) - \chi(y)$ and $\rho(x + y) - \chi(x + y)$ commute, and a power of each kills each vector. So the scalar $\chi(x + y) - \chi(x) - \chi(y)$ has the same property, and it is $0$ because $R$ is a domain and $M_\chi \neq 0$ is torsion free. Scalar multiples are similar. $\square$
+
+**Proposition (A common eigenvector).** Let $L$ be nilpotent, $M$ Noetherian with linear weights, and $\chi$ a weight. Then there is $m \neq 0$ with $\rho(x) m = \chi(x) m$ for all $x$.
+
+*Proof.* The rule $x \cdot m = \rho(x) m - \chi(x) m$ makes $M_\chi$ a Lie module, since $\chi$ is linear and kills $[L, L]$. Each $x$ acts on it nilpotently, so Engel's theorem for modules (Chapter 5) gives $m \neq 0$ that all of $L$ kills. $\square$
+
 **Theorem (The bracket adds roots).** Let $H \subseteq L$ be nilpotent and $M$ an $L$-module, seen as an $H$-module. If $x \in L_\alpha$ and $m \in M_\chi$, then $[x, m] \in M_{\alpha + \chi}$.
 
 *Proof.* Fix $h$, and put $a = \operatorname{ad} h - \alpha(h)$ and $b = \rho(h) - \chi(h)$. The Leibniz rule gives $(\rho(h) - \alpha(h) - \chi(h))[x, m] = [a x, m] + [x, b m]$, and by induction
@@ -101,6 +122,10 @@ If $a^A x = 0$ and $b^B m = 0$, take $n = A + B$, and every term is $0$. $\squar
 **Theorem (The zero root space of a Cartan subalgebra).** Let $L$ be Noetherian over $R$ and $H \subseteq L$ a nilpotent subalgebra. Then $L_0 = H$ if and only if $H$ is a Cartan subalgebra.
 
 *Proof.* Step 1: $H \subseteq L_0$, since $H$ is nilpotent. Step 2: $N(H) \subseteq L_0$: for $z \in N(H)$ and $h \in H$, $[h, z] \in H \subseteq L_0$, so $(\operatorname{ad} h)^{k+1} z = 0$ for some $k$. Step 3: if $L_0 = H$, Step 2 gives $N(H) = H$. Step 4: let $H$ be a Cartan subalgebra with $H \neq L_0$. Each $h$ acts nilpotently on the nonzero Noetherian $H$-module $Q = L_0 / H$. By Engel's theorem for modules (Chapter 5) there is $0 \neq \bar z \in Q$ killed by $H$. A lift $z$ has $[H, z] \subseteq H$, so $z \in N(H) = H$ and $\bar z = 0$, a contradiction. $\square$
+
+**Corollary (Root space decomposition).** Let $L$ be finite dimensional over a field $K$, let $H$ be a Cartan subalgebra, and let the $H$-module $L$ be triangularizable. Then $L = H + \sum_{\alpha \neq 0} L_\alpha$.
+
+*Proof.* The weight space decomposition gives $L = \sum_\alpha L_\alpha$ over all roots, and $L_0 = H$ by the theorem. $\square$
 
 ### Examples
 
@@ -131,7 +156,7 @@ The statement is `∃ x, (LieSubalgebra.engel K x).IsCartanSubalgebra` over an `
 ::: mathlib
 `LieAlgebra.isRegular_iff_finrank_engel_eq_rank` · `Mathlib.Algebra.Lie.Rank`
 
-`LieModule.rank` is defined through the characteristic polynomial of `toEnd` over the polynomial ring of the coordinates, and `LieAlgebra.rank` is the adjoint case. `finrank_engel`, `rank_le_finrank_engel` and this equivalence are Steps 1 to 3 of the theorem, and `exists_isRegular` is Step 4.
+`LieModule.rank` is defined through the characteristic polynomial of `toEnd` over the polynomial ring of the coordinates, and `LieAlgebra.rank` is the adjoint case. `LieAlgebra.IsRegular R x` states that the element `x` is regular. `finrank_engel`, `rank_le_finrank_engel` and this equivalence are Steps 1 to 3 of the theorem, and `exists_isRegular` is Step 4.
 
 <?decl LieAlgebra.isRegular_iff_finrank_engel_eq_rank?>
 :::
@@ -139,7 +164,7 @@ The statement is `∃ x, (LieSubalgebra.engel K x).IsCartanSubalgebra` over an `
 ::: mathlib
 `LieModule.genWeightSpace` · `Mathlib.Algebra.Lie.Weights.Basic`
 
-`genWeightSpace M χ` is the infimum of `genWeightSpaceOf M (χ x) x`, unfolded by `mem_genWeightSpace`, and `weightSpace M χ` is the true weight space. `LieModule.Weight R L M` bundles a function `L → R` with the proof that its space is not `⊥`. `iSupIndep_genWeightSpace` is the independence theorem, `iSup_genWeightSpace_eq_top` the decomposition under `[IsTriangularizable K L M]`, and `trace_toEnd_genWeightSpace` the trace formula. `isCompl_genWeightSpace_zero_posFittingComp` is the Fitting decomposition $M = M_0 \oplus M^{+}$.
+`genWeightSpace M χ` is the infimum of `genWeightSpaceOf M (χ x) x`, unfolded by `mem_genWeightSpace`, and `weightSpace M χ` is the true weight space. `LieModule.Weight R L M` bundles a function `L → R` with the proof that its space is not `⊥`. `iSupIndep_genWeightSpace` is the independence theorem, `iSup_genWeightSpace_eq_top` the decomposition under `[IsTriangularizable K L M]`, and `trace_toEnd_genWeightSpace` the trace formula. The Fitting decomposition $M = M_0 \oplus M^{+}$ is the main theorem of Section 3.
 
 <?decl LieModule.genWeightSpace?>
 :::
