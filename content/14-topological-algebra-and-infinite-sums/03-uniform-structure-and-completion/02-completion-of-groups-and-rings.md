@@ -9,8 +9,8 @@ modules:
   - Mathlib.Topology.Algebra.InfiniteSum.GroupCompletion
   - Mathlib.Topology.Algebra.UniformFaithfulSMul
 explains:
-  E3: [AddMonoidHom.extension, UniformSpace.Completion.ring, CompletableTopField]
-  E2: [UniformSpace.Completion.addGroup, UniformSpace.Completion.instAddCommGroup, UniformSpace.Completion.isUniformAddGroup, UniformSpace.Completion.toCompl, UniformSpace.Completion.coe_add, UniformSpace.Completion.instModule, AddMonoidHom.completion, UniformSpace.Completion.commRing, UniformSpace.Completion.topologicalRing, UniformSpace.Completion.coe_mul, UniformSpace.Completion.coeRingHom, UniformSpace.Completion.extensionHom, UniformSpace.Completion.mapRingHom, IsDenseInducing.extendRingHom, UniformSpace.Completion.instField, UniformSpace.Completion.instIsTopologicalDivisionRing, UniformSpace.Completion.hatInv, UniformSpace.Completion.mul_hatInv_cancel, completableTopField_of_complete, Subfield.completableTopField, IsUniformInducing.completableTopField, ContinuousLinearMap.completion, ContinuousLinearMap.fromCompletion, Summable.toCompl_tsum]
+  E3: [AddMonoidHom.extension, UniformSpace.Completion.ring, CompletableTopField, UniformSpace.Completion.instAddCommGroup]
+  E2: [UniformSpace.Completion.addGroup, UniformSpace.Completion.isUniformAddGroup, UniformSpace.Completion.toCompl, UniformSpace.Completion.coe_add, UniformSpace.Completion.instModule, AddMonoidHom.completion, UniformSpace.Completion.commRing, UniformSpace.Completion.topologicalRing, UniformSpace.Completion.coe_mul, UniformSpace.Completion.coeRingHom, UniformSpace.Completion.extensionHom, UniformSpace.Completion.mapRingHom, IsDenseInducing.extendRingHom, UniformSpace.Completion.instField, UniformSpace.Completion.instIsTopologicalDivisionRing, UniformSpace.Completion.hatInv, UniformSpace.Completion.mul_hatInv_cancel, completableTopField_of_complete, Subfield.completableTopField, IsUniformInducing.completableTopField, ContinuousLinearMap.completion, ContinuousLinearMap.fromCompletion, Summable.toCompl_tsum]
   E1: auto
 families: []
 requires: [V13.C07, V14.C01, V14.C02]
@@ -46,7 +46,15 @@ A class for `[Field K] [UniformSpace K]` that extends `T0Space K` with the field
 
 **Theorem (Completion of a commutative group).** Let $G$ be a commutative topological group. There is a unique structure of a topological group on $\hat G$ for which $\iota$ is a homomorphism. With it, $\hat G$ is a complete Hausdorff commutative uniform group, $\iota(G)$ is dense, and $\ker \iota = \overline{\{0\}}$.
 
-*Proof.* By Section 1, $d(x, y) = x - y$ is uniformly continuous on $G \times G$, whose completion is $\hat G \times \hat G$ (Volume 13, Chapter 7). So there is a unique uniformly continuous $\hat d$ on $\hat G \times \hat G$ with $\hat d(\iota x, \iota y) = \iota(x - y)$. Define $-b = \hat d(0, b)$ and $a + b = \hat d(a, -b)$. Each group axiom, such as $(a + b) + c = a + (b + c)$, equates two continuous maps $\hat G^k \to \hat G$ that agree on the dense set $\iota(G)^k$. Into a Hausdorff space such maps are equal. As $\hat d$ is uniformly continuous, $\hat G$ is a uniform group. Finally $\iota(x) = \iota(y)$ if and only if $(x, y)$ lies in each entourage, that is, $y - x \in \overline{\{0\}}$. $\square$
+*Proof.* By Section 1, $d(x, y) = x - y$ is uniformly continuous on $G \times G$, whose completion is $\hat G \times \hat G$ (Volume 13, Chapter 7). So there is a unique uniformly continuous $\hat d$ on $\hat G \times \hat G$ with $\hat d(\iota x, \iota y) = \iota(x - y)$. Define $-b = \hat d(0, b)$ and $a + b = \hat d(a, -b)$. Each group axiom, such as $(a + b) + c = a + (b + c)$, equates two continuous maps $\hat G^k \to \hat G$ that agree on the dense set $\iota(G)^k$. Into a Hausdorff space such maps are equal. For example, the maps $(a, b) \mapsto a + b$ and $(a, b) \mapsto b + a$ from $\hat G \times \hat G$ to $\hat G$ are continuous. On the dense set $\iota(G) \times \iota(G)$ they agree, since $\iota x + \iota y = \iota(x + y) = \iota(y + x) = \iota y + \iota x$ by the commutativity of $G$. So $a + b = b + a$ for all $a, b \in \hat G$, and the group $\hat G$ is commutative. The structure is unique: two group structures for which $\iota$ is a homomorphism have continuous additions that agree on $\iota(G) \times \iota(G)$, so they are equal. As $\hat d$ is uniformly continuous, $\hat G$ is a uniform group. Finally $\iota(x) = \iota(y)$ if and only if $(x, y)$ lies in each entourage, that is, $y - x \in \overline{\{0\}}$. $\square$
+
+::: mathlib
+`UniformSpace.Completion.instAddCommGroup` · `Mathlib.Topology.Algebra.GroupCompletion`
+
+The instance `AddCommGroup (Completion α)` for `[UniformSpace α] [AddCommGroup α] [IsUniformAddGroup α]`. It extends the instance `UniformSpace.Completion.addGroup` with the commutativity, proved as in the text with `UniformSpace.Completion.induction_on₂`: both sides are continuous and agree on the image of `α`. Mathlib asks for a uniform additive group, not for a topological group with the uniformity of Section 1. The lemmas `UniformSpace.Completion.coe_add`, `UniformSpace.Completion.coe_neg` and `UniformSpace.Completion.coe_zero` say that the map `α → Completion α` is additive.
+
+<?decl UniformSpace.Completion.instAddCommGroup?>
+:::
 
 **Theorem (Extension of homomorphisms).** Let $f : G \to H$ be a continuous homomorphism of commutative topological groups, with $H$ complete and Hausdorff. There is a unique continuous homomorphism $\hat f : \hat G \to H$ with $\hat f \circ \iota = f$.
 
@@ -92,6 +100,10 @@ In Mathlib the inverse on the completion is `UniformSpace.Completion.hatInv`, an
 
 ### Examples
 
+**Example (The additive group of $\mathbb{Z}_2$).** Give $\mathbb{Z}$ the $2$-adic topology, in which the subgroups $2^k\mathbb{Z}$ form a basis of the neighbourhoods of $0$. Its completion $\hat{\mathbb{Z}}$ is the additive group $\mathbb{Z}_2$ of $2$-adic integers. The partial sums $s_n = 1 + 2 + \dots + 2^{n-1} = 2^n - 1$ form a Cauchy sequence, since $s_m - s_n \in 2^n\mathbb{Z}$ for $m > n$. Let $s$ be its limit in $\hat{\mathbb{Z}}$. The addition of $\hat{\mathbb{Z}}$ is continuous, so $1 + s$ is the limit of $1 + s_n = 2^n$, and $2^n \to 0$. So $1 + s = 0$, and $s = -1$ in $\hat{\mathbb{Z}}$.
+
+**Example (A group that is not Hausdorff).** Give $\mathbb{Q}$ the indiscrete topology, a topological group in which $\overline{\{0\}} = \mathbb{Q}$. Each pair of points lies in each entourage, so each proper filter is Cauchy and converges to each point. The completion is then a single point. By the theorem, $\ker \iota = \overline{\{0\}} = \mathbb{Q}$, and $\hat{\mathbb{Q}}$ is the trivial group.
+
 **Example (The real numbers).** The field $\mathbb{Q}$ with $|\cdot|$ is completable. Let $\mathcal{F}$ be Cauchy with $\mathcal{N}(0) \wedge \mathcal{F} = \bot$. Then there are $\delta > 0$ and $A \in \mathcal{F}$ with $|a| \ge \delta$ on $A$. For $a, b \in A$, $|a^{-1} - b^{-1}| = |b - a|/|ab| \le |a - b|/\delta^2$. So $\mathcal{F}^{-1}$ is Cauchy. The completion of $\mathbb{Q}$ is $\mathbb{R}$ (Volume 13, Chapter 7), and by the theorem it is a topological field. See `Rat.denseRange_cast` and `Real.instCompleteSpace`.
 
 **Example (The $p$-adic numbers).** Let $|x|_p = p^{-v_p(x)}$ on $\mathbb{Q}$, where $v_p$ is the exponent of $p$ in $x$. By Exercise 6, $\mathbb{Q}$ is completable for $|\cdot|_p$. The completion is the field $\mathbb{Q}_p$. In it, $s_n = 1 + p + \dots + p^{n-1}$ satisfies $(1 - p)s_n = 1 - p^n \to 1$, so $s_n \to (1 - p)^{-1}$. For $p = 3$, $\sum 3^n = -1/2$. The ring $\mathbb{Z}$ with the $p$-adic topology of Chapter 2 has the completion $\mathbb{Z}_p$. See `Padic.instCompleteSpace` and `Padic.denseRange_ratCast`.
@@ -115,6 +127,7 @@ The module `Mathlib.Topology.Algebra.UniformFaithfulSMul` shows that the complet
 5. (B) Let $G$ be a commutative topological group with $\overline{\{0\}} = N$. Show that $\hat G$ is also the completion of $G/N$, and that $G/N \to \hat G$ is injective. *Hint:* the uniform structure of $G$ is pulled back from $G/N$.
 6. (B) Show that the field $\mathbb{Q}$ with the $p$-adic absolute value is completable, with the same estimate as for the real numbers. *Hint:* $|a|_p \ge \delta$ on a set of the filter.
 7. (C) Show that $\mathbb{Z}[1/2]$ is dense in $\mathbb{R}$, that $3^N\mathbb{Z}[1/2]$ is dense for each $N$, and complete the proof of density in the counterexample with $3$ replaced by any prime $p$ and $2$ by any prime $\ell \ne p$. *Hint:* $2^{-k}\mathbb{Z}$ has gaps $2^{-k}$.
+8. (A) Let $G_1$ and $G_2$ be commutative topological groups. Show that $\hat G_1 \times \hat G_2$, with the product structure, has the universal property of the completion of $G_1 \times G_2$, and that the addition of the theorem on it is the addition by components.
 
 ### Notes and history
 

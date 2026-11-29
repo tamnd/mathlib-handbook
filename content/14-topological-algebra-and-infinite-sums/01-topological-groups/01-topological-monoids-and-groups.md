@@ -14,8 +14,8 @@ modules:
   - Mathlib.Topology.Algebra.Constructions
   - Mathlib.Topology.Algebra.Semigroup
 explains:
-  E3: [ContinuousMul, IsTopologicalGroup]
-  E2: [ContinuousAdd, SeparatelyContinuousMul, ContinuousInv, ContinuousNeg, IsTopologicalAddGroup, ContinuousDiv, continuous_mul, Continuous.mul, Filter.Tendsto.mul, Continuous.inv, Filter.Tendsto.inv, Continuous.div', continuous_pow, Continuous.zpow, Homeomorph.inv, Homeomorph.mulLeft, Homeomorph.mulRight, isOpenMap_mul_left, Prod.continuousMul, Prod.instIsTopologicalGroup, Pi.isTopologicalGroup, Units.instTopologicalSpaceUnits, Units.isEmbedding_embedProduct, Units.topology_eq_inf, Units.isEmbedding_val_mk', Units.instIsTopologicalGroupOfContinuousMul, isTopologicalGroup_of_discreteTopology, ContinuousConstSMul, ContinuousSMul]
+  E3: [ContinuousMul, IsTopologicalGroup, ContinuousSMul]
+  E2: [ContinuousAdd, SeparatelyContinuousMul, ContinuousInv, ContinuousNeg, IsTopologicalAddGroup, ContinuousDiv, continuous_mul, Continuous.mul, Filter.Tendsto.mul, Continuous.inv, Filter.Tendsto.inv, Continuous.div', continuous_pow, Continuous.zpow, Homeomorph.inv, Homeomorph.mulLeft, Homeomorph.mulRight, isOpenMap_mul_left, Prod.continuousMul, Prod.instIsTopologicalGroup, Pi.isTopologicalGroup, Units.instTopologicalSpaceUnits, Units.isEmbedding_embedProduct, Units.topology_eq_inf, Units.isEmbedding_val_mk', Units.instIsTopologicalGroupOfContinuousMul, isTopologicalGroup_of_discreteTopology, ContinuousConstSMul]
   E1: auto
 families: []
 requires: [V05, V13.C01, V13.C02, V13.C04]
@@ -31,7 +31,7 @@ reviewed_by: []
 
 ### Overview
 
-A topological group is a group with a topology in which the multiplication $(x, y) \mapsto xy$ and the inversion $x \mapsto x^{-1}$ are continuous. Mathlib splits the definition into the classes `ContinuousMul`, `ContinuousInv` and `IsTopologicalGroup`. This section proves that translations are homeomorphisms, that products of topological groups are topological groups, and that the units of a topological monoid form a topological group for a suitable topology. A counterexample, the Sorgenfrey line, shows that a continuous multiplication does not give a continuous inversion.
+A topological group is a group with a topology in which the multiplication $(x, y) \mapsto xy$ and the inversion $x \mapsto x^{-1}$ are continuous. Mathlib splits the definition into the classes `ContinuousMul`, `ContinuousInv` and `IsTopologicalGroup`. This section proves that translations are homeomorphisms, that products of topological groups are topological groups, and that the units of a topological monoid form a topological group for a suitable topology. A counterexample, the Sorgenfrey line, shows that a continuous multiplication does not give a continuous inversion. The section also defines continuous actions of a monoid on a space, the setting of topological modules in Chapter 2.
 
 ### Definitions
 
@@ -60,6 +60,18 @@ A class that extends `ContinuousMul G` and `ContinuousInv G`, for `[TopologicalS
 Mathlib keeps the two conditions apart because some structures have only one of them. A topological monoid has no inversion. A topological field, in Chapter 2, has an inversion that is continuous only away from $0$. The class `ContinuousDiv` says that $(x, y) \mapsto x / y$ is continuous; a topological group has it by an instance.
 
 **Remark (Common errors).** A learner often asks only that each translation $x \mapsto ax$ is continuous. This is the class `SeparatelyContinuousMul`, and it is weaker than `ContinuousMul`: continuity in each variable does not give continuity on the product. A second error is to forget the topology of $G \times G$. The multiplication must be continuous for the product topology, not for a finer topology.
+
+**Definition (Continuous action).** Let a monoid $M$ act on a set $X$, and let $M$ and $X$ carry topologies. The action is continuous if the map $M \times X \to X$, $(m, x) \mapsto m \cdot x$, is continuous for the product topology. The action has continuous translations if each map $x \mapsto m \cdot x$, for a fixed $m \in M$, is continuous.
+
+A topological module is a module with a continuous action of its ring of scalars, and the rotations of the plane form a group with a continuous action on $\mathbb{R}^2$. The definition asks for joint continuity in $(m, x)$, as the definition of a topological monoid does for $(x, y)$. The action of a topological monoid on itself by left multiplication is continuous, since it is the multiplication.
+
+::: mathlib
+`ContinuousSMul` · `Mathlib.Topology.Algebra.MulAction`
+
+A class for `[SMul M X] [TopologicalSpace M] [TopologicalSpace X]` with one field, `continuous_smul : Continuous fun p : M × X => p.1 • p.2`. It needs only the operation `•`, not the axioms of an action. The weaker class `ContinuousConstSMul M X` asks for continuous translations, and the instance `ContinuousSMul.continuousConstSMul` gives it. The instance `ContinuousMul.to_continuousSMul` is the action of a topological monoid on itself. A topological module over `R` is written `[IsTopologicalAddGroup M] [ContinuousSMul R M]`.
+
+<?decl ContinuousSMul?>
+:::
 
 ### Theorems and proofs
 
@@ -109,11 +121,23 @@ The topology on `Mˣ`, induced by `Units.embedProduct M : Mˣ →* M × Mᵐᵒ�
 <?decl Units.instTopologicalSpaceUnits?>
 :::
 
+**Proposition (First properties of continuous actions).** Let a monoid $M$ act continuously on a space $X$. (a) The action has continuous translations. (b) If $f : Y \to M$ and $g : Y \to X$ are continuous, then $y \mapsto f(y) \cdot g(y)$ is continuous. (c) If $M$ is a group $G$, then each map $x \mapsto g \cdot x$ is a homeomorphism of $X$, with inverse $x \mapsto g^{-1} \cdot x$. (d) For each $x \in X$ the orbit map $m \mapsto m \cdot x$ from $M$ to $X$ is continuous.
+
+*Proof.* Let $a : M \times X \to X$ be the action. (b) The map $y \mapsto (f(y), g(y))$ into $M \times X$ is continuous, because its two components are (Volume 13, Chapter 1). Its composite with $a$ is $y \mapsto f(y) \cdot g(y)$, so it is continuous. (a) Apply (b) with $Y = X$, $f$ the constant map $m$ and $g$ the identity. (d) Apply (b) with $Y = M$, $f$ the identity and $g$ the constant map $x$. (c) The map $x \mapsto g \cdot x$ is continuous by (a), and so is $x \mapsto g^{-1} \cdot x$. The axioms of an action give $g^{-1} \cdot (g \cdot x) = (g^{-1}g) \cdot x = 1 \cdot x = x$, and in the same way $g \cdot (g^{-1} \cdot x) = x$. So the two maps are inverse to each other, and each is a homeomorphism. $\square$
+
+The converse of (a) is false: the counterexample below has continuous translations and an action that is not continuous. Part (b) is `Continuous.smul`, and its form for limits is `Filter.Tendsto.smul`.
+
 ### Examples
 
 **Example (The circle).** Let $S^1 = \{z \in \mathbb{C} : |z| = 1\}$ with the multiplication of $\mathbb{C}$ and the subspace topology. The multiplication $(z, w) \mapsto zw$ is the restriction of a polynomial map $\mathbb{R}^4 \to \mathbb{R}^2$, so it is continuous. On $S^1$ the inverse is $z^{-1} = \bar z$, the restriction of a linear map. So $S^1$ is a topological group. Section 3 builds the same group as the quotient $\mathbb{R}/\mathbb{Z}$.
 
 **Example (The general linear group).** Let $M = M_n(\mathbb{R})$ with the topology of $\mathbb{R}^{n^2}$. Each entry of $AB$ is a polynomial in the entries of $A$ and $B$, so $M$ is a topological monoid. Its unit group is $GL_n(\mathbb{R})$. By Cramer's rule, $A^{-1} = \operatorname{adj}(A)/\det A$, whose entries are polynomials in the entries of $A$ divided by $\det A \ne 0$. So the inversion is continuous on $GL_n(\mathbb{R})$ for the subspace topology. Therefore the topology of the theorem on units is the subspace topology of $GL_n(\mathbb{R}) \subseteq \mathbb{R}^{n^2}$, and $GL_n(\mathbb{R})$ is a topological group. In Mathlib it is `Matrix.GeneralLinearGroup n ℝ`, an abbreviation for the units of `Matrix n n ℝ`, so it receives the topology of the theorem.
+
+**Example (Scalars on $\mathbb{R}^n$).** The group $\mathbb{R}^\times$, and also the monoid $(\mathbb{R}, \cdot)$, acts on $\mathbb{R}^n$ by $t \cdot x = (tx_1, \dots, tx_n)$. The component $i$ of the map $(t, x) \mapsto tx$ is $(t, x) \mapsto t x_i$, the product of two continuous maps into $\mathbb{R}$. A map into $\mathbb{R}^n$ is continuous when its components are, so the action is continuous. By part (c), each map $x \mapsto tx$ with $t \ne 0$ is a homeomorphism of $\mathbb{R}^n$.
+
+**Example (Matrices on $\mathbb{R}^n$).** The group $GL_n(\mathbb{R})$ acts on $\mathbb{R}^n$ by $A \cdot x = Ax$. The component $i$ of $Ax$ is $\sum_j a_{ij} x_j$, a polynomial in the entries of $A$ and of $x$. So the map $(A, x) \mapsto Ax$ is continuous on $M_n(\mathbb{R}) \times \mathbb{R}^n$, and also on $GL_n(\mathbb{R}) \times \mathbb{R}^n$ with the subspace topology. By part (d), the orbit map $A \mapsto Ae_1$ is continuous. Its image is the orbit of $e_1$, which is $\mathbb{R}^n \setminus \{0\}$, since each nonzero vector is the first column of an invertible matrix.
+
+**Counterexample (Continuous translations, discontinuous action).** Let $X$ be $\mathbb{R}$ with the discrete topology, and let the group $(\mathbb{R}, +)$ with its usual topology act on $X$ by $t \cdot x = t + x$. Each translation $x \mapsto t + x$ is continuous, since each map out of a discrete space is continuous. The action is not continuous. The set $\{0\}$ is open in $X$, and its preimage under the action is $D = \{(t, -t) : t \in \mathbb{R}\}$. If $D$ were open in $\mathbb{R} \times X$, it would contain a set $U \times \{0\}$ with $U$ an open interval around $0$. But $(t, 0) \in D$ only for $t = 0$. So the class `ContinuousConstSMul` is strictly weaker than `ContinuousSMul`.
 
 **Counterexample (The Sorgenfrey line).** Let $\mathbb{R}_\ell$ be $\mathbb{R}$ with the topology generated by the intervals $[a, b)$, the Sorgenfrey line of Volume 13, Chapter 1. The addition is continuous. Let $x_0 + y_0 \in [c, d)$, and let $\delta = (d - x_0 - y_0)/2$. For $x \in [x_0, x_0 + \delta)$ and $y \in [y_0, y_0 + \delta)$, $x_0 + y_0 \le x + y < d$, so $x + y \in [c, d)$. The negation is not continuous: the preimage of the open set $[0, 1)$ under $x \mapsto -x$ is $(-1, 0]$, which contains no set $[0, \varepsilon)$, so it is not open. Thus $(\mathbb{R}_\ell, +)$ is a topological monoid in which each element is invertible, but it is not a topological group.
 
@@ -134,6 +158,8 @@ Actions have their own classes. `ContinuousConstSMul Γ X` says that each map $x
 5. (B) Let $M$ be the monoid $(\mathbb{R}_\ell, +)$ of the counterexample. Show that the identity map from $\mathbb{R}_\ell$ with the discrete topology to $\mathbb{R}_\ell$ is continuous and is not a homeomorphism.
 6. (B) Show that the group of upper triangular real $2 \times 2$ matrices with positive diagonal is a topological group for the subspace topology of $\mathbb{R}^4$, and that it is homeomorphic to $\mathbb{R}_{>0}^2 \times \mathbb{R}$.
 7. (C) Let $G$ be a group with a topology in which multiplication is separately continuous, and suppose $G$ is a compact Hausdorff space. The theorem of Ellis states that $G$ is then a topological group. Prove the easier statement: if multiplication is jointly continuous and $G$ is compact Hausdorff, then the inversion is continuous. *Hint:* the graph of the inversion is the closed set $\{(x, y) : xy = 1\}$, and a map into a compact Hausdorff space with closed graph is continuous.
+8. (A) Let a topological group $G$ act continuously on a Hausdorff space $X$, and let $x \in X$. Show that the stabilizer $\{g \in G : g \cdot x = x\}$ is a closed subgroup of $G$. *Hint:* it is the preimage of $\{x\}$ under the orbit map.
+9. (B) Let $SO(2)$ be the group of rotations of $\mathbb{R}^2$, with the topology of $M_2(\mathbb{R})$. Show that its action on $\mathbb{R}^2$ is continuous, and that each orbit is a circle around $0$ or the point $\{0\}$.
 
 ### Notes and history
 

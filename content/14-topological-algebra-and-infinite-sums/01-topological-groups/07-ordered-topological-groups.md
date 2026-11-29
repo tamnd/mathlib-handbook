@@ -11,7 +11,7 @@ modules:
   - Mathlib.Topology.Algebra.Order.Module
   - Mathlib.Topology.Instances.Sign
 explains:
-  E2: [LinearOrderedAddCommGroup.toIsTopologicalAddGroup, tendsto_zero_iff_abs_tendsto_zero, Filter.map_add_left_nhdsGT, AddSubgroup.dense_of_not_isolated_zero, AddSubgroup.dense_or_isCyclic, AddSubgroup.isAddCyclic_iff_discreteTopology, HasUpperLowerClosure, IsPreconnected.sign_eq_of_continuousOn]
+  E2: [LinearOrderedAddCommGroup.toIsTopologicalAddGroup, tendsto_zero_iff_abs_tendsto_zero, Filter.map_add_left_nhdsGT, AddSubgroup.dense_of_not_isolated_zero, AddSubgroup.isAddCyclic_iff_discreteTopology, HasUpperLowerClosure, IsPreconnected.sign_eq_of_continuousOn]
   E1: auto
 families: []
 requires: [V05, V13.C01, V13.C04, V13.C05]
@@ -78,7 +78,7 @@ Let $G$ be an archimedean linearly ordered group with the order topology, such a
 | `AddSubgroup.instDiscreteTopologyZMultiples` | the subgroup $\mathbb{Z} g$ is discrete |
 | `Rat.denseRange_cast` | $\mathbb{Q}$ is dense in an archimedean ordered field |
 
-The proof of `AddSubgroup.dense_of_not_isolated_zero` is the classical one. Let $x < y$ in $G$, and take $g \in S$ with $0 < g < y - x$. By the archimedean property there is a least integer $n$ with $n g > x$. Then $n g = (n - 1) g + g \le x + g < y$, so $n g \in (x, y)$. If $S$ is not dense, then $S$ has a least positive element $g$, and the same argument shows that $S = \mathbb{Z} g$.
+The proof of `AddSubgroup.dense_of_not_isolated_zero` is the classical one. Let $x < y$ in $G$, and take $g \in S$ with $0 < g < y - x$. By the archimedean property there is a least integer $n$ with $n g > x$. Then $n g = (n - 1) g + g \le x + g < y$, so $n g \in (x, y)$. If $S$ is not dense, then $S$ has a least positive element $g$, and the same argument shows that $S = \mathbb{Z} g$. Section 3 of this chapter proves `AddSubgroup.dense_or_isCyclic` in full.
 
 The lemma `denseRange_zsmul_iff_surjective` is a special case: the multiples of one element are dense only if they are all of $G$. In a densely ordered nontrivial group, `not_denseRange_zsmul` says that they are never dense. The multiplicative forms, such as `Subgroup.dense_of_not_isolated_one` and `Subgroup.dense_or_isCyclic`, need `MulArchimedean`.
 
