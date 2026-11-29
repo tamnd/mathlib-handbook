@@ -28,7 +28,7 @@ jobs:
   build:
     name: test and build
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -124,7 +124,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           LEAN: ${{ steps.ed.outputs.lean }}
         run: |
-          gh release download highlighted -R tamnd/mathlib-lean -p "highlighted-${LEAN:0:10}.tar.gz" -O highlighted.tar.gz
+          # The CI of mathlib-lean publishes the tarball of a release commit some minutes after the tag, so wait for it for up to 60 minutes.
+          for i in $(seq 1 60); do
+            if gh release download highlighted -R tamnd/mathlib-lean -p "highlighted-${LEAN:0:10}.tar.gz" -O highlighted.tar.gz; then break; fi
+            if [ "$i" = 60 ]; then echo "The tarball highlighted-${LEAN:0:10}.tar.gz is not on the release highlighted after 60 minutes." >&2; exit 1; fi
+            sleep 60
+          done
           mkdir highlight
           tar -xzf highlighted.tar.gz -C highlight
       - name: mlhb check
