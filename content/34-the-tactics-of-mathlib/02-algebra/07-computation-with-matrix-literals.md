@@ -18,6 +18,9 @@ modules:
 explains:
   E2: [norm_det, norm_charpoly, norm_matmul, norm_rank, Matrix.reduceIsIndecomposable, Mathlib.Tactic.Matrix.ofLists_mul, Mathlib.Tactic.Matrix.intCast_sign_permOfSwaps, Mathlib.Tactic.Matrix.IsIndecomposable.isIndecomposable_of_spansFrom, Mathlib.Tactic.FinVec.vecPerm, Finset.Icc_ofNat_ofNat]
   E1: auto
+lower:
+  Matrix.reduceIsIndecomposable: "a decision procedure for Matrix.IsIndecomposable on literals; its soundness rests on Mathlib.Tactic.Matrix.IsIndecomposable.isIndecomposable_of_spansFrom"
+  Mathlib.Tactic.Matrix.intCast_sign_permOfSwaps: "the list form of Equiv.Perm.sign_swap for a product of swaps, used for the sign in Echelon.Decomposition.prod_diag_mul_det"
 families: []
 requires: [V00]
 reads_with: ["MIL"]
@@ -57,7 +60,13 @@ The module `Mathlib.Tactic.Matrix.MulExpand` builds the product of two literals 
 
 The module `Mathlib.Tactic.Matrix.Cert` has the common steps of the certificates. The function `Mathlib.Tactic.Matrix.certifyProductEq` proves that a product of two literals is a third literal. The function `Mathlib.Tactic.Matrix.certifyRowsEq` proves that two lists of rows are equal from the equations of their entries. The module `Mathlib.Tactic.Matrix.Parsing` has one function, `Mathlib.Tactic.Matrix.matchMatrixLit?`, which reads the size and the entries of a literal, or fails if the term is not a literal.
 
-The module `Mathlib.Tactic.Matrix.Swaps` is about the permutations of rows. The function `Mathlib.Tactic.Matrix.permOfSwaps` makes the product of a list of transpositions. The lemma `Mathlib.Tactic.Matrix.intCast_sign_permOfSwaps` gives its sign: if each pair in the list has two distinct entries and the list has length $k$, the sign is $(-1)^k$. An elimination with row swaps uses this lemma for the sign of the determinant.
+The module `Mathlib.Tactic.Matrix.Swaps` is about the permutations of rows. The function `Mathlib.Tactic.Matrix.permOfSwaps` makes the product of a list of transpositions. An elimination with row swaps needs the sign of this product for the sign of the determinant.
+
+**Lemma.** Let $l$ be a list of $k$ pairs $(a, b)$ of indices with $a \ne b$ in each pair. Then the product of the transpositions $\mathrm{swap}(a, b)$ of $l$ has the sign $(-1)^k$.
+
+*Proof.* By induction on $l$. The empty product is the identity, with sign $1 = (-1)^0$. The sign is multiplicative (`Equiv.Perm.sign_mul`), and a transposition of two distinct entries has sign $-1$ (`Equiv.Perm.sign_swap`). So each new pair multiplies the sign by $-1$. $\square$
+
+This is `Mathlib.Tactic.Matrix.intCast_sign_permOfSwaps`, with the sign cast to a ring. Section 10 of this chapter describes the certificates that apply it.
 
 #### The frontends
 
@@ -98,7 +107,9 @@ The tactic `eval_rank` uses the elimination of Bareiss, which needs no division,
 
 #### Simprocs for other finite objects
 
-A square matrix $M$ is indecomposable when no reordering of the indices puts it in block triangular form with two nonempty blocks. This is the case exactly when the directed graph with an edge $i \to j$ for each entry $M_{ij} \ne 0$ is strongly connected. The simproc `Matrix.reduceIsIndecomposable` rewrites `M.IsIndecomposable` to `True` or `False` for a literal $M$ whose entries have a decidable equality.
+A square matrix $M$ is indecomposable when no reordering of the indices puts it in block triangular form with two nonempty blocks. This is the case exactly when the directed graph with an edge $i \to j$ for each entry $M_{ij} \ne 0$ is strongly connected.
+
+**Definition (Indecomposability simproc).** The simproc `Matrix.reduceIsIndecomposable` rewrites `M.IsIndecomposable` to `True` or `False` for a literal $M$ whose entries have a decidable equality. Section 10 of this chapter proves the facts behind its certificates.
 
 | Lean name | Statement |
 |---|---|

@@ -14,6 +14,8 @@ modules:
 explains:
   E2: [Tactic.ComputeAsymptotics.Majorized.mul, Tactic.ComputeAsymptotics.Majorized.tendsto_zero_of_neg, Tactic.ComputeAsymptotics.MultiseriesExpansion.Approximates.neg_leadingExp_tendsto_zero, Tactic.ComputeAsymptotics.UnitMonomial.isLittleO_of_lt, Tactic.ComputeAsymptotics.WellFormedBasis.tail_isLittleO_head, Tactic.ComputeAsymptotics.Seq.dist_cons_cons, Tactic.ComputeAsymptotics.Seq.exists_fixed_point_of_contractible, Tactic.ComputeAsymptotics.tendsto_nhdsGT_of_tendsto_atTop]
   E1: auto
+lower:
+  Tactic.ComputeAsymptotics.tendsto_nhdsGT_of_tendsto_atTop: "a change of variable that reduces a one-sided limit at a point to the limits at infinity that the multiseries compute"
 families: []
 requires: [V00]
 reads_with: []
@@ -94,11 +96,17 @@ A product of two infinite series is defined by an equation of the form $s = h ::
 
 *Proof.* The two sequences with the head $x$ first differ one index later than $s$ and $t$. $\square$
 
-An operation $F$ is *friendly* (`Tactic.ComputeAsymptotics.Seq.FriendlyOperation`) if the first $n$ terms of $F(s)$ depend only on the first $n$ terms of $s$. By `Tactic.ComputeAsymptotics.Seq.friendlyOperation_iff_dist_le_dist`, this is the same as $d(F s, F t) \leq d(s, t)$. So the map $s \mapsto h :: F(s)$ has Lipschitz constant $\tfrac{1}{2}$. The space of sequences is complete, and `Tactic.ComputeAsymptotics.Seq.exists_fixed_point_of_contractible` says that a map with Lipschitz constant $2^{-1}$ on functions into this space has a fixed point. That fixed point is the definition `Tactic.ComputeAsymptotics.Seq.gcorec`, and `Tactic.ComputeAsymptotics.Seq.gcorec_nil` and `Tactic.ComputeAsymptotics.Seq.gcorec_some` are its equations.
+An operation $F$ is *friendly* (`Tactic.ComputeAsymptotics.Seq.FriendlyOperation`) if the first $n$ terms of $F(s)$ depend only on the first $n$ terms of $s$. By `Tactic.ComputeAsymptotics.Seq.friendlyOperation_iff_dist_le_dist`, this is the same as $d(F s, F t) \leq d(s, t)$. So the map $s \mapsto h :: F(s)$ has Lipschitz constant $\tfrac{1}{2}$. The space of sequences is complete, and `Tactic.ComputeAsymptotics.Seq.exists_fixed_point_of_contractible` says that a map with Lipschitz constant $2^{-1}$ on functions into this space has a fixed point. That fixed point is the definition `Tactic.ComputeAsymptotics.Seq.gcorec`, and `Tactic.ComputeAsymptotics.Seq.gcorec_nil` and `Tactic.ComputeAsymptotics.Seq.gcorec_some` are its equations. Section 8 of this chapter treats trimming and this corecursor in full.
 
 #### Reduction to limits at infinity
 
-The module `Mathlib.Tactic.ComputeAsymptotics.Lemmas` reduces other goals to a limit at $+\infty$. The lemma `Tactic.ComputeAsymptotics.tendsto_nhdsGT_of_tendsto_atTop` says: if $f(c + 1/x)$ tends to $l$ as $x \to +\infty$, then $f$ tends to $l$ as $x \to c$ from the right. Its proof is the substitution $x = 1/(y - c)$, which maps the right neighbourhoods of $c$ to the neighbourhoods of $+\infty$. The lemmas `Tactic.ComputeAsymptotics.tendsto_nhdsLT_of_tendsto_atTop` and `Tactic.ComputeAsymptotics.tendsto_nhdsNE_of_tendsto_atTop` do the left side and both sides. The lemmas `Tactic.ComputeAsymptotics.isBigO_of_div_tendsto_atTop` and `Tactic.ComputeAsymptotics.isBigO_of_div_tendsto_atBot` give $f = O(g)$ from a limit $g / f \to \pm\infty$.
+The module `Mathlib.Tactic.ComputeAsymptotics.Lemmas` reduces other goals to a limit at $+\infty$.
+
+**Lemma** (`Tactic.ComputeAsymptotics.tendsto_nhdsGT_of_tendsto_atTop`). If $f(c + 1/x)$ tends to $l$ as $x \to +\infty$, then $f(y)$ tends to $l$ as $y \to c$ from the right.
+
+*Proof.* The substitution $x = 1/(y - c)$ maps the right neighbourhoods of $c$ to the neighbourhoods of $+\infty$, and $f(y) = f(c + 1/x)$. The composition of the two limits gives the claim. $\square$
+
+The lemmas `Tactic.ComputeAsymptotics.tendsto_nhdsLT_of_tendsto_atTop` and `Tactic.ComputeAsymptotics.tendsto_nhdsNE_of_tendsto_atTop` do the left side and both sides. The lemmas `Tactic.ComputeAsymptotics.isBigO_of_div_tendsto_atTop` and `Tactic.ComputeAsymptotics.isBigO_of_div_tendsto_atBot` give $f = O(g)$ from a limit $g / f \to \pm\infty$. Section 8 of this chapter proves these four lemmas.
 
 #### Common errors
 

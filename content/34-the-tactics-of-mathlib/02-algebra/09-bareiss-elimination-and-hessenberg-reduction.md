@@ -13,8 +13,11 @@ modules:
   - Mathlib.Tactic.Hessenberg.Charpoly
   - Mathlib.Tactic.Hessenberg.CoeffList
 explains:
-  E2: [Mathlib.Tactic.Echelon.bareissDecomp, Mathlib.Tactic.Echelon.certifyDecomposition, Mathlib.Tactic.Echelon.isPivotedBy_ofLists, Mathlib.Tactic.Echelon.BareissExt, Mathlib.Tactic.Hessenberg.reduce, Mathlib.Tactic.Hessenberg.hessP, Mathlib.Tactic.Hessenberg.charpoly_eq_hessCharpoly]
+  E2: [Mathlib.Tactic.Echelon.bareissDecomp, Mathlib.Tactic.Echelon.certifyDecomposition, Mathlib.Tactic.Echelon.isPivotedBy_ofLists, Mathlib.Tactic.Echelon.BareissExt, Mathlib.Tactic.Hessenberg.reduce, Mathlib.Tactic.Hessenberg.hessP]
   E1: auto
+lower:
+  Mathlib.Tactic.Echelon.bareissDecomp: "the elimination program that computes the data of Echelon.Decomposition; the proof does not depend on it"
+  Mathlib.Tactic.Echelon.certifyDecomposition: "the proof builder of Echelon.Decomposition from the bridge Mathlib.Tactic.Echelon.isPivotedBy_ofLists"
 families: []
 requires: [V00]
 reads_with: []
@@ -43,7 +46,7 @@ The proof of the rank formula is short. Since $L$ is triangular with a nonzero d
 
 #### Fraction-free elimination
 
-The function `Mathlib.Tactic.Echelon.bareissDecomp` computes the data of the certificate. It works over an abstract carrier $V$ with the operations of a `Mathlib.Tactic.Echelon.RingOps`: zero, one, multiplication, subtraction, an exact division and a test for zero. It returns a `Mathlib.Tactic.Echelon.BareissData` with the matrix $L$, the echelon form $U$, the list of row swaps and the list of pivot columns.
+**Definition (Fraction-free elimination).** The function `Mathlib.Tactic.Echelon.bareissDecomp` computes the data of the certificate. It works over an abstract carrier $V$ with the operations of a `Mathlib.Tactic.Echelon.RingOps`: zero, one, multiplication, subtraction, an exact division and a test for zero. It returns a `Mathlib.Tactic.Echelon.BareissData` with the matrix $L$, the echelon form $U$, the list of row swaps and the list of pivot columns.
 
 The method processes the columns from left to right. In column $c$ it looks for the first row $p \ge r$ with a nonzero entry, where $r$ is the current row. It swaps rows $p$ and $r$ if needed. Then, with the pivot $a = W_{rc}$ and the previous pivot $a'$ (first $1$), each lower row $i$ with entry $b = W_{ic}$ becomes
 
@@ -53,7 +56,7 @@ The same step acts on the rows of $L$, so the invariant $L A_\sigma = W$ holds a
 
 Take $A = \begin{pmatrix} 2 & 3 \\ 4 & 5 \end{pmatrix}$. The pivot is $a = 2$, and row 2 becomes $(2 \cdot 4 - 4 \cdot 2,\ 2 \cdot 5 - 4 \cdot 3) / 1 = (0, -2)$. The same step on $L$ gives the row $(-4, 2)$. So $L = \begin{pmatrix} 1 & 0 \\ -4 & 2 \end{pmatrix}$ and $U = \begin{pmatrix} 2 & 3 \\ 0 & -2 \end{pmatrix}$. The product of the diagonal of $L$ is $2$ and that of $U$ is $-4$, so $\det A = -2$.
 
-The computation itself proves nothing. The function `Mathlib.Tactic.Echelon.certifyDecomposition` builds the proof. It proves $L A_\sigma = U$ entry by entry, and it proves that $U$ has the pivots and that $L$ has the right shape. A `Mathlib.Tactic.Echelon.EntryCertifier` proves the single facts $a = b$ and $a \ne 0$ about entries. With no certifier, the kernel checks these facts by `decide`, as in `Mathlib.Tactic.Echelon.decideCertifier`. The result is a `Mathlib.Tactic.Echelon.DecompositionCert`, which also keeps $U$ and the product equation for the tactics that need them.
+**Definition (Decomposition certifier).** The function `Mathlib.Tactic.Echelon.certifyDecomposition` builds the proof, since the computation itself proves nothing. It proves $L A_\sigma = U$ entry by entry, and it proves that $U$ has the pivots and that $L$ has the right shape. A `Mathlib.Tactic.Echelon.EntryCertifier` proves the single facts $a = b$ and $a \ne 0$ about entries. With no certifier, the kernel checks these facts by `decide`, as in `Mathlib.Tactic.Echelon.decideCertifier`. The result is a `Mathlib.Tactic.Echelon.DecompositionCert`, which also keeps $U$ and the product equation for the tactics that need them.
 
 #### Checks on lists
 
@@ -79,7 +82,7 @@ Let $p_k$ be the characteristic polynomial of the leading $k \times k$ block of 
 
 $$p_{k+1} = (X - H_{kk})\, p_k - \sum_{t < k} \Big( H_{tk} \prod_{j = t}^{k-1} H_{j+1, j} \Big)\, p_t.$$
 
-The definition `Mathlib.Tactic.Hessenberg.hessP` is this recurrence, on a matrix given as an array of entries in row order. The proof is a Laplace expansion of $\det(X I - H)$ along the last column. The minor that omits row $i$ and the last column is block triangular. Its upper left block is the leading $i \times i$ block of $X I - H$, and its lower right block is triangular, with the subdiagonal entries $-H_{j+1, j}$ on its diagonal. So each minor is $p_i$ times a product of subdiagonal entries, up to sign, and the expansion gives the recurrence. The theorem `Mathlib.Tactic.Hessenberg.charpoly_eq_hessCharpoly` states the result: for an upper Hessenberg matrix $H$, `H.charpoly` equals `Mathlib.Tactic.Hessenberg.hessCharpoly` of its array of entries.
+The definition `Mathlib.Tactic.Hessenberg.hessP` is this recurrence, on a matrix given as an array of entries in row order. The proof is a Laplace expansion of $\det(X I - H)$ along the last column. The minor that omits row $i$ and the last column is block triangular. Its upper left block is the leading $i \times i$ block of $X I - H$, and its lower right block is triangular, with the subdiagonal entries $-H_{j+1, j}$ on its diagonal. So each minor is $p_i$ times a product of subdiagonal entries, up to sign, and the expansion gives the recurrence. The theorem `Mathlib.Tactic.Hessenberg.charpoly_eq_hessCharpoly` states the result: for an upper Hessenberg matrix $H$, `H.charpoly` equals `Mathlib.Tactic.Hessenberg.hessCharpoly` of its array of entries. Section 11 of this chapter proves it in full.
 
 For a $2 \times 2$ matrix $\begin{pmatrix} a & b \\ c & d \end{pmatrix}$, which is always upper Hessenberg, the recurrence gives $p_1 = X - a$ and $p_2 = (X - d)(X - a) - b c$.
 

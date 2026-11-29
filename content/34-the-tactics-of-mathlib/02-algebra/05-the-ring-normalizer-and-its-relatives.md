@@ -17,8 +17,11 @@ modules:
   - Mathlib.Tactic.Polyrith
   - Mathlib.Tactic.MoveAdd
 explains:
-  E2: [Mathlib.Tactic.Ring.Common.ExSum, Mathlib.Tactic.Ring.Common.ExProd, Mathlib.Tactic.Ring.Common.eval, Mathlib.Tactic.Ring.Common.pow_bit0, Mathlib.Tactic.Ring.proveLE, Mathlib.Tactic.RingNF.RingMode, Mathlib.Tactic.Module.NF, Mathlib.Tactic.Polynomial.proveEq]
+  E2: [Mathlib.Tactic.Ring.Common.ExSum, Mathlib.Tactic.Ring.Common.ExProd, Mathlib.Tactic.Ring.Common.eval, Mathlib.Tactic.Ring.Common.pow_bit0, Mathlib.Tactic.Ring.proveLE, Mathlib.Tactic.Ring.proveLT, Mathlib.Tactic.RingNF.RingMode, Mathlib.Tactic.Module.NF, Mathlib.Tactic.Polynomial.proveEq]
   E1: auto
+lower:
+  Mathlib.Tactic.Ring.proveLE: "a meta program that closes A <= B by Mathlib.Tactic.Ring.le_congr after ring normalization; the discharger of linear_combination on inequalities"
+  Mathlib.Tactic.Ring.proveLT: "the strict twin of Mathlib.Tactic.Ring.proveLE, closing A < B by Mathlib.Tactic.Ring.lt_congr"
 families: []
 requires: [V00]
 reads_with: ["MIL"]
@@ -72,6 +75,12 @@ The structure `Mathlib.Tactic.Ring.Common.RingCompute` collects the operations o
 #### Inequalities
 
 The module `Mathlib.Tactic.Ring.Compare` proves goals $A \le B$ and $A < B$ where the normal forms of $A$ and $B$ differ by a constant. For example `x + 3 + y < y + x + 4` is in scope, because the normal forms are $3 + (x + y)$ and $4 + (x + y)$. The functions `Mathlib.Tactic.Ring.proveLE` and `Mathlib.Tactic.Ring.proveLT` are not tactics. They are the closing step of `linear_combination` on an inequality, so a call of `linear_combination` with no argument uses them.
+
+**Lemma.** In an ordered commutative semiring, let $A = c + N$ and $B = c' + N$ be normal forms with the same nonconstant part $N$ and constants $c, c'$. If $c \le c'$, then $A \le B$. If the order is strict and $c < c'$, then $A < B$.
+
+*Proof.* Adding $N$ to both sides preserves $\le$ and $<$ in an ordered semiring, which is `Mathlib.Tactic.Ring.add_le_add_left` and `Mathlib.Tactic.Ring.add_lt_add_left`. The cases with $c = 0$ or $c' = 0$ use `Mathlib.Tactic.Ring.le_add_of_nonneg_left` and its relatives. Then `Mathlib.Tactic.Ring.le_congr` and `Mathlib.Tactic.Ring.lt_congr` move the result back from the normal forms to $A$ and $B$. $\square$
+
+The function `Mathlib.Tactic.Ring.proveLE` normalizes both sides, checks that the nonconstant parts agree, and proves $c \le c'$ with `norm_num`. The function `Mathlib.Tactic.Ring.proveLT` does the same for $<$ and needs a strict order. Each one fails with a message when the parts differ or when the constant on the left is too large.
 
 #### ring_nf and its modes
 
