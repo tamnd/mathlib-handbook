@@ -7,8 +7,8 @@ modules:
   - Mathlib.NumberTheory.LSeries.WienerIkehara
   - Mathlib.NumberTheory.LSeries.WeakPNT
 explains:
-  E3: [Nat.primeCounting, Chebyshev.theta, Chebyshev.psi, Nat.isEquivalent_primeCounting]
-  E2: [Nat.primeCounting', Nat.primesLE, Nat.tendsto_primeCounting, Nat.lcmUpto, Nat.factorization_lcmUpto, Chebyshev.psi_eq_log_lcmUpto, Chebyshev.theta_eq_log_primorial, Chebyshev.choose_dvd_lcmUpto, Chebyshev.two_pow_le_mul_lcmUpto, Chebyshev.theta_le_log4_mul_x, Chebyshev.psi_ge, Chebyshev.theta_le_psi, Chebyshev.psi_sub_theta_le, Chebyshev.psi_le_primeCounting_mul_log, Chebyshev.pi_ge, Chebyshev.pi_ge_of_four_le, Chebyshev.pi_le_log4_mul_div, Chebyshev.isLittleO_primeCounting_mul_log_sub_theta, Chebyshev.theta_eq_primeCounting_mul_log_sub_integral, WienerIkehara.tendsto_sum_div, Chebyshev.isEquivalent_psi_id, Chebyshev.isEquivalent_theta_id, Nat.eventually_exists_prime_mem_Ioc, Nat.isEquivalent_nth_prime_succ]
+  E3: [Nat.primeCounting, Chebyshev.theta, Chebyshev.psi, Nat.isEquivalent_primeCounting, Chebyshev.isEquivalent_theta_id]
+  E2: [Nat.primeCounting', Nat.primesLE, Nat.tendsto_primeCounting, Nat.lcmUpto, Nat.factorization_lcmUpto, Chebyshev.psi_eq_log_lcmUpto, Chebyshev.theta_eq_log_primorial, Chebyshev.choose_dvd_lcmUpto, Chebyshev.two_pow_le_mul_lcmUpto, Chebyshev.theta_le_log4_mul_x, Chebyshev.psi_ge, Chebyshev.theta_le_psi, Chebyshev.psi_sub_theta_le, Chebyshev.psi_le_primeCounting_mul_log, Chebyshev.pi_ge, Chebyshev.pi_ge_of_four_le, Chebyshev.pi_le_log4_mul_div, Chebyshev.isLittleO_primeCounting_mul_log_sub_theta, Chebyshev.theta_eq_primeCounting_mul_log_sub_integral, WienerIkehara.tendsto_sum_div, Chebyshev.isEquivalent_psi_id, Nat.eventually_exists_prime_mem_Ioc, Nat.isEquivalent_nth_prime_succ]
   E1: auto
 families: [Chebyshev.*, Nat.primesLE_*]
 requires: [V12.C01, V12.C02, V12.C06, V15.C05, V15.C07]
@@ -152,6 +152,20 @@ The proof is complete relative to the theorem of Wiener and Ikehara and the anal
 <?decl Nat.isEquivalent_primeCounting?>
 :::
 
+**Corollary (Prime number theorem for θ).** $\theta(x) \sim x$ as $x \to \infty$, that is, $(\theta(x) - x)/x \to 0$.
+
+*Proof.* The proof of the prime number theorem gives $\psi(x)/x \to 1$. By part (3) of the Chebyshev bounds, $0 \le \psi(x) - \theta(x) \le \sqrt x\log x$ for $x \ge 1$. So
+$$\left|\frac{\theta(x)}{x} - 1\right| \le \left|\frac{\psi(x)}{x} - 1\right| + \frac{\log x}{\sqrt x}.$$
+Both terms on the right tend to $0$, the second because $\log x = o(\sqrt x)$. $\square$
+
+::: mathlib
+`Chebyshev.isEquivalent_theta_id` · `Mathlib.NumberTheory.LSeries.WeakPNT`
+
+`IsEquivalent atTop θ id`, with `θ = Chebyshev.theta` and the identity function `id` on `ℝ`. Mathlib takes a different route from the proof above: it derives the limit `Chebyshev.tendsto_theta_div_atTop`, $\theta(x)/x \to 1$, from the theorem in progressions of Section 3 with $q = 1$, and then uses `Asymptotics.isEquivalent_iff_tendsto_one`. The statement uses no logarithm, so it is the most convenient form for the corollary below.
+
+<?decl Chebyshev.isEquivalent_theta_id?>
+:::
+
 **Corollary.** For each $\varepsilon > 0$ and all large $x$ there is a prime in $(x, (1 + \varepsilon)x]$. If $p_n$ is the $n$-th prime, $p_{n+1}/p_n \to 1$.
 
 *Proof.* $\theta((1 + \varepsilon)x) - \theta(x) = (1 + \varepsilon)x - x + o(x) = \varepsilon x + o(x)$, which is positive for large $x$. A positive difference of $\theta$ needs a prime in the interval. For the second claim, apply the first with $x = p_n$: for large $n$, $p_{n+1} \le (1 + \varepsilon)p_n$. $\square$
@@ -171,6 +185,8 @@ The proof is complete relative to the theorem of Wiener and Ikehara and the anal
 **Example (Lower bound by binomial coefficients).** For $n = 10$, $2^{10} = 1024 \le 11 \cdot L(10) = 11 \cdot 2520 = 27720$. Each $\binom{10}{k}$ divides $2520 = 2^3 \cdot 3^2 \cdot 5 \cdot 7$; for example $\binom{10}{5} = 252 = 2^2 \cdot 3^2 \cdot 7$.
 
 **Example (Slow convergence).** At $x = 10^6$, $\pi(x) = 78498$ and $x/\log x = 72382$, a ratio of $1.084$. The ratio tends to $1$ slowly, with an error of order $1/\log x$. The logarithmic integral $\operatorname{li}(x) = \int_2^x dt/\log t$ is a much better approximation, about $78627$ at $10^6$. The index of this edition has no declaration for $\operatorname{li}$ or for the equivalence $\pi(x) \sim \operatorname{li}(x)$ under that name.
+
+**Example (θ(x)/x at three points).** The values $\theta(100) = 83.7$, $\theta(1000) = 956.2$ and $\theta(10^4) = 9895.99$ give the ratios $0.837$, $0.956$ and $0.990$. The ratio approaches $1$, as the corollary for $\theta$ says. The correction $\psi(x) - \theta(x)$ at $x = 10^4$ is about $117$, below the bound $\sqrt{10^4}\log 10^4 = 921$.
 
 **Counterexample (Bounds without asymptotics).** The Chebyshev bounds give $\log 2 \le \liminf\psi(x)/x$ and $\limsup\theta(x)/x \le \log 4$. Elementary methods of this type alone do not show that the limit exists: the function $f(x) = x(1 + 0.2\sin\log\log x)$ satisfies the same bounds and has no asymptotic $f(x) \sim cx$.
 
@@ -192,7 +208,8 @@ Common errors of a learner:
 4. (B) Show that $\psi(x) = \sum_{k \ge 1}\theta(x^{1/k})$, where the sum is finite.
 5. (B) Prove the formula $\theta(x) = \pi(x)\log x - \int_2^x\pi(t)/t\,dt$ for $x \ge 2$, by writing $\log p = \log x - \int_p^x dt/t$.
 6. (B) Deduce from the prime number theorem that $p_n \sim n\log n$.
-7. (C) Show that the prime number theorem implies Bertrand's postulate for all large $n$, and explain why it does not give the full statement of Section 1 without more work.
+7. (A) Deduce from $\theta(x) \sim x$ that $\theta(2x) - \theta(x) \sim x$, and conclude that the product of the primes in $(x, 2x]$ is $e^{x + o(x)}$.
+8. (C) Show that the prime number theorem implies Bertrand's postulate for all large $n$, and explain why it does not give the full statement of Section 1 without more work.
 
 ### Notes and history
 
