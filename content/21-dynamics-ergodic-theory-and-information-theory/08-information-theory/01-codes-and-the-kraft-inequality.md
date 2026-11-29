@@ -10,6 +10,11 @@ explains:
   E3: [InformationTheory.IsPrefixFree, InformationTheory.IsUniquelyDecodable, InformationTheory.IsPrefixFree.finsetSum_one_div_card_pow_length_le_one, InformationTheory.IsUniquelyDecodable.finsetSum_one_div_card_pow_length_le_one]
   E2: [InformationTheory.IsPrefixFree.isUniquelyDecodable, InformationTheory.IsPrefixFree.isUniquelyDecodable_of_nontrivial, InformationTheory.IsUniquelyDecodable.epsilon_notMem, InformationTheory.IsUniquelyDecodable.flatten_injective, InformationTheory.IsPrefixFree.tsum_one_div_card_pow_length_le_one, InformationTheory.IsPrefixFree.summable_one_div_card_pow_length, InformationTheory.IsPrefixFree.anti]
   E1: auto
+lower:
+  InformationTheory.IsPrefixFree.summable_one_div_card_pow_length: "a step of the form of InformationTheory.IsPrefixFree.finsetSum_one_div_card_pow_length_le_one for an arbitrary set in place of a Finset"
+  InformationTheory.IsPrefixFree.tsum_one_div_card_pow_length_le_one: "the form of InformationTheory.IsPrefixFree.finsetSum_one_div_card_pow_length_le_one for an arbitrary set in place of a Finset"
+  InformationTheory.IsUniquelyDecodable.epsilon_notMem: "a first consequence of the definition InformationTheory.IsUniquelyDecodable, used in the proof of McMillan's theorem"
+  InformationTheory.IsUniquelyDecodable.flatten_injective: "the definition InformationTheory.IsUniquelyDecodable restated as the injectivity of concatenation"
 families: []
 requires: [V03, V15]
 reads_with: []
@@ -34,7 +39,11 @@ Let $\alpha$ be a finite alphabet with $D \ge 1$ letters. A *word* is a finite l
 
 **Definition (Uniquely decodable code).** A code $S$ is *uniquely decodable* if for all finite sequences $(u_1, \ldots, u_r)$ and $(v_1, \ldots, v_s)$ of words of $S$, $u_1 \cdots u_r = v_1 \cdots v_s$ implies $r = s$ and $u_i = v_i$ for all $i$.
 
-A uniquely decodable code does not contain $[\,]$, because $[\,] = [\,][\,]$ gives two decodings. A prefix-free code without $[\,]$ is uniquely decodable: the first word of a decoding is the unique word of $S$ that is a prefix of the string, so a decoder reads the words one by one from the left.
+**Proposition.** Let $S$ be uniquely decodable. Then $[\,] \notin S$, and the map $(u_1, \ldots, u_r) \mapsto u_1 \cdots u_r$ from the finite sequences of words of $S$ to the words is injective.
+
+*Proof.* If $[\,] \in S$, then the sequences $([\,])$ and $([\,], [\,])$ have the same concatenation $[\,]$ but different lengths. The second claim is the definition, read as injectivity. $\square$
+
+A prefix-free code without $[\,]$ is uniquely decodable: the first word of a decoding is the unique word of $S$ that is a prefix of the string, so a decoder reads the words one by one from the left.
 
 ::: mathlib
 `InformationTheory.IsPrefixFree` · `Mathlib.InformationTheory.Coding.PrefixFree`
@@ -58,7 +67,9 @@ For `S : Set (List α)`, `IsPrefixFree S` is `∀ x ∈ S, ∀ y ∈ S, x <+: y 
 
 *Proof.* Let $\ell$ be the largest length of a word of $S$. A word $w \in S$ has exactly $D^{\ell - |w|}$ extensions $wz$ of length $\ell$. If a word of length $\ell$ extends both $w$ and $w'$, then one of $w, w'$ is a prefix of the other, so $w = w'$. Thus the sets of extensions are disjoint subsets of the $D^\ell$ words of length $\ell$, and $\sum_{w \in S} D^{\ell - |w|} \le D^\ell$. Divide by $D^\ell$. $\square$
 
-The same bound holds for an infinite prefix-free code, because each finite subcode is prefix-free and the partial sums are bounded by $1$.
+**Corollary (Kraft inequality for an infinite code).** If $S$ is a prefix-free code, finite or not, then the family $(D^{-|w|})_{w \in S}$ is summable and $\sum_{w \in S} D^{-|w|} \le 1$.
+
+*Proof.* Each finite subset of $S$ is prefix-free, so its sum is at most $1$ by the theorem. A family of nonnegative terms with bounded finite partial sums is summable, and its sum is the supremum of these partial sums. $\square$
 
 **Theorem (McMillan inequality).** If $S$ is a finite uniquely decodable code, then $K = \sum_{w \in S} D^{-|w|} \le 1$.
 

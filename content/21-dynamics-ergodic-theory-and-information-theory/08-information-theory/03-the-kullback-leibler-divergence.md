@@ -8,6 +8,9 @@ explains:
   E3: [InformationTheory.klFun, InformationTheory.klDiv, InformationTheory.klDiv_eq_integral_klFun, InformationTheory.integral_llr_add_sub_measure_univ_nonneg, InformationTheory.klDiv_eq_zero_iff, InformationTheory.strictConvexOn_klFun]
   E2: [InformationTheory.klFun_apply, InformationTheory.klFun_nonneg, InformationTheory.klFun_eq_zero_iff, InformationTheory.hasDerivAt_klFun, InformationTheory.convexOn_klFun, InformationTheory.integral_klFun_rnDeriv, InformationTheory.integrable_klFun_rnDeriv_iff, InformationTheory.klDiv_of_not_ac, InformationTheory.klDiv_of_not_integrable, InformationTheory.klDiv_ne_top_iff, InformationTheory.klDiv_of_ac_of_integrable, InformationTheory.klDiv_self, InformationTheory.klDiv_zero_left, InformationTheory.klDiv_zero_right, InformationTheory.toReal_klDiv, InformationTheory.toReal_klDiv_of_measure_eq, InformationTheory.mul_log_le_klDiv, InformationTheory.mul_klFun_le_toReal_klDiv, InformationTheory.klDiv_smul_same]
   E1: auto
+lower:
+  InformationTheory.integrable_klFun_rnDeriv_iff: "the integrability step of the proof of InformationTheory.klDiv_eq_integral_klFun"
+  InformationTheory.integral_klFun_rnDeriv: "the integral step of the proof of InformationTheory.klDiv_eq_integral_klFun"
 families: []
 requires: [V15, V18.C04, V18.C05, V20.C01]
 reads_with: []

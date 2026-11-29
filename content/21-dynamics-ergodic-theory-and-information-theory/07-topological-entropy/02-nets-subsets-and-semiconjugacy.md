@@ -7,8 +7,15 @@ modules:
   - Mathlib.Dynamics.TopologicalEntropy.Semiconj
 explains:
   E3: [Dynamics.IsDynNetIn, Dynamics.netMaxcard, Dynamics.coverEntropy_eq_iSup_netEntropyEntourage, Dynamics.coverEntropy_closure, Dynamics.coverEntropy_union, Dynamics.coverEntropy_image_le_of_uniformContinuous]
-  E2: [Dynamics.IsDynNetIn.card_le_card_of_isDynCoverOf, Dynamics.coverMincard_le_netMaxcard, Dynamics.netEntropyEntourage, Dynamics.coverEntropy_monotone, Dynamics.coverMincard_union_le, Dynamics.coverEntropy_iUnion_le, Dynamics.IsDynCoverOf.closure, Dynamics.IsDynCoverOf.image, Dynamics.coverMincard_image_le, Dynamics.coverEntropy_image_of_comap, Dynamics.coverEntropy_restrict, Dynamics.coverEntropySupBotHom]
+  E2: [Dynamics.IsDynNetIn.card_le_card_of_isDynCoverOf, Dynamics.coverMincard_le_netMaxcard, Dynamics.netEntropyEntourage, Dynamics.coverEntropy_monotone, Dynamics.coverMincard_union_le, Dynamics.coverEntropy_iUnion_le, Dynamics.IsDynCoverOf.closure, Dynamics.IsDynCoverOf.image, Dynamics.coverMincard_image_le, Dynamics.coverEntropy_image_of_comap, Dynamics.coverEntropy_restrict, Dynamics.coverEntropySupBotHom, Dynamics.netEntropyInfEntourage, Dynamics.coverEntropyInf_image_le_of_uniformContinuous, Dynamics.coverEntropyInf_image_of_comap]
   E1: auto
+lower:
+  Dynamics.netEntropyEntourage: "the net form of Dynamics.coverEntropyEntourage, whose supremum is the entropy by Dynamics.coverEntropy_eq_iSup_netEntropyEntourage"
+  Dynamics.netEntropyInfEntourage: "the liminf variant of Dynamics.netEntropyEntourage, used only for the liminf form of Dynamics.coverEntropy_eq_iSup_netEntropyEntourage"
+  Dynamics.coverEntropyInf_image_le_of_uniformContinuous: "the liminf form of Dynamics.coverEntropy_image_le_of_uniformContinuous, with the same proof"
+  Dynamics.coverEntropyInf_image_of_comap: "the liminf form of Dynamics.coverEntropy_image_of_comap, with the same proof"
+  Dynamics.coverEntropy_image_of_comap: "a technical form of Dynamics.coverEntropy_image_le_of_uniformContinuous for the pullback uniformity, from which Mathlib derives it"
+  Dynamics.coverEntropy_restrict: "a special case of Dynamics.coverEntropy_image_of_comap for the inclusion of an invariant set"
 families: []
 requires: [V13.C05, V13.C07, V21.C03]
 reads_with: []
@@ -32,12 +39,14 @@ As in Section 1, $X$ is a uniform space, $T : X \to X$, $F \subseteq X$, and the
 **Definition (Dynamical net).** A set $s$ is a *$(U, n)$-dynamical net* in $F$ if $s \subseteq F$ and the sets $B_n(x, U)$ for $x \in s$ are pairwise disjoint. The *maximal net size* $M(F, U, n)$ is the supremum of the cardinalities of the finite nets, in $\{0, 1, \ldots, \infty\}$. The *net entropy* at the scale $U$ is
 $$h^{\mathrm{net}}(T, F, U) = \limsup_{n \to \infty} \frac{1}{n} \log M(F, U, n).$$
 
+The variant $h^{\mathrm{net}}_{\inf}(T, F, U)$ uses the liminf. It gives the liminf entropy $h_{\inf}(T, F)$ of Section 1 in the same way as $h^{\mathrm{net}}$ gives $h(T, F)$.
+
 If $U$ is reflexive, distinct points $x, x'$ of a net satisfy $(x, x') \notin D_n(U)$, so a net is a separated set in the sense of Bowen. Exercise 4 is a converse.
 
 ::: mathlib
 `Dynamics.IsDynNetIn` · `Mathlib.Dynamics.TopologicalEntropy.NetEntropy`
 
-`IsDynNetIn T F U n s` is `s ⊆ F ∧ s.PairwiseDisjoint fun x ↦ (dynEntourage T U n).inv.ball x`. Here `(D.inv).ball x` is $B_n(x, U)$. Then `netMaxcard T F U n : ℕ∞` is the supremum of `s.card` over the nets `s : Finset X`, and `netEntropyEntourage T F U` is its `expGrowthSup`.
+`IsDynNetIn T F U n s` is `s ⊆ F ∧ s.PairwiseDisjoint fun x ↦ (dynEntourage T U n).inv.ball x`. Here `(D.inv).ball x` is $B_n(x, U)$. Then `netMaxcard T F U n : ℕ∞` is the supremum of `s.card` over the nets `s : Finset X`, and `netEntropyEntourage T F U` is its `expGrowthSup`. The liminf form `netEntropyInfEntourage` uses `expGrowthInf`, and `coverEntropyInf_eq_iSup_netEntropyInfEntourage` is the theorem below for it.
 
 <?decl Dynamics.netMaxcard?>
 :::
@@ -107,10 +116,26 @@ Take the supremum over $W$. $\square$
 ::: mathlib
 `Dynamics.coverEntropy_image_le_of_uniformContinuous` · `Mathlib.Dynamics.TopologicalEntropy.Semiconj`
 
-`Function.Semiconj φ S T → UniformContinuous φ → ∀ F, coverEntropy T (φ '' F) ≤ coverEntropy S F`. The step on covers is `IsDynCoverOf.image`, and `coverMincard_image_le` bounds the cardinality with the pullback `Prod.map φ φ ⁻¹' V`. For the pullback uniformity on $X$, `coverEntropy_image_of_comap` gives equality. The lemma `coverEntropy_restrict` says that the entropy of the restriction of $T$ to an invariant set $F$ is $h(T, F)$. The index of this edition has no declaration for the corollary itself.
+`Function.Semiconj φ S T → UniformContinuous φ → ∀ F, coverEntropy T (φ '' F) ≤ coverEntropy S F`. The step on covers is `IsDynCoverOf.image`, and `coverMincard_image_le` bounds the cardinality with the pullback `Prod.map φ φ ⁻¹' V`. For the pullback uniformity on $X$, `coverEntropy_image_of_comap` gives equality. The liminf forms are `coverEntropyInf_image_le_of_uniformContinuous` and `coverEntropyInf_image_of_comap`. The lemma `coverEntropy_restrict` says that the entropy of the restriction of $T$ to an invariant set $F$ is $h(T, F)$. The index of this edition has no declaration for the corollary itself.
 
 <?decl Dynamics.coverEntropy_image_le_of_uniformContinuous?>
 :::
+
+**Proposition (Liminf form).** Under the hypotheses of the theorem on factors, $h_{\inf}(T, \varphi(F)) \le h_{\inf}(S, F)$.
+
+*Proof.* The proof of the theorem gives $N(\varphi(F), V, n) \le N(F, U, n)$ for each $n$. Take the liminf in place of the limsup. $\square$
+
+Mathlib proves the theorem on factors through an equality. Let $\varphi : X \to Y$ be any map to a uniform space. The *pullback uniformity* on $X$ has as entourages the sets that contain $(\varphi \times \varphi)^{-1} V$ for an entourage $V$ of $Y$. It is the coarsest uniformity that makes $\varphi$ uniformly continuous.
+
+**Proposition (Pullback uniformity).** Let $\varphi \circ S = T \circ \varphi$, and give $X$ the pullback uniformity. Then $h(T, \varphi(F)) = h(S, F)$ and $h_{\inf}(T, \varphi(F)) = h_{\inf}(S, F)$.
+
+*Proof.* The map $\varphi$ is uniformly continuous, so the theorem on factors gives $\le$. For $\ge$, let $U$ be an entourage of $X$, $V$ an entourage of $Y$ with $(\varphi \times \varphi)^{-1} V \subseteq U$, and $W$ a symmetric entourage with $W \circ W \subseteq V$. Let $t$ be a finite $(W, n)$-dynamical cover of $\varphi(F)$. For each $y \in t$ with $(\varphi(x), y) \in D_n(W)$ for some $x \in F$, choose such a point $x_y$. For $x \in F$, choose $y \in t$ with $(\varphi(x), y) \in D_n(W)$. By symmetry, $(\varphi(x), \varphi(x_y)) \in D_n(W \circ W) \subseteq D_n(V)$, and $T^k \varphi = \varphi S^k$ gives $(x, x_y) \in D_n((\varphi \times \varphi)^{-1} V) \subseteq D_n(U)$. So $N(F, U, n) \le N(\varphi(F), W, n)$, and $h(S, F, U) \le h(T, \varphi(F), W) \le h(T, \varphi(F))$. The liminf case is the same. $\square$
+
+**Corollary (Restriction to an invariant set).** Let $T(F) \subseteq F$, and let $T_F : F \to F$ be the restriction of $T$, with the subspace uniformity on $F$. Then $h(T_F, F) = h(T, F)$.
+
+*Proof.* The subspace uniformity is the pullback uniformity of the inclusion $\iota : F \to X$, and $\iota \circ T_F = T \circ \iota$. Apply the proposition to $\varphi = \iota$ and the whole space $F$, whose image is $F$. $\square$
+
+Most textbooks define the entropy of an invariant set as the entropy of the restricted system. The corollary shows that the entropy of a subset in Mathlib agrees with that definition.
 
 ### Examples
 

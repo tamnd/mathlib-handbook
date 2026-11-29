@@ -6,8 +6,13 @@ modules:
   - Mathlib.Dynamics.TopologicalEntropy.CoverEntropy
 explains:
   E3: [Dynamics.dynEntourage, Dynamics.IsDynCoverOf, Dynamics.coverMincard, Dynamics.coverEntropyEntourage, Dynamics.coverEntropy, Dynamics.coverMincard_mul_le_pow, Dynamics.coverEntropyInf_eq_coverEntropy]
-  E2: [Dynamics.mem_dynEntourage, Dynamics.dynEntourage_mem_uniformity, Dynamics.dynEntourage_comp_subset, Function.Semiconj.preimage_dynEntourage, Dynamics.coverEntropyInfEntourage, Dynamics.coverEntropyInf, Dynamics.IsDynCoverOf.iterate_le_pow, Dynamics.coverMincard_le_pow, Dynamics.coverEntropyEntourage_le_log_coverMincard_div, Dynamics.coverEntropyEntourage_le_coverEntropyInfEntourage, Dynamics.exists_isDynCoverOf_of_isCompact_invariant, Dynamics.coverEntropyEntourage_finite_of_isCompact_invariant, Dynamics.coverEntropy_eq_iSup_basis, Dynamics.coverEntropy_empty, Dynamics.coverEntropy_nonneg, Dynamics.coverMincard_finite_iff]
+  E2: [Dynamics.mem_dynEntourage, Dynamics.dynEntourage_mem_uniformity, Dynamics.dynEntourage_comp_subset, Function.Semiconj.preimage_dynEntourage, Dynamics.coverEntropyInfEntourage, Dynamics.coverEntropyInf, Dynamics.IsDynCoverOf.iterate_le_pow, Dynamics.coverMincard_le_pow, Dynamics.coverEntropyEntourage_le_log_coverMincard_div, Dynamics.coverEntropyEntourage_le_coverEntropyInfEntourage, Dynamics.exists_isDynCoverOf_of_isCompact_invariant, Dynamics.coverEntropyEntourage_finite_of_isCompact_invariant, Dynamics.coverEntropy_eq_iSup_basis, Dynamics.coverEntropy_empty, Dynamics.coverEntropy_nonneg, Dynamics.coverMincard_finite_iff, Dynamics.IsDynCoverOf.coverEntropyEntourage_le_log_card_div, isOpen.dynEntourage]
   E1: auto
+lower:
+  Dynamics.IsDynCoverOf.coverEntropyEntourage_le_log_card_div: "the form of Dynamics.coverEntropyEntourage_le_log_coverMincard_div for one given finite cover in place of the minimal cover size"
+  Dynamics.IsDynCoverOf.iterate_le_pow: "the lemma on covers behind Dynamics.coverMincard_mul_le_pow, stated for one cover"
+  Dynamics.coverEntropyInfEntourage: "the liminf variant of Dynamics.coverEntropyEntourage, with the same supremum on an invariant set by Dynamics.coverEntropyInf_eq_coverEntropy"
+  isOpen.dynEntourage: "a topological property of Dynamics.dynEntourage for a continuous map, not used in the theory of entropy of this chapter"
 families: []
 requires: [V13.C05, V13.C07, V21.C01]
 reads_with: []
@@ -35,7 +40,7 @@ Thus $D_0(U) = X \times X$ and $D_1(U) = U$. If $U$ is reflexive or symmetric, s
 ::: mathlib
 `Dynamics.dynEntourage` · `Mathlib.Dynamics.TopologicalEntropy.DynamicalEntourage`
 
-`dynEntourage T U n` is `⋂ k < n, (map T T)^[k] ⁻¹' U` for `U : SetRel X X`. The lemma `mem_dynEntourage` unfolds it, `dynEntourage_mem_uniformity` needs `UniformContinuous T`, and `dynEntourage_comp_subset` is the inclusion for compositions. Section 2 uses `Function.Semiconj.preimage_dynEntourage`, the behaviour under a semiconjugacy.
+`dynEntourage T U n` is `⋂ k < n, (map T T)^[k] ⁻¹' U` for `U : SetRel X X`. The lemma `mem_dynEntourage` unfolds it, `dynEntourage_mem_uniformity` needs `UniformContinuous T`, and `dynEntourage_comp_subset` is the inclusion for compositions. For continuous `T` and open `U`, `isOpen.dynEntourage` says that `dynEntourage T U n` is open. Section 2 uses `Function.Semiconj.preimage_dynEntourage`, the behaviour under a semiconjugacy.
 
 <?decl Dynamics.dynEntourage?>
 :::
@@ -57,6 +62,10 @@ A smaller $U$ gives a larger $h(T, F, U)$, so a basis of the uniformity gives th
 :::
 
 ### Theorems and proofs
+
+**Proposition (Open dynamical entourages).** Let $X$ be a topological space, $T$ continuous and $U \subseteq X \times X$ open. Then $D_n(U)$ is open for each $n$.
+
+*Proof.* For $n = 0$, $D_0(U) = X \times X$. Otherwise $D_n(U)$ is the intersection of the sets $(T^k \times T^k)^{-1}(U)$ for $k < n$. Each map $T^k \times T^k$ is continuous, so each of these sets is open, and a finite intersection of open sets is open. $\square$ So for a continuous map, the balls $\{y : (x, y) \in D_n(U)\}$ of an open $U$ are open sets.
 
 **Lemma (Iteration of a cover).** Let $T(F) \subseteq F$, $U$ symmetric, and $s$ a finite $(U, m)$-dynamical cover of $F$. For each $n$ there is a $(U \circ U, mn)$-dynamical cover $t$ of $F$ with $|t| \le |s|^n$.
 
@@ -80,6 +89,10 @@ With `MapsTo T F F` and `[U.IsSymm]`: `coverMincard T F (U.comp U) (m * n) ≤ c
 $$\frac{1}{k} \log N(F, U \circ U, k) \le \frac{\lfloor k/m \rfloor + 1}{k} \log c \le \frac{\log c}{m} + \frac{\log c}{k}.$$
 Let $k \to \infty$. $\square$
 
+**Proposition (One cover).** Let $T(F) \subseteq F$, let $U$ be symmetric, $n \ge 1$, and $s$ a finite $(U, n)$-dynamical cover of $F$. Then $h(T, F, U \circ U) \le \frac{1}{n} \log |s|$.
+
+*Proof.* By definition $N(F, U, n) \le |s|$, and the logarithm is monotone. Apply the theorem with $m = n$. $\square$
+
 **Theorem (Limsup and liminf agree).** If $T(F) \subseteq F$, then $h_{\inf}(T, F) = h(T, F)$.
 
 *Proof.* A liminf is at most a limsup, so $h_{\inf}(T, F) \le h(T, F)$. For symmetric $V$, the previous theorem for all $m \ge 1$ gives $h(T, F, V \circ V) \le h_{\inf}(T, F, V)$. Let $U$ be an entourage. Volume 13, Chapter 7, gives a symmetric entourage $V$ with $V \circ V \subseteq U$, so
@@ -89,7 +102,7 @@ Take the supremum over $U$. $\square$
 ::: mathlib
 `Dynamics.coverEntropyInf_eq_coverEntropy` · `Mathlib.Dynamics.TopologicalEntropy.CoverEntropy`
 
-`MapsTo T F F → coverEntropyInf T F = coverEntropy T F`. The two steps are `coverEntropyEntourage_le_log_coverMincard_div` and `coverEntropyEntourage_le_coverEntropyInfEntourage`.
+`MapsTo T F F → coverEntropyInf T F = coverEntropy T F`. The two steps are `coverEntropyEntourage_le_log_coverMincard_div`, with the form `IsDynCoverOf.coverEntropyEntourage_le_log_card_div` for one cover `s`, and `coverEntropyEntourage_le_coverEntropyInfEntourage`.
 
 <?decl Dynamics.coverEntropyInf_eq_coverEntropy?>
 :::

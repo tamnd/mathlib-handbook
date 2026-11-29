@@ -5,8 +5,13 @@ modules:
   - Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
 explains:
   E3: [CircleDeg1Lift.translationNumber, CircleDeg1Lift.tendsto_translationNumber, CircleDeg1Lift.dist_pow_map_zero_mul_translationNumber_le, CircleDeg1Lift.translationNumber_eq_of_semiconj, CircleDeg1Lift.exists_eq_add_translationNumber, CircleDeg1Lift.translationNumber_eq_rat_iff, CircleDeg1Lift.semiconj_of_group_action_of_forall_translationNumber_eq, CircleDeg1Lift.semiconj_of_bijective_of_translationNumber_eq]
-  E2: [CircleDeg1Lift.transnumAuxSeq, CircleDeg1Lift.transnumAuxSeq_dist_lt, CircleDeg1Lift.translationNumber_eq_of_tendsto₀, CircleDeg1Lift.translationNumber_pow, CircleDeg1Lift.translationNumber_zpow, CircleDeg1Lift.translationNumber_mul_of_commute, CircleDeg1Lift.translationNumber_units_inv, CircleDeg1Lift.translationNumber_translate, CircleDeg1Lift.translationNumber_one, CircleDeg1Lift.dist_map_zero_lt_of_semiconj, CircleDeg1Lift.translationNumber_conj_eq, CircleDeg1Lift.translationNumber_mono, CircleDeg1Lift.translationNumber_eq_of_dist_bounded, CircleDeg1Lift.translationNumber_le_of_le_add, CircleDeg1Lift.le_translationNumber_of_add_le, CircleDeg1Lift.floor_sub_le_translationNumber, CircleDeg1Lift.map_lt_add_translationNumber_add_one, CircleDeg1Lift.translationNumber_of_map_pow_eq_add_int, CircleDeg1Lift.translationNumber_eq_int_iff, CircleDeg1Lift.units_semiconj_of_translationNumber_eq]
+  E2: [CircleDeg1Lift.transnumAuxSeq, CircleDeg1Lift.transnumAuxSeq_dist_lt, CircleDeg1Lift.translationNumber_eq_of_tendsto₀, CircleDeg1Lift.translationNumber_pow, CircleDeg1Lift.translationNumber_zpow, CircleDeg1Lift.translationNumber_mul_of_commute, CircleDeg1Lift.translationNumber_units_inv, CircleDeg1Lift.translationNumber_translate, CircleDeg1Lift.translationNumber_one, CircleDeg1Lift.dist_map_zero_lt_of_semiconj, CircleDeg1Lift.translationNumber_conj_eq, CircleDeg1Lift.translationNumber_mono, CircleDeg1Lift.translationNumber_eq_of_dist_bounded, CircleDeg1Lift.translationNumber_le_of_le_add, CircleDeg1Lift.le_translationNumber_of_add_le, CircleDeg1Lift.floor_sub_le_translationNumber, CircleDeg1Lift.map_lt_add_translationNumber_add_one, CircleDeg1Lift.translationNumber_of_map_pow_eq_add_int, CircleDeg1Lift.translationNumber_eq_int_iff, CircleDeg1Lift.units_semiconj_of_translationNumber_eq, CircleDeg1Lift.translationNumber_eq_of_semiconjBy]
   E1: []
+lower:
+  CircleDeg1Lift.translationNumber_eq_of_dist_bounded: "a variant of CircleDeg1Lift.translationNumber_eq_of_semiconj with a bounded distance of the orbits of 0 as the hypothesis"
+  CircleDeg1Lift.translationNumber_eq_of_semiconjBy: "the form of CircleDeg1Lift.translationNumber_eq_of_semiconj with SemiconjBy in the monoid of lifts in place of Function.Semiconj"
+  CircleDeg1Lift.translationNumber_mul_of_commute: "an algebraic rule for CircleDeg1Lift.translationNumber, a step towards the inverse rule and the integer powers"
+  CircleDeg1Lift.translationNumber_units_inv: "an algebraic rule for CircleDeg1Lift.translationNumber, the case of CircleDeg1Lift.translationNumber_mul_of_commute for a unit and its inverse"
 families: []
 requires: [V13, V15, V21.C01]
 reads_with: []
@@ -64,7 +69,13 @@ and $(a_n/n)$ is a Cauchy sequence. Let $\tau$ be its limit. Let $k \to \infty$ 
 
 *Proof.* First $|G_1(0) - G_2(0)| < 2$: the composition bound gives $|H(G_1(0)) - H(0) - G_1(0)| < 1$ and $|G_2(H(0)) - G_2(0) - H(0)| < 1$, and $H(G_1(0)) = G_2(H(0))$. The relation $H \circ G_1^n = G_2^n \circ H$ holds for all $n$ by induction, so $|G_1^n(0) - G_2^n(0)| < 2$. Divide by $n$. $\square$
 
-The same argument proves: if $|F^n(0) - G^n(0)| \le C$ for all $n$, then $\tau(F) = \tau(G)$.
+**Corollary.** If $H G_1 = G_2 H$ in the monoid of lifts, then $\tau(G_1) = \tau(G_2)$.
+
+*Proof.* The product of the monoid of lifts is composition (Section 1), so the relation says $H \circ G_1 = G_2 \circ H$. Apply the theorem. $\square$
+
+**Corollary (Bounded distance).** If $|F^n(0) - G^n(0)| \le C$ for all $n$, then $\tau(F) = \tau(G)$.
+
+*Proof.* Divide by $n$: $|F^n(0)/n - G^n(0)/n| \le C/n \to 0$, and the two sequences converge to $\tau(F)$ and $\tau(G)$. $\square$ The proof of the theorem is this corollary with $C = 2$.
 
 **Proposition (Bounds from one inequality).** Let $F$ be a lift and $z \in \mathbb{R}$.
 
@@ -144,7 +155,7 @@ Check the relation directly: $H$ takes values in $\tfrac12\mathbb{Z}$, the fixed
 ::: mathlib
 `CircleDeg1Lift.translationNumber_eq_of_semiconj` · `Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber`
 
-`Function.Semiconj ⇑f ⇑g₁ ⇑g₂ → g₁.translationNumber = g₂.translationNumber`. The key step is `dist_map_zero_lt_of_semiconj`, with bound `2`. The conjugation form is `translationNumber_conj_eq`, and `translationNumber_eq_of_dist_bounded` is the bounded distance criterion. Order bounds are `translationNumber_mono`, `translationNumber_le_of_le_add`, `le_translationNumber_of_add_le`, `floor_sub_le_translationNumber` and `map_lt_add_translationNumber_add_one`.
+`Function.Semiconj ⇑f ⇑g₁ ⇑g₂ → g₁.translationNumber = g₂.translationNumber`. The key step is `dist_map_zero_lt_of_semiconj`, with bound `2`. The form `translationNumber_eq_of_semiconjBy` takes `SemiconjBy f g₁ g₂`, that is `f * g₁ = g₂ * f`, and `semiconjBy_iff_semiconj` translates between the two hypotheses. The conjugation form is `translationNumber_conj_eq`, and `translationNumber_eq_of_dist_bounded` is the bounded distance criterion. Order bounds are `translationNumber_mono`, `translationNumber_le_of_le_add`, `le_translationNumber_of_add_le`, `floor_sub_le_translationNumber` and `map_lt_add_translationNumber_add_one`.
 
 <?decl CircleDeg1Lift.translationNumber_eq_of_semiconj?>
 :::
