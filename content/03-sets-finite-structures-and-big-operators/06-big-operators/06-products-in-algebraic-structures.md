@@ -13,8 +13,11 @@ modules:
   - Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
   - Mathlib.Data.Finset.NoncommProd
 explains:
-  E2: [Finset.prod_eq_zero_iff, Finset.prod_boole, Prime.dvd_finsetProd_iff, Finset.prod_primes_dvd, Int.ModEq.prod, Finset.smul_sum, Finset.sum_range_by_parts, WithTop.sum_eq_top, Finset.prod_pos, Finset.noncommProd]
+  E2: [Finset.prod_eq_zero_iff, Finset.prod_boole, Prime.dvd_finsetProd_iff, Finset.prod_primes_dvd, Int.ModEq.prod, Finset.smul_sum, Finset.sum_range_by_parts, WithTop.sum_eq_top, Finset.prod_pos, Finset.noncommProd, Multiset.noncommProd]
   E1: auto
+lower:
+  Finset.noncommProd: "the form of Finset.prod for a monoid that is not commutative, with a proof that the factors commute in pairs; equal to it by Finset.noncommProd_eq_prod"
+  Multiset.noncommProd: "the form of Multiset.prod for a monoid that is not commutative; Finset.noncommProd is defined from it"
 families: []
 requires: [V03.C03, V03.C04]
 reads_with: []
@@ -106,6 +109,15 @@ The proof of `Finset.prod_le_prod₀` is induction on $s$. In the step, $f(a) P_
 #### Products that do not commute
 
 The product `Finset.prod` needs a commutative monoid, because a finset has no order. In a monoid such as a group of matrices, a product over a finset has a value when the factors commute in pairs. The definition `Finset.noncommProd` takes a finset $s$, a function $f$ and a proof that $f(x)$ and $f(y)$ commute for $x, y \in s$. The definition `Multiset.noncommProd` is the form for a multiset of elements. The proof of commutation is the condition `Commute` in pairs. With it, the product of the elements of the multiset in any order has the same value, so the product does not depend on a choice of list.
+
+**Definition (Product of commuting factors).** Let $M$ be a monoid. For a multiset $m$ of elements of $M$ that commute in pairs, $\prod m$ is the product of the entries of a list that represents $m$. For a finset $s$ of $\alpha$ and $f : \alpha \to M$ with $f(x) f(y) = f(y) f(x)$ for all $x, y \in s$, $\prod_{x \in s} f(x)$ is the product of the multiset of the values $f(x)$, $x \in s$.
+
+**Proposition.** The product in the definition does not depend on the list that represents $m$.
+
+*Proof.* Two lists that represent $m$ are permutations of each other (Chapter 2). A permutation of a list is a composition of swaps of two neighbours. A swap of two neighbours $x, y$ replaces $\cdots x y \cdots$ by $\cdots y x \cdots$, and $x y = y x$ by the hypothesis, so the product does not change. $\square$
+
+- `Multiset.noncommProd`: the product of a multiset with a proof of commutation in pairs; `Multiset.noncommProd_coe` says that for a list it is the product of the list.
+- `Finset.noncommProd`: the product `s.noncommProd f h`, defined from the multiset form.
 
 The rules copy the rules of Section 1, with a proof of commutation as one more argument.
 

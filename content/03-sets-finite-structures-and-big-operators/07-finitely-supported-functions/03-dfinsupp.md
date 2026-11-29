@@ -13,8 +13,15 @@ modules:
   - Mathlib.Data.DFinsupp.Small
   - Mathlib.Data.DFinsupp.FiniteInfinite
 explains:
-  E2: [DFinsupp.ext, DFinsupp.induction, DFinsupp.update_eq_erase_add_single, DFinsupp.sum_add_index, DFinsupp.sumAddHom_single, DFinsupp.addHom_ext, DFinsupp.sigmaCurryEquiv, AddSubmonoid.mem_iSup_iff_exists_dfinsupp, DFinsupp.infinite_of_exists_right]
+  E2: [DFinsupp.ext, DFinsupp.induction, DFinsupp.update_eq_erase_add_single, DFinsupp.sum_add_index, DFinsupp.sumAddHom_single, DFinsupp.addHom_ext, DFinsupp.sigmaCurryEquiv, AddSubmonoid.mem_iSup_iff_exists_dfinsupp, DFinsupp.infinite_of_exists_right, DFinsupp, DFinsupp.addHom_ext', DFinsupp.sigmaCurry, DFinsupp.sigmaUncurry]
   E1: auto
+lower:
+  DFinsupp: "the dependent form of Finsupp, which the first section of this chapter treats at E3; the theory of direct sums in Volume 6 is where the type is used"
+  DFinsupp.addHom_ext: "an extensionality lemma whose proof is one appeal to the fact that single functions generate the monoid"
+  DFinsupp.addHom_ext': "the same extensionality lemma as DFinsupp.addHom_ext, stated with composites for the ext tactic"
+  DFinsupp.sigmaCurry: "a reindexing map over a sigma type whose only content is that the values do not change"
+  DFinsupp.sigmaCurryEquiv: "the bundled pair of DFinsupp.sigmaCurry and DFinsupp.sigmaUncurry, with no content beyond the two maps"
+  DFinsupp.sigmaUncurry: "the inverse of DFinsupp.sigmaCurry, a reindexing map with no further content"
 families: []
 requires: [V03.C03, V03.C06]
 reads_with: []
@@ -36,6 +43,12 @@ The interface follows the interface of `Finsupp`: a value at each point, a finit
 ### The library around it
 
 #### The type and its support
+
+**Definition (Dependent function with finite support).** Let $\iota$ be a type, and for each $i \in \iota$ let $\beta\, i$ be a type with a zero. A *dependent function with finite support* is a function $f$ with $f\,i \in \beta\, i$ for each $i$, such that $f\,i \neq 0$ for only finitely many $i$. These functions make the type $\Pi_0\, i,\ \beta\, i$.
+
+When each $\beta\, i$ is one type $M$, these are the functions of $\iota \to_0 M$ from the first section. The definition lets the target change with the point, which a direct sum needs.
+
+- `DFinsupp`: the structure of the type $\Pi_0\, i,\ \beta\, i$, with the two fields below.
 
 A term of $\Pi_0\, i,\ \beta\, i$ is a structure with two fields. The field `DFinsupp.toFun` is the function $\prod_i \beta\, i$. The field `DFinsupp.support'` is a truncated multiset $s$ with $i \in s$ or $f\,i = 0$ for each $i$. So the structure does not store the support. It stores a finite set that contains the support, and the truncation hides which one. Because of this design the constructions are computable, and the type has decidable equality (`DFinsupp.instDecidableEq`) when $\iota$ and each $\beta\, i$ have decidable equality.
 
@@ -69,7 +82,14 @@ $$f[i \mapsto b] = \mathrm{erase}_i\, f + (\mathtt{fun_0} \mid i \Rightarrow b).
 
 The lemma `DFinsupp.induction` proves a property $p$ of each $f$ from two cases: $p\,0$, and $p\,f \to p((\mathtt{fun_0} \mid i \Rightarrow b) + f)$ when $f\,i = 0$ and $b \neq 0$. The variant `DFinsupp.induction₂` adds the single function on the right. The use is with the tactic *induction f using DFinsupp.induction*.
 
-For additive maps the library gives extensionality lemmas that avoid induction. The lemma `DFinsupp.addHom_ext` says that two additive monoid homomorphisms out of $\Pi_0\, i,\ \beta\, i$ are equal if they agree on each single function. The primed form `DFinsupp.addHom_ext'` asks for equality of the composites with `DFinsupp.singleAddHom` for each $i$, and the tactic *ext* uses it. The reason behind both is `DFinsupp.add_closure_iUnion_range_single`: the single functions generate the whole additive monoid.
+For additive maps the library gives extensionality lemmas that avoid induction.
+
+**Proposition.** Let each $\beta\, i$ and $\gamma$ be additive monoids, and let $\varphi, \psi : (\Pi_0\, i,\ \beta\, i) \to^+ \gamma$ be additive monoid homomorphisms. If $\varphi(\mathtt{fun_0} \mid i \Rightarrow b) = \psi(\mathtt{fun_0} \mid i \Rightarrow b)$ for each $i$ and each $b \in \beta\, i$, then $\varphi = \psi$.
+
+*Proof.* Let $S$ be the set of $f$ with $\varphi\, f = \psi\, f$. Then $0 \in S$, and $S$ is closed under addition because $\varphi$ and $\psi$ are additive. So $S$ is an additive submonoid. By hypothesis $S$ contains each single function. The single functions generate the whole additive monoid (`DFinsupp.add_closure_iUnion_range_single`), so $S$ is the whole type. $\square$
+
+- `DFinsupp.addHom_ext`: the proposition, with the hypothesis on each single function.
+- `DFinsupp.addHom_ext'`: the proposition, with the hypothesis $\varphi \circ \mathrm{single}_i = \psi \circ \mathrm{single}_i$ as homomorphisms for each $i$, through `DFinsupp.singleAddHom`. The tactic *ext* uses this form.
 
 #### Sums over the support
 
@@ -93,7 +113,19 @@ When each $\beta\, i$ is a module over a semiring $R$, the instance `DFinsupp.mo
 
 The module `Mathlib.Data.DFinsupp.Submonoid` describes a supremum of submonoids. For a family $S_i$ of additive submonoids of a commutative monoid $\gamma$, the lemma `AddSubmonoid.mem_iSup_iff_exists_dfinsupp` says that $x \in \sup_i S_i$ if and only if $x$ is the sum of a dependent function $f$ with $f\,i \in S_i$. The lemma `AddSubmonoid.iSup_eq_mrange_dfinsuppSumAddHom` states the same as an equality with a range. The lemmas `dfinsuppSum_mem` and `dfinsuppSumAddHom_mem` say that a submonoid that contains each term contains the sum.
 
-The module `Mathlib.Data.DFinsupp.Sigma` curries over a sigma type. A function on pairs $(i, j)$ with $j : \alpha\, i$ is the same as a function of $i$ whose values are functions of $j$. The map `DFinsupp.sigmaCurry` goes one way and `DFinsupp.sigmaUncurry` goes back. The equivalence `DFinsupp.sigmaCurryEquiv` combines them, and `DFinsupp.sigmaCurry_single` shows that a single function on a pair becomes a single function of single functions.
+The module `Mathlib.Data.DFinsupp.Sigma` curries over a sigma type. A function on pairs $(i, j)$ with $j : \alpha\, i$ is the same as a function of $i$ whose values are functions of $j$.
+
+**Definition (Currying over a sigma type).** For each $i \in \iota$ let $\alpha\, i$ be a type, and for each $j \in \alpha\, i$ let $\delta\, i\, j$ be a type with a zero. Let $f$ be a dependent function with finite support on the pairs $(i, j)$ of $\Sigma\, i,\ \alpha\, i$, with $f(i, j) \in \delta\, i\, j$. Its *curried form* is $\mathrm{curry}\, f$ with $(\mathrm{curry}\, f)\, i\, j = f(i, j)$. For $g : \Pi_0\, i,\ \Pi_0\, j,\ \delta\, i\, j$, its *uncurried form* is $\mathrm{uncurry}\, g$ with $(\mathrm{uncurry}\, g)(i, j) = g\, i\, j$.
+
+**Proposition.** The curried form of $f$ has finite support at both levels, and $\mathrm{curry}$ and $\mathrm{uncurry}$ are inverse bijections.
+
+*Proof.* Only finitely many pairs $(i, j)$ have $f(i, j) \neq 0$. So for each $i$ only finitely many $j$ give a value other than $0$, and only finitely many $i$ have $(\mathrm{curry}\, f)\, i \neq 0$. In the other direction, if $g\, i \neq 0$ for finitely many $i$ and each $g\, i$ has finite support, then $g\, i\, j \neq 0$ for finitely many pairs. Both composites keep each value, $(\mathrm{uncurry}(\mathrm{curry}\, f))(i, j) = f(i, j)$ and $(\mathrm{curry}(\mathrm{uncurry}\, g))\, i\, j = g\, i\, j$, so by extensionality they are identities. $\square$
+
+- `DFinsupp.sigmaCurry`: the curried form, with the values `DFinsupp.sigmaCurry_apply`.
+- `DFinsupp.sigmaUncurry`: the uncurried form, with the values `DFinsupp.sigmaUncurry_apply`.
+- `DFinsupp.sigmaCurryEquiv`: the bijection of the proposition, as an equivalence of types.
+
+The lemma `DFinsupp.sigmaCurry_single` shows that a single function on a pair becomes a single function of single functions.
 
 #### Size of the type
 

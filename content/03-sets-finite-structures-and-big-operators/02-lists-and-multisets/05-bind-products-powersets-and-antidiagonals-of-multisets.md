@@ -12,6 +12,8 @@ modules:
 explains:
   E2: [Multiset.join, Multiset.mem_bind, Multiset.card_bind, Multiset.card_product, Multiset.mem_pi, Multiset.card_sections, Multiset.powerset_cons, Multiset.card_powersetCard, Multiset.mem_antidiagonal, Multiset.Nat.mem_antidiagonal]
   E1: auto
+lower:
+  Multiset.join: "the sum of a multiset of multisets, the base of Multiset.bind"
 families: []
 requires: [V01.C02, V03.C01]
 reads_with: []

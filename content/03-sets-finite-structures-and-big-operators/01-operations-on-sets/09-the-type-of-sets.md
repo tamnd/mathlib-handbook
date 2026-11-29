@@ -3,10 +3,13 @@ title: The type of sets
 kind: theory
 modules:
   - Mathlib.Data.Set.Defs
+  - Mathlib.Data.Set.CoeSort
 explains:
   E3: [Set]
-  E2: [Set.ext, Set.memEquiv, Set.sUnion_subset_iff]
+  E2: [Set.ext, Set.memEquiv, Set.sUnion_subset_iff, Set.Elem]
   E1: auto
+lower:
+  Set.Elem: "the coercion of a set to a type, the subtype of its members; its API is SetCoe.forall and SetCoe.ext"
 families: []
 requires: [V01.C02]
 reads_with: []
@@ -47,6 +50,18 @@ The first properties come directly from the definition.
 `Set α` is a structure with one field `Set.Mem : α → Prop` and the constructor `Set.ofPred`. The notation `{x | p x}` elaborates to `Set.ofPred fun x ↦ p x`, and `a ∈ s` is the instance `Set.instMembership`. The structure, in place of the plain function type `α → Prop`, stops a user from applying a set to a point: write `a ∈ s`, not `s a`. The membership rule of the set builder is `Set.mem_ofPred`.
 
 <?decl Set?>
+:::
+
+**Definition (A set as a type).** Let $s$ be a set of $\alpha$. The *type of* $s$ is the subtype of $\alpha$ of the members of $s$. An element of it is a pair of a point $x \in \alpha$ and a proof of $x \in s$, and two elements are equal when their points are equal.
+
+This type lets a set be the domain of a function, for example in the restrictions of Section 10. A statement for all elements of the type of $s$ is the statement for all $x \in \alpha$ with $x \in s$.
+
+::: mathlib
+`Set.Elem` · `Mathlib.Data.Set.CoeSort`
+
+`Set.Elem s` is the subtype `{x // x ∈ s}`, and the coercion writes it `↥s`, by `Set.coe_eq_subtype`. The rule for a statement for all elements is `SetCoe.forall`, and the rule for equality is `SetCoe.ext`. The point of an element `x : ↥s` is `↑x`, and `Subtype.coe_prop` gives `↑x ∈ s`.
+
+<?decl Set.Elem?>
 :::
 
 ### Theorems and proofs

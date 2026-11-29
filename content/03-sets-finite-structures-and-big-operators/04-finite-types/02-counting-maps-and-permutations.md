@@ -8,8 +8,10 @@ modules:
   - Mathlib.Data.Finite.Perm
 explains:
   E3: [Fintype.card_embedding_eq, Fintype.card_perm, Finite.injective_iff_surjective]
-  E2: [Fintype.card_equiv, Fintype.card_subtype, Fintype.card_subtype_compl, Fintype.card_lt_of_injective_not_surjective, Fintype.bijective_iff_injective_and_card, Function.Injective.bijective_of_finite, Fintype.card_pi, Fintype.card_sigma, Fintype.card_embedding_eq_of_infinite]
+  E2: [Fintype.card_equiv, Fintype.card_subtype, Fintype.card_subtype_compl, Fintype.card_lt_of_injective_not_surjective, Fintype.bijective_iff_injective_and_card, Function.Injective.bijective_of_finite, Fintype.card_pi, Fintype.card_sigma, Fintype.card_embedding_eq_of_infinite, Finite.surjective_of_injective]
   E1: auto
+lower:
+  Finite.surjective_of_injective: "one direction of Finite.injective_iff_surjective, the theorem of the section"
 families: []
 requires: [V03.C03]
 reads_with: ["MIL"]
@@ -83,6 +85,18 @@ The second half uses a choice of preimages. For a finite type the choice can be 
 The hypothesis is `[Finite α]`, the propositional class of Chapter 5, not `Fintype α`. The theorem needs no finset, only the fact that the type is finite. The forms `Function.Injective.bijective_of_finite` and `Finite.surjective_of_injective` give one direction. For two types with the same card, `Fintype.bijective_iff_injective_and_card` says that a map is bijective exactly when it is injective and the cards agree. For two types with different cards, `Fintype.card_lt_of_injective_not_surjective` gives the strict inequality.
 
 <?decl Finite.injective_iff_surjective?>
+:::
+
+**Corollary.** Let $\alpha$ be a finite type. Then each injective map $f : \alpha \to \alpha$ is surjective.
+
+*Proof.* This is the first half of the theorem on injective and surjective maps. $\square$
+
+::: mathlib
+`Finite.surjective_of_injective` · `Mathlib.Data.Fintype.Card`
+
+The statement is `Function.Injective f → Function.Surjective f` for `f : α → α` with `[Finite α]`. It is the direction that proofs use most, for example to show that an injective map of a finite set to itself is a bijection.
+
+<?decl Finite.surjective_of_injective?>
 :::
 
 **Theorem (Number of permutations).** Let $|\alpha| = n$. Then $|\mathrm{Perm}(\alpha)| = n!$. More generally, if $|\alpha| = |\beta| = n$, the number of bijections $\alpha \to \beta$ is $n!$.

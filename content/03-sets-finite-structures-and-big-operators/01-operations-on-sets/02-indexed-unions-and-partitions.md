@@ -5,10 +5,13 @@ modules:
   - Mathlib.Data.Set.Lattice.Indexed
   - Mathlib.Data.Set.Lattice.Image
   - Mathlib.Data.Set.Pairwise.Basic
+  - Mathlib.Data.Set.MemPartition
 explains:
   E3: [Set.compl_iUnion, Set.PairwiseDisjoint]
-  E2: [Set.compl_iInter, Set.iUnion_subset_iff, Set.inter_iUnion, Set.preimage_iUnion, Set.image_iUnion, Set.image_iInter_subset, Set.PairwiseDisjoint.elim, Set.pairwiseDisjoint_fiber]
+  E2: [Set.compl_iInter, Set.iUnion_subset_iff, Set.inter_iUnion, Set.preimage_iUnion, Set.image_iUnion, Set.image_iInter_subset, Set.PairwiseDisjoint.elim, Set.pairwiseDisjoint_fiber, memPartition]
   E1: auto
+lower:
+  memPartition: "a construction of finite covers by disjoint sets from a sequence of sets; its properties are disjoint_memPartition and sUnion_memPartition"
 families: []
 requires: [V01.C02, V01.C03]
 reads_with: ["MIL"]
@@ -68,6 +71,18 @@ The predicate `s.PairwiseDisjoint f` takes a set of indices `s : Set ι` and a f
 An equivalence relation in Mathlib is a `Setoid α`. The set of its classes is `Setoid.classes r`, and `Setoid.IsPartition c` says that `∅ ∉ c` and that each point is in a unique member of `c`. The theorem `Setoid.isPartition_classes` is the theorem on classes below. The quotient type `Quotient r` of Volume 1 is the type form of $\alpha/{\sim}$.
 
 <?decl Setoid.IsPartition?>
+:::
+
+**Definition (Partition of a sequence).** Let $f : \mathbb{N} \to \operatorname{Set} \alpha$. Put $P_0 = \{\alpha\}$, and let $P_{n+1}$ be the set of the sets $u \cap f(n)$ and $u \setminus f(n)$ for $u \in P_n$.
+
+By induction on $n$, the members of $P_n$ are pairwise disjoint, their union is $\alpha$, and there are at most $2^n$ of them. Some members can be empty, so $P_n$ is a partition in the sense above only after the empty set is removed.
+
+::: mathlib
+`memPartition` · `Mathlib.Data.Set.MemPartition`
+
+`memPartition f n` is the set $P_n$, with `memPartition_zero` and `memPartition_succ`. Its properties are `disjoint_memPartition`, `sUnion_memPartition` and `finite_memPartition`, and `memPartitionSet f n a` is the member that contains `a`. Section 7 uses it.
+
+<?decl memPartition?>
 :::
 
 ### Theorems and proofs

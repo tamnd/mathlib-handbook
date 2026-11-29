@@ -4,10 +4,15 @@ kind: theory
 modules:
   - Mathlib.Data.Fintype.EquivFin
   - Mathlib.Data.Set.Finite.Lattice
+  - Mathlib.Data.Set.Card.Arithmetic
 explains:
   E3: [Infinite, Infinite.exists_notMem_finset, Infinite.natEmbedding]
-  E2: [Infinite.exists_subset_card_eq, Infinite.exists_superset_card_eq, Set.Infinite.exists_subset_card_eq, Set.Infinite.exists_notMem_finset, Infinite.of_injective, Infinite.of_surjective, Infinite.of_injective_to_set, Int.infinite, Set.infinite_of_injective_forall_mem, Set.infinite_of_not_bddAbove, Set.Finite.bddAbove, Set.infinite_univ, Set.Infinite.ncard, Set.encard_eq_top_iff, Set.infinite_coe_iff]
+  E2: [Infinite.exists_subset_card_eq, Infinite.exists_superset_card_eq, Set.Infinite.exists_subset_card_eq, Set.Infinite.exists_notMem_finset, Infinite.of_injective, Infinite.of_surjective, Infinite.of_injective_to_set, Int.infinite, Set.infinite_of_injective_forall_mem, Set.infinite_of_not_bddAbove, Set.Finite.bddAbove, Set.infinite_univ, Set.Infinite.ncard, Set.encard_eq_top_iff, Set.infinite_coe_iff, Set.exists_union_disjoint_cardinal_eq_iff]
   E1: auto
+lower:
+  Infinite.of_injective: "the contrapositive of Finite.of_injective, a closure rule of the class Infinite"
+  Infinite.of_surjective: "the contrapositive of Finite.of_surjective, a closure rule of the class Infinite"
+  Set.exists_union_disjoint_cardinal_eq_iff: "the form with cardinals of Set.exists_union_disjoint_ncard_eq_of_even, which also holds for infinite sets"
 families: []
 requires: [V03.C03, V03.C04]
 reads_with: ["MIL"]
@@ -155,6 +160,12 @@ The lemma gives `s.ncard = 0` from `s.Infinite`. With `Set.ncard_eq_zero`, which
 <?decl Set.Infinite.ncard?>
 :::
 
+**Theorem (Halves of a set).** A set $s$ is the union of two disjoint sets $t$ and $u$ with a bijection between them if and only if $\operatorname{ncard}(s)$ is even.
+
+*Proof.* Let $s$ be finite. If $\operatorname{ncard}(s) = 2k$, list the elements of $s$ as $a_1, \ldots, a_{2k}$, and let $t$ hold the first $k$ and $u$ the last $k$. Conversely, a bijection gives $|t| = |u|$, and so $|s| = |t| + |u| = 2|t|$. Let $s$ be infinite. Then $\operatorname{ncard}(s) = 0$ is even, by the last theorem, and the arithmetic of cardinals, with the axiom of choice, cuts $s$ into two disjoint parts of the same cardinal. $\square$
+
+So here the junk value $0$ of `ncard` gives the true answer for an infinite set. In Mathlib the statement is `Set.exists_union_disjoint_cardinal_eq_iff`, with `Cardinal.mk` for the size of $t$ and $u$. The infinite case is `Set.Infinite.exists_union_disjoint_cardinal_eq_of_infinite`, and the finite form with `ncard` is `Set.exists_union_disjoint_ncard_eq_of_even` of Section 3.
+
 ### Examples
 
 **Example (All natural numbers).** The set `Set.univ` of a type with an `Infinite` instance is infinite. For `ℕ` the instance comes from the theorem above.
@@ -188,6 +199,8 @@ A third error is to apply the theorem on bounded sets in `ℤ` or `ℝ`. There, 
 ### The library around it
 
 The file `Mathlib.Data.Fintype.EquivFin` is the home of the class `Infinite` in use: the criteria `Infinite.of_injective`, `Infinite.of_surjective`, `Infinite.of_injective_to_set` and `Infinite.of_surjective_from_set`, the consequences `Infinite.exists_notMem_finset`, `Infinite.exists_subset_card_eq`, `Infinite.exists_superset_card_eq` and `Infinite.natEmbedding`, and the instances for `ℕ` and `ℤ` (`Int.infinite`). The file `Mathlib.Data.Set.Finite.Basic` has the set forms `Set.infinite_univ`, `Set.Infinite.mono`, `Set.Infinite.exists_notMem_finset` and `Set.Infinite.natEmbedding`, and the rule `Set.Finite.infinite_compl`: in an infinite type, the complement of a finite set is infinite. The order forms are in `Mathlib.Data.Set.Finite.Lattice`, with `Set.Finite.bddAbove` and `Set.infinite_of_not_bddAbove`. The reference table lists the declarations of the section.
+
+- `Set.exists_union_disjoint_cardinal_eq_iff`: `Even s.ncard` holds if and only if `s` is the union of two disjoint sets with the same `Cardinal.mk`.
 
 ### Exercises
 

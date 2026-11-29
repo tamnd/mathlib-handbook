@@ -8,6 +8,11 @@ explains:
   E3: [Finsupp, Finsupp.single]
   E2: [Finsupp.support, Finsupp.mem_support_iff, Finsupp.ext, Finsupp.single_apply, Finsupp.support_single, Finsupp.single_injective, Finsupp.erase, Finsupp.onFinset, Finsupp.mapRange, Finsupp.equivFunOnFinite]
   E1: auto
+lower:
+  Finsupp.support: "a field of the structure Finsupp, which this section treats at E3; the mathematical support is a definition of the same section"
+  Finsupp.onFinset: "a constructor that turns a function and a finset that contains its support into a term; its only content is the inclusion of the support"
+  Finsupp.mapRange: "the composite with a map that keeps zero; the proof that it is finitely supported is one line"
+  Finsupp.erase: "the function f with the value 0 at one point; Finsupp.support_erase gives its support"
 families: []
 requires: [V03.C03, V03.C06]
 reads_with: ["MIL"]
@@ -46,6 +51,12 @@ A term `f : α →₀ M` is a structure with three fields: `support : Finset α`
 
 <?decl Finsupp?>
 :::
+
+- `Finsupp.support`: the finset $\operatorname{supp}(f)$, the first field of the structure, with `Finsupp.mem_support_iff` for its members.
+
+**Definition (Function on a finset).** Let $s$ be a finset of $X$ and let $\varphi : X \to M$ be a function with $\varphi(x) = 0$ for each $x \notin s$. Then $\operatorname{supp}(\varphi) \subseteq s$, so $\varphi$ is finitely supported. This is the usual way to build a term when a finset that contains the support is known.
+
+- `Finsupp.onFinset`: the term `Finsupp.onFinset s φ h` with `h : ∀ a, φ a ≠ 0 → a ∈ s`, and the values `Finsupp.onFinset_apply`.
 
 **Definition (Single).** For $a \in X$ and $b \in M$, the function $\operatorname{single}(a, b) : X \to M$ is given by $\operatorname{single}(a, b)(a) = b$ and $\operatorname{single}(a, b)(x) = 0$ for $x \ne a$. Its support is $\{a\}$ when $b \ne 0$ and $\emptyset$ when $b = 0$. So it is finitely supported.
 
@@ -156,7 +167,7 @@ The principle of the theorem, with the motive `motive : (ι →₀ M) → Prop`.
 ::: mathlib
 `Finsupp.equivFunOnFinite` · `Mathlib.Data.Finsupp.Defs`
 
-The equivalence `(α →₀ M) ≃ (α → M)` for `[Finite α]`. The inverse needs the support as a finset, and `Finite α` gives no list of the elements, so the inverse is built with classical logic. When a finset `s` that contains the support is at hand, `Finsupp.onFinset s φ h` builds the term directly, with `h : ∀ a, φ a ≠ 0 → a ∈ s`.
+The equivalence `(α →₀ M) ≃ (α → M)` for `[Finite α]`. The inverse needs the support as a finset, and `Finite α` gives no list of the elements, so the inverse is built with classical logic. With a finset that contains the support, `Finsupp.onFinset` builds the term directly.
 
 <?decl Finsupp.equivFunOnFinite?>
 :::

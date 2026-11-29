@@ -7,6 +7,8 @@ explains:
   E3: [Multiset, Multiset.coe_eq_coe]
   E2: [Multiset.card, Multiset.count, Multiset.cons_swap, Multiset.card_add, Multiset.count_add]
   E1: auto
+lower:
+  Multiset.card: "the length of a list passed to the quotient, by Multiset.coe_card; Multiset.card_add is its main property"
 families: []
 requires: [V01.C02, V03.C01]
 reads_with: ["MIL", "TPIL"]

@@ -14,8 +14,11 @@ modules:
   - Mathlib.Algebra.Order.Antidiag.Prod
   - Mathlib.Algebra.Order.Antidiag.Tendsto
 explains:
-  E2: [Finset.HasAntidiagonal.mem_antidiagonal, Finset.HasAntidiagonal.sigmaAntidiagonalEquivProd, Finset.Nat.card_antidiagonal, Finset.Nat.sum_antidiagonal_eq_sum_range_succ, Finset.card_finsuppAntidiag_nat_eq_choose, Nat.card_finMulAntidiag_of_squarefree, Nat.divisors_mul, Finset.mulAntidiagonal_min_mul_min]
+  E2: [Finset.HasAntidiagonal.mem_antidiagonal, Finset.HasAntidiagonal.sigmaAntidiagonalEquivProd, Finset.Nat.card_antidiagonal, Finset.Nat.sum_antidiagonal_eq_sum_range_succ, Finset.card_finsuppAntidiag_nat_eq_choose, Nat.card_finMulAntidiag_of_squarefree, Nat.divisors_mul, Finset.mulAntidiagonal_min_mul_min, Finset.piAntidiag, Finset.HasMulAntidiagonal]
   E1: auto
+lower:
+  Finset.piAntidiag: "the form of the antidiagonal in several variables, with the membership rule Finset.mem_piAntidiag and the recursion Finset.piAntidiag_cons"
+  Finset.HasMulAntidiagonal: "the multiplicative form of the class Finset.HasAntidiagonal, with the rule Finset.HasMulAntidiagonal.mem_mulAntidiagonal"
 families: []
 requires: [V03.C03, V03.C04]
 reads_with: []
@@ -55,7 +58,13 @@ The rule fixes the finset completely. Two instances have the same members by the
 
 *Proof.* Send $(n, p)$ to $p$. The inverse sends $(a, b)$ to $(a + b, (a, b))$, which is valid by the membership rule. The two maps are inverse, because $p \in \mathrm{antidiagonal}(n)$ forces $n = p_1 + p_2$. $\square$
 
-This is `Finset.HasAntidiagonal.sigmaAntidiagonalEquivProd`. It is the tool to change a double sum $\sum_n \sum_{i + j = n}$ into a sum over pairs. The instance `Finset.HasAntidiagonal.instSum` gives an antidiagonal for $A \times B$ from the antidiagonals of $A$ and $B$, and `Finset.HasAntidiagonal.antidiagonal_sum` describes it. A locally finite canonically ordered monoid has an antidiagonal by `Finset.HasAntidiagonal.antidiagonalOfLocallyFinite`. The multiplicative mirror is the class `Finset.HasMulAntidiagonal` with `Finset.HasMulAntidiagonal.mem_mulAntidiagonal`, and the instance `PNat.instHasAntidiagonal` gives the additive form on `Additive ℕ+`. The module `Mathlib.Algebra.Order.Antidiag.Tendsto` adds one limit result, `Finset.HasAntidiagonal.tendsto_sup'_antidiagonal_cofinite`, which moves a limit along the cofinite filter to the maximum over the antidiagonal.
+This is `Finset.HasAntidiagonal.sigmaAntidiagonalEquivProd`. It is the tool to change a double sum $\sum_n \sum_{i + j = n}$ into a sum over pairs. The instance `Finset.HasAntidiagonal.instSum` gives an antidiagonal for $A \times B$ from the antidiagonals of $A$ and $B$, and `Finset.HasAntidiagonal.antidiagonal_sum` describes it. A locally finite canonically ordered monoid has an antidiagonal by `Finset.HasAntidiagonal.antidiagonalOfLocallyFinite`. The multiplicative mirror is the class `Finset.HasMulAntidiagonal` with `Finset.HasMulAntidiagonal.mem_mulAntidiagonal`.
+
+**Definition (Multiplicative antidiagonal).** Let $A$ be a type with a multiplication. A multiplicative antidiagonal on $A$ gives, for each $n \in A$, a finset $\mathrm{mulAntidiagonal}(n)$ of pairs with $p \in \mathrm{mulAntidiagonal}(n) \iff p_1 p_2 = n$. It is the finset of the ordered factorizations of $n$ into two factors. Over the positive integers it is the finset of the divisor pairs $(d, n/d)$, and a sum over it is a Dirichlet convolution. As for the additive class, the rule fixes the finset, so two instances agree.
+
+- `Finset.HasMulAntidiagonal`: the class with the function `Finset.HasMulAntidiagonal.mulAntidiagonal` and its membership rule.
+
+The instance `PNat.instHasAntidiagonal` gives the additive form on `Additive ℕ+`. The module `Mathlib.Algebra.Order.Antidiag.Tendsto` adds one limit result, `Finset.HasAntidiagonal.tendsto_sup'_antidiagonal_cofinite`, which moves a limit along the cofinite filter to the maximum over the antidiagonal.
 
 #### The antidiagonal of the natural numbers
 
@@ -81,7 +90,11 @@ The swap gives a short proof of a known sum. Let $S = \sum_{i + j = n} i$. By th
 
 #### Tuples and finitely supported functions
 
-The module `Mathlib.Algebra.Order.Antidiag.Pi` gives the antidiagonal in several variables. For a finset $s$ of indices, `Finset.piAntidiag s n` is the finset of functions $f$ with $\sum_{i \in s} f(i) = n$ and $f(i) = 0$ outside $s$. This is `Finset.mem_piAntidiag`. The recursion `Finset.piAntidiag_cons` splits on the value at one new index, as a disjoint union over $\mathrm{antidiagonal}(n)$, and `Finset.piAntidiag_empty` gives $\{0\}$ if $n = 0$ and $\emptyset$ otherwise. The form for tuples on `Fin d` is `Finset.finAntidiagonal` with `Finset.mem_finAntidiagonal`. The lemma `Finset.map_sym_eq_piAntidiag` links the antidiagonal to the multisets of Section 8 of Chapter 3: the count function maps the multisets of size $n$ over $s$ onto `s.piAntidiag n`.
+The module `Mathlib.Algebra.Order.Antidiag.Pi` gives the antidiagonal in several variables. For a finset $s$ of indices, `Finset.piAntidiag s n` is the finset of functions $f$ with $\sum_{i \in s} f(i) = n$ and $f(i) = 0$ outside $s$. This is `Finset.mem_piAntidiag`.
+
+**Definition (Antidiagonal in several variables).** Let $\mu$ be an additive commutative monoid with an antidiagonal, let $s$ be a finset of $\iota$ and let $n \in \mu$. The finset $\mathrm{piAntidiag}(s, n)$ holds the functions $f : \iota \to \mu$ with support in $s$ and $\sum_{i \in s} f(i) = n$. For $|s| = 2$ it is in bijection with the antidiagonal of $n$, and for $\mu = \mathbb{N}$ it is the set of the ways to write $n$ as an ordered sum of $|s|$ natural numbers. The expansion of $(\sum_{i \in s} x_i)^n$ by the multinomial theorem is a sum over $\mathrm{piAntidiag}(s, n)$.
+
+- `Finset.piAntidiag`: the finset `s.piAntidiag n`, with the membership rule `Finset.mem_piAntidiag`. The recursion `Finset.piAntidiag_cons` splits on the value at one new index, as a disjoint union over $\mathrm{antidiagonal}(n)$, and `Finset.piAntidiag_empty` gives $\{0\}$ if $n = 0$ and $\emptyset$ otherwise. The form for tuples on `Fin d` is `Finset.finAntidiagonal` with `Finset.mem_finAntidiagonal`. The lemma `Finset.map_sym_eq_piAntidiag` links the antidiagonal to the multisets of Section 8 of Chapter 3: the count function maps the multisets of size $n$ over $s$ onto `s.piAntidiag n`.
 
 The module `Mathlib.Algebra.Order.Antidiag.Finsupp` gives the same finset for finitely supported functions, which a later chapter treats. Its member `Finset.finsuppAntidiag s n` has the rule `Finset.mem_finsuppAntidiag`: the sum over $s$ is $n$ and the support is a subset of $s$. The recursion is `Finset.finsuppAntidiag_insert`. Over $\mathbb{N}$, the count is the stars and bars formula.
 

@@ -17,9 +17,25 @@ modules:
   - Mathlib.Data.Finsupp.ToDFinsupp
   - Mathlib.Data.Finsupp.Fintype
   - Mathlib.Data.Finsupp.Encodable
+  - Mathlib.Data.Finsupp.Defs
+  - Mathlib.Data.Finsupp.Basic
+  - Mathlib.Algebra.BigOperators.Finsupp.Basic
 explains:
-  E2: [Finsupp.addHom_ext, Finsupp.smul_apply, Finsupp.comapSMul_apply, Finsupp.support_mul, Finsupp.cons_tail, Finsupp.optionEquiv, Finset.support_sum_eq, Fintype.card_finsupp, finsuppEquivDFinsupp]
+  E2: [Finsupp.addHom_ext, Finsupp.smul_apply, Finsupp.comapSMul_apply, Finsupp.support_mul, Finsupp.cons_tail, Finsupp.optionEquiv, Finset.support_sum_eq, Fintype.card_finsupp, finsuppEquivDFinsupp, Finsupp.add_closure_setOfPred_eq_single, Finsupp.smulZeroClass, Finsupp.zipWith, Finsupp.mapRange.equiv, Finsupp.embDomain, Finsupp.comapDomain, Finsupp.filter, Finsupp.frange, Finsupp.graph, Finsupp.split, Finsupp.liftAddHom]
   E1: auto
+lower:
+  Finsupp.addHom_ext: "an extensionality lemma whose proof is the induction principle that Section 1 proves at E3"
+  Finsupp.add_closure_setOfPred_eq_single: "the statement that singles generate the monoid, which is the induction principle of Section 1 in the language of submonoids"
+  Finsupp.smulZeroClass: "an instance that acts on each value; the only proof is that c times 0 is 0"
+  Finsupp.zipWith: "a pointwise map on two functions whose only content is that the support stays inside the union of the supports"
+  Finsupp.mapRange.equiv: "the map on the values by a bijection, bundled with its inverse; Section 1 treats the map on the values"
+  Finsupp.embDomain: "the extension by zero along an injective map; over an additive commutative monoid it equals Finsupp.mapDomain, which Section 2 treats at E3"
+  Finsupp.comapDomain: "the composite with a map of the domain; the only content is that the support stays finite"
+  Finsupp.filter: "the restriction of the values to a predicate, with a one line proof that the support is finite"
+  Finsupp.frange: "the finset of the values other than zero, an image of the support with no theory of its own"
+  Finsupp.graph: "the finset of pairs of a point of the support and its value, with no theory of its own"
+  Finsupp.split: "the restriction of a function on a sigma type to one fibre, a tool for proofs and not a main construction"
+  Finsupp.liftAddHom: "the universal property of the sums, which follows at once from Finsupp.sum_add_index' and Finsupp.sum, both at E3 in Section 2"
 families: []
 requires: [V03.C02, V03.C03, V03.C04, V03.C06]
 reads_with: []
@@ -36,7 +52,7 @@ reviewed_by: []
 
 The first two sections of this chapter give the type `α →₀ M`, the singles, the sums over the support and the maps of the domain. Around this core the library has many small modules. Each one adds one structure or one construction: a notation for explicit functions, the rule that an additive map is fixed by its values on singles, the scalar multiplication and the module structure, the pointwise product, the functions on a finset, the functions on `Fin (n + 1)`, on `Option α` and on a sigma type, the functions on a quotient, the conversions to association lists and to dependent functions, and the count of the functions when both types are finite.
 
-This section goes through these modules in that order. The module structure `Finsupp.module` is the one that makes `α →₀ R` the free $R$-module on $\alpha$, the base of the volume on linear algebra. The other constructions are tools for induction on the domain and for moving between the forms of the same data.
+This section goes through these modules in that order. It also gives the smaller constructions of the modules of the first two sections: maps on the values, the extension and the restriction of the domain, filters, ranges, graphs and the universal property of the sums. The module structure `Finsupp.module` is the one that makes `α →₀ R` the free $R$-module on $\alpha$, the base of the volume on linear algebra. The other constructions are tools for induction on the domain and for moving between the forms of the same data.
 
 ### The library around it
 
@@ -44,15 +60,61 @@ This section goes through these modules in that order. The module structure `Fin
 
 The module `Mathlib.Data.Finsupp.Notation` gives the notation `fun₀ | a => b | c => d` for the function with value $b$ at $a$, $d$ at $c$ and $0$ elsewhere. The single `Finsupp.single a b` is printed as `fun₀ | a => b`, so this form appears in the goals and in the statements of many lemmas. Updates are printed in the same way. The instance `Finsupp.instRepr` prints a function with a computable support in this notation.
 
-The module `Mathlib.Data.Finsupp.Ext` gives the rule of extensionality for additive maps. Each $f : \alpha \to_0 M$ is a finite sum of singles, so an additive map out of `α →₀ M` is fixed by its values on singles:
+The module `Mathlib.Data.Finsupp.Ext` gives the rule of extensionality for additive maps.
 
-$$\big(\forall x\, y,\ \varphi(\operatorname{single}(x, y)) = \psi(\operatorname{single}(x, y))\big) \implies \varphi = \psi.$$
+**Proposition.** Let $M$ and $N$ be additive monoids. (a) The singles $\operatorname{single}(x, y)$ generate $\alpha \to_0 M$ as an additive monoid. (b) Let $\varphi, \psi : (\alpha \to_0 M) \to N$ be additive monoid homomorphisms. If $\varphi(\operatorname{single}(x, y)) = \psi(\operatorname{single}(x, y))$ for each $x \in \alpha$ and each $y \in M$, then $\varphi = \psi$.
 
-This is `Finsupp.addHom_ext`. Its proof is the induction principle of Section 1: both maps send $0$ to $0$, and if they agree on $f$ and on a single, they agree on the sum. The form `Finsupp.addHom_ext'` compares the maps after `Finsupp.singleAddHom x` for each $x$, and the `ext` tactic uses it. The rules `Finsupp.mulHom_ext` and `Finsupp.mulHom_ext'` are the same for maps out of `Multiplicative (α →₀ M)`. The same fact in the language of submonoids is `Finsupp.add_closure_setOfPred_eq_single`: the singles generate `α →₀ M` as an additive monoid.
+*Proof.* (a) Let $S$ be the additive submonoid generated by the singles. Then $0 \in S$, and $f \in S$ gives $\operatorname{single}(a, b) + f \in S$. So the induction principle of Section 1 gives $f \in S$ for each $f$. (b) The set of $f$ with $\varphi(f) = \psi(f)$ is an additive submonoid, because both maps send $0$ to $0$ and respect sums. It contains the singles, so by (a) it is the whole type. $\square$
+
+- `Finsupp.add_closure_setOfPred_eq_single`: part (a), as the equality of the closure of the singles with the whole type.
+- `Finsupp.addHom_ext`: part (b).
+
+The form `Finsupp.addHom_ext'` compares the maps after `Finsupp.singleAddHom x` for each $x$, and the `ext` tactic uses it. The rules `Finsupp.mulHom_ext` and `Finsupp.mulHom_ext'` are the same for maps out of `Multiplicative (α →₀ M)`. 
+
+#### Constructions on the values and on the domain
+
+The modules `Mathlib.Data.Finsupp.Defs`, `Mathlib.Data.Finsupp.Basic` and `Mathlib.Algebra.BigOperators.Finsupp.Basic` of the first two sections have more constructions. For each one, the only proof is that the support stays finite.
+
+**Definition (Map on two values).** Let $h : M \to N \to O$ be a function with $h(0, 0) = 0$. For $f \in \alpha \to_0 M$ and $g \in \alpha \to_0 N$, the function $a \mapsto h(f(a), g(a))$ is $0$ outside $\operatorname{supp}(f) \cup \operatorname{supp}(g)$, so it is finitely supported. The sum $f + g$ of Section 1 is this function for $h(m, n) = m + n$.
+
+- `Finsupp.zipWith`: this function, with the values `Finsupp.zipWith_apply`.
+
+**Proposition.** Let $e : M \to N$ be a bijection with $e(0) = 0$. Then the map on the values $f \mapsto e \circ f$ is a bijection from $\alpha \to_0 M$ to $\alpha \to_0 N$, with the inverse $g \mapsto e^{-1} \circ g$.
+
+*Proof.* From $e(0) = 0$ follows $e^{-1}(0) = 0$, so the map on the values by $e^{-1}$ is defined. The composites are $e^{-1} \circ e \circ f = f$ and $e \circ e^{-1} \circ g = g$. $\square$
+
+- `Finsupp.mapRange.equiv`: the bijection of the proposition, with `Finsupp.mapRange.equiv_symm` for the inverse.
+
+**Definition (Extension along an embedding).** Let $i : \alpha \to \beta$ be injective and let $v \in \alpha \to_0 M$. The *extension* of $v$ along $i$ is the function on $\beta$ with the value $v(a)$ at $i(a)$ and the value $0$ outside the image of $i$. Its support is the finite set $i(\operatorname{supp}(v))$.
+
+- `Finsupp.embDomain`: the extension along an embedding `α ↪ β`, with `Finsupp.embDomain_apply_self` for the values on the image and `Finsupp.support_embDomain` for the support.
+
+**Definition (Restriction along a map).** Let $i : \alpha \to \beta$, let $l \in \beta \to_0 M$, and let $i$ be injective on $i^{-1}(\operatorname{supp}(l))$. The function $l \circ i$ is $0$ outside $i^{-1}(\operatorname{supp}(l))$. This set is finite, because $i$ is injective on it and sends it into a finite set. So $l \circ i$ is finitely supported.
+
+- `Finsupp.comapDomain`: the function $l \circ i$, with the values `Finsupp.comapDomain_apply`.
+
+**Definition (Filter).** Let $p$ be a predicate on $\alpha$ and let $f \in \alpha \to_0 M$. The *filter* of $f$ by $p$ has the value $f(a)$ at each $a$ with $p(a)$ and the value $0$ at the other points. Its support is $\{a \in \operatorname{supp}(f) : p(a)\}$.
+
+- `Finsupp.filter`: this function, with `Finsupp.filter_apply` for the values and `Finsupp.support_filter` for the support. The rule `Finsupp.filter_add_filter_not` writes $f$ as the sum of its filters by $p$ and by the negation of $p$.
+
+**Definition (Range and graph).** Let $f \in \alpha \to_0 M$. The *range* of $f$ is the finset $\{f(a) : a \in \operatorname{supp}(f)\}$ of its values other than $0$. The *graph* of $f$ is the finset $\{(a, f(a)) : a \in \operatorname{supp}(f)\}$ of pairs.
+
+- `Finsupp.frange`: the range, with `Finsupp.mem_frange`: $y$ is in the range if and only if $y \ne 0$ and $y = f(a)$ for some $a$.
+- `Finsupp.graph`: the graph, with `Finsupp.mem_graph_iff`. The map from a function to its graph is injective (`Finsupp.graph_injective`).
+
+**Proposition (Universal property of the sums).** Let $M$ be an additive monoid and let $N$ be an additive commutative monoid. Let $F_x : M \to N$ be an additive homomorphism for each $x \in \alpha$. Then $\Phi(f) = \sum_{x \in \operatorname{supp}(f)} F_x(f(x))$ defines the only additive homomorphism $\Phi : (\alpha \to_0 M) \to N$ with $\Phi(\operatorname{single}(x, y)) = F_x(y)$ for each $x$ and $y$.
+
+*Proof.* The map $\Phi$ is additive by the rule `Finsupp.sum_add_index'` of Section 2. Its value on $\operatorname{single}(x, y)$ is $F_x(y)$ by `Finsupp.sum_single_index`, since $F_x(0) = 0$. Uniqueness is part (b) of the proposition above. $\square$
+
+- `Finsupp.liftAddHom`: the map from the families $(F_x)_{x \in \alpha}$ to the homomorphisms $\Phi$, as an additive equivalence, with `Finsupp.liftAddHom_apply` and `Finsupp.liftAddHom_apply_single`.
 
 #### Scalar multiplication
 
-If $R$ acts on $M$ and $c \cdot 0 = 0$, then $R$ acts on `α →₀ M` point by point. The module `Mathlib.Data.Finsupp.SMulWithZero` gives this action, `Finsupp.smulZeroClass`, with the rule `Finsupp.smul_apply`: $(c \cdot v)(a) = c \cdot v(a)$. Since $c \cdot 0 = 0$, the product has support inside the support of $v$, by `Finsupp.support_smul`. The rule `Finsupp.smul_single` gives $c \cdot \operatorname{single}(a, b) = \operatorname{single}(a, c \cdot b)$. The instances `Finsupp.isScalarTower`, `Finsupp.smulCommClass` and `Finsupp.isCentralScalar` carry the usual compatibilities from $M$.
+**Definition (Action on the values).** Let $R$ act on $M$ with $c \cdot 0 = 0$ for each $c \in R$. For $c \in R$ and $v \in \alpha \to_0 M$, the function $c \cdot v$ is $a \mapsto c \cdot v(a)$. Where $v(a) = 0$, the value is $c \cdot 0 = 0$, so $\operatorname{supp}(c \cdot v) \subseteq \operatorname{supp}(v)$ and $c \cdot v$ is finitely supported.
+
+- `Finsupp.smulZeroClass`: this action, an instance in `Mathlib.Data.Finsupp.SMulWithZero`, with the rule `Finsupp.smul_apply` for the values and `Finsupp.support_smul` for the support.
+
+The rule `Finsupp.smul_single` gives $c \cdot \operatorname{single}(a, b) = \operatorname{single}(a, c \cdot b)$. The instances `Finsupp.isScalarTower`, `Finsupp.smulCommClass` and `Finsupp.isCentralScalar` carry the usual compatibilities from $M$.
 
 The module `Mathlib.Data.Finsupp.SMul` adds the full structures: `Finsupp.distribMulAction` and `Finsupp.module`. So `α →₀ M` is an $R$-module when $M$ is. The main rules are these.
 
@@ -91,7 +153,11 @@ On `Fin (n + 1)`, `Finsupp.cons y s` puts $y$ at $0$ and shifts $s : \operatorna
 
 On `Option α`, the same splitting takes the value at `none` and the rest. The functions are `Finsupp.optionElim y f` (value $y$ at `none`, $f(a)$ at `some a`) and `Finsupp.some f` (the restriction to the points `some a`). The equivalence `Finsupp.optionEquiv` packs them as `(Option α →₀ M) ≃ M × (α →₀ M)`. The sum rule `Finsupp.sum_option_index` splits a sum over the support into the term at `none` and the sum over the restriction.
 
-On a sigma type $\Sigma k,\ \iota_k$, the function `Finsupp.embSigma` extends a function on one fibre $\iota_k$ by $0$ on the other fibres. The rules `Finsupp.embSigma_apply_self`, `Finsupp.embSigma_apply_of_ne` and `Finsupp.support_embSigma` give its values and its support, and `Finsupp.split_embSigma_self` says that the map `Finsupp.split` recovers the original function.
+On a sigma type $\Sigma k,\ \iota_k$, the function `Finsupp.embSigma` extends a function on one fibre $\iota_k$ by $0$ on the other fibres. The rules `Finsupp.embSigma_apply_self`, `Finsupp.embSigma_apply_of_ne` and `Finsupp.support_embSigma` give its values and its support.
+
+**Definition (Split).** Let $l : (\Sigma k,\ \iota_k) \to_0 M$ and let $k$ be an index. The function $\operatorname{split}(l, k) : \iota_k \to_0 M$ is $x \mapsto l(k, x)$. Its support is finite, because $x \mapsto (k, x)$ is injective and sends this support into the support of $l$.
+
+- `Finsupp.split`: this function, with the values `Finsupp.split_apply`. The rule `Finsupp.split_embSigma_self` says that it recovers the function that `Finsupp.embSigma` extends.
 
 #### Quotients and association lists
 

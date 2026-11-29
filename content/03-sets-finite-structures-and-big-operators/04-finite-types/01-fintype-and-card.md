@@ -14,6 +14,8 @@ explains:
   E3: [Fintype, Fintype.card, Fintype.exists_ne_map_eq_of_card_lt]
   E2: [Finset.univ, Fintype.card_fin, Fintype.card_prod, Fintype.card_fun, Fintype.card_congr, Fintype.card_le_of_injective, Fintype.card_sum, Fintype.card_option, Fintype.card_bool, Finset.card_univ, Fintype.subsingleton, Fintype.card_set]
   E1: auto
+lower:
+  Finset.univ: "the field of the class Fintype that holds all elements; Fintype.card is its card, by Finset.card_univ"
 families: []
 requires: [V03.C03]
 reads_with: ["MIL", "MSG"]

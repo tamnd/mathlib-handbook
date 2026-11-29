@@ -10,9 +10,13 @@ modules:
   - Mathlib.Data.Set.Card.Arithmetic
   - Mathlib.Data.Set.FiniteExhaustion
   - Mathlib.Data.Set.PowersetCard
+  - Mathlib.Basic.Finite.Defs
 explains:
-  E2: [Set.finite_range, Set.Finite.exists_subset_finite_image_eq, Set.exists_max_image, Set.Finite.induction_to, Set.Finite.powerset, List.finite_length_le, Set.ncard_iUnion_le_of_fintype, Set.exists_union_disjoint_ncard_eq_of_even, Set.nonempty_finiteExhaustion_iff, Set.powersetCard.card]
+  E2: [Set.finite_range, Set.Finite.exists_subset_finite_image_eq, Set.exists_max_image, Set.Finite.induction_to, Set.Finite.powerset, List.finite_length_le, Set.ncard_iUnion_le_of_fintype, Set.exists_union_disjoint_ncard_eq_of_even, Set.nonempty_finiteExhaustion_iff, Set.powersetCard.card, Set.toFinite]
   E1: auto
+lower:
+  Set.toFinite: "the bridge from an instance Finite s to the predicate Set.Finite s, true by the definition of Set.Finite"
+  Set.exists_union_disjoint_ncard_eq_of_even: "the form for sets with ncard of one direction of Finset.exists_disjoint_union_of_even_card_iff"
 families: []
 requires: [V03.C03, V03.C04]
 reads_with: []
@@ -36,6 +40,16 @@ The section uses the finsets of Chapter 3, the finite types of Chapter 4 and the
 #### Ranges and images
 
 The module `Mathlib.Data.Set.Finite.Range` holds the finiteness of ranges. If the index type $\iota$ is finite, then the range of each map $f : \iota \to \alpha$ is finite: this is `Set.finite_range`, with the instance form `Finite.Set.finite_range` for the subtype. The proof: the map $\iota \to \operatorname{range} f$ is surjective, and the image of a finite type by a surjective map is finite. The instance `Set.fintypeRange` gives a `Fintype` structure when $\alpha$ has decidable equality. The dependent form `Set.Finite.dependent_image` allows a map $F(x, h)$ that also uses the proof $h : x \in s$.
+
+The instance form and the predicate form are linked by one lemma of `Mathlib.Basic.Finite.Defs`.
+
+**Proposition.** Let $s$ be a set of $\alpha$ whose subtype is a finite type. Then $s$ is a finite set.
+
+*Proof.* Section 1 defines a finite set as a set whose subtype is a finite type. So the hypothesis is the claim. $\square$
+
+The value of the statement is in its use. Lean finds an instance `Finite s` by the rules for subtypes: `Subtype.finite` for each set in a finite type, `Finite.Set.finite_range` for a range, and `Finite.Set.subset` for a subset of a set with an instance. The lemma then turns the instance into the predicate, with no proof by hand.
+
+- `Set.toFinite`: the proof of `s.Finite` from an instance `Finite s`.
 
 The converse direction is a choice of preimages. If a finite set $u$ lies in the image $f(s)$, then $u$ is the image of a finite subset of $s$:
 
@@ -83,7 +97,7 @@ The second group of results splits a set into two halves of the same size. A fin
 
 $$\operatorname{ncard}(s) \text{ even} \implies \exists\, t, u,\ t \cup u = s,\ t \cap u = \varnothing,\ \operatorname{ncard}(t) = \operatorname{ncard}(u).$$
 
-This is `Set.exists_union_disjoint_ncard_eq_of_even`, and `Finset.exists_disjoint_union_of_even_card_iff` is the form for finsets with both directions. For a proof, list the elements of $s$ as $a_1, \dots, a_{2k}$ and take the first $k$ for $t$. For an infinite set the same split exists with equal cardinals (`Set.Infinite.exists_union_disjoint_cardinal_eq_of_infinite`), and this uses the cardinal arithmetic $\kappa + \kappa = \kappa$ of the volume on set theory.
+This is `Set.exists_union_disjoint_ncard_eq_of_even`, and `Finset.exists_disjoint_union_of_even_card_iff` is the form for finsets with both directions. For a proof, list the elements of $s$ as $a_1, \dots, a_{2k}$ and take the first $k$ for $t$. For an infinite set the same split exists with equal cardinals (`Set.Infinite.exists_union_disjoint_cardinal_eq_of_infinite`), and this uses the cardinal arithmetic $\kappa + \kappa = \kappa$ of the volume on set theory. Section 2 proves the form with cardinals for each set, `Set.exists_union_disjoint_cardinal_eq_iff`.
 
 #### Finite exhaustions
 

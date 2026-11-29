@@ -6,8 +6,12 @@ modules:
   - Mathlib.Basic.SetLike.Basic
 explains:
   E3: [Set.image_subset_iff]
-  E2: [Set.image_preimage_subset, Set.subset_preimage_image, Set.image_inter_subset, Set.preimage_union, Set.image_union]
+  E2: [Set.image_preimage_subset, Set.subset_preimage_image, Set.image_inter_subset, Set.preimage_union, Set.image_union, Set.Nonempty.image, Set.Subsingleton.image, Set.Nontrivial.image]
   E1: auto
+lower:
+  Set.Nonempty.image: "a direct consequence of the definition of the image; Set.image_nonempty is the form with if and only if"
+  Set.Subsingleton.image: "a property of the image of a set with at most one point, the companion of Set.Nonempty.image"
+  Set.Nontrivial.image: "the form for an injective map of Set.Nontrivial.image_of_injOn, which asks only for Set.InjOn"
 families: []
 requires: [V01.C02, V01.C03]
 reads_with: ["MIL"]
@@ -164,6 +168,10 @@ A learner often writes $f^{-1}$ and thinks of an inverse function. The preimage 
 Each operation has a membership lemma: `Set.mem_union`, `Set.mem_inter_iff`, `Set.mem_compl_iff`, `Set.mem_sdiff`, `Set.mem_image`, `Set.mem_preimage` and `Set.mem_range`. The older name `Set.mem_diff` is deprecated in favour of `Set.mem_sdiff`. The lemmas for the image have the prefix `Set.image_`, and the lemmas for the preimage have the prefix `Set.preimage_`: `Set.image_empty`, `Set.image_singleton`, `Set.image_univ`, `Set.preimage_inter`, `Set.preimage_compl` and `Set.preimage_mono`. The lemma `Set.image_comp` gives $(g \circ f)(s) = g(f(s))$, and `Set.preimage_comp` gives $(g \circ f)^{-1}(u) = f^{-1}(g^{-1}(u))$. The laws of a Boolean algebra, such as `Set.compl_union` and `compl_compl`, come from the instance of a complete Boolean algebra on `Set α`, so the general lemmas of Volume 4 for lattices also apply, for example `inf_sup_left` for the distributive law. The image of a nonempty set is nonempty, `Set.Nonempty.image`. The indexed operations `⋃ i, s i` and `⋂ i, s i` are the subject of the next section. The table at the end of the section lists the declarations.
 
 Many types of Mathlib are sets with more structure: finsets, subgroups, submodules and subrings. The file `Mathlib.Basic.SetLike.Basic` gives them one interface. A type $A$ has an instance `SetLike A B` when it has a coercion `SetLike.coe` to `Set B` that is injective, by `SetLike.coe_injective`. The instance gives a membership relation, with `SetLike.mem_coe` for $x \in (p : \mathrm{Set}\ B) \leftrightarrow x \in p$, and a coercion of $p$ to a type, with `SetLike.coe_mem` for the elements of that type. Two elements with the same members are equal, by `SetLike.ext`. The order comes from the inclusion of sets: `PartialOrder.ofSetLike` makes $A$ a partial order, the classes `IsMemLE` and `IsMemLE` say that an order on $A$ agrees with the inclusion, `IsMemLE.le_iff_mem_imp_mem` unfolds $p \le q$ to the inclusion of members, `SetLike.coe_subset_coe` turns an inclusion of the coerced sets into $p \le q$, and `exists_mem_notMem_of_lt` gives an element of $q$ that is not in $p$ when $p < q$. So each rule of this section for sets applies to a set-like type after one rewrite with `SetLike.mem_coe`.
+
+- `Set.Nonempty.image`: the image of a nonempty set is nonempty, since a point $x \in s$ gives $f(x) \in f(s)$.
+- `Set.Subsingleton.image`: the image of a set with at most one point has at most one point.
+- `Set.Nontrivial.image`: for an injective $f$, the image of a set with two distinct points $x \ne y$ has the two distinct points $f(x) \ne f(y)$.
 
 ### Exercises
 

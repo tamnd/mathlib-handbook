@@ -13,8 +13,17 @@ modules:
   - Mathlib.Data.Finset.CastCard
   - Mathlib.Data.Finset.Density
 explains:
-  E2: [Finset.filter_filter, Finset.filter_union_filter_not_eq, Finset.mem_sdiff, Finset.sdiff_union_of_subset, Finset.insert_erase, Finset.compl_union, Finset.mem_symmDiff, Finset.cast_card_union, Finset.dens_union_add_dens_inter]
+  E2: [Finset.filter_filter, Finset.filter_union_filter_not_eq, Finset.mem_sdiff, Finset.sdiff_union_of_subset, Finset.insert_erase, Finset.compl_union, Finset.mem_symmDiff, Finset.cast_card_union, Finset.dens_union_add_dens_inter, Finset.choose, Finset.instSDiff, Finset.instGeneralizedBooleanAlgebra, Finset.disjUnion, Finset.cast_card_inter, Finset.cast_card_sdiff, Finset.cast_card_erase_of_mem]
   E1: auto
+lower:
+  Finset.choose: "a technical device: the unique member of s that satisfies p, read off from a proof of unique existence, with the property Finset.choose_spec"
+  Finset.instSDiff: "the instance that gives the difference of finsets, with the membership rule Finset.mem_sdiff"
+  Finset.instGeneralizedBooleanAlgebra: "the instance that lets the general sdiff lemmas of the order library apply to Finset; its two laws reduce to Finset.mem_sdiff"
+  Finset.disjUnion: "the form of the union for disjoint finsets with no DecidableEq; equal to the union by Finset.disjUnion_eq_union"
+  Finset.cast_card_union: "the form of Finset.card_union_add_card_inter, which Section 1 proves at E3, with the card cast to a ring"
+  Finset.cast_card_inter: "a rearrangement of Finset.card_union_add_card_inter, which Section 1 proves at E3, with the card cast to a ring"
+  Finset.cast_card_sdiff: "the form of Finset.card_sdiff_add_card_eq_card with the card cast to a ring, where the subtraction is exact"
+  Finset.cast_card_erase_of_mem: "the form of Finset.card_erase_of_mem with the card cast to a ring, where the subtraction is exact"
 families: []
 requires: [V03.C01, V03.C02]
 reads_with: []
@@ -66,6 +75,10 @@ The module `Mathlib.Data.Finset.Basic` relates the filter to the other operation
 
 This split is the source of the rule `Finset.sum_filter_add_sum_filter_not` of Chapter 6 and of the card rule $|s| = |\{x \in s \mid p\}| + |\{x \in s \mid \neg p\}|$.
 
+**Definition (The unique member with a property).** Let $s$ be a finset and $p$ a decidable predicate, and let $h$ be a proof that exactly one member $a$ of $s$ satisfies $p$. Then $\operatorname{choose} p\, s\, h$ is this member $a$. It turns a proof of unique existence into an element that a later definition can use. The value is computed from the multiset of $s$, so it needs no axiom of choice.
+
+- `Finset.choose`: the element `s.choose p h`; `Finset.choose_spec` says that it is in `s` and satisfies `p`, and `Finset.choose_mem` and `Finset.choose_property` give the two halves.
+
 #### The difference
 
 The module `Mathlib.Data.Finset.SDiff` defines the difference $s \setminus t$, with the instance `Finset.instSDiff`. It needs `DecidableEq α`.
@@ -73,6 +86,15 @@ The module `Mathlib.Data.Finset.SDiff` defines the difference $s \setminus t$, w
 **Theorem (Membership in a difference).** $a \in s \setminus t \iff a \in s \land a \notin t$. This is `Finset.mem_sdiff`.
 
 The instance `Finset.instGeneralizedBooleanAlgebra` says that `Finset α` is a generalized Boolean algebra: a distributive lattice with a bottom element and a relative complement $s \setminus t$. So the general lemmas on `sdiff` of the order library apply to finsets, and the module restates the common ones with the names of finsets.
+
+**Definition (Difference).** For finsets $s$ and $t$ of a type with decidable equality, $s \setminus t$ is the finset of the members of $s$ that are not in $t$. Its multiset is the difference $s.\mathrm{val} - t.\mathrm{val}$ of multisets (`Finset.sdiff_val`). The difference is the tool that splits a finset into a part inside $t$ and a part outside $t$.
+
+**Proposition.** With $\subseteq$, $\cup$, $\cap$, $\emptyset$ and $\setminus$, the finsets of $\alpha$ form a generalized Boolean algebra: the lattice is distributive with bottom $\emptyset$, and for all $s$ and $t$, $(s \cap t) \cup (s \setminus t) = s$ and $(s \cap t) \cap (s \setminus t) = \emptyset$.
+
+*Proof.* The previous section proved that the lattice is distributive, and $\emptyset$ is its bottom. By extensionality and the membership rules, the first law is $(a \in s \land a \in t) \lor (a \in s \land a \notin t) \iff a \in s$, by the excluded middle for $a \in t$. The second law holds because no element satisfies both $a \in t$ and $a \notin t$. $\square$
+
+- `Finset.instSDiff`: the instance that defines `s \ t` for finsets, with `Finset.mem_sdiff` as its membership rule.
+- `Finset.instGeneralizedBooleanAlgebra`: the instance of `GeneralizedBooleanAlgebra (Finset α)` for a type with decidable equality, which carries the two laws of the proposition.
 
 **Theorem (Difference and union).** If $s_1 \subseteq s_2$, then $(s_2 \setminus s_1) \cup s_1 = s_2$. This is `Finset.sdiff_union_of_subset`.
 
@@ -105,6 +127,10 @@ The rule `Finset.insert_erase` is the step of many proofs by induction that remo
 Two finsets are disjoint when their intersection is empty. Mathlib uses the predicate `Disjoint s t` of the order library, and the module `Mathlib.Data.Finset.Disjoint` turns it into statements about elements: `Finset.disjoint_left` ($a \in s \to a \notin t$), `Finset.disjoint_right`, `Finset.disjoint_iff_ne` and `Finset.not_disjoint_iff` ($\exists a \in s, a \in t$). The rules for the operations are `Finset.disjoint_singleton_left` ($\{a\}$ and $s$ are disjoint iff $a \notin s$), `Finset.disjoint_insert_left` and, in `Mathlib.Data.Finset.Basic`, `Finset.disjoint_union_left`, `Finset.disjoint_sdiff` and `Finset.disjoint_filter`. With `DecidableEq α`, disjointness is decidable (`Finset.decidableDisjoint`). The coercion lemmas are `Finset.disjoint_coe` and `Finset.disjoint_val`.
 
 The function `Finset.disjUnion s t h` is the union of two disjoint finsets, with the proof `h : Disjoint s t` as an argument. Its multiset is the sum of the two multisets, so it needs no equality test. Membership is `Finset.mem_disjUnion`, and `Finset.disjUnion_eq_union` says that it equals $s \cup t$ when `DecidableEq α` is present. The equivalence `Equiv.Finset.union` identifies the subtype of $s \cup t$ with the sum type of the two subtypes for disjoint $s$ and $t$. Section 3 counts a disjoint union with this equivalence.
+
+**Definition (Disjoint union).** For disjoint finsets $s$ and $t$ and a proof $h$ of their disjointness, $\operatorname{disjUnion} s\, t\, h$ is the finset with the multiset $s.\mathrm{val} + t.\mathrm{val}$. The proof $h$ guarantees that this sum has no repetition. The disjoint union serves in general proofs on a type with no decidable equality, and its card is $|s| + |t|$ with no hypothesis to check.
+
+- `Finset.disjUnion`: the finset `s.disjUnion t h`; `Finset.mem_disjUnion` gives its members and `Finset.card_disjUnion` gives its card.
 
 The module `Mathlib.Data.Finset.Pairwise` treats families of finsets. A family $f$ is pairwise disjoint on a set $s$ of indices when $f(i)$ and $f(j)$ are disjoint for $i \ne j$ in $s$. The lemma `Set.PairwiseDisjoint.elim_finset` gives the useful form: if $a \in f(i)$ and $a \in f(j)$, then $i = j$. The lemma `Finset.pairwiseDisjoint_coe` moves the property between finsets and sets, and `List.pairwise_iff_coe_toFinset_pairwise` relates a pairwise property of a list with no repetition to the same property of its finset.
 
@@ -139,6 +165,18 @@ The card is a natural number, and the subtraction of $\mathbb{N}$ truncates. The
 *Proof sketch.* Section 1 proved $|s \cup t| + |s \cap t| = |s| + |t|$ in $\mathbb{N}$. The cast to $R$ keeps the addition, so the same equation holds in $R$. Subtract $|s \cap t|$ on both sides, which is exact in a group. $\square$
 
 The other rules of the module are `Finset.cast_card_inter`, `Finset.cast_card_sdiff` ($|t \setminus s| = |t| - |s|$ for $s \subseteq t$) and `Finset.cast_card_erase_of_mem` ($|\operatorname{erase} s\, a| = |s| - 1$ for $a \in s$).
+
+**Proposition.** Let $R$ satisfy `AddGroupWithOne R`, and read each card as an element of $R$.
+
+1. $|s \cap t| = |s| + |t| - |s \cup t|$.
+2. If $s \subseteq t$, then $|t \setminus s| = |t| - |s|$.
+3. If $a \in s$, then $|\operatorname{erase} s\, a| = |s| - 1$.
+
+*Proof.* For 1, cast the identity $|s \cup t| + |s \cap t| = |s| + |t|$ of Section 1 to $R$ and subtract $|s \cup t|$. For 2, Section 1 proved $|t \setminus s| + |s| = |t|$ in $\mathbb{N}$ for $s \subseteq t$; cast it and subtract $|s|$. For 3, the identity $|\operatorname{erase} s\, a| + 1 = |s|$ of the previous section holds for $a \in s$; cast it and subtract $1$. $\square$
+
+- `Finset.cast_card_inter`: claim 1, for any `AddGroupWithOne R`.
+- `Finset.cast_card_sdiff`: claim 2, with the hypothesis `s ⊆ t`.
+- `Finset.cast_card_erase_of_mem`: claim 3, with the hypothesis `a ∈ s`.
 
 #### The density of a finset
 

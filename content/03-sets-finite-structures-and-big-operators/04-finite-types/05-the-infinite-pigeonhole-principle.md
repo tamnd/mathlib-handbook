@@ -5,8 +5,11 @@ modules:
   - Mathlib.Data.Fintype.Pigeonhole
 explains:
   E3: [Finite.exists_infinite_fiber]
-  E2: [Finite.exists_ne_map_eq_of_infinite, not_injective_infinite_finite]
+  E2: [Finite.exists_ne_map_eq_of_infinite, not_injective_infinite_finite, Function.Embedding.isEmpty_of_card_lt]
   E1: auto
+lower:
+  Finite.exists_ne_map_eq_of_infinite: "the weak form of Finite.exists_infinite_fiber, the main theorem of the section"
+  Function.Embedding.isEmpty_of_card_lt: "the form for embeddings of the finite pigeonhole principle Fintype.exists_ne_map_eq_of_card_lt of Section 1"
 families: []
 requires: [V03.C03]
 reads_with: []
@@ -87,6 +90,18 @@ The statement is `∃ x y, x ≠ y ∧ f x = f y`, with the hypotheses `[Infinit
 The statement is `¬Function.Injective f` for `f : α → β` with `[Infinite α] [Finite β]`. Its contrapositive is `Finite.of_injective`: a type with an injection into a finite type is finite.
 
 <?decl not_injective_infinite_finite?>
+:::
+
+**Corollary (No embedding into a smaller type).** Let $\alpha$ and $\beta$ be finite types with $|\beta| < |\alpha|$. Then there is no injective map $\alpha \to \beta$.
+
+*Proof.* By the finite pigeonhole principle of Section 1, each map $f : \alpha \to \beta$ has $x \ne x'$ with $f(x) = f(x')$, so it is not injective. $\square$
+
+::: mathlib
+`Function.Embedding.isEmpty_of_card_lt` · `Mathlib.Data.Fintype.Pigeonhole`
+
+The statement is `IsEmpty (α ↪ β)` from `Fintype.card β < Fintype.card α`. An embedding `α ↪ β` is an injective map with its proof of injectivity. The converse direction is `Function.Embedding.nonempty_of_card_le`: if $|\alpha| \le |\beta|$, an embedding exists.
+
+<?decl Function.Embedding.isEmpty_of_card_lt?>
 :::
 
 The finite pigeonhole principle of Section 1 compares two numbers, $|\beta| < |\alpha|$. The infinite principles compare two kinds of type, infinite and finite, and they need no number at all. The finite principle does not imply the infinite one: an infinite type has no card in $\mathbb{N}$ to compare.
