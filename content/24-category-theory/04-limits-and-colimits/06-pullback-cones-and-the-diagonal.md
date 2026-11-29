@@ -12,8 +12,20 @@ modules:
   - Mathlib.CategoryTheory.Limits.Shapes.Pullback.Equifibered
   - Mathlib.CategoryTheory.Limits.Shapes.Pullback.EquifiberedLimits
 explains:
-  E2: [CategoryTheory.Limits.PullbackCone.IsLimit.mk, CategoryTheory.Limits.pullbackAssoc, CategoryTheory.Limits.pullback.diagonal, CategoryTheory.Limits.pullback.isIso_diagonal_iff, CategoryTheory.Limits.hasPullbacks_of_hasBinaryProducts_of_hasEqualizers, CategoryTheory.NatTrans.Equifibered]
+  E2: [CategoryTheory.Limits.PullbackCone.IsLimit.mk, CategoryTheory.Limits.pullbackAssoc, CategoryTheory.Limits.pullback.diagonal, CategoryTheory.Limits.pullback.isIso_diagonal_iff, CategoryTheory.Limits.hasPullbacks_of_hasBinaryProducts_of_hasEqualizers, CategoryTheory.NatTrans.Equifibered, CategoryTheory.Limits.PullbackCone.mk, CategoryTheory.Limits.PullbackCone.flip, CategoryTheory.CommSq.cone, CategoryTheory.CommSq.cocone, CategoryTheory.Limits.PullbackCone.isLimitAux, CategoryTheory.Limits.PullbackCone.isLimitAux', CategoryTheory.Limits.PullbackCone.IsLimit.lift, CategoryTheory.Limits.PullbackCone.IsLimit.lift', CategoryTheory.Limits.PullbackCone.IsLimit.hom_ext, CategoryTheory.NatTrans.Coequifibered]
   E1: auto
+lower:
+  CategoryTheory.Limits.PullbackCone.mk: "the constructor of a cone over cospan f g from two legs and one equation, part of the API of CategoryTheory.Limits.PullbackCone"
+  CategoryTheory.Limits.PullbackCone.flip: "the symmetry of the definition of CategoryTheory.Limits.PullbackCone: the cone over cospan g f with the legs swapped"
+  CategoryTheory.CommSq.cone: "the translation of a commutative square CategoryTheory.CommSq into a PullbackCone, part of the API of pullback cones"
+  CategoryTheory.CommSq.cocone: "the dual of CommSq.cone: the translation of a commutative square into a PushoutCocone"
+  CategoryTheory.Limits.PullbackCone.isLimitAux: "the criterion for a limit pullback cone by two legs, the special case of IsLimit.mk for the shape WalkingCospan"
+  CategoryTheory.Limits.PullbackCone.isLimitAux': "a variant of PullbackCone.isLimitAux with the lift, its equations and its uniqueness in one subtype"
+  CategoryTheory.Limits.PullbackCone.IsLimit.lift: "the existence part of the universal property of a limit pullback cone, the special case of IsLimit.lift for the shape WalkingCospan"
+  CategoryTheory.Limits.PullbackCone.IsLimit.lift': "a variant of PullbackCone.IsLimit.lift that packs the lift with its two equations in a subtype"
+  CategoryTheory.Limits.PullbackCone.IsLimit.hom_ext: "the uniqueness part of the universal property of a limit pullback cone, the special case of IsLimit.hom_ext for the shape WalkingCospan"
+  CategoryTheory.NatTrans.Equifibered: "a property of transformations used in the definition of van Kampen colimits, CategoryTheory.IsVanKampenColimit; its closure lemmas follow from the pasting lemma"
+  CategoryTheory.NatTrans.Coequifibered: "the dual of NatTrans.Equifibered, with pushout squares in place of pullback squares"
 families: []
 requires: [V24.C01, V24.C02, V24.C03]
 reads_with: []
@@ -54,7 +66,24 @@ A limit structure on a pullback cone has three tools.
 | `PullbackCone.IsLimit.lift` | the map from $W$ into the cone point, given $h \circ f = k \circ g$ |
 | `PullbackCone.IsLimit.hom_ext` | two maps into a limit point agree when they agree after `fst` and `snd` |
 | `PullbackCone.flipIsLimit` | the flipped cone over `cospan g f` is a limit |
+| `PullbackCone.IsLimit.lift'` | the same lift, packed with its two equations in a subtype |
+| `PullbackCone.mk` | the cone with given legs `fst` and `snd` and the proof of `fst ≫ f = snd ≫ g` |
+| `PullbackCone.flip` | the cone over `cospan g f` with the two legs swapped |
+| `CommSq.cone` | the pullback cone of a commutative square |
+| `CommSq.cocone` | the pushout cocone of a commutative square |
 | `PullbackCone.mkSelfIsLimit` | the cone made from the legs of a limit is a limit |
+
+**Definition (Pullback cones from two legs).** Let $f : X \to Z$ and $g : Y \to Z$. Two maps $p : W \to X$ and $q : W \to Y$ with $f \circ p = g \circ q$ define a pullback cone $(W, p, q)$: its leg to $Z$ is $f \circ p$, and the cone conditions hold by the equation. The *flip* of $(W, p, q)$ is the cone $(W, q, p)$ over the cospan $(g, f)$. A commutative square with the top $p$, the left side $q$, the right side $f$ and the bottom $g$ is the same as such a cone, and the same square is a pushout cocone of $p$ and $q$ with apex $Z$.
+
+**Proposition (Limits of pullback cones).** Let $t = (P, p_1, p_2)$ be a pullback cone over $(f, g)$.
+
+1. The cone $t$ is a limit if and only if for each cone $(W, a, b)$ there is a map $u : W \to P$ with $p_1 \circ u = a$ and $p_2 \circ u = b$, and $u$ is the only map with these two equations.
+2. If $t$ is a limit, then two maps $k, l : W \to P$ with $p_1 \circ k = p_1 \circ l$ and $p_2 \circ k = p_2 \circ l$ are equal.
+3. If $t$ is a limit, then its flip is a limit.
+
+*Proof.* A cone over the cospan has a third leg to $Z$, and it is $f \circ a$. So a map $u$ with $p_1 \circ u = a$ also satisfies $f \circ p_1 \circ u = f \circ a$, and the condition on the third leg is automatic. This proves 1. For 2, apply the uniqueness in 1 to the cone $(W, p_1 \circ k, p_2 \circ k)$: both $k$ and $l$ are lifts of it. For 3, the condition in 1 for the flip is the condition for $t$ with the two legs swapped. $\square$
+
+The criterion 1 is `PullbackCone.isLimitAux`, which asks for a lift for each cone, its two equations, and uniqueness, and `PullbackCone.isLimitAux'`, which asks for the lift with its equations and its uniqueness in one subtype. The lift is `PullbackCone.IsLimit.lift`, with the equations `PullbackCone.IsLimit.lift_fst` and `PullbackCone.IsLimit.lift_snd`, and `PullbackCone.IsLimit.lift'` packs the lift with the two equations. Statement 2 is `PullbackCone.IsLimit.hom_ext`, and statement 3 is `PullbackCone.flipIsLimit`.
 
 The constructor `PullbackCone.IsLimit.mk` is the usual way to prove that a square is a pullback in a concrete category: give the map from a cone, and check two equations and uniqueness. The uniqueness part needs only the two projections, because the third leg is determined. The pushout side has the same names with `PushoutCocone`, `PushoutCocone.inl`, `PushoutCocone.inr`, `PushoutCocone.IsColimit.mk` and `PushoutCocone.IsColimit.desc`. A commutative square `CommSq f g h i` gives the cone `CommSq.cone` and the cocone `CommSq.cocone`.
 
@@ -88,9 +117,9 @@ In Lean the statement is `pullback.isIso_diagonal_iff`, and the instance `pullba
 
 #### Equifibered transformations
 
-A natural transformation $\alpha : F \to G$ between functors $J \to C$ is *equifibered* when each naturality square
+**Definition (Equifibered and coequifibered transformations).** A natural transformation $\alpha : F \to G$ between functors $J \to C$ is *equifibered* when each naturality square
 $$\begin{array}{ccc} F(i) & \to & F(j) \\ \downarrow & & \downarrow \\ G(i) & \to & G(j) \end{array}$$
-is a pullback square. The property `NatTrans.Equifibered` is a `MorphismProperty` of the functor category. It holds for every transformation between functors on a discrete category, `NatTrans.Equifibered.of_discrete`, for isomorphisms, `NatTrans.Equifibered.of_isIso`, and it is stable under composition, `NatTrans.Equifibered.comp`, by the pasting lemma. It is stable under whiskering, and the dual `NatTrans.Coequifibered` asks for pushout squares. Equifibered transformations are the input of the van Kampen condition on colimits. The module `Mathlib.CategoryTheory.Limits.Shapes.Pullback.EquifiberedLimits` adds two closure instances: in the over category of a functor $F : C \to D$, the objects $G \to F$ that are equifibered are closed under limits of each shape $J$ when $D$ has coproducts indexed by the hom sets of $C$. The dual instance treats colimits in the under category.
+is a pullback square. The property `NatTrans.Equifibered` is a `MorphismProperty` of the functor category. It holds for every transformation between functors on a discrete category, `NatTrans.Equifibered.of_discrete`, for isomorphisms, `NatTrans.Equifibered.of_isIso`, and it is stable under composition, `NatTrans.Equifibered.comp`, by the pasting lemma. It is stable under whiskering. Dually, $\alpha$ is *coequifibered* when each naturality square is a pushout square: this is `NatTrans.Coequifibered`, with the same closure properties, for example `NatTrans.Coequifibered.comp`. Equifibered transformations are the input of the van Kampen condition on colimits. The module `Mathlib.CategoryTheory.Limits.Shapes.Pullback.EquifiberedLimits` adds two closure instances: in the over category of a functor $F : C \to D$, the objects $G \to F$ that are equifibered are closed under limits of each shape $J$ when $D$ has coproducts indexed by the hom sets of $C$. The dual instance treats colimits in the under category.
 
 #### Common errors
 

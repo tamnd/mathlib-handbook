@@ -10,6 +10,8 @@ explains:
   E3: [CategoryTheory.Adjunction.rightAdjoint_preservesLimits, CategoryTheory.Adjunction.leftAdjointUniq, CategoryTheory.Adjunction.fullyFaithfulLOfIsIsoUnit, CategoryTheory.Reflective]
   E2: [CategoryTheory.Adjunction.leftAdjoint_preservesColimits, CategoryTheory.Adjunction.conesIso, CategoryTheory.Functor.instPreservesLimitsOfSizeOfIsRightAdjoint, CategoryTheory.Adjunction.rightAdjointUniq, CategoryTheory.Adjunction.comp, CategoryTheory.Adjunction.fullyFaithfulROfIsIsoCounit, CategoryTheory.Adjunction.unit_isIso_of_L_fully_faithful, CategoryTheory.Adjunction.counit_isIso_of_R_fully_faithful, CategoryTheory.Adjunction.mem_essImage_of_unit_isIso, CategoryTheory.reflector, CategoryTheory.reflectorAdjunction, CategoryTheory.Functor.essImage.unit_isIso]
   E1: auto
+lower:
+  CategoryTheory.Adjunction.rightAdjointUniq: "the dual of leftAdjointUniq, proved by the same argument with the roles of unit and counit exchanged"
 families: []
 requires: [V24.C01, V24.C02, V24.C03, V24.C04, V05]
 reads_with: []

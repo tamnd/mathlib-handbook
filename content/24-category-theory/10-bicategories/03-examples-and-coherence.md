@@ -11,6 +11,8 @@ modules:
 explains:
   E2: [CategoryTheory.Bicategory.InducedBicategory, CategoryTheory.CatEnriched, CategoryTheory.CatEnrichedOrdinary, CategoryTheory.Span, CategoryTheory.Span.SpanBicat, CategoryTheory.Bicategory.RetractArrow₁.equivalence, CategoryTheory.FreeBicategory, CategoryTheory.FreeBicategory.lift, CategoryTheory.FreeBicategory.normalizeEquiv, CategoryTheory.FreeBicategory.locally_thin]
   E1: auto
+lower:
+  CategoryTheory.FreeBicategory.locally_thin: "the bicategory form of the coherence theorem FreeMonoidalCategory.subsingleton_hom of Chapter 7, with the same normalization proof through FreeBicategory.normalizeEquiv"
 families: []
 requires: [V24.C01, V24.C04, V24.C07]
 reads_with: []

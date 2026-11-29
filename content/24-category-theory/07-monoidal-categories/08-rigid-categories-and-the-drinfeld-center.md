@@ -9,8 +9,10 @@ modules:
   - Mathlib.CategoryTheory.Monoidal.Rigid.OfEquivalence
   - Mathlib.CategoryTheory.Monoidal.Center
 explains:
-  E2: [CategoryTheory.ExactPairing, CategoryTheory.HasRightDual, CategoryTheory.rightAdjointMate, CategoryTheory.RigidCategory, CategoryTheory.rightDualIso, CategoryTheory.monoidalClosedOfLeftRigidCategory, CategoryTheory.BraidedCategory.exactPairing_swap, CategoryTheory.rightDualFunctor, CategoryTheory.HalfBraiding, CategoryTheory.Center]
+  E2: [CategoryTheory.HasRightDual, CategoryTheory.rightAdjointMate, CategoryTheory.rightDualIso, CategoryTheory.monoidalClosedOfLeftRigidCategory, CategoryTheory.BraidedCategory.exactPairing_swap, CategoryTheory.rightDualFunctor, CategoryTheory.HalfBraiding, CategoryTheory.Center]
   E1: auto
+lower:
+  CategoryTheory.HasRightDual: "the choice of a right dual for one object, a direct use of ExactPairing, which Section 16 treats in full"
 families: []
 requires: [V24.C05]
 reads_with: []
@@ -35,9 +37,19 @@ The *Drinfeld center* of a monoidal category $C$ is a braided monoidal category 
 
 Let $C$ be a monoidal category and let $X$ and $Y$ be objects. The class `CategoryTheory.ExactPairing X Y` holds a coevaluation $\eta : \mathbb{1} \to X \otimes Y$ and an evaluation $\varepsilon : Y \otimes X \to \mathbb{1}$ with the two zigzag identities
 $$(\varepsilon \otimes \mathrm{id}_Y) \circ \alpha^{-1} \circ (\mathrm{id}_Y \otimes \eta) = \lambda^{-1}_Y \circ \rho_Y, \qquad (\mathrm{id}_X \otimes \varepsilon) \circ \alpha \circ (\eta \otimes \mathrm{id}_X) = \rho^{-1}_X \circ \lambda_X.$$
-The maps are `CategoryTheory.ExactPairing.coevaluation` and `CategoryTheory.ExactPairing.evaluation`, with the notation `η_ X Y` and `ε_ X Y`, and the identities are `CategoryTheory.ExactPairing.coevaluation_evaluation` and `CategoryTheory.ExactPairing.evaluation_coevaluation`. In an exact pairing of $X$ and $Y$, the object $Y$ is the *right dual* of $X$ and $X$ is the *left dual* of $Y$. For a vector space, $(V, V^*)$ is an exact pairing.
+The maps are `CategoryTheory.ExactPairing.coevaluation` and `CategoryTheory.ExactPairing.evaluation`, with the notation `η_ X Y` and `ε_ X Y`, and the identities are `CategoryTheory.ExactPairing.coevaluation_evaluation` and `CategoryTheory.ExactPairing.evaluation_coevaluation`. In an exact pairing of $X$ and $Y$, the object $Y$ is the *right dual* of $X$ and $X$ is the *left dual* of $Y$. For a vector space, $(V, V^*)$ is an exact pairing. Section 16 of this chapter treats exact pairings in full, with examples and the proofs of the first theorems.
 
-The class `CategoryTheory.HasRightDual X` chooses an object $X^\vee$ and an exact pairing of $X$ and $X^\vee$; the class `CategoryTheory.HasLeftDual X` chooses an object ${}^\vee X$ and an exact pairing of ${}^\vee X$ and $X$. The library has a postfix notation for the right dual and a prefix notation for the left dual. The left dual of $X^\vee$ is $X$, by definition.
+**Definition (Right dual).** An object $X$ *has a right dual* when an object $X^\vee$ and an exact pairing of $X$ and $X^\vee$ are given.
+
+::: mathlib
+`CategoryTheory.HasRightDual` · `Mathlib.CategoryTheory.Monoidal.Rigid.Basic`
+
+The class `HasRightDual X` has the field `HasRightDual.rightDual` and an instance of `ExactPairing` for $X$ and this object. The library writes the right dual with a postfix notation.
+
+<?decl CategoryTheory.HasRightDual?>
+:::
+
+The class `CategoryTheory.HasLeftDual X` chooses an object ${}^\vee X$ and an exact pairing of ${}^\vee X$ and $X$, with a prefix notation; Section 16 gives its definition. The left dual of $X^\vee$ is $X$, by definition.
 
 **Proposition.** Right duals are unique up to a unique isomorphism compatible with the pairings.
 
@@ -59,7 +71,7 @@ by `CategoryTheory.tensorLeftHomEquiv` and `CategoryTheory.tensorRightHomEquiv`.
 
 #### Rigid categories
 
-The class `CategoryTheory.RightRigidCategory C` says that each object has a right dual, and `CategoryTheory.LeftRigidCategory C` says that each object has a left dual. The class `CategoryTheory.RigidCategory C` extends both. A left rigid category is monoidal closed, by `CategoryTheory.monoidalClosedOfLeftRigidCategory`. This is a definition and not an instance. The docstring gives two reasons: it would give a second closed structure on functor categories, and in examples such as finite-dimensional vector spaces the internal hom is better defined as the space of linear maps than as ${}^\vee X \otimes Y$.
+The class `CategoryTheory.RightRigidCategory C` says that each object has a right dual, and `CategoryTheory.LeftRigidCategory C` says that each object has a left dual. The class `CategoryTheory.RigidCategory C` extends both. Section 16 of this chapter gives these definitions with examples, and proves that a left rigid category is closed. A left rigid category is monoidal closed, by `CategoryTheory.monoidalClosedOfLeftRigidCategory`. This is a definition and not an instance. The docstring gives two reasons: it would give a second closed structure on functor categories, and in examples such as finite-dimensional vector spaces the internal hom is better defined as the space of linear maps than as ${}^\vee X \otimes Y$.
 
 In a braided category, the braiding turns an exact pairing of $X$ and $Y$ into one of $Y$ and $X$, with the coevaluation $\eta$ followed by the inverse braiding and the evaluation preceded by the braiding. This is `CategoryTheory.BraidedCategory.exactPairing_swap`. So in a braided category a right dual is a left dual. The definitions `CategoryTheory.BraidedCategory.hasLeftDualOfHasRightDual`, `CategoryTheory.BraidedCategory.leftRigidCategoryOfRightRigidCategory` and `CategoryTheory.BraidedCategory.rigidCategoryOfRightRigidCategory` give the consequences.
 

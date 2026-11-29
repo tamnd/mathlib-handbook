@@ -5,8 +5,10 @@ modules:
   - Mathlib.CategoryTheory.Limits.Shapes.Pullback.Categorical.Basic
   - Mathlib.CategoryTheory.Limits.Shapes.Pullback.Categorical.CatCospanTransform
 explains:
-  E2: [CategoryTheory.Limits.CategoricalPullback, CategoryTheory.Limits.CategoricalPullback.functorEquiv, CategoryTheory.Limits.CategoricalPullback.isIso_iff, CategoryTheory.Limits.CatCospanTransform]
+  E2: [CategoryTheory.Limits.CategoricalPullback, CategoryTheory.Limits.CategoricalPullback.functorEquiv, CategoryTheory.Limits.CategoricalPullback.isIso_iff, CategoryTheory.Limits.CatCospanTransform, CategoryTheory.Limits.CategoricalPullback.catCommSq]
   E1: auto
+lower:
+  CategoryTheory.Limits.CategoricalPullback.catCommSq: "the canonical square of the categorical pullback CategoryTheory.Limits.CategoricalPullback as a CatCommSq; its naturality is the condition on the morphisms of the pullback"
 families: []
 requires: [V24.C01, V24.C02, V24.C03]
 reads_with: []
@@ -44,6 +46,10 @@ The Lean statement is `CategoricalPullback.isIso_iff`, and the instances `Catego
 The two projections are the functors `CategoricalPullback.π₁ F G` to $A$ and `CategoricalPullback.π₂ F G` to $C$. The square
 $$\begin{array}{ccc} A \times_B C & \xrightarrow{\pi_2} & C \\ \downarrow{\scriptstyle \pi_1} & & \downarrow{\scriptstyle G} \\ A & \xrightarrow{F} & B \end{array}$$
 does not commute strictly. It commutes up to the natural isomorphism whose component at $x$ is `x.iso`. The instance `CategoricalPullback.catCommSq` records this as a `CatCommSq`, the class of squares of functors that commute up to a chosen isomorphism.
+
+**Proposition (The canonical square).** The components $x.\mathrm{iso} : F(\pi_1 x) \to G(\pi_2 x)$ form a natural isomorphism $F \circ \pi_1 \cong G \circ \pi_2$.
+
+*Proof.* Each component is an isomorphism by the definition of an object. For a morphism $(u, v) : x \to y$, the naturality square is $y.\mathrm{iso} \circ F(u) = G(v) \circ x.\mathrm{iso}$, and this is the condition `CategoricalPullback.Hom.w` on a morphism. $\square$
 
 #### The universal property
 

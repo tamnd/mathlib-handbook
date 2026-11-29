@@ -15,8 +15,11 @@ modules:
   - Mathlib.CategoryTheory.Limits.EpiMono
   - Mathlib.CategoryTheory.Limits.Constructions.EpiMono
 explains:
-  E2: [CategoryTheory.IsSplitEqualizer, CategoryTheory.IsSplitEqualizer.isEqualizer, CategoryTheory.IsReflexivePair, CategoryTheory.Limits.hasEqualizers_of_hasPullbacks_and_binary_products, CategoryTheory.IsKernelPair, CategoryTheory.RegularMono, CategoryTheory.isRegularEpi_iff_effectiveEpi, CategoryTheory.StrongEpi, CategoryTheory.isIso_of_mono_of_strongEpi, CategoryTheory.mono_iff_isPullback]
+  E2: [CategoryTheory.IsSplitEqualizer, CategoryTheory.IsSplitEqualizer.isEqualizer, CategoryTheory.IsReflexivePair, CategoryTheory.Limits.hasEqualizers_of_hasPullbacks_and_binary_products, CategoryTheory.IsKernelPair, CategoryTheory.RegularMono, CategoryTheory.isRegularEpi_iff_effectiveEpi, CategoryTheory.StrongEpi, CategoryTheory.isIso_of_mono_of_strongEpi, CategoryTheory.mono_iff_isPullback, CategoryTheory.StrongEpiCategory, CategoryTheory.StrongMonoCategory]
   E1: auto
+lower:
+  CategoryTheory.StrongEpiCategory: "a property of the whole category that only asks CategoryTheory.StrongEpi of each epimorphism; its use is the instance CategoryTheory.balanced_of_strongEpiCategory"
+  CategoryTheory.StrongMonoCategory: "the dual of CategoryTheory.StrongEpiCategory, it only asks CategoryTheory.StrongMono of each monomorphism"
 families: []
 requires: [V24.C01, V24.C02, V24.C03]
 reads_with: []
@@ -97,7 +100,11 @@ The class `StrongEpi f` has two fields: `StrongEpi.epi`, and `StrongEpi.llp`, th
 
 *Proof.* Let $f : P \to Q$ be both. The square with top $1_P$, left $f$, right $f$ and bottom $1_Q$ commutes. Since $f$ is a strong epimorphism and $f$ is a monomorphism, there is a filler $d : Q \to P$ with $f d = 1_P$ and $d f = 1_Q$. So $d$ is an inverse of $f$. $\square$
 
-The Lean statement is `isIso_of_mono_of_strongEpi`. In a category where each epimorphism is strong, the class `StrongEpiCategory`, this gives a balanced category, the instance `balanced_of_strongEpiCategory`. Image factorizations with a strong epimorphism are in Section 2 of Chapter 8.
+The Lean statement is `isIso_of_mono_of_strongEpi`.
+
+**Definition (Strong epi category).** A category is a *strong epi category* if every epimorphism in it is a strong epimorphism. Dually, it is a *strong mono category* if every monomorphism in it is a strong monomorphism.
+
+The classes are `StrongEpiCategory` and `StrongMonoCategory`, and `strongEpi_of_epi` and `strongMono_of_mono` read them. With the proposition above, a strong epi category is balanced: a map that is a monomorphism and an epimorphism is an isomorphism. This is the instance `balanced_of_strongEpiCategory`. Image factorizations with a strong epimorphism are in Section 2 of Chapter 8.
 
 #### Common errors
 

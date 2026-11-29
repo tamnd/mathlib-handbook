@@ -14,8 +14,13 @@ modules:
   - Mathlib.CategoryTheory.Limits.Types.ColimitTypeFiltered
   - Mathlib.CategoryTheory.Limits.Types.CardinalFiltered
 explains:
-  E2: [CategoryTheory.Limits.HasFilteredColimitsOfSize, CategoryTheory.Limits.has_colimits_of_finite_and_filtered, CategoryTheory.Limits.colimitLimitToLimitColimit, CategoryTheory.Limits.colimitLimitToLimitColimit_injective, CategoryTheory.Limits.colimitLimitToLimitColimit_surjective, CategoryTheory.Limits.filtered_colim_preservesFiniteLimits_of_types, CategoryTheory.Limits.IsIPC, CategoryTheory.Limits.Concrete.colimit_rep_eq_iff_exists]
+  E2: [CategoryTheory.Limits.HasFilteredColimitsOfSize, CategoryTheory.Limits.has_colimits_of_finite_and_filtered, CategoryTheory.Limits.colimitLimitToLimitColimit, CategoryTheory.Limits.colimitLimitToLimitColimit_injective, CategoryTheory.Limits.colimitLimitToLimitColimit_surjective, CategoryTheory.Limits.filtered_colim_preservesFiniteLimits_of_types, CategoryTheory.Limits.IsIPC, CategoryTheory.Limits.Concrete.colimit_rep_eq_iff_exists, CategoryTheory.Limits.IsIPCOfShape, CategoryTheory.Limits.Concrete.colimit_rep_eq_zero, CategoryTheory.Limits.Concrete.colimit_no_zero_smul_divisor]
   E1: auto
+lower:
+  CategoryTheory.Limits.IsIPC: "the form of CategoryTheory.Limits.IsIPCOfShape for all small index types at once; the content is in the instance for types, CategoryTheory.Limits.Types.isIso_colimitPointwiseProductToProductColimit"
+  CategoryTheory.Limits.IsIPCOfShape: "the property for one index type behind CategoryTheory.Limits.IsIPC; its content for types is CategoryTheory.Limits.Types.isIso_colimitPointwiseProductToProductColimit"
+  CategoryTheory.Limits.Concrete.colimit_rep_eq_zero: "the case of the zero element of CategoryTheory.Limits.Concrete.colimit_rep_eq_iff_exists, for module categories"
+  CategoryTheory.Limits.Concrete.colimit_no_zero_smul_divisor: "a consequence for torsion of CategoryTheory.Limits.Concrete.colimit_rep_eq_zero, used only for modules"
 families: []
 requires: [V24.C01, V24.C02, V24.C03]
 reads_with: []
@@ -70,7 +75,9 @@ The result passes to a concrete category $C$ whose forgetful functor preserves t
 
 Filtered colimits do not commute with infinite limits in general. They do commute with products in the category of types, in this form. Let $(I_a)_{a \in \alpha}$ be filtered categories and $F_a : I_a \to C$. The diagram `pointwiseProduct F` on the product category $\prod_a I_a$ sends $(i_a)_a$ to $\prod_a F_a(i_a)$. The cocone `coconePointwiseProduct c` has the product of the colimits as its point, and the map `colimitPointwiseProductToProductColimit F` compares the two objects.
 
-The class `IsIPCOfShape α C` says that this cocone is a colimit when each $c_a$ is a colimit and each $I_a$ is small and filtered. The class `IsIPC C` asks this for each small index type $\alpha$. The category of types has the property, the instance `instIsIPCType`, and the map is an isomorphism there, `Types.isIso_colimitPointwiseProductToProductColimit`. A functor category `D ⥤ C` has the property when $C$ has it, the instance `instIsIPCFunctor`. The criterion `IsIPCOfShape.of_isIso` reduces the class to the comparison map. The point is that the product category $\prod_a I_a$ is again filtered, so the left side is a filtered colimit.
+**Definition (IPC property).** Let $C$ have products indexed by $\alpha$. The category $C$ has the *IPC property for $\alpha$* if, for each family of small filtered categories $I_a$, each family $F_a : I_a \to C$ and each family of colimit cocones $c_a$ of $F_a$, the cocone `coconePointwiseProduct c` is a colimit cocone. The category $C$ has the *IPC property* if it has it for each small index type $\alpha$.
+
+The name IPC stands for the interchange of filtered colimits with products. The property makes it possible to compute a product of filtered colimits as one filtered colimit. The class for one $\alpha$ is `IsIPCOfShape α C`, and the class for all small $\alpha$ is `IsIPC C`. The category of types has the property, the instance `instIsIPCType`, and the map is an isomorphism there, `Types.isIso_colimitPointwiseProductToProductColimit`. A functor category `D ⥤ C` has the property when $C$ has it, the instance `instIsIPCFunctor`. The criterion `IsIPCOfShape.of_isIso` reduces the class to the comparison map. The point is that the product category $\prod_a I_a$ is again filtered, so the left side is a filtered colimit.
 
 #### Filtered colimits in concrete categories
 
@@ -85,7 +92,17 @@ Let $C$ be a concrete category and let $F : J \to C$ have a colimit that the for
 | `Concrete.limit_ext` | two elements of a limit that the forgetful functor preserves are equal if their projections are equal |
 | `Concrete.to_product_injective_of_isLimit` | the map from a limit to the product of the $F(j)$ is injective |
 
-The forms with `isColimit` and `isLimit` in the name take a cocone or a cone with a limit property instead of the chosen colimit or limit. The lemma `colimit_eq_iff` in `Mathlib.CategoryTheory.Limits.ConcreteCategory.Filtered` states the equality criterion with the weaker hypothesis `IsFilteredOrEmpty J`. For modules, `Concrete.colimit_rep_eq_zero` says that an element whose image in a filtered colimit is $0$ becomes $0$ at a later object, and `Concrete.colimit_no_zero_smul_divisor` says that a scalar $r$ that kills no nonzero element of each $F(j)$ after one object kills no nonzero element of the colimit.
+The forms with `isColimit` and `isLimit` in the name take a cocone or a cone with a limit property instead of the chosen colimit or limit. The lemma `colimit_eq_iff` in `Mathlib.CategoryTheory.Limits.ConcreteCategory.Filtered` states the equality criterion with the weaker hypothesis `IsFilteredOrEmpty J`. For modules there are two more facts. In them, $R$ is a ring, $J$ is filtered and $F : J \to$ `ModuleCat R` has a colimit that the forgetful functor preserves.
+
+**Proposition.** Let $x \in F(j)$ have image $0$ in $\mathrm{colim}\, F$. Then there is a map $i : j \to j'$ with $F(i)(x) = 0$.
+
+*Proof.* The element $0 \in F(j)$ also has image $0$. By `Concrete.colimit_rep_eq_iff_exists`, there is a map $i : j \to j'$ with $F(i)(x) = F(i)(0)$. Since $F(i)$ is linear, $F(i)(0) = 0$. $\square$
+
+**Proposition.** Let $r \in R$, and let $j_0 \in J$ be such that for each map $j_0 \to j$ and each $c \in F(j)$, $r \cdot c = 0$ implies $c = 0$. Then for each $x \in \mathrm{colim}\, F$, $r \cdot x = 0$ implies $x = 0$.
+
+*Proof.* By `Concrete.colimit_exists_rep`, $x$ is the image of some $y \in F(j)$. The image of $r \cdot y$ is $r \cdot x = 0$, so by the proposition above there is $i : j \to j'$ with $r \cdot F(i)(y) = 0$. Since $J$ is filtered, there is an object $k$ with maps $g : j' \to k$ and $h : j_0 \to k$. Then $r \cdot F(g i)(y) = 0$, and the hypothesis at $h$ gives $F(g i)(y) = 0$. So $x$, the image of $F(g i)(y)$, is $0$. $\square$
+
+The Lean statements are `Concrete.colimit_rep_eq_zero` and `Concrete.colimit_no_zero_smul_divisor`, in the module `Mathlib.CategoryTheory.Limits.ConcreteCategory.WithAlgebraicStructures`.
 
 Two more facts in `Mathlib.CategoryTheory.Limits.ConcreteCategory.Basic` are about limits. A sequential limit indexed by $\mathbb{N}^{\mathrm{op}}$ with surjective transition maps has a surjective projection to the first object, `Concrete.surjective_π_app_zero_of_surjective_map`. If the forgetful functor is corepresentable, the sections of a diagram with a limit form a small type, `Concrete.small_sections_of_hasLimit`. The forgetful functor of the category of types is an equivalence, the instance `Types.instIsEquivalenceForgetTypeFun`, so all these statements apply to types.
 

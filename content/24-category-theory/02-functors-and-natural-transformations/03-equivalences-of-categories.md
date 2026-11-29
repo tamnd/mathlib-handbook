@@ -9,8 +9,11 @@ modules:
   - Mathlib.CategoryTheory.Category.ULift
 explains:
   E3: [CategoryTheory.Equivalence, CategoryTheory.Functor.IsEquivalence, CategoryTheory.Functor.EssSurj, CategoryTheory.Skeleton, CategoryTheory.ThinSkeleton]
-  E2: [CategoryTheory.Equivalence.mk, CategoryTheory.Equivalence.functor, CategoryTheory.Equivalence.inverse, CategoryTheory.Equivalence.unitIso, CategoryTheory.Equivalence.counitIso, CategoryTheory.Equivalence.functor_unitIso_comp, CategoryTheory.Equivalence.unit_inverse_comp, CategoryTheory.Equivalence.adjointifyη, CategoryTheory.Equivalence.symm, CategoryTheory.Equivalence.trans, CategoryTheory.Equivalence.fullyFaithfulFunctor, CategoryTheory.Functor.IsEquivalence.mk', CategoryTheory.Functor.asEquivalence, CategoryTheory.Functor.inv, CategoryTheory.Functor.essImage, CategoryTheory.Functor.objPreimage, CategoryTheory.Functor.objObjPreimageIso, CategoryTheory.Skeletal, CategoryTheory.skeletonEquivalence, CategoryTheory.skeleton_skeletal, CategoryTheory.ThinSkeleton.equivalence, CategoryTheory.Functor.isEquivalence_iff_isIso_of_skeletal]
+  E2: [CategoryTheory.Equivalence.mk, CategoryTheory.Equivalence.functor, CategoryTheory.Equivalence.inverse, CategoryTheory.Equivalence.unitIso, CategoryTheory.Equivalence.counitIso, CategoryTheory.Equivalence.functor_unitIso_comp, CategoryTheory.Equivalence.unit_inverse_comp, CategoryTheory.Equivalence.adjointifyη, CategoryTheory.Equivalence.symm, CategoryTheory.Equivalence.trans, CategoryTheory.Equivalence.fullyFaithfulFunctor, CategoryTheory.Functor.IsEquivalence.mk', CategoryTheory.Functor.asEquivalence, CategoryTheory.Functor.inv, CategoryTheory.Functor.essImage, CategoryTheory.Functor.objPreimage, CategoryTheory.Functor.objObjPreimageIso, CategoryTheory.Skeletal, CategoryTheory.skeletonEquivalence, CategoryTheory.skeleton_skeletal, CategoryTheory.ThinSkeleton.equivalence, CategoryTheory.Functor.isEquivalence_iff_isIso_of_skeletal, CategoryTheory.Functor.isEquivalence_iff_of_iso]
   E1: auto
+lower:
+  CategoryTheory.Equivalence.mk: "a constructor that corrects the unit with adjointifyη, used to build an instance of the E3 structure CategoryTheory.Equivalence"
+  CategoryTheory.Functor.isEquivalence_iff_of_iso: "a transport of Functor.IsEquivalence along a natural isomorphism, from Functor.Full.of_iso, Functor.Faithful.of_iso and Functor.essSurj_of_iso"
 families: []
 requires: [V24.C01, V04.C01, V07.C02, V07.C03]
 reads_with: []
@@ -47,7 +50,11 @@ Here $\eta$ is the *unit* and $\varepsilon$ the *counit*. The equivalence is *ad
 <?decl CategoryTheory.Equivalence?>
 :::
 
-**Remark.** Each equivalence becomes adjoint after a change of the counit (Exercise 7) or of the unit, and then the second triangle law $G(\varepsilon_Y) \circ \eta_{G(Y)} = 1_{G(Y)}$ holds too. Chapter 5 explains this with adjunctions.
+**Proposition (Adjointification).** Let $F$, $G$, $\eta$ and $\varepsilon$ satisfy the definition of an equivalence, with no triangle law. A change of the counit (Exercise 7) or of the unit gives an adjoint equivalence with the same functors, and then the second triangle law $G(\varepsilon_Y) \circ \eta_{G(Y)} = 1_{G(Y)}$ holds too.
+
+*Proof idea.* Exercise 7 gives the new counit $\varepsilon'$ and the first triangle law by a computation with the naturality of $\eta$ and $\varepsilon$. The change of the unit is the dual formula. Chapter 5 shows that the first triangle law implies the second when $\eta$ and $\varepsilon'$ are invertible. $\square$
+
+The constructor `Equivalence.mk` is this proposition: it is the usual way to build a term of `C ≌ D` from two functors and two natural isomorphisms.
 
 **Definition (Essentially surjective).** A functor $F : C \to D$ is *essentially surjective* when each object of $D$ is isomorphic to $F(X)$ for some $X$. The *essential image* of $F$ is the class of objects of $D$ isomorphic to some $F(X)$.
 
@@ -90,6 +97,12 @@ The proof chooses $G(Y)$ and $\varepsilon_Y$ for all $Y$ at once. Without choice
 
 <?decl CategoryTheory.Functor.IsEquivalence?>
 :::
+
+**Proposition (Invariance under isomorphism).** Let $\alpha : F \cong G$ be a natural isomorphism of functors $C \to D$. Then $F$ is an equivalence if and only if $G$ is an equivalence.
+
+*Proof.* By symmetry, it is enough to show one direction. Naturality gives $G(f) = \alpha_{X'} \circ F(f) \circ \alpha_X^{-1}$ for $f : X \to X'$. Composition with the isomorphisms $\alpha_X^{-1}$ and $\alpha_{X'}$ is a bijection $\mathrm{Hom}(F(X), F(X')) \to \mathrm{Hom}(G(X), G(X'))$, so $G$ is fully faithful when $F$ is. Each $G(X)$ is isomorphic to $F(X)$, so $F$ and $G$ have the same essential image. The theorem above then gives the claim. $\square$
+
+In Mathlib this is `Functor.isEquivalence_iff_of_iso`, with the one-way form `Functor.isEquivalence_of_iso`. The parts are `Functor.Full.of_iso`, `Functor.Faithful.of_iso` and `Functor.essSurj_of_iso`.
 
 **Theorem (Skeletons).** Assume the axiom of choice. Each category $C$ has a skeleton $S$, and the inclusion $S \to C$ is an equivalence. Two equivalent skeletal categories are isomorphic.
 

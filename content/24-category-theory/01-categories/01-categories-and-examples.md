@@ -19,6 +19,9 @@ explains:
   E3: [CategoryTheory.Category, CategoryTheory.CategoryStruct, Preorder.smallCategory, CategoryTheory.SingleObj, CategoryTheory.Category.opposite, CategoryTheory.SmallCategory, CategoryTheory.Discrete]
   E2: [Quiver, Quiver.IsThin, CategoryTheory.Category.assoc, CategoryTheory.Category.id_comp, CategoryTheory.Category.comp_id, CategoryTheory.LargeCategory, CategoryTheory.homOfLE, CategoryTheory.leOfHom, CategoryTheory.SingleObj.comp_as_mul, CategoryTheory.discreteCategory, CategoryTheory.op_comp, CategoryTheory.prod', CategoryTheory.types, CategoryTheory.types_comp, TypeCat.Hom, Preord, PartOrd]
   E1: auto
+lower:
+  CategoryTheory.homOfLE: "turns x ≤ y into a morphism of Preorder.smallCategory"
+  CategoryTheory.leOfHom: "turns a morphism of Preorder.smallCategory into x ≤ y"
 families: []
 requires: [V04.C01, V05.C01, V05.C02, V06.C01, V07.C01, V13.C01]
 reads_with: []
@@ -106,12 +109,12 @@ The simp lemma `Category.assoc` moves brackets to the right, as in this proof.
 
 *Proof.* Reflexivity of $\le$ gives the identities, and transitivity gives the composition. The axioms are equalities between morphisms in sets with at most one element, so they hold. Conversely, the identity $1_a$ shows $a \le a$, and the composite of $a \to b$ and $b \to c$ shows $a \le c$. $\square$
 
-The two constructions are inverse to each other up to the names of the morphisms. So a thin category is the same as a preorder (Volume 4, Chapter 1).
+The two constructions are inverse up to the names of the morphisms, so a thin category is a preorder (Volume 4, Chapter 1).
 
 ::: mathlib
 `Preorder.smallCategory` · `Mathlib.CategoryTheory.Category.Preorder`
 
-Each preorder is a small category with `U ⟶ V` equal to `ULift (PLift (U ≤ V))`, which moves the proposition into a type. The functions `homOfLE` and `leOfHom` go between `x ≤ y` and `x ⟶ y`. The instance has priority 100, so a more specific instance wins.
+Each preorder is a small category with `U ⟶ V` equal to `ULift (PLift (U ≤ V))`. The functions `homOfLE` and `leOfHom` go between `x ≤ y` and `x ⟶ y`. The instance has priority 100, so a more specific instance wins.
 
 <?decl Preorder.smallCategory?>
 :::
@@ -199,7 +202,7 @@ An object of `Preord` is built with `Preord.of α`, and a morphism wraps an orde
 
 The file `Mathlib.CategoryTheory.Category.Basic` has the classes, the notation and the cancellation lemmas. The notation `𝟙` and `≫` is scoped, so a file needs `open CategoryTheory`. A category on a type is a class, found by instance search. The type synonyms `Discrete`, `SingleObj` and `Opposite` give a type one fixed category structure, so two structures on one type never compete. The definition `uliftCategory` moves a category to a higher universe.
 
-Common errors of a learner:
+Common errors:
 
 - `f ≫ g` is "first `f`, then `g`". The textbook $g \circ f$ is `f ≫ g`, and in `SingleObj M` it is `g * f`.
 - `Category.{v, u} C` has the level of morphisms first. A wrong order gives universe errors.

@@ -14,8 +14,14 @@ modules:
   - Mathlib.CategoryTheory.Functor.Flat
   - Mathlib.CategoryTheory.Functor.TypeValuedFlat
 explains:
-  E2: [CategoryTheory.IsConnected, CategoryTheory.IsPreconnected, CategoryTheory.Zigzag, CategoryTheory.constant_of_preserves_morphisms, CategoryTheory.Functor.final_iff_of_isFiltered, CategoryTheory.Functor.final_iff_isFiltered_structuredArrow, CategoryTheory.IsFiltered.SmallFilteredIntermediate, CategoryTheory.RepresentablyFlat, CategoryTheory.preservesFiniteLimits_iff_flat, CategoryTheory.isFiltered_of_nonempty_limit_colimit_to_colimit_limit]
+  E2: [CategoryTheory.IsConnected, CategoryTheory.IsPreconnected, CategoryTheory.Zigzag, CategoryTheory.constant_of_preserves_morphisms, CategoryTheory.Functor.final_iff_of_isFiltered, CategoryTheory.Functor.final_iff_isFiltered_structuredArrow, CategoryTheory.IsFiltered.SmallFilteredIntermediate, CategoryTheory.RepresentablyFlat, CategoryTheory.preservesFiniteLimits_iff_flat, CategoryTheory.isFiltered_of_nonempty_limit_colimit_to_colimit_limit, CategoryTheory.flat_iff_lan_flat, CategoryTheory.flat_of_preservesFiniteLimits, CategoryTheory.lan_preservesFiniteLimits_of_flat, CategoryTheory.preservesFiniteLimits_of_flat]
   E1: auto
+lower:
+  CategoryTheory.flat_iff_lan_flat: "a two line consequence of the Kan extension result and the two directions of preservesFiniteLimits_iff_flat"
+  CategoryTheory.flat_of_preservesFiniteLimits: "one direction of preservesFiniteLimits_iff_flat, the existence of cones in comma categories from preserved finite limits"
+  CategoryTheory.lan_preservesFiniteLimits_of_flat: "an instance that combines pointwise Kan extensions with the interchange of filtered colimits and finite limits"
+  CategoryTheory.preservesFiniteLimits_iff_flat: "the characterization of RepresentablyFlat for a source with finite limits, from flat_of_preservesFiniteLimits and preservesFiniteLimits_of_flat"
+  CategoryTheory.preservesFiniteLimits_of_flat: "one direction of preservesFiniteLimits_iff_flat, a lift built from cones in cofiltered comma categories"
 families: []
 requires: [V24.C02, V24.C04]
 reads_with: []
@@ -88,11 +94,31 @@ Chapter 4 shows that in the category of types, filtered colimits commute with fi
 
 A functor $F : C \to D$ is *representably flat*, `RepresentablyFlat F`, when for each object $X$ of $D$ the category `StructuredArrow X F` of morphisms $X \to F(c)$ is cofiltered. The dual `RepresentablyCoflat F` asks that each `CostructuredArrow F X` be filtered. A right adjoint is flat, by `RepresentablyFlat.of_isRightAdjoint`, because each comma category has an initial object. The flat functors contain the identity and are closed under composition, by `RepresentablyFlat.id` and `RepresentablyFlat.comp`.
 
+**Proposition (Flat functors preserve finite limits).** Let $F : C \to D$ be representably flat. Then $F$ preserves finite limits. No hypothesis on $C$ is necessary.
+
+*Proof idea.* Let $c$ be a limit cone over a finite diagram $K$ in $C$, and let $s$ be a cone over $F \circ K$ with vertex $X$. Its legs are objects of the cofiltered category $X \downarrow F$, together with morphisms between them. A cone over this finite diagram in $X \downarrow F$ gives a morphism $X \to F(c')$ and a cone over $K$ with vertex $c'$, which factors through the limit. This gives the lift `PreservesFiniteLimitsOfFlat.lift`, and cofilteredness again gives its uniqueness, `PreservesFiniteLimitsOfFlat.uniq`. $\square$
+
+**Proposition (Left exact functors are flat).** Let $C$ have finite limits, and let $F : C \to D$ preserve finite limits. Then $F$ is representably flat.
+
+*Proof idea.* The category $X \downarrow F$ is not empty. Indeed, $F$ sends a terminal object $T$ of $C$ to a terminal object of $D$, so it contains the unique morphism $X \to F(T)$. A finite diagram in $X \downarrow F$ has a limit in $C$, and $F$ preserves this limit. So the morphisms $X \to F(c_j)$ factor through $F$ of the limit, and this gives a cone in $X \downarrow F$. $\square$
+
+These are `preservesFiniteLimits_of_flat` and `flat_of_preservesFiniteLimits`. The second proposition needs finite limits in $C$: without them, a finite diagram in $X \downarrow F$ can have no cone at all. Together they give the theorem below.
+
 **Theorem.** Let $C$ have finite limits. A functor $F : C \to D$ is representably flat if and only if it preserves finite limits.
 
-This is `preservesFiniteLimits_iff_flat`. The proof sketch for one direction, `preservesFiniteLimits_of_flat`: let $c$ be a limit cone over a finite diagram $K$ in $C$, and let $s$ be a cone over $F \circ K$ with vertex $X$. Its legs are objects of the cofiltered category $X \downarrow F$, together with morphisms between them. A cone over this finite diagram in $X \downarrow F$ gives a morphism $X \to F(c')$ and a cone over $K$ with vertex $c'$, which factors through the limit. This gives the lift `PreservesFiniteLimitsOfFlat.lift`, and cofilteredness again gives its uniqueness, `PreservesFiniteLimitsOfFlat.uniq`. For the other direction, `flat_of_preservesFiniteLimits`, a finite diagram in $X \downarrow F$ has a limit in $C$ that $F$ preserves, and this gives the cone.
+This is `preservesFiniteLimits_iff_flat`. A flat functor is final, by `final_of_representablyFlat`. Chapter 11 defines Kan extensions, and the next two results use them.
 
-A flat functor is final, by `final_of_representablyFlat`, and its left Kan extension along the Yoneda embedding preserves finite limits, by `lan_preservesFiniteLimits_of_flat`. Chapter 11 defines Kan extensions. The module `Mathlib.CategoryTheory.Functor.TypeValuedFlat` treats a functor $F : C \to \mathbf{Type}$ into types. When $C$ has finite limits and $F$ preserves them, the category of elements of $F$ is cofiltered, by `Functor.isCofiltered_elements`. For an element $x \in F(X)$, the functor `FunctorToTypes.fromOverFunctor F x` restricts $F$ to the objects over $X$, and `FunctorToTypes.fromOverFunctorElementsEquivalence` identifies its category of elements with a slice of the category of elements of $F$.
+**Proposition (Kan extension of a flat functor).** Let $C$ and $D$ be small, and let $E$ be a concrete category with all limits and colimits, whose forgetful functor preserves and reflects limits and preserves filtered colimits. If $F : C \to D$ is representably flat, then the left Kan extension $\operatorname{Lan}_{F^{op}} : [C^{op}, E] \to [D^{op}, E]$ preserves finite limits.
+
+*Proof idea.* At an object $d$ of $D$, the value of $\operatorname{Lan}_{F^{op}} P$ is a colimit over the comma category of $F^{op}$ over $d$, which is the opposite of $d \downarrow F$. This category is filtered, because $F$ is flat. Finite limits of presheaves are computed at each object. In $E$, filtered colimits commute with finite limits, because the forgetful functor reduces this to sets, where Section 15 of Chapter 4 proves it. $\square$
+
+This is the instance `lan_preservesFiniteLimits_of_flat`, with `F.op.lan` for the Kan extension. The instance `lan_flat_of_flat` gives that `F.op.lan` is flat.
+
+**Proposition (Flatness through the Kan extension).** Let $C$ and $D$ be small, and let $C$ have finite limits. Then $F : C \to D$ is representably flat if and only if $\operatorname{Lan}_{F^{op}}$ on presheaves of sets is representably flat.
+
+*Proof.* If $F$ is flat, the last proposition with $E$ the category of sets shows that $\operatorname{Lan}_{F^{op}}$ preserves finite limits. A category of presheaves has finite limits, so $\operatorname{Lan}_{F^{op}}$ is flat by the second proposition above. Conversely, if $\operatorname{Lan}_{F^{op}}$ is flat, it preserves finite limits by the first proposition. Then $F$ preserves finite limits by `preservesLimit_of_lan_preservesLimit`, because the Kan extension sends the Yoneda image of $c$ to the Yoneda image of $F(c)$. As $C$ has finite limits, $F$ is flat. $\square$
+
+This is `flat_iff_lan_flat`. The module `Mathlib.CategoryTheory.Functor.TypeValuedFlat` treats a functor $F : C \to \mathbf{Type}$ into types. When $C$ has finite limits and $F$ preserves them, the category of elements of $F$ is cofiltered, by `Functor.isCofiltered_elements`. For an element $x \in F(X)$, the functor `FunctorToTypes.fromOverFunctor F x` restricts $F$ to the objects over $X$, and `FunctorToTypes.fromOverFunctorElementsEquivalence` identifies its category of elements with a slice of the category of elements of $F$.
 
 #### Common errors
 

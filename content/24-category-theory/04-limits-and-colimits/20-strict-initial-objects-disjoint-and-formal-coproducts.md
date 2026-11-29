@@ -11,8 +11,12 @@ modules:
   - Mathlib.CategoryTheory.Limits.FormalCoproducts.Cech
   - Mathlib.CategoryTheory.Limits.FormalCoproducts.ExtraDegeneracy
 explains:
-  E2: [CategoryTheory.Limits.HasStrictInitialObjects, CategoryTheory.Limits.mulIsInitial, CategoryTheory.Limits.CoproductDisjoint, CategoryTheory.Limits.MonoCoprod, CategoryTheory.Limits.MonoCoprod.mono_of_injective, CategoryTheory.IsUniversalColimit, CategoryTheory.IsVanKampenColimit, CategoryTheory.Limits.FormalCoproduct, CategoryTheory.Limits.FormalCoproduct.eval, CategoryTheory.Limits.FormalCoproduct.cech]
+  E2: [CategoryTheory.Limits.HasStrictInitialObjects, CategoryTheory.Limits.mulIsInitial, CategoryTheory.Limits.CoproductDisjoint, CategoryTheory.Limits.MonoCoprod, CategoryTheory.Limits.MonoCoprod.mono_of_injective, CategoryTheory.IsUniversalColimit, CategoryTheory.IsVanKampenColimit, CategoryTheory.Limits.FormalCoproduct, CategoryTheory.Limits.FormalCoproduct.eval, CategoryTheory.Limits.FormalCoproduct.cech, CategoryTheory.BinaryCofan.isPullback_initial_to_of_isVanKampen]
   E1: auto
+lower:
+  CategoryTheory.IsUniversalColimit: "the pullback stability half of IsVanKampenColimit, used here only for the disjointness of coproducts; the theory of extensive and adhesive categories that rests on it is outside a first course"
+  CategoryTheory.IsVanKampenColimit: "the descent condition of adhesive and extensive categories, which Volume 25 takes up with FinitaryExtensive; this section needs only its consequences for coproducts"
+  CategoryTheory.BinaryCofan.isPullback_initial_to_of_isVanKampen: "the binary case of isPullback_initial_to_of_cofan_isVanKampen, a step toward the disjointness of van Kampen coproducts"
 families: []
 requires: [V24.C01, V24.C02, V24.C03]
 reads_with: []
@@ -77,6 +81,20 @@ So a universal colimit is stable under pullback, and a van Kampen colimit has al
 | `isVanKampenColimit_of_evaluation` | in a functor category, van Kampen can be tested at each object |
 
 So a van Kampen coproduct is disjoint. These are the conditions in the definition of an extensive category, which is in Volume 25.
+
+The binary form of the second row has its own name, and its proof shows how the definition is used.
+
+**Proposition.** Let $C$ have an initial object $0$, and let $c$ be a van Kampen binary cofan on $X$ and $Y$, with point $P$ and inclusions $i_X$ and $i_Y$. Then the square with the maps $0 \to X$, $0 \to Y$, $i_X$ and $i_Y$ is a pullback.
+
+*Proof.* Take the pair $(0, Y)$ with the cofan $c'$ that has point $Y$ and the inclusions $0 \to Y$ and $\mathrm{id}_Y$. Map it to the pair $(X, Y)$ by $0 \to X$ and $\mathrm{id}_Y$, and map the point $Y$ to $P$ by $i_Y$. A transformation between diagrams on a discrete shape is equifibered, and the two squares commute. The cofan $c'$ is a colimit, because $0$ is initial and its second inclusion is an isomorphism. So the van Kampen property says that both squares are pullbacks. The square at the left object is the square of the statement, with its sides exchanged. $\square$
+
+::: mathlib
+`CategoryTheory.BinaryCofan.isPullback_initial_to_of_isVanKampen` · `Mathlib.CategoryTheory.Limits.VanKampen`
+
+The conclusion is `IsPullback (initial.to X) (initial.to Y) c.inl c.inr`, so the pullback of the two inclusions is the chosen initial object. The colimit step is `Limits.BinaryCofan.isColimit_iff_isIso_inr`.
+
+<?decl CategoryTheory.BinaryCofan.isPullback_initial_to_of_isVanKampen?>
+:::
 
 #### Formal coproducts
 

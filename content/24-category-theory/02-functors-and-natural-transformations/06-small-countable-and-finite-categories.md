@@ -8,8 +8,10 @@ modules:
   - Mathlib.CategoryTheory.FinCategory.AsType
   - Mathlib.CategoryTheory.FintypeCat
 explains:
-  E2: [CategoryTheory.EssentiallySmall, CategoryTheory.LocallySmall, CategoryTheory.essentiallySmall_iff, CategoryTheory.equivSmallModel, CategoryTheory.FinCategory, CategoryTheory.CountableCategory, FintypeCat.Skeleton.equivalence, FintypeCat.equivEquivIso]
+  E2: [CategoryTheory.EssentiallySmall, CategoryTheory.LocallySmall, CategoryTheory.essentiallySmall_iff, CategoryTheory.equivSmallModel, CategoryTheory.FinCategory, CategoryTheory.CountableCategory, FintypeCat.Skeleton.equivalence, FintypeCat.equivEquivIso, FintypeCat]
   E1: auto
+lower:
+  FintypeCat: "the full subcategory of Type on the finite types, with the explicit skeleton FintypeCat.Skeleton.equivalence"
 families: []
 requires: [V24.C01, V01, V03]
 reads_with: []
@@ -72,6 +74,8 @@ A finite category is a small category with a finite type of objects and a finite
 The module `Mathlib.CategoryTheory.FinCategory.AsType` gives the small model in `Type` for a finite category $\alpha$. The type `FinCategory.ObjAsType α` replaces the objects by `Fin n`, where $n$ is the number of objects, with the equivalence `FinCategory.objAsTypeEquiv`. The type `FinCategory.AsType α` also replaces each hom type by `Fin m`, and `FinCategory.equivAsType` is the equivalence with $\alpha$. The instance `FinCategory.asTypeFinCategory` makes it a finite category in the lowest universe. A theorem about all finite limits can so be reduced to finite categories in `Type`.
 
 #### The category of finite types
+
+**Definition (Category of finite types).** The category of finite sets has the finite sets as objects and all maps between them as morphisms. It is a full subcategory of the category of sets, and it is the target of the fibre functors of Galois theory.
 
 The category `FintypeCat` has the finite types as objects and all functions between them as morphisms. It is the full subcategory of `Type u` on the finite types, and the functor `FintypeCat.incl` is the inclusion, full and faithful by the instances `FintypeCat.instFullIncl` and `FintypeCat.instFaithfulIncl`. An object is built by `FintypeCat.of X` from a type with `Finite X`, and a morphism from a function by `FintypeCat.homMk`. Two morphisms are equal when they agree on elements, by `FintypeCat.hom_ext`. An isomorphism of finite types is a bijection: `FintypeCat.equivEquivIso` identifies `A ≃ B` with `A ≅ B`.
 

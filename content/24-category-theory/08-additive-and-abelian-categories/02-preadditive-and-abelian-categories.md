@@ -11,8 +11,12 @@ modules:
   - Mathlib.CategoryTheory.Center.NegOnePow
 explains:
   E3: [CategoryTheory.Limits.MonoFactorisation, CategoryTheory.Limits.IsImage, CategoryTheory.Limits.HasImage, CategoryTheory.Limits.image]
-  E2: [CategoryTheory.Limits.image.ι, CategoryTheory.Limits.factorThruImage, CategoryTheory.Limits.image.fac, CategoryTheory.Limits.image.lift, CategoryTheory.Limits.image.lift_fac, CategoryTheory.Limits.ImageFactorisation, CategoryTheory.Limits.HasImages, CategoryTheory.Limits.StrongEpiMonoFactorisation]
+  E2: [CategoryTheory.Limits.image.ι, CategoryTheory.Limits.factorThruImage, CategoryTheory.Limits.image.fac, CategoryTheory.Limits.image.lift, CategoryTheory.Limits.image.lift_fac, CategoryTheory.Limits.ImageFactorisation, CategoryTheory.Limits.HasImages, CategoryTheory.Limits.StrongEpiMonoFactorisation, CategoryTheory.Limits.HasImageMaps, CategoryTheory.Limits.HasStrongEpiImages]
   E1: [CategoryTheory.Preadditive, CategoryTheory.Preadditive.add_comp, CategoryTheory.Preadditive.comp_add, CategoryTheory.Preadditive.mono_iff_cancel_zero, CategoryTheory.Limits.biprod.total, CategoryTheory.Limits.HasBinaryBiproduct.of_hasBinaryProduct, CategoryTheory.Limits.isBinaryBilimitOfTotal, CategoryTheory.Functor.Additive, CategoryTheory.Functor.map_add, CategoryTheory.Functor.additive_of_preservesBinaryBiproducts, CategoryTheory.Abelian, CategoryTheory.Abelian.monoIsKernelOfCokernel, CategoryTheory.Abelian.epiIsCokernelOfKernel, CategoryTheory.Abelian.coimageImageComparison, CategoryTheory.Abelian.coimageIsoImage, CategoryTheory.Abelian.ofCoimageImageComparisonIsIso, CategoryTheory.isIso_of_mono_of_epi]
+lower:
+  CategoryTheory.Limits.HasImages: "a class that only asks CategoryTheory.Limits.HasImage of each morphism; the theory is in the definition of the image"
+  CategoryTheory.Limits.HasImageMaps: "a class that asks for the maps of CategoryTheory.Limits.ImageMap; its main source is the instance CategoryTheory.Limits.hasImageMapsOfHasStrongEpiImages"
+  CategoryTheory.Limits.HasStrongEpiImages: "a class that asks CategoryTheory.StrongEpi of each CategoryTheory.Limits.factorThruImage; its use is the instance CategoryTheory.Limits.hasImageMapsOfHasStrongEpiImages"
 families: []
 requires: [V05, V07, V24.C01, V24.C04]
 reads_with: []
@@ -78,6 +82,16 @@ A structure with the object `I`, the mono `m` and `e` with `fac : e ≫ m = f`. 
 
 <?decl CategoryTheory.Limits.MonoFactorisation?>
 :::
+
+**Definition (Categories with images).** Write $f = m_f \circ e_f$ for the chosen image factorization of $f$ through $\operatorname{im} f$. A category *has images* if every morphism has an image. It *has image maps* if for each commutative square $g \circ a = b \circ f$, with $f : X \to Y$ and $g : X' \to Y'$, there is a morphism $u : \operatorname{im} f \to \operatorname{im} g$ with $m_g \circ u = b \circ m_f$. It *has strong epi images* if each $e_f$ is a strong epimorphism.
+
+Image maps make the image a functor on the category of arrows. Strong epi images give the image maps, as follows.
+
+**Proposition.** A category with strong epi images has image maps.
+
+*Proof.* Take a square $g \circ a = b \circ f$. Then $m_g \circ (e_g \circ a) = g \circ a = b \circ f = (b \circ m_f) \circ e_f$. This is a commutative square with the strong epimorphism $e_f$ on the left and the monomorphism $m_g$ on the right. Its diagonal filler $u : \operatorname{im} f \to \operatorname{im} g$ has $m_g \circ u = b \circ m_f$. $\square$
+
+In Lean the classes are `HasImages`, `HasImageMaps` and `HasStrongEpiImages`, and the proposition is the instance `hasImageMapsOfHasStrongEpiImages`. The map of a square is `image.map`, and the functor on arrows is `im`.
 
 **Definition (Exactness).** In an abelian category, let $X \xrightarrow{f} Y \xrightarrow{g} Z$ with $g \circ f = 0$, and let $f = m \circ e$ be an image factorization. Since $e$ is an epimorphism (Remark below) and $g \circ m \circ e = 0$, also $g \circ m = 0$, so $m$ factors through the kernel of $g$. The pair is *exact* if this map from the image of $f$ to the kernel of $g$ is an isomorphism. In modules, this says $\operatorname{im} f = \ker g$.
 

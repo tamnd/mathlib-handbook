@@ -12,8 +12,11 @@ modules:
   - Mathlib.CategoryTheory.Monoidal.Cartesian.Normal
   - Mathlib.CategoryTheory.Monoidal.Cartesian.ShrinkYoneda
 explains:
-  E2: [CategoryTheory.GrpObj, CategoryTheory.Grp, CategoryTheory.GrpObj.isPullback, CategoryTheory.GrpObj.inv_hom, CategoryTheory.Functor.mapGrp, CategoryTheory.yonedaGrp, CategoryTheory.CommGrp, grpTypeEquivalenceGrp, CategoryTheory.IsMonHom.Normal, CategoryTheory.shrinkYonedaMon]
+  E2: [CategoryTheory.GrpObj, CategoryTheory.Grp, CategoryTheory.GrpObj.isPullback, CategoryTheory.GrpObj.inv_hom, CategoryTheory.Functor.mapGrp, CategoryTheory.yonedaGrp, CategoryTheory.CommGrp, grpTypeEquivalenceGrp, CategoryTheory.IsMonHom.Normal, CategoryTheory.shrinkYonedaMon, CategoryTheory.IsMonHom.normal_iff_normal_monoidHom]
   E1: auto
+lower:
+  CategoryTheory.IsMonHom.Normal: "the internal form of a normal subgroup for group objects, used in the theory of group schemes; normal_iff_normal_monoidHom reduces it to Subgroup.Normal"
+  CategoryTheory.IsMonHom.normal_iff_normal_monoidHom: "the Yoneda reduction of IsMonHom.Normal to Subgroup.Normal for the groups of points Hom(X, G), a tool for group schemes"
 families: []
 requires: [V24.C03, V24.C04]
 reads_with: []
@@ -82,9 +85,21 @@ In the category of types, a group object is a group: the instance `GrpTypeEquiva
 
 #### Normal subgroup objects
 
-The conjugation map `CategoryTheory.GrpObj.conj` from $G \otimes G$ to $G$ is $(g, h) \mapsto g h g^{-1}$. A map $\varphi : H \to G$ of group objects is normal when it is a monomorphism, a map of monoid objects, and the composite of $G \otimes \varphi$ with conjugation factors through $\varphi$. The class is `CategoryTheory.IsMonHom.Normal`.
+The conjugation map `CategoryTheory.GrpObj.conj` from $G \otimes G$ to $G$ is $(g, h) \mapsto g h g^{-1}$.
 
-**Theorem.** A mono map of monoid objects $\varphi : H \to G$ is normal if and only if, for each object $X$, the image of $\mathrm{Hom}(X, H)$ in $\mathrm{Hom}(X, G)$ is a normal subgroup.
+**Definition (Normal subgroup object).** A map $\varphi : H \to G$ of group objects is normal when it is a monomorphism, a map of monoid objects, and the composite of $G \otimes \varphi$ with conjugation factors through $\varphi$. The class is `CategoryTheory.IsMonHom.Normal`.
+
+**Proposition.** A mono map of monoid objects $\varphi : H \to G$ is normal if and only if, for each object $X$, the image of $\mathrm{Hom}(X, H)$ in $\mathrm{Hom}(X, G)$ is a normal subgroup.
+
+*Proof.* Suppose that $\psi : G \otimes H \to H$ satisfies $\psi \gg \varphi = (G \otimes \varphi) \gg \mathrm{conj}$. For $g : X \to G$ and $h : X \to H$, the element $g \, (h \gg \varphi) \, g^{-1}$ of $\mathrm{Hom}(X, G)$ is $(g, h) \gg \psi \gg \varphi$, so it is in the image. Conversely, suppose that each image is normal. For each $X$, $g$ and $h$ there is an $h'(g, h) : X \to H$ with $h'(g, h) \gg \varphi = g \, (h \gg \varphi) \, g^{-1}$, and it is unique because $\varphi$ is mono. The uniqueness makes $h'$ natural in $X$, so by the Yoneda lemma it comes from one map $\psi : G \otimes H \to H$. The equation for $\psi$ holds on each $X$, so it holds by the Yoneda lemma. $\square$
+
+::: mathlib
+`CategoryTheory.IsMonHom.normal_iff_normal_monoidHom` · `Mathlib.CategoryTheory.Monoidal.Cartesian.Normal`
+
+The hypotheses `[IsMonHom φ]` and `[Mono φ]` are instance arguments. The image is the range of the group homomorphism `CategoryTheory.IsMonHom.monoidHom φ X`, and normality is `Subgroup.Normal`.
+
+<?decl CategoryTheory.IsMonHom.normal_iff_normal_monoidHom?>
+:::
 
 The result is `CategoryTheory.IsMonHom.normal_iff_normal_monoidHom`. The docstring says that this predicate is used in the study of group schemes. In a braided category each mono map into a commutative group object is normal.
 

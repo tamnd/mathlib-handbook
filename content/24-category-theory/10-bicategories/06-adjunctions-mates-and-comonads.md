@@ -10,6 +10,11 @@ modules:
 explains:
   E2: [CategoryTheory.Bicategory.Adjunction, CategoryTheory.Bicategory.Adjunction.comp, CategoryTheory.Bicategory.Equivalence, CategoryTheory.Bicategory.Equivalence.mkOfAdjointifyCounit, CategoryTheory.Pseudofunctor.mapAdjunction, CategoryTheory.Adjunction.toCat, CategoryTheory.Bicategory.mateEquiv, CategoryTheory.Bicategory.Adj, CategoryTheory.Bicategory.Comonad, CategoryTheory.Bicategory.Comonad.toOplax]
   E1: auto
+lower:
+  CategoryTheory.Bicategory.Adjunction: "the bicategory form of the adjunction of functors CategoryTheory.Adjunction, which Chapter 5 treats in full"
+  CategoryTheory.Bicategory.Equivalence: "an adjunction with invertible unit and counit, the bicategory form of CategoryTheory.Equivalence of Chapter 2"
+  CategoryTheory.Bicategory.Equivalence.mkOfAdjointifyCounit: "a constructor that corrects the counit, the bicategory form of CategoryTheory.Equivalence.mk of Chapter 2"
+  CategoryTheory.Pseudofunctor.mapAdjunction: "a transport of an adjunction along a pseudofunctor, built from the comparison isomorphisms with no new idea"
 families: []
 requires: [V24.C05, V24.C07]
 reads_with: []
@@ -32,6 +37,8 @@ The results of Chapter 5 that use only this structure hold in each bicategory: a
 
 #### Adjunctions
 
+**Definition (Adjunction in a bicategory).** An adjunction $f \dashv g$ between 1-morphisms $f : a \to b$ and $g : b \to a$ is a pair of 2-morphisms $\eta : \mathbb{1}_a \to f \gg g$ and $\varepsilon : g \gg f \to \mathbb{1}_b$ that satisfy the two triangle identities. In $\mathbf{Cat}$, this is an adjunction of functors.
+
 The structure `Bicategory.Adjunction f g`, with the notation `f ⊣ g` in the namespace `Bicategory`, has the fields `unit : 𝟙 a ⟶ f ≫ g` and `counit : g ≫ f ⟶ 𝟙 b`. The two composites
 $$f \cong \mathbb{1}_a \gg f \xrightarrow{\eta \triangleright f} (f \gg g) \gg f \cong f \gg (g \gg f) \xrightarrow{f \triangleleft \varepsilon} f \gg \mathbb{1}_b \cong f$$
 and its dual for $g$ are `Bicategory.leftZigzag η ε` and `Bicategory.rightZigzag η ε`. The triangle identities `Bicategory.Adjunction.left_triangle` and `Bicategory.Adjunction.right_triangle` say that they are the unitors. The lemma `Bicategory.Adjunction.ext` says that two adjunctions are equal when their units and counits are equal.
@@ -46,6 +53,8 @@ This is `Bicategory.Adjunction.comp`, with `Bicategory.Adjunction.compUnit` and 
 
 #### Adjoint equivalences
 
+**Definition (Adjoint equivalence in a bicategory).** An adjoint equivalence between objects $a$ and $b$ is an adjunction $f \dashv g$ with $f : a \to b$ whose unit and counit are invertible 2-morphisms. It is the bicategory form of an adjoint equivalence of categories.
+
 An adjoint equivalence `Bicategory.Equivalence a b`, with the notation `a ≌ b`, is a pair of 1-morphisms `hom` and `inv` with invertible unit and counit, `unit : 𝟙 a ≅ hom ≫ inv` and `counit : inv ≫ hom ≅ 𝟙 b`, and the left triangle identity `Bicategory.Equivalence.left_triangle`. The right triangle identity follows, `Bicategory.Equivalence.right_triangle`, by `Bicategory.right_triangle_of_left_triangle`. An adjoint equivalence gives an adjunction, `Bicategory.Equivalence.adj`.
 
 **Proposition.** Let $\eta : \mathbb{1}_a \cong f \gg g$ and $\varepsilon : g \gg f \cong \mathbb{1}_b$ be invertible 2-morphisms. Then there is an invertible $\varepsilon' : g \gg f \cong \mathbb{1}_b$ such that $(f, g, \eta, \varepsilon')$ is an adjoint equivalence.
@@ -56,7 +65,11 @@ This is `Bicategory.Equivalence.mkOfAdjointifyCounit`, with the new counit `Bica
 
 #### Adjunctions under pseudofunctors and in Cat
 
-A pseudofunctor $F$ sends an adjunction $f \dashv g$ to an adjunction $F(f) \dashv F(g)$. The unit is $\mathbb{1} \cong F(\mathbb{1}) \xrightarrow{F(\eta)} F(f \gg g) \cong F(f) \gg F(g)$, with the comparison isomorphisms of $F$, and the counit is built in the same way. This is `Pseudofunctor.mapAdjunction`, and `StrictPseudofunctor.mapAdjunction` is the version for strict pseudofunctors, where the comparisons are identities.
+**Proposition.** A pseudofunctor $F$ sends an adjunction $f \dashv g$ to an adjunction $F(f) \dashv F(g)$.
+
+*Proof idea.* The unit is $\mathbb{1} \cong F(\mathbb{1}) \xrightarrow{F(\eta)} F(f \gg g) \cong F(f) \gg F(g)$, with the comparison isomorphisms of $F$, and the counit is built in the same way. The triangle identities for $F(f) \dashv F(g)$ are the images under $F$ of the triangle identities for $f \dashv g$, together with the coherence axioms of $F$ for the comparison isomorphisms. $\square$
+
+This is `Pseudofunctor.mapAdjunction`, and `StrictPseudofunctor.mapAdjunction` is the version for strict pseudofunctors, where the comparisons are identities.
 
 In the bicategory `Cat`, an adjunction between 1-morphisms is an adjunction between functors in the sense of Chapter 5. The function `Adjunction.toCat` sends an adjunction `F ⊣ G` of functors to an adjunction of the 1-morphisms `F.toCatHom` and `G.toCatHom`, and `Adjunction.ofCat` goes back. The lemmas `Adjunction.toCat_ofCat` and `Adjunction.ofCat_toCat` say that these are inverse, and `Adjunction.toCat_comp_toCat` says that `Adjunction.toCat` keeps composites.
 

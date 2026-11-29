@@ -12,8 +12,11 @@ modules:
   - Mathlib.CategoryTheory.Limits.Shapes.Connected
   - Mathlib.CategoryTheory.Limits.Sifted
 explains:
-  E2: [CategoryTheory.Functor.Final, CategoryTheory.Functor.Final.colimitIso, CategoryTheory.Functor.Final.coconesEquiv, CategoryTheory.Functor.final_of_isRightAdjoint, CategoryTheory.isConnected_iff_final_of_unique, CategoryTheory.Functor.bijective_colimitTypePrecomp, CategoryTheory.FinallySmall, CategoryTheory.prod_preservesConnectedLimits, CategoryTheory.IsSifted]
+  E2: [CategoryTheory.Functor.Final, CategoryTheory.Functor.Final.colimitIso, CategoryTheory.Functor.Final.coconesEquiv, CategoryTheory.Functor.final_of_isRightAdjoint, CategoryTheory.isConnected_iff_final_of_unique, CategoryTheory.Functor.bijective_colimitTypePrecomp, CategoryTheory.FinallySmall, CategoryTheory.prod_preservesConnectedLimits, CategoryTheory.IsSifted, CategoryTheory.IsSifted.isSifted_of_hasBinaryCoproducts_and_nonempty, CategoryTheory.IsSifted.of_final_functor_from_sifted]
   E1: auto
+lower:
+  CategoryTheory.IsSifted.isSifted_of_hasBinaryCoproducts_and_nonempty: "the main example of the class IsSifted, a criterion and not the characterization IsSifted.colim_preservesFiniteProducts_of_isSifted that the module exists to prove"
+  CategoryTheory.IsSifted.of_final_functor_from_sifted: "a closure property of IsSifted along final functors, a corollary of IsSifted.of_colim_preservesFiniteProducts and Functor.Final.colimIso"
 families: []
 requires: [V24.C02, V24.C04]
 reads_with: []
@@ -86,6 +89,30 @@ The Lean statement is `prod_preservesConnectedLimits`. In the category of types,
 #### Sifted categories
 
 A category $J$ is *sifted* if it is nonempty and the diagonal functor $J \to J \times J$ is final. The class is `IsSifted J`, and `IsSiftedOrEmpty J` drops the condition of being nonempty. A filtered category is sifted, and a nonempty category with binary coproducts is sifted, `IsSifted.isSifted_of_hasBinaryCoproducts_and_nonempty`. A sifted category is connected, the instance `IsSifted.instIsConnected`, and a product of sifted categories is sifted, `IsSifted.prod_isSifted`.
+
+**Proposition.** Let $J$ be a nonempty category with binary coproducts. Then $J$ is sifted.
+
+*Proof.* Let $(a, b)$ be an object of $J \times J$. An object of `StructuredArrow (a, b) (Functor.diag J)` is an object $c$ with maps $f : a \to c$ and $g : b \to c$. The object $(a \sqcup b, \iota_1, \iota_2)$ has a map to each object $(c, f, g)$, namely the map $[f, g] : a \sqcup b \to c$. So each object is joined to $(a \sqcup b, \iota_1, \iota_2)$ by one map, and the category is nonempty and connected. Thus the diagonal is final, and $J$ is nonempty by hypothesis. $\square$
+
+::: mathlib
+`CategoryTheory.IsSifted.isSifted_of_hasBinaryCoproducts_and_nonempty` · `Mathlib.CategoryTheory.Limits.Sifted`
+
+An instance with the hypotheses `Nonempty C` and `HasBinaryCoproducts C`. The library first proves the instance `IsSiftedOrEmpty C` from binary coproducts alone, with the zigzag through the coproduct, and then adds the nonempty condition.
+
+<?decl CategoryTheory.IsSifted.isSifted_of_hasBinaryCoproducts_and_nonempty?>
+:::
+
+**Proposition.** Let $C$ be sifted and let $F : C \to D$ be a final functor. Then $D$ is sifted.
+
+*Proof idea.* The category $D$ is nonempty, because it contains $F(c)$ for an object $c$ of $C$. By `Functor.Final.colimIso`, the functor `colim` on `D ⥤ Type` is isomorphic to restriction along $F$ followed by `colim` on `C ⥤ Type`. Restriction preserves products, because products of functors are computed objectwise, and `colim` on `C ⥤ Type` preserves finite products because $C$ is sifted. So `colim` on `D ⥤ Type` preserves finite products, and the converse `IsSifted.of_colim_preservesFiniteProducts` shows that $D$ is sifted. $\square$
+
+::: mathlib
+`CategoryTheory.IsSifted.of_final_functor_from_sifted` · `Mathlib.CategoryTheory.Limits.Sifted`
+
+The categories $C$ and $D$ can live in different universes. The proof replaces them by the small categories `AsSmall C` and `AsSmall D`, so that the characterization by colimits of types applies.
+
+<?decl CategoryTheory.IsSifted.of_final_functor_from_sifted?>
+:::
 
 The main property is that sifted colimits commute with finite products of types. For a sifted $J$, the functor `colim` from `J ⥤ Type` preserves binary products, `IsSifted.colim_preservesBinaryProducts_of_isSifted`, and finite products, `IsSifted.colim_preservesFiniteProducts_of_isSifted`. The converse also holds: if `colim` preserves finite products, then $J$ is sifted, `IsSifted.of_colim_preservesFiniteProducts`. A final functor from a sifted category has a sifted target, `IsSifted.of_final_functor_from_sifted`. Reflexive coequalizers are the main example of sifted colimits that are not filtered.
 

@@ -14,8 +14,13 @@ modules:
   - Mathlib.CategoryTheory.Limits.Indization.ParallelPair
   - Mathlib.CategoryTheory.Limits.Indization.Products
 explains:
-  E2: [CategoryTheory.denseAtYoneda, CategoryTheory.Functor.Elements.isColimitYonedaCocone, CategoryTheory.Presheaf.restrictedULiftYonedaAdjunction, CategoryTheory.Presheaf.isLeftKanExtension_along_uliftYoneda_iff, CategoryTheory.Limits.colimitHomIsoLimitYoneda, CategoryTheory.Limits.ColimitPresentation, CategoryTheory.Limits.IsIndObject, CategoryTheory.Limits.isIndObject_iff, CategoryTheory.Ind, CategoryTheory.Ind.yoneda, CategoryTheory.Limits.isIndObject_iff_preservesFiniteLimits]
+  E2: [CategoryTheory.denseAtYoneda, CategoryTheory.Functor.Elements.isColimitYonedaCocone, CategoryTheory.Presheaf.restrictedULiftYonedaAdjunction, CategoryTheory.Presheaf.isLeftKanExtension_along_uliftYoneda_iff, CategoryTheory.Limits.colimitHomIsoLimitYoneda, CategoryTheory.Limits.ColimitPresentation, CategoryTheory.Limits.IsIndObject, CategoryTheory.Limits.isIndObject_iff, CategoryTheory.Ind, CategoryTheory.Ind.yoneda, CategoryTheory.Limits.isIndObject_iff_preservesFiniteLimits, CategoryTheory.Limits.colimitCoyonedaHomIsoLimit, CategoryTheory.Limits.colimitCoyonedaHomIsoLimit', CategoryTheory.Limits.LimitPresentation]
   E1: auto
+lower:
+  CategoryTheory.Limits.colimitCoyonedaHomIsoLimit: "the composite of CategoryTheory.Limits.colimitHomIsoLimitYoneda with CategoryTheory.coyonedaLemma at each index"
+  CategoryTheory.Limits.colimitCoyonedaHomIsoLimit': "the variant of CategoryTheory.Limits.colimitCoyonedaHomIsoLimit for a covariant diagram"
+  CategoryTheory.Limits.ColimitPresentation: "a structure that only bundles a diagram with a colimit cocone and its CategoryTheory.Limits.IsColimit; the facts about such data are the lemmas on CategoryTheory.Limits.IsColimit"
+  CategoryTheory.Limits.LimitPresentation: "the dual of CategoryTheory.Limits.ColimitPresentation, it records the data of a limit cone of CategoryTheory.Limits.IsLimit"
 families: []
 requires: [V24.C03, V24.C04]
 reads_with: []
@@ -64,11 +69,19 @@ The extension is often called the *nerve and realization* adjunction. For exampl
 
 #### Maps out of a colimit
 
-A map out of a colimit is a compatible family of maps out of the pieces. The module `Mathlib.CategoryTheory.Limits.IndYoneda` states this as isomorphisms of types. For $F : I \to C$ with a colimit and an object $A$, the isomorphism `colimitHomIsoLimitYoneda F A` identifies $\mathrm{Hom}(\mathrm{colim}\, F, A)$ with the limit of the sets $\mathrm{Hom}(F(i), A)$. The lemmas `colimitHomIsoLimitYoneda_hom_comp_π` and `colimitHomIsoLimitYoneda_inv_comp_π` compute it on the projections. The isomorphism `colimitYonedaHomIsoLimit` does the same for the colimit of the representables $\mathrm{Hom}(-, F(i))$ in presheaves, and `colimitCoyonedaHomIsoLimit` for the colimit of corepresentables. The forms with `Op`, `LeftOp`, `RightOp` and `Unop` in the name handle the variants for $F$ on $I^{\mathrm{op}}$. The equivalence `colimitYonedaHomEquiv` in `Mathlib.CategoryTheory.Limits.Indization.LocallySmall` is the version for maps into an arbitrary presheaf.
+A map out of a colimit is a compatible family of maps out of the pieces. The module `Mathlib.CategoryTheory.Limits.IndYoneda` states this as isomorphisms of types. For $F : I \to C$ with a colimit and an object $A$, the isomorphism `colimitHomIsoLimitYoneda F A` identifies $\mathrm{Hom}(\mathrm{colim}\, F, A)$ with the limit of the sets $\mathrm{Hom}(F(i), A)$. The lemmas `colimitHomIsoLimitYoneda_hom_comp_π` and `colimitHomIsoLimitYoneda_inv_comp_π` compute it on the projections. The isomorphism `colimitYonedaHomIsoLimit` does the same for the colimit of the representables $\mathrm{Hom}(-, F(i))$ in presheaves.
+
+**Proposition (Maps out of a colimit of corepresentables).** Let $D : I^{\mathrm{op}} \to C$ be a diagram and $G : C \to \mathrm{Type}$ a functor. Then the maps from $\mathrm{colim}_i\, \mathrm{Hom}(D(i), -)$ to $G$ are in bijection with the elements of $\lim_i G(D(i))$.
+
+*Proof.* By `colimitHomIsoLimitYoneda`, a map out of the colimit is the same as an element of $\lim_i \mathrm{Hom}(\mathrm{Hom}(D(i), -), G)$. By the Yoneda lemma for corepresentables, `coyonedaLemma`, the set $\mathrm{Hom}(\mathrm{Hom}(D(i), -), G)$ is in bijection with $G(D(i))$, naturally in $i$. So the two limits are isomorphic. $\square$
+
+The Lean form is `colimitCoyonedaHomIsoLimit D G`, and `colimitCoyonedaHomIsoLimit'` is the form for a diagram $D : I \to C$ with the colimit over $I^{\mathrm{op}}$. An object of the form $\mathrm{colim}_i\, \mathrm{Hom}(D(i), -)$ is a pro-object, and the proposition is the Yoneda lemma for pro-objects. The forms with `Op`, `LeftOp`, `RightOp` and `Unop` in the name handle the variants for $F$ on $I^{\mathrm{op}}$. The equivalence `colimitYonedaHomEquiv` in `Mathlib.CategoryTheory.Limits.Indization.LocallySmall` is the version for maps into an arbitrary presheaf.
 
 #### Colimit presentations
 
-A `ColimitPresentation J X` is a diagram `ColimitPresentation.diag : J ⥤ C` together with a cocone with point $X$ that is a colimit, given by the field `ColimitPresentation.isColimit`. It records how $X$ is built, not only that a colimit exists. The structure is data. The constructions are:
+**Definition (Colimit presentation).** Let $J$ be a category and $X$ an object of $C$. A *colimit presentation* of $X$ of shape $J$ is a diagram $D : J \to C$ together with a colimit cocone of $D$ with point $X$. Dually, a *limit presentation* of $X$ is a diagram together with a limit cone with point $X$.
+
+A `ColimitPresentation J X` has the diagram `ColimitPresentation.diag : J ⥤ C` and the colimit property in the field `ColimitPresentation.isColimit`. It records how $X$ is built, not only that a colimit exists. The structure is data. The constructions are:
 
 1. `ColimitPresentation.self X`, the trivial presentation over a category with one object.
 2. `ColimitPresentation.ofIso`, which moves a presentation along an isomorphism $X \cong Y$.
@@ -76,7 +89,7 @@ A `ColimitPresentation J X` is a diagram `ColimitPresentation.diag : J ⥤ C` to
 4. `ColimitPresentation.map`, which pushes a presentation along a functor that preserves colimits of shape $J$.
 5. `ColimitPresentation.reindex`, which restricts along a final functor $J' \to J$, with the results of Section 11.
 
-The dual structure is `LimitPresentation J X`, with the same constructions.
+The dual structure is `LimitPresentation J X`, with the same constructions. Its `LimitPresentation.reindex` asks for an initial functor in place of a final one.
 
 #### Ind-objects
 

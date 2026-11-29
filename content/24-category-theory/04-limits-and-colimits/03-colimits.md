@@ -11,11 +11,16 @@ modules:
   - Mathlib.CategoryTheory.CofilteredSystem
   - Mathlib.CategoryTheory.Category.Pairwise
 explains:
-  E3: [CategoryTheory.Limits.Cocone, CategoryTheory.Limits.IsColimit, CategoryTheory.Limits.colimit, CategoryTheory.IsFiltered, CategoryTheory.Limits.Types.FilteredColimit.colimit_eq_iff]
-  E2: [CategoryTheory.Limits.Cocone.ι, CategoryTheory.Limits.Cocone.op, CategoryTheory.Limits.IsColimit.desc, CategoryTheory.Limits.IsColimit.fac, CategoryTheory.Limits.IsColimit.uniq, CategoryTheory.Limits.isLimitEquivIsColimitOp, CategoryTheory.Limits.HasColimit, CategoryTheory.Limits.HasColimitsOfShape, CategoryTheory.Limits.HasColimits, CategoryTheory.Limits.colimit.ι, CategoryTheory.Limits.colimit.desc, CategoryTheory.Limits.colimit.ι_desc, CategoryTheory.Limits.IsInitial, CategoryTheory.Limits.sigmaObj, CategoryTheory.Limits.coprod, CategoryTheory.Limits.coprod.inl, CategoryTheory.Limits.coprod.desc, CategoryTheory.Limits.Cofork, CategoryTheory.Limits.coequalizer, CategoryTheory.Limits.coequalizer.π, CategoryTheory.Limits.pushout, CategoryTheory.Limits.PushoutCocone, CategoryTheory.Limits.Types.colimit_eq, CategoryTheory.Limits.Types.jointly_surjective, CategoryTheory.Functor.ColimitType, CategoryTheory.IsFilteredOrEmpty, CategoryTheory.IsFiltered.max, CategoryTheory.IsFiltered.coeq, CategoryTheory.isFiltered_of_semilatticeSup_nonempty]
+  E3: [CategoryTheory.Limits.Cocone, CategoryTheory.Limits.IsColimit, CategoryTheory.Limits.colimit, CategoryTheory.IsFiltered, CategoryTheory.Limits.Types.FilteredColimit.colimit_eq_iff, nonempty_sections_of_finite_cofiltered_system]
+  E2: [CategoryTheory.Limits.Cocone.ι, CategoryTheory.Limits.Cocone.op, CategoryTheory.Limits.IsColimit.desc, CategoryTheory.Limits.IsColimit.fac, CategoryTheory.Limits.IsColimit.uniq, CategoryTheory.Limits.isLimitEquivIsColimitOp, CategoryTheory.Limits.HasColimit, CategoryTheory.Limits.HasColimitsOfShape, CategoryTheory.Limits.HasColimits, CategoryTheory.Limits.colimit.ι, CategoryTheory.Limits.colimit.desc, CategoryTheory.Limits.colimit.ι_desc, CategoryTheory.Limits.IsInitial, CategoryTheory.Limits.sigmaObj, CategoryTheory.Limits.coprod, CategoryTheory.Limits.coprod.inl, CategoryTheory.Limits.coprod.desc, CategoryTheory.Limits.Cofork, CategoryTheory.Limits.coequalizer, CategoryTheory.Limits.coequalizer.π, CategoryTheory.Limits.pushout, CategoryTheory.Limits.PushoutCocone, CategoryTheory.Limits.Types.colimit_eq, CategoryTheory.Limits.Types.jointly_surjective, CategoryTheory.Functor.ColimitType, CategoryTheory.IsFilteredOrEmpty, CategoryTheory.IsFiltered.max, CategoryTheory.IsFiltered.coeq, CategoryTheory.isFiltered_of_semilatticeSup_nonempty, nonempty_sections_of_finite_inverse_system, CategoryTheory.Functor.IsMittagLeffler.toPreimages, CategoryTheory.Functor.isMittagLeffler_of_exists_finite_range, CategoryTheory.Functor.surjective_toEventualRanges]
   E1: auto
+lower:
+  nonempty_sections_of_finite_inverse_system: "the case of nonempty_sections_of_finite_cofiltered_system for a directed order"
+  CategoryTheory.Functor.IsMittagLeffler.toPreimages: "a closure property of IsMittagLeffler under Functor.toPreimages"
+  CategoryTheory.Functor.isMittagLeffler_of_exists_finite_range: "a sufficient condition for IsMittagLeffler, by a minimal finite image"
+  CategoryTheory.Functor.surjective_toEventualRanges: "surjectivity of the maps of Functor.toEventualRanges under IsMittagLeffler"
 families: []
-requires: [V24.C01, V24.C02, V24.C03, V05, V08]
+requires: [V24.C01, V24.C02, V24.C03, V05, V08, V13.C05]
 reads_with: []
 lean: []
 mathlib: e54979a532247ae4eb9d5578a8fd40a1bc332101
@@ -44,6 +49,8 @@ The dual names of the shapes of Section 2 are these. An *initial object* is a co
 2. for all parallel maps $f, g : i \to j$ there is a map $h : j \to k$ with $h \circ f = h \circ g$.
 
 A directed poset, that is, a nonempty poset in which any two elements have an upper bound, is filtered: condition 2 holds because parallel maps in a poset are equal. A colimit of a diagram of filtered shape is a *filtered colimit*.
+
+Dually, $J$ is *cofiltered* if $J^{\mathrm{op}}$ is filtered: $J$ is nonempty, any two objects $i, j$ receive maps $k \to i$ and $k \to j$ from one object $k$, and any two parallel maps $f, g : i \to j$ have a map $h : k \to i$ with $f \circ h = g \circ h$. For $J$ directed, $J^{\mathrm{op}}$ is cofiltered. The compatible families of a diagram of sets (Section 2) are also called *sections*.
 
 ::: mathlib
 `CategoryTheory.Limits.Cocone` · `Mathlib.CategoryTheory.Limits.Cones`
@@ -90,6 +97,30 @@ The statement is: under `[IsFilteredOrEmpty J]`, `colimit.ι F i xi = colimit.ι
 <?decl CategoryTheory.IsFiltered?>
 :::
 
+**Lemma (Cones over finite diagrams).** Let $J$ be cofiltered, $H$ a finite set of objects and $M$ a finite set of morphisms between objects of $H$. There are an object $l$ and maps $v_h : l \to h$ for $h \in H$ with $u \circ v_j = v_k$ for each $u : j \to k$ in $M$.
+
+*Proof.* Induction on the size of $H$, with the first condition, gives $l$ and maps $w_h : l \to h$. For $u : j \to k$ in $M$, the second condition gives $e : l' \to l$ with $u \circ w_j \circ e = w_k \circ e$. Replace $l$ by $l'$ and each $w_h$ by $w_h \circ e$; the equations already obtained stay true. Do this for each element of $M$. $\square$
+
+**Theorem (König's lemma for cofiltered systems).** Let $J$ be cofiltered and $F : J \to \mathbf{Set}$ a diagram with each $F(j)$ finite and nonempty. Then $\lim F$ is nonempty.
+
+The idea: compactness of $\prod_j F(j)$ reduces the claim to finitely many morphisms.
+
+*Proof.* Give each $F(j)$ the discrete topology. A finite discrete space is compact, so $P = \prod_j F(j)$ is compact by the Tychonoff theorem (Volume 13, Chapter 5). This theorem of topology is outside the subject of this volume. For $u : j \to k$, let $S_u = \{x \in P : F(u)(x_j) = x_k\}$. Its complement is the union over $a \in F(j)$ of the sets $\{x : x_j = a,\ x_k \ne F(u)(a)\}$. These sets are open, since $F(j)$ and $F(k)$ are discrete, so $S_u$ is closed. By Theorem (Limits in sets) of Section 2, $\lim F$ is the intersection of all the sets $S_u$.
+
+Let $M$ be a finite set of morphisms, and $H$ the set of their sources and targets. The lemma gives $l$ and maps $v_h : l \to h$. Choose $a \in F(l)$. Let $x \in P$ have $x_h = F(v_h)(a)$ for $h \in H$, and any values elsewhere. For $u : j \to k$ in $M$, $F(u)(x_j) = F(u \circ v_j)(a) = F(v_k)(a) = x_k$. So $x$ lies in $S_u$ for all $u \in M$. The closed sets $S_u$ thus have the finite intersection property in the compact space $P$, and their intersection $\lim F$ is nonempty. $\square$
+
+::: mathlib
+`nonempty_sections_of_finite_cofiltered_system` · `Mathlib.CategoryTheory.CofilteredSystem`
+
+The statement is `F.sections.Nonempty` for `F : J ⥤ Type v`, under `[IsCofilteredOrEmpty J]`, `[∀ j, Finite (F.obj j)]` and `[∀ j, Nonempty (F.obj j)]`. The proof is the one above, through `TopCat.nonempty_limitCone_of_compact_t2_cofiltered_system`. The corollary below is `nonempty_sections_of_finite_inverse_system`.
+
+<?decl nonempty_sections_of_finite_cofiltered_system?>
+:::
+
+**Corollary.** Let $J$ be a directed set and $F : J^{\mathrm{op}} \to \mathbf{Set}$ with each $F(j)$ finite and nonempty. Then $\lim F$ is nonempty.
+
+*Proof.* $J^{\mathrm{op}}$ is cofiltered. $\square$
+
 ### Examples
 
 **Counterexample (The relation must be generated).** Let $X = \{1, 2\}$, $Y = \{a, b, c\}$, and $f, g : X \to Y$ with $f(1) = a$, $g(1) = b$, $f(2) = b$, $g(2) = c$. The set of pairs $\{(f(x), g(x))\} = \{(a, b), (b, c)\}$ is not transitive. The coequalizer must identify $a$ with $b$ and $b$ with $c$, so the generated equivalence relation has one class, and the coequalizer is a one-point set. The shape $\bullet \rightrightarrows \bullet$ is not filtered, so the theorem on filtered colimits does not apply.
@@ -110,11 +141,21 @@ The statement is: under `[IsFilteredOrEmpty J]`, `colimit.ι F i xi = colimit.ι
 <?decl TopCat.coequalizer_isOpen_iff?>
 :::
 
+**Example (König's lemma for trees).** Let $T$ be an infinite rooted tree in which each vertex has finitely many children. Let $F(n)$ be the set of vertices at depth $n$, and let $F(n+1) \to F(n)$ send a vertex to its parent. This is a diagram on $\mathbb{N}^{\mathrm{op}}$, which is cofiltered. Each $F(n)$ is finite, by induction on $n$, and nonempty, since $T$ is infinite. A compatible family is a sequence $(x_n)$ with $x_n$ the parent of $x_{n+1}$, that is, an infinite path from the root. So the theorem gives an infinite path in $T$.
+
+**Counterexample (Finiteness is needed).** On $\mathbb{N}^{\mathrm{op}}$, let $F(n) = \{m \in \mathbb{N} : m \ge n\}$, with the inclusions $F(n+1) \to F(n)$. Each $F(n)$ is nonempty and infinite. A compatible family is one number $m \ge n$ for each $n$, so $\lim F = \emptyset$. Here $P$ is not compact.
+
 ### The library around it
 
 For colimits in `Type`, `Mathlib.CategoryTheory.Limits.Types.Colimits` gives `Types.jointly_surjective`, every element of a colimit comes from some `F.obj j`, and `Types.colimit_eq`, which turns an equation in the colimit into `Relation.EqvGen` of the generating relation. The quotient is `Functor.ColimitType`. Duality is `isLimitEquivIsColimitOp`, with the cone `Cocone.op`.
 
-The module `Mathlib.CategoryTheory.CofilteredSystem` is about limits of cofiltered diagrams of sets, the dual of the filtered colimits above. The theorem `nonempty_sections_of_finite_cofiltered_system` says that a cofiltered diagram of nonempty finite sets has a nonempty limit, a form of König's lemma, and `nonempty_sections_of_finite_inverse_system` states it for diagrams on $J^{\mathrm{op}}$. The *eventual range* `Functor.eventualRange F j` is the intersection of the images of all maps into $F(j)$, and `Functor.IsMittagLeffler F` says that this intersection is attained by one map, as for an inverse system of finite sets, `Functor.isMittagLeffler_of_exists_finite_range`. For a Mittag-Leffler diagram, `Functor.toEventualRanges` restricts each set to its eventual range, the new maps are surjective (`Functor.surjective_toEventualRanges`), and the limit does not change (`Functor.toEventualRangesSectionsEquiv`).
+The module `Mathlib.CategoryTheory.CofilteredSystem` has this theorem and the Mittag-Leffler condition. For $F : J \to \mathbf{Set}$, the *eventual range* `Functor.eventualRange F j` is the intersection of the images $F(f)(F(i))$ for all $f : i \to j$, and `Functor.IsMittagLeffler F` says that for each $j$ one of these images is contained in all the others. Each component of a compatible family lies in the eventual range, so the subdiagram `Functor.toEventualRanges` of eventual ranges has the same limit, by `Functor.toEventualRangesSectionsEquiv`.
+
+**Proposition (Mittag-Leffler condition).** Let $J$ be cofiltered and $F : J \to \mathbf{Set}$. (1) If each $j$ has a map $f : i \to j$ with $F(f)(F(i))$ finite, then $F$ is Mittag-Leffler. (2) If $F$ is Mittag-Leffler, the maps of the subdiagram of eventual ranges are surjective. (3) If $F$ is Mittag-Leffler and $s \subseteq F(i)$, the subdiagram of the $x \in F(j)$ whose images in $F(i)$ all lie in $s$ is Mittag-Leffler.
+
+*Proof idea.* For (1), the images of the maps into $j$ are directed downward: for $f : i \to j$ and $g : k \to j$, the two conditions give $a : l \to i$ and $b : l \to k$ with $f \circ a = g \circ b$, whose image is in both. Let $m$ be a finite image of least size. Each image $R$ contains an image $R' \subseteq m \cap R$, and $R' = m$ by minimality, so $m \subseteq R$. For (2), let $f : i \to j$ and $x$ in the eventual range of $j$. Choose $g : k \to i$ whose image is the eventual range of $i$. Then $x$ is in the image of $f \circ g$, so $x = F(f)(y)$ with $y$ in the eventual range of $i$. For (3), choose $k$ with maps to $i$ and $j$ and a map $l \to k$ whose image is the eventual range of $k$; the second condition shows that the lifts given by (2) stay in the subdiagram. $\square$
+
+These are `Functor.isMittagLeffler_of_exists_finite_range`, `Functor.surjective_toEventualRanges` and `Functor.IsMittagLeffler.toPreimages`, where `Functor.toPreimages` is the subdiagram of (3).
 
 The category `Pairwise ι` has an object `Pairwise.single i` for each index and an object `Pairwise.pair i j` for each pair, with the two maps `Pairwise.Hom.left` and `Pairwise.Hom.right` from the pair to the singles. A family $U$ in a complete lattice gives the diagram `Pairwise.diagram U` of the elements $U_i$ and the meets $U_i \sqcap U_j$, and `Pairwise.coconeIsColimit` says that its colimit is the supremum $\bigsqcup_i U_i$. The sheaf condition for open covers uses this diagram.
 
@@ -132,6 +173,7 @@ Common errors of a learner:
 4. (B) Let $J$ be filtered and $F : J \to \mathbf{Grp}$. Put a group structure on the colimit $L$ in sets: to multiply $[i, x]$ and $[j, y]$, choose $k$ with $f : i \to k$, $g : j \to k$, and put $[i, x][j, y] = [k, F(f)(x) F(g)(y)]$. Show that this is well defined and that $L$ is the colimit in groups.
 5. (B) Compute the colimit of $\mathbb{Z}/p \to \mathbb{Z}/p^2 \to \mathbb{Z}/p^3 \to \cdots$, with the maps $a \mapsto pa$, in abelian groups.
 6. (C) Show that in $\mathbf{Set}$ filtered colimits commute with finite limits: for $J$ filtered, $I$ finite and $F : I \times J \to \mathbf{Set}$, the canonical map $\mathrm{colim}_j \lim_i F(i, j) \to \lim_i \mathrm{colim}_j F(i, j)$ is a bijection. Hint: treat the terminal object, binary products and equalizers.
+7. (B) Let $G$ be a graph on a set $V$ such that each finite induced subgraph has a proper colouring with $3$ colours. Show that $G$ has one. Hint: use the $3$-colourings of the finite subsets of $V$.
 
 ### Notes and history
 
