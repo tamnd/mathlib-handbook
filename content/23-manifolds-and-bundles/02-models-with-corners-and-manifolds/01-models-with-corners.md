@@ -4,8 +4,8 @@ kind: theory
 modules:
   - Mathlib.Geometry.Manifold.IsManifold.Basic
 explains:
-  E3: [ModelWithCorners, contDiffGroupoid, IsManifold]
-  E2: [modelWithCornersSelf, ModelWithCorners.Boundaryless, ModelWithCorners.prod, ModelWithCorners.range_prod, ModelWithCorners.isClosedEmbedding, ModelWithCorners.range_eq_closure_interior, ModelWithCorners.uniqueDiffOn, ModelWithCorners.convex_range, ModelWithCorners.map_nhds_eq, ModelWithCorners.ofConvexRange, ModelWithCorners.toHomeomorph, contDiffPregroupoid, contDiffGroupoid_le, contDiffGroupoid_zero_eq, contDiffGroupoid_prod, isManifold_of_contDiffOn, IsManifold.mk', IsManifold.of_le, instIsManifoldModelSpace, IsManifold.prod, TopologicalSpace.Opens.instIsManifoldSubtypeMem, IsManifold.maximalAtlas, TangentSpace]
+  E3: [ModelWithCorners, contDiffGroupoid, IsManifold, IsManifold.prod, TangentBundle]
+  E2: [modelWithCornersSelf, ModelWithCorners.Boundaryless, ModelWithCorners.prod, ModelWithCorners.range_prod, ModelWithCorners.isClosedEmbedding, ModelWithCorners.range_eq_closure_interior, ModelWithCorners.uniqueDiffOn, ModelWithCorners.convex_range, ModelWithCorners.map_nhds_eq, ModelWithCorners.ofConvexRange, ModelWithCorners.toHomeomorph, contDiffPregroupoid, contDiffGroupoid_le, contDiffGroupoid_zero_eq, contDiffGroupoid_prod, isManifold_of_contDiffOn, IsManifold.mk', IsManifold.of_le, instIsManifoldModelSpace, TopologicalSpace.Opens.instIsManifoldSubtypeMem, IsManifold.maximalAtlas, TangentSpace]
   E1: auto
 families: []
 requires: [V23.C01, V16.C01, V17.C04]
@@ -68,6 +68,20 @@ So $e \in G_n(I)$ when $e$ is $C^n$ on its source and $e^{-1}$ is $C^n$ on its t
 <?decl isManifold_of_contDiffOn?>
 :::
 
+**Definition (Tangent space and tangent bundle).** Let $M$ be a charted space over $H$ with a model $I : H \to E$. The *tangent space* of $M$ at $x$ is $T_xM = E$. The *tangent bundle* of $M$ is the set $TM = \{(x, v) : x \in M,\ v \in T_xM\}$, with the projection $\pi : TM \to M$, $\pi(x, v) = x$.
+
+A tangent vector at $x$ is a velocity at $x$ read in a chart. All charts take values in $H$, and $I$ reads $H$ in $E$, so one copy of $E$ at each point holds the velocities. The derivative of Chapter 4 reads them in the preferred chart $\varphi_x$. The first properties are set theoretic. The projection $\pi$ is surjective, and its fibre $\pi^{-1}(x) = \{x\} \times E$ is a vector space. The map $(x, v) \mapsto (x, v)$ is a bijection from $TM$ onto $M \times E$. The topology of $TM$ is not the product topology in general: it comes from charts built from the changes of charts of $M$ and their derivatives, and Chapter 5, Section 3 builds them. The model of $TM$ is $I \times \mathrm{id}_E : H \times E \to E \times E$.
+
+::: mathlib
+`TangentBundle` · `Mathlib.Geometry.Manifold.IsManifold.Basic`
+
+`TangentSpace I x` is a definition equal to `E`, and `TangentBundle I M` is an abbreviation for `Bundle.TotalSpace E (TangentSpace I : M → Type _)`. A point is a pair `⟨x, v⟩` with `v : TangentSpace I x`, and `Bundle.TotalSpace.proj` is the projection. The topology and the charts come from `tangentBundleCore` in `Mathlib.Geometry.Manifold.VectorBundle.Tangent`, with the model `I.tangent`, which is `I.prod 𝓘(𝕜, E)`.
+
+<?decl TangentBundle?>
+<?decl TangentSpace?>
+<?decl ModelWithCorners.tangent?>
+:::
+
 ### Theorems and proofs
 
 **Theorem (A model is a closed embedding).** Let $I$ be a model with corners. Then $I$ is a homeomorphism from $H$ onto its range, and the range is closed in $E$.
@@ -104,6 +118,15 @@ So every $C^n$ manifold is a $C^m$ manifold for $m \le n$, and a $C^0$ manifold 
 
 *Proof.* On the product set, $\widehat{e \times e'} = \hat e \times \hat e'$, and $\widehat{e.\mathrm{source} \times e'.\mathrm{source}} = \widehat{e.\mathrm{source}} \times \widehat{e'.\mathrm{source}}$, because the range of $I \times I'$ is the product of the ranges. A product of maps that are $C^n$ on two sets is $C^n$ on the product set. The same holds for the inverse. The changes of charts of $M \times M'$ are $(e \times e')^{-1} \gg (f \times f') = (e^{-1} \gg f) \times (e'^{-1} \gg f')$, so they are in $G_n(I \times I')$. $\square$
 
+::: mathlib
+`IsManifold.prod` · `Mathlib.Geometry.Manifold.IsManifold.Basic`
+
+`IsManifold.prod M M'` is an instance: from `IsManifold I n M` and `IsManifold I' n M'` it gives `IsManifold (I.prod I') n (M × M')`, over the charted space on `ModelProd H H'` of Chapter 1, Section 1. The first claim of the theorem is `contDiffGroupoid_prod`, and the proof of the instance applies it to the product charts.
+
+<?decl IsManifold.prod?>
+<?decl contDiffGroupoid_prod?>
+:::
+
 ### Examples
 
 **Example (Normed spaces).** A normed space $E$ is a $C^n$ manifold with the trivial model, for every $n$. Its atlas is $\{\mathrm{id}\}$, and the only change of charts is the identity. More generally the model space $H$ of any model $I$ is a $C^n$ manifold with model $I$ (`instIsManifoldModelSpace`).
@@ -123,12 +146,17 @@ The closed embedding is `ModelWithCorners.isClosedEmbedding`, and `ModelWithCorn
 <?decl ModelWithCorners.uniqueDiffOn?>
 <?decl ModelWithCorners.isClosedEmbedding?>
 <?decl contDiffGroupoid_zero_eq?>
-<?decl IsManifold.prod?>
 :::
+
+**Example (The torus).** Let $S^1$ be the circle above, a $C^\omega$ manifold with the trivial model of $\mathbb{R}$. By the theorem on products, the torus $T^2 = S^1 \times S^1$ is a $C^\omega$ manifold with the model $\mathrm{id}_{\mathbb{R}} \times \mathrm{id}_{\mathbb{R}}$ on $\mathbb{R} \times \mathbb{R}$. Its atlas has the four charts $\sigma \times \sigma'$ with $\sigma, \sigma' \in \{\sigma_N, \sigma_S\}$. Its changes of charts are the maps $(s, t) \mapsto (1/s, t)$, $(s, 1/t)$ and $(1/s, 1/t)$ on the sets where they are defined, and the identity. In Lean the model is `𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)` on `ModelProd ℝ ℝ`, not `𝓘(ℝ, ℝ × ℝ)`.
+
+**Example (The tangent bundle of a normed space).** Let $M = E$ with the trivial model. Then $T_xE = E$ for every $x$, and $TE$ is the set of pairs $(x, v)$ with $x, v \in E$. A pair is a point $x$ with a velocity $v$, as for the derivative of a curve in Volume 17. Chapter 5, Section 3 shows that the charts of $TE$ make it a manifold modelled on $E \times E$.
+
+**Example (The tangent bundle of the circle).** For the circle with the stereographic charts, $T_xS^1 = \mathbb{R}$ at every point. A vector $v \in T_xS^1$ is the speed $v$ of a curve, read in the preferred chart at $x$. The same curve read in the other chart has another speed, related by the derivative of $t \mapsto 1/t$. So the bijection of $TS^1$ with $S^1 \times \mathbb{R}$ depends on the choice of the preferred charts.
 
 ### The library around it
 
-The documentation of the module recommends a form for theorems on manifolds without boundary: `{I : ModelWithCorners ℝ E E} [I.Boundaryless]` with `[ChartedSpace E M] [IsManifold I n M]`, and not the fixed model `𝓘(ℝ, E)` or the Euclidean model `𝓡 n`. The tangent bundle of a manifold over $\mathbb{R}^n$ is modelled on $\mathbb{R}^n \times \mathbb{R}^n$, not on $\mathbb{R}^{2n}$, and the product model on $E \times F$ is not equal by definition to the trivial model of $E \times F$. A theorem with a fixed model does not apply to them. The module also defines `TangentSpace I x`, which is $E$ by definition, for Chapter 4, and the instance `IsManifold.disjointUnion`.
+The documentation of the module recommends a form for theorems on manifolds without boundary: `{I : ModelWithCorners ℝ E E} [I.Boundaryless]` with `[ChartedSpace E M] [IsManifold I n M]`, and not the fixed model `𝓘(ℝ, E)` or the Euclidean model `𝓡 n`. The tangent bundle of a manifold over $\mathbb{R}^n$ is modelled on $\mathbb{R}^n \times \mathbb{R}^n$, not on $\mathbb{R}^{2n}$, and the product model on $E \times F$ is not equal by definition to the trivial model of $E \times F$. A theorem with a fixed model does not apply to them. The module also defines `TangentSpace I x`, which is $E$ by definition, for Chapter 4, and the instance `IsManifold.disjointUnion` of Section 4.
 
 Common errors of a learner:
 
@@ -145,7 +173,8 @@ Common errors of a learner:
 4. (B) Let $C \subseteq \mathbb{R}^2$ be the closed set $\{(u, v) : v \ge |u|^{1/2}\}$, which is not convex. Show that $C$ is the closure of its interior, and explain which condition of a model with corners fails for the inclusion of $C$.
 5. (B) Prove that the changes of charts of $M \times M'$ are products of changes of charts, as used in the proof of the theorem on products.
 6. (B) Show that a $C^n$ manifold with $n \ge 1$ and the trivial model of $\mathbb{R}$ can have the chart $t \mapsto t + t^3$, and that it cannot have both charts $t \mapsto t$ and $t \mapsto t^3$ in one $C^1$ atlas.
-7. (C) Let $\mathbb{K} = \mathbb{Q}_p$. Show that a model with corners over $\mathbb{K}$ is a homeomorphism $H \to E$, and that every $C^n$ manifold over $\mathbb{K}$ is a manifold without boundary.
+7. (A) Let $\gamma(t) = (\cos t, \sin t)$ on the circle. Read $\gamma$ in the chart $\sigma_N$ and compute its speed at $t = 0$, a vector of $T_{(1, 0)}S^1 = \mathbb{R}$. Then compute the speed in the chart $\sigma_S$, and compare.
+8. (C) Let $\mathbb{K} = \mathbb{Q}_p$. Show that a model with corners over $\mathbb{K}$ is a homeomorphism $H \to E$, and that every $C^n$ manifold over $\mathbb{K}$ is a manifold without boundary.
 
 ### Notes and history
 

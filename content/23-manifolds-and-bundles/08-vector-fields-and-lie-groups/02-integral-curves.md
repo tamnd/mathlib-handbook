@@ -7,8 +7,8 @@ modules:
   - Mathlib.Geometry.Manifold.IntegralCurve.Transform
   - Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
 explains:
-  E3: [IsMIntegralCurveOn, IsMIntegralCurve, exists_isMIntegralCurveAt_of_contMDiffAt, isMIntegralCurveOn_Ioo_eqOn_of_contMDiff]
-  E2: [IsMIntegralCurveAt, IsMIntegralCurveOn.hasDerivWithinAt, exists_isMIntegralCurveAt_of_contMDiffAt_boundaryless, isMIntegralCurveAt_eventuallyEq_of_contMDiffAt, isMIntegralCurve_eq_of_contMDiff, IsMIntegralCurve.periodic_of_eq, IsMIntegralCurve.periodic_xor_injective, IsMIntegralCurve.comp_add, IsMIntegralCurve.comp_mul, isMIntegralCurve_const, isMIntegralCurveOn_piecewise, exists_isMIntegralCurve_of_isMIntegralCurveOn]
+  E3: [IsMIntegralCurveOn, IsMIntegralCurve, exists_isMIntegralCurveAt_of_contMDiffAt, isMIntegralCurveOn_Ioo_eqOn_of_contMDiff, exists_isMIntegralCurveAt_of_contMDiffAt_boundaryless, isMIntegralCurveOn_Ioo_eqOn_of_contMDiff_boundaryless, exists_isMIntegralCurve_of_isMIntegralCurveOn]
+  E2: [IsMIntegralCurveAt, IsMIntegralCurveOn.hasDerivWithinAt, isMIntegralCurveAt_eventuallyEq_of_contMDiffAt, isMIntegralCurve_eq_of_contMDiff, IsMIntegralCurve.periodic_of_eq, IsMIntegralCurve.periodic_xor_injective, IsMIntegralCurve.comp_add, IsMIntegralCurve.comp_mul, isMIntegralCurve_const, isMIntegralCurveOn_piecewise]
   E1: auto
 families: []
 requires: [V23.C04, V23.C05, V17.C08]
@@ -57,6 +57,19 @@ Throughout, $M$ is a real $C^1$ manifold modelled on $(E, H, I)$, with $E$ a Ban
 
 *Proof.* Let $u_0 = \tilde\varphi(x_0)$ and let $\Omega$ be the interior of $\tilde\varphi(\operatorname{dom}\tilde\varphi)$, an open set of $E$ that contains $u_0$ because $x_0$ is interior. The smoothness of $v$ at $x_0$ means that $\tilde v$ is $C^1$ at $u_0$ on $\Omega$. A map that is $C^1$ at a point is Lipschitz on a ball around it. By the theorem of Picard and Lindelöf (Volume 17, Chapter 8) there are $\varepsilon > 0$ and $\alpha$ with $\alpha(t_0) = u_0$ and $\alpha'(t) = \tilde v(\alpha(t))$ for $|t - t_0| < \varepsilon$. The map $\alpha$ is continuous and $\Omega$ is open, so after shrinking $\varepsilon$, $\alpha(t) \in \Omega$ for these $t$. Put $\gamma = \tilde\varphi^{-1} \circ \alpha$. Then $\gamma(t_0) = x_0$, $\tilde\varphi \circ \gamma = \alpha$ near $t_0$, and the chart form shows that $\gamma$ is an integral curve at $t_0$. $\square$
 
+**Corollary (Local existence without boundary).** Let $E$ be complete, let $M$ have no boundary, and let $v$ be $C^1$ at $x_0$. For every $t_0 \in \mathbb{R}$ there is an integral curve $\gamma$ of $v$ at $t_0$ with $\gamma(t_0) = x_0$.
+
+*Proof.* On a manifold without boundary every point is interior: the extended chart at $x$ takes $x$ into the interior of $\operatorname{range} I$. So $x_0$ satisfies the hypothesis of the theorem, which gives the curve. $\square$
+
+::: mathlib
+`exists_isMIntegralCurveAt_of_contMDiffAt_boundaryless` · `Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique`
+
+The corollary has the hypotheses `[CompleteSpace E]`, `[BoundarylessManifold I M]` and `CMDiffAt 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)) x₀`, and the conclusion `∃ γ : ℝ → M, γ t₀ = x₀ ∧ IsMIntegralCurveAt γ v t₀`. Its proof is one line: it applies `exists_isMIntegralCurveAt_of_contMDiffAt` with `BoundarylessManifold.isInteriorPoint`.
+
+<?decl exists_isMIntegralCurveAt_of_contMDiffAt_boundaryless?>
+<?decl BoundarylessManifold.isInteriorPoint?>
+:::
+
 **Theorem (Local uniqueness).** Let $v$ be $C^1$ at $\gamma(t_0)$, an interior point, and let $\gamma, \gamma'$ be integral curves at $t_0$ with $\gamma(t_0) = \gamma'(t_0)$. Then $\gamma = \gamma'$ near $t_0$.
 
 *Proof.* Near $t_0$ both curves lie in $\operatorname{dom}\tilde\varphi$, with $\tilde\varphi$ the chart at $\gamma(t_0)$, and their representatives $\alpha, \beta$ lie in a closed ball $B \subseteq \Omega$ around $u_0$ on which $\tilde v$ is $K$-Lipschitz. By the chart form, both solve $u' = \tilde v(u)$ with $\alpha(t_0) = \beta(t_0)$. Then $\|(\alpha - \beta)'(t)\| \le K\|\alpha(t) - \beta(t)\|$, and the inequality of Grönwall gives $\|\alpha(t) - \beta(t)\| \le e^{K|t - t_0|}\,\|\alpha(t_0) - \beta(t_0)\| = 0$. So $\alpha = \beta$, and $\gamma = \gamma'$, near $t_0$. $\square$
@@ -66,6 +79,18 @@ Throughout, $M$ is a real $C^1$ manifold modelled on $(E, H, I)$, with $E$ a Ban
 *Proof.* Let $S = \{t \in (a, b) : \gamma(t) = \gamma'(t)\}$. It contains $t_0$. It is open by local uniqueness. It is closed in $(a, b)$: the curves are continuous, and the set where two continuous maps to a Hausdorff space agree is closed. The interval $(a, b)$ is connected, so $S = (a, b)$. $\square$
 
 The Hausdorff hypothesis cannot be dropped. On the line with two origins, the field $\partial_x$ has two integral curves through $-1$ at time $0$ that agree for $t < 1$ and pass through different origins at $t = 1$.
+
+**Corollary (Uniqueness on intervals without boundary).** Let $M$ be Hausdorff without boundary, $v$ a $C^1$ field, and $\gamma, \gamma'$ integral curves of $v$ on $(a, b)$. If $\gamma(t_0) = \gamma'(t_0)$ for one $t_0 \in (a, b)$, then $\gamma = \gamma'$ on $(a, b)$.
+
+*Proof.* Every point of $M$ is interior, so the hypothesis of the theorem on the points $\gamma(t)$ holds for all $t \in (a, b)$. $\square$
+
+::: mathlib
+`isMIntegralCurveOn_Ioo_eqOn_of_contMDiff_boundaryless` · `Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique`
+
+The hypotheses are `[T2Space M]`, `[BoundarylessManifold I M]`, `t₀ ∈ Ioo a b`, a field with `CMDiff 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M))`, two curves with `IsMIntegralCurveOn _ v (Ioo a b)` and `γ t₀ = γ' t₀`. The conclusion is `EqOn γ γ' (Ioo a b)`. The file `UniformTime` uses this form in the proof of the uniform time theorem.
+
+<?decl isMIntegralCurveOn_Ioo_eqOn_of_contMDiff_boundaryless?>
+:::
 
 **Lemma (Transformations).** Let $\gamma$ be a global integral curve of $v$. Then $t \mapsto \gamma(t + c)$ is a global integral curve of $v$ for every $c \in \mathbb{R}$, and $t \mapsto \gamma(at)$ is a global integral curve of $av$ for every $a \in \mathbb{R}$. If $v(x) = 0$, the constant curve at $x$ is a global integral curve.
 
@@ -82,9 +107,21 @@ The Hausdorff hypothesis cannot be dropped. On the line with two origins, the fi
 *Step 2: the limit.* Start with $\gamma_x$ on $(-\varepsilon, \varepsilon)$ and apply Step 1 repeatedly. This gives curves $\gamma_n$ on $I_n = (-\varepsilon - n\varepsilon/2, \varepsilon + n\varepsilon/2)$, each extending the previous one. Define $\gamma(t) = \gamma_n(t)$ for any $n$ with $t \in I_n$. Near each $t$ the map $\gamma$ equals some $\gamma_n$ on an open interval, so it is a global integral curve, and $\gamma(0) = x$. $\square$
 
 ::: mathlib
+`exists_isMIntegralCurve_of_isMIntegralCurveOn` · `Mathlib.Geometry.Manifold.IntegralCurve.UniformTime`
+
+The theorem has the hypotheses `[T2Space M]`, `[BoundarylessManifold I M]`, `CMDiff 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M))`, `0 < ε` and `∀ x : M, ∃ γ : ℝ → M, γ 0 = x ∧ IsMIntegralCurveOn γ v (Ioo (-ε) ε)`. It gives `∃ γ : ℝ → M, γ 0 = x ∧ IsMIntegralCurve γ v` for each `x`. The proof in Mathlib is a supremum argument: it shows that the set of $a$ with a curve on $(-a, a)$ through $x$ is not bounded above, and the gluing step is `isMIntegralCurveOn_piecewise`. The translation and the rescaling of the lemma on transformations are `IsMIntegralCurve.comp_add` and `IsMIntegralCurve.comp_mul`, and the constant curve is `isMIntegralCurve_const`.
+
+<?decl exists_isMIntegralCurve_of_isMIntegralCurveOn?>
+<?decl isMIntegralCurveOn_piecewise?>
+<?decl IsMIntegralCurve.comp_add?>
+<?decl IsMIntegralCurve.comp_mul?>
+<?decl isMIntegralCurve_const?>
+:::
+
+::: mathlib
 `exists_isMIntegralCurveAt_of_contMDiffAt` · `Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique`
 
-The existence theorem takes `t₀`, `[CompleteSpace E]`, `CMDiffAt 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)) x₀` and `I.IsInteriorPoint x₀`. Its proof calls `ContDiffAt.exists_forall_mem_closedBall_exists_eq_forall_mem_Ioo_hasDerivAt₀`, the local existence for an autonomous equation with a $C^1$ field. The variant `exists_isMIntegralCurveAt_of_contMDiffAt_boundaryless` replaces the interior point by `[BoundarylessManifold I M]`. Local uniqueness is `isMIntegralCurveAt_eventuallyEq_of_contMDiffAt`.
+The existence theorem takes `t₀`, `[CompleteSpace E]`, `CMDiffAt 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)) x₀` and `I.IsInteriorPoint x₀`. Its proof calls `ContDiffAt.exists_forall_mem_closedBall_exists_eq_forall_mem_Ioo_hasDerivAt₀`, the local existence for an autonomous equation with a $C^1$ field. The corollary for manifolds without boundary is above. Local uniqueness is `isMIntegralCurveAt_eventuallyEq_of_contMDiffAt`.
 
 <?decl exists_isMIntegralCurveAt_of_contMDiffAt?>
 <?decl exists_isMIntegralCurveAt_of_contMDiffAt_boundaryless?>
@@ -109,23 +146,15 @@ Uniqueness on `Set.Ioo a b` needs `[T2Space M]`, interior points along `γ`, a f
 
 **Example (Blow-up).** On $\mathbb{R}$ let $v(x) = x^2$. The solution with $\gamma(0) = x_0 > 0$ is $\gamma(t) = x_0/(1 - t x_0)$ for $t < 1/x_0$. It tends to $\infty$ as $t \to 1/x_0$. By uniqueness no integral curve through $x_0$ extends past $1/x_0$, so no global integral curve passes through $x_0$. The uniform time theorem does not apply: the time of existence $1/x_0$ tends to $0$ as $x_0 \to \infty$.
 
+**Example (The circle).** The circle $S^1 \subseteq \mathbb{R}^2$ is a manifold without boundary, and the rotation field $v(x, y) = (-y, x)$ is tangent to it. By the corollary of local existence, each point has an integral curve, and $t \mapsto (\cos(t + c), \sin(t + c))$ is one through $(\cos c, \sin c)$ at time $0$. By the corollary of uniqueness, each integral curve on an interval $(a, b)$ through this point at time $0$ is the restriction of this curve. All curves are global and periodic with period $2\pi$.
+
+**Example (A uniform time on the line).** On $\mathbb{R}$ let $v(x) = \sin x$. The field is bounded by $1$ and is $1$-Lipschitz on all of $\mathbb{R}$, so the theorem of Picard and Lindelöf gives a solution on $(-\varepsilon, \varepsilon)$ through every point, with one $\varepsilon > 0$ for all points. By the uniform time theorem, all integral curves of $v$ are global. The zeros $k\pi$ give constant curves, and a curve that starts in $(0, \pi)$ stays there and tends to $\pi$ as $t \to \infty$.
+
 **Example (A missing point).** On $M = \mathbb{R}^2 \setminus \{0\}$ let $v = \partial_x$. The curve through $(-1, 0)$ is $t \mapsto (t - 1, 0)$, and it reaches the missing origin at $t = 1$. So $v$ has no global integral curve through $(-1, 0)$, even though $v$ is bounded.
 
 ### The library around it
 
 The file `Transform` has the lemmas of translation and rescaling, with variants for curves on sets and at points. The file `UniformTime` proves the uniform time theorem as `exists_isMIntegralCurve_of_isMIntegralCurveOn`, citing Lemma 9.15 of the book of Lee, and the gluing step as `isMIntegralCurveOn_piecewise`. The index of this edition has no declaration for the flow of a vector field and no declaration that a $C^1$ vector field on a compact manifold has global integral curves.
-
-::: mathlib
-`exists_isMIntegralCurve_of_isMIntegralCurveOn` · `Mathlib.Geometry.Manifold.IntegralCurve.UniformTime`
-
-The hypothesis asks curves on `Ioo (-ε) ε` through every point, with `0 < ε`, on a manifold with `[T2Space M]` and `[BoundarylessManifold I M]`.
-
-<?decl exists_isMIntegralCurve_of_isMIntegralCurveOn?>
-<?decl isMIntegralCurveOn_piecewise?>
-<?decl IsMIntegralCurve.comp_add?>
-<?decl IsMIntegralCurve.comp_mul?>
-<?decl isMIntegralCurve_const?>
-:::
 
 Common errors of a learner:
 
@@ -140,7 +169,9 @@ Common errors of a learner:
 4. (B) Let $v$ be $C^1$ on $\mathbb{R}^n$ with $\|v(x)\| \le C(1 + \|x\|)$. Show that all integral curves are global. Hint: Grönwall bounds $\|\gamma(t)\|$ on bounded intervals.
 5. (B) On the half-line $M = [0, \infty)$ with the boundary point $0$, let $v(x) = -1$. Show that no integral curve at $t_0 = 0$ passes through $0$ at time $0$. Hint: such a curve would satisfy $\gamma(t) = -t$ for small $t > 0$.
 6. (C) Let $M$ be compact, Hausdorff and without boundary, and $v$ a $C^1$ field. Prove that every point has a global integral curve. Hint: in the proof of local existence, Picard and Lindelöf give a time $\varepsilon_x$ that works for all points of a neighbourhood of $x$; cover $M$ by finitely many such neighbourhoods and apply the uniform time theorem.
-7. (C) Show that the period set $\{T : \gamma(t + T) = \gamma(t) \text{ for all } t\}$ of a global integral curve is a closed subgroup of $\mathbb{R}$, and deduce that a nonconstant periodic curve has a smallest positive period. Hint: a closed subgroup of $\mathbb{R}$ other than $\mathbb{R}$ is $c\mathbb{Z}$ for some $c \ge 0$.
+7. (A) Let $M$ be a manifold without boundary and $v$ a $C^1$ field on $M$. Use the corollary of local existence to show that $v$ has an integral curve at $t_0 = 5$ through each point, and use the corollary of uniqueness to show that two such curves agree on each open interval that contains $5$ on which both are integral curves.
+8. (B) For $v(x) = x^2$ on $\mathbb{R}$, show that no $\varepsilon > 0$ satisfies the hypothesis of the uniform time theorem. For $v(x) = 1 + \cos x$, show that one $\varepsilon$ works for all points, and conclude that the integral curves are global.
+9. (C) Show that the period set $\{T : \gamma(t + T) = \gamma(t) \text{ for all } t\}$ of a global integral curve is a closed subgroup of $\mathbb{R}$, and deduce that a nonconstant periodic curve has a smallest positive period. Hint: a closed subgroup of $\mathbb{R}$ other than $\mathbb{R}$ is $c\mathbb{Z}$ for some $c \ge 0$.
 
 ### Notes and history
 

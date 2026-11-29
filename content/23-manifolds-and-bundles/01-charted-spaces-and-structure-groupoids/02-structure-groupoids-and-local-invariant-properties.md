@@ -7,8 +7,8 @@ modules:
   - Mathlib.Geometry.Manifold.LocalInvariantProperties
   - Mathlib.Geometry.Manifold.ConformalGroupoid
 explains:
-  E3: [StructureGroupoid, HasGroupoid, StructureGroupoid.maximalAtlas, StructureGroupoid.LocalInvariantProp, ChartedSpace.LiftPropWithinAt, StructureGroupoid.LocalInvariantProp.liftPropWithinAt_indep_chart]
-  E2: [Pregroupoid, Pregroupoid.groupoid, mem_groupoid_of_pregroupoid, continuousGroupoid, idGroupoid, ClosedUnderRestriction, closedUnderRestriction_iff_id_le, HasGroupoid.compatible, hasGroupoid_of_pregroupoid, hasGroupoid_of_le, StructureGroupoid.subset_maximalAtlas, StructureGroupoid.compatible_of_mem_maximalAtlas, mem_maximalAtlas_iff, Structomorph, TopologicalSpace.Opens.instChartedSpace, TopologicalSpace.Opens.instHasGroupoid, ChartedSpace.LiftPropAt, ChartedSpace.LiftProp, ChartedSpace.liftPropAt_iff, StructureGroupoid.LocalInvariantProp.liftPropWithinAt_indep_chart_source, StructureGroupoid.LocalInvariantProp.liftProp_of_locally_liftPropOn, StructureGroupoid.HasGroupoid.comp, conformalGroupoid, conformalPregroupoid]
+  E3: [StructureGroupoid, HasGroupoid, StructureGroupoid.maximalAtlas, StructureGroupoid.LocalInvariantProp, ChartedSpace.LiftPropWithinAt, StructureGroupoid.LocalInvariantProp.liftPropWithinAt_indep_chart, Structomorph]
+  E2: [Pregroupoid, Pregroupoid.groupoid, mem_groupoid_of_pregroupoid, continuousGroupoid, idGroupoid, ClosedUnderRestriction, closedUnderRestriction_iff_id_le, HasGroupoid.compatible, hasGroupoid_of_pregroupoid, hasGroupoid_of_le, StructureGroupoid.subset_maximalAtlas, StructureGroupoid.compatible_of_mem_maximalAtlas, mem_maximalAtlas_iff, TopologicalSpace.Opens.instChartedSpace, TopologicalSpace.Opens.instHasGroupoid, ChartedSpace.LiftPropAt, ChartedSpace.LiftProp, ChartedSpace.liftPropAt_iff, StructureGroupoid.LocalInvariantProp.liftPropWithinAt_indep_chart_source, StructureGroupoid.LocalInvariantProp.liftProp_of_locally_liftPropOn, StructureGroupoid.HasGroupoid.comp, conformalGroupoid, conformalPregroupoid]
   E1: auto
 families: []
 requires: [V13.C01, V13.C04]
@@ -70,6 +70,21 @@ Most groupoids come from a property of maps on open sets.
 
 If $M$ has the groupoid $G$, the atlas is a subset of the maximal atlas.
 
+**Definition (Structomorphism).** Let $M$ and $M'$ be charted spaces over $H$, and let $G$ be a groupoid on $H$. A *$G$-structomorphism* from $M$ to $M'$ is a homeomorphism $h : M \to M'$ such that $c^{-1} \gg h \gg c' \in G$ for every chart $c$ of the atlas of $M$ and every chart $c'$ of the atlas of $M'$.
+
+A structomorphism is the isomorphism of spaces with the groupoid $G$: read in charts, it and its inverse are maps of $G$. For the groupoid of $C^\infty$ maps of Chapter 2 it is a diffeomorphism, and for the continuous groupoid it is a homeomorphism. The theorem below shows that structomorphisms contain the identities and are closed under inverse and composition.
+
+::: mathlib
+`Structomorph` · `Mathlib.Geometry.Manifold.HasGroupoid`
+
+`Structomorph G M M'` extends `Homeomorph M M'` with the field `mem_groupoid`, which asks `c.symm ≫ₕ h.toOpenPartialHomeomorph ≫ₕ c' ∈ G` for `c ∈ atlas H M` and `c' ∈ atlas H M'`. The constructions of the theorem below are `Structomorph.refl`, `Structomorph.symm` and `Structomorph.trans`.
+
+<?decl Structomorph?>
+<?decl Structomorph.refl?>
+<?decl Structomorph.symm?>
+<?decl Structomorph.trans?>
+:::
+
 **Definition (Local invariant property).** Let $G$ and $G'$ be groupoids on $H$ and $H'$. A property $P(f, s, x)$ of maps $f : H \to H'$, sets $s \subseteq H$ and points $x \in H$ is *local invariant* for $(G, G')$ if:
 
 1. (locality) for $u$ open with $x \in u$, $P(f, s, x) \Leftrightarrow P(f, s \cap u, x)$;
@@ -96,6 +111,18 @@ It has the lifted property at $x$ if this holds with $s = M$, on $s$ if it holds
 **Theorem (Members of the maximal atlas are compatible).** Let $e, e'$ be in the maximal atlas of $M$ for $G$. Then $e^{-1} \gg e' \in G$.
 
 *Proof.* By locality it is enough to show that each $y$ in the source of $e^{-1} \gg e'$ has an open neighbourhood $o$ with $(e^{-1} \gg e')|_o \in G$. Put $x = e^{-1}(y)$ and let $c = \varphi_x$ be the preferred chart. Let $o = e.\mathrm{target} \cap (e^{-1})^{-1}(c.\mathrm{source})$. It is open and contains $y$. By the definition of the maximal atlas, $a = e^{-1} \gg c$ and $b = c^{-1} \gg e'$ are in $G$, so $a \gg b \in G$. The source of $a \gg b$ is the set of $z \in e.\mathrm{target}$ with $e^{-1}(z) \in c.\mathrm{source}$ and $c^{-1}(c(e^{-1}(z))) = e^{-1}(z) \in e'.\mathrm{source}$. This is the source of $(e^{-1} \gg e')|_o$. On it, $(a \gg b)(z) = e'(c^{-1}(c(e^{-1}(z)))) = e'(e^{-1}(z))$. By condition 5, $(e^{-1} \gg e')|_o \in G$. $\square$
+
+**Theorem (Structomorphisms form a groupoid).** Let $M$, $M'$ and $M''$ be charted spaces over $H$ and $G$ a groupoid on $H$.
+
+1. If $M$ has the groupoid $G$, the identity of $M$ is a $G$-structomorphism.
+2. If $h : M \to M'$ is a $G$-structomorphism, so is $h^{-1}$.
+3. If $h : M \to M'$ and $k : M' \to M''$ are $G$-structomorphisms, so is $k \circ h$.
+
+*Proof.* 1. For charts $c, c'$ of $M$, $c^{-1} \gg \mathrm{id} \gg c' = c^{-1} \gg c'$, which is in $G$ because $M$ has the groupoid $G$.
+
+2. Let $c'$ be a chart of $M'$ and $c$ a chart of $M$. The inverse of $c^{-1} \gg h \gg c'$ is $c'^{-1} \gg h^{-1} \gg c$. The first is in $G$ since $h$ is a structomorphism, so the second is in $G$ by axiom 2.
+
+3. Let $c$ be a chart of $M$ and $c''$ a chart of $M''$, and put $e = c^{-1} \gg (k \circ h) \gg c''$. By locality it is enough to show that each $y \in e.\mathrm{source}$ has an open neighbourhood $o$ with $e|_o \in G$. Put $z = h(c^{-1}(y))$ and let $g = \varphi_z$ be the preferred chart of $M'$ at $z$. Let $o$ be the set of $w \in c.\mathrm{target}$ with $h(c^{-1}(w)) \in g.\mathrm{source}$. It is open, since $h \circ c^{-1}$ is continuous on the open target, and it contains $y$. The maps $a = c^{-1} \gg h \gg g$ and $b = g^{-1} \gg k \gg c''$ are in $G$, so $a \gg b \in G$ by axiom 1. The source of $a \gg b$ is the set of $w \in o$ with $k(g^{-1}(g(h(c^{-1}(w))))) \in c''.\mathrm{source}$. Since $g^{-1}(g(u)) = u$ for $u \in g.\mathrm{source}$, this is $e.\mathrm{source} \cap o$, and $a \gg b$ agrees with $e$ on it. So $a \gg b$ and $e|_o$ have the same source and agree on it, and axiom 5 gives $e|_o \in G$. $\square$
 
 The main theorem rests on a lemma: a local invariant property depends only on germs.
 
@@ -131,12 +158,17 @@ The theorem has the hypotheses `e ∈ G.maximalAtlas M`, `x ∈ e.source`, `f �
 
 **Example (Conformal maps).** On a real normed space $X$, the property "$f$ is conformal at each point of $u$" is a pregroupoid. The chain rule gives the composition axiom, and the others are local. Its groupoid is `conformalGroupoid`.
 
+**Example (Structomorphisms for the continuous groupoid).** Every partial homeomorphism of $H$ is in the continuous groupoid. So a $G$-structomorphism for $G = $ `continuousGroupoid H` is the same as a homeomorphism $M \to M'$, for any atlases.
+
+**Example (The cube root).** Let $\mathbb{R}$ carry the atlas $\{\mathrm{id}\}$ and let $\mathbb{R}_c$ be the cube chart space above. Let $h : \mathbb{R} \to \mathbb{R}_c$, $h(t) = t^{1/3}$. Then $\mathrm{id}^{-1} \gg h \gg c$ is $t \mapsto (t^{1/3})^3 = t$, the identity of $\mathbb{R}$, so $h$ is a structomorphism for the $C^1$ groupoid. As a map from $\mathbb{R}$ to $\mathbb{R}$, $h$ is not differentiable at $0$. A structomorphism depends on the atlases, not on the formula of the map alone.
+
+**Counterexample (The identity of the line).** The identity map $\mathbb{R} \to \mathbb{R}_c$ is a homeomorphism. Read in charts it is $c : t \mapsto t^3$. The groupoid of $C^1$ maps asks that the map and its inverse be $C^1$, and $c^{-1} : t \mapsto t^{1/3}$ is not differentiable at $0$. So the identity is not a $C^1$ structomorphism from $\mathbb{R}$ to $\mathbb{R}_c$.
+
 ::: mathlib
-`Structomorph` · `Mathlib.Geometry.Manifold.HasGroupoid`
+`TopologicalSpace.Opens.instHasGroupoid` · `Mathlib.Geometry.Manifold.HasGroupoid`
 
-`Structomorph G M M'` is a homeomorphism `h` with `c.symm ≫ₕ h ≫ₕ c' ∈ G` for all charts `c`, `c'` of the atlases.
+The open subset example and the conformal groupoid example above are an instance and a definition of the library. The second lives in `Mathlib.Geometry.Manifold.ConformalGroupoid`.
 
-<?decl Structomorph?>
 <?decl TopologicalSpace.Opens.instHasGroupoid?>
 <?decl conformalGroupoid?>
 :::
@@ -159,6 +191,7 @@ Common errors of a learner:
 4. (B) Prove that a groupoid is closed under restriction if and only if it contains the restriction of the identity to each open set.
 5. (B) Let $P(f, s, x)$ be "$f$ is continuous within $s$ at $x$". Show that $P$ is local invariant for the continuous groupoids, and that its lift is continuity within $s$ at $x$.
 6. (C) Let $G$ be closed under restriction. Show that the property "there is $e \in G$ with $x \in e.\mathrm{source}$ and $f = e$ on $s \cap e.\mathrm{source}$" is local invariant for $(G, G)$. Hint: use $e'^{-1} \gg e$ and $e \gg e'$.
+7. (B) Show that a homeomorphism $h : \mathbb{R}_c \to \mathbb{R}_c$ is a structomorphism for the $C^1$ groupoid if and only if $t \mapsto h(t^{1/3})^3$ is a $C^1$ map with a $C^1$ inverse. Deduce that $t \mapsto 2t$ is one and that $t \mapsto t + 1$ is not.
 
 ### Notes and history
 

@@ -9,8 +9,8 @@ modules:
   - Mathlib.Topology.VectorBundle.FiniteDimensional
   - Mathlib.Topology.VectorBundle.Riemannian
 explains:
-  E3: [VectorBundle, Bundle.Trivialization.coordChangeL, VectorBundleCore]
-  E2: [Bundle.Trivialization.IsLinear, Bundle.Trivialization.linearEquivAt, Bundle.Trivialization.continuousLinearEquivAt, Bundle.Trivialization.continuousLinearEquivAt_apply, Bundle.Trivialization.continuousLinearMapAt, Bundle.Trivialization.symmL, VectorBundle.continuousLinearEquivAt, VectorBundle.continuousOn_coordChange', VectorBundle.trivialization_linear', Bundle.Trivialization.symm_coordChangeL, Bundle.zeroSection, Bundle.Trivialization.continuous_zeroSection, VectorBundle.completeSpace, VectorBundleCore.Fiber, VectorBundleCore.localTriv, VectorBundleCore.localTriv_apply, VectorBundleCore.localTriv_coordChange_eq, VectorBundleCore.coordChange_linear_comp, VectorBundleCore.fiberBundle, VectorBundleCore.vectorBundle, VectorBundleCore.toFiberBundleCore, trivialVectorBundleCore, VectorPrebundle, Bundle.Trivial.vectorBundle, VectorBundle.prod, VectorBundle.pullback, Bundle.Pretrivialization.continuousLinearMapCoordChange, Bundle.Pretrivialization.continuousOn_continuousLinearMapCoordChange, Bundle.ContinuousLinearMap.vectorPrebundle, Bundle.ContinuousLinearMap.vectorBundle, Bundle.Trivialization.continuousLinearMap, Bundle.ContinuousAlternatingMap.instVectorBundle, VectorBundle.finiteDimensional, VectorBundle.finrank_eq, Bundle.RiemannianMetric, Bundle.RiemannianBundle, Bundle.ContinuousRiemannianMetric, IsContinuousRiemannianBundle, Continuous.inner_bundle]
+  E3: [VectorBundle, Bundle.Trivialization.coordChangeL, VectorBundleCore, Bundle.RiemannianMetric]
+  E2: [Bundle.Trivialization.IsLinear, Bundle.Trivialization.linearEquivAt, Bundle.Trivialization.continuousLinearEquivAt, Bundle.Trivialization.continuousLinearEquivAt_apply, Bundle.Trivialization.continuousLinearMapAt, Bundle.Trivialization.symmL, VectorBundle.continuousLinearEquivAt, VectorBundle.continuousOn_coordChange', VectorBundle.trivialization_linear', Bundle.Trivialization.symm_coordChangeL, Bundle.zeroSection, Bundle.Trivialization.continuous_zeroSection, VectorBundle.completeSpace, VectorBundleCore.Fiber, VectorBundleCore.localTriv, VectorBundleCore.localTriv_apply, VectorBundleCore.localTriv_coordChange_eq, VectorBundleCore.coordChange_linear_comp, VectorBundleCore.fiberBundle, VectorBundleCore.vectorBundle, VectorBundleCore.toFiberBundleCore, trivialVectorBundleCore, VectorPrebundle, Bundle.Trivial.vectorBundle, VectorBundle.prod, VectorBundle.pullback, Bundle.Pretrivialization.continuousLinearMapCoordChange, Bundle.Pretrivialization.continuousOn_continuousLinearMapCoordChange, Bundle.ContinuousLinearMap.vectorPrebundle, Bundle.ContinuousLinearMap.vectorBundle, Bundle.Trivialization.continuousLinearMap, Bundle.ContinuousAlternatingMap.instVectorBundle, VectorBundle.finiteDimensional, VectorBundle.finrank_eq, Bundle.RiemannianBundle, Bundle.ContinuousRiemannianMetric, IsContinuousRiemannianBundle, Continuous.inner_bundle]
   E1: auto
 families: []
 requires: [V13.C01, V16.C01, V16.C02, V16.C03, V16.C06]
@@ -46,7 +46,6 @@ Let $\Bbbk$ be a nontrivially normed field, $B$ a topological space, $F$ a norme
 
 **Definition (Hom bundle).** Let $E_1, E_2$ be vector bundles over $B$ with fibers $F_1, F_2$. The bundle of continuous linear maps has fiber $L(E_{1,b}, E_{2,b})$ at $b$ and model fiber $L(F_1, F_2)$.
 
-**Definition (Continuous Riemannian metric).** Let $\Bbbk = \mathbb{R}$. A Riemannian metric on $E$ is a family of inner products $g_b$ on the fibers $E_b$ that define the given topology of each fiber. It is continuous if $b \mapsto g_b$ is a continuous section of the bundle of bilinear forms $L(E_b, L(E_b, \mathbb{R}))$.
 
 ::: mathlib
 `VectorBundle` · `Mathlib.Topology.VectorBundle.Basic`
@@ -57,6 +56,28 @@ Let $\Bbbk$ be a nontrivially normed field, $B$ a topological space, $F$ a norme
 <?decl Bundle.Trivialization.coordChangeL?>
 <?decl VectorBundleCore?>
 :::
+
+**Definition (Riemannian metric on a bundle).** Let $\Bbbk = \mathbb{R}$ and let each fiber $E_b$ be a topological vector space. A Riemannian metric on $E$ is a family of continuous bilinear forms $g_b : E_b \times E_b \to \mathbb{R}$, one for each $b \in B$, such that for each $b$:
+
+1. $g_b(v, w) = g_b(w, v)$ for all $v, w \in E_b$;
+2. $g_b(v, v) > 0$ for $v \neq 0$;
+3. the map $v \mapsto g_b(v, v)$ is continuous at $0$;
+4. the set $\{v \in E_b : g_b(v, v) < 1\}$ is bounded in the sense of von Neumann: for each neighbourhood $W$ of $0$ in $E_b$ there is $t > 0$ with the set in $tW$.
+
+The metric is continuous if $b \mapsto g_b$ is a continuous section of the Hom bundle with fiber $L(E_b, L(E_b, \mathbb{R}))$.
+
+::: mathlib
+`Bundle.RiemannianMetric` · `Mathlib.Topology.VectorBundle.Riemannian`
+
+`Bundle.RiemannianMetric E` is a structure with the field `inner b : E b →L[ℝ] E b →L[ℝ] ℝ` and the fields `symm`, `pos`, `continuousAt` and `isVonNBounded`, which are conditions 1 to 4. It is not a class. `Bundle.RiemannianMetric.toCore g b` is the inner product structure on `E b` that `g` gives, in the form `InnerProductSpace.Core`. The class `Bundle.RiemannianBundle E` holds one metric, and through it the fibers get the instances `NormedAddCommGroup (E b)` and `InnerProductSpace ℝ (E b)`, scoped in the namespace `Bundle`. There is no condition of continuity in `b`: for that, use `Bundle.ContinuousRiemannianMetric`.
+
+<?decl Bundle.RiemannianMetric?>
+<?decl Bundle.RiemannianMetric.toCore?>
+<?decl Bundle.RiemannianBundle?>
+<?decl Bundle.ContinuousRiemannianMetric?>
+:::
+
+The fibers of a vector bundle are topological vector spaces, and they have no norm of their own. A Riemannian metric gives each fiber an inner product, so lengths and angles of vectors in the fibers. Conditions 1 and 2 make $g_b$ an inner product on $E_b$, with the norm $|v|_b = g_b(v, v)^{1/2}$. Conditions 3 and 4 make this norm define the topology that $E_b$ already has, by the theorem of the next part. The two topologies must agree, because the bundle structure, the trivializations and the continuity of sections all use the topology of the fibers. In Mathlib this is also why the structure is not a class: a second norm on a type that has one is a second instance, and lemmas of the two instances do not match. Two metrics on the same bundle give two norms on each fiber. They are equivalent norms when the fiber is finite dimensional, and they need not be equal. The restriction of a metric to the fibers over a subset of $B$ is a metric.
 
 ### Theorems and proofs
 
@@ -100,6 +121,16 @@ The right side tends to $0$ as $b' \to b$, so $\|\Phi(b) - \Phi(b')\| \to 0$. $\
 
 In infinite dimension this fails. Pointwise continuity of $b \mapsto g(b) v$ does not give continuity for the operator norm, and Mathlib asks for the second.
 
+**Theorem (The metric defines the topology of the fibers).** Let $g$ be a Riemannian metric on $E$ and $b \in B$. Then $|v|_b = g_b(v, v)^{1/2}$ is a norm on $E_b$ that comes from an inner product, and its topology is the topology of $E_b$.
+
+*Proof.* By conditions 1 and 2 and the bilinearity of $g_b$, the map $g_b$ is an inner product on the real vector space $E_b$. By Volume 16, $|\cdot|_b$ is a norm. Let $\mathcal{T}$ be the topology of $E_b$ and $\mathcal{N}$ the topology of the norm. Both make $E_b$ a topological additive group, so they are equal if they have the same neighbourhoods of $0$. Let $B_r = \{v : |v|_b < r\}$, so that $B_r = r B_1$ and $B_1 = \{v : g_b(v, v) < 1\}$. The sets $B_r$ with $r > 0$ are a basis of the neighbourhoods of $0$ for $\mathcal{N}$.
+
+Each $B_r$ is a neighbourhood of $0$ for $\mathcal{T}$. Indeed $v \mapsto g_b(v, v)$ is continuous at $0$ for $\mathcal{T}$ by condition 3, with value $0$ at $0$, so the set where it is less than $r^2$ is a $\mathcal{T}$-neighbourhood of $0$. This set is $B_r$. So $\mathcal{N}$ is coarser than $\mathcal{T}$.
+
+Each $\mathcal{T}$-neighbourhood $W$ of $0$ contains some $B_r$. By condition 4 there is $t > 0$ with $B_1 \subseteq tW$, so $B_{1/t} = t^{-1} B_1 \subseteq W$. So $\mathcal{T}$ is coarser than $\mathcal{N}$. $\square$
+
+Mathlib makes the norm with `InnerProductSpace.Core.toNormedAddCommGroupOfTopology`, which takes the two conditions 3 and 4 and gives a norm whose topology is the given one, as a definitional equality of instances.
+
 ### Examples
 
 **Example (Trivial bundle).** The trivial bundle $B \times F$ has one trivialization, the identity. Its coordinate change is constant, so it is a vector bundle. A vector bundle core with all $g_{ij} = \mathrm{id}$ gives the same bundle.
@@ -109,6 +140,10 @@ In infinite dimension this fails. Pointwise continuity of $b \mapsto g(b) v$ doe
 **Example (Whitney sum).** For two vector bundles $E_1, E_2$ over $B$, the fiberwise product $E_{1,b} \times E_{2,b}$ is a vector bundle with fiber $F_1 \times F_2$. Its coordinate change is $g_1(b) \times g_2(b)$, which is continuous in $b$.
 
 **Example (Pullback).** For a continuous $f : B' \to B$, the coordinate changes of $f^* E$ are $g_{e e'} \circ f$, continuous on $f^{-1}(U \cap U')$.
+
+**Example (The Euclidean metric).** Let $B$ be a topological space and $E = B \times \mathbb{R}^n$, with $g_b(v, w) = \sum_{i} v_i w_i$ for each $b$. Conditions 1 and 2 are clear. The map $v \mapsto \sum_i v_i^2$ is continuous, and the set where it is less than $1$ is the open unit ball, which is bounded. So $g$ is a Riemannian metric, and it is continuous because it is constant. A metric on a trivial bundle with fiber $\mathbb{R}^n$ is the same as a family of positive definite symmetric $n \times n$ matrices $A(b)$, with $g_b(v, w) = v^{\top} A(b) w$.
+
+**Counterexample (A weaker norm on $\ell^2$).** Let $E_b = \ell^2$ for each $b$, and let $g_b(v, w) = \sum_{n \ge 1} v_n w_n / n^2$. It is continuous and bilinear, since $|g_b(v, w)| \le \|v\| \|w\|$, symmetric and positive. Condition 3 holds. Condition 4 fails. Let $e_k$ be the $k$-th basis vector. Then $g_b((k/2) e_k, (k/2) e_k) = 1/4$, so the vectors $(k/2) e_k$ lie in the set of condition 4, but their norms $k/2$ in $\ell^2$ are not bounded, and a bounded set in a normed space has bounded norms. The norm $|\cdot|_b$ defines a coarser topology than that of $\ell^2$, and $g$ is not a Riemannian metric.
 
 **Example (Trivial Riemannian bundle).** Let $F$ be a real inner product space and $A : B \to L(F, F)$ continuous with $A(b)$ symmetric and $\langle A(b) v, v \rangle \ge m \|v\|^2$ for a constant $m > 0$. Then $g_b(v, w) = \langle A(b) v, w \rangle$ is a continuous Riemannian metric on $B \times F$. The bound $m \|v\|^2 \le g_b(v, v) \le \|A(b)\| \, \|v\|^2$ shows that $g_b$ defines the topology of $F$.
 
@@ -150,7 +185,8 @@ Common errors of a learner:
 3. (B) Let $E$ be a vector bundle and $s, t$ continuous sections. Show that $s + t$ and $c\, s$ for $c \in \Bbbk$ are continuous. Hint: work in one trivialization and use the first theorem.
 4. (B) Let $E$ be a real vector bundle with fiber $\mathbb{R}^n$ over a space $B$. Show that a Riemannian metric that is continuous in one trivialization near each point is continuous in every trivialization of the atlas.
 5. (B) The dual bundle of $E$ is the Hom bundle from $E$ to $B \times \Bbbk$. Compute its coordinate changes in terms of those of $E$.
-6. (C) Let $F$ be an infinite dimensional Banach space and $B = [0, 1]$. Construct a map $g : B \to L(F, F)$ with $g(b)$ invertible for all $b$, $b \mapsto g(b) v$ continuous for each $v$, and $g$ not continuous for the operator norm. Hint: take $F = \ell^2$ and let $g(b)$ act on the basis vector $e_n$ by a factor that depends on $b$ and $n$.
+6. (B) Let $E_b$ be a finite dimensional Hausdorff topological vector space and $g_b$ a symmetric bilinear form with $g_b(v, v) > 0$ for $v \neq 0$. Show that conditions 3 and 4 of a Riemannian metric hold. Hint: all norms on $E_b$ are equivalent (Volume 16, Chapter 3).
+7. (C) Let $F$ be an infinite dimensional Banach space and $B = [0, 1]$. Construct a map $g : B \to L(F, F)$ with $g(b)$ invertible for all $b$, $b \mapsto g(b) v$ continuous for each $v$, and $g$ not continuous for the operator norm. Hint: take $F = \ell^2$ and let $g(b)$ act on the basis vector $e_n$ by a factor that depends on $b$ and $n$.
 
 ### Notes and history
 

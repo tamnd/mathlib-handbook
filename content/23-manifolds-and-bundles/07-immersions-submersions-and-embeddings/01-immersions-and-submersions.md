@@ -7,8 +7,8 @@ modules:
   - Mathlib.Geometry.Manifold.ImmersionDiff
   - Mathlib.Geometry.Manifold.Submersion
 explains:
-  E3: [Manifold.IsImmersionAt, Manifold.IsSubmersionAt, Manifold.LiftSourceTargetPropertyAt]
-  E2: [Manifold.LocalPresentationAt, Manifold.IsLocalSourceTargetProperty, Manifold.ImmersionAtProp, Manifold.SubmersionAtProp, Manifold.IsImmersionAtOfComplement, Manifold.IsImmersion, Manifold.IsSubmersion, IsOpen.isImmersionAt, isOpen_isSubmersionAt, Manifold.IsImmersionAt.isDiffImmersionAt, Manifold.IsImmersionAt.mfderiv_injective, IsDiffImmersionAt, IsDiffImmersionAt.of_injective_of_finiteDimensional, Manifold.IsImmersionAt.prodMap, ModelWithCorners.isImmersion, Manifold.IsSubmersion.id]
+  E3: [Manifold.IsImmersionAt, Manifold.IsSubmersionAt, Manifold.LiftSourceTargetPropertyAt, Manifold.IsImmersion]
+  E2: [Manifold.LocalPresentationAt, Manifold.IsLocalSourceTargetProperty, Manifold.ImmersionAtProp, Manifold.SubmersionAtProp, Manifold.IsImmersionAtOfComplement, Manifold.IsSubmersion, IsOpen.isImmersionAt, isOpen_isSubmersionAt, Manifold.IsImmersionAt.isDiffImmersionAt, Manifold.IsImmersionAt.mfderiv_injective, IsDiffImmersionAt, IsDiffImmersionAt.of_injective_of_finiteDimensional, Manifold.IsImmersionAt.prodMap, ModelWithCorners.isImmersion, Manifold.IsSubmersion.id]
   E1: auto
 families: []
 requires: [V23.C02, V23.C03, V23.C04, V17.C06]
@@ -36,11 +36,11 @@ Throughout, $M$ is a $C^n$ manifold modelled on $(E, H, I)$ and $N$ one modelled
 
 **Definition (Immersion).** Let $F$ be a normed space. The map $f$ is an *immersion at $x$ with complement $F$* if it has a local presentation $(\varphi, \psi)$ at $x$ and a continuous linear isomorphism $A : E \times F \to E''$ such that
 $$\tilde\psi \circ f \circ \tilde\varphi^{-1}(u) = A(u, 0) \quad \text{for all } u \in \tilde\varphi(\operatorname{dom}\varphi).$$
-The map $f$ is an *immersion at $x$* if this holds for some normed space $F$, and an *immersion* if it is an immersion at every point.
+The map $f$ is an *immersion at $x$* if this holds for some normed space $F$. The definition of an immersion is below.
 
 **Definition (Submersion).** The map $f$ is a *submersion at $x$ with complement $F$* if it has a local presentation $(\varphi, \psi)$ at $x$ and a continuous linear isomorphism $B : E \to E'' \times F$ with
 $$\tilde\psi \circ f \circ \tilde\varphi^{-1}(u) = \pi_1(B(u)) \quad \text{for all } u \in \tilde\varphi(\operatorname{dom}\varphi).$$
-Submersions at $x$ and submersions are defined as for immersions.
+Submersions at $x$ are defined as for immersions, and $f$ is a submersion if there is one $F$ such that $f$ is a submersion with complement $F$ at every point.
 
 The isomorphism $A$ hides the choice of coordinates in the target. For $E = \mathbb{R}^m$ and $E'' = \mathbb{R}^{m+k}$ one takes $F = \mathbb{R}^k$.
 
@@ -62,7 +62,6 @@ The chart condition `ImmersionAtProp F I J M N f domChart codChart` asks for `eq
 <?decl Manifold.IsImmersionAt?>
 <?decl Manifold.ImmersionAtProp?>
 <?decl Manifold.IsImmersionAtOfComplement?>
-<?decl Manifold.IsImmersion?>
 :::
 
 ::: mathlib
@@ -75,11 +74,45 @@ The chart condition `SubmersionAtProp` asks for `equiv : E ≃L[𝕜] (E'' × F)
 <?decl Manifold.IsSubmersion?>
 :::
 
+**Definition (Immersion).** The map $f : M \to N$ is an *immersion* if there is one normed space $F$ such that $f$ is an immersion with complement $F$ at every point $x \in M$.
+
+::: mathlib
+`Manifold.IsImmersion` · `Mathlib.Geometry.Manifold.Immersion`
+
+`IsImmersion I J n f` says that there exist a type `F` in the universe of `E''`, with instances `NormedAddCommGroup F` and `NormedSpace 𝕜 F`, and a proof of `IsImmersionOfComplement F I J n f`, which is `∀ x, IsImmersionAtOfComplement F I J n f x`. The definition `IsImmersion.complement` chooses such an `F`, with its instances, and `IsImmersion.isImmersionAt` gives `IsImmersionAt` at each point. The first properties are `IsImmersion.id`, `IsImmersion.of_opens`, `IsImmersion.comp_diffeomorph`, `IsImmersion.prodMap`, `IsImmersion.contMDiff` and `IsImmersion.mfderiv_injective`.
+
+<?decl Manifold.IsImmersion?>
+<?decl Manifold.IsImmersion.complement?>
+<?decl Manifold.IsImmersion.isImmersionAt?>
+<?decl Manifold.IsImmersion.id?>
+<?decl Manifold.IsImmersion.of_opens?>
+<?decl Manifold.IsImmersion.comp_diffeomorph?>
+<?decl Manifold.IsImmersion.mfderiv_injective?>
+:::
+
+An immersion is a map that looks like the inclusion $\iota$ near every point. The complement $F$ measures how many directions of $N$ the image misses. In finite dimension it is $\mathbb{R}^k$ with $k = \dim N - \dim M$ at every point, because $E \times F \cong E''$ fixes $\dim F$. So the choice of one $F$ for all points is no restriction there. In infinite dimension, two complements $F_1$ and $F_2$ with $E \times F_1 \cong E \times F_2$ need not be isomorphic, and a map that is an immersion at each point with a complement that depends on the point need not be an immersion in this sense. A disjoint union of two immersions with such complements is an example. By the theorem on the differential below, an immersion of class $C^n$ with $n \ge 1$ has an injective differential at every point. An immersion is $C^n$, because near each point it is a composite of charts and the linear map $u \mapsto A(u, 0)$.
+
 ### Theorems and proofs
 
 **Theorem (Openness).** Let $P$ be any property of triples. The set of points $x$ at which $f$ has the property $P$ is open. In particular, the set of points where $f$ is an immersion, or a submersion, is open.
 
 *Proof.* Let $f$ have $P$ at $x$, with the presentation $(\varphi, \psi)$. Let $y \in \operatorname{dom}\varphi$. The same pair is a presentation at $y$: $\varphi$ and $\psi$ are in the maximal atlases, $y \in \operatorname{dom}\varphi$, $f(y) \in f(\operatorname{dom}\varphi) \subseteq \operatorname{dom}\psi$, and $P(f, \varphi, \psi)$ holds. So the set contains the open neighbourhood $\operatorname{dom}\varphi$ of $x$. A set that contains a neighbourhood of each of its points is open. $\square$
+
+**Theorem (First properties of immersions).** Let $M$ and $N$ be $C^n$ manifolds.
+
+1. The identity of $M$ is an immersion.
+2. For an open subset $U \subseteq M$, the inclusion $U \to M$ is an immersion.
+3. If $f : M \to N$ is an immersion and $\Phi : N \to N'$ is a $C^n$ diffeomorphism, then $\Phi \circ f$ is an immersion with the same complement.
+
+*Proof.* (1) Take $F = \{0\}$ and $A(u, 0) = u$, a continuous linear isomorphism $E \times \{0\} \to E$. At $x \in M$, take $\varphi = \psi$ the chart of $M$ at $x$. Then $\tilde\psi \circ \mathrm{id} \circ \tilde\varphi^{-1}(u) = u = A(u, 0)$ for $u$ in the target of $\tilde\varphi$.
+
+(2) Take $F = \{0\}$ again. At $x \in U$, the chart of $U$ at $x$ is the restriction $\varphi|_U$ of the chart $\varphi$ of $M$ at $x$. With $\psi = \varphi$, the inclusion is written $u \mapsto u$ on the target of $\widetilde{\varphi|_U}$, and the domain of $\varphi|_U$ lies in the domain of $\varphi$.
+
+(3) Let $x \in M$, and let $(\varphi, \psi)$ and $A$ be as in the definition at $x$. The map $\psi' = \psi \circ \Phi^{-1}$, on the set $\Phi(\operatorname{dom}\psi)$, is a chart of $N'$. It is in the maximal $C^n$ atlas of $N'$: its changes of charts with the charts of $N'$ are changes of charts of $N$ composed with $\Phi$ and $\Phi^{-1}$ written in charts, which are $C^n$. The inclusion $\Phi(f(\operatorname{dom}\varphi)) \subseteq \Phi(\operatorname{dom}\psi)$ holds, and
+$$\tilde\psi' \circ (\Phi \circ f) \circ \tilde\varphi^{-1} = \tilde\psi \circ f \circ \tilde\varphi^{-1} = A(\cdot, 0)$$
+on the target of $\tilde\varphi$. $\square$
+
+Mathlib proves (2) with `IsImmersion.of_opens` for `s : TopologicalSpace.Opens M` and the map `Subtype.val`, and (3) with `IsImmersion.comp_diffeomorph`. All three need `IsManifold`. The composite of two immersions is not in the index of this edition.
 
 **Theorem (Differential of an immersion).** Let $n \ge 1$ and let $f$ be an immersion at $x$. Then the differential $df_x : T_xM \to T_{f(x)}N$ has a continuous linear left inverse. In particular, it is injective.
 
@@ -87,7 +120,7 @@ The chart condition `SubmersionAtProp` asks for `equiv : E ≃L[𝕜] (E'' × F)
 $$\tilde\psi_{f(x)} \circ f \circ \tilde\varphi_x^{-1} = \sigma \circ (\tilde\psi \circ f \circ \tilde\varphi^{-1}) \circ \tau = \sigma \circ A \circ \iota \circ \tau.$$
 The chain rule gives $df_x = S \circ A \circ \iota \circ T$. Put $L = T^{-1} \circ \pi_1 \circ A^{-1} \circ S^{-1}$. Then $L \circ df_x = T^{-1} \circ \pi_1 \circ \iota \circ T = \mathrm{id}_E$, because $\pi_1 \circ \iota = \mathrm{id}_E$. It is continuous linear, and a map with a left inverse is injective. $\square$
 
-The hypothesis $n \ge 1$ is needed: for $n = 0$ a change of charts can have no derivative. Example 3 shows a $C^0$ immersion with zero differential.
+The hypothesis $n \ge 1$ is needed: for $n = 0$ a change of charts can have no derivative. The example of $t \mapsto t^3$ below shows a $C^0$ immersion with zero differential.
 
 **Theorem (Submersions have surjective differential).** Let $n \ge 1$ and let $f$ be a submersion at $x$. Then $df_x$ has a continuous linear right inverse. In particular, it is surjective.
 
@@ -124,6 +157,10 @@ The proof uses a complement $W$, which a Banach space need not have, the count o
 
 **Example (The circle).** For $\gamma(t) = (\cos t, \sin t)$ the derivative $\gamma'(t) = (-\sin t, \cos t)$ is nonzero, so $\gamma$ is an immersion by the theorem above. The proof gives explicit charts: at $t = 0$ take $W = \mathbb{R}(1, 0)$ and $\Phi(t, w) = ((1 + w)\cos t, (1+w)\sin t)$. Then $\Phi^{-1}$ is a polar chart near $(1, 0)$, and in it $\gamma$ reads $t \mapsto (t, 0)$. The map $\gamma$ is not injective, and an immersion need not be.
 
+**Example (The inclusion of the open disc).** Let $D = \{z \in \mathbb{R}^2 : \|z\| < 1\}$, an open subset of $\mathbb{R}^2$. Its inclusion in $\mathbb{R}^2$ is an immersion with complement $\{0\}$, by the theorem on the first properties. The composite with the diffeomorphism $z \mapsto 2z + (1, 0)$ of $\mathbb{R}^2$ is an immersion of $D$ onto the disc of radius $2$ with center $(1, 0)$.
+
+**Example (The figure eight).** Let $\beta : \mathbb{R} \to \mathbb{R}^2$, $\beta(t) = (\sin 2t, \sin t)$. Then $\beta'(t) = (2\cos 2t, \cos t)$. If $\cos t = 0$, then $\cos 2t = 2\cos^2 t - 1 = -1$, so $\beta'(t) \neq 0$ for every $t$. By the theorem on injective differentials, $\beta$ is an immersion at every point with complement $\mathbb{R}$, so it is an immersion. Its image is a figure eight, and $\beta(0) = \beta(\pi) = (0, 0)$, so $\beta$ is not injective, and its image is not a submanifold near $(0, 0)$.
+
 **Example (A $C^0$ immersion with zero differential).** Let $f : \mathbb{R} \to \mathbb{R}$, $f(t) = t^3$. As a $C^\infty$ map, $f'(0) = 0$, so $f$ is not a $C^1$ immersion at $0$. But $f$ is a homeomorphism, so $\psi = f^{-1}$ is a chart of the $C^0$ maximal atlas of $\mathbb{R}$, and $\psi \circ f = \mathrm{id}$. So $f$ is an immersion of class $C^0$ at every point. This is the reason for $n \ne 0$ in the theorem on the differential.
 
 ### The library around it
@@ -144,7 +181,7 @@ The files `Immersion` and `Submersion` build the same list: openness, products (
 
 Common errors of a learner:
 
-- Expecting `IsImmersionAt` to imply an injective `mfderiv` without the hypothesis `n ≠ 0`. Example 3 is a counterexample at order $0$.
+- Expecting `IsImmersionAt` to imply an injective `mfderiv` without the hypothesis `n ≠ 0`. The example of $t \mapsto t^3$ is a counterexample at order $0$.
 - Looking for a lemma that the differential of a submersion is surjective. The index of this edition has no such declaration. Unfold `SubmersionAtProp`.
 
 ### Exercises
@@ -153,8 +190,9 @@ Common errors of a learner:
 2. (A) Show that $h(x, y) = x^2 - y^2$ from $\mathbb{R}^2$ to $\mathbb{R}$ is a submersion at every point other than the origin, and is not a $C^1$ submersion at the origin. Hint: use Exercise 4 and the theorem on the differential of a submersion.
 3. (B) Let $f : M \to N$ and $g : M' \to N'$ be immersions at $x$ and $x'$. Prove that $f \times g$ is an immersion at $(x, x')$, with complement $F \times F'$. Hint: use product charts and reorder the factors of $E \times E' \times F \times F'$.
 4. (B) Prove the analogue of the theorem on injective differentials for submersions: in finite dimension without boundary, if $df_x$ is surjective, then $f$ is a submersion at $x$. Hint: let $K = \ker Dg(a)$, choose a linear map $Q : \mathbb{R}^{m} \to K$ that is the identity on $K$, and apply the inverse function theorem to $u \mapsto (g(u), Q u)$.
-5. (C) In finite dimension without boundary, prove that the composite of two immersions is an immersion. Hint: use the theorem on injective differentials and the chain rule.
-6. (C) Let $E''$ be a Banach space and $L \subseteq E''$ a closed subspace with no closed complement. Show that the inclusion $L \to E''$ has an injective differential but is not an immersion. Hint: an immersion has a differential with a continuous left inverse $P$, and then $\ker P$ is a closed complement of $L$.
+5. (B) Let $f : M \to N$ be an immersion of class $C^n$ with $n \ge 1$. Show that $\dim M \le \dim N$ when both are finite, and that `IsImmersion` fails for every map $\mathbb{R}^2 \to \mathbb{R}$. Hint: use the injective differential, or count the dimensions of $E \times F \cong E''$.
+6. (C) In finite dimension without boundary, prove that the composite of two immersions is an immersion. Hint: use the theorem on injective differentials and the chain rule.
+7. (C) Let $E''$ be a Banach space and $L \subseteq E''$ a closed subspace with no closed complement. Show that the inclusion $L \to E''$ has an injective differential but is not an immersion. Hint: an immersion has a differential with a continuous left inverse $P$, and then $\ker P$ is a closed complement of $L$.
 
 ### Notes and history
 
