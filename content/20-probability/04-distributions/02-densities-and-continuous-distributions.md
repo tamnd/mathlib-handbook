@@ -11,8 +11,24 @@ modules:
   - Mathlib.Probability.Distributions.Cauchy
 explains:
   E3: [MeasureTheory.HasPDF, MeasureTheory.pdf, MeasureTheory.pdf.IsUniform, ProbabilityTheory.expMeasure, ProbabilityTheory.gammaMeasure, ProbabilityTheory.cauchyMeasure, ProbabilityTheory.IndepFun.pdf_add_eq_lconvolution_pdf]
-  E2: [MeasureTheory.map_eq_withDensity_pdf, Real.hasPDF_iff, MeasureTheory.pdf.integral_mul_eq_integral, MeasureTheory.pdf.indepFun_iff_pdf_prod_eq_pdf_mul_pdf, MeasureTheory.pdf.IsUniform.measure_preimage, MeasureTheory.pdf.IsUniform.integral_eq, MeasureTheory.Measure.uniformOfFinset, ProbabilityTheory.exponentialPDFReal, ProbabilityTheory.cdf_expMeasure_eq, ProbabilityTheory.gammaPDFReal, ProbabilityTheory.lintegral_gammaPDF_eq_one, ProbabilityTheory.betaMeasure, ProbabilityTheory.paretoMeasure, ProbabilityTheory.cauchyPDFReal_def]
+  E2: [MeasureTheory.map_eq_withDensity_pdf, Real.hasPDF_iff, MeasureTheory.pdf.integral_mul_eq_integral, MeasureTheory.pdf.indepFun_iff_pdf_prod_eq_pdf_mul_pdf, MeasureTheory.pdf.IsUniform.measure_preimage, MeasureTheory.pdf.IsUniform.integral_eq, MeasureTheory.Measure.uniformOfFinset, ProbabilityTheory.exponentialPDFReal, ProbabilityTheory.cdf_expMeasure_eq, ProbabilityTheory.gammaPDFReal, ProbabilityTheory.lintegral_gammaPDF_eq_one, ProbabilityTheory.betaMeasure, ProbabilityTheory.paretoMeasure, ProbabilityTheory.cauchyPDFReal_def, MeasureTheory.pdf.integral_pdf_smul, ProbabilityTheory.exponentialPDF, ProbabilityTheory.gammaPDF, ProbabilityTheory.betaPDFReal, ProbabilityTheory.betaPDF, ProbabilityTheory.paretoPDFReal, ProbabilityTheory.paretoPDF, ProbabilityTheory.cauchyPDFReal, ProbabilityTheory.cauchyPDF]
   E1: auto
+lower:
+  MeasureTheory.pdf.integral_pdf_smul: "the Bochner integral form of the expectation formula with a density, the general case behind pdf.integral_mul_eq_integral"
+  MeasureTheory.pdf.integral_mul_eq_integral: "the special case g(x) = x of the expectation formula pdf.integral_pdf_smul"
+  MeasureTheory.pdf.IsUniform.integral_eq: "the mean of a uniform variable, a special case of pdf.integral_mul_eq_integral"
+  ProbabilityTheory.cdf_expMeasure_eq: "a computation for expMeasure: its distribution function, by one integration"
+  ProbabilityTheory.exponentialPDFReal: "the real density of expMeasure, an auxiliary function of its definition"
+  ProbabilityTheory.exponentialPDF: "the density of expMeasure with values in the extended nonnegative reals, an auxiliary function of its definition"
+  ProbabilityTheory.gammaPDFReal: "the real density of gammaMeasure, an auxiliary function of its definition"
+  ProbabilityTheory.gammaPDF: "the density of gammaMeasure with values in the extended nonnegative reals, an auxiliary function of its definition"
+  ProbabilityTheory.betaPDFReal: "the real density of betaMeasure, an auxiliary function of its definition"
+  ProbabilityTheory.betaPDF: "the density of betaMeasure with values in the extended nonnegative reals, an auxiliary function of its definition"
+  ProbabilityTheory.paretoPDFReal: "the real density of paretoMeasure, an auxiliary function of its definition"
+  ProbabilityTheory.paretoPDF: "the density of paretoMeasure with values in the extended nonnegative reals, an auxiliary function of its definition"
+  ProbabilityTheory.paretoMeasure: "a named law with a density, built on the same pattern as gammaMeasure, and used here only in examples and exercises"
+  ProbabilityTheory.cauchyPDFReal: "the real density of cauchyMeasure, an auxiliary function of its definition"
+  ProbabilityTheory.cauchyPDF: "the density of cauchyMeasure with values in the extended nonnegative reals, an auxiliary function of its definition"
 families: []
 requires: [V03, V13, V15, V20.C01, V20.C02, V20.C03]
 reads_with: []
@@ -73,10 +89,22 @@ Two densities of $X$ are equal $\mu$-a.e. A real variable has a density if and o
 
 Here $\Gamma(a) = \int_0^\infty x^{a-1}e^{-x}\, dx$ and $B(a, b) = \Gamma(a)\Gamma(b)/\Gamma(a + b)$. The density is $0$ outside the given range. $\operatorname{Exp}(r) = \Gamma(1, r)$.
 
+Mathlib gives each density twice: as a real function, and as a function with values in $[0, \infty]$ by `ENNReal.ofReal`. The measure uses the second form. The five definitions below say what each density is for.
+
+**Definition (Exponential density).** For $r > 0$, the exponential density is $f(x) = r e^{-rx}$ for $x \ge 0$ and $f(x) = 0$ for $x < 0$. It is the gamma density of shape $1$, and it is the law of a waiting time without memory.
+
+**Definition (Gamma density).** For $a, r > 0$, the gamma density is $f(x) = \frac{r^a}{\Gamma(a)} x^{a-1} e^{-rx}$ for $x \ge 0$ and $f(x) = 0$ for $x < 0$. For $a = n$ it is the law of a sum of $n$ independent exponential waiting times, by the theorem on sums below.
+
+**Definition (Beta density).** For $a, b > 0$, the beta density is $f(x) = x^{a-1}(1-x)^{b-1}/B(a, b)$ for $0 < x < 1$ and $f(x) = 0$ otherwise. It is the law of the order statistics of uniform variables (Exercise 8).
+
+**Definition (Pareto density and Pareto law).** For $t, r > 0$, the Pareto density is $f(x) = r t^r x^{-(r+1)}$ for $x \ge t$ and $f(x) = 0$ for $x < t$, and the Pareto law is the measure with this density. Its tail $P(X > x) = (t/x)^r$ for $x \ge t$ decays as a power, so it is the standard model of a heavy tail.
+
+**Definition (Cauchy density).** For $x_0 \in \mathbb{R}$ and $\gamma > 0$, the Cauchy density is $f(x) = \gamma/(\pi((x - x_0)^2 + \gamma^2))$. It is the law of $x_0 + \gamma \tan U$ for $U$ uniform on $(-\pi/2, \pi/2)$, and the standard example of a law without a mean.
+
 ::: mathlib
 `ProbabilityTheory.expMeasure` · `Mathlib.Probability.Distributions.Exponential`
 
-`expMeasure r = volume.withDensity (exponentialPDF r)`, where `exponentialPDF r x = ENNReal.ofReal (exponentialPDFReal r x)` and `exponentialPDFReal r x = if 0 ≤ x then r * exp (-(r * x)) else 0`. `cdf_expMeasure_eq` gives the distribution function $1 - e^{-rx}$ for $x \ge 0$. Each of the laws of the table follows the same pattern: a real density `...PDFReal`, the density `...PDF` in `ℝ≥0∞`, the measure, the proof that the total mass is `1`, and the distribution function.
+`expMeasure r` is `gammaMeasure 1 r`, so its density is `exponentialPDF r x = ENNReal.ofReal (exponentialPDFReal r x)`, and `exponentialPDF_eq` gives the value `r * exp (-(r * x))` for `0 ≤ x` and `0` for `x < 0`. `cdf_expMeasure_eq` gives the distribution function $1 - e^{-rx}$ for $x \ge 0$. Each of the laws of the table follows the same pattern: a real density `...PDFReal`, the density `...PDF` in `ℝ≥0∞`, the measure, the proof that the total mass is `1`, and the distribution function.
 
 <?decl ProbabilityTheory.expMeasure?>
 :::
@@ -102,6 +130,22 @@ Here $\Gamma(a) = \int_0^\infty x^{a-1}e^{-x}\, dx$ and $B(a, b) = \Gamma(a)\Gam
 **Theorem (Expectations with a density).** Let $X$ have the density $f$ and let $g$ be measurable. Then $E|g(X)| = \int |g(x)| f(x)\, dx$, and if this is finite, $E[g(X)] = \int g(x) f(x)\, dx$.
 
 *Proof.* By the transfer formula of Chapter 3, $E[g(X)] = \int g\, dP_X$. The law is $P_X = f \cdot \lambda$, and Volume 18 gives $\int g\, d(f\lambda) = \int g f\, d\lambda$, first for indicators, then by linearity and monotone convergence. $\square$
+
+**Corollary (Vector form).** Let $X$ have the density $f$ with respect to $\mu$ on $E$, let $P$ be finite, and let $g : E \to F$ be a.e. strongly measurable with values in a real normed space $F$. Then $\int f(x) g(x) \, d\mu(x) = E[g(X)]$, as Bochner integrals.
+
+*Proof.* The law $P_X = f \cdot \mu$ is finite, so $f < \infty$ $\mu$-a.e. The formula $\int g \, d(f\mu) = \int f g \, d\mu$ of Volume 18 holds for Bochner integrals, and the transfer formula gives $E[g(X)] = \int g \, dP_X$. Also $g$ is $P_X$-integrable exactly when $f g$ is $\mu$-integrable, so both sides are $0$ together when they are not integrable. $\square$
+
+**Corollary (Mean from a density).** Let $X$ be a real variable with the density $f$. Then $E[X] = \int x f(x) \, dx$.
+
+*Proof.* Take $g(x) = x$ in the vector form. $\square$
+
+**Proposition (Mean of a uniform variable).** If $X$ is uniform on $S \subseteq \mathbb{R}$, then $E[X] = \lambda(S)^{-1} \int_S x \, dx$.
+
+*Proof.* The density of $X$ is $\mathbf{1}_S/\lambda(S)$. Apply the mean from a density. $\square$
+
+**Proposition (Distribution function of the exponential law).** For $r > 0$, the distribution function of $\operatorname{Exp}(r)$ is $F(x) = 1 - e^{-rx}$ for $x \ge 0$ and $F(x) = 0$ for $x < 0$.
+
+*Proof.* For $x < 0$ the density is $0$ on $(-\infty, x]$. For $x \ge 0$, $F(x) = \int_0^x r e^{-rt} \, dt = \big[-e^{-rt}\big]_0^x = 1 - e^{-rx}$. $\square$
 
 **Theorem (Change of variables).** Let $X$ have the density $f_X$ on an open interval $I$, and let $\varphi : I \to J$ be a $C^1$ bijection with $\varphi' \neq 0$. Then $Y = \varphi(X)$ has the density $f_Y(y) = f_X(\varphi^{-1}(y))\,|(\varphi^{-1})'(y)|$ on $J$.
 
@@ -138,6 +182,22 @@ The substitution $x = zu$ gives $\int_0^z x^{a-1}(z-x)^{b-1}\, dx = z^{a+b-1}B(a
 
 ### The library around it
 
+- `MeasureTheory.pdf.integral_pdf_smul`: Mathlib states `∫ x, (pdf X ℙ μ x).toReal • f x ∂μ = ∫ ω, f (X ω) ∂ℙ` for a finite measure `ℙ`, `HasPDF X ℙ μ` and an a.e. strongly measurable `f`.
+- `MeasureTheory.pdf.integral_mul_eq_integral`: Mathlib states `∫ x, x * (pdf X ℙ volume x).toReal = ∫ ω, X ω ∂ℙ` for a real `X` with `HasPDF X ℙ volume` and a finite `ℙ`, with no integrability hypothesis.
+- `MeasureTheory.pdf.IsUniform.integral_eq`: Mathlib states `∫ ω, X ω ∂P = (volume s)⁻¹.toReal * ∫ x in s, x` for `IsUniform X s P volume`.
+- `ProbabilityTheory.cdf_expMeasure_eq`: Mathlib states `cdf (expMeasure r) x = if 0 ≤ x then 1 - exp (-(r * x)) else 0` for `0 < r`.
+- `ProbabilityTheory.exponentialPDFReal`: Mathlib defines `exponentialPDFReal r x` as `gammaPDFReal 1 r x`.
+- `ProbabilityTheory.exponentialPDF`: Mathlib defines `exponentialPDF r x` as `ENNReal.ofReal (exponentialPDFReal r x)`, and `lintegral_exponentialPDF_eq_one` says that its integral is `1` for `0 < r`.
+- `ProbabilityTheory.gammaPDFReal`: Mathlib defines `gammaPDFReal a r x` as `r ^ a / Gamma a * x ^ (a - 1) * exp (-(r * x))` for `0 ≤ x` and `0` otherwise.
+- `ProbabilityTheory.gammaPDF`: Mathlib defines `gammaPDF a r x` as `ENNReal.ofReal (gammaPDFReal a r x)`, the density of `gammaMeasure a r`.
+- `ProbabilityTheory.betaPDFReal`: Mathlib defines `betaPDFReal α β x` as `(1 / beta α β) * x ^ (α - 1) * (1 - x) ^ (β - 1)` for `0 < x ∧ x < 1` and `0` otherwise, where `ProbabilityTheory.beta α β` is `Gamma α * Gamma β / Gamma (α + β)`.
+- `ProbabilityTheory.betaPDF`: Mathlib defines `betaPDF α β x` as `ENNReal.ofReal (betaPDFReal α β x)`, and `lintegral_betaPDF_eq_one` says that its integral is `1` for `0 < α` and `0 < β`.
+- `ProbabilityTheory.paretoPDFReal`: Mathlib defines `paretoPDFReal t r x` as `r * t ^ r * x ^ (-(r + 1))` for `t ≤ x` and `0` otherwise.
+- `ProbabilityTheory.paretoPDF`: Mathlib defines `paretoPDF t r x` as `ENNReal.ofReal (paretoPDFReal t r x)`, and `lintegral_paretoPDF_eq_one` says that its integral is `1` for `0 < t` and `0 < r`.
+- `ProbabilityTheory.paretoMeasure`: Mathlib defines `paretoMeasure t r` as `volume.withDensity (paretoPDF t r)`, and `isProbabilityMeasure_paretoMeasure` makes it a probability measure for `0 < t` and `0 < r`.
+- `ProbabilityTheory.cauchyPDFReal`: Mathlib defines `cauchyPDFReal x₀ γ x` as `π⁻¹ * γ * ((x - x₀) ^ 2 + γ ^ 2)⁻¹` for a scale `γ : ℝ≥0`.
+- `ProbabilityTheory.cauchyPDF`: Mathlib defines `cauchyPDF x₀ γ x` as `ENNReal.ofReal (cauchyPDFReal x₀ γ x)`, and `lintegral_cauchyPDF_eq_one` says that its integral is `1` for `γ ≠ 0`.
+
 `Mathlib.Probability.Density` develops `HasPDF` and `pdf` for any reference measure: congruence lemmas, the integral formulas `pdf.lintegral_pdf_mul` and `pdf.integral_pdf_smul`, the push forward along a quasi measure preserving map (`pdf.quasiMeasurePreserving_hasPDF`), and the results on sums and products of independent variables. The named laws each live in a short file with the same structure. The index of this edition has no declaration for the mean, the variance or the characteristic function of `expMeasure`, `gammaMeasure`, `betaMeasure`, `paretoMeasure` or `cauchyMeasure`; the exercises below compute some of them on paper.
 
 Common errors of a learner:
@@ -159,7 +219,7 @@ Common errors of a learner:
 
 ### Notes and history
 
-The exponential law appears as the law of waiting times in the theory of the Poisson process. The Cauchy law appears in Poisson's work of 1824, as a counterexample to Laplace's approximation of averages by the Gaussian law; Cauchy studied it in 1853. Pareto introduced his law in 1896 to describe the distribution of incomes.
+The exponential law appears as the law of waiting times in the theory of the Poisson process. The Cauchy law is the standard counterexample to the approximation of averages by the Gaussian law, because it has no mean. The Pareto law describes the distribution of incomes and other quantities with a heavy tail.
 
 ### Reference
 

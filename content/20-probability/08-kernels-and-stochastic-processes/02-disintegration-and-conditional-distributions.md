@@ -11,9 +11,19 @@ modules:
   - Mathlib.Probability.HasCondDistrib
   - Mathlib.Probability.Kernel.Posterior
 explains:
-  E3: [MeasureTheory.Measure.condKernel, MeasureTheory.Measure.IsCondKernel, ProbabilityTheory.condCDF, ProbabilityTheory.condDistrib, ProbabilityTheory.HasCondDistrib, ProbabilityTheory.posterior]
-  E2: [MeasureTheory.Measure.disintegrate, MeasureTheory.Measure.integral_condKernel, MeasureTheory.Measure.instIsMarkovKernelCondKernel, ProbabilityTheory.condKernel_compProd, ProbabilityTheory.Kernel.condKernel, ProbabilityTheory.measure_condCDF_Iic, ProbabilityTheory.condCDF_ae_eq, ProbabilityTheory.instIsMarkovKernelCondDistrib, ProbabilityTheory.compProd_map_condDistrib, ProbabilityTheory.condDistrib_comp_map, ProbabilityTheory.condDistrib_ae_eq_condExp, ProbabilityTheory.setLIntegral_preimage_condDistrib, ProbabilityTheory.condDistrib_const, ProbabilityTheory.HasLaw.prodMk_of_hasCondDistrib, ProbabilityTheory.HasCondDistrib.hasLaw_of_const, ProbabilityTheory.HasCondDistrib.comp_left, ProbabilityTheory.HasCondDistrib.of_compProd, ProbabilityTheory.instIsMarkovKernelPosterior, ProbabilityTheory.swap_compProd_posterior, ProbabilityTheory.posterior_posterior, ProbabilityTheory.Kernel.boolKernel, ProbabilityTheory.posterior_boolKernel_apply_true]
+  E3: [MeasureTheory.Measure.condKernel, MeasureTheory.Measure.IsCondKernel, ProbabilityTheory.condCDF, ProbabilityTheory.condDistrib, ProbabilityTheory.HasCondDistrib, ProbabilityTheory.posterior, ProbabilityTheory.posterior_eq_withDensity]
+  E2: [MeasureTheory.Measure.disintegrate, MeasureTheory.Measure.integral_condKernel, MeasureTheory.Measure.instIsMarkovKernelCondKernel, ProbabilityTheory.condKernel_compProd, ProbabilityTheory.Kernel.condKernel, ProbabilityTheory.measure_condCDF_Iic, ProbabilityTheory.condCDF_ae_eq, ProbabilityTheory.instIsMarkovKernelCondDistrib, ProbabilityTheory.compProd_map_condDistrib, ProbabilityTheory.condDistrib_comp_map, ProbabilityTheory.condDistrib_ae_eq_condExp, ProbabilityTheory.setLIntegral_preimage_condDistrib, ProbabilityTheory.condDistrib_const, ProbabilityTheory.HasLaw.prodMk_of_hasCondDistrib, ProbabilityTheory.HasCondDistrib.hasLaw_of_const, ProbabilityTheory.HasCondDistrib.comp_left, ProbabilityTheory.HasCondDistrib.of_compProd, ProbabilityTheory.instIsMarkovKernelPosterior, ProbabilityTheory.swap_compProd_posterior, ProbabilityTheory.posterior_posterior, ProbabilityTheory.Kernel.boolKernel, ProbabilityTheory.posterior_boolKernel_apply_true, ProbabilityTheory.compProd_posterior_eq_map_swap, ProbabilityTheory.ae_eq_posterior_of_compProd_eq, ProbabilityTheory.posterior_comp_self, ProbabilityTheory.posterior_comp, ProbabilityTheory.Kernel.condKernel_apply_eq_condKernel, MeasureTheory.Measure.setIntegral_condKernel, ProbabilityTheory.setIntegral_condKernel]
   E1: auto
+lower:
+  ProbabilityTheory.Kernel.condKernel: "The parametric form of the conditional kernel, with the same idea as the measure form at E3."
+  ProbabilityTheory.posterior_posterior: "A short consequence of the defining equation and the uniqueness of the posterior."
+  ProbabilityTheory.compProd_posterior_eq_map_swap: "The defining equation of the posterior, a direct consequence of the construction."
+  ProbabilityTheory.ae_eq_posterior_of_compProd_eq: "The uniqueness of the posterior, the same argument as the uniqueness of the conditional kernel."
+  ProbabilityTheory.posterior_comp_self: "The second marginal of the defining equation, a one line proof."
+  ProbabilityTheory.posterior_comp: "A rule for the posterior of a composition, a computation with the defining equation."
+  ProbabilityTheory.Kernel.condKernel_apply_eq_condKernel: "The uniqueness of the conditional kernel at each parameter."
+  MeasureTheory.Measure.setIntegral_condKernel: "The iterated integral formula on a rectangle."
+  ProbabilityTheory.setIntegral_condKernel: "The parametric form of the formula on a rectangle."
 families: []
 requires: [V03, V13, V15, V20.C01, V20.C02, V20.C03, V20.C04, V20.C05, V20.C06, V20.C07]
 reads_with: []
@@ -50,6 +60,8 @@ $$\rho(A \times B) = \int_A \kappa(x)(B)\, \rho_X(dx) \quad \text{for all measur
 
 <?decl MeasureTheory.Measure.condKernel?>
 :::
+
+**Definition (Conditional kernel of a kernel).** Let $\kappa$ be a finite kernel from $A$ to $X \times Y$, with $Y$ standard Borel. A *conditional kernel* of $\kappa$ is a kernel $\eta$ from $A \times X$ to $Y$ with $\kappa = \operatorname{fst}(\kappa) \otimes \eta$. For each $a$, the kernel $x \mapsto \eta(a, x)$ is a conditional kernel of $\kappa(a)$, and it depends on $a$ in a measurable way. This is `Kernel.condKernel`. Section 6 of this chapter describes the main steps of its construction.
 
 **Definition (Conditional distribution function).** For a finite measure $\rho$ on $X \times \mathbb{R}$, a *conditional distribution function* is a map $F : X \times \mathbb{R} \to [0, 1]$ such that $F(x, \cdot)$ is a distribution function for each $x$, $F(\cdot, t)$ is measurable for each $t$, and $\rho(A \times (-\infty, t]) = \int_A F(x, t)\, \rho_X(dx)$.
 
@@ -103,9 +115,66 @@ It is the conditional law of the parameter given the data.
 
 Mathlib follows these steps: `condCDF` for the real case, and `Measure.condKernel` through the embedding.
 
+**Proposition.** Let $\kappa$ be a finite kernel from $A$ to $X \times Y$, with $Y$ standard Borel, and let $\eta$ be its conditional kernel. For each $a$, $\eta(a, x)$ is the conditional kernel of the measure $\kappa(a)$ at $x$, for $\operatorname{fst}(\kappa)(a)$-a.e. $x$.
+
+*Proof.* At a fixed $a$, the equation $\kappa = \operatorname{fst}(\kappa) \otimes \eta$ says that $x \mapsto \eta(a, x)$ is a conditional kernel of $\kappa(a)$. The uniqueness part of the theorem above gives the claim. $\square$
+
+**Proposition.** Let $\rho$ be a finite measure on $X \times Y$, with $Y$ standard Borel and conditional kernel $\kappa$. Let $S \subseteq X$ and $T \subseteq Y$ be measurable, and let $f$ be integrable on $S \times T$. Then
+$$\int_S \int_T f(x, y)\, \kappa(x)(dy)\, \rho_X(dx) = \int_{S \times T} f\, d\rho.$$
+
+*Proof.* The function $f \mathbf{1}_{S \times T}$ is integrable, and its inner integral at $x$ is $\mathbf{1}_S(x) \int_T f(x, y)\, \kappa(x)(dy)$. Apply the iterated integral formula of Section 1 to it, with the equation $\rho = \rho_X \otimes \kappa$. $\square$
+
+**Proposition.** Let $\kappa$ be a finite kernel from $A$ to $X \times Y$, with $Y$ standard Borel and conditional kernel $\eta$. For each $a$, measurable $S$ and $T$, and $f$ integrable on $S \times T$ for $\kappa(a)$,
+$$\int_S \int_T f(x, y)\, \eta(a, x)(dy)\, \operatorname{fst}(\kappa)(a)(dx) = \int_{S \times T} f\, d\kappa(a).$$
+
+*Proof.* Use the proof above with $\kappa(a) = \operatorname{fst}(\kappa)(a) \otimes \eta(a, \cdot)$. $\square$
+
 **Theorem (Conditional expectation as an integral).** If $Y$ is real and integrable and $\kappa$ is the conditional distribution of $Y$ given $X$, then $E[Y \mid X] = \int y\, \kappa(X)(dy)$ a.s. More generally, $E[g(X, Y) \mid X] = \int g(X, y)\, \kappa(X)(dy)$ for an integrable $g(X, Y)$.
 
 *Proof.* The right side is $\sigma(X)$-measurable. For a set $\{X \in A\}$, the iterated integral formula for $\mathcal{L}(X) \otimes \kappa$ gives $E[g(X, Y) \mathbf{1}_A(X)] = \int_A \int g(x, y)\, \kappa(x)(dy)\, \mathcal{L}(X)(dx)$. $\square$
+
+The rest of this part is about the posterior. Fix a finite measure $\mu$ on a standard Borel space $\Theta$ and a finite kernel $\kappa$ from $\Theta$ to $X$, and let $\nu = \kappa \circ \mu$, the law of the data.
+
+**Proposition.** $\nu \otimes \kappa^\dagger = \operatorname{swap}_*(\mu \otimes \kappa)$.
+
+*Proof.* The first marginal of $\operatorname{swap}_*(\mu \otimes \kappa)$ is the second marginal of $\mu \otimes \kappa$, which is $\nu$. The posterior is the conditional kernel of $\operatorname{swap}_*(\mu \otimes \kappa)$, so the equation is the defining property of a conditional kernel. $\square$
+
+**Proposition.** Let $\eta$ be a kernel from $X$ to $\Theta$ with $\nu \otimes \eta = \operatorname{swap}_*(\mu \otimes \kappa)$. Then $\eta(x) = \kappa^\dagger(x)$ for $\nu$-a.e. $x$.
+
+*Proof.* By the proposition above, $\nu \otimes \eta = \nu \otimes \kappa^\dagger$. For measurable $A \subseteq \Theta$ and $B \subseteq X$, this gives $\int_B \eta(x)(A)\, \nu(dx) = \int_B \kappa^\dagger(x)(A)\, \nu(dx)$, and for $B = X$ both integrals are $(\mu \otimes \kappa)(A \times X) < \infty$. So $\eta(x)(A) = \kappa^\dagger(x)(A)$ for $\nu$-a.e. $x$. A standard Borel space has a countable $\pi$-system $\mathcal{P}$ that generates its $\sigma$-algebra and contains $\Theta$. Off one $\nu$-null set, $\eta(x)$ and the probability measure $\kappa^\dagger(x)$ agree on $\mathcal{P}$, so they are equal by the uniqueness of measures (Volume 18). $\square$
+
+**Proposition.** If $\kappa$ is a Markov kernel, then $\kappa^\dagger \circ \nu = \mu$.
+
+*Proof.* Take the second marginal of both sides of the defining equation. On the left it is $\kappa^\dagger \circ \nu$. On the right it is the first marginal of $\mu \otimes \kappa$, which is $\mu$ because each $\kappa(\theta)$ is a probability measure. $\square$
+
+**Proposition.** If $\kappa$ is a Markov kernel and $X$ is standard Borel, then $(\kappa^\dagger)^\dagger = \kappa$ $\mu$-a.e., where the second posterior is taken for the prior $\nu$.
+
+*Proof.* By the proposition above, $\kappa^\dagger \circ \nu = \mu$. Apply $\operatorname{swap}_*$ to the defining equation: $\mu \otimes \kappa = \operatorname{swap}_*(\nu \otimes \kappa^\dagger)$. This is the equation of the uniqueness proposition for $(\kappa^\dagger)^\dagger$, with $\eta = \kappa$, so the uniqueness gives the claim. $\square$
+
+**Proposition.** Let $X$ be standard Borel and let $\eta$ be a finite kernel from $X$ to $Y$. Then $(\eta \circ \kappa)^\dagger = \kappa^\dagger \circ \eta^\dagger$, a.e. for the law $\eta \circ \nu$, where $\eta^\dagger$ is the posterior of $\eta$ for the prior $\nu$.
+
+*Proof.* Let $\xi = \kappa^\dagger \circ \eta^\dagger$, and fix measurable $C \subseteq Y$ and $A \subseteq \Theta$. The defining equation of $\eta^\dagger$ and then that of $\kappa^\dagger$ give
+$$\int_C \xi(y)(A)\, (\eta \circ \nu)(dy) = \int_X \eta(x)(C)\, \kappa^\dagger(x)(A)\, \nu(dx) = \int_A (\eta \circ \kappa)(\theta)(C)\, \mu(d\theta).$$
+So $(\eta \circ \nu) \otimes \xi$ and $\operatorname{swap}_*(\mu \otimes (\eta \circ \kappa))$ are finite measures that agree on rectangles, and they are equal. The uniqueness gives the claim. $\square$
+
+The main theorem on the posterior is Bayes' formula. It needs a density of $\kappa(\theta)$ with respect to $\nu$ that is measurable in the pair $(\theta, x)$. Section 5 of this chapter gives such a density, the Radon-Nikodym derivative of $\kappa$ with respect to the constant kernel with value $\nu$.
+
+**Theorem (Bayes' formula).** Assume that $\kappa(\theta) \ll \nu$ for $\mu$-a.e. $\theta$, and let $p : \Theta \times X \to [0, \infty]$ be measurable with $\kappa(\theta) = p(\theta, \cdot)\, \nu$ for $\mu$-a.e. $\theta$. Then for $\nu$-a.e. $x$,
+$$\kappa^\dagger(x)(A) = \int_A p(\theta, x)\, \mu(d\theta) \quad \text{for all measurable } A \subseteq \Theta.$$
+
+*Proof.* Let $\eta(x)(A) = \int_A p(\theta, x)\, \mu(d\theta)$. For each $x$ this is a measure on $\Theta$, and $x \mapsto \eta(x)(A)$ is measurable by Tonelli's theorem, because $p$ is jointly measurable. So $\eta$ is a kernel from $X$ to $\Theta$. For measurable $A \subseteq \Theta$ and $B \subseteq X$, Tonelli's theorem and the density of $\kappa(\theta)$ give
+$$(\nu \otimes \eta)(B \times A) = \int_B \int_A p(\theta, x)\, \mu(d\theta)\, \nu(dx) = \int_A \int_B p(\theta, x)\, \nu(dx)\, \mu(d\theta) = \int_A \kappa(\theta)(B)\, \mu(d\theta).$$
+The right side is $(\mu \otimes \kappa)(A \times B) = \operatorname{swap}_*(\mu \otimes \kappa)(B \times A)$. With $B = X$ and $A = \Theta$, the total mass is $\int \kappa(\theta)(X)\, \mu(d\theta) < \infty$, so both measures are finite. The rectangles $B \times A$ form a $\pi$-system that generates the product $\sigma$-algebra and contains $X \times \Theta$, so $\nu \otimes \eta = \operatorname{swap}_*(\mu \otimes \kappa)$. The uniqueness proposition gives $\eta(x) = \kappa^\dagger(x)$ for $\nu$-a.e. $x$. $\square$
+
+The posterior is the prior times the likelihood $p(\theta, x)$, and the formula has no normalizing constant, because $p$ is the density with respect to the law $\nu$ of the data. For a countable $\Theta$, the hypothesis $\kappa(\theta) \ll \nu$ holds for each $\theta$ with $\mu(\{\theta\}) > 0$, so it holds $\mu$-a.e.
+
+::: mathlib
+`ProbabilityTheory.posterior_eq_withDensity` · `Mathlib.Probability.Kernel.Posterior`
+
+The hypothesis is `∀ᵐ ω ∂μ, κ ω ≪ κ ∘ₘ μ`, and the conclusion is `(κ†μ) x = μ.withDensity (fun ω ↦ κ.rnDeriv (Kernel.const _ (κ ∘ₘ μ)) ω x)` for a.e. `x`. The class `CountableOrCountablyGenerated Ω 𝓧` makes `Kernel.rnDeriv` jointly measurable. `posterior_eq_withDensity_of_countable` is the case of a countable `Ω`, with `(κ ω).rnDeriv (κ ∘ₘ μ) x`.
+
+<?decl ProbabilityTheory.posterior_eq_withDensity?>
+:::
 
 ### Examples
 
@@ -115,11 +184,27 @@ Mathlib follows these steps: `condCDF` for the real case, and `Measure.condKerne
 $$\kappa^\dagger(+)(\{\text{ill}\}) = \frac{0.01 \cdot 0.99}{0.01 \cdot 0.99 + 0.99 \cdot 0.05} = \frac{0.0099}{0.0594} = \frac{1}{6} \approx 0.167.$$
 A positive result raises the probability from $1\%$ to about $17\%$ only.
 
+**Example (A normal prior and a normal likelihood).** Let $\Theta = X = \mathbb{R}$, $\mu = \mathcal{N}(0, 1)$ and $\kappa(\theta) = \mathcal{N}(\theta, 1)$. Then $\nu = \mathcal{N}(0, 2)$, the law of the sum of two independent standard normal variables. Let $\phi_s$ be the density of $\mathcal{N}(0, s)$. The density of $\kappa(\theta)$ with respect to $\nu$ is $p(\theta, x) = \phi_1(x - \theta) / \phi_2(x)$, so Bayes' formula gives the density $\theta \mapsto \phi_1(x - \theta)\phi_1(\theta)/\phi_2(x)$ of $\kappa^\dagger(x)$ with respect to the Lebesgue measure. Since $-\frac12 (x - \theta)^2 - \frac12 \theta^2 = -(\theta - \frac{x}{2})^2 - \frac{x^2}{4}$,
+$$\frac{\phi_1(x - \theta)\phi_1(\theta)}{\phi_2(x)} = \frac{(2\pi)^{-1} e^{-(\theta - x/2)^2 - x^2/4}}{(4\pi)^{-1/2} e^{-x^2/4}} = \frac{1}{\sqrt{\pi}}\, e^{-(\theta - x/2)^2}.$$
+So $\kappa^\dagger(x) = \mathcal{N}(x/2, 1/2)$. After the observation $x = 3$, the best guess for $\theta$ is $1.5$, half way between the prior mean and the data.
+
+**Counterexample (Bayes' formula needs absolute continuity).** Let $\mu$ be the uniform law on $[0, 1]$ and $\kappa(\theta) = \delta_\theta$, an observation without noise. Then $\nu = \mu$, and $\kappa^\dagger(x) = \delta_x$ for $\nu$-a.e. $x$, since $\operatorname{swap}_*(\mu \otimes \kappa)$ is the law of $(U, U)$. But $\delta_\theta$ and $\nu$ are mutually singular, so the density of the absolutely continuous part of $\kappa(\theta)$ is $0$, and the right side of Bayes' formula is the zero measure. The hypothesis fails for every $\theta$.
+
 **Counterexample (The Borel-Kolmogorov paradox).** Let a point be uniform on the sphere $S^2$. Given that it is on the equator, its longitude is uniform. Given that it is on the meridian of longitude $0$ and its antipode, its latitude $\theta$ is not uniform: it has the density $\frac{1}{2}\cos\theta$ on $[-\pi/2, \pi/2]$, from the conditional distribution of the latitude given the longitude. The equator and a full meridian are congruent great circles, so the two answers show that a conditional law on one null event has no meaning. A conditional distribution is a kernel, defined a.e. for a given variable, and its value at one point depends on the variable.
 
 ### The library around it
 
-The directory `Mathlib/Probability/Kernel/Disintegration/` has the construction. `CondCDF.lean` does the real case for measures, `StandardBorel.lean` extends it to standard Borel spaces and to kernels, `Unique.lean` proves the uniqueness, and `Integral.lean` has the integral formulas, such as `setIntegral_condKernel`. `Kernel.condKernel` needs either a countable source or a countably generated $\sigma$-algebra, which is the `CountableOrCountablyGenerated` class.
+The directory `Mathlib/Probability/Kernel/Disintegration/` has the construction. `CondCDF.lean` does the real case for measures, `StandardBorel.lean` extends it to standard Borel spaces and to kernels, `Unique.lean` proves the uniqueness, and `Integral.lean` has the integral formulas. `Kernel.condKernel` needs either a countable source or a countably generated $\sigma$-algebra, which is the `CountableOrCountablyGenerated` class.
+
+The results of this section without a box:
+
+- `ProbabilityTheory.compProd_posterior_eq_map_swap`: the equation `(κ ∘ₘ μ) ⊗ₘ κ†μ = (μ ⊗ₘ κ).map Prod.swap`.
+- `ProbabilityTheory.ae_eq_posterior_of_compProd_eq`: a finite kernel that satisfies this equation is a.e. equal to `κ†μ`.
+- `ProbabilityTheory.posterior_comp_self`: for a Markov kernel, `κ†μ ∘ₘ (κ ∘ₘ μ) = μ`.
+- `ProbabilityTheory.posterior_comp`: the posterior of `η ∘ₖ κ` is `κ†μ ∘ₖ η†(κ ∘ₘ μ)`, a.e.
+- `ProbabilityTheory.Kernel.condKernel_apply_eq_condKernel`: `(fun b ↦ κ.condKernel (a, b)) =ᵐ[κ.fst a] (κ a).condKernel`.
+- `MeasureTheory.Measure.setIntegral_condKernel`: the iterated integral over `s ×ˢ t` against `ρ.condKernel` and `ρ.fst`, for `f` integrable on `s ×ˢ t`.
+- `ProbabilityTheory.setIntegral_condKernel`: the same formula at `a`, with `κ.condKernel (a, b)` and `κ.fst a`.
 
 Chapter 6 uses `condDistrib` to build `condExpKernel`, and the distribution function `ProbabilityTheory.cdf` of Chapter 4 is built from `condCDF` with the measure on `Unit × ℝ`.
 
@@ -131,7 +216,8 @@ Chapter 6 uses `condDistrib` to build `condExpKernel`, and the distribution func
 4. (B) Prove that $Y$ and $X$ are independent if and only if the conditional distribution of $Y$ given $X$ is a.e. constant.
 5. (B) Let $\Theta$ have the uniform law on $[0, 1]$, and given $\Theta = \theta$ let $X$ be the number of successes in $n$ Bernoulli trials with parameter $\theta$. Prove that the posterior given $X = k$ is the Beta law with parameters $k + 1$ and $n - k + 1$.
 6. (B) Let $(X, Y)$ have the density $f$ on $\mathbb{R}^2$. Prove that $\kappa(x)(dy) = f(x, y) / f_X(x)\, dy$ is a conditional kernel where $f_X(x) > 0$.
-7. (C) Compute the density of the latitude in the Borel-Kolmogorov paradox, with the change of variables to longitude and latitude.
+7. (B) Let $\mu = \mathcal{N}(0, s)$ and $\kappa(\theta) = \mathcal{N}(\theta, 1)$. Use Bayes' formula to prove $\kappa^\dagger(x) = \mathcal{N}\big(\frac{s x}{1 + s}, \frac{s}{1 + s}\big)$.
+8. (C) Compute the density of the latitude in the Borel-Kolmogorov paradox, with the change of variables to longitude and latitude.
 
 ### Notes and history
 

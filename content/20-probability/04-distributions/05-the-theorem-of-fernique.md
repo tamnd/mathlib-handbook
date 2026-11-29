@@ -5,9 +5,11 @@ modules:
   - Mathlib.Probability.Distributions.Fernique
   - Mathlib.Probability.Distributions.Gaussian.Fernique
 explains:
-  E3: [ProbabilityTheory.IsGaussian.exists_integrable_exp_sq]
-  E2: []
+  E3: [ProbabilityTheory.IsGaussian.exists_integrable_exp_sq, ProbabilityTheory.exists_integrable_exp_sq_of_map_rotation_eq_self]
+  E2: [ProbabilityTheory.lintegral_exp_mul_sq_norm_le_of_map_rotation_eq_self]
   E1: auto
+lower:
+  ProbabilityTheory.lintegral_exp_mul_sq_norm_le_of_map_rotation_eq_self: "Lemma 3, a technical step of the proof of exists_integrable_exp_sq_of_map_rotation_eq_self"
 families: []
 requires: [V03, V13, V15, V18, V20.C01, V20.C02, V20.C03]
 reads_with: []
@@ -122,6 +124,8 @@ So the identity of $E$ is in $L^p(\mu)$ for each finite $p$. This is `Probabilit
 
 ### The library around it
 
+- `ProbabilityTheory.lintegral_exp_mul_sq_norm_le_of_map_rotation_eq_self`: Mathlib states, for a probability measure with a rotation invariant square and a number `c` with `c ≤ μ {x | ‖x‖ ≤ a}` and `2⁻¹ < c`, that the integral of `exp (Fernique.logRatio c * a⁻¹ ^ 2 * ‖x‖ ^ 2)` is at most `exp (Fernique.logRatio c)` plus the series of the terms `exp (-2⁻¹ * log (c / (1 - c)) * 2 ^ n)`.
+
 The module `Mathlib.Probability.Distributions.Fernique` contains the part of the proof that does not mention Gaussian measures: the rotation `ContinuousLinearMap.rotation`, Lemma 1, the thresholds $t_n$ and the integral bound. The module `Mathlib.Probability.Distributions.Gaussian.Fernique` contains Lemma 4 as `ProbabilityTheory.IsGaussian.map_rotation_eq_self_of_forall_strongDual_eq_zero`, which uses the uniqueness theorem `MeasureTheory.Measure.ext_of_charFunDual` and the characteristic function `MeasureTheory.charFunDual` on the dual. The hypothesis is $\int L \, d\mu = 0$ for each $L$, and not $\int x \, d\mu = 0$, because the first moment is not known before the theorem. After the theorem, `ProbabilityTheory.IsGaussian.map_rotation_eq_self` gives the same result under the hypothesis $\int x \, d\mu = 0$.
 
 Lemma 5 is split in two. `ProbabilityTheory.IsGaussian.integral_dual_conv_map_neg_eq_zero` says that the convolution `μ ∗ μ.map (ContinuousLinearEquiv.neg ℝ)` is centered, and the instance `ProbabilityTheory.isGaussian_conv` says that it is Gaussian. `ProbabilityTheory.IsGaussian.integrable_exp_sq_of_conv_neg` passes from the convolution back to $\mu$ for each constant $C' < C$, with an inequality $\|x\|^2 \le (1 + \varepsilon)\|x - y\|^2 + (1 + 1/\varepsilon)\|y\|^2$ in place of the factor $2$ of the text. The theorem of Fernique itself uses $C' = C/2$, as the text does.
@@ -134,6 +138,7 @@ Lemma 5 is split in two. `ProbabilityTheory.IsGaussian.integral_dual_conv_map_ne
 4. (B) Show that the uniform law on $[-1, 1]$ satisfies the conclusion of the theorem of Fernique for each $C > 0$, but that its square is not rotation invariant. So the hypothesis of Lemma 1 is sufficient and not necessary.
 5. (B) Let $\mu$ be Gaussian on $E$ and let $C$ be as in the theorem. Show that $\mu(\|x\| > t) \le K e^{-C t^2}$ for all $t \ge 0$, with $K = \int \exp(C \|x\|^2) \, d\mu$.
 6. (C) Let $(\sigma_k)$ be a real sequence with $\sum_k \sigma_k^2 < \infty$, let $Z_k$ be independent with law $N(0, 1)$, and let $\mu$ be the law of the sequence $(\sigma_k Z_k)$ in $\ell^2$. Show that $\int \exp(C \|x\|^2) \, d\mu = \prod_k (1 - 2C\sigma_k^2)^{-1/2}$ for $C < 1/(2 \max_k \sigma_k^2)$, and that the product converges.
+7. (B) Let $\mu$ be a finite measure on $E$ with a rotation invariant square. Show that $R \circ R (x, y) = (-y, x)$ and that $R^4(x, y) = (-x, -y)$. Deduce that the image of $\mu$ under $x \mapsto -x$ is $\mu$. So the theorem for a rotation invariant square applies only to symmetric laws.
 
 ### Notes and history
 
