@@ -4,6 +4,10 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+### Added
+
+- A run of the workflow build by hand with the input `tag` builds the books of an old tag with the current workflow and attaches them to the release of the tag. The builds of v0.8.0 and v0.8.1 cannot pass on a re-run, because their workflow ran the tests before it installed Tectonic (#113).
+
 ### Changed
 
 - The commands `build` and `catalogue` of mlhb build several volumes at the same time, with the new option `--jobs` (default: the number of CPUs). The build of a tag takes about one quarter of the time (#112).

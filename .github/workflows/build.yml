@@ -3,6 +3,7 @@ name: build
 # Test mlhb and build the books. The job runs on each push to main, on each tag v*, on each pull request and by hand.
 # The job always builds the fixture library of tests/fixture as HTML, PDF and EPUB. When content/ has volumes, it also checks and builds them against the map of tamnd/mathlib, the companion tamnd/mathlib-lean and the index of Mathlib at the commits of EDITION, with the highlighted Lean of the companion (spec 12.5). It builds mlib of tamnd/mathlib-agent at the commit of EDITION, and with mlib it sets the Catalogue volumes of the catalogue line of EDITION (spec 06.4).
 # On a tag v*, the job attaches the books of content/ to the GitHub release of the tag, with their SHA-256 sums and a build provenance attestation.
+# A run by hand with the input tag builds the books of that tag with this workflow and attaches them to its release. Use it when the build of the tag failed because of a fault of the workflow of the tag. A re-run of the old run cannot help, because it uses the old workflow.
 # The job does not cache the Tectonic bundle. The books of a release must not come from a cache that another run wrote.
 on:
   push:
@@ -10,12 +11,17 @@ on:
     tags: ["v*"]
   pull_request:
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "A tag v* of this repository. The run builds the books of the tag and attaches them to its release."
+        required: false
+        default: ""
 
 permissions:
   contents: read
 
 concurrency:
-  group: build-${{ github.ref }}
+  group: build-${{ inputs.tag || github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' && !startsWith(github.ref, 'refs/tags/') }}
 
 env:
@@ -32,6 +38,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ inputs.tag || github.ref }}
           persist-credentials: false
       - name: edition
         id: ed
@@ -47,9 +54,9 @@ jobs:
             if ls -d content/[0-9][0-9]-*/ >/dev/null 2>&1; then echo "content=true"; fi
           } >> "$GITHUB_OUTPUT"
       - name: the tag matches EDITION
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.tag != ''
         env:
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ inputs.tag || github.ref_name }}
           VERSION: ${{ steps.ed.outputs.version }}
         run: |
           if [ "$TAG" != "v$VERSION" ]; then
@@ -158,7 +165,7 @@ jobs:
 
   release:
     name: release
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: startsWith(github.ref, 'refs/tags/v') || inputs.tag != ''
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -193,7 +200,7 @@ jobs:
         if: steps.books.outputs.found == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ inputs.tag || github.ref_name }}
         run: |
           if gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release upload "$TAG" out/build/* --clobber -R "$GITHUB_REPOSITORY"
