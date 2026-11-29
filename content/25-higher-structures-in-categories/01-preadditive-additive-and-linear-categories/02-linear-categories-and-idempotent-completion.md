@@ -3,6 +3,7 @@ title: Linear categories and idempotent completion
 kind: theory
 modules:
   - Mathlib.CategoryTheory.Linear.Basic
+  - Mathlib.CategoryTheory.Preadditive.Basic
   - Mathlib.CategoryTheory.Linear.LinearFunctor
   - Mathlib.CategoryTheory.Preadditive.Yoneda.Basic
   - Mathlib.CategoryTheory.Idempotents.Basic
@@ -12,7 +13,7 @@ modules:
   - Mathlib.CategoryTheory.Linear.Yoneda
   - Mathlib.CategoryTheory.Preadditive.Yoneda.Limits
 explains:
-  E3: [CategoryTheory.Linear, CategoryTheory.Functor.Linear, CategoryTheory.preadditiveYoneda, CategoryTheory.full_preadditiveYoneda, CategoryTheory.IsIdempotentComplete, CategoryTheory.Idempotents.isIdempotentComplete_iff_hasEqualizer_of_id_and_idempotent, CategoryTheory.Idempotents.Karoubi, CategoryTheory.Idempotents.toKaroubi, CategoryTheory.Idempotents.instIsIdempotentCompleteKaroubi, CategoryTheory.Idempotents.toKaroubi_isEquivalence]
+  E3: [CategoryTheory.Preadditive, CategoryTheory.Linear, CategoryTheory.Functor.Linear, CategoryTheory.preadditiveYoneda, CategoryTheory.full_preadditiveYoneda, CategoryTheory.IsIdempotentComplete, CategoryTheory.Idempotents.isIdempotentComplete_iff_hasEqualizer_of_id_and_idempotent, CategoryTheory.Idempotents.Karoubi, CategoryTheory.Idempotents.toKaroubi, CategoryTheory.Idempotents.instIsIdempotentCompleteKaroubi, CategoryTheory.Idempotents.toKaroubi_isEquivalence]
   E2: [CategoryTheory.Linear.preadditiveIntLinear, CategoryTheory.Linear.leftComp, CategoryTheory.Linear.instAlgebraEnd, CategoryTheory.Functor.mapLinearMap, CategoryTheory.preadditiveYonedaObj, CategoryTheory.faithful_preadditiveYoneda, CategoryTheory.preadditiveCoyoneda, CategoryTheory.Idempotents.idem_of_id_sub_idem, CategoryTheory.Idempotents.isIdempotentComplete_iff_idempotents_have_kernels, CategoryTheory.Idempotents.isIdempotentComplete_of_abelian, CategoryTheory.Idempotents.isIdempotentComplete_iff_opposite, CategoryTheory.Idempotents.Karoubi.Hom, CategoryTheory.Idempotents.fullyFaithfulToKaroubi, CategoryTheory.Idempotents.Karoubi.decompId, CategoryTheory.Idempotents.Karoubi.retract, CategoryTheory.Idempotents.instPreadditiveKaroubi, CategoryTheory.Idempotents.KaroubiKaroubi.equivalence]
   E1: auto
 families: []
@@ -29,11 +30,28 @@ reviewed_by: []
 
 ### Overview
 
-In many categories of algebra the morphisms form modules over a commutative ring, not only abelian groups. Such a category is *linear* over the ring. This section gives the definition, the linear functors, and the Yoneda embedding of a preadditive category into functors with values in abelian groups. The second half is about idempotents. An idempotent $p = p \circ p$ in a category of modules always has an image, and $X$ is the direct sum of the images of $p$ and $1 - p$. In a general category an idempotent need not split. The *Karoubi envelope* adds the missing images in a universal way.
+In many categories of algebra the morphisms form modules over a commutative ring, not only abelian groups. Such a category is *linear* over the ring. This section first states the definition of a preadditive category in full, with its first properties, because the rest of the volume uses it everywhere. It then gives the definition of a linear category, the linear functors, and the Yoneda embedding of a preadditive category into functors with values in abelian groups. The second half is about idempotents. An idempotent $p = p \circ p$ in a category of modules always has an image, and $X$ is the direct sum of the images of $p$ and $1 - p$. In a general category an idempotent need not split. The *Karoubi envelope* adds the missing images in a universal way.
 
 In the text $g \circ f$ is the textbook composite, and Mathlib writes `f ≫ g`.
 
 ### Definitions
+
+**Definition (Preadditive category).** A category $C$ is *preadditive* if each set $\mathrm{Hom}(X, Y)$ carries the structure of an abelian group, and composition is bilinear: for $f, f' : X \to Y$ and $g, g' : Y \to Z$,
+$$(g + g') \circ f = g \circ f + g' \circ f, \qquad g \circ (f + f') = g \circ f + g \circ f'.$$
+
+The definition captures the one feature that abelian groups, modules and sheaves of modules share: two parallel morphisms have a sum, and composition distributes over the sum. Volume 24, Chapter 8 gave the definition. This section states its first properties in full, because each later chapter uses them.
+
+The first properties follow from the two laws. Fix $g : Y \to Z$. The map $f \mapsto g \circ f$ is a homomorphism of groups $\mathrm{Hom}(X, Y) \to \mathrm{Hom}(X, Z)$ by the second law. A group homomorphism preserves $0$, negatives and integer multiples. So $g \circ 0 = 0$, $g \circ (-f) = -(g \circ f)$, $g \circ (n f) = n (g \circ f)$ and $g \circ \sum_i f_i = \sum_i g \circ f_i$ for a finite family. The first law gives the same rules on the other side. In particular, the zero elements $0 : X \to Y$ are zero morphisms in the sense of Volume 24, Chapter 8: $g \circ 0 = 0$ and $0 \circ f = 0$. For each object $X$, the set $\mathrm{End}(X)$ is a ring, with the sum of $\mathrm{Hom}(X, X)$, the product $g f = g \circ f$ and the unit $1_X$. The two laws are the two distributive laws of this ring.
+
+A morphism $f : X \to Y$ is a monomorphism if and only if $f \circ g = 0$ implies $g = 0$ for each $g : W \to X$. Indeed, $f \circ g = f \circ h$ holds if and only if $f \circ (g - h) = 0$. Dually, $f$ is an epimorphism if and only if $g \circ f = 0$ implies $g = 0$. The opposite category $C^{\mathrm{op}}$ is preadditive with the same groups, since the two laws exchange their roles.
+
+::: mathlib
+`CategoryTheory.Preadditive` · `Mathlib.CategoryTheory.Preadditive.Basic`
+
+A class on a category with the field `homGroup`, an instance `AddCommGroup (X ⟶ Y)`, and the two laws `Preadditive.add_comp` and `Preadditive.comp_add`, in the order `f ≫ g` of Mathlib. The first properties are the simp lemmas `Preadditive.comp_neg`, `Preadditive.neg_comp`, `Preadditive.comp_sub`, `Preadditive.comp_zsmul` and `Preadditive.comp_sum`, the instance `Preadditive.preadditiveHasZeroMorphisms`, and the tests `Preadditive.mono_iff_cancel_zero` and `Preadditive.epi_iff_cancel_zero`. Mathlib asks for the group structure as data. Section 1 shows that binary biproducts fix this structure, so in an additive category there is no choice.
+
+<?decl CategoryTheory.Preadditive?>
+:::
 
 **Definition (Linear category).** Let $R$ be a semiring and $C$ a preadditive category. An *$R$-linear structure* on $C$ is an $R$-module structure on each $\mathrm{Hom}(X, Y)$ such that $g \circ (r f) = r (g \circ f)$ and $(r g) \circ f = r (g \circ f)$ for all $r \in R$.
 
@@ -83,6 +101,12 @@ Let $C$ be idempotent complete. The functor $\iota$ is full and faithful, so it 
 Apply the theorem to $\mathrm{Kar}(C)$, which is idempotent complete. Then $\iota : \mathrm{Kar}(C) \to \mathrm{Kar}(\mathrm{Kar}(C))$ is an equivalence. This is `KaroubiKaroubi.equivalence`.
 
 ### Examples
+
+**Example (Abelian groups and modules).** Let $R$ be a ring. For $R$-modules $M$ and $N$, the set $\mathrm{Hom}_R(M, N)$ is an abelian group under the pointwise sum $(f + f')(m) = f(m) + f'(m)$. Let $f, f' : L \to M$ and $g, g' : M \to N$. For $l \in L$, $((g + g') \circ f)(l) = g(f(l)) + g'(f(l))$, which is $(g \circ f + g' \circ f)(l)$. Also $(g \circ (f + f'))(l) = g(f(l) + f'(l)) = g(f(l)) + g(f'(l))$, because $g$ is additive. So both laws hold, and `ModuleCat R` is preadditive, by the instance `ModuleCat.instPreadditive`. The second law needs that $g$ is a homomorphism. For all functions $\mathbb{Z} \to \mathbb{Z}$ with the pointwise sum it fails: with $g(x) = x^2$ and $f = f' = 1_{\mathbb{Z}}$, $g \circ (f + f')$ sends $1$ to $4$, and $g \circ f + g \circ f'$ sends $1$ to $2$. The case $R = \mathbb{Z}$ gives the abelian groups, with the instance `AddCommGrpCat.instPreadditive`.
+
+**Example (A ring is a preadditive category with one object).** Let $R$ be a ring. Let $C_R$ have one object $\ast$, with $\mathrm{Hom}(\ast, \ast) = R$ and composition $g \circ f = g f$. The identity is $1$. The two laws of a preadditive category are the two distributive laws $(g + g') f = g f + g' f$ and $g (f + f') = g f + g f'$. Conversely, if $C$ is preadditive with one object $\ast$, then $\mathrm{End}(\ast)$ is a ring, and $C = C_{\mathrm{End}(\ast)}$. So a ring is the same thing as a preadditive category with one object. For $R = \mathbb{Z}$, the morphism $3$ is a monomorphism, since $3 g = 0$ implies $g = 0$ in $\mathbb{Z}$. The morphism $2$ in $C_{\mathbb{Z}/4}$ is not a monomorphism, since $2 \cdot 2 = 0$ with $2 \neq 0$.
+
+**Counterexample (Sets).** The category of sets has no preadditive structure. An abelian group is not empty, since it contains $0$. But $\mathrm{Hom}(\{\ast\}, \emptyset)$ is empty.
 
 **Example (Modules over a commutative ring).** Let $R$ be commutative. Then `ModuleCat R` is $R$-linear, the action on $\mathrm{Hom}(M, N)$ being $(r f)(m) = r f(m)$. It is abelian, so it is idempotent complete. A splitting of $p$ is the submodule $p(M)$, with the inclusion and the map $m \mapsto p(m)$.
 
@@ -137,7 +161,8 @@ Common errors of a learner:
 3. (B) Let $C$ be preadditive and idempotent complete, with binary biproducts. Let $p$ split through $Y$ and $1 - p$ split through $Z$. Show that $X \cong Y \oplus Z$. *Hint:* use the total identity of Section 1.
 4. (B) Prove that $C$ is idempotent complete if and only if $C^{\mathrm{op}}$ is idempotent complete.
 5. (B) Let $R$ be a commutative ring and $C$ an $R$-linear category. Show that the opposite category is $R$-linear with the same modules of morphisms.
-6. (C) Let $R$ be a ring. Show that the Karoubi envelope of the category of free $R$-modules of finite rank is equivalent to the category of finitely generated projective $R$-modules.
+6. (B) Show that the category of pointed sets has zero morphisms but no preadditive structure. *Hint:* in a preadditive category a binary product is a biproduct, by Volume 24, Chapter 8. Compare the product and the coproduct of two copies of the two-point pointed set.
+7. (C) Let $R$ be a ring. Show that the Karoubi envelope of the category of free $R$-modules of finite rank is equivalent to the category of finitely generated projective $R$-modules.
 
 ### Notes and history
 
