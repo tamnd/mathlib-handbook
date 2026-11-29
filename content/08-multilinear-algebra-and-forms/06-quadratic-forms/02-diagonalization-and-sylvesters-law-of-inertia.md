@@ -8,8 +8,8 @@ modules:
   - Mathlib.LinearAlgebra.QuadraticForm.Radical
   - Mathlib.LinearAlgebra.QuadraticForm.Signature
 explains:
-  E3: [QuadraticForm.equivalent_one_zero_neg_one_weighted_sum_squared, sigPos, QuadraticForm.sigPos_of_equiv_weightedSumSquares]
-  E2: [sigNeg, QuadraticMap.Equivalent.sigPos_eq, QuadraticMap.Equivalent.sigNeg_eq, QuadraticForm.sigPos_weightedSumSquares, QuadraticForm.sigNeg_weightedSumSquares, QuadraticForm.sigPos_add_finrank_le_of_nonpos, QuadraticForm.sigPos_add_sigNeg_add_radical, le_sigPos_of_posDef, QuadraticMap.radical, QuadraticMap.radical_eq_ker_polarBilin, QuadraticForm.radical_weightedSumSquares, QuadraticForm.equivalent_weightedSumSquares_of_isAlgClosed, QuadraticForm.equivalent_of_isAlgClosed, QuadraticForm.equivalent_one_neg_one_weighted_sum_squared, QuadraticMap.toBilin]
+  E3: [QuadraticForm.equivalent_weightedSumSquares_of_isAlgClosed, QuadraticForm.equivalent_one_zero_neg_one_weighted_sum_squared, sigPos, QuadraticForm.sigPos_of_equiv_weightedSumSquares]
+  E2: [sigNeg, QuadraticMap.Equivalent.sigPos_eq, QuadraticMap.Equivalent.sigNeg_eq, QuadraticForm.sigPos_weightedSumSquares, QuadraticForm.sigNeg_weightedSumSquares, QuadraticForm.sigPos_add_finrank_le_of_nonpos, QuadraticForm.sigPos_add_sigNeg_add_radical, le_sigPos_of_posDef, QuadraticMap.radical, QuadraticMap.radical_eq_ker_polarBilin, QuadraticForm.radical_weightedSumSquares, QuadraticForm.equivalent_of_isAlgClosed, QuadraticForm.equivalent_one_neg_one_weighted_sum_squared, QuadraticMap.toBilin]
   E1: auto
 families: []
 requires: [V08.C05]
@@ -95,14 +95,18 @@ The coordinate map $V \to K^n$ is an isometric isomorphism onto the weighted sum
 
 <?decl QuadraticForm.radical_weightedSumSquares?>
 
-**Corollary (Algebraically closed fields).** If $K$ is algebraically closed with $2 \neq 0$, then each quadratic form of rank $r$ is equivalent to $x_1^2 + \dots + x_r^2$. Two forms on $V$ are equivalent if and only if they have the same rank.
+**Theorem (Algebraically closed fields).** Let $K$ be an algebraically closed field with $2 \neq 0$, and let $Q$ be a quadratic form on $V$, with $\dim V = n$. Suppose that the associated form $B_Q$ is left-separating: $B_Q(x, y) = 0$ for all $y$ implies $x = 0$. Then $Q$ is equivalent to the sum of squares $x_1^2 + \dots + x_n^2$ on $K^n$. More generally, each form of rank $r$ is equivalent to $x_1^2 + \dots + x_r^2$ on $K^n$, and two forms on $V$ are equivalent if and only if they have the same rank.
 
-*Proof.* Diagonalize, and order the basis so that $w_1, \dots, w_r$ are the nonzero weights. Pick $c_i$ with $c_i^2 = w_i$ and replace $v_i$ by $v_i / c_i$; the new weight is $w_i / c_i^2 = 1$. Equivalent forms have the same rank, since an isometric isomorphism maps the radical onto the radical. $\square$
+*Proof.* By the diagonalization theorem there are a basis $v_1, \dots, v_n$ and weights $w_i$ with $Q(\sum_i x_i v_i) = \sum_i w_i x_i^2$. Then $B_Q = \frac12 \operatorname{polar}_Q$ is $B_Q(x, y) = \sum_i w_i x_i y_i$ in these coordinates. If some $w_j = 0$, then $B_Q(v_j, y) = w_j y_j = 0$ for all $y$, so $v_j = 0$ by the hypothesis, which is false for a basis vector. So all the weights are nonzero. Since $K$ is algebraically closed, the polynomial $X^2 - w_j$ has a root $c_j$, and $c_j \neq 0$ since $w_j \neq 0$. Put $u_j = v_j / c_j$. Then $u_1, \dots, u_n$ is a basis, and
+$$Q\Big(\sum_j x_j u_j\Big) = \sum_j w_j \frac{x_j^2}{c_j^2} = \sum_j x_j^2.$$
+So the coordinate map of this basis is an isometric isomorphism from $(V, Q)$ to $K^n$ with the sum of squares.
+
+For a form of rank $r$, order the basis so that $w_1, \dots, w_r$ are the nonzero weights; by the proposition on the radical of a diagonal form there are exactly $r$ of them. Rescale $v_1, \dots, v_r$ as above and keep $v_{r+1}, \dots, v_n$. The coordinate map is then an isometric isomorphism onto $x_1^2 + \dots + x_r^2$. Finally, let $f : V \to V$ be an isometric isomorphism from $Q_1$ to $Q_2$. Then $Q_2(f x) = Q_1(x)$ and $\operatorname{polar}_{Q_2}(f x, f y) = \operatorname{polar}_{Q_1}(x, y)$. Since $f$ is surjective, $x$ is in the radical of $Q_1$ if and only if $f x$ is in the radical of $Q_2$. So $f$ maps the radical onto the radical, and the two ranks agree. Conversely, two forms of the same rank $r$ are both equivalent to $x_1^2 + \dots + x_r^2$, so they are equivalent. $\square$
 
 ::: mathlib
 `QuadraticForm.equivalent_weightedSumSquares_of_isAlgClosed` · `Mathlib.LinearAlgebra.QuadraticForm.AlgClosed`
 
-If the associated form is separating, `Q` is equivalent to the sum of all squares, and `equivalent_of_isAlgClosed` compares two such forms.
+For `IsAlgClosed K`, `Invertible (2 : K)` and a finite-dimensional `M`, the hypothesis `LinearMap.SeparatingLeft (QuadraticMap.associated Q)` gives `QuadraticMap.Equivalent Q (QuadraticMap.weightedSumSquares K 1)`, the sum of squares with the weight $1$ at each index. The lemma `QuadraticForm.equivalent_of_isAlgClosed` deduces that two such forms are equivalent. The index of this edition has no declaration for the degenerate case of rank $r$.
 
 <?decl QuadraticForm.equivalent_weightedSumSquares_of_isAlgClosed?>
 :::
@@ -173,6 +177,12 @@ In the coordinates $u = x + y$, $v = y + z$, $w = z$, from a matrix of determina
 
 **Counterexample (The signature does not classify over $\mathbb{Q}$).** The forms $x^2 + y^2$ and $x^2 + 2 y^2$ on $\mathbb{Q}^2$ are positive definite, with signature $(2, 0)$. Their associated matrices have the determinants $1$ and $2$, which differ by a factor that is not a square in $\mathbb{Q}$. By the discriminant corollary of Chapter 5, Section 1, the forms are not equivalent over $\mathbb{Q}$. Over $\mathbb{R}$ they are equivalent by $y \mapsto y / \sqrt 2$.
 
+**Example (The form $x y$ over $\mathbb{C}$).** On $\mathbb{C}^2$ let $Q(x, y) = x y$. The associated form has the matrix $\begin{pmatrix} 0 & 1/2 \\ 1/2 & 0 \end{pmatrix}$ with determinant $-\frac14 \neq 0$, so it is left-separating, and the theorem applies. Explicitly,
+$$x y = \Big(\frac{x + y}{2}\Big)^2 - \Big(\frac{x - y}{2}\Big)^2 = \Big(\frac{x + y}{2}\Big)^2 + \Big(\frac{i (x - y)}{2}\Big)^2.$$
+The substitution $u = \frac{x + y}{2}$, $v = \frac{i (x - y)}{2}$ has the matrix $\begin{pmatrix} 1/2 & 1/2 \\ i/2 & -i/2 \end{pmatrix}$ with determinant $-\frac{i}{4} - \frac{i}{4} = -\frac{i}{2} \neq 0$. So $x y$ is equivalent to $u^2 + v^2$ over $\mathbb{C}$.
+
+**Counterexample (Both hypotheses are needed).** On $\mathbb{C}^2$ the form $x^2$ has the polar $2 x x'$, so $e_2$ is in the radical and the associated form is not left-separating. Its rank is $1$, and $x^2 + y^2$ has rank $2$, so the two forms are not equivalent. Over $\mathbb{R}$, which is not algebraically closed, $x^2 + y^2$ and $x^2 - y^2$ both have rank $2$. They are not equivalent: $x^2 - y^2$ vanishes at $(1, 1)$, but $x^2 + y^2$ is anisotropic, and an isometric isomorphism maps isotropic vectors to isotropic vectors.
+
 ### The library around it
 
 The invariants `sigPos` and `sigNeg` are in `Mathlib.LinearAlgebra.QuadraticForm.Signature`, the normal forms in the files `.Real` and `.AlgClosed`. The index of this edition has no declaration for the classification of quadratic forms over $\mathbb{Q}$ or over finite fields.
@@ -185,6 +195,7 @@ The invariants `sigPos` and `sigNeg` are in `Mathlib.LinearAlgebra.QuadraticForm
 4. (B) Diagonalize $Q(x, y, z) = x y + y z + z x$ over $\mathbb{R}$ and find its signature. Hint: first substitute $x = u + v$, $y = u - v$.
 5. (B) Show that a real form $Q$ is positive definite if and only if $p(Q) = \dim V$. Hint: use the lemma with $U$ spanned by one vector.
 6. (C) Let $Q$ be a real nondegenerate form with signature $(p, q)$. Show that the largest dimension of a totally isotropic subspace, a subspace on which $Q$ is zero, is $\min(p, q)$. Hint: the lemma and its analogue for $-Q$.
+7. (B) Show that the forms $x^2 + y^2 + z^2$ and $x y + z^2$ on $\mathbb{C}^3$ are equivalent, and give an isometric isomorphism. Hint: use the example on $x y$.
 
 ### Notes and history
 

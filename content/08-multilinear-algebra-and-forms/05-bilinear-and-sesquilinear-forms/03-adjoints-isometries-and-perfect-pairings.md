@@ -8,8 +8,9 @@ modules:
   - Mathlib.LinearAlgebra.PerfectPairing.Basic
   - Mathlib.LinearAlgebra.PerfectPairing.Restrict
   - Mathlib.LinearAlgebra.BilinearForm.DualLattice
+  - Mathlib.LinearAlgebra.BilinearForm.Properties
 explains:
-  E3: [LinearMap.BilinForm.IsometryEquiv, LinearMap.IsPerfPair]
+  E3: [LinearMap.BilinForm.IsometryEquiv, LinearMap.IsPerfPair, LinearMap.BilinForm.leftAdjointOfNondegenerate]
   E2: [LinearMap.BilinForm.comp, LinearMap.BilinForm.congr, LinearMap.BilinForm.compLeft, LinearMap.BilinForm.Isometry, LinearMap.BilinForm.Equivalent, LinearMap.BilinForm.isometryEquivOfCompLinearEquiv, LinearMap.BilinForm.ext_basis, LinearMap.BilinForm.sum_repr_mul_repr_mul, LinearMap.toPerfPair, LinearMap.IsPerfPair.of_injective, LinearMap.IsPerfPair.nondegenerate, Module.finrank_of_isPerfPair, LinearMap.IsPerfPair.dualEval]
   E1: auto
 families: []
@@ -39,6 +40,20 @@ $$B(\psi x, y) = B(x, \varphi y) \quad \text{for all } x, y \in M.$$
 Then $\psi$ is a left adjoint of $\varphi$, and $\varphi$ is a right adjoint of $\psi$.
 
 <?decl LinearMap.IsAdjointPair?>
+
+**Definition (Left adjoint).** Let $B$ be a nondegenerate form on a vector space $V$ of finite dimension over a field $K$, and let $\varphi : V \to V$ be linear. The left adjoint $\varphi^*$ of $\varphi$ is the unique linear map with
+$$B(\varphi^* x, y) = B(x, \varphi y) \quad \text{for all } x, y \in V.$$
+The theorem on the existence of adjoints below shows that this map exists and is unique.
+
+The adjoint moves a map from the right argument of the form to the left one. For the dot product it is the transpose, and for a general form it is a twisted transpose, given by the formula of that theorem. The first properties follow from uniqueness: each map $\psi$ with $B(\psi x, y) = B(x, \varphi y)$ for all $x, y$ is $\varphi^*$. So the identity is its own left adjoint. For an isometric isomorphism $g$, $B(g^{-1} x, y) = B(g g^{-1} x, g y) = B(x, g y)$, so $g^* = g^{-1}$. The rules $(\varphi \chi)^* = \chi^* \varphi^*$ and $(a \varphi + \chi)^* = a \varphi^* + \chi^*$ follow in the same way (Exercise 1).
+
+::: mathlib
+`LinearMap.BilinForm.leftAdjointOfNondegenerate` · `Mathlib.LinearAlgebra.BilinearForm.Properties`
+
+For `b : B.Nondegenerate` on a finite-dimensional space, `B.leftAdjointOfNondegenerate b φ` is defined as `symmCompOfNondegenerate (B.compRight φ) B b`, the construction through $V \simeq V^*$ of the proof below. The lemma `LinearMap.BilinForm.isAdjointPairLeftAdjointOfNondegenerate` says that it is a left adjoint, and `LinearMap.BilinForm.isAdjointPair_iff_eq_of_nondegenerate` says that it is the only one.
+
+<?decl LinearMap.BilinForm.leftAdjointOfNondegenerate?>
+:::
 
 **Definition (Isometry).** An isometry $f : (M_1, B_1) \to (M_2, B_2)$ is a linear map with $B_2(f x, f y) = B_1(x, y)$ for all $x, y$. An isometric isomorphism is a bijective isometry. The forms are equivalent if an isometric isomorphism exists.
 
@@ -104,8 +119,6 @@ From here on, $V$ is a vector space of finite dimension over a field $K$ and $B$
 
 *Proof.* Fix $x$. The map $y \mapsto B(x, \varphi y)$ is a linear form on $V$. By Section 1, the map $\beta : V \to V^*$, $z \mapsto B(z, -)$, is an isomorphism, so there is a unique $\psi x \in V$ with $B(\psi x, y) = B(x, \varphi y)$ for all $y$. Explicitly $\psi x = \beta^{-1}(B(x, -) \circ \varphi)$, a composite of linear maps, so $\psi$ is linear. Uniqueness: if $\psi'$ is another left adjoint, then $B(\psi x - \psi' x, y) = 0$ for all $y$, so $\psi x = \psi' x$. For the matrix, $B(\psi x, y) = x^{\mathsf{T}} \Psi^{\mathsf{T}} A y$ and $B(x, \varphi y) = x^{\mathsf{T}} A \Phi y$. These agree for all $x, y$ if and only if $\Psi^{\mathsf{T}} A = A \Phi$, that is $\Psi^{\mathsf{T}} = A \Phi A^{-1}$; transposing gives the formula. $\square$
 
-<?decl LinearMap.BilinForm.leftAdjointOfNondegenerate?>
-
 <?decl LinearMap.BilinForm.isAdjointPair_iff_eq_of_nondegenerate?>
 
 In the same way each $\psi$ has a unique right adjoint. For the dot product $A = I$, and the adjoint is the transpose.
@@ -154,6 +167,10 @@ The converse direction, with `FiniteDimensional K M` and the two injectivity hyp
 $$\Psi = A \Phi^{\mathsf{T}} A = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} \begin{pmatrix} a & c \\ b & d \end{pmatrix} \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} = \begin{pmatrix} a & -c \\ -b & d \end{pmatrix}.$$
 So $\Phi$ is self-adjoint exactly when $c = -b$, not when $\Phi$ is symmetric.
 
+**Example (The adjoint for the determinant form).** On $K^2$ let $\omega$ have the matrix $A = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$. Then $A^{\mathsf{T}} = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ and $A^{\mathsf{T}} A = I$, so $(A^{\mathsf{T}})^{-1} = A$. For $\Phi = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$,
+$$\Psi = A \Phi^{\mathsf{T}} A^{\mathsf{T}} = \begin{pmatrix} b & d \\ -a & -c \end{pmatrix} \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} = \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}.$$
+This is the adjugate of $\Phi$, so $\Psi \Phi = \det(\Phi) I$ and $\Phi + \Psi = (a + d) I$. The map $\Phi$ is self-adjoint exactly when $b = c = 0$ and $a = d$, that is, when $\Phi$ is a scalar matrix. For $a = d = 1$, $b = 2$ and $c = 0$, check one value: $\omega(\Psi e_1, e_2) = \omega(e_1, e_2) = 1$ and $\omega(e_1, \Phi e_2) = \omega(e_1, (2, 1)) = 1$.
+
 **Example ($\mathrm{Sp}_2 = \mathrm{SL}_2$).** Let $\omega(x, y) = x_1 y_2 - x_2 y_1$ on $K^2$. Since $\omega(x, y)$ is the determinant of the matrix with the columns $x$ and $y$, $\omega(P x, P y) = \det P \cdot \omega(x, y)$ for each matrix $P$. So $P$ is an isometry of $\omega$ if and only if $\det P = 1$. In dimension 2 the symplectic group is the special linear group.
 
 **Counterexample (Nondegenerate but not perfect).** On $\mathbb{Z}$ let $p(a, b) = 2 a b$. If $p(a, b) = 0$ for all $b$, then $a = 0$, so $p$ is nondegenerate. But $a \mapsto p(a, -)$ has image the forms $b \mapsto 2 a b$, which misses the identity form $b \mapsto b$. So $p$ is not perfect. Over a ring, nondegenerate is weaker than perfect.
@@ -176,6 +193,7 @@ The file `Mathlib.LinearAlgebra.BilinearForm.DualLattice` defines the dual of a 
 4. (B) Show that the forms with matrices $\operatorname{diag}(1, 1)$ and $\operatorname{diag}(1, 3)$ on $\mathbb{Q}^2$ are not equivalent. Hint: the discriminant of Section 1.
 5. (B) For a nondegenerate $B$ with matrix $A$, find the matrix condition for $\varphi$ to be self-adjoint and for it to be skew-adjoint. Hint: use the formula for $\Psi$.
 6. (C) Let $B$ be a nondegenerate form on $V$ of finite dimension. Show that $B$ is reflexive if and only if, for each map $\varphi$, the left and right adjoints of $\varphi$ agree. Hint: for the converse, define $\sigma$ by $B(y, x) = B(\sigma x, y)$, show that $\sigma$ commutes with every linear map, and deduce $B(y, x) = \varepsilon B(x, y)$ for a scalar $\varepsilon$.
+7. (A) On $\mathbb{Q}^2$ let $B$ have the matrix $A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$, and let $\Phi = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$. Compute the left adjoint $\Psi$ and check $\Psi^{\mathsf{T}} A = A \Phi$. Hint: $(A^{\mathsf{T}})^{-1} = \begin{pmatrix} 1 & 0 \\ -1 & 1 \end{pmatrix}$.
 
 ### Notes and history
 

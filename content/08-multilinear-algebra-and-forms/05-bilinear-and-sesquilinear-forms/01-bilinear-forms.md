@@ -7,8 +7,8 @@ modules:
   - Mathlib.LinearAlgebra.SesquilinearForm.Basic
   - Mathlib.LinearAlgebra.SesquilinearForm.Star
 explains:
-  E3: [LinearMap.BilinForm.IsSymm, LinearMap.BilinForm.Nondegenerate]
-  E2: [LinearMap.BilinForm.IsRefl, LinearMap.BilinForm.IsAlt, LinearMap.BilinForm.IsAlt.neg_eq, LinearMap.BilinForm.IsSymm.polarization, LinearMap.BilinForm.flip, LinearMap.BilinForm.isSymm_iff_flip, LinearMap.BilinForm.restrict, LinearMap.BilinForm.add_left, LinearMap.SeparatingLeft, LinearMap.Nondegenerate, LinearMap.IsSymm, LinearMap.isAlt_iff_eq_neg_flip, LinearMap.BilinForm.toDual, LinearMap.BilinForm.dualBasis, LinearMap.BilinForm.Nondegenerate.ker_eq_bot]
+  E3: [LinearMap.BilinForm.IsSymm, LinearMap.BilinForm.Nondegenerate, LinearMap.BilinForm, LinearMap.BilinForm.IsAlt]
+  E2: [LinearMap.BilinForm.IsRefl, LinearMap.BilinForm.IsAlt.neg_eq, LinearMap.BilinForm.IsSymm.polarization, LinearMap.BilinForm.flip, LinearMap.BilinForm.isSymm_iff_flip, LinearMap.BilinForm.restrict, LinearMap.BilinForm.add_left, LinearMap.SeparatingLeft, LinearMap.Nondegenerate, LinearMap.IsSymm, LinearMap.isAlt_iff_eq_neg_flip, LinearMap.BilinForm.toDual, LinearMap.BilinForm.dualBasis, LinearMap.BilinForm.Nondegenerate.ker_eq_bot]
   E1: auto
 families: []
 requires: [V08.C01, V07.C03, V07.C04, V07.C06]
@@ -36,9 +36,15 @@ Let $R$ be a commutative ring and let $M$ be an $R$-module.
 
 **Definition (Bilinear form).** A bilinear form on $M$ is a map $B : M \times M \to R$ that is linear in each argument when the other is fixed.
 
-In Mathlib a form is `LinearMap.BilinForm R M`, an abbreviation for `M →ₗ[R] M →ₗ[R] R`, so `B x y` is $B(x, y)$; the rules `add_left` and its relatives are `simp` lemmas.
+A bilinear form measures pairs of vectors by scalars: the dot product gives lengths and angles, and the determinant form gives signed areas. The values lie in $R$, so they can be compared across bases, and the theory of a form on a free module becomes the theory of its matrix up to congruence. The first properties follow from linearity in each argument. $B(0, y) = 0 = B(x, 0)$ and $B(-x, y) = -B(x, y)$. For finite sums, $B(\sum_i a_i x_i, \sum_j b_j y_j) = \sum_{i, j} a_i b_j B(x_i, y_j)$, so on a free module a form is fixed by its values on pairs of basis vectors. The forms on $M$ form an $R$-module with the operations on values. A form is the same as a linear map $M \to M^*$, $x \mapsto B(x, -)$.
+
+::: mathlib
+`LinearMap.BilinForm` · `Mathlib.LinearAlgebra.BilinearMap`
+
+An abbreviation for `M →ₗ[R] M →ₗ[R] R`, so `B x y` is $B(x, y)$, and the rules `add_left` and its relatives are `simp` lemmas. Two forms are equal when they have the same values, by `LinearMap.BilinForm.ext`.
 
 <?decl LinearMap.BilinForm?>
+:::
 
 <?decl LinearMap.BilinForm.add_left?>
 
@@ -58,7 +64,9 @@ The linear equivalence from forms to `Matrix n n R` for a finite basis `b`; its 
 
 **Definition (Symmetric, alternating, reflexive).** A form $B$ is symmetric if $B(x, y) = B(y, x)$, alternating if $B(x, x) = 0$, skew-symmetric if $B(x, y) = -B(y, x)$, and reflexive if $B(x, y) = 0$ implies $B(y, x) = 0$, for all $x, y$.
 
-Symmetric and alternating forms are reflexive. A form is symmetric exactly when $A^{\mathsf{T}} = A$.
+Symmetric and alternating forms are reflexive: for an alternating form this follows from the skew-symmetry of the proposition below, since $B(y, x) = -B(x, y)$. A form is symmetric exactly when $A^{\mathsf{T}} = A$.
+
+An alternating form measures an oriented area: the condition $B(x, x) = 0$ says that a vector spans no area with itself. The first properties are $B(x, y) = -B(y, x)$ (proposition below), so the matrix in a basis has a zero diagonal and $A^{\mathsf{T}} = -A$. The alternating forms are a submodule of the forms, and the restriction of an alternating form to a submodule is alternating.
 
 ::: mathlib
 `LinearMap.BilinForm.IsSymm` · `Mathlib.LinearAlgebra.BilinearForm.Properties`
@@ -72,7 +80,13 @@ A structure with one field `eq : ∀ x y, B x y = B y x`. By `isSymm_iff_flip`, 
 
 <?decl LinearMap.BilinForm.isSymm_iff_flip?>
 
+::: mathlib
+`LinearMap.BilinForm.IsAlt` · `Mathlib.LinearAlgebra.BilinearForm.Properties`
+
+The proposition `B.IsAlt`, defined as `LinearMap.IsAlt B`, which is `∀ x, B x x = 0`. The lemma `LinearMap.BilinForm.IsAlt.self_eq_zero` reads off the value, and `LinearMap.BilinForm.IsAlt.isRefl` says that an alternating form is reflexive.
+
 <?decl LinearMap.BilinForm.IsAlt?>
+:::
 
 <?decl LinearMap.BilinForm.IsRefl?>
 
@@ -181,6 +195,16 @@ A sesquilinear form is `B : M →ₛₗ[I] M →ₗ[R] R`, semilinear in the fir
 
 **Counterexample (Skew-symmetric but not alternating).** Over $\mathbb{F}_2$ the form $B(x, y) = x y$ on $\mathbb{F}_2$ is symmetric, and since $-1 = 1$ it is also skew-symmetric. But $B(1, 1) = 1 \neq 0$, so it is not alternating. The hypothesis on $2$ in the proposition is necessary.
 
+**Example (The dot product).** On $\mathbb{R}^n$ the form $B(x, y) = \sum_i x_i y_i$ has the identity matrix in the standard basis. It is symmetric and nondegenerate, and $B(x, x) = \sum_i x_i^2 > 0$ for $x \neq 0$. So it is not alternating, and no nonzero vector is orthogonal to itself.
+
+**Example (A form from a matrix).** On $\mathbb{Q}^2$ let $A = \begin{pmatrix} 1 & 2 \\ 0 & 3 \end{pmatrix}$, so $B(x, y) = x_1 y_1 + 2 x_1 y_2 + 3 x_2 y_2$. Then $B(e_1, e_2) = 2$ and $B(e_2, e_1) = 0$, so $B$ is not reflexive, and so it is neither symmetric nor alternating. Since $\det A = 3 \neq 0$, it is nondegenerate. In the basis $f_1 = e_1$, $f_2 = e_1 + e_2$ the values are $B(f_1, f_1) = 1$, $B(f_1, f_2) = 1 + 2 = 3$, $B(f_2, f_1) = 1 + 0 = 1$ and $B(f_2, f_2) = 1 + 2 + 0 + 3 = 6$. With $P = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ this is
+$$P^{\mathsf{T}} A P = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix} \begin{pmatrix} 1 & 2 \\ 0 & 3 \end{pmatrix} \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 2 \\ 1 & 5 \end{pmatrix} \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 3 \\ 1 & 6 \end{pmatrix},$$
+with determinant $3 = (\det P)^2 \det A$, as the corollary on the discriminant says.
+
+**Example (A degenerate alternating form).** Let $u \in \mathbb{R}^3$ and let $B_u(x, y)$ be the determinant of the $3 \times 3$ matrix with the rows $u, x, y$ (Volume 7, Chapter 4). It is bilinear, since the determinant is linear in each row. A determinant with two equal rows is $0$, so $B_u(x, x) = 0$ and $B_u$ is alternating. Also $B_u(u, y) = 0$ for all $y$, so $u$ is in the left kernel, and $B_u$ is degenerate. For $u = e_3$, expansion along the first row gives $B_{e_3}(x, y) = x_1 y_2 - x_2 y_1$, with the matrix
+$$\begin{pmatrix} 0 & 1 & 0 \\ -1 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}.$$
+Its restriction to the span of $e_1, e_2$ is the determinant form $\omega$.
+
 **Counterexample (Left- but not right-separating).** Let $V$ have the basis $e_0, e_1, e_2, \dots$ and let $B(e_i, e_j) = 1$ if $j = i + 1$ and $0$ otherwise. For $x = \sum a_i e_i$ and $j \ge 1$, $B(x, e_j) = a_{j-1}$, so the left kernel is $0$. But $B(e_i, e_0) = 0$ for all $i$, so $e_0$ is in the right kernel. So finite dimension is necessary in the theorem on nondegeneracy.
 
 ### The library around it
@@ -197,6 +221,8 @@ The file `Mathlib.LinearAlgebra.SesquilinearForm.Star` computes a sesquilinear f
 4. (B) Show that the matrix of an alternating form in any basis is skew-symmetric with zero diagonal, also over $\mathbb{F}_2$. Deduce that a nondegenerate alternating form on $K^n$ needs $n$ even when $2 \neq 0$ in $K$. Hint: $\det A^{\mathsf{T}} = \det(-A)$.
 5. (B) Let $B$ be a form on a finite-dimensional space $V$ over a field. Show that the left and right kernels have the same dimension, even when they are different. Hint: $\operatorname{rank} A = \operatorname{rank} A^{\mathsf{T}}$.
 6. (C) Show that, over every field, the alternating forms on $K^n$ form a space of dimension $n(n-1)/2$ and the symmetric forms a space of dimension $n(n+1)/2$. Hint: use the matrices, and Exercise 4 for the alternating case.
+7. (A) For the form $B$ of the example with the matrix $A = \begin{pmatrix} 1 & 2 \\ 0 & 3 \end{pmatrix}$, compute the matrix in the basis $(1, 1)$, $(1, -1)$ and check the corollary on the discriminant. Hint: compute the four values $B(f_k, f_l)$.
+8. (B) Let $u \in \mathbb{R}^3$ be nonzero and let $B_u$ be the alternating form of the example. Show that the left kernel of $B_u$ is $\mathbb{R} u$, so that $B_u$ has rank $2$. Hint: if $u$ and $x$ are independent, extend them to a basis $u, x, y$.
 
 ### Notes and history
 

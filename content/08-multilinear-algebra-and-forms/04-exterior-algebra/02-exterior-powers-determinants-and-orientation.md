@@ -13,8 +13,8 @@ modules:
   - Mathlib.LinearAlgebra.ExteriorPower.BaseChange
   - Mathlib.LinearAlgebra.ExteriorPower.BilinForm
 explains:
-  E3: [exteriorPower.alternatingMapLinearEquiv, Module.Basis.exteriorPower, exteriorPower.map, Orientation]
-  E2: [exteriorPower.ιMulti, exteriorPower.ιMulti_span, exteriorPower.map_comp, Module.Basis.orientation, Module.Basis.orientation_eq_iff_det_pos, Orientation.map_eq_iff_det_pos, crossProduct, triple_product_eq_det]
+  E3: [exteriorPower.alternatingMapLinearEquiv, Module.Basis.exteriorPower, exteriorPower.map, Orientation, crossProduct, triple_product_eq_det]
+  E2: [exteriorPower.ιMulti, exteriorPower.ιMulti_span, exteriorPower.map_comp, Module.Basis.orientation, Module.Basis.orientation_eq_iff_det_pos, Orientation.map_eq_iff_det_pos]
   E1: auto
 families: []
 requires: [V08.C01, V07.C04, V05.C07]
@@ -75,6 +75,21 @@ The orientation `e.orientation` of a basis `e : Basis ι R M`, the ray of `e.det
 :::
 
 <?decl Module.Basis.det?>
+
+**Definition (Cross product).** Let $R$ be a commutative ring. For $u, v \in R^3$, the cross product is the vector
+$$u \times v = (u_2 v_3 - u_3 v_2,\ u_3 v_1 - u_1 v_3,\ u_1 v_2 - u_2 v_1).$$
+
+In $\mathbb{R}^3$ the vector $u \times v$ is perpendicular to $u$ and to $v$, and physics uses it for torque and for the magnetic force. Algebraically it is the product $u \wedge v \in \Lambda^2(R^3)$, written as a vector. By the theorem on bases below, the coordinates of $u \wedge v$ at $e_{23}$, $e_{13}$ and $e_{12}$ are the minors $u_2 v_3 - u_3 v_2$, $u_1 v_3 - u_3 v_1$ and $u_1 v_2 - u_2 v_1$. So $u \wedge v = (u \times v)_1 \, e_{23} - (u \times v)_2 \, e_{13} + (u \times v)_3 \, e_{12}$.
+
+The first properties come directly from the formula. Each coordinate is a sum of terms $\pm u_i v_j$, so the cross product is bilinear. Exchange $u$ and $v$: each coordinate changes its sign, so $v \times u = -(u \times v)$. With $v = u$ each coordinate is of the form $u_i u_j - u_j u_i = 0$, so $u \times u = 0$. Thus the cross product is an alternating bilinear map $R^3 \times R^3 \to R^3$.
+
+::: mathlib
+`crossProduct` · `Mathlib.LinearAlgebra.CrossProduct`
+
+Mathlib defines `crossProduct` as a bilinear map `(Fin 3 → R) →ₗ[R] (Fin 3 → R) →ₗ[R] Fin 3 → R` over a commutative ring, with the notation `u ⨯₃ v` in the scope `Matrix`. The coordinates are numbered $0, 1, 2$, and `cross_apply` gives the formula of the definition. The first properties are `cross_anticomm` and `cross_self`.
+
+<?decl crossProduct?>
+:::
 
 ### Theorems and proofs
 
@@ -150,27 +165,31 @@ For a linear equivalence `f` of a finite dimensional space over an ordered field
 <?decl Orientation.map_eq_iff_det_pos?>
 :::
 
-**Definition (Cross product).** For $u, v \in R^3$, $u \times v = (u_2 v_3 - u_3 v_2,\ u_3 v_1 - u_1 v_3,\ u_1 v_2 - u_2 v_1)$. It encodes $u \wedge v \in \Lambda^2(R^3)$ as a vector.
+**Theorem (Triple product).** Let $R$ be a commutative ring and let $u, v, w \in R^3$. Then
+$$u \cdot (v \times w) = \det [u, v, w],$$
+the determinant of the $3 \times 3$ matrix with the rows $u$, $v$ and $w$.
 
-**Proposition (Triple product).** $u \cdot (v \times w) = \det [u, v, w]$, the determinant of the matrix with the rows $u, v, w$.
-
-*Proof.* Expand: $u \cdot (v \times w) = u_1(v_2 w_3 - v_3 w_2) - u_2(v_1 w_3 - v_3 w_1) + u_3(v_1 w_2 - v_2 w_1)$. This is the expansion of $\det [u, v, w]$ along the first row. $\square$
-
-::: mathlib
-`crossProduct` · `Mathlib.LinearAlgebra.CrossProduct`
-
-The bilinear map `crossProduct : (Fin 3 → R) →ₗ[R] (Fin 3 → R) →ₗ[R] Fin 3 → R`, with the notation `u ⨯₃ v` in the scope `Matrix`.
-
-<?decl crossProduct?>
-:::
+*Proof.* Expand the left side with the definition of the cross product:
+$$u \cdot (v \times w) = u_1 v_2 w_3 - u_1 v_3 w_2 + u_2 v_3 w_1 - u_2 v_1 w_3 + u_3 v_1 w_2 - u_3 v_2 w_1.$$
+The formula of Leibniz (Volume 7, Chapter 4) writes the determinant of the matrix with the rows $u, v, w$ as $\sum_{\sigma} \operatorname{sgn} \sigma \, u_{\sigma(1)} v_{\sigma(2)} w_{\sigma(3)}$, a sum over the six permutations $\sigma$ of $\{1, 2, 3\}$. The identity and the two cyclic permutations $(1\,2\,3)$ and $(1\,3\,2)$ are even. They give the terms $u_1 v_2 w_3$, $u_2 v_3 w_1$ and $u_3 v_1 w_2$ with the sign $+$. The three transpositions are odd. They give the terms $u_1 v_3 w_2$, $u_2 v_1 w_3$ and $u_3 v_2 w_1$ with the sign $-$. These six signed terms are the six terms of the expansion above. $\square$
 
 ::: mathlib
 `triple_product_eq_det` · `Mathlib.LinearAlgebra.CrossProduct`
 
-The statement `u ⬝ᵥ (v ⨯₃ w) = Matrix.det ![u, v, w]`.
+The statement `u ⬝ᵥ (v ⨯₃ w) = Matrix.det ![u, v, w]` for a commutative ring `R`. The matrix `![u, v, w]` has the rows `u`, `v` and `w`, as in the theorem.
 
 <?decl triple_product_eq_det?>
 :::
+
+**Corollary (Perpendicularity and cyclic symmetry).** For all $u, v, w \in R^3$, $u \cdot (u \times v) = 0$, $v \cdot (u \times v) = 0$ and $u \cdot (v \times w) = v \cdot (w \times u)$.
+
+*Proof.* By the theorem, $u \cdot (u \times v) = \det [u, u, v]$ and $v \cdot (u \times v) = \det [v, u, v]$. A matrix with two equal rows has determinant $0$ (Volume 7, Chapter 4). The cyclic permutation of the rows from $(u, v, w)$ to $(v, w, u)$ is even, so it does not change the determinant, and the theorem gives $v \cdot (w \times u) = \det [v, w, u] = \det [u, v, w]$. $\square$
+
+<?decl dot_self_cross?>
+
+<?decl triple_product_permutation?>
+
+Over $\mathbb{R}$ the theorem says that $|u \cdot (v \times w)|$ is the volume of the parallelepiped on $u$, $v$ and $w$, and that its sign is the orientation of the basis $u, v, w$ in the sense of this section.
 
 ### Examples
 
@@ -179,6 +198,14 @@ The statement `u ⬝ᵥ (v ⨯₃ w) = Matrix.det ![u, v, w]`.
 **Example (The second exterior power of a matrix).** Let $f$ on $\mathbb{Q}^3$ have the matrix $A$ with the columns $(1, 0, 2)$, $(0, 1, 1)$ and $(3, 1, 0)$. Then $f(e_1) \wedge f(e_2) = (e_1 + 2 e_3) \wedge (e_2 + e_3) = e_{12} + e_{13} - 2 e_{23}$. The coefficients are the minors of the first two columns of $A$: rows $\{1,2\}$ give $1$, rows $\{1, 3\}$ give $1 \cdot 1 - 0 \cdot 2 = 1$, and rows $\{2,3\}$ give $0 \cdot 1 - 1 \cdot 2 = -2$.
 
 **Counterexample (Independence needs a domain).** Over a field, $v_1 \wedge \dots \wedge v_k \neq 0$ exactly when the $v_i$ are independent (Exercise 3). Over $\mathbb{Z}/6$ with $M = R$, the vector $v = 2$ has $v \neq 0$ but $3 v = 0$, so $v$ is not independent.
+
+**Example (Cross products of basis vectors).** In $R^3$, the formula gives $e_1 \times e_2 = (0 \cdot 0 - 0 \cdot 1,\ 0 \cdot 0 - 1 \cdot 0,\ 1 \cdot 1 - 0 \cdot 0) = e_3$. In the same way $e_2 \times e_3 = e_1$ and $e_3 \times e_1 = e_2$. By the antisymmetry, $e_2 \times e_1 = -e_3$, $e_3 \times e_2 = -e_1$ and $e_1 \times e_3 = -e_2$. By bilinearity these nine values, with $e_i \times e_i = 0$, determine the cross product.
+
+**Example (A triple product).** In $\mathbb{Q}^3$ let $u = (1, 0, 2)$, $v = (0, 1, 1)$ and $w = (3, 1, 0)$. Then
+$$v \times w = (1 \cdot 0 - 1 \cdot 1,\ 1 \cdot 3 - 0 \cdot 0,\ 0 \cdot 1 - 1 \cdot 3) = (-1, 3, -3).$$
+As the corollary predicts, $v \cdot (v \times w) = 0 + 3 - 3 = 0$ and $w \cdot (v \times w) = -3 + 3 + 0 = 0$. The triple product is $u \cdot (v \times w) = -1 + 0 - 6 = -7$. Expansion along the first row gives $\det [u, v, w] = 1 \cdot (1 \cdot 0 - 1 \cdot 1) - 0 + 2 \cdot (0 \cdot 1 - 1 \cdot 3) = -7$, which agrees with the theorem. So $u, v, w$ is a basis of $\mathbb{Q}^3$ with the orientation opposite to that of $e_1, e_2, e_3$.
+
+**Counterexample (The cross product is not associative).** By the first example, $(e_1 \times e_1) \times e_2 = 0 \times e_2 = 0$, but $e_1 \times (e_1 \times e_2) = e_1 \times e_3 = -e_2$. So $R^3$ with the cross product is not an associative algebra when $R \neq 0$. It satisfies the Jacobi identity instead (Exercise 9).
 
 ### The library around it
 
@@ -195,6 +222,9 @@ The exterior powers commute with base change as well: `exteriorPower.baseChangeE
 5. (B) Show that $u \times (v \times w) = (u \cdot w) v - (u \cdot v) w$ in $R^3$. Hint: both sides are linear in each vector, so check on basis vectors.
 6. (B) Show that the matrix of $\Lambda^k f$ in the basis $(e_S)$ has the entry $\det A_{S, T}$ at $(S, T)$, the minor of $A$ with rows $S$ and columns $T$. Deduce the Cauchy-Binet formula for $\det(AB)_{S,T}$. Hint: use functoriality.
 7. (C) Show that $\operatorname{tr} f$ is the coefficient of $t$ in $\det(\mathrm{id} + t f)$, and that $\det(\mathrm{id} + t f) = \sum_k t^k \operatorname{tr}(\Lambda^k f)$. Hint: expand $(e_1 + t f e_1) \wedge \dots \wedge (e_n + t f e_n)$.
+8. (A) Compute $(1, 2, 3) \times (4, 5, 6)$ in $\mathbb{Z}^3$, and check that the result is perpendicular to both vectors. Hint: apply the formula of the definition coordinate by coordinate.
+9. (B) Show the Jacobi identity $u \times (v \times w) + v \times (w \times u) + w \times (u \times v) = 0$ in $R^3$. Hint: use Exercise 5 three times.
+10. (B) Over a field $K$, show that $u \times v \neq 0$ exactly when $u$ and $v$ are linearly independent. Hint: if they are independent, extend them to a basis $u, v, w$ and use the triple product.
 
 ### Notes and history
 
