@@ -16,8 +16,8 @@ modules:
   - Mathlib.CategoryTheory.CodiscreteCategory
   - Mathlib.CategoryTheory.ConnectedComponents
 explains:
-  E3: [CategoryTheory.Category, CategoryTheory.CategoryStruct, Preorder.smallCategory, CategoryTheory.SingleObj, CategoryTheory.Category.opposite]
-  E2: [Quiver, Quiver.IsThin, CategoryTheory.Category.assoc, CategoryTheory.Category.id_comp, CategoryTheory.Category.comp_id, CategoryTheory.LargeCategory, CategoryTheory.SmallCategory, CategoryTheory.homOfLE, CategoryTheory.leOfHom, CategoryTheory.SingleObj.comp_as_mul, CategoryTheory.Discrete, CategoryTheory.discreteCategory, CategoryTheory.op_comp, CategoryTheory.prod', CategoryTheory.types, CategoryTheory.types_comp, TypeCat.Hom, Preord, PartOrd]
+  E3: [CategoryTheory.Category, CategoryTheory.CategoryStruct, Preorder.smallCategory, CategoryTheory.SingleObj, CategoryTheory.Category.opposite, CategoryTheory.SmallCategory, CategoryTheory.Discrete]
+  E2: [Quiver, Quiver.IsThin, CategoryTheory.Category.assoc, CategoryTheory.Category.id_comp, CategoryTheory.Category.comp_id, CategoryTheory.LargeCategory, CategoryTheory.homOfLE, CategoryTheory.leOfHom, CategoryTheory.SingleObj.comp_as_mul, CategoryTheory.discreteCategory, CategoryTheory.op_comp, CategoryTheory.prod', CategoryTheory.types, CategoryTheory.types_comp, TypeCat.Hom, Preord, PartOrd]
   E1: auto
 families: []
 requires: [V04.C01, V05.C01, V05.C02, V06.C01, V07.C01, V13.C01]
@@ -68,11 +68,31 @@ A `Quiver V` gives a type `X ⟶ Y` of arrows for each pair of vertices, with no
 <?decl CategoryTheory.Category?>
 :::
 
-**Definition (Small and large categories).** A category is *small* when its objects and its morphisms form sets, and *locally small* when each $\mathrm{Hom}(X, Y)$ is a set. The category of all sets is locally small but not small.
+**Definition (Small category).** A category $C$ is *small* when its objects form a set and its morphisms form a set. It is *locally small* when each $\mathrm{Hom}(X, Y)$ is a set. A category whose objects form a proper class is *large*.
 
-Mathlib uses universe levels in place of "set" and "class". A `SmallCategory C` is a `Category.{u} C` with `C : Type u`. A `LargeCategory C` is a `Category.{u} C` with `C : Type (u+1)`, so the objects live one universe higher than the morphisms.
+Some constructions need a set of objects. The natural transformations between two functors $C \to D$ form a set when $C$ is small and $D$ is locally small (Chapter 2). A limit is taken over a diagram whose shape is a small category (Chapter 4). A small category is locally small, and a subcategory of a small category is small. The opposite of a small category is small, since it has the same objects and morphisms. The category of all sets is locally small but not small, by the proposition below.
+
+::: mathlib
+`CategoryTheory.SmallCategory` · `Mathlib.CategoryTheory.Category.Basic`
+
+Mathlib has universes in place of sets and classes. For `C : Type u`, the abbreviation `SmallCategory C` is `Category.{u} C`: the morphisms live in the universe of the objects. Its partner `LargeCategory C`, for `C : Type (u+1)`, is `Category.{u} C`, so the objects live one universe higher. This is stricter than the textbook notion. The function `uliftCategory` can lift the objects to the universe of the morphisms.
+
+<?decl CategoryTheory.SmallCategory?>
+:::
 
 **Definition (Thin category).** A category is *thin* when each $\mathrm{Hom}(X, Y)$ has at most one element. In a thin category each diagram of morphisms commutes, since two parallel morphisms are equal. Mathlib states this as `Quiver.IsThin C`, which asks that each type `X ⟶ Y` be a subsingleton.
+
+**Definition (Discrete category).** Let $S$ be a set. The *discrete category* $\mathrm{Disc}(S)$ has the elements of $S$ as objects. The set $\mathrm{Hom}(x, y)$ is the one-point set $\{1_x\}$ when $x = y$, and it is empty when $x \ne y$. The composition is $1_x \circ 1_x = 1_x$.
+
+A discrete category is a set seen as a category: it has no morphisms except the identities. Discrete categories are the shapes of products and coproducts (Chapter 4). The only composable pairs are the pairs $(1_x, 1_x)$, so the unit laws and the associative law reduce to $1_x = 1_x$. It is small, since its morphisms are in bijection with $S$.
+
+::: mathlib
+`CategoryTheory.Discrete` · `Mathlib.CategoryTheory.Discrete.Basic`
+
+`Discrete α` is a structure with one field `as : α`. It is a new type with the terms of `α`, and `discreteEquiv` is the bijection. The instance `discreteCategory α` makes it a `SmallCategory`, and a morphism `X ⟶ Y` is a term of the structure `Discrete.Hom X.as Y.as`, which holds a proof of `X.as = Y.as`. The structure is needed because Mathlib does not allow morphisms in `Prop`.
+
+<?decl CategoryTheory.Discrete?>
+:::
 
 ### Theorems and proofs
 
@@ -95,6 +115,23 @@ Each preorder is a small category with `U ⟶ V` equal to `ULift (PLift (U ≤ V
 
 <?decl Preorder.smallCategory?>
 :::
+
+**Proposition (Morphisms of a discrete category).** Let $S$ be a set. Then:
+
+1. each morphism of $\mathrm{Disc}(S)$ is an identity;
+2. each morphism of $\mathrm{Disc}(S)$ has an inverse;
+3. the category $\mathrm{Disc}(S)$ is thin, and its preorder is the equality relation on $S$;
+4. the opposite category $\mathrm{Disc}(S)^{\mathrm{op}}$ is $\mathrm{Disc}(S)$.
+
+*Proof.* (1) Let $f : x \to y$. Then $\mathrm{Hom}(x, y)$ is not empty, so $x = y$ by the definition. The set $\mathrm{Hom}(x, x)$ is $\{1_x\}$, so $f = 1_x$. (2) By (1) a morphism is some $1_x$, and $1_x \circ 1_x = 1_x$, so $1_x$ is its own inverse. (3) Each $\mathrm{Hom}(x, y)$ has zero or one element, so the category is thin. Its preorder has $x \le y$ when $\mathrm{Hom}(x, y)$ is not empty, and this holds exactly when $x = y$. (4) The two categories have the same objects. The set $\mathrm{Hom}_{\mathrm{op}}(x, y)$ is $\mathrm{Hom}(y, x)$, which is $\{1_x\}$ when $x = y$ and empty otherwise. So it is equal to $\mathrm{Hom}(x, y)$. In both categories the only composite is $1_x \circ 1_x = 1_x$. $\square$
+
+Part 2 says that $\mathrm{Disc}(S)$ is a groupoid in the sense of Section 2. In Mathlib, `Discrete.hom_eq` says that two parallel morphisms are equal, and `Discrete.eqToHom` builds a morphism $X \to Y$ from a proof of `X.as = Y.as`. Part 4 is `Discrete.opposite`, an equivalence `(Discrete α)ᵒᵖ ≌ Discrete α` in the sense of Chapter 2.
+
+**Proposition (The category of sets is not small).** The objects of $\mathbf{Set}$ do not form a set. Each $\mathrm{Hom}(X, Y)$ in $\mathbf{Set}$ is a set, so $\mathbf{Set}$ is locally small.
+
+*Proof.* Assume that the class $V$ of all sets is a set. By the axiom of separation, $R = \{x \in V : x \notin x\}$ is a set, so $R \in V$. If $R \in R$, then $R \notin R$ by the definition of $R$. If $R \notin R$, then $R \in R$, because $R \in V$. Both cases are impossible, so $V$ is not a set. This is the paradox of Russell, from set theory (Volume 31), outside the subject of this volume. For the second claim, a function $X \to Y$ is a subset of $X \times Y$, so $\mathrm{Hom}(X, Y)$ is a subset of the power set of $X \times Y$, and it is a set. $\square$
+
+In Mathlib the instance `types` puts the objects of `Type u` in `Type (u+1)` and the morphisms in `Type u`, so it is a `LargeCategory`.
 
 **Proposition (Monoids are one-object categories).** Let $M$ be a monoid. Define a category $BM$ with one object $\star$, with $\mathrm{Hom}(\star, \star) = M$, with $1_\star = 1$ and with $g \circ f = gf$. This is a category. Conversely, if $C$ is a category with one object $\star$, then $\mathrm{Hom}(\star, \star)$ is a monoid under composition.
 
@@ -150,7 +187,11 @@ An object of `Preord` is built with `Preord.of α`, and a morphism wraps an orde
 <?decl Preord?>
 :::
 
-**Example (Discrete categories).** Let $S$ be a set. The *discrete category* on $S$ has the elements of $S$ as objects, and its only morphisms are the identities. It is the thin category of the equality relation on $S$. In Mathlib, `Discrete α` wraps a term `as : α`, and in the instance `discreteCategory α` the type `X ⟶ Y` is a lift of `X.as = Y.as`.
+**Example (Small discrete categories).** The category $\mathrm{Disc}(\varnothing)$ has no objects and no morphisms. In Mathlib it is `Discrete PEmpty`, the empty category of Section 7. The category $\mathrm{Disc}(\{\star\})$ has one object and one morphism. It is the category $BM$ of the trivial monoid $M = \{1\}$, and in Mathlib it is `Discrete PUnit`. The category $\mathrm{Disc}(\{0, 1\})$ has two objects and two morphisms, $1_0$ and $1_1$. The preorder $0 \le 1$ gives a thin category with the same objects and a third morphism $0 \to 1$, so a thin category need not be discrete.
+
+**Example (Small categories).** The preorder $(\mathbb{N}, \le)$ is a small category: its objects form the set $\mathbb{N}$, and its morphisms form the set $\{(m, n) : m \le n\}$. In Mathlib, `Preorder.smallCategory ℕ` is a `SmallCategory ℕ`, since `ℕ : Type`. The category $B\mathbb{Z}$ of the multiplicative monoid $\mathbb{Z}$ has one object and the morphism set $\mathbb{Z}$, so it is small. In Mathlib, `SingleObj.category M` is a `Category.{u, 0}` for `M : Type u`, because `SingleObj M` is a type in `Type`. So it is a `SmallCategory` only for `M : Type`.
+
+**Counterexample (A large category with small hom sets).** The category $\mathbf{Grp}$ is locally small, because a homomorphism $G \to H$ is a function. It is not small. Each one-point set $\{x\}$ carries a group structure, so a set of all groups would give the set of all $x$, and the proposition above shows that this set does not exist.
 
 **Counterexample (A failure of associativity).** Take one object $\star$ and the morphisms $\mathbb{Z}$, with $g \circ f = g - f$ and $1_\star = 0$. Then $f \circ 0 = f$, but $0 \circ f = -f$, and $(h - g) - f \ne h - (g - f)$ in general. So the data fail both the unit laws and the associative law.
 
@@ -164,6 +205,8 @@ Common errors of a learner:
 - `Category.{v, u} C` has the level of morphisms first. A wrong order gives universe errors.
 - A morphism in `Type u` is a term of `TypeCat.Hom X Y`, not a function. Use `ConcreteCategory.hom f` or the coercion, and `TypeCat.ofHom` back.
 - In a preorder, `x ⟶ y` is not the proposition `x ≤ y`. Use `homOfLE` and `leOfHom`.
+
+A functor from `Discrete I` to $C$ is a family of objects: `Discrete.functor F` turns `F : I → C` into a functor, and `Discrete.natTrans` does the same for families of morphisms (Chapter 2).
 
 The module `Mathlib.CategoryTheory.Category.Init` only declares the options `mathlib.tactic.category.grind`, `mathlib.tactic.category.log_aesop` and `mathlib.tactic.category.log_grind`, which control the automation that fills the proof fields of a category.
 
@@ -180,10 +223,13 @@ The module `Mathlib.CategoryTheory.ConnectedComponents` defines `ConnectedCompon
 5. (B) Let $M$ be a monoid. Define the *opposite monoid* $M^{\mathrm{op}}$ with the product $a \cdot_{\mathrm{op}} b = ba$. Show that $(BM)^{\mathrm{op}}$ is the category $B(M^{\mathrm{op}})$.
 6. (B) Let $C$ be the category with natural numbers as objects and $n \times m$ real matrices as morphisms $m \to n$. Check the unit laws and the associative law. Which objects $n$ have a morphism $0 \to n$, and how many?
 7. (C) Let $S$ be a set of morphisms in a category $C$. Show that there is a smallest subcategory of $C$ that contains $S$, and describe its morphisms as composites of elements of $S$ and identities. Hint: use general associativity.
+8. (A) Show that $\mathrm{Disc}(S) \times \mathrm{Disc}(T)$ is the discrete category $\mathrm{Disc}(S \times T)$, and that the product of two small categories is small.
+9. (B) Show that a category is discrete if and only if each $\mathrm{Hom}(X, Y)$ has at most one element and is empty when $X \ne Y$. Mathlib calls this condition `IsDiscrete C`.
+10. (B) Show that the category of finite sets with functions is not small, though each of its hom sets is finite. Hint: use one-point sets, as in the counterexample about $\mathbf{Grp}$.
 
 ### Notes and history
 
-Eilenberg and Mac Lane defined categories, functors and natural transformations in "General theory of natural equivalences" (1945). Their aim was to make precise the word "natural" in algebraic topology. Categories were at first a language for functors. Grothendieck's Tohoku paper (1957) made categories a working tool in homological algebra. The standard texts are Mac Lane, *Categories for the Working Mathematician* (1971), and Riehl, *Category Theory in Context* (2016).
+Eilenberg and Mac Lane defined categories, functors and natural transformations in "General theory of natural equivalences" (1945). Their aim was to make precise the word "natural" in algebraic topology. Categories were at first a language for functors. Grothendieck's Tohoku paper (1957) made categories a working tool in homological algebra. The argument that the sets do not form a set is the paradox of Russell. The standard texts are Mac Lane, *Categories for the Working Mathematician* (1971), and Riehl, *Category Theory in Context* (2016).
 
 ### Reference
 
