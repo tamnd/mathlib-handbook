@@ -8,8 +8,15 @@ modules:
   - Mathlib.Testing.Plausible.Testable
 explains:
   E3: [Random, BoundedRandom, RandGT, Random.randFin, Random.instBoundedRandomNat, Plausible.InjectiveFunction, Plausible.InjectiveFunction.applyId_injective, Plausible.InjectiveFunction.injective, Plausible.InjectiveFunction.shrink, Plausible.TotalFunction.applyFinsupp, Plausible.Rat.shrinkable]
-  E2: [Rand, RandG, RandT, Rand.next, Rand.split, Rand.range, Random.rand, Random.randBound, Random.randBool, Random.instBoundedRandomInt, Random.instBoundedRandomFin, Random.instFinOfNeZeroNat, IO.runRand, IO.runRandWith, BoundedRandom.randomR, Plausible.InjectiveFunction.apply, Plausible.InjectiveFunction.List.applyId, Plausible.InjectiveFunction.List.applyId_cons, Plausible.InjectiveFunction.List.applyId_zip_eq, Plausible.InjectiveFunction.List.applyId_eq_self, Plausible.InjectiveFunction.applyId_mem_iff, Plausible.InjectiveFunction.mk, Plausible.InjectiveFunction.shrinkPerm, Plausible.InjectiveFunction.Perm.slice, Plausible.InjectiveFunction.sliceSizes, Plausible.InjectiveFunction.PiInjective.sampleableExt, Plausible.InjectiveFunction.instArbitraryInt, Plausible.TotalFunction.zeroDefault, Plausible.TotalFunction.zeroDefaultSupp, Plausible.TotalFunction.Finsupp.sampleableExt, Plausible.TotalFunction.DFinsupp.sampleableExt, Plausible.Injective.testable, Plausible.Monotone.testable, Plausible.Antitone.testable, Plausible.PNat.shrinkable, Plausible.PNat.Arbitrary, Plausible.Rat.Arbitrary, Plausible.Rat.sampleableExt, Plausible.Testable.factTestable]
+  E2: [Rand, RandG, RandT, Rand.next, Rand.split, Rand.range, Random.rand, Random.randBound, Random.randBool, Random.instBoundedRandomInt, Random.instBoundedRandomFin, Random.instFinOfNeZeroNat, IO.runRand, IO.runRandWith, BoundedRandom.randomR, Random.random, Plausible.InjectiveFunction.apply, Plausible.InjectiveFunction.List.applyId, Plausible.InjectiveFunction.List.applyId_cons, Plausible.InjectiveFunction.List.applyId_zip_eq, Plausible.InjectiveFunction.List.applyId_eq_self, Plausible.InjectiveFunction.applyId_mem_iff, Plausible.InjectiveFunction.mk, Plausible.InjectiveFunction.shrinkPerm, Plausible.InjectiveFunction.Perm.slice, Plausible.InjectiveFunction.sliceSizes, Plausible.InjectiveFunction.PiInjective.sampleableExt, Plausible.InjectiveFunction.instArbitraryInt, Plausible.TotalFunction.zeroDefault, Plausible.TotalFunction.zeroDefaultSupp, Plausible.TotalFunction.Finsupp.sampleableExt, Plausible.TotalFunction.DFinsupp.sampleableExt, Plausible.Injective.testable, Plausible.Monotone.testable, Plausible.Antitone.testable, Plausible.PNat.shrinkable, Plausible.PNat.Arbitrary, Plausible.Rat.Arbitrary, Plausible.Rat.sampleableExt, Plausible.Testable.factTestable]
   E1: auto
+lower:
+  Rand: "the special case of RandGT with the standard generator and the identity monad, given in Definition (Random computation)"
+  RandG: "the special case of RandGT with the identity monad, given in Definition (Random computation)"
+  RandT: "the special case of RandGT with the standard generator, given in Definition (Random computation)"
+  IO.runRand: "the run of a random computation from the global generator, given in Definition (Generator steps)"
+  BoundedRandom.randomR: "the field of the class BoundedRandom, given in Definition (Bounded random type)"
+  Random.random: "the field of the class Random, given in Definition (Random type)"
 families: []
 requires: [V01.C01, V03.C07, V33.C02, V33.C03, V33.C06]
 reads_with: []
@@ -34,7 +41,7 @@ Before a programmer proves a statement, the programmer often tests it: draw many
 
 **Definition (Bounded random type).** For a preorder $\alpha$, `BoundedRandom m α` is a class with one field `randomR lo hi h`, where `h : lo ≤ hi`, of type `RandGT g m {a // lo ≤ a ∧ a ≤ hi}`. The value comes with a proof that it lies between the bounds.
 
-**Definition (Generator steps).** `Rand.next` draws a natural number and stores the new state. `Rand.split` replaces the state by one half of a split and returns the other half, so that two computations can use independent streams. `IO.runRandWith seed c` runs `c` from the generator with the given seed and returns the value.
+**Definition (Generator steps).** `Rand.next` draws a natural number and stores the new state. `Rand.split` replaces the state by one half of a split and returns the other half, so that two computations can use independent streams. `IO.runRandWith seed c` runs `c` from the generator with the given seed and returns the value. `IO.runRand c` runs `c` from the global generator of the program instead, so its result changes from run to run.
 
 **Definition (Sampleable type and testable proposition).** In Plausible, `SampleableExt α` gives a proxy type with a generator (`Arbitrary`), a printer (`Repr`), a shrinker (`Shrinkable`) and a map `interp` from the proxy to $\alpha$. A shrinker maps a value $x$ to a list of smaller values. `Testable p` gives, for a proposition $p$, a random computation with a result of type `TestResult p`: either `success`, or `gaveUp n` when $n$ inputs did not satisfy a hypothesis, or `failure h xs n` with `h : ¬ p`, the printed counterexample `xs` and the number `n` of shrinking steps.
 
@@ -115,7 +122,7 @@ A false statement with many counterexamples is refuted at once: `∀ xs : List �
 ::: mathlib
 `Random` · `Mathlib.Control.Random`
 
-`Random m α` with `random`, and `BoundedRandom m α` with `randomR`, over `RandGT g m = StateT (ULift g) m`, with the special cases `RandG`, `RandT` and `Rand`. The steps are `Rand.next`, `Rand.split` and `Rand.range`, and the functions `Random.rand`, `Random.randBound`, `Random.randFin` and `Random.randBool`. Instances exist for `Fin n` with `NeZero n`, `Bool`, `ULift`, and bounded instances for `ℕ`, `ℤ` and `Fin n`. `IO.runRand` uses the global generator `stdGenRef`; the header warns that it is not seeded at the start of a program and is not local to a thread.
+`Random m α` with `Random.random`, and `BoundedRandom m α` with `BoundedRandom.randomR`, over `RandGT g m = StateT (ULift g) m`, with the special cases `RandG`, `RandT` and `Rand`. The steps are `Rand.next`, `Rand.split` and `Rand.range`, and the functions `Random.rand`, `Random.randBound`, `Random.randFin` and `Random.randBool`. Instances exist for `Fin n` with `NeZero n`, `Bool`, `ULift`, and bounded instances for `ℕ`, `ℤ` and `Fin n`. `IO.runRand` uses the global generator `stdGenRef`; the header warns that it is not seeded at the start of a program and is not local to a thread.
 
 <?decl Random?>
 :::

@@ -13,8 +13,11 @@ modules:
   - Mathlib.Data.DList.Instances
 explains:
   E3: [Traversable, sequence, LawfulTraversable, ApplicativeTransformation, ApplicativeTransformation.preserves_map, Traversable.pure_traverse, Traversable.map_traverse, List.traverse_append, Sum.traverse, Equiv.traverse, Equiv.isLawfulTraversable, Bitraversable, LawfulBitraversable, Bitraversable.tfst, Traversable.foldMap, Traversable.mapFold, Traversable.foldMap_hom, Traversable.foldl, Traversable.foldr, Traversable.toList, Traversable.toList_spec, Traversable.foldl_toList, Batteries.DList.listEquivDList]
-  E2: [List.mem_traverse, Traversable.traverse, LawfulTraversable.id_traverse, LawfulTraversable.comp_traverse, LawfulTraversable.traverse_eq_map_id, LawfulTraversable.naturality, Traversable.PureTransformation, Traversable.traverse_map, Traversable.map_eq_traverse_id, instLawfulTraversableOption, List.instLawfulTraversable, Sum.instLawfulTraversable, List.traverse_cons, Equiv.map, Equiv.traversable, bisequence, Prod.bitraverse, Sum.bitraverse, Bitraversable.tsnd, Bitraversable.tfst_eq_fst_id, Bitraversable.traversable, Monoid.Foldl, Monoid.Foldr, Traversable.foldMap_hom_free, Traversable.foldr_toList, Traversable.toList_map, Traversable.toList_eq_self, Traversable.length, Batteries.instLawfulTraversableDList]
+  E2: [List.mem_traverse, Traversable.traverse, LawfulTraversable.id_traverse, LawfulTraversable.comp_traverse, LawfulTraversable.traverse_eq_map_id, LawfulTraversable.naturality, Traversable.PureTransformation, Traversable.traverse_map, Traversable.map_eq_traverse_id, instLawfulTraversableOption, List.instLawfulTraversable, Sum.instLawfulTraversable, List.traverse_cons, Equiv.map, Equiv.traversable, bisequence, Prod.bitraverse, Sum.bitraverse, Bitraversable.bitraverse, Bitraversable.tsnd, Bitraversable.tfst_eq_fst_id, Bitraversable.traversable, Monoid.Foldl, Monoid.Foldr, Traversable.foldMap_hom_free, Traversable.foldr_toList, Traversable.toList_map, Traversable.toList_eq_self, Traversable.length, Batteries.instLawfulTraversableDList]
   E1: auto
+lower:
+  Traversable.traverse: "the field of the class Traversable, given in Definition (Traversable functor) and used by every result of the section"
+  Bitraversable.bitraverse: "the field of the class Bitraversable, given in Definition (Bitraversable functor) with the instances for pairs and sums"
 families: []
 requires: [V01.C04, V03.C02, V05.C01, V05.C02, V33.C01]
 reads_with: []
@@ -52,7 +55,7 @@ The composition law says that two traversals in a row, first with the effects of
 
 **Definition (Equivalence transport).** Let `t` be traversable and let `eqv : ∀ α, t α ≃ t' α` be a family of equivalences. Then `Equiv.map eqv f x = eqv β (map f ((eqv α).symm x))` and $$\mathrm{Equiv.traverse}\ \mathrm{eqv}\ f\ x = \mathrm{eqv}\,\beta \mathbin{<\$>} \mathrm{traverse}\,f\,((\mathrm{eqv}\,\alpha)^{-1}\,x).$$ They form the functor `Equiv.functor eqv` and the traversable functor `Equiv.traversable eqv` on `t'`.
 
-**Definition (Bitraversable functor).** A bitraversable functor is a bifunctor `t : Type u → Type u → Type u` with $\mathrm{bitraverse} \colon (\alpha \to m\,\alpha') \to (\beta \to m\,\beta') \to t\,\alpha\,\beta \to m\,(t\,\alpha'\,\beta')$. For pairs, `Prod.bitraverse f f' (x, y) = Prod.mk <$> f x <*> f' y`. `Sum.bitraverse` is similar. The one-sided traversals are `tfst f = bitraverse f pure` and `tsnd f = bitraverse pure f`, and `bisequence = bitraverse id id`. The class `LawfulBitraversable` states the same four laws as `LawfulTraversable`, with two functions in place of one.
+**Definition (Bitraversable functor).** A bitraversable functor is a bifunctor `t : Type u → Type u → Type u` with the operation `Bitraversable.bitraverse`, $\mathrm{bitraverse} \colon (\alpha \to m\,\alpha') \to (\beta \to m\,\beta') \to t\,\alpha\,\beta \to m\,(t\,\alpha'\,\beta')$. For pairs, `Prod.bitraverse f f' (x, y) = Prod.mk <$> f x <*> f' y`. `Sum.bitraverse` is similar. The one-sided traversals are `tfst f = bitraverse f pure` and `tsnd f = bitraverse pure f`, and `bisequence = bitraverse id id`. The class `LawfulBitraversable` states the same four laws as `LawfulTraversable`, with two functions in place of one.
 
 **Definition (Constant applicative functor of a monoid).** For a monoid $(\omega, \cdot, 1)$, the functor `Functor.Const ω` sends every type to $\omega$, and its map does nothing. It is applicative with $\mathrm{pure}\,\_ = 1$ and $u \mathbin{<*>} v = u \cdot v$, and it is lawful because $1$ is neutral and the product is associative. A traversal with it only multiplies the values in order: $$\mathrm{foldMap}\,f\,x = \mathrm{traverse}\,(\mathrm{Const.mk'} \circ f)\,x \in \omega.$$
 
@@ -159,7 +162,7 @@ The lawful instances `instLawfulTraversableOption`, `List.instLawfulTraversable`
 ::: mathlib
 `LawfulBitraversable` · `Mathlib.Control.Bitraversable.Basic`
 
-`Bitraversable t` extends `Bifunctor t` with `bitraverse`, and `bisequence` is `bitraverse id id`. `LawfulBitraversable` has `id_bitraverse`, `comp_bitraverse`, `bitraverse_eq_bimap_id` and `binaturality`. `Mathlib.Control.Bitraversable.Lemmas` defines `tfst` and `tsnd` with `comp_tfst`, `comp_tsnd` and `tfst_eq_fst_id`. `Mathlib.Control.Bitraversable.Instances` covers `Prod`, `Sum`, `Const`, `flip`, `Function.bicompl` and `Function.bicompr`, and `Bitraversable.traversable` makes each `t α` traversable by `tsnd`.
+`Bitraversable t` extends `Bifunctor t` with `Bitraversable.bitraverse`, and `bisequence` is `bitraverse id id`. `LawfulBitraversable` has `id_bitraverse`, `comp_bitraverse`, `bitraverse_eq_bimap_id` and `binaturality`. `Mathlib.Control.Bitraversable.Lemmas` defines `tfst` and `tsnd` with `comp_tfst`, `comp_tsnd` and `tfst_eq_fst_id`. `Mathlib.Control.Bitraversable.Instances` covers `Prod`, `Sum`, `Const`, `flip`, `Function.bicompl` and `Function.bicompr`, and `Bitraversable.traversable` makes each `t α` traversable by `tsnd`.
 
 <?decl LawfulBitraversable?>
 :::

@@ -6,8 +6,10 @@ modules:
   - Mathlib.Control.LawfulFix
 explains:
   E3: [Fix, Part.Fix.approx, Part.fix, Part.fix_def, Part.fix_def', LawfulFix, Part.Fix.approx_mono, Part.Fix.mem_iff, Part.fix_eq_ωSup, Part.fix_le, Part.fix_eq_of_ωScottContinuous, Part.lawfulFix]
-  E2: [Fix.fix, Part.hasFix, Pi.Part.hasFix, Part.fixAux, Part.Fix.approx_mono', Part.Fix.approxChain, Part.Fix.approx_le_fix, Part.Fix.exists_fix_le_approx, Part.Fix.le_f_of_mem_approx, Part.fix_eq_ωSup_of_ωScottContinuous, LawfulFix.fix_eq, Part.toUnitMono, Part.ωScottContinuous_toUnitMono, Pi.lawfulFix, Pi.hasFix, Pi.lawfulFix', Pi.monotoneCurry, Pi.monotoneUncurry, Pi.ωScottContinuous_curry, Pi.ωScottContinuous_uncurry]
+  E2: [Fix.mk, Fix.fix, Part.hasFix, Pi.Part.hasFix, Part.fixAux, Part.Fix.approx_mono', Part.Fix.approxChain, Part.Fix.approx_le_fix, Part.Fix.exists_fix_le_approx, Part.Fix.le_f_of_mem_approx, Part.fix_eq_ωSup_of_ωScottContinuous, LawfulFix.fix_eq, Part.toUnitMono, Part.ωScottContinuous_toUnitMono, Pi.lawfulFix, Pi.hasFix, Pi.lawfulFix', Pi.monotoneCurry, Pi.monotoneUncurry, Pi.ωScottContinuous_curry, Pi.ωScottContinuous_uncurry]
   E1: auto
+lower:
+  Fix.mk: "the constructor of the class Fix, which has one field and no law"
 families: []
 requires: [V01.C04, V04.C02, V04.C04, V33.C04]
 reads_with: []
@@ -28,7 +30,7 @@ Domain theory gives the method. A recursive definition $g = F(g)$ is read as an 
 
 ### Definitions
 
-**Definition (Fix).** The class `Fix α` has one field, `fix : (α → α) → α`. It states no property: an instance only chooses an element for each function $\alpha \to \alpha$.
+**Definition (Fix).** The class `Fix α` has one field, `fix : (α → α) → α`. It states no property: an instance only chooses an element for each function $\alpha \to \alpha$. Its constructor `Fix.mk` builds an instance from any operator of type $(\alpha \to \alpha) \to \alpha$.
 
 **Definition (Part and its order).** An element of `Part α` is a proposition `Dom` with a value `get : Dom → α`. It is `some a` when `Dom` holds and `get` gives $a$, and `none` when `Dom` is false. Write $a \in x$ when $x$ is defined with value $a$. The order is $x \le y$ if and only if every $a \in x$ is also in $y$: $y$ is at least as defined as $x$ and agrees with it. So `none` is the least element $\bot$, and `some a ≤ some b` holds only for $a = b$. On functions `∀ a, Part (β a)`, the order is pointwise.
 
@@ -111,7 +113,7 @@ The functional is $\omega$-Scott-continuous. It is monotone, and at each point $
 ::: mathlib
 `Part.fix` · `Mathlib.Control.Fix`
 
-The class `Fix` with `Fix.fix`, the approximations `Part.Fix.approx`, the loop `Part.fixAux`, the operator `Part.fix`, and the lemmas `Part.fix_def` and `Part.fix_def'`. The instances are `Part.hasFix` and `Pi.Part.hasFix`. The file depends on `Part`, `Nat.find` and `Nat.Upto`, and not on order theory.
+The class `Fix` with its constructor `Fix.mk` and its field `Fix.fix`, the approximations `Part.Fix.approx`, the loop `Part.fixAux`, the operator `Part.fix`, and the lemmas `Part.fix_def` and `Part.fix_def'`. The instances are `Part.hasFix` and `Pi.Part.hasFix`. The file depends on `Part`, `Nat.find` and `Nat.Upto`, and not on order theory.
 
 <?decl Part.fix?>
 :::

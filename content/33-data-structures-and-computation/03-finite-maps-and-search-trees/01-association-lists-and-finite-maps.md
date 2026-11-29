@@ -7,8 +7,15 @@ modules:
   - Mathlib.Data.Finmap
 explains:
   E3: [List.NodupKeys, List.dlookup, List.mem_dlookup_iff, List.perm_dlookup, List.lookup_ext, List.kerase, List.kinsert, List.dlookup_kinsert_ne, List.kunion, List.dlookup_kunion_right, AList, AList.insert, AList.insert_insert_of_ne, Finmap, AList.toFinmap_eq, Finmap.ext_lookup, Finmap.union_comm_of_disjoint]
-  E2: [List.keys, List.of_mem_dlookup, List.dlookup_kerase_ne, List.keys_kerase, List.kinsert_nodupKeys, List.dlookup_kinsert, List.dedupKeys, List.dlookup_dedupKeys, List.dlookup_kunion_left, List.NodupKeys.kunion, List.mem_ext, AList.lookup, AList.erase, AList.union, AList.lookup_insert, AList.lookup_union_left, AList.lookup_union_right, AList.union_assoc, AList.union_comm_of_disjoint, AList.insertRec, List.toAList, AList.toFinmap, Finmap.lookup, Finmap.induction_on, Finmap.insert, Finmap.insert_insert_of_ne, Finmap.union, Finmap.Disjoint, Finmap.lookup_union_left, Finmap.lookup_union_right, Finmap.union_assoc, Finmap.keysLookupEquiv]
+  E2: [List.keys, List.of_mem_dlookup, List.dlookup_kerase_ne, List.keys_kerase, List.kinsert_nodupKeys, List.dlookup_kinsert, List.dedupKeys, List.dlookup_dedupKeys, List.dlookup_kunion_left, List.NodupKeys.kunion, List.mem_ext, List.kreplace, List.kextract, AList.lookup, AList.keys, AList.erase, AList.union, AList.lookup_insert, AList.lookup_union_left, AList.lookup_union_right, AList.union_assoc, AList.union_comm_of_disjoint, AList.insertRec, List.toAList, AList.toFinmap, Finmap.lookup, Finmap.induction_on, Finmap.insert, Finmap.insert_insert_of_ne, Finmap.union, Finmap.Disjoint, Finmap.lookup_union_left, Finmap.lookup_union_right, Finmap.union_assoc, Finmap.keysLookupEquiv]
   E1: auto
+lower:
+  List.keys: "the map of the first projection, given in Definition (Keys and distinct keys)"
+  AList.keys: "the keys of the entries of an association list, given in Definition (Association list) with AList.keys_nodup"
+  List.kreplace: "a change of value in place, given in the definition of erase and insert with List.keys_kreplace"
+  List.kextract: "the pair of the lookup and the erasure, by List.kextract_eq_dlookup_kerase"
+  AList.erase: "the erasure of lists lifted to association lists, given in Definition (Association list)"
+  AList.union: "the union of lists lifted to association lists, given in Definition (Association list) with its lookup lemmas"
 families: []
 requires: [V01.C02, V03.C02, V03.C03, V33.C01, V33.C02]
 reads_with: []
@@ -33,9 +40,9 @@ The value type may depend on the key. A pair is an element of the sigma type `Si
 
 **Definition (Lookup).** The function `List.dlookup a : List (Sigma β) → Option (β a)` returns the value of the first pair with key $a$: $$\operatorname{dlookup} a\,[\,] = \text{none}, \qquad \operatorname{dlookup} a\,(\langle a', b\rangle :: l) = \begin{cases} \text{some } b & \text{if } a' = a,\\ \operatorname{dlookup} a\, l & \text{otherwise.}\end{cases}$$ In the first case Lean must transport $b : \beta\,a'$ to $\beta\,a$ along the proof of $a' = a$. The letter d in the name stands for dependent.
 
-**Definition (Erase, insert and union of lists).** The list `kerase a l` removes the first pair with key $a$; it is `eraseP (fun s => a = s.1) l`. The list `kinsert a b l` is $\langle a, b\rangle :: \operatorname{kerase} a\, l$: it removes the old pair and puts the new pair at the front. The union is defined by recursion on the first list: $$\operatorname{kunion}\,[\,]\,l_2 = l_2, \qquad \operatorname{kunion}\,(s :: l_1)\,l_2 = s :: \operatorname{kunion}\,l_1\,(\operatorname{kerase}\,s.1\,l_2).$$ Each pair of $l_1$ removes the pair with the same key from $l_2$, so the union is left biased. The list `dedupKeys l` is the right fold of `kinsert` over $l$; it keeps the first pair of each key.
+**Definition (Erase, insert and union of lists).** The list `kerase a l` removes the first pair with key $a$; it is `eraseP (fun s => a = s.1) l`. The list `kinsert a b l` is $\langle a, b\rangle :: \operatorname{kerase} a\, l$: it removes the old pair and puts the new pair at the front. The union is defined by recursion on the first list: $$\operatorname{kunion}\,[\,]\,l_2 = l_2, \qquad \operatorname{kunion}\,(s :: l_1)\,l_2 = s :: \operatorname{kunion}\,l_1\,(\operatorname{kerase}\,s.1\,l_2).$$ Each pair of $l_1$ removes the pair with the same key from $l_2$, so the union is left biased. The list `dedupKeys l` is the right fold of `kinsert` over $l$; it keeps the first pair of each key. The list `kreplace a b l` puts $\langle a, b\rangle$ in place of the first pair with key $a$, so the keys stay the same (`List.keys_kreplace`). The pair `kextract a l` is $(\operatorname{dlookup} a\, l, \operatorname{kerase} a\, l)$ by `List.kextract_eq_dlookup_kerase`, computed in one pass.
 
-**Definition (Association list).** An `AList β` is a structure with a field `entries : List (Sigma β)` and a field `nodupKeys : entries.NodupKeys`. Its operations act on the entries: `s.lookup a` is `s.entries.dlookup a`, `s.erase a` uses `kerase`, `s.insert a b` uses `kinsert`, and `s₁ ∪ s₂` uses `kunion`. Each operation carries a proof that the result again has distinct keys. Membership `a ∈ s` means `a ∈ s.keys`. Any list becomes an association list by `List.toAList`, which applies `dedupKeys`.
+**Definition (Association list).** An `AList β` is a structure with a field `entries : List (Sigma β)` and a field `nodupKeys : entries.NodupKeys`. Its operations act on the entries: `s.lookup a` is `s.entries.dlookup a`, `s.erase a` uses `kerase`, `s.insert a b` uses `kinsert`, and `s₁ ∪ s₂` uses `kunion`. Each operation carries a proof that the result again has distinct keys. Its keys `AList.keys s` are the keys of the entries, with no duplicate by `AList.keys_nodup`, and membership `a ∈ s` means `a ∈ s.keys`. Any list becomes an association list by `List.toAList`, which applies `dedupKeys`.
 
 **Definition (Finite map).** A `Finmap β` is a structure with a field `entries : Multiset (Sigma β)` and a proof that the entries have distinct keys. The map `AList.toFinmap` sends an association list to the multiset of its entries. The docstring describes `Finmap` as effectively the quotient of `AList` by permutation of the entries: every finite map comes from an association list (`Finmap.induction_on`), and two association lists give the same finite map exactly when their entries are permutations of each other. All operations of `Finmap` (lookup, insert, erase, union) come from the operations on `AList` and a proof that they respect permutation.
 
@@ -99,7 +106,7 @@ example : (List.kinsert 2 25 [⟨1, 10⟩, ⟨2, 20⟩, ⟨3, 30⟩] : List (Σ 
 ::: mathlib
 `List.dlookup` · `Mathlib.Data.List.Sigma`
 
-The lookup in a list of dependent pairs. The file has `of_mem_dlookup`, `mem_dlookup_iff` (with the hypothesis of distinct keys), `perm_dlookup` and `lookup_ext`. The function `lookupAll` returns all values of a key, and `kreplace` changes a value in place.
+The lookup in a list of dependent pairs. The file has `of_mem_dlookup`, `mem_dlookup_iff` (with the hypothesis of distinct keys), `perm_dlookup` and `lookup_ext`. The function `lookupAll` returns all values of a key, `kreplace` changes a value in place, and `kextract` gives the lookup and the erasure together.
 
 <?decl List.dlookup?>
 :::

@@ -18,6 +18,10 @@ explains:
   E3: [List.mem_sublists, List.length_sublists, List.length_sublistsLen, List.mem_sublistsLen, List.Shortlex, List.Shortlex.wf, List.forall₂_iff_get, List.Palindrome, List.Palindrome.iff_reverse_eq, List.HasPeriod, List.HasPeriod.gcd, Prime.dvd_prod_iff, perm_of_prod_eq_prod, List.Duplicate, List.duplicate_iff_two_le_count]
   E2: [List.mem_inits, List.mem_tails, List.length_inits, List.infix_antisymm, List.instIsPartialOrderIsPrefix, List.sublistsLen, List.nodup_sublists, List.sublists_cons, List.lex_cons_iff, List.instLinearOrder, List.shortlex_def, List.shortlex_iff_lex, List.Forall₂.length_eq, List.forall₂_eq_eq_eq, List.SublistForall₂, List.Palindrome.append_reverse, List.Palindrome.map, List.HasPeriod.drop_prefix, mem_list_primes_of_dvd_prod, List.signVariations, List.offDiag, List.length_offDiag, List.sym2, List.length_sym2, List.mem_sym2_iff, List.sym, List.length_sym, List.nodup_iff_forall_not_duplicate]
   E1: auto
+lower:
+  List.SublistForall₂: "a variant of Forall₂ that allows gaps in the second list, given by its rules and List.sublistForall₂_iff"
+  List.sym2: "the API of List: the list of unordered pairs, given by its recursion with the length in Proposition (Sizes)"
+  List.sym: "the API of List: the list of multisets of a given size, given in the definition with the length in Proposition (Sizes)"
 families: []
 requires: [V01.C01, V03.C02, V04.C01]
 reads_with: []
@@ -49,6 +53,8 @@ The relations and the lexicographic order are in the core library; Mathlib adds 
 **Definition (Shortlex).** `Shortlex r s t` holds if $|s| < |t|$, or $|s| = |t|$ and `Lex r s t`.
 
 **Definition (Forall₂).** For $R \colon \alpha \to \beta \to \text{Prop}$, `Forall₂ R` relates $[\,]$ to $[\,]$, and $a :: l_1$ to $b :: l_2$ if $R(a, b)$ and `Forall₂ R l₁ l₂`.
+
+**Definition (SublistForall₂).** `List.SublistForall₂ R` relates $[\,]$ to each list, $a :: l_1$ to $b :: l_2$ if $R(a, b)$ and `SublistForall₂ R l₁ l₂`, and $l_1$ to $b :: l_2$ if `SublistForall₂ R l₁ l₂`. By `List.sublistForall₂_iff`, it holds if and only if `Forall₂ R l₁ l` for a sublist $l$ of $l_2$. It is the tool to compare a list with a part of another list, as in `List.SublistForall₂.sum_le_sum`.
 
 **Definition (Palindrome).** `Palindrome` is the inductive predicate with the rules: $[\,]$ is a palindrome, $[x]$ is a palindrome, and if $l$ is a palindrome then so is $x :: (l \mathbin{+\!\!+} [x])$.
 
