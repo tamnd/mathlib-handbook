@@ -12,6 +12,9 @@ explains:
   E3: [FirstOrder.Language.ring, FirstOrder.ringFunc, FirstOrder.Ring.CompatibleRing, FirstOrder.Ring.termOfFreeCommRing, FirstOrder.Ring.mvPolynomial_zeroLocus_definable, FirstOrder.Field.FieldAxiom, FirstOrder.Language.Theory.field, FirstOrder.Language.Theory.fieldOfChar, FirstOrder.Field.charP_iff_model_fieldOfChar, FirstOrder.Field.genericMonicPolyHasRoot, FirstOrder.Language.Theory.ACF, FirstOrder.Field.ACF_categorical, FirstOrder.Field.ACF_isComplete, FirstOrder.Field.ACF_zero_realize_iff_infinite_ACF_prime_realize]
   E2: [FirstOrder.Ring.realize_add, FirstOrder.Ring.realize_mul, FirstOrder.Ring.realize_neg, FirstOrder.Ring.realize_zero, FirstOrder.Ring.realize_one, FirstOrder.Ring.card_ring, FirstOrder.Ring.compatibleRingOfRing, FirstOrder.Ring.languageEquivEquivRingEquiv, FirstOrder.Ring.compatibleRingOfRingStructure, FirstOrder.Ring.realize_termOfFreeCommRing, FirstOrder.Field.FieldAxiom.toSentence, FirstOrder.Field.FieldAxiom.toProp, FirstOrder.Field.FieldAxiom.realize_toSentence_iff_toProp, FirstOrder.Field.fieldOfModelField, FirstOrder.Field.compatibleRingOfModelField, FirstOrder.Field.eqZero, FirstOrder.Field.realize_eqZero, FirstOrder.Field.charP_of_model_fieldOfChar, FirstOrder.Field.genericMonicPoly, FirstOrder.Field.realize_genericMonicPolyHasRoot, FirstOrder.Field.isAlgClosed_of_model_ACF, FirstOrder.Field.fieldOfModelACF, FirstOrder.Field.ACF_isSatisfiable, FirstOrder.Field.finite_ACF_prime_not_realize_of_ACF_zero_realize, FirstOrder.Field.ACF_zero_realize_iff_finite_ACF_prime_not_realize]
   E1: auto
+lower:
+  FirstOrder.Ring.compatibleRingOfRing: "the compatible structure of a ring, a support definition for FirstOrder.Ring.CompatibleRing"
+  FirstOrder.Field.fieldOfModelField: "the field that a model of FirstOrder.Language.Theory.field carries"
 families: []
 requires: [V06.C01, V06.C04, V11.C03, V32.C01, V32.C02, V32.C03]
 reads_with: []
@@ -34,7 +37,7 @@ This section defines the language of rings and the structure of a ring, turns po
 
 **Definition (Language of rings).** The language of rings has the binary function symbols $+$ and $\cdot$, the unary function symbol $-$, the constant symbols $0$ and $1$, and no relation symbols.
 
-**Definition (Compatible ring structure).** Let $R$ carry operations $+$, $\cdot$, $-$ and constants $0$, $1$. A structure on $R$ for the language of rings is compatible if each symbol is interpreted as the operation or constant of the same name.
+**Definition (Compatible ring structure).** Let $R$ carry operations $+$, $\cdot$, $-$ and constants $0$, $1$. A structure on $R$ for the language of rings is compatible if each symbol is interpreted as the operation or constant of the same name. So a type with these operations carries exactly one compatible structure.
 
 The compatibility is a separate datum because a type can carry two unrelated structures. For a compatible structure, the realization of a term $t_1 + t_2$ is the sum of the realizations, and the same holds for the other symbols.
 

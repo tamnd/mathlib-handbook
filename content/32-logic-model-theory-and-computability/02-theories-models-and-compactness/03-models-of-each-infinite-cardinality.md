@@ -3,10 +3,20 @@ title: Models of each infinite cardinality
 kind: theory
 modules:
   - Mathlib.ModelTheory.Satisfiability
+  - Mathlib.ModelTheory.DirectLimit
+  - Mathlib.ModelTheory.PartialEquiv
+  - Mathlib.ModelTheory.Types
 explains:
   E3: [FirstOrder.Language.exists_elementaryEmbedding_card_eq]
-  E2: []
+  E2: [FirstOrder.Language.DirectLimit.lift, FirstOrder.Language.DirectLimit.equiv_lift, FirstOrder.Language.FGEquiv, FirstOrder.Language.embedding_from_cg, FirstOrder.Language.Theory.CompleteType.nonempty_iff, FirstOrder.Language.Theory.realizedTypes]
   E1: auto
+lower:
+  FirstOrder.Language.DirectLimit.lift: "the universal property of FirstOrder.Language.DirectLimit"
+  FirstOrder.Language.DirectLimit.equiv_lift: "a consequence of FirstOrder.Language.DirectLimit.lift for equivalent directed systems"
+  FirstOrder.Language.FGEquiv: "the subtype of FirstOrder.Language.PartialEquiv with finitely generated domain"
+  FirstOrder.Language.embedding_from_cg: "the forth half of FirstOrder.Language.equiv_between_cg"
+  FirstOrder.Language.Theory.CompleteType.nonempty_iff: "a first property of FirstOrder.Language.Theory.CompleteType"
+  FirstOrder.Language.Theory.realizedTypes: "the set of FirstOrder.Language.Theory.typeOf values of the tuples of a model"
 families: []
 requires: [V32.C01, V03.C08]
 reads_with: []
@@ -23,7 +33,7 @@ reviewed_by: []
 
 Section 2 proved two theorems that change the size of a structure. The downward theorem of Löwenheim and Skolem finds a small elementary substructure inside a large structure. The upward theorem finds a large elementary extension of a structure. This section puts the two directions into one statement: an infinite structure $M$ is linked by an elementary embedding to a structure of each infinite cardinality $\kappa$ that is at least the cardinality of the language. The embedding goes from the new structure into $M$ when $\kappa \le \#M$, and from $M$ into the new structure when $\kappa > \#M$.
 
-The theorem has three hypotheses: $M$ is infinite, $\kappa$ is infinite, and $\kappa \ge \#L$. The section shows by counterexamples that none of them can be dropped. It then draws the main consequences. A theory with an infinite model has a model of each cardinality $\kappa \ge \max(\aleph_0, \#L)$. No first-order theory with an infinite model fixes its model up to isomorphism. The examples give a countable field that satisfies all first-order sentences of the real field, and a model of the theory of the natural numbers with an element above all standard numbers.
+The theorem has three hypotheses: $M$ is infinite, $\kappa$ is infinite, and $\kappa \ge \#L$. The section shows by counterexamples that none of them can be dropped. It then draws the main consequences. A theory with an infinite model has a model of each cardinality $\kappa \ge \max(\aleph_0, \#L)$. No first-order theory with an infinite model fixes its model up to isomorphism. The examples give a countable field that satisfies all first-order sentences of the real field, and a model of the theory of the natural numbers with an element above all standard numbers. The section ends with two facts about the constructions of Section 2: the maps out of a direct limit, the forth half of the back-and-forth method, and the existence of complete types.
 
 ### Definitions
 
@@ -34,6 +44,10 @@ The section uses the notions of Section 2 and recalls two of them. Here $\#L$ is
 An elementary embedding preserves all sentences, since a sentence is a formula with no free variables. So $N \preceq M$ implies $N \equiv M$. The converse fails, as the counterexample of Section 2 with $\{1, 2, 3, \dots\} \subseteq \mathbb{N}$ shows.
 
 **Definition (Theory determines its model).** A theory $T$ determines its model up to isomorphism if $T$ is satisfiable and any two models of $T$ are equivalent as $L$-structures. For a finite structure $M$ in a finite language, $\mathrm{Th}(M)$ determines its model: the exercises of this section prove this. The last corollary below shows that no theory with an infinite model has this property.
+
+**Definition (Finitely generated partial equivalences).** A partial equivalence $M \rightharpoonup N$, in the sense of Section 2, is finitely generated if its domain is a finitely generated substructure of $M$. Mathlib writes `L.FGEquiv M N` for the type of these maps.
+
+**Definition (Realized types).** Let $M$ be a nonempty model of $T$. The types of $T$ in the variables $\alpha$ realized in $M$ are the types $\mathrm{tp}(v)$ of the tuples $v : \alpha \to M$, in the sense of Section 2. Mathlib writes `T.realizedTypes M α`.
 
 ### Theorems and proofs
 
@@ -81,6 +95,20 @@ Each hypothesis has a role in the proof. The hypothesis $\aleph_0 \le \kappa$ ma
 
 *Proof.* Let $\lambda = \max(\aleph_0, \#L, \#M)$ and $\kappa = 2^\lambda$. By the theorem of Cantor, a well known theorem of set theory, $\lambda < 2^\lambda$, so $\kappa > \#M$ and $\kappa \ge \max(\aleph_0, \#L)$. The first corollary gives $N \equiv M$ with $\#N = \kappa$. An equivalence of structures is a bijection, so it would give $\#N = \#M$. This is false, so $N$ and $M$ are not equivalent. $\square$
 
+The last three results concern the constructions of Section 2, where direct limits, partial equivalences and extension pairs are defined.
+
+**Proposition (Maps out of a direct limit).** Let $(G_i, f_{ij})$ be a directed system of embeddings, as in Section 2, and let $g_i : G_i \hookrightarrow P$ be embeddings with $g_j \circ f_{ij} = g_i$ for $i \le j$. Then there is a unique embedding $g : \varinjlim G_i \hookrightarrow P$ with $g([i, x]) = g_i(x)$. If $e_i : G_i \cong G'_i$ are equivalences with $e_j \circ f_{ij} = f'_{ij} \circ e_i$, then $\varinjlim G_i \cong \varinjlim G'_i$.
+
+*Proof.* If $(i, x) \sim (j, y)$, then $f_{ik}(x) = f_{jk}(y)$ for some $k$, so $g_i(x) = g_k(f_{ik}(x)) = g_j(y)$, and $g$ is well defined. It is injective and preserves the symbols, because each $g_k$ does on a common $G_k$. For the second claim, apply the first to the embeddings $G_i \cong G'_i \hookrightarrow \varinjlim G'_i$. The result is surjective, since each element of $\varinjlim G'_i$ comes from some $G'_i$. $\square$
+
+**Proposition (Forth half).** Let $M$ be countably generated and $(M, N)$ an extension pair. Then each finitely generated partial equivalence $p$ extends to an embedding $M \hookrightarrow N$.
+
+*Proof.* Let $(m_k)$ enumerate a countable generating set of $M$. Use only the forth steps of the back-and-forth theorem of Section 2. They give a chain $p = p_0 \le p_1 \le \cdots$ of finitely generated partial equivalences with $m_k$ in the domain of $p_{k+1}$. The union of the chain is a partial equivalence. Its domain is a substructure that contains each $m_k$, so it is $M$, and the union is an embedding $M \hookrightarrow N$. $\square$
+
+**Proposition (Existence of types).** Let $T$ be a theory and $\alpha$ a type. There is a complete type of $T$ in the variables $\alpha$ if and only if $T$ is satisfiable. Each nonempty model $M$ of $T$ realizes at least one type.
+
+*Proof.* A complete type $p$ is a satisfiable theory that contains $T$, so a model of $p$ gives a model of $T$. Conversely, let $M$ be a nonempty model of $T$ and choose $v : \alpha \to M$. The type $\mathrm{tp}(v)$ contains $T$, since $M \models T$. It is satisfiable, with $M$ and $v$ as a model. It is maximal, since $M \models \varphi(v)$ or $M \models \neg\varphi(v)$ for each formula $\varphi$. $\square$
+
 ### Examples
 
 **Example (A countable model of the theory of the real field).** Let $L$ be the language of rings, with the symbols $+$, $\cdot$, $-$, $0$ and $1$. It is finite, so $\#L \le \aleph_0$. The field $\mathbb{R}$ is infinite, and $\aleph_0 \le 2^{\aleph_0} = \#\mathbb{R}$. Take $\kappa = \aleph_0$. Then $\kappa \le \#\mathbb{R}$, and the proof of the theorem is in the downward case. It gives a countable ring $N$ with an elementary embedding $N \preceq \mathbb{R}$. The axioms of fields are sentences true in $\mathbb{R}$, so $N$ is a field. The sentence $\forall x\, \exists y\, (y \cdot y = x \vee y \cdot y = -x)$ is true in $\mathbb{R}$, so in $N$ each element or its negative is a square. For each odd $n$, the sentence that each monic polynomial of degree $n$ has a root is true in $\mathbb{R}$, so it is true in $N$. But $N$ is countable, so $N$ is not equivalent to $\mathbb{R}$ as a structure.
@@ -100,6 +128,15 @@ Each hypothesis has a role in the proof. The hypothesis $\aleph_0 \le \kappa$ ma
 The two steps of the proof are separate theorems in `Satisfiability`. The downward step is `exists_elementaryEmbedding_card_eq_of_le`. It does not assume `Infinite M`. It applies `exists_elementarySubstructure_card_eq` from `Skolem` to the empty set, moves the substructure into the universe of `κ` along `equivShrink`, and composes with `ElementarySubstructure.subtype`. The upward step is `exists_elementaryEmbedding_card_eq_of_ge`. Its proof follows Section 2: it takes a large model of `elementaryDiagram L M` and cuts it down. The main theorem then splits on `le_or_gt` of the lifted cardinals, as in the text.
 
 The corollaries are `exists_elementarilyEquivalent_card_eq`, which uses `ElementaryEmbedding.elementarilyEquivalent` in each case, and `Theory.exists_model_card_eq` for a theory with an infinite model. Section 1 lists both names. The Łoś-Vaught test `Cardinal.Categorical.isComplete` of Section 2 rests on the first corollary.
+
+For the facts on the constructions of Section 2:
+
+- `FirstOrder.Language.DirectLimit.lift`: the embedding out of the limit, with `DirectLimit.lift_of` for its value on a component and `DirectLimit.lift_unique` for uniqueness.
+- `FirstOrder.Language.DirectLimit.equiv_lift`: the equivalence of two limits built from equivalences of the components that commute with the maps of the systems.
+- `FirstOrder.Language.FGEquiv`: the subtype of `PartialEquiv` whose domain is finitely generated.
+- `FirstOrder.Language.embedding_from_cg`: the forth half, for `Structure.CG L M`, `g : L.FGEquiv M N` and `L.IsExtensionPair M N`.
+- `FirstOrder.Language.Theory.CompleteType.nonempty_iff`: the first claim of the proposition on types, `Nonempty (T.CompleteType α) ↔ T.IsSatisfiable`.
+- `FirstOrder.Language.Theory.realizedTypes`: the set of the types `T.typeOf v` of the tuples of `M`, under `[Nonempty M]` and `[M ⊨ T]`.
 
 Common errors of a learner: The first error is to expect an elementary extension of $M$ of each cardinality; for $\kappa < \#M$ the embedding goes from $N$ into $M$, and the disjunction in the statement records the two directions. The second error is to drop the lifts: `L.card`, `#M` and `κ` can live in three different universes, and a statement such as `L.card ≤ κ` does not type check. The third error is to read `#N = κ` with `N` as a type; `N` is a `CategoryTheory.Bundled L.Structure`, and `#N` is the cardinality of its carrier.
 

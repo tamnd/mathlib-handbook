@@ -11,6 +11,12 @@ explains:
   E3: [ComputablePred, REPred, ComputablePred.computable_iff_re_compl_re, Partrec.merge, ComputablePred.rice, ComputablePred.rice₂, ComputablePred.halting_problem, ComputablePred.halting_problem_re, ComputablePred.halting_problem_not_re, ManyOneReducible, OneOneReducible, ComputablePred.computable_of_manyOneReducible, ManyOneDegree, Nat.RecursiveIn, RecursiveIn, TuringReducible, TuringDegree]
   E2: [ComputablePred.computable_iff, ComputablePred.to_re, ComputablePred.not, Partrec.dom_re, ComputablePred.computable_iff_re_compl_re', Partrec.merge', Computable.find, ComputablePred.ite, PrimrecPred.computablePred, manyOneReducible_refl, ManyOneReducible.trans, OneOneReducible.to_many_one, ManyOneEquiv, OneOneEquiv, OneOneReducible.disjoin_left, disjoin_le, ManyOneDegree.of, ManyOneDegree.add_le, ManyOneDegree.instSemilatticeSup, Nat.Partrec.recursiveIn, RecursiveIn.mono, Nat.RecursiveIn.subst, RecursiveIn.partrec_of_oracle, recursiveIn_empty_iff, partrec_iff_forall_recursiveIn_singleton, TuringReducible.refl, TuringReducible.trans, TuringEquivalent, TuringEquivalent.equivalence, Partrec.turingReducible, TuringReducible.partrec_of_const, partrec_iff_forall_turingReducible, TuringDegree.instPartialOrder]
   E1: auto
+lower:
+  Nat.Partrec.recursiveIn: "item 1 of the oracle proposition, a basic fact on Nat.RecursiveIn"
+  RecursiveIn.mono: "item 2 of the oracle proposition, a basic fact on RecursiveIn"
+  recursiveIn_empty_iff: "item 4 of the oracle proposition, a basic fact on RecursiveIn"
+  partrec_iff_forall_recursiveIn_singleton: "item 5 of the oracle proposition, a basic fact on RecursiveIn"
+  TuringEquivalent: "the equivalence relation of TuringReducible, whose classes form TuringDegree"
 families: []
 requires: [V01.C01, V04.C01, V03.C08]
 reads_with: []

@@ -9,6 +9,8 @@ explains:
   E3: [Computability.Encoding, Computability.Encoding.encode_injective, Computability.Encoding.card_le_aleph0, Computability.encodeNat, Computability.encodingNatBool, Computability.encodingProd, Turing.FinTM2, Turing.TM2Outputs, Turing.TM2Computable, Turing.TM2ComputableInTime, Turing.TM2ComputableInPolyTime, Turing.idComputableInPolyTime, Turing.PartrecToTM2.tr, Turing.PartrecToTM2.trList, Turing.PartrecToTM2.tr_respects, Turing.PartrecToTM2.tr_eval, Turing.PartrecToTM2.tr_supports]
   E2: [Computability.Γ', Computability.encodePosNum, Computability.decodeNat, Computability.encodingNatΓ', Computability.unaryEncodingNat, Computability.encodingBoolBool, Computability.encodingList, Computability.Encoding.card_le_card_list, Turing.FinTM2.step, Turing.initList, Turing.haltList, Turing.TM2OutputsInTime, Turing.TM2ComputableAux, Turing.TM2ComputableInPolyTime.toTM2ComputableInTime, Turing.TM2ComputableInTime.toTM2Computable, Turing.idComputer, Turing.idComputable, Turing.PartrecToTM2.Γ', Turing.PartrecToTM2.K', Turing.PartrecToTM2.Λ', Turing.PartrecToTM2.trNat, Turing.PartrecToTM2.trLList, Turing.PartrecToTM2.trNormal, Turing.PartrecToTM2.TrCfg, Turing.PartrecToTM2.init, Turing.PartrecToTM2.succ_ok, Turing.PartrecToTM2.codeSupp]
   E1: auto
+lower:
+  Turing.idComputable: "the form of Turing.idComputableInPolyTime without a time bound"
 families: []
 requires: [V01.C01, V02.C01, V03.C08, V32.C06]
 reads_with: []
@@ -65,7 +67,7 @@ So the type $\mathbb{N} \to \mathrm{Bool}$ has no encoding over a finite alphabe
 
 *Proof.* For $n = 0$, the code is $[]$, and the decoder maps $[]$ to $0$. For $n > 0$, write $n$ as a positive binary number $p$ and prove $\mathrm{decodePosNum}(\mathrm{encodePosNum}\ p) = p$ by induction on $p$. For $p = \mathrm{one}$, the code is $[\mathrm{true}]$, and the decoder maps $\mathrm{true} :: []$ to $\mathrm{one}$. For $p = \mathrm{bit0}\ q$, the code is $\mathrm{false} :: \mathrm{code}(q)$, and the decoder maps $\mathrm{false} :: l$ to $\mathrm{bit0}$ of the decoding of $l$, which is $q$ by induction. For $p = \mathrm{bit1}\ q$, the code is $\mathrm{true} :: \mathrm{code}(q)$, and $\mathrm{code}(q)$ is nonempty. The decoder maps $\mathrm{true} :: l$ with $l \ne []$ to $\mathrm{bit1}$ of the decoding of $l$, which is $q$. Finally, a nonempty code decodes as a positive number, and the casts between $\mathrm{PosNum}$, $\mathrm{Num}$ and $\mathbb{N}$ are inverse. $\square$
 
-**Proposition (Time bounds).** A computation in polynomial time is a computation in time $t(n) = p(n)$, and a computation in some time is a computation. The identity function on each type with an encoding over a finite alphabet is computable in polynomial time, with the constant polynomial $1$.
+**Proposition (Time bounds).** A computation in polynomial time is a computation in time $t(n) = p(n)$, and a computation in some time is a computation. The identity function on each type with an encoding over a finite alphabet is computable in polynomial time, with the constant polynomial $1$. So the identity is also Turing computable.
 
 *Proof.* The first two claims forget data: the evaluation of the polynomial is a time function, and a run within a bound is a run. For the identity, take the machine with one stack, which is both the input and the output stack, one label, one store value, and the program $m = \mathrm{halt}$. From the initial configuration on $s$, one step executes $\mathrm{halt}$. It removes the label, keeps the store and leaves $s$ on the stack. This is the halting configuration with output $s$. So the run has $1$ step, and $1 \le p(|s|)$ for the constant polynomial $p = 1$. $\square$
 
@@ -104,7 +106,7 @@ The index of this edition has no declaration that packages the corollary as a te
 ::: mathlib
 `Turing.TM2ComputableInPolyTime` · `Mathlib.Computability.TuringMachine.Computable`
 
-`Turing.FinTM2` is the bundled machine, with `Turing.initList` and `Turing.haltList`. `Turing.TM2Outputs` is an `EvalsTo` run of `Turing.FinTM2.step`. `Turing.TM2Computable`, `Turing.TM2ComputableInTime` and `Turing.TM2ComputableInPolyTime` take encoding functions `α → List Γ`, not bundled encodings, and the time polynomial is a `Polynomial ℕ`. `Turing.idComputableInPolyTime` is the identity example.
+`Turing.FinTM2` is the bundled machine, with `Turing.initList` and `Turing.haltList`. `Turing.TM2Outputs` is an `EvalsTo` run of `Turing.FinTM2.step`. `Turing.TM2Computable`, `Turing.TM2ComputableInTime` and `Turing.TM2ComputableInPolyTime` take encoding functions `α → List Γ`, not bundled encodings, and the time polynomial is a `Polynomial ℕ`. `Turing.idComputableInPolyTime` is the identity example, and `Turing.idComputable` is its form without a time bound.
 
 <?decl Turing.TM2ComputableInPolyTime?>
 :::
