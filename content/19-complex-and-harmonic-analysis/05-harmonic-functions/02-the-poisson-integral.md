@@ -9,6 +9,8 @@ explains:
   E3: [poissonKernel, herglotzRieszKernel, DiffContOnCl.circleAverage_poissonKernel_smul, InnerProductSpace.HarmonicOnNhd.circleAverage_poissonKernel_smul, le_re_herglotzRieszKernel, Complex.borelCaratheodory]
   E2: [poissonKernel_def, herglotzRieszKernel_def, poissonKernel_eq_re_herglotzRieszKernel, re_herglotzRieszKernel_le, DiffContOnCl.circleAverage_re_herglotzRieszKernel_smul, InnerProductSpace.HarmonicContOnCl.circleAverage_poissonKernel_smul, analyticOnNhd_circleAverage_herglotzRieszKernel_smul, re_circleAverage_herglotzRieszKernel_smul, continuousOn_poissonKernel_sphere, poissonKernel_add_const, Complex.borelCaratheodory_zero]
   E1: auto
+lower:
+  Complex.borelCaratheodory_zero: "the case f 0 = 0 of Complex.borelCaratheodory, proved as Step 1 of its proof"
 families: []
 requires: [V19.C02, V19.C03, V19.C04, V18.C08]
 reads_with: ["MIL"]
@@ -148,6 +150,8 @@ The bound on the real part is `MapsTo f (ball 0 R) {z | z.re ≤ M}`. Step 1 is 
 ### The library around it
 
 The Poisson kernel moves with translations (`poissonKernel_add_const`). The file `Mathlib.Analysis.Complex.JensenFormula` uses `poissonKernel` for the Poisson-Jensen formula of Chapter 4, Section 2.
+
+- `Complex.borelCaratheodory_zero`: for $f$ holomorphic on `ball 0 R` with real part at most $M > 0$ and $f(0) = 0$, it states $|f(z)| \le 2M|z|/(R - |z|)$. This is Step 1 of the proof of the theorem of Borel and Caratheodory.
 
 Common errors of a learner:
 

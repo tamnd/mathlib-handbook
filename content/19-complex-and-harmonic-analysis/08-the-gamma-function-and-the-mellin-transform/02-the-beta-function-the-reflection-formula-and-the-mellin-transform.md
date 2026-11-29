@@ -11,6 +11,9 @@ explains:
   E3: [Complex.betaIntegral, Complex.Gamma_mul_Gamma_eq_betaIntegral, Complex.GammaSeq_tendsto_Gamma, Complex.Gamma_mul_Gamma_one_sub, Complex.Gamma_ne_zero, Complex.Gamma_mul_Gamma_add_half, mellin, MellinConvergent, mellinConvergent_of_isBigO_rpow, mellinInv_mellin_eq]
   E2: [Complex.betaIntegral_convergent, Complex.betaIntegral_symm, Complex.GammaSeq, Complex.GammaSeq_eq_betaIntegral_of_re_pos, Complex.GammaSeq_mul, Complex.Gamma_eq_zero_iff, Complex.differentiable_one_div_Gamma, Real.doublingGamma, Real.doublingGamma_eq_Gamma, Real.Gamma_mul_Gamma_add_half_of_pos, Complex.Gammaℝ, Complex.Gammaℂ, Complex.Gammaℝ_mul_Gammaℝ_add_one, Complex.Gammaℝ_one_sub_mul_Gammaℝ_one_add, HasMellin, mellinInv, Complex.VerticalIntegrable, mellin_cpow_smul, mellin_comp_mul_left, mellin_comp_rpow, mellin_differentiableAt_of_isBigO_rpow, mellin_eq_fourier, mellinInv_eq_fourierInv, Complex.GammaIntegral_eq_mellin, Complex.summable_one_div_nat_cpow]
   E1: auto
+lower:
+  HasMellin: "the predicate that combines MellinConvergent with the value of mellin, a packaging of the main definition"
+  mellin_differentiableAt_of_isBigO_rpow: "the holomorphy half of the strip theorem, a companion of mellinConvergent_of_isBigO_rpow"
 families: []
 requires: [V19.C03, V19.C04, V17.C07, V18.C05, V18.C06, V15.C06]
 reads_with: ["MIL"]
@@ -35,7 +38,7 @@ This section proves the main identities of $\Gamma$. The beta integral is a quot
 
 **Definition (Mellin transform).** Let $f : (0, \infty) \to \mathbb{C}$. Its Mellin transform at $s \in \mathbb{C}$ is
 $$\mathcal{M} f(s) = \int_0^\infty t^{s - 1} f(t) \, dt,$$
-which converges at $s$ when $t^{s - 1} f(t)$ is integrable. For $\sigma \in \mathbb{R}$ and $F$ on the line $\operatorname{Re} s = \sigma$, the inverse transform is
+which converges at $s$ when $t^{s - 1} f(t)$ is integrable. If it converges at $s$ with $\mathcal{M} f(s) = m$, say that $f$ has Mellin transform $m$ at $s$; this form lets a proof carry the convergence and the value together. For $\sigma \in \mathbb{R}$ and $F$ on the line $\operatorname{Re} s = \sigma$, the inverse transform is
 $$\mathcal{M}^{-1}_\sigma F(x) = \frac{1}{2\pi} \int_{-\infty}^{\infty} x^{-(\sigma + iy)} F(\sigma + iy) \, dy.$$
 
 **Definition (Archimedean gamma factors).** $\Gamma_\mathbb{R}(s) = \pi^{-s/2} \Gamma(s/2)$ and $\Gamma_\mathbb{C}(s) = 2 (2\pi)^{-s} \Gamma(s)$.
@@ -47,6 +50,7 @@ $$\mathcal{M}^{-1}_\sigma F(x) = \frac{1}{2\pi} \int_{-\infty}^{\infty} x^{-(\si
 
 <?decl mellin?>
 <?decl MellinConvergent?>
+<?decl HasMellin?>
 :::
 
 ### Theorems and proofs
@@ -142,9 +146,10 @@ The statement holds for all `z`, because at integers both sides are $0$ in Lean.
 ::: mathlib
 `mellinConvergent_of_isBigO_rpow` · `Mathlib.Analysis.MellinTransform`
 
-`mellin_differentiableAt_of_isBigO_rpow` gives holomorphy. The rules of change of variable include `mellin_cpow_smul`, `mellin_comp_mul_left` ($\mathcal{M}(f(a t))(s) = a^{-s} \mathcal{M} f(s)$) and `mellin_comp_rpow`. `Complex.GammaIntegral_eq_mellin` says $\Gamma = \mathcal{M}(e^{-t})$ on $\operatorname{Re} s > 0$.
+`mellin_differentiableAt_of_isBigO_rpow` gives holomorphy at each `s` of the strip, under the same hypotheses. The rules of change of variable include `mellin_cpow_smul`, `mellin_comp_mul_left` ($\mathcal{M}(f(a t))(s) = a^{-s} \mathcal{M} f(s)$) and `mellin_comp_rpow`. `Complex.GammaIntegral_eq_mellin` says $\Gamma = \mathcal{M}(e^{-t})$ on $\operatorname{Re} s > 0$.
 
 <?decl mellinConvergent_of_isBigO_rpow?>
+<?decl mellin_differentiableAt_of_isBigO_rpow?>
 :::
 
 **Theorem 8 (Mellin inversion).** Let $\mathcal{M} f$ converge at $\sigma$, let $y \mapsto \mathcal{M} f(\sigma + iy)$ be integrable, and let $f$ be continuous at $x > 0$. Then $\mathcal{M}^{-1}_\sigma (\mathcal{M} f)(x) = f(x)$.

@@ -10,6 +10,8 @@ explains:
   E3: [Complex.eqOn_of_isPreconnected_of_isMaxOn_norm, Complex.norm_le_of_forall_mem_frontier_norm_le, DiffContOnCl.ball_subset_image_closedBall, AnalyticOnNhd.is_constant_or_isOpen, Complex.norm_le_norm_of_mapsTo_ball, Complex.eventually_eq_of_isLocalMax_norm]
   E2: [Complex.norm_eqOn_closedBall_of_isMaxOn, Complex.eqOn_closedBall_of_isMaxOn_norm, Complex.norm_eventually_eq_of_isLocalMax, Complex.norm_eqOn_of_isPreconnected_of_isMaxOn, Complex.exists_mem_frontier_isMaxOn_norm, Complex.eqOn_of_eqOn_frontier, Complex.eqOn_closure_of_eqOn_frontier, Complex.eventually_eq_or_eq_zero_of_isLocalMin_norm, AnalyticAt.eventually_constant_or_nhds_le_map_nhds, AnalyticOnNhd.is_constant_or_isOpenMap, Polynomial.isOpenQuotientMap_eval, Complex.isOpenQuotientMap_pow, Complex.norm_deriv_le_one_of_mapsTo_ball, Complex.norm_deriv_le_div_of_mapsTo_ball, Complex.dist_le_div_mul_dist_of_mapsTo_ball, Complex.norm_dslope_le_div_of_mapsTo_ball, Complex.affine_of_mapsTo_ball_of_norm_dslope_eq_div]
   E1: auto
+lower:
+  AnalyticAt.eventually_constant_or_nhds_le_map_nhds: "the local form of AnalyticOnNhd.is_constant_or_isOpen at one point, the main step of its proof"
 families: []
 requires: [V19.C01, V19.C02, V17.C01, V17.C07, V13]
 reads_with: ["MIL"]
@@ -115,6 +117,12 @@ For `g : E → ℂ` with `AnalyticOnNhd ℂ g U` and `IsPreconnected U`, it give
 
 <?decl AnalyticOnNhd.is_constant_or_isOpen?>
 :::
+
+**Corollary (Local open mapping).** Let $g$ be analytic at $z_0$. Then $g$ is constant on a neighbourhood of $z_0$, or the image under $g$ of each neighbourhood of $z_0$ is a neighbourhood of $g(z_0)$.
+
+*Proof.* Suppose that $g$ is not constant on any neighbourhood of $z_0$, and let $V$ be a neighbourhood of $z_0$. Take a disc $D(z_0, \rho) \subseteq V$ on which $g$ is analytic. The proof of the theorem, with $U = D(z_0, \rho)$ and with this $V$, gives $\varepsilon > 0$ with $D(g(z_0), \varepsilon/2) \subseteq g(V)$. $\square$
+
+In Mathlib this is `AnalyticAt.eventually_constant_or_nhds_le_map_nhds`, for `g : E → ℂ` on a complex normed space `E`. The conclusion `𝓝 (g z₀) ≤ map g (𝓝 z₀)` is the filter form of the second case. For several variables, the Mathlib proof applies the one variable case on each complex line through $z_0$.
 
 **Theorem (Schwarz lemma).** Let $f$ be holomorphic on the unit disc $\mathbb{D}$, with $|f| \le 1$ and $f(0) = 0$. Then $|f(z)| \le |z|$ for $z \in \mathbb{D}$, and $|f'(0)| \le 1$. If $|f(z_0)| = |z_0|$ for some $z_0 \ne 0$, or $|f'(0)| = 1$, then $f(z) = az$ with $|a| = 1$.
 

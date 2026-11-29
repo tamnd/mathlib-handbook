@@ -17,8 +17,16 @@ modules:
   - Mathlib.Analysis.Complex.Spectrum
 explains:
   E3: [Complex.instNormedField, Complex.instCompleteSpace, Complex.ringHom_eq_id_or_conj_of_continuous, Complex.le_def, linear_isometry_complex, rotation]
-  E2: [Complex.norm_def, Complex.norm_mul, Complex.norm_conj, Complex.abs_re_le_norm, Complex.abs_im_le_norm, Complex.norm_le_abs_re_add_abs_im, Complex.dist_eq_re_im, Complex.norm_le_sqrt_two_mul_max, Complex.equivRealProdCLM, Complex.lipschitz_equivRealProd, Complex.antilipschitz_equivRealProd, Complex.instProperSpace, Complex.conjLIE, Complex.isometry_conj, Complex.continuous_re, Complex.continuous_im, Complex.isOpenMap_re, Complex.closure_reProdIm, Complex.interior_reProdIm, Complex.frontier_reProdIm, Complex.closure_setOfPred_re_lt, Complex.partialOrder, Complex.lt_def, Complex.nonneg_iff, Complex.not_le_iff, Complex.sq_nonneg_iff, Complex.re_eq_norm, Complex.real_le_real, rotation_apply, LinearIsometry.re_apply_eq_re]
+  E2: [Complex.norm_def, Complex.norm_mul, Complex.norm_conj, Complex.abs_re_le_norm, Complex.abs_im_le_norm, Complex.norm_le_abs_re_add_abs_im, Complex.dist_eq_re_im, Complex.norm_le_sqrt_two_mul_max, Complex.equivRealProdCLM, Complex.reCLM, Complex.imCLM, Complex.ofRealCLM, Complex.ofRealLI, Complex.conjCLE, Complex.lipschitz_equivRealProd, Complex.antilipschitz_equivRealProd, Complex.instProperSpace, Complex.conjLIE, Complex.isometry_conj, Complex.continuous_re, Complex.continuous_im, Complex.isOpenMap_re, Complex.closure_reProdIm, Complex.interior_reProdIm, Complex.frontier_reProdIm, Complex.closure_setOfPred_re_lt, Complex.partialOrder, Complex.lt_def, Complex.nonneg_iff, Complex.not_le_iff, Complex.sq_nonneg_iff, Complex.re_eq_norm, Complex.real_le_real, rotation_apply, LinearIsometry.re_apply_eq_re]
   E1: auto
+lower:
+  Complex.reCLM: "the API of Complex.re: it bundles the real part as a continuous real linear map, with norm 1 by Complex.reCLM_norm"
+  Complex.imCLM: "the API of Complex.im: it bundles the imaginary part as a continuous real linear map, with norm 1 by Complex.imCLM_norm"
+  Complex.ofRealCLM: "the API of the cast from R to C: the continuous linear form of Complex.ofRealLI"
+  Complex.ofRealLI: "the API of the cast from R to C: it bundles the cast as a real linear isometry, the bundled form of Complex.isometry_ofReal"
+  Complex.conjCLE: "the API of conjugation: the continuous real linear form of Complex.conjLIE, used in isConformalMap_iff_is_complex_or_conj_linear"
+  Complex.conjLIE: "the API of conjugation: it bundles conjugation as a real linear isometric equivalence, used in the statement of linear_isometry_complex"
+  Complex.equivRealProdCLM: "the API of the identification of C with R x R: the bundled form of the comparison with the coordinates"
 families: []
 requires: [V16.C01, V13]
 reads_with: ["MIL"]
@@ -64,6 +72,10 @@ The instance makes `ℂ` a `NormedField`. The norm itself comes from `Complex.in
 
 <?decl Complex.instNormedField?>
 :::
+
+**Definition (The real linear maps of $\mathbb{C}$).** Regard $\mathbb{C}$ as a real vector space of dimension $2$. The real part $z \mapsto \operatorname{Re} z$ and the imaginary part $z \mapsto \operatorname{Im} z$ are continuous real linear maps $\mathbb{C} \to \mathbb{R}$. The inclusion $x \mapsto x$ is a continuous real linear map $\mathbb{R} \to \mathbb{C}$, and it is an isometry, since $|x + i0| = |x|$. Conjugation $z \mapsto \bar z$ is a real linear bijection of $\mathbb{C}$ onto itself, it is its own inverse, and it is an isometry. The map $z \mapsto (\operatorname{Re} z, \operatorname{Im} z)$ is a real linear bijection $\mathbb{C} \to \mathbb{R} \times \mathbb{R}$, with inverse $(x, y) \mapsto x + iy$, and it is continuous in both directions.
+
+These maps let each theorem about continuous linear maps act on the parts of a complex number. For example, a continuous linear map commutes with the sum of a convergent series, so $\operatorname{Re} \sum_n z_n = \sum_n \operatorname{Re} z_n$. The continuity claims follow from $|\operatorname{Re} z| \le |z|$, $|\operatorname{Im} z| \le |z|$ and $|\bar z| = |z|$, which the next part proves, and the claim for the last map is the comparison with the coordinates below.
 
 ### Theorems and proofs
 
@@ -146,6 +158,18 @@ Completeness is an instance, so `CompleteSpace ℂ` is found by type class searc
 :::
 
 Mathlib writes the set $\{z : \operatorname{Re} z \in s,\ \operatorname{Im} z \in t\}$ as `s ×ℂ t` (the definition `Set.reProdIm`). The lemmas `Complex.closure_reProdIm`, `Complex.interior_reProdIm` and `Complex.frontier_reProdIm` compute closure, interior and frontier, and `Complex.closure_setOfPred_re_lt` gives $\overline{\{\operatorname{Re} z < a\}} = \{\operatorname{Re} z \le a\}$. The map `Complex.re` is continuous (`Complex.continuous_re`) and open (`Complex.isOpenMap_re`).
+
+The real linear maps of the definition above are bundled in Mathlib:
+
+- `Complex.reCLM`: the real part as a continuous real linear map `ℂ →L[ℝ] ℝ`, with `Complex.reCLM_apply : reCLM z = z.re`.
+- `Complex.imCLM`: the imaginary part as a continuous real linear map `ℂ →L[ℝ] ℝ`, with `Complex.imCLM_apply : imCLM z = z.im`.
+- `Complex.ofRealCLM`: the cast as a continuous real linear map `ℝ →L[ℝ] ℂ`, with `Complex.ofRealCLM_apply : ofRealCLM x = ↑x`.
+- `Complex.ofRealLI`: the cast as a real linear isometry `ℝ →ₗᵢ[ℝ] ℂ`, with `Complex.ofRealLI_apply`.
+- `Complex.conjCLE`: conjugation as a continuous real linear equivalence `ℂ ≃L[ℝ] ℂ`, with `Complex.conjCLE_apply : conjCLE z = conj z`.
+- `Complex.conjLIE`: conjugation as a real linear isometric equivalence `ℂ ≃ₗᵢ[ℝ] ℂ`, with `Complex.conjLIE_apply` and `Complex.conjLIE_symm : conjLIE.symm = conjLIE`.
+- `Complex.equivRealProdCLM`: the coordinate map as a continuous real linear equivalence `ℂ ≃L[ℝ] ℝ × ℝ`, with `Complex.equivRealProdCLM_apply : equivRealProdCLM z = (z.re, z.im)`.
+
+The lemma `Complex.hasSum_re` applies `Complex.reCLM` to a convergent series, and `Complex.hasSum_iff` splits a series into its real and imaginary parts.
 
 The real linear maps around $\mathbb{C}$ have operator norm $1$. The module `Mathlib.Analysis.Complex.OperatorNorm` proves `Complex.reCLM_norm`, `Complex.imCLM_norm`, `Complex.conjCLE_norm` and `Complex.ofRealCLM_norm`, each with a variant for the extended norm and the nonnegative norm. It also proves `Complex.det_conjLIE`: conjugation has determinant $-1$ as a real linear map, so it reverses the orientation of the plane.
 

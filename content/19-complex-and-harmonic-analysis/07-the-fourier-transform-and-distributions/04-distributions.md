@@ -13,8 +13,23 @@ modules:
   - Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 explains:
   E3: [TestFunction, Distribution, Distribution.ofFun, TemperedDistribution, Distribution.dsupport, ae_eq_zero_of_integral_contDiff_smul_eq_zero, MeasureTheory.Lp.toTemperedDistributionCLM, TemperedDistribution.smulLeftCLM, TemperedDistribution.instLineDeriv]
-  E2: [ContDiffMapSupportedIn, TestFunction.topologicalSpace, TestFunction.continuous_iff_continuous_comp, Distribution.delta, Distribution.delta_apply, Distribution.ofFun_apply, Distribution.ofFun_injective, Distribution.ofFun_dirac_eq_delta, Distribution.lineDerivOp_apply_apply, Distribution.IsVanishingOn, Distribution.notMem_dsupport_iff, Distribution.dsupport_delta, Distribution.dsupport_lineDerivOp_subset, TemperedDistribution.delta, TemperedDistribution.fourier_apply, TemperedDistribution.fourier_delta_zero, TemperedDistribution.fourier_lineDerivOp_eq, TemperedDistribution.lineDerivOp_apply_apply, SchwartzMap.toTemperedDistributionCLM, TemperedDistribution.fourier_toTemperedDistributionCLM_eq, Function.HasTemperateGrowth.toTemperedDistribution, MeasureTheory.Lp.toTemperedDistribution, MeasureTheory.Measure.toTemperedDistribution, LineDeriv, Laplacian, TemperedDistribution.fourierMultiplierCLM, TemperedDistribution.laplacian_eq_fourierMultiplierCLM, TemperedDistribution.MemSobolev, TemperedDistribution.besselPotential, TemperedDistribution.memSobolev_iff_exists_smulLeftCLM_fourier, TemperedDistribution.MemSobolev.lineDerivOp]
+  E2: [ContDiffMapSupportedIn, TestFunction.topologicalSpace, TestFunction.continuous_iff_continuous_comp, Distribution.delta, Distribution.delta_apply, Distribution.ofFun_apply, Distribution.ofFun_injective, Distribution.ofFun_dirac_eq_delta, Distribution.lineDerivOp_apply_apply, Distribution.IsVanishingOn, Distribution.notMem_dsupport_iff, Distribution.dsupport_delta, Distribution.TemperedDistribution.dsupport_delta, Distribution.dsupport_lineDerivOp_subset, TemperedDistribution.delta, TemperedDistribution.fourier_apply, TemperedDistribution.fourier_delta_zero, TemperedDistribution.fourier_lineDerivOp_eq, TemperedDistribution.lineDerivOp_apply_apply, SchwartzMap.toTemperedDistributionCLM, TemperedDistribution.fourier_toTemperedDistributionCLM_eq, Function.HasTemperateGrowth.toTemperedDistribution, MeasureTheory.Lp.toTemperedDistribution, MeasureTheory.Measure.toTemperedDistribution, LineDeriv, Laplacian, TemperedDistribution.fourierMultiplierCLM, TemperedDistribution.laplacian_eq_fourierMultiplierCLM, TemperedDistribution.besselPotential, TemperedDistribution.memSobolev_iff_exists_smulLeftCLM_fourier, TemperedDistribution.MemSobolev.lineDerivOp]
   E1: auto
+lower:
+  TestFunction.topologicalSpace: "the topology in the definition of TestFunction"
+  TestFunction.continuous_iff_continuous_comp: "the universal property of TestFunction.topologicalSpace"
+  Distribution.IsVanishingOn: "the auxiliary predicate in the definition of Distribution.dsupport"
+  Distribution.dsupport_delta: "the computation of Distribution.dsupport for the example Distribution.delta"
+  Distribution.TemperedDistribution.dsupport_delta: "the form of Distribution.dsupport_delta for TemperedDistribution.delta"
+  SchwartzMap.toTemperedDistributionCLM: "the Schwartz case of MeasureTheory.Lp.toTemperedDistributionCLM"
+  Function.HasTemperateGrowth.toTemperedDistribution: "a variant of MeasureTheory.Lp.toTemperedDistributionCLM for functions of temperate growth"
+  MeasureTheory.Lp.toTemperedDistribution: "the function under the linear map MeasureTheory.Lp.toTemperedDistributionCLM"
+  MeasureTheory.Measure.toTemperedDistribution: "a variant of MeasureTheory.Lp.toTemperedDistributionCLM for measures"
+  TemperedDistribution.besselPotential: "the operator in TemperedDistribution.MemSobolev, a case of TemperedDistribution.fourierMultiplierCLM"
+  TemperedDistribution.MemSobolev.lineDerivOp: "a case of TemperedDistribution.MemSobolev.fourierMultiplierCLM_of_bounded"
+  Laplacian: "the notation class for the Laplacian, with instances on Schwartz functions and on tempered distributions"
+  TemperedDistribution.fourierMultiplierCLM: "a composition of three continuous linear maps of this chapter, the general form of TemperedDistribution.besselPotential"
+  TemperedDistribution.laplacian_eq_fourierMultiplierCLM: "TemperedDistribution.fourier_lineDerivOp_eq applied twice in each direction of an orthonormal basis"
 families: []
 requires: [V16.C06, V17.C07, V18.C05, V18.C07, V19.C06]
 reads_with: ["MIL"]
@@ -75,6 +90,8 @@ The same idea with the Schwartz space of Section 2 in place of the test function
 
 **Definition (Tempered distribution).** Let $E$ be a finite-dimensional real inner product space. A tempered distribution is a continuous $\mathbb{C}$-linear map $T : \mathcal{S}(E, \mathbb{C}) \to F$. Its Fourier transform is $(\mathcal{F}T)(g) = T(\mathcal{F}g)$, its inverse transform is $(\mathcal{F}^{-1}T)(g) = T(\mathcal{F}^{-1}g)$, and its derivative is $(\partial_m T)(g) = T(-\partial_m g)$.
 
+**Definition (Functions and measures as tempered distributions).** A Schwartz function, a function of temperate growth or an element of $L^p$ gives the tempered distribution $T_f(g) = \int g f$, and a measure $\mu$ of temperate growth gives $T_\mu(g) = \int g\,d\mu$.
+
 ::: mathlib
 `TemperedDistribution` · `Mathlib.Analysis.Distribution.TemperedDistribution`
 
@@ -91,6 +108,10 @@ The same idea with the Schwartz space of Section 2 in place of the test function
 :::
 
 ### Theorems and proofs
+
+**Proposition (Continuity on test functions).** A linear map $T$ from $\mathcal{D}(\Omega, F)$ to a locally convex space is continuous if and only if its restriction to $\mathcal{D}_K(\Omega, F)$ is continuous for every compact $K \subseteq \Omega$.
+
+*Proof.* A restriction of a continuous map is continuous. Conversely, let $U$ be a convex balanced neighbourhood of $0$. Then $T^{-1}(U)$ is convex and balanced, and its intersection with each $\mathcal{D}_K$ is a neighbourhood of $0$ there. By the definition of the topology, $T^{-1}(U)$ is a neighbourhood of $0$ in $\mathcal{D}(\Omega, F)$. So $T$ is continuous at $0$, and a linear map continuous at $0$ is continuous. $\square$
 
 **Theorem (Fundamental lemma).** Let $f : E \to F$ be locally integrable, and suppose $\int g(x)f(x)\,dx = 0$ for every smooth $g : E \to \mathbb{R}$ with compact support. Then $f = 0$ almost everywhere. So the map $f \mapsto T_f$ is injective on locally integrable functions modulo null sets.
 
@@ -114,16 +135,17 @@ The hypothesis is `LocallyIntegrable f μ` and the vanishing of `∫ x, g x • 
 $$(T_f)'(\varphi) = -\int_{-a}^{a}\varphi'(x)f(x)\,dx = -\big[\varphi f\big]_{-a}^{a} + \int_{-a}^{a}\varphi(x)f'(x)\,dx = T_{f'}(\varphi),$$
 since $\varphi(\pm a) = 0$. $\square$
 
-**Proposition (Support of a Dirac mass).** For $a \in \Omega$, the support of $\delta_a$ is $\{a\}$.
+**Proposition (Support of a Dirac mass).** For $a \in \Omega$, the support of $\delta_a$ is $\{a\}$. The same holds for the tempered Dirac mass $g \mapsto g(a)$ on $E$.
 
-*Proof.* The set $U = \Omega \setminus \{a\}$ is open, and every $\varphi$ with support in $U$ has $\varphi(a) = 0$, so $\delta_a$ vanishes on $U$. The support therefore lies in $\{a\}$. If $V$ is an open set that contains $a$, take a smooth bump $\varphi$ with $\varphi(a) = 1$ and support in $V$. Then $\delta_a(\varphi) \ne 0$, so $\delta_a$ does not vanish on $V$, and $a$ is in the support. $\square$
+*Proof.* The set $U = \Omega \setminus \{a\}$ is open, and every $\varphi$ with support in $U$ has $\varphi(a) = 0$, so $\delta_a$ vanishes on $U$. The support therefore lies in $\{a\}$. If $V$ is an open set that contains $a$, take a smooth bump $\varphi$ with $\varphi(a) = 1$ and support in $V$. Then $\delta_a(\varphi) \ne 0$, so $\delta_a$ does not vanish on $V$, and $a$ is in the support. A bump function is a Schwartz function, so the same proof works for the tempered Dirac mass. $\square$
 
 ::: mathlib
 `Distribution.dsupport_delta` · `Mathlib.Analysis.Distribution.Support`
 
-`∀ x ∈ Ω, dsupport (delta x) = {x}`. Also `Distribution.dsupport_lineDerivOp_subset`: a derivative does not enlarge the support.
+`∀ x ∈ Ω, dsupport (delta x) = {x}`, and `Distribution.TemperedDistribution.dsupport_delta` is the tempered form. Also `Distribution.dsupport_lineDerivOp_subset`: a derivative does not enlarge the support.
 
 <?decl Distribution.dsupport_delta?>
+<?decl Distribution.TemperedDistribution.dsupport_delta?>
 :::
 
 **Theorem (Fourier transform of tempered distributions).** (a) For a Schwartz function $f$, $\mathcal{F}T_f = T_{\mathcal{F}f}$. (b) $\mathcal{F}\delta_0 = T_1$, the distribution $g \mapsto \int g$. (c) $\mathcal{F}(\partial_m T) = 2\pi i\langle x, m\rangle\,\mathcal{F}T$.
@@ -203,7 +225,7 @@ The instance `LineDeriv E 𝓢'(E, F) 𝓢'(E, F)` gives the notation `∂_{m} f
 
 **Definition (Fourier multiplier and Sobolev space).** For $\sigma$ of temperate growth, the Fourier multiplier with symbol $\sigma$ is $T \mapsto \mathcal{F}^{-1}(\sigma\,\mathcal{F}T)$. The Bessel potential $J^s$ is the multiplier with $\sigma(\xi) = (1 + \|\xi\|^2)^{s/2}$. A tempered distribution $T$ lies in the Sobolev space $H^{s,p}$ if $J^sT$ is an element of $L^p$.
 
-By part (c), $\partial_m$ is the multiplier with symbol $2\pi i\langle\xi, m\rangle$, and the Laplacian is the multiplier with symbol $-4\pi^2\|\xi\|^2$.
+By part (c), $\partial_m$ is the multiplier with symbol $2\pi i\langle\xi, m\rangle$, and the Laplacian is the multiplier with symbol $-4\pi^2\|\xi\|^2$. Here the Laplacian is $\Delta T = \sum_i \partial_{e_i}\partial_{e_i}T$ for an orthonormal basis $(e_i)$ of $E$, and Mathlib writes it with the notation class `Laplacian`. Section 7 of this chapter proves the two formulas as Fourier multipliers.
 
 **Proposition (Derivatives in $H^s$).** If $T \in H^{s,2}$ then $\partial_m T \in H^{s-1,2}$.
 
@@ -214,7 +236,7 @@ since $|\langle\xi, m\rangle| \le \|m\|(1 + \|\xi\|^2)^{1/2}$. So $(1 + \|\xi\|^
 ::: mathlib
 `TemperedDistribution.MemSobolev` · `Mathlib.Analysis.Distribution.Sobolev`
 
-`MemSobolev s p f` states that some `f' : Lp F p` has `𝓕⁻ ((1 + ‖x‖ ^ 2) ^ (s / 2) • 𝓕 f) = f'`, with the operator `besselPotential E F s`. For `p = 2` the form with the transform is `memSobolev_iff_exists_smulLeftCLM_fourier`, and the proposition is `MemSobolev.lineDerivOp`. The multiplier is `TemperedDistribution.fourierMultiplierCLM F g`, and `laplacian_eq_fourierMultiplierCLM` is `Δ f = -(2π)² • fourierMultiplierCLM F (‖x‖²) f`.
+Section 6 of this chapter treats `MemSobolev` in full. `MemSobolev s p f` states that some `f' : Lp F p` has `𝓕⁻ ((1 + ‖x‖ ^ 2) ^ (s / 2) • 𝓕 f) = f'`, with the operator `besselPotential E F s`. For `p = 2` the form with the transform is `memSobolev_iff_exists_smulLeftCLM_fourier`, and the proposition is `MemSobolev.lineDerivOp`. The multiplier is `TemperedDistribution.fourierMultiplierCLM F g`, and `laplacian_eq_fourierMultiplierCLM` is `Δ f = -(2π)² • fourierMultiplierCLM F (‖x‖²) f`.
 
 <?decl TemperedDistribution.MemSobolev?>
 <?decl TemperedDistribution.besselPotential?>

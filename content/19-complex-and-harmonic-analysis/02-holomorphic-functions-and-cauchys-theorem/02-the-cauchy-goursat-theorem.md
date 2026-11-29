@@ -8,6 +8,8 @@ explains:
   E3: [Complex.integral_boundary_rect_eq_zero_of_differentiable_on_off_countable, Complex.circleIntegral_eq_of_differentiable_on_annulus_off_countable, Complex.circleIntegral_eq_zero_of_differentiable_on_off_countable, DifferentiableOn.isExactOn_ball, DiffContOnCl.circleIntegral_eq_zero]
   E2: [Complex.integral_boundary_rect_eq_zero_of_differentiableOn, Complex.integral_boundary_rect_eq_zero_of_continuousOn_of_differentiableOn, Complex.integral_boundary_rect_of_hasFDerivAt_real_off_countable, Complex.circleIntegral_sub_center_inv_smul_eq_of_differentiable_on_annulus_off_countable, Complex.wedgeIntegral, Complex.wedgeIntegral_add_wedgeIntegral_eq, Complex.IsConservativeOn, Complex.IsExactOn, DifferentiableOn.isConservativeOn, Complex.IsConservativeOn.hasDerivAt_wedgeIntegral, Complex.IsConservativeOn.isExactOn_ball, Differentiable.isExactOn_univ, Complex.IsExactOn.differentiableOn]
   E1: auto
+lower:
+  Complex.IsConservativeOn.isExactOn_ball: "the step of the proof of DifferentiableOn.isExactOn_ball that uses only the vanishing of the rectangle integrals and continuity"
 families: []
 requires: [V19.C01, V17.C02, V18.C08]
 reads_with: ["MIL"]
@@ -127,6 +129,14 @@ The statement is `DifferentiableOn ℂ f (ball c r) → IsExactOn f (ball c r)`,
 
 <?decl DifferentiableOn.isExactOn_ball?>
 :::
+
+The proof uses holomorphy in two places only: the vanishing of the boundary integrals of the rectangles in $D$, and the continuity of $f$. So it proves a more general statement.
+
+**Corollary.** Let $f$ be continuous on the open disc $D = D(c, r)$, and let the boundary integral of $f$ vanish for every rectangle in $D$. Then $F(w) = W(c, w; f)$ is a primitive of $f$ on $D$.
+
+*Proof.* Repeat the proof of the theorem. The step that cites Goursat uses the hypothesis on the rectangles instead, and the last step uses the continuity of $f$ at $w$. $\square$
+
+In Mathlib this is `Complex.IsConservativeOn.isExactOn_ball`: `ContinuousOn f (ball c r) → IsConservativeOn f (ball c r) → IsExactOn f (ball c r)`. Section 4 of this chapter uses it for Morera's theorem.
 
 ### Examples
 

@@ -11,8 +11,13 @@ modules:
   - Mathlib.Analysis.Distribution.SchwartzSpace.CompactSupport
 explains:
   E3: [SchwartzMap, SchwartzMap.seminorm, Real.fourier_deriv, Real.deriv_fourier, SchwartzMap.fourierTransformCLM, Function.HasTemperateGrowth, SchwartzMap.fderivCLM, SchwartzMap.bilinLeftCLM]
-  E2: [SchwartzMap.decay, schwartzSeminormFamily, schwartz_withSeminorms, SchwartzMap.integrable, SchwartzMap.denseRange_toLpCLM, SchwartzMap.derivCLM, SchwartzMap.integral_mul_deriv_eq_neg_deriv_mul, Real.hasDerivAt_fourier, Real.fourier_fderiv, Real.fderiv_fourier, VectorFourier.fourierSMulRight, SchwartzMap.fourier_coe, SchwartzMap.instFourierPair, SchwartzMap.fourier_fderivCLM_eq, SchwartzMap.integral_norm_sq_fourier, HasCompactSupport.hasTemperateGrowth, MeasureTheory.Measure.HasTemperateGrowth]
+  E2: [SchwartzMap.decay, schwartzSeminormFamily, schwartz_withSeminorms, SchwartzMap.integrable, SchwartzMap.denseRange_toLpCLM, SchwartzMap.derivCLM, SchwartzMap.integral_mul_deriv_eq_neg_deriv_mul, Real.hasDerivAt_fourier, Real.fourier_fderiv, Real.fderiv_fourier, VectorFourier.fourierSMulRight, SchwartzMap.fourier_coe, SchwartzMap.instFourierPair, SchwartzMap.fourier_fderivCLM_eq, SchwartzMap.integral_norm_sq_fourier, HasCompactSupport.hasTemperateGrowth, MeasureTheory.Measure.HasTemperateGrowth, SchwartzMap.lineDerivOp_fourier_eq, SchwartzMap.fderivCLM_fourier_eq, SchwartzMap.integral_bilin_fourier_eq]
   E1: auto
+lower:
+  SchwartzMap.lineDerivOp_fourier_eq: "the form on Schwartz space in a direction m of the derivative of the transform Real.deriv_fourier"
+  SchwartzMap.fderivCLM_fourier_eq: "the form of SchwartzMap.lineDerivOp_fourier_eq with the full derivative SchwartzMap.fderivCLM"
+  SchwartzMap.integral_bilin_fourier_eq: "the multiplication formula VectorFourier.integral_fourierIntegral_smul_eq_flip for Schwartz functions and a bilinear map"
+  SchwartzMap.derivCLM: "the one-variable form of SchwartzMap.fderivCLM"
 families: []
 requires: [V15, V16.C06, V17.C07, V18.C05, V18.C07, V18.C08, V19.C01]
 reads_with: ["MIL"]
@@ -158,6 +163,21 @@ By the bound of Section 1, $|\xi|^k\,\|(\mathcal{F}f)^{(n)}(\xi)\| \le (2\pi)^{-
 <?decl SchwartzMap.fderivCLM?>
 <?decl SchwartzMap.fderivCLM_apply?>
 <?decl SchwartzMap.mkCLM?>
+:::
+
+**Proposition (The transform and the variable on Schwartz space).** Let $f \in \mathcal{S}(V, E)$ and $m \in V$. (a) $\partial_m\mathcal{F}f = \mathcal{F}\big(x \mapsto -2\pi i\langle x, m\rangle f(x)\big)$. (b) $D(\mathcal{F}f) = \mathcal{F}u$, where $u(x) \in L(V, E)$ is the map $h \mapsto -2\pi i\langle x, h\rangle f(x)$. (c) For $g \in \mathcal{S}(V, F)$ and a continuous complex bilinear map $M : E \times F \to G$ of complete spaces, $\int M(\mathcal{F}f(\xi), g(\xi))\,d\xi = \int M(f(x), \mathcal{F}g(x))\,dx$.
+
+*Proof.* (a) The proof of the theorem on the derivative of the transform holds with $\xi + hm$ in place of $\xi + h$. The difference quotient of $e^{-2\pi i\langle x, \xi\rangle}$ has absolute value at most $2\pi|\langle x, m\rangle| \le 2\pi\|x\|\,\|m\|$, and $x \mapsto \|x\|\,\|f(x)\|$ is integrable by the lemma. Dominated convergence gives (a). (b) Evaluation at $h$ is a continuous linear map $L(V, E) \to E$, so it commutes with the integral, and $(\mathcal{F}u)(\xi)(h)$ is the right side of (a) with $m = h$. The left side of (a) is $D(\mathcal{F}f)(\xi)(h)$. (c) The function $(x, \xi) \mapsto M(e^{-2\pi i\langle x, \xi\rangle}f(x), g(\xi))$ has norm at most $\|M\|\,\|f(x)\|\,\|g(\xi)\|$, which is integrable on $V \times V$. Since $M$ is complex bilinear, the factor $e^{-2\pi i\langle x, \xi\rangle}$ moves to either side of $M$. Fubini gives the two sides as the two iterated integrals. $\square$
+
+::: mathlib
+`SchwartzMap.lineDerivOp_fourier_eq` · `Mathlib.Analysis.Distribution.SchwartzSpace.Fourier`
+
+Part (a) is `lineDerivOp_fourier_eq`: `∂_{m} (𝓕 f) = 𝓕 (-(2 * π * I) • smulLeftCLM E (fun x ↦ ⟪x, m⟫) f)`. Part (b) is `fderivCLM_fourier_eq`, where `smulRightCLM ℂ E (innerSL ℝ) f` is the function $x \mapsto \langle x, \cdot\rangle f(x)$. Part (c) is `integral_bilin_fourier_eq`, the self-adjointness of $\mathcal{F}$. The opposite rule, for the transform of a derivative, is `SchwartzMap.fourier_lineDerivOp_eq`.
+
+<?decl SchwartzMap.lineDerivOp_fourier_eq?>
+<?decl SchwartzMap.fderivCLM_fourier_eq?>
+<?decl SchwartzMap.integral_bilin_fourier_eq?>
+<?decl SchwartzMap.fourier_lineDerivOp_eq?>
 :::
 
 **Definition (Bilinear product with a function of temperate growth).** Let $E$, $F$, $G$ be normed spaces, $B : E \times F \to G$ a continuous bilinear map, so $\|B(u, v)\| \le \|B\|\,\|u\|\,\|v\|$, and $g : V \to F$ a function of temperate growth. For $f \in \mathcal{S}(V, E)$ put $M_{B,g}f(x) = B(f(x), g(x))$.

@@ -8,8 +8,11 @@ modules:
   - Mathlib.Analysis.Complex.Polynomial.UnitTrinomial
 explains:
   E3: [Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le, Differentiable.apply_eq_apply_of_bounded, Complex.exists_root, Polynomial.rootSet_derivative_subset_convexHull_rootSet, Complex.isAlgClosed]
-  E2: [Complex.norm_deriv_le_of_forall_mem_sphere_norm_le, Differentiable.exists_const_forall_eq_of_bounded, Differentiable.exists_eq_const_of_bounded, Differentiable.apply_eq_of_tendsto_cocompact, Differentiable.isConst_of_isBigO_one, Differentiable.exists_eq_polynomial_eval_of_isBigO_pow, Differentiable.isBigO_pow_iff_exists_eq_polynomial_eval, Irreducible.degree_le_two, Polynomial.mul_star_dvd_of_aeval_eq_zero_im_ne_zero, Polynomial.derivRootWeight, Polynomial.derivRootWeight_nonneg, Polynomial.sum_derivRootWeight_pos]
+  E2: [Complex.norm_deriv_le_of_forall_mem_sphere_norm_le, Differentiable.exists_const_forall_eq_of_bounded, Differentiable.exists_eq_const_of_bounded, Differentiable.apply_eq_of_tendsto_cocompact, Differentiable.isConst_of_isBigO_one, Differentiable.exists_eq_polynomial_eval_of_isBigO_pow, Differentiable.isBigO_pow_iff_exists_eq_polynomial_eval, Irreducible.degree_le_two, Polynomial.mul_star_dvd_of_aeval_eq_zero_im_ne_zero, Polynomial.derivRootWeight, Polynomial.derivRootWeight_nonneg, Polynomial.sum_derivRootWeight_pos, Polynomial.Gal.card_complex_roots_eq_card_real_add_card_not_gal_inv, Polynomial.Gal.galActionHom_bijective_of_prime_degree]
   E1: auto
+lower:
+  Polynomial.Gal.card_complex_roots_eq_card_real_add_card_not_gal_inv: "a step of the proof of Polynomial.Gal.galActionHom_bijective_of_prime_degree: it counts the roots that complex conjugation moves"
+  Polynomial.Gal.galActionHom_bijective_of_prime_degree: "a result of Galois theory that Volume 11, Chapter 6, Section 2 proves in full; here it only uses the splitting of polynomials over C"
 families: []
 requires: [V19.C01, V19.C02, V17.C03, V17.C07]
 reads_with: ["MIL"]
@@ -109,6 +112,18 @@ The instance has type `IsAlgClosed ℂ`. The class `IsAlgClosed k` asks that eve
 
 <?decl Complex.isAlgClosed?>
 :::
+
+Galois theory uses the theorem to place the roots of a rational polynomial in $\mathbb{C}$. Complex conjugation then acts on these roots.
+
+**Proposition.** Let $p \in \mathbb{Q}[X]$, and let $c$ be the permutation of the complex roots of $p$ given by complex conjugation. Then the number of complex roots of $p$ equals the number of real roots plus the number of roots that $c$ moves.
+
+*Proof.* Conjugation permutes the roots, because $p$ has real coefficients: $p(\bar z) = \overline{p(z)}$. A root $z$ is fixed by $c$ if and only if $z = \bar z$, that is, $z$ is real. So the complex roots are the disjoint union of the real roots and the roots that $c$ moves. $\square$
+
+**Proposition.** Let $p \in \mathbb{Q}[X]$ be irreducible of prime degree $q$, with exactly two roots in $\mathbb{C} \setminus \mathbb{R}$. Then the action of the Galois group of $p$ on the complex roots is a bijection onto the group of all permutations of these roots, so the Galois group is $S_q$.
+
+*Proof idea.* The action is injective for every polynomial. By the previous proposition, conjugation moves exactly two roots, so it acts as a transposition. The degree $q$ divides the order of the Galois group, so by Cauchy's theorem the group has an element of order $q$, which is a $q$-cycle. A $q$-cycle and a transposition generate $S_q$ when $q$ is prime. Volume 11, Chapter 6, Section 2 gives the full proof. $\square$
+
+In Mathlib these are `Polynomial.Gal.card_complex_roots_eq_card_real_add_card_not_gal_inv`, where the moved roots are the `support` of the permutation `galActionHom p ℂ` of the restriction of `Complex.conjAe`, and `Polynomial.Gal.galActionHom_bijective_of_prime_degree`. The group steps are `Polynomial.Gal.galActionHom_injective`, `Polynomial.Gal.prime_degree_dvd_card` and `Equiv.Perm.closure_prime_cycle_swap`.
 
 **Theorem (Gauss-Lucas).** Let $p \in \mathbb{C}[z]$ have degree at least $1$. Then every root of $p'$ lies in the convex hull of the roots of $p$.
 

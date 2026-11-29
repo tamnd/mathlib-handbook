@@ -6,8 +6,11 @@ modules:
   - Mathlib.Analysis.SpecialFunctions.RegularizedHypergeometric
   - Mathlib.Analysis.SpecialFunctions.Bessel
 explains:
-  E2: [ordinaryHypergeometric, ordinaryHypergeometricSeries_radius_eq_one, ordinaryHypergeometric_radius_top_of_neg_nat₁, Complex.regularizedHGFunCoeff, Complex.regularizedHGFun, Complex.radius_regularizedHGFunSeries_eq_top, Complex.ordinaryHypergeometric_div_Gamma_eq, Complex.besselJ, Complex.besselJ_neg_int, Complex.two_mul_self_mul_besselJ]
+  E2: [ordinaryHypergeometric, ordinaryHypergeometricSeries_radius_eq_one, ordinaryHypergeometric_radius_top_of_neg_nat₁, Complex.regularizedHGFunCoeff, Complex.radius_regularizedHGFunSeries_eq_top, Complex.ordinaryHypergeometric_div_Gamma_eq, Complex.besselJ, Complex.besselJ_neg_int, Complex.two_mul_self_mul_besselJ]
   E1: auto
+lower:
+  Complex.regularizedHGFunCoeff: "the coefficients of Complex.regularizedHGFun, an intermediate definition of the series"
+  Complex.radius_regularizedHGFunSeries_eq_top: "the case of few upper parameters of the radius of Complex.regularizedHGFunSeries, a direct ratio test"
 families: []
 requires: [V19.C01, V19.C02, V17.C07]
 reads_with: []
@@ -54,7 +57,7 @@ This is `ordinaryHypergeometricSeries_radius_eq_one`. If one parameter is a nonp
 
 The module `Mathlib.Analysis.SpecialFunctions.RegularizedHypergeometric` works over $\mathbb{C}$ with two multisets of parameters, $a = \{a_1, \ldots, a_p\}$ and $b = \{b_1, \ldots, b_q\}$. The coefficient `Complex.regularizedHGFunCoeff a b n` is
 $$C_{a,b}(n) = \frac{\prod_i (a_i)_n}{n! \prod_j \Gamma(b_j + n)}.$$
-Since $(b)_n = \Gamma(b + n)/\Gamma(b)$, this is the coefficient of ${}_pF_q$ divided by $\prod_j \Gamma(b_j)$. The function $1/\Gamma$ is entire (Section 2), so the coefficient is defined for all $b$, also at the poles of $\Gamma$. The formal series is `Complex.regularizedHGFunSeries a b`, and the function `Complex.regularizedHGFun a b` is its sum.
+Since $(b)_n = \Gamma(b + n)/\Gamma(b)$, this is the coefficient of ${}_pF_q$ divided by $\prod_j \Gamma(b_j)$. The function $1/\Gamma$ is entire (Section 2), so the coefficient is defined for all $b$, also at the poles of $\Gamma$. The formal series is `Complex.regularizedHGFunSeries a b`, and the function `Complex.regularizedHGFun a b` is its sum. Section 4 of this chapter treats `Complex.regularizedHGFun` in full.
 
 The coefficients satisfy a first order recurrence. If no $b_j$ equals $-n$,
 $$C_{a,b}(n + 1) = C_{a,b}(n)\,\frac{\prod_i (a_i + n)}{(n + 1)\prod_j (b_j + n)},$$

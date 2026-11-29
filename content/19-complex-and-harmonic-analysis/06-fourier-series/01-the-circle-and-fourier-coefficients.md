@@ -5,8 +5,12 @@ modules:
   - Mathlib.Analysis.Fourier.AddCircle
 explains:
   E3: [AddCircle.fourier, AddCircle.haarAddCircle, AddCircle.fourierCoeff, AddCircle.fourierCoeffOn, AddCircle.fourierCoeffOn_of_hasDerivAt]
-  E2: [AddCircle.fourier_coe_apply, AddCircle.fourier_add, AddCircle.fourier_norm, AddCircle.volume_eq_smul_haarAddCircle, AddCircle.integral_haarAddCircle, AddCircle.fourierCoeff_eq_intervalIntegral, AddCircle.fourierCoeff_liftIco_eq, AddCircle.fourierCoeff_fourier, AddCircle.fourierCoeff_const, AddCircle.fourierCoeff_congr_ae, AddCircle.orthonormal_fourier, AddCircle.hasDerivAt_fourier]
+  E2: [AddCircle.fourier_coe_apply, AddCircle.fourier_add, AddCircle.fourier_norm, AddCircle.volume_eq_smul_haarAddCircle, AddCircle.integral_haarAddCircle, AddCircle.fourierCoeff_eq_intervalIntegral, AddCircle.fourierCoeff_liftIco_eq, AddCircle.fourierCoeff_fourier, AddCircle.fourierCoeff_const, AddCircle.fourierCoeff_congr_ae, AddCircle.orthonormal_fourier, AddCircle.hasDerivAt_fourier, AddCircle.fourierCoeffOn_eq_integral]
   E1: auto
+lower:
+  AddCircle.fourierCoeffOn_eq_integral: "the computation rule of the definition AddCircle.fourierCoeffOn as an integral over the interval"
+  AddCircle.fourierCoeff_eq_intervalIntegral: "the computation rule of the definition AddCircle.fourierCoeff as an integral over one period of the real line"
+  AddCircle.orthonormal_fourier: "the first step of the Hilbert basis AddCircle.fourierBasis, proved by a direct computation of the integrals"
 families: []
 requires: [V13, V15, V16.C06, V18.C05, V18.C07, V18.C08, V19.C01]
 reads_with: ["MIL"]
@@ -83,6 +87,19 @@ They are the coefficients of the function of period $b - a$ that agrees with $f$
 :::
 
 ### Theorems and proofs
+
+**Proposition (Coefficients as integrals over an interval).** (a) Let $f : \mathbb{R}/T\mathbb{Z} \to E$ and $a \in \mathbb{R}$. Then $\hat f(n) = \frac{1}{T}\int_a^{a+T} e_{-n}(x) f(x)\,dx$. (b) Let $a < b$ and $f : \mathbb{R} \to E$. Then $c_n(f; a, b) = \frac{1}{b - a}\int_a^b e_{-n}(x) f(x)\,dx$, where $e_{-n}$ is the character of the circle of period $b - a$.
+
+*Proof.* (a) The map $x \mapsto x + T\mathbb{Z}$ is a bijection from $[a, a + T)$ onto the circle, and the measure of mass $T$ is the image of the Lebesgue measure on this interval. So the integral of $e_{-n}f$ for this measure is $\int_a^{a+T} e_{-n}(x)f(x)\,dx$, and $\mu_T$ is $T^{-1}$ times this measure. If the integrand is not integrable, both sides are $0$ by the convention of Mathlib. (b) The coefficient $c_n(f; a, b)$ is the coefficient of the periodic function $F$ of period $b - a$ that agrees with $f$ on $(a, b]$. Apply (a) to $F$ with the starting point $a$. The integrand $e_{-n}F$ agrees with $e_{-n}f$ on $(a, b]$, so the two integrals over $[a, b]$ are equal. $\square$
+
+::: mathlib
+`AddCircle.fourierCoeffOn_eq_integral` · `Mathlib.Analysis.Fourier.AddCircle`
+
+Part (a) is `AddCircle.fourierCoeff_eq_intervalIntegral`, for every starting point `a`. It uses `AddCircle.intervalIntegral_preimage`, the integral over one period. Part (b) is `AddCircle.fourierCoeffOn_eq_integral`, with the character `fourier (-n)` of `AddCircle (b - a)`. In the source, `AddCircle.fourierCoeffOn` is the coefficient of `AddCircle.liftIoc (b - a) a f`.
+
+<?decl AddCircle.fourierCoeffOn_eq_integral?>
+<?decl AddCircle.intervalIntegral_preimage?>
+:::
 
 **Theorem (Orthonormality of the characters).** For $m, n \in \mathbb{Z}$,
 $$\int e_m \overline{e_n}\,d\mu_T = \begin{cases} 1 & m = n, \\ 0 & m \ne n. \end{cases}$$

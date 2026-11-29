@@ -8,6 +8,9 @@ explains:
   E3: [AddCircle.span_fourier_closure_eq_top, AddCircle.fourierBasis, AddCircle.tsum_sq_fourierCoeff, AddCircle.hasSum_fourier_series_of_summable, UnitAddTorus.mFourierBasis, AddCircle.hasSum_fourier_series_L2]
   E2: [AddCircle.fourierSubalgebra, AddCircle.fourierSubalgebra_separatesPoints, AddCircle.fourierSubalgebra_closure_eq_top, AddCircle.fourierSubalgebra_coe, AddCircle.span_fourierLp_closure_eq_top, AddCircle.fourierLp, AddCircle.coe_fourierBasis, AddCircle.fourierBasis_repr, AddCircle.hasSum_sq_fourierCoeff, AddCircle.tsum_sq_fourierCoeffOn, AddCircle.hasSum_fourier_series_apply_of_summable, AddCircle.fourierCoeff_toLp, UnitAddTorus.mFourier, UnitAddTorus.mFourierCoeff, UnitAddTorus.span_mFourier_closure_eq_top, UnitAddTorus.hasSum_sq_mFourierCoeff, UnitAddTorus.hasSum_mFourier_series_of_summable]
   E1: auto
+lower:
+  AddCircle.span_fourierLp_closure_eq_top: "the form in Lp for finite p of AddCircle.span_fourier_closure_eq_top, part (b) of the density theorem"
+  AddCircle.hasSum_sq_fourierCoeff: "the form with HasSum of Parseval, AddCircle.tsum_sq_fourierCoeff"
 families: []
 requires: [V13, V15, V16.C06, V18.C05, V18.C07, V18.C08, V19.C01]
 reads_with: ["MIL"]

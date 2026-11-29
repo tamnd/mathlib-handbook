@@ -9,8 +9,11 @@ modules:
   - Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
 explains:
   E3: [MeasureTheory.Integrable.fourierInv_fourier_eq, MeasureTheory.Lp.fourierTransformₗᵢ, Real.tsum_eq_tsum_fourier_of_rpow_decay, Continuous.fourierInv_fourier_eq, SchwartzMap.integral_inner_fourier_fourier, SchwartzMap.tsum_eq_tsum_fourier]
-  E2: [Continuous.fourier_fourierInv_eq, Real.tendsto_integral_gaussian_smul, Real.tendsto_integral_cexp_sq_smul, MeasureTheory.Lp.norm_fourier_eq, MeasureTheory.Lp.inner_fourier_eq, MeasureTheory.Lp.instFourierTransform, SchwartzMap.toLp_fourier_eq, Real.fourierCoeff_tsum_comp_add, Real.tsum_eq_tsum_fourier, Real.tsum_eq_tsum_fourier_of_rpow_decay_of_summable]
+  E2: [Continuous.fourier_fourierInv_eq, Real.tendsto_integral_gaussian_smul, Real.tendsto_integral_cexp_sq_smul, MeasureTheory.Lp.norm_fourier_eq, MeasureTheory.Lp.inner_fourier_eq, MeasureTheory.Lp.instFourierTransform, SchwartzMap.toLp_fourier_eq, Real.fourierCoeff_tsum_comp_add, Real.tsum_eq_tsum_fourier, Real.tsum_eq_tsum_fourier_of_rpow_decay_of_summable, MeasureTheory.Lp.fourier_toTemperedDistribution_eq]
   E1: auto
+lower:
+  SchwartzMap.toLp_fourier_eq: "a compatibility lemma that says MeasureTheory.Lp.fourierTransformₗᵢ extends the transform of Schwartz space, part (a) of the corollary after Plancherel"
+  MeasureTheory.Lp.fourier_toTemperedDistribution_eq: "a compatibility lemma that says MeasureTheory.Lp.fourierTransformₗᵢ agrees with the transform of tempered distributions, part (b) of the same corollary"
 families: []
 requires: [V15, V16.C06, V18.C05, V18.C06, V18.C07, V19.C06]
 reads_with: ["MIL"]
@@ -120,6 +123,18 @@ Extension. The Schwartz functions are dense in $L^2$ (Section 2). A linear isome
 <?decl MeasureTheory.Lp.norm_fourier_eq?>
 <?decl MeasureTheory.Lp.inner_fourier_eq?>
 <?decl SchwartzMap.integral_norm_sq_fourier?>
+:::
+
+**Corollary (The transforms agree).** (a) For $f \in \mathcal{S}(V)$, the $L^2$ transform of the class of $f$ is the class of $\mathcal{F}f$. (b) For $f \in L^2(V)$, let $T_f$ be the tempered distribution $g \mapsto \int g f$ of Section 4. Then $\mathcal{F}T_f = T_{\mathcal{F}f}$, with $\mathcal{F}f$ the $L^2$ transform.
+
+*Proof.* (a) The $L^2$ transform is the extension of $\mathcal{F}$ from $\mathcal{S}$, so it agrees with $\mathcal{F}$ there. (b) Fix a Schwartz $g$. Then $(\mathcal{F}T_f)(g) = \int\mathcal{F}g\,f$ and $T_{\mathcal{F}f}(g) = \int g\,\mathcal{F}f$. By the Cauchy-Schwarz inequality and Plancherel, both are continuous functions of $f$ for the $L^2$ norm. They agree for $f \in \mathcal{S}$ by part (a) and the theorem on tempered distributions of Section 4. Since $\mathcal{S}$ is dense in $L^2$, they agree for all $f$. $\square$
+
+::: mathlib
+`MeasureTheory.Lp.fourier_toTemperedDistribution_eq` · `Mathlib.Analysis.Fourier.LpSpace`
+
+`𝓕 (Lp.toTemperedDistribution f) = Lp.toTemperedDistribution (𝓕 f)` for `f : Lp F 2 volume`. Part (a) is `SchwartzMap.toLp_fourier_eq` of the box above.
+
+<?decl MeasureTheory.Lp.fourier_toTemperedDistribution_eq?>
 :::
 
 **Theorem (Parseval on Schwartz space).** Let $H$ be a complex Hilbert space, with the inner product conjugate-linear in the first variable, and let $f, g \in \mathcal{S}(V, H)$. Then
