@@ -4,12 +4,15 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+## v0.8.5 - 2026-11-29
+
 ### Added
 
 - A run of the workflow build by hand with the input `tag` builds the books of an old tag with the current workflow and attaches them to the release of the tag. The builds of v0.8.0 and v0.8.1 cannot pass on a re-run, because their workflow ran the tests before it installed Tectonic (#113).
 
 ### Changed
 
+- `EDITION` pins mathlib at `23913eaf1d`, mathlib-lean at `18e5670770` and mathlib-agent at `170645f616`, the commits of their release v0.8.5.
 - The commands `build` and `catalogue` of mlhb build several volumes at the same time, with the new option `--jobs` (default: the number of CPUs). The build of a tag takes about one quarter of the time (#112).
 - Volume 12 gives an E3 treatment to the last 25 curated names, in 9 new theory sections (#111).
 - V11 gives an E3 treatment to each of its 9 curated names (spec 04.4). 3 new theory sections treat the theorems of Fermat, Euler and Ax and Grothendieck, the complex roots of unity and rational functions. Existing sections get full treatments of the perfect closure and the theorem of Chevalley and Warning on solutions (#110).
