@@ -11,7 +11,7 @@ modules:
   - Mathlib.FieldTheory.RatFunc.Luroth
   - Mathlib.FieldTheory.RatFunc.Valuation
 explains:
-  E2: [RatFunc, RatFunc.num_div_denom, RatFunc.algEquivOfTranscendental, RatFunc.intDegree, RatFunc.inftyValuation, RatFunc.laurent, RatFunc.finrank_eq_max_natDegree, RatFunc.Luroth.algEquiv]
+  E2: [RatFunc.num_div_denom, RatFunc.algEquivOfTranscendental, RatFunc.intDegree, RatFunc.inftyValuation, RatFunc.laurent, RatFunc.finrank_eq_max_natDegree, RatFunc.Luroth.algEquiv]
   E1: auto
 families: []
 requires: [V11.C02, V11.C01]
@@ -37,7 +37,7 @@ The type `RatFunc K` exists for each commutative ring $K$ that is a domain, not 
 
 #### The construction
 
-The module `Mathlib.FieldTheory.RatFunc.Defs` defines `RatFunc K` as a structure with one field, an element of `FractionRing (Polynomial K)`. The constructor is `RatFunc.ofFractionRing` and the projection is `RatFunc.toFractionRing`. The structure is a wrapper: the type `FractionRing (Polynomial K)` has many instances that come from the general theory of localization, and some of them do not have good definitional behavior for polynomials. The wrapper gives a type with only the instances that the library defines for it.
+The module `Mathlib.FieldTheory.RatFunc.Defs` defines `RatFunc K` as a structure with one field, an element of `FractionRing (Polynomial K)`. The constructor is `RatFunc.ofFractionRing` and the projection is `RatFunc.toFractionRing`. Section 3 of this chapter treats the definition in full. The structure is a wrapper: the type `FractionRing (Polynomial K)` has many instances that come from the general theory of localization, and some of them do not have good definitional behavior for polynomials. The wrapper gives a type with only the instances that the library defines for it.
 
 The function `RatFunc.mk p q` makes the fraction $p/q$ from two polynomials, with the junk value $0$ if $q = 0$. The lemma `RatFunc.mk_eq_div` says that it is the quotient of the images of $p$ and $q$. To define a function on `RatFunc K`, use `RatFunc.liftOn`, which asks for a function on pairs $(p, q)$ with $q$ a nonzero divisor that is constant on equivalent pairs. To prove a statement for all rational functions, use `RatFunc.induction_on`, which reduces it to the fractions $p/q$ with $q \neq 0$.
 
@@ -57,7 +57,7 @@ For a quotient of polynomials, `RatFunc.num_div` and `RatFunc.denom_div` compute
 
 The module `Mathlib.FieldTheory.RatFunc.AsPolynomial` treats polynomials as rational functions. The element `RatFunc.X` is the image of the variable, and `RatFunc.C` is the ring map from constants. The lemmas `RatFunc.algebraMap_X` and `RatFunc.algebraMap_C` say that the map from `Polynomial K` sends $X$ and the constants to these elements, and `RatFunc.smul_eq_C_mul` turns scalar multiplication into multiplication by a constant. The reduced form of $X$ is $X/1$: `RatFunc.num_X` and `RatFunc.denom_X`.
 
-Evaluation is `RatFunc.eval f a x`, for a ring map $f \colon K \to L$ into a field, a point $a \in L$ and $x \in K(X)$. It evaluates numerator and denominator at $a$ and divides, so it has the junk value $0$ at the poles of $x$. Thus evaluation is not a ring map. The lemmas `RatFunc.eval_add` and `RatFunc.eval_mul` are true only under the hypothesis that the denominators of the two terms do not vanish at $a$. The lemmas `RatFunc.eval_X` and `RatFunc.eval_C` have no hypothesis.
+Evaluation is `RatFunc.eval f a x`, for a ring map $f \colon K \to L$ into a field, a point $a \in L$ and $x \in K(X)$. It evaluates numerator and denominator at $a$ and divides, so it has the junk value $0$ at the poles of $x$. Thus evaluation is not a ring map. The lemmas `RatFunc.eval_add` and `RatFunc.eval_mul` are true only under the hypothesis that the denominators of the two terms do not vanish at $a$. The lemmas `RatFunc.eval_X` and `RatFunc.eval_C` have no hypothesis. Section 3 of this chapter proves these facts in full.
 
 The element $X$ is transcendental over $K$ (`RatFunc.transcendental_X`). Conversely:
 

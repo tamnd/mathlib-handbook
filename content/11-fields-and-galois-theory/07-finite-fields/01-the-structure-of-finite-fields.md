@@ -8,8 +8,8 @@ modules:
   - Mathlib.FieldTheory.Finite.Valuation
   - Mathlib.FieldTheory.AxGrothendieck
 explains:
-  E3: [FiniteField.card, FiniteField.pow_card, FiniteField.sum_pow_units, char_dvd_card_solutions_of_sum_lt, ax_grothendieck_univ]
-  E2: [FiniteField.isPrimePow_card, FiniteField.pow_card_sub_one_eq_one, FiniteField.roots_X_pow_card_sub_X, FiniteField.sum_pow_lt_card_sub_one, FiniteField.prod_univ_units_id_eq_neg_one, FiniteField.isSquare_iff, FiniteField.exists_nonsquare, FiniteField.odd_card_of_char_ne_two, ZMod.sq_add_sq, FiniteField.exists_root_sum_quadratic, MvPolynomial.sum_eval_eq_zero, char_dvd_card_solutions, ax_grothendieck_of_locally_finite, FiniteField.valuation_algebraMap_eq_one]
+  E3: [FiniteField.card, FiniteField.pow_card, FiniteField.sum_pow_units, char_dvd_card_solutions_of_sum_lt, ax_grothendieck_univ, char_dvd_card_solutions]
+  E2: [FiniteField.isPrimePow_card, FiniteField.pow_card_sub_one_eq_one, FiniteField.roots_X_pow_card_sub_X, FiniteField.sum_pow_lt_card_sub_one, FiniteField.prod_univ_units_id_eq_neg_one, FiniteField.isSquare_iff, FiniteField.exists_nonsquare, FiniteField.odd_card_of_char_ne_two, ZMod.sq_add_sq, FiniteField.exists_root_sum_quadratic, MvPolynomial.sum_eval_eq_zero, ax_grothendieck_of_locally_finite, FiniteField.valuation_algebraMap_eq_one]
   E1: auto
 families: []
 requires: [V06.C04, V06.C05, V07.C02, V11.C01]
@@ -101,6 +101,20 @@ The statement for a finite family `f : ι → MvPolynomial σ K` with `∑ i ∈
 <?decl char_dvd_card_solutions_of_sum_lt?>
 :::
 
+**Corollary (One polynomial).** Let $F$ be a finite field of characteristic $p$, and let $f \in F[x_1, \dots, x_n]$ have total degree $\deg f < n$. Then $p$ divides the number of zeros of $f$ in $F^n$.
+
+*Proof.* Apply the theorem of Chevalley and Warning with $r = 1$ and $f_1 = f$. The hypothesis $\sum_i \deg f_i < n$ is $\deg f < n$, and the common zeros of the family are the zeros of $f$. $\square$
+
+The degree bound counts all the variables of $F^n$, also the variables that do not occur in $f$. If $f$ uses only $x_1, \dots, x_k$ with $k < n$, each zero in $F^k$ gives $q^{n-k}$ zeros in $F^n$, so in this case the divisibility is clear.
+
+::: mathlib
+`char_dvd_card_solutions` · `Mathlib.FieldTheory.ChevalleyWarning`
+
+The statement `f.totalDegree < Fintype.card σ → p ∣ Fintype.card { x // eval x f = 0 }`, for `f : MvPolynomial σ K`, a finite type of variables `σ`, a finite field `K` and `[CharP K p]`. The total degree is `MvPolynomial.totalDegree`. The proof in Mathlib applies `char_dvd_card_solutions_of_sum_lt` to a family with one member, as above.
+
+<?decl char_dvd_card_solutions?>
+:::
+
 **Theorem (Squares).** Let $F$ be a finite field with $q$ elements. If $q$ is even, each element of $F$ is a square. If $q$ is odd, exactly $(q-1)/2$ elements of $F^\times$ are squares, and $a \in F^\times$ is a square if and only if $a^{(q-1)/2} = 1$. In both cases each element of $F$ is a sum of two squares.
 
 *Proof.* If $q$ is even, the characteristic is $2$, and $x \mapsto x^2$ is the Frobenius map, which is injective, so bijective on the finite set $F$. Let $q$ be odd and $g$ a generator of $F^\times$. The squares in $F^\times$ are the $g^{2k}$, a subgroup of index $2$, so there are $(q-1)/2$ of them. An element $a = g^m$ satisfies $a^{(q-1)/2} = g^{m(q-1)/2} = 1$ if and only if $(q - 1) \mid m(q-1)/2$, if and only if $m$ is even.
@@ -117,7 +131,7 @@ The criterion of Euler, `IsSquare a ↔ a ^ (Fintype.card F / 2) = 1` for `a ≠
 
 **Theorem (Ax and Grothendieck).** Let $K$ be an algebraically closed field and $P : K^n \to K^n$ a map given by polynomials. If $P$ is injective, it is surjective.
 
-For the algebraic closure $K$ of a finite field the proof is short: the finitely many coefficients of $P$ and the coordinates of a point $y$ lie in a finite subfield $F \subseteq K$, by Section 2. The map $P$ sends the finite set $F^n$ into itself injectively, so bijectively, and $y$ has a preimage. The general case follows by model theory, which this section does not give.
+For the algebraic closure $K$ of a finite field the proof is short: the finitely many coefficients of $P$ and the coordinates of a point $y$ lie in a finite subfield $F \subseteq K$, by Section 2. The map $P$ sends the finite set $F^n$ into itself injectively, so bijectively, and $y$ has a preimage. The general case follows by model theory. Section 3 gives this proof, for the zero set of an ideal in place of $K^n$.
 
 ::: mathlib
 `ax_grothendieck_univ` · `Mathlib.FieldTheory.AxGrothendieck`
@@ -132,6 +146,8 @@ The statement for `[IsAlgClosed K]` and a finite index type `ι`: if `fun v i �
 **Example (The field with nine elements).** The polynomial $X^2 + 1$ has no root in $\mathbb{F}_3$, since $0^2 + 1, 1^2 + 1, 2^2 + 1 = 1, 2, 2$, so it is irreducible, and $F = \mathbb{F}_3[X]/(X^2 + 1) = \{a + bi : a, b \in \mathbb{F}_3\}$ with $i^2 = -1$ is a field with $9$ elements. The element $i$ has order $4$, but $g = 1 + i$ generates $F^\times$: $g^2 = 1 + 2i + i^2 = 2i$, and $g^4 = (2i)^2 = 4i^2 = -4 = -1$, so $g$ has order $8$. The squares in $F^\times$ are $g^0, g^2, g^4, g^6 = 1, 2i, 2, i$, four elements, as the theorem says, and $2 = -1$ is a square in $\mathbb{F}_9$ although it is not one in $\mathbb{F}_3$.
 
 **Example (The degree bound is needed).** Over $\mathbb{F}_3$, the polynomial $f = x^2 + y^2$ in $n = 2$ variables has degree $2$, which is not less than $n$. Its only zero is $(0, 0)$, since $-1$ is not a square in $\mathbb{F}_3$, so $N = 1$ is not divisible by $3$. So the hypothesis $\sum \deg f_i < n$ in the theorem of Chevalley and Warning is needed. With a third variable, $x^2 + y^2 + z^2$ has $N = 9$ zeros in $\mathbb{F}_3^3$: $(0,0,0)$ and the $8$ points with all three coordinates in $\{\pm 1\}$, since $1 + 1 + 1 = 0$.
+
+**Example (One equation in three variables).** Let $p$ be a prime and $f = xy - z^2$ over $\mathbb{F}_p$. Its degree is $2 < 3$, so the corollary on one polynomial predicts that $p$ divides the number $N$ of zeros. Count them by the value of $z$. For $z = 0$ the equation $xy = 0$ has the $2p - 1$ solutions with $x = 0$ or $y = 0$. For each of the $p - 1$ values $z \neq 0$, the equation $xy = z^2$ with $z^2 \neq 0$ has $p - 1$ solutions: $x \neq 0$ is free and $y = z^2 / x$. So $N = (2p - 1) + (p - 1)^2 = p^2$, which $p$ divides.
 
 **Example (Wilson's theorem).** In $\mathbb{F}_7$, the elements of $\mathbb{F}_7^\times$ pair up with their inverses: $2 \cdot 4 = 1$, $3 \cdot 5 = 1$, and $1, 6$ are their own inverses. So $\prod_{x \neq 0} x = 1 \cdot 6 = -1$, and $6! = 720 = 103 \cdot 7 - 1$.
 
@@ -156,6 +172,7 @@ The file `Mathlib.FieldTheory.Finite.Basic` holds the results of this section an
 5. (B) Let $f \in \mathbb{F}_q[x_1, \dots, x_n]$ have degree $d < n$ and no constant term. Show that $f$ has a zero other than $0$.
 6. (B) Show that the number of solutions of $x^2 + y^2 = 1$ in $\mathbb{F}_q$, $q$ odd, is $q - 1$ or $q + 1$. Hint: parametrize the circle by lines through $(-1, 0)$.
 7. (C) Prove the theorem of Erdős, Ginzburg and Ziv for a prime $p$: among $2p - 1$ integers, some $p$ have a sum divisible by $p$. Hint: apply Chevalley and Warning to $\sum_i a_i x_i^{p-1}$ and $\sum_i x_i^{p-1}$ over $\mathbb{F}_p$, in $2p - 1$ variables.
+8. (A) Count the zeros of $x_1 x_2 + x_3 x_4$ in $\mathbb{F}_q^4$, and check that the characteristic $p$ divides the number, as the corollary on one polynomial says. Hint: count the solutions of $x_1 x_2 = c$ for each $c$.
 
 ### Notes and history
 
