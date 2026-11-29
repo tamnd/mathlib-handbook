@@ -98,7 +98,7 @@ The characteristic function `ValueDistribution.characteristic f a` is the sum `p
 
 *Proof.* The difference of the proximity terms is the circle average of $\log|f|$, by the identity above. The poles of $1/f$ are the zeros of $f$, so the difference of the counting terms is minus the counting function of the full divisor of $f$. By Jensen's formula in the form above, the sum is the constant $\log|c_f|$ for $r \ne 0$. $\square$
 
-The exact formula is `ValueDistribution.characteristic_sub_characteristic_inv`, and `ValueDistribution.characteristic_sub_characteristic_inv_le` gives an explicit bound for all $r$. Since $T(r, \infty, 1/f)$ is $T(r, 0, f)$, the theorem compares the values $0$ and $\infty$.
+The exact formula is `ValueDistribution.characteristic_sub_characteristic_inv`, and `ValueDistribution.characteristic_sub_characteristic_inv_le` gives an explicit bound for all $r$. Section 2 of this chapter proves this bound in full. Since $T(r, \infty, 1/f)$ is $T(r, 0, f)$, the theorem compares the values $0$ and $\infty$.
 
 **Theorem (First main theorem, part 2).** For $f$ meromorphic with values in $E$ and $a_0 \in E$,
 $$|T(r, \infty, f) - T(r, \infty, f - a_0)| \le \log^+|a_0| + \log 2.$$

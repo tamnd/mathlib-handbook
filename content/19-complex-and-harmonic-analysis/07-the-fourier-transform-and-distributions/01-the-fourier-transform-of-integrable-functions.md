@@ -8,11 +8,11 @@ modules:
   - Mathlib.Analysis.Fourier.Convolution
   - Mathlib.Analysis.Fourier.BoundedContinuousFunctionChar
 explains:
-  E3: [FourierTransform.fourier, Real.fourier_eq, VectorFourier.fourierIntegral, Real.zero_at_infty_fourier, Real.fourier_bilin_convolution_eq]
+  E3: [FourierTransform.fourier, Real.fourier_eq, VectorFourier.fourierIntegral, Real.zero_at_infty_fourier, Real.fourier_bilin_convolution_eq, tendsto_integral_exp_inner_smul_cocompact, tendsto_integral_exp_smul_cocompact, FourierTransform.fourierCLM, FourierTransform.fourierInvCLM]
   E2: [Real.fourier_eq', Real.fourier_real_eq, Real.norm_fourier_le_integral_norm, VectorFourier.norm_fourierIntegral_le_integral_norm, VectorFourier.fourierIntegral_continuous, Real.Lp.fourierTransformCLM, Fourier.fourierIntegral, FourierTransformInv.fourierInv, Real.fourierInv_eq', FourierAdd, FourierSMul, VectorFourier.fourierIntegral_comp_add_right, Real.fourier_comp_linearIsometry, Real.fourier_congr_ae, VectorFourier.integral_fourierIntegral_smul_eq_flip, fourierIntegral_half_period_translate, tendsto_integral_exp_inner_smul_cocompact_of_continuous_compact_support, Real.fourier_mul_convolution_eq, BoundedContinuousFunction.char, BoundedContinuousFunction.charPoly, BoundedContinuousFunction.ext_of_char_eq]
   E1: auto
 families: []
-requires: [V13, V15, V16.C06, V18.C05, V18.C06, V18.C07, V19.C01, V19.C06]
+requires: [V13, V14.C02, V15, V16.C06, V18.C03, V18.C05, V18.C06, V18.C07, V19.C01, V19.C06]
 reads_with: ["MIL"]
 lean: []
 mathlib: e54979a532247ae4eb9d5578a8fd40a1bc332101
@@ -25,7 +25,7 @@ reviewed_by: []
 
 ### Overview
 
-Chapter 6 expanded a periodic function into the characters $e^{2\pi i n x}$ of the circle. On $\mathbb{R}^n$ there is a character $x \mapsto e^{2\pi i\langle x, \xi\rangle}$ for every $\xi \in \mathbb{R}^n$, and the sum over $n$ becomes an integral over $\xi$. This section defines the transform of an integrable function, proves that it is bounded and continuous, proves the Riemann-Lebesgue lemma that it vanishes at infinity, and proves that it turns convolution into a product.
+Chapter 6 expanded a periodic function into the characters $e^{2\pi i n x}$ of the circle. On $\mathbb{R}^n$ there is a character $x \mapsto e^{2\pi i\langle x, \xi\rangle}$ for every $\xi \in \mathbb{R}^n$, and the sum over $n$ becomes an integral over $\xi$. This section defines the transform of an integrable function, proves that it is bounded and continuous, proves the Riemann-Lebesgue lemma that it vanishes at infinity, also for a Haar measure on a vector space without an inner product, and proves that it turns convolution into a product. It also packages the transform as a continuous linear map on every space where it is continuous.
 
 The convention of this chapter is the one of Mathlib. Let $V$ be a finite-dimensional real inner product space with its Lebesgue measure. Then
 $$\mathcal{F}f(\xi) = \int_V e^{-2\pi i\langle x, \xi\rangle} f(x)\,dx, \qquad \mathcal{F}^{-1}g(x) = \int_V e^{2\pi i\langle x, \xi\rangle} g(\xi)\,d\xi.$$
@@ -70,6 +70,32 @@ For `f : V → E`, with `V` a finite-dimensional real inner product space, `Real
 <?decl Fourier.fourierIntegral?>
 :::
 
+**Definition (The transform as a continuous linear map).** Let $R$ be a ring, $X$ and $Y$ topological $R$-modules, and $\mathcal{F} : X \to Y$ a map that is additive, commutes with the scalars of $R$, and is continuous. The *Fourier transform as a continuous linear map* is $\mathcal{F}$, seen as an element of the space of continuous $R$-linear maps from $X$ to $Y$. In the same way, an inverse transform $\mathcal{F}^{-1} : Y \to X$ with the same three properties gives the *inverse transform as a continuous linear map*.
+
+The transform acts on many spaces: integrable functions, Schwartz functions, $L^2$ and tempered distributions. On each of them it is linear and continuous, but the proof of continuity is different. The bundled map lets the general theory of continuous linear maps apply to all of them at once. Its first properties: its value at $f$ is $\mathcal{F}f$; it is determined by its values on a dense subset of $X$, since two continuous maps into a Hausdorff space that agree on a dense set are equal; and if $\mathcal{F}^{-1}\mathcal{F} = \mathrm{id}_X$ and $\mathcal{F}\mathcal{F}^{-1} = \mathrm{id}_Y$, then the two bundled maps are inverse to each other, and $\mathcal{F}$ is an isomorphism of topological modules.
+
+::: mathlib
+`FourierTransform.fourierCLM` · `Mathlib.Analysis.Fourier.Notation`
+
+`fourierCLM R E : E →L[R] F` needs the instances `FourierAdd E F`, `FourierSMul R E F` and `ContinuousFourier E F`, and `fourierCLM_apply` states `fourierCLM R E f = 𝓕 f`. The instances exist for Schwartz space (`SchwartzMap.instContinuousFourier`), for `Lp E 2 volume` (`MeasureTheory.Lp.instContinuousFourier`) and for tempered distributions (`TemperedDistribution.instContinuousFourier`).
+
+<?decl FourierTransform.fourierCLM?>
+<?decl FourierTransform.fourierCLM_apply?>
+<?decl ContinuousFourier?>
+:::
+
+::: mathlib
+`FourierTransform.fourierInvCLM` · `Mathlib.Analysis.Fourier.Notation`
+
+`fourierInvCLM R E : E →L[R] F` is the same construction for `𝓕⁻`, with the classes `FourierInvAdd`, `FourierInvSMul` and `ContinuousFourierInv`, and `fourierInvCLM_apply` gives its value. The classes `FourierPair` and `FourierInvPair` state $\mathcal{F}^{-1}\mathcal{F} = \mathrm{id}$ and $\mathcal{F}\mathcal{F}^{-1} = \mathrm{id}$. With them, `FourierTransform.fourierCLE` is the transform as a continuous linear equivalence.
+
+<?decl FourierTransform.fourierInvCLM?>
+<?decl FourierTransform.fourierInvCLM_apply?>
+<?decl ContinuousFourierInv?>
+<?decl FourierPair?>
+<?decl FourierInvPair?>
+:::
+
 ### Theorems and proofs
 
 **Theorem (Bound and continuity).** Let $f : V \to E$ be integrable. Then $\|\mathcal{F}f(\xi)\| \le \|f\|_1$ for every $\xi$, and $\mathcal{F}f$ is continuous. So $f \mapsto \mathcal{F}f$ is a continuous linear map from $L^1(V, E)$ to the bounded continuous functions with the sup norm.
@@ -112,14 +138,43 @@ Step 2: continuous $f$ with compact support $K$. Then $f$ is uniformly continuou
 Step 3: general $f$. Let $\varepsilon > 0$. Continuous functions with compact support are dense in $L^1$ (Volume 18, Chapter 7, Section 2). Choose such a $g$ with $\|f - g\|_1 < \varepsilon$. By the bound, $\|\mathcal{F}f(\xi) - \mathcal{F}g(\xi)\| \le \|f - g\|_1 < \varepsilon$ for all $\xi$. By Step 2, $\|\mathcal{F}g(\xi)\| < \varepsilon$ for $\|\xi\|$ large. Then $\|\mathcal{F}f(\xi)\| < 2\varepsilon$ for $\|\xi\|$ large. $\square$
 
 ::: mathlib
-`Real.zero_at_infty_fourier` · `Mathlib.Analysis.Fourier.RiemannLebesgueLemma`
+`tendsto_integral_exp_inner_smul_cocompact` · `Mathlib.Analysis.Fourier.RiemannLebesgueLemma`
 
-`Real.zero_at_infty_fourier (f : ℝ → E) : Tendsto (𝓕 f) (cocompact ℝ) (𝓝 0)`. The filter `cocompact` is the filter of complements of compact sets, so this is the limit as $|\xi| \to \infty$. The form on an inner product space is `tendsto_integral_exp_inner_smul_cocompact`. Step 1 is `fourierIntegral_half_period_translate`, and Step 2 is `tendsto_integral_exp_inner_smul_cocompact_of_continuous_compact_support`.
+The statement is `Tendsto (fun w ↦ ∫ v, fourierChar (-⟪v, w⟫) • f v) (cocompact V) (𝓝 0)` for every `f : V → E`. The filter `cocompact` is the filter of complements of compact sets, so this is the limit as $\|\xi\| \to \infty$. There is no integrability hypothesis: if `f` is not integrable, then the integral is `0` for each `w` by the convention of the Bochner integral, and the limit is trivial. Step 1 is `fourierIntegral_half_period_translate`, and Step 2 is `tendsto_integral_exp_inner_smul_cocompact_of_continuous_compact_support`.
 
-<?decl Real.zero_at_infty_fourier?>
 <?decl tendsto_integral_exp_inner_smul_cocompact?>
 <?decl fourierIntegral_half_period_translate?>
 <?decl tendsto_integral_exp_inner_smul_cocompact_of_continuous_compact_support?>
+:::
+
+::: mathlib
+`Real.zero_at_infty_fourier` · `Mathlib.Analysis.Fourier.RiemannLebesgueLemma`
+
+`Real.zero_at_infty_fourier (f : ℝ → E) : Tendsto (𝓕 f) (cocompact ℝ) (𝓝 0)` is the case $V = \mathbb{R}$, written with `𝓕`.
+
+<?decl Real.zero_at_infty_fourier?>
+:::
+
+**Corollary (Riemann-Lebesgue lemma for a Haar measure).** Let $W$ be a finite-dimensional real vector space with its Hausdorff vector space topology, $\mu$ an additive Haar measure on $W$, $W^*$ the dual space of linear forms on $W$, and $f : W \to E$ a $\mu$-integrable function. Then
+$$\int_W e^{-2\pi i\,w(v)}f(v)\,d\mu(v) \to 0 \quad \text{as } w \to \infty \text{ in } W^*,$$
+that is, the integral is small outside a compact subset of $W^*$.
+
+*Proof.* Step 1: an inner product. Choose a basis of $W$ and let $\langle\cdot, \cdot\rangle$ be the inner product for which it is orthonormal. On a finite-dimensional space all Hausdorff vector space topologies are equal (Volume 14, Chapter 2, Section 3), so the norm of this inner product gives the topology of $W$. Then $W$ is a space $V$ as in the theorem, with a Lebesgue measure $\lambda$.
+
+Step 2: the measure. The measure $\lambda$ is an additive Haar measure too. By the uniqueness of Haar measure (Volume 18, Chapter 3, Section 2, Theorem 4), $\mu = c\lambda$ for a constant $c > 0$. So $f$ is $\lambda$-integrable and $\int g\,d\mu = c\int g\,d\lambda$ for every integrable $g$.
+
+Step 3: the dual. By the Riesz representation, every $w \in W^*$ is $w(v) = \langle v, \xi_w\rangle$ for a unique $\xi_w \in W$, and $w \mapsto \xi_w$ is a linear bijection $W^* \to W$. It is a homeomorphism, since a linear map between finite-dimensional spaces is continuous. So $w$ leaves every compact set of $W^*$ if and only if $\xi_w$ leaves every compact set of $W$, that is, $\|\xi_w\| \to \infty$.
+
+Step 4: the limit. By Steps 2 and 3 the integral is $c\,\mathcal{F}f(\xi_w)$, and the theorem gives $c\,\mathcal{F}f(\xi_w) \to 0$ as $\|\xi_w\| \to \infty$. $\square$
+
+::: mathlib
+`tendsto_integral_exp_smul_cocompact` · `Mathlib.Analysis.Fourier.RiemannLebesgueLemma`
+
+For `μ` with `μ.IsAddHaarMeasure` on a finite-dimensional real topological vector space `V`, the statement is `Tendsto (fun w : StrongDual ℝ V ↦ ∫ v, fourierChar (-w v) • f v ∂μ) (cocompact (StrongDual ℝ V)) (𝓝 0)`. As in the theorem, there is no integrability hypothesis. The case `V = ℝ` with the Lebesgue measure and `w` a real number is `Real.tendsto_integral_exp_smul_cocompact`.
+
+<?decl tendsto_integral_exp_smul_cocompact?>
+<?decl Real.tendsto_integral_exp_smul_cocompact?>
+<?decl MeasureTheory.Measure.IsAddHaarMeasure?>
 :::
 
 **Theorem (Convolution theorem).** Let $f, g : V \to \mathbb{C}$ be integrable, and $(f * g)(x) = \int f(y)g(x - y)\,dy$. Then $f * g$ is integrable and $\mathcal{F}(f * g) = \mathcal{F}f \cdot \mathcal{F}g$.
@@ -150,6 +205,12 @@ It is continuous, bounded by $\|f\|_1 = 2$, and tends to $0$, as the theorems pr
 $$\mathcal{F}f(\xi) = \int_{-1/2}^{1/2}e^{-2\pi i x\xi}\,dx = \frac{e^{\pi i\xi} - e^{-\pi i\xi}}{2\pi i\xi} = \frac{\sin\pi\xi}{\pi\xi},$$
 and $\mathcal{F}f(0) = 1$. The convolution $f * f$ is the triangle $\max(1 - |x|, 0)$, and the convolution theorem gives its transform $\big(\frac{\sin\pi\xi}{\pi\xi}\big)^2$.
 
+**Example (A Haar measure without an inner product).** Let $W = \mathbb{R}^2$ with the measure $\mu = 3\lambda$, where $\lambda$ is the Lebesgue measure, and let $f = \mathbf{1}_{[0,1]^2}$. A linear form is $w(v) = a v_1 + b v_2$. For $a, b \ne 0$,
+$$\int_W e^{-2\pi i\,w(v)}f(v)\,d\mu(v) = 3\,\frac{1 - e^{-2\pi i a}}{2\pi i a}\cdot\frac{1 - e^{-2\pi i b}}{2\pi i b},$$
+and a factor is $1$ when its variable is $0$. Each factor is an integral of a function of absolute value $1$ over $[0, 1]$, so it has absolute value at most $1$, and the formula bounds the factor for $a$ by $\frac{1}{\pi|a|}$. Hence the absolute value of the integral is at most $\frac{3}{\pi\max(|a|, |b|)}$, which tends to $0$ as $w \to \infty$, as the corollary states.
+
+**Example (The bundled transform on Schwartz space and on $L^2$).** On $X = Y = \mathcal{S}(V, E)$ the transform is continuous by the theorem of Section 2, so $\mathcal{F}$ and $\mathcal{F}^{-1}$ are continuous linear maps of $\mathcal{S}(V, E)$, inverse to each other by Section 3. On $X = Y = L^2(V, E)$ Plancherel's theorem of Section 3 gives $\|\mathcal{F}f\|_2 = \|f\|_2$, so the bundled maps are isometries, and again inverse to each other. For the Gaussian $\gamma_t(x) = e^{-\pi t x^2}$ on $\mathbb{R}$, with $t > 0$, the transform is $\mathcal{F}\gamma_t(\xi) = t^{-1/2}e^{-\pi\xi^2/t}$ (Section 2). As a check of the isometry, $\|\gamma_t\|_2^2 = \int e^{-2\pi t x^2}\,dx = (2t)^{-1/2}$, and $\|\mathcal{F}\gamma_t\|_2^2 = t^{-1}\int e^{-2\pi\xi^2/t}\,d\xi = t^{-1}(t/2)^{1/2} = (2t)^{-1/2}$.
+
 **Counterexample (The transform need not be integrable).** For the indicator above, $\int|\mathcal{F}f| = \infty$: on $[k, k + 1]$ with $k \ge 1$ the integral of $|\sin\pi\xi|/(\pi|\xi|)$ is at least $\frac{2}{\pi^2(k + 1)}$, and $\sum_k\frac{1}{k + 1}$ diverges. So $\mathcal{F}$ does not map $L^1$ into $L^1$, and the inversion formula of Section 3 needs an extra hypothesis.
 
 ### The library around it
@@ -179,6 +240,10 @@ Common errors of a learner:
 3. (B) Show that $\|f * g\|_1 \le \|f\|_1\|g\|_1$ and that $f * g = g * f$ almost everywhere.
 4. (B) Show that no integrable $u$ satisfies $u * f = f$ for all integrable $f$. Hint: $\mathcal{F}u$ would be $1$ everywhere.
 5. (C) Let $f \in L^1(\mathbb{R})$ with $f * f = f$ almost everywhere. Show that $f = 0$ almost everywhere. Hint: $\mathcal{F}f$ is continuous with values in $\{0, 1\}$ and tends to $0$. Then use the multiplication formula with $g$ a Schwartz function, and the fact of Section 2 that $\mathcal{F}$ maps the Schwartz space onto itself.
+
+6. (A) Let $W = \mathbb{R}$, $\mu = 2\lambda$ and $w_t(v) = tv$. Show that $\int e^{-2\pi i\,w_t(v)}f(v)\,d\mu(v) = 2\mathcal{F}f(t)$, and deduce the corollary for this $W$ from the theorem.
+7. (B) Let $T$ be a continuous linear map of $L^2(\mathbb{R}, \mathbb{C})$ with $Tf = \mathcal{F}f$ for every Schwartz function $f$. Show that $T$ is the bundled transform on $L^2$. Hint: the Schwartz functions are dense in $L^2$.
+8. (B) Let $f \in L^1(\mathbb{R})$ and $g(v) = f(v)\cos(2\pi v)$. Show that $\mathcal{F}g(\xi) = \frac12\big(\mathcal{F}f(\xi - 1) + \mathcal{F}f(\xi + 1)\big)$, and deduce from the Riemann-Lebesgue lemma that $\int f(v)\cos(2\pi v)\cos(2\pi t v)\,dv \to 0$ as $t \to \infty$.
 
 ### Notes and history
 

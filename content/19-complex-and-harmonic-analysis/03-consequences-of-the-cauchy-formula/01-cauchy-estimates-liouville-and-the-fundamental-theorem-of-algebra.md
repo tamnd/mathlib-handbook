@@ -7,8 +7,8 @@ modules:
   - Mathlib.Analysis.Complex.Polynomial.GaussLucas
   - Mathlib.Analysis.Complex.Polynomial.UnitTrinomial
 explains:
-  E3: [Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le, Differentiable.apply_eq_apply_of_bounded, Complex.exists_root, Polynomial.rootSet_derivative_subset_convexHull_rootSet]
-  E2: [Complex.norm_deriv_le_of_forall_mem_sphere_norm_le, Differentiable.exists_const_forall_eq_of_bounded, Differentiable.exists_eq_const_of_bounded, Differentiable.apply_eq_of_tendsto_cocompact, Differentiable.isConst_of_isBigO_one, Differentiable.exists_eq_polynomial_eval_of_isBigO_pow, Differentiable.isBigO_pow_iff_exists_eq_polynomial_eval, Complex.isAlgClosed, Irreducible.degree_le_two, Polynomial.mul_star_dvd_of_aeval_eq_zero_im_ne_zero, Polynomial.derivRootWeight, Polynomial.derivRootWeight_nonneg, Polynomial.sum_derivRootWeight_pos]
+  E3: [Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le, Differentiable.apply_eq_apply_of_bounded, Complex.exists_root, Polynomial.rootSet_derivative_subset_convexHull_rootSet, Complex.isAlgClosed]
+  E2: [Complex.norm_deriv_le_of_forall_mem_sphere_norm_le, Differentiable.exists_const_forall_eq_of_bounded, Differentiable.exists_eq_const_of_bounded, Differentiable.apply_eq_of_tendsto_cocompact, Differentiable.isConst_of_isBigO_one, Differentiable.exists_eq_polynomial_eval_of_isBigO_pow, Differentiable.isBigO_pow_iff_exists_eq_polynomial_eval, Irreducible.degree_le_two, Polynomial.mul_star_dvd_of_aeval_eq_zero_im_ne_zero, Polynomial.derivRootWeight, Polynomial.derivRootWeight_nonneg, Polynomial.sum_derivRootWeight_pos]
   E1: auto
 families: []
 requires: [V19.C01, V19.C02, V17.C03, V17.C07]
@@ -82,7 +82,7 @@ The statement is `Differentiable ℂ f → Bornology.IsBounded (Set.range f) →
 $$|p(z)| \ge |a_n||z|^n - \sum_{k < n}|a_k||z|^k \ge |z|^n\Big(|a_n| - \frac{1}{|z|}\sum_{k<n}|a_k|\Big).$$
 So there is $R_0 \ge 1$ with $|p(z)| \ge |a_n||z|^n/2 \ge |a_n|/2$ for $|z| \ge R_0$. The function $g = 1/p$ is entire, since $p$ has no zero and $1/w$ is holomorphic on $\mathbb{C} \setminus \{0\}$. It is bounded: by $2/|a_n|$ for $|z| \ge R_0$, and on the compact disc $\bar D(0, R_0)$ because it is continuous. By Liouville, $g$ is constant, so $p$ is constant. This contradicts $n \ge 1$, since then $|p(z)| \to \infty$. $\square$
 
-By induction on the degree, $p(z) = a_n\prod_{j=1}^n(z - z_j)$: $\mathbb{C}$ is algebraically closed.
+The next theorem turns one root into a full factorization.
 
 **Corollary (Real polynomials).** An irreducible polynomial in $\mathbb{R}[x]$ has degree $1$ or $2$.
 
@@ -91,9 +91,23 @@ By induction on the degree, $p(z) = a_n\prod_{j=1}^n(z - z_j)$: $\mathbb{C}$ is 
 ::: mathlib
 `Complex.exists_root` · `Mathlib.Analysis.Complex.Polynomial.Basic`
 
-The statement is `0 < f.degree → ∃ z, f.IsRoot z` for `f : ℂ[X]`. Mathlib proves it with Liouville, as above. The instance `Complex.isAlgClosed : IsAlgClosed ℂ` follows and gives the factorization through the general theory of algebraically closed fields. The corollary is `Irreducible.degree_le_two`, and the quadratic factor is `Polynomial.mul_star_dvd_of_aeval_eq_zero_im_ne_zero`.
+The statement is `0 < f.degree → ∃ z, f.IsRoot z` for `f : ℂ[X]`. Mathlib proves it with Liouville, as above. The next theorem is the instance `Complex.isAlgClosed`. The corollary is `Irreducible.degree_le_two`, and the quadratic factor is `Polynomial.mul_star_dvd_of_aeval_eq_zero_im_ne_zero`.
 
 <?decl Complex.exists_root?>
+:::
+
+**Theorem ($\mathbb{C}$ is algebraically closed).** Every polynomial $p \in \mathbb{C}[z]$ of degree $n \ge 1$ with leading coefficient $a$ factors as
+$$p(z) = a\prod_{j=1}^{n}(z - z_j)$$
+with $z_1, \dots, z_n \in \mathbb{C}$. So every polynomial over $\mathbb{C}$ splits into linear factors.
+
+*Proof.* Induction on $n$. For $n = 1$, $p(z) = az + b = a(z - z_1)$ with $z_1 = -b/a$. Let $n \ge 2$. By the fundamental theorem of algebra, $p$ has a root $z_n$. Division with remainder by the monic polynomial $z - z_n$ gives $p(z) = (z - z_n) q(z) + r$ with $r \in \mathbb{C}$, and $r = p(z_n) = 0$. Comparing degrees and leading coefficients, $q$ has degree $n - 1 \ge 1$ and leading coefficient $a$. By induction, $q(z) = a\prod_{j=1}^{n-1}(z - z_j)$. Multiply by $z - z_n$. $\square$
+
+::: mathlib
+`Complex.isAlgClosed` · `Mathlib.Analysis.Complex.Polynomial.Basic`
+
+The instance has type `IsAlgClosed ℂ`. The class `IsAlgClosed k` asks that every `p : k[X]` satisfy `Polynomial.Splits`, that is, factor into linear factors. Mathlib builds the instance with `IsAlgClosed.of_exists_root`, which needs a root only for monic irreducible polynomials, and supplies it from `Complex.exists_root`. The step from one root to a full factorization is inside `IsAlgClosed.of_exists_root`. The instance makes the general theory of algebraically closed fields available for `ℂ`, such as `IsAlgClosed.exists_root`.
+
+<?decl Complex.isAlgClosed?>
 :::
 
 **Theorem (Gauss-Lucas).** Let $p \in \mathbb{C}[z]$ have degree at least $1$. Then every root of $p'$ lies in the convex hull of the roots of $p$.
@@ -122,6 +136,12 @@ The statement is `0 < P.degree → (derivative P).rootSet ℂ ⊆ convexHull ℝ
 
 **Example.** For $p(z) = (z - 1)^2(z + 1)$, $p'(z) = (z - 1)(3z + 1)$. The roots of $p'$ are $1$ and $-1/3$, both in the segment $[-1, 1]$. The weights for $w = -1/3$ are $\mu_1 = 2/(16/9) = 9/8$ and $\mu_2 = 1/(4/9) = 9/4$, so $\lambda_1 = 1/3$, $\lambda_2 = 2/3$, and indeed $\tfrac13 \cdot 1 + \tfrac23\cdot(-1) = -1/3$.
 
+**Example.** The polynomial $z^4 + 4$ has the roots $\pm 1 \pm i$, since $(1 + i)^2 = 2i$ and $(2i)^2 = -4$. So
+$$z^4 + 4 = (z - 1 - i)(z - 1 + i)(z + 1 - i)(z + 1 + i).$$
+Pairing conjugate factors gives the real factorization $(z^2 - 2z + 2)(z^2 + 2z + 2)$.
+
+**Counterexample.** The field $\mathbb{R}$ is not algebraically closed: $x^2 + 1$ has no real root, since $x^2 + 1 \ge 1$. So the theorem fails for $\mathbb{R}$, and over $\mathbb{C}$ the factorization is $(z - i)(z + i)$.
+
 ### The library around it
 
 The module `Mathlib.Analysis.Complex.Polynomial.UnitTrinomial` proves `Polynomial.IsUnitTrinomial.irreducible_of_coprime'`: a unit trinomial $p$, a polynomial with three terms whose coefficients are units, is irreducible if $p$ and its mirror have no common root in $\mathbb{C}$.
@@ -141,6 +161,7 @@ Common errors of a learner:
 5. (B) Let $p$ be a polynomial whose roots all lie in the half-plane $\operatorname{Re} z < 0$. Show that the roots of $p'$ lie there too.
 6. (B) Show that every polynomial in $\mathbb{R}[x]$ of odd degree has a real root, using the corollary and induction.
 7. (C) Let $f$ be entire with $|f(z)| \le e^{|z|}$. Show that $|f^{(n)}(0)| \le n!\,e^n/n^n$. Deduce that the Taylor coefficients $a_n$ satisfy $|a_n|^{1/n} \le e/n$.
+8. (A) Factor $z^n - 1$ into linear factors over $\mathbb{C}$. Hint: the $n$-th roots of unity $e^{2\pi i k/n}$, $0 \le k < n$, are $n$ distinct roots.
 
 ### Notes and history
 

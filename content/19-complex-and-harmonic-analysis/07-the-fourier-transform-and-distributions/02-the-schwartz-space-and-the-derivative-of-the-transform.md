@@ -10,8 +10,8 @@ modules:
   - Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
   - Mathlib.Analysis.Distribution.SchwartzSpace.CompactSupport
 explains:
-  E3: [SchwartzMap, SchwartzMap.seminorm, Real.fourier_deriv, Real.deriv_fourier, SchwartzMap.fourierTransformCLM, Function.HasTemperateGrowth]
-  E2: [SchwartzMap.decay, schwartzSeminormFamily, schwartz_withSeminorms, SchwartzMap.integrable, SchwartzMap.denseRange_toLpCLM, SchwartzMap.derivCLM, SchwartzMap.fderivCLM, SchwartzMap.integral_mul_deriv_eq_neg_deriv_mul, Real.hasDerivAt_fourier, Real.fourier_fderiv, Real.fderiv_fourier, VectorFourier.fourierSMulRight, SchwartzMap.fourier_coe, SchwartzMap.instFourierPair, SchwartzMap.fourier_fderivCLM_eq, SchwartzMap.integral_norm_sq_fourier, HasCompactSupport.hasTemperateGrowth, MeasureTheory.Measure.HasTemperateGrowth]
+  E3: [SchwartzMap, SchwartzMap.seminorm, Real.fourier_deriv, Real.deriv_fourier, SchwartzMap.fourierTransformCLM, Function.HasTemperateGrowth, SchwartzMap.fderivCLM, SchwartzMap.bilinLeftCLM]
+  E2: [SchwartzMap.decay, schwartzSeminormFamily, schwartz_withSeminorms, SchwartzMap.integrable, SchwartzMap.denseRange_toLpCLM, SchwartzMap.derivCLM, SchwartzMap.integral_mul_deriv_eq_neg_deriv_mul, Real.hasDerivAt_fourier, Real.fourier_fderiv, Real.fderiv_fourier, VectorFourier.fourierSMulRight, SchwartzMap.fourier_coe, SchwartzMap.instFourierPair, SchwartzMap.fourier_fderivCLM_eq, SchwartzMap.integral_norm_sq_fourier, HasCompactSupport.hasTemperateGrowth, MeasureTheory.Measure.HasTemperateGrowth]
   E1: auto
 families: []
 requires: [V15, V16.C06, V17.C07, V18.C05, V18.C07, V18.C08, V19.C01]
@@ -146,7 +146,52 @@ By the bound of Section 1, $|\xi|^k\,\|(\mathcal{F}f)^{(n)}(\xi)\| \le (2\pi)^{-
 <?decl SchwartzMap.integral_norm_sq_fourier?>
 :::
 
+**Theorem (Differentiation on Schwartz space).** Let $f \in \mathcal{S}(V, E)$, and let $L(V, E)$ be the Banach space of continuous linear maps $V \to E$. Then the derivative $Df : V \to L(V, E)$ is a Schwartz function, and $p_{k,n}(Df) = p_{k,n+1}(f)$ for all $k, n$. So $D : \mathcal{S}(V, E) \to \mathcal{S}(V, L(V, E))$ is a continuous linear map.
+
+*Proof.* The function $Df$ is $C^\infty$ because $f$ is. For each $x$, the $n$-th derivative $D^n(Df)(x)$ is an $n$-linear map with values in $L(V, E)$, and it is the map $(h_1, \dots, h_n) \mapsto \big(h \mapsto D^{n+1}f(x)(h, h_1, \dots, h_n)\big)$. This change of the order of the variables and the currying are isometric for the operator norms (Volume 17), so $\|D^n(Df)(x)\| = \|D^{n+1}f(x)\|$. Multiply by $\|x\|^k$ and take the supremum over $x$: this gives $p_{k,n}(Df) = p_{k,n+1}(f) < \infty$, so $Df$ is a Schwartz function. The map $D$ is linear, since $D(f + g) = Df + Dg$ and $D(cf) = c\,Df$. A linear map between spaces whose topologies come from families of seminorms is continuous if each seminorm of the image is bounded by a constant times a finite maximum of seminorms of the argument. Here one seminorm, $p_{k,n+1}$, with the constant $1$, is sufficient. $\square$
+
+::: mathlib
+`SchwartzMap.fderivCLM` · `Mathlib.Analysis.Distribution.SchwartzSpace.Deriv`
+
+`fderivCLM 𝕜 E F : 𝓢(E, F) →L[𝕜] 𝓢(E, E →L[ℝ] F)`, and `fderivCLM_apply` states `fderivCLM 𝕜 E F f x = fderiv ℝ f x`. The definition gives the bound of the proof, with the seminorm of index `(k, n + 1)` and the constant `1`, to the constructor `SchwartzMap.mkCLM`. The scalar field `𝕜` is any `RCLike` field that acts on `F`.
+
+<?decl SchwartzMap.fderivCLM?>
+<?decl SchwartzMap.fderivCLM_apply?>
+<?decl SchwartzMap.mkCLM?>
+:::
+
+**Definition (Bilinear product with a function of temperate growth).** Let $E$, $F$, $G$ be normed spaces, $B : E \times F \to G$ a continuous bilinear map, so $\|B(u, v)\| \le \|B\|\,\|u\|\,\|v\|$, and $g : V \to F$ a function of temperate growth. For $f \in \mathcal{S}(V, E)$ put $M_{B,g}f(x) = B(f(x), g(x))$.
+
+This one construction covers the product with a smooth function, $B(u, v) = vu$, the product of two Schwartz functions, since a Schwartz function has temperate growth, and the pairing of a vector field with a fixed field. Its first properties are in the theorem below: $M_{B,g}f$ is a Schwartz function, and $M_{B,g}$ is a continuous linear map of $\mathcal{S}(V, E)$ into $\mathcal{S}(V, G)$.
+
+**Theorem (Products with functions of temperate growth).** In the definition, $M_{B,g}f \in \mathcal{S}(V, G)$, and $M_{B,g} : \mathcal{S}(V, E) \to \mathcal{S}(V, G)$ is a continuous linear map. If $\|D^jg(x)\| \le C(1 + \|x\|)^l$ for all $j \le n$, then
+$$p_{k,n}(M_{B,g}f) \le 2^l C\|B\|\sum_{i=0}^{n}\binom{n}{i}\big(p_{k,i}(f) + p_{k+l,i}(f)\big).$$
+
+*Proof.* The map $B$ is continuous and bilinear, so it is smooth, and $M_{B,g}f$ is $C^\infty$ as a composition of smooth maps. The Leibniz rule for a bilinear map (Volume 17) gives
+$$\|D^n(M_{B,g}f)(x)\| \le \|B\|\sum_{i=0}^{n}\binom{n}{i}\|D^if(x)\|\,\|D^{n-i}g(x)\|.$$
+Bound $\|D^{n-i}g(x)\|$ by $C(1 + \|x\|)^l$, and use $(1 + \|x\|)^l \le 2^l\max(1, \|x\|^l) \le 2^l(1 + \|x\|^l)$. Multiply by $\|x\|^k$: each term is at most $2^lC\|B\|\binom{n}{i}\big(\|x\|^k\|D^if(x)\| + \|x\|^{k+l}\|D^if(x)\|\big)$. The supremum over $x$ gives the bound, so $M_{B,g}f$ is a Schwartz function. The map $f \mapsto M_{B,g}f$ is linear because $B$ is linear in the first variable. The bound is the criterion of continuity for spaces with families of seminorms, as in the theorem on differentiation. $\square$
+
+::: mathlib
+`SchwartzMap.bilinLeftCLM` · `Mathlib.Analysis.Distribution.SchwartzSpace.Basic`
+
+For `B : E →L[𝕜] F →L[𝕜] G` and `hg : g.HasTemperateGrowth`, `bilinLeftCLM B hg : 𝓢(D, E) →L[𝕜] 𝓢(D, G)`, and `bilinLeftCLM_apply` states `bilinLeftCLM B hg f = fun x => B (f x) (g x)`. The proof uses the Leibniz bound `ContinuousLinearMap.norm_iteratedFDeriv_le_of_bilinear`. The product with a scalar function, `SchwartzMap.smulLeftCLM`, is the case of the scalar multiplication. The product of two Schwartz functions, `SchwartzMap.pairing B f g`, uses `SchwartzMap.hasTemperateGrowth`.
+
+<?decl SchwartzMap.bilinLeftCLM?>
+<?decl SchwartzMap.bilinLeftCLM_apply?>
+<?decl ContinuousLinearMap.norm_iteratedFDeriv_le_of_bilinear?>
+<?decl SchwartzMap.smulLeftCLM?>
+<?decl SchwartzMap.pairing?>
+:::
+
 ### Examples
+
+**Example (A polynomial times the Gaussian).** Let $B$ be the multiplication of $\mathbb{C}$, $g(x) = x^2$ and $\gamma(x) = e^{-\pi x^2}$. The function $g$ has temperate growth with $l = 2$, so $x^2\gamma$ is a Schwartz function. Directly, $p_{0,0}(x^2\gamma) = \max_x x^2e^{-\pi x^2}$, attained at $x^2 = 1/\pi$, so $p_{0,0}(x^2\gamma) = \frac{1}{\pi e}$. The bound of the theorem with $n = k = 0$, $C = 1$ gives $p_{0,0}(x^2\gamma) \le 4\big(p_{0,0}(\gamma) + p_{2,0}(\gamma)\big)$.
+
+**Example (A pairing with a vector field).** Let $V = E = \mathbb{R}^2$, $B(u, v) = \langle u, v\rangle$ and $g(x) = x$, which has temperate growth with $l = 1$. For $f \in \mathcal{S}(\mathbb{R}^2, \mathbb{R}^2)$ the theorem gives the Schwartz function $x \mapsto \langle f(x), x\rangle$, the radial part of the field $f$. For $f(x) = x\,e^{-\pi\|x\|^2}$ it is $\|x\|^2e^{-\pi\|x\|^2}$.
+
+**Example (The derivative of the Gaussian in the plane).** Let $V = \mathbb{R}^2$ and $f(x) = e^{-\pi\|x\|^2}$. Then $Df(x)(h) = -2\pi\langle x, h\rangle e^{-\pi\|x\|^2}$, so $\|Df(x)\| = 2\pi\|x\|e^{-\pi\|x\|^2}$. The function $r \mapsto 2\pi r e^{-\pi r^2}$ has its maximum at $r = (2\pi)^{-1/2}$, so $p_{0,0}(Df) = p_{0,1}(f) = \sqrt{2\pi}\,e^{-1/2}$. For every $k$, $\|x\|^k\|Df(x)\| \to 0$, so $Df$ is a Schwartz function with values in $L(\mathbb{R}^2, \mathbb{R})$.
+
+**Example (The shift of the index is necessary).** Let $\gamma(x) = e^{-\pi x^2}$ on $\mathbb{R}$ and $f_j(x) = j^{-1}\sin(jx)\gamma(x)$. Then $p_{0,0}(f_j) \le j^{-1} \to 0$, but $f_j'(0) = \cos(0)\gamma(0) = 1$, so $p_{0,0}(Df_j) \ge 1$. Thus $D$ is not continuous for the seminorm $p_{0,0}$ alone. The theorem bounds $p_{0,0}(Df_j)$ by $p_{0,1}(f_j)$, and $p_{0,1}(f_j) \ge |f_j'(0)| = 1$ does not tend to $0$.
 
 **Example (The Gaussian and its first moment).** The Gaussian $\gamma(x) = e^{-\pi x^2}$ is a Schwartz function: each derivative is a polynomial times $\gamma$, and $x^m\gamma(x) \to 0$ for every $m$. Its transform is $\gamma$ (box below). The derivative of the transform gives $\mathcal{F}(-2\pi i x\gamma) = \gamma' = -2\pi\xi\gamma$, so $\mathcal{F}(x\gamma)(\xi) = -i\xi\gamma(\xi)$.
 
@@ -163,7 +208,7 @@ For `b : ℂ` with `0 < b.re`, `𝓕 (fun x ↦ cexp (-π * b * x ^ 2)) = fun t 
 
 ### The library around it
 
-Differentiation is a continuous linear map on Schwartz space, and integration by parts has no boundary terms (box below).
+On the line, differentiation $f \mapsto f'$ is a continuous linear map of $\mathcal{S}(\mathbb{R}, F)$ into itself, and integration by parts has no boundary terms (box below).
 
 The Gaussian is the main example of a Schwartz function, and the module `Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform` computes its transform. The proof moves the line of integration from $\mathbb{R}$ to $\mathbb{R} + ic$ by the Cauchy theorem on a rectangle. The function `GaussianFourier.verticalIntegral` is the integral over the two vertical sides, and `GaussianFourier.tendsto_verticalIntegral` shows that it tends to $0$. The result is `GaussianFourier.integral_cexp_neg_mul_sq_add_real_mul_I`, and its consequence `integral_cexp_quadratic` gives $\int e^{bx^2 + cx + d}\,dx = (\pi/(-b))^{1/2} e^{d - c^2/(4b)}$ for $\operatorname{Re} b < 0$. The theorem `fourierIntegral_gaussian` gives the transform with the kernel $e^{itx}$, and `fourier_gaussian_pi` and `fourier_gaussian_pi'` give it with the kernel of Mathlib. In a finite dimensional inner product space $V$, `GaussianFourier.integral_cexp_neg_mul_sq_norm` gives $\int_V e^{-b\|v\|^2}\,dv = (\pi/b)^{\dim V/2}$, and `fourier_gaussian_innerProductSpace` gives the transform. The module `Mathlib.Analysis.Distribution.SchwartzSpace.CompactSupport` proves `SchwartzMap.dense_hasCompactSupport`: on a finite dimensional space, the Schwartz functions with compact support are dense in the Schwartz space. The proof multiplies $f$ by a cutoff $\varphi(\varepsilon x)$ and lets $\varepsilon \to 0$, by `SchwartzMap.tendsto_smulLeftCLM_comp_smul`.
 
@@ -175,10 +220,9 @@ Common errors of a learner:
 ::: mathlib
 `SchwartzMap.derivCLM` · `Mathlib.Analysis.Distribution.SchwartzSpace.Deriv`
 
-`derivCLM 𝕜 F : 𝓢(ℝ, F) →L[𝕜] 𝓢(ℝ, F)` and `fderivCLM 𝕜 E F : 𝓢(E, F) →L[𝕜] 𝓢(E, E →L[ℝ] F)`. For `f g : 𝓢(ℝ, 𝕜)`, `integral_mul_deriv_eq_neg_deriv_mul` is `∫ f * g' = -∫ f' * g`.
+`derivCLM 𝕜 F : 𝓢(ℝ, F) →L[𝕜] 𝓢(ℝ, F)` is the one-variable form of `fderivCLM`. For `f g : 𝓢(ℝ, 𝕜)`, `integral_mul_deriv_eq_neg_deriv_mul` is `∫ f * g' = -∫ f' * g`.
 
 <?decl SchwartzMap.derivCLM?>
-<?decl SchwartzMap.fderivCLM?>
 <?decl SchwartzMap.integral_mul_deriv_eq_neg_deriv_mul?>
 :::
 
@@ -189,6 +233,11 @@ Common errors of a learner:
 3. (B) Show that the product of a Schwartz function and a function of temperate growth is a Schwartz function. Hint: the Leibniz rule and the bound $(1 + \|x\|)^k \le 2^k\max(1, \|x\|^k)$.
 4. (B) Show that $\mathcal{S}(\mathbb{R}, \mathbb{C})$ is closed under convolution, using $\mathcal{F}(f * g) = \mathcal{F}f\,\mathcal{F}g$ and the theorem on Schwartz space.
 5. (C) Let $f \in \mathcal{S}(\mathbb{R}, \mathbb{C})$. Show the uncertainty inequality $\|f\|_2^2 \le 4\pi\,\|x f\|_2\,\|\xi\mathcal{F}f\|_2$. Hint: integrate $\frac{d}{dx}(x)|f|^2$ by parts, use Cauchy-Schwarz, and Plancherel for $f'$.
+
+6. (A) Show that $f \mapsto f''$ is a continuous linear map of $\mathcal{S}(\mathbb{R}, \mathbb{C})$ into itself, with $p_{k,n}(f'') = p_{k,n+2}(f)$.
+7. (B) Show that $f \mapsto (x \mapsto x f(x))$ is a continuous linear map of $\mathcal{S}(\mathbb{R}, \mathbb{C})$ into itself, with $p_{k,n}(xf) \le p_{k+1,n}(f) + n\,p_{k,n-1}(f)$ for $n \ge 1$.
+8. (A) Use the theorem on products to show that $f \mapsto e^{2\pi i\langle\cdot, a\rangle}f$ is a continuous linear map of $\mathcal{S}(V, \mathbb{C})$ into itself, for each $a \in V$.
+9. (B) Show that the product $(f, h) \mapsto fh$ of $\mathcal{S}(\mathbb{R}, \mathbb{C})$ satisfies $p_{k,n}(fh) \le \sum_{i=0}^{n}\binom{n}{i}p_{k,i}(f)\,p_{0,n-i}(h)$, and deduce that it is continuous in each variable.
 
 ### Notes and history
 

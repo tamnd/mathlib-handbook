@@ -7,11 +7,11 @@ modules:
   - Mathlib.Analysis.Complex.Schwarz
   - Mathlib.Analysis.Complex.RiemannMapping
 explains:
-  E3: [Complex.eqOn_of_isPreconnected_of_isMaxOn_norm, Complex.norm_le_of_forall_mem_frontier_norm_le, DiffContOnCl.ball_subset_image_closedBall, AnalyticOnNhd.is_constant_or_isOpen, Complex.norm_le_norm_of_mapsTo_ball]
-  E2: [Complex.norm_eqOn_closedBall_of_isMaxOn, Complex.eqOn_closedBall_of_isMaxOn_norm, Complex.norm_eventually_eq_of_isLocalMax, Complex.eventually_eq_of_isLocalMax_norm, Complex.norm_eqOn_of_isPreconnected_of_isMaxOn, Complex.exists_mem_frontier_isMaxOn_norm, Complex.eqOn_of_eqOn_frontier, Complex.eqOn_closure_of_eqOn_frontier, Complex.eventually_eq_or_eq_zero_of_isLocalMin_norm, AnalyticAt.eventually_constant_or_nhds_le_map_nhds, AnalyticOnNhd.is_constant_or_isOpenMap, Polynomial.isOpenQuotientMap_eval, Complex.isOpenQuotientMap_pow, Complex.norm_deriv_le_one_of_mapsTo_ball, Complex.norm_deriv_le_div_of_mapsTo_ball, Complex.dist_le_div_mul_dist_of_mapsTo_ball, Complex.norm_dslope_le_div_of_mapsTo_ball, Complex.affine_of_mapsTo_ball_of_norm_dslope_eq_div]
+  E3: [Complex.eqOn_of_isPreconnected_of_isMaxOn_norm, Complex.norm_le_of_forall_mem_frontier_norm_le, DiffContOnCl.ball_subset_image_closedBall, AnalyticOnNhd.is_constant_or_isOpen, Complex.norm_le_norm_of_mapsTo_ball, Complex.eventually_eq_of_isLocalMax_norm]
+  E2: [Complex.norm_eqOn_closedBall_of_isMaxOn, Complex.eqOn_closedBall_of_isMaxOn_norm, Complex.norm_eventually_eq_of_isLocalMax, Complex.norm_eqOn_of_isPreconnected_of_isMaxOn, Complex.exists_mem_frontier_isMaxOn_norm, Complex.eqOn_of_eqOn_frontier, Complex.eqOn_closure_of_eqOn_frontier, Complex.eventually_eq_or_eq_zero_of_isLocalMin_norm, AnalyticAt.eventually_constant_or_nhds_le_map_nhds, AnalyticOnNhd.is_constant_or_isOpenMap, Polynomial.isOpenQuotientMap_eval, Complex.isOpenQuotientMap_pow, Complex.norm_deriv_le_one_of_mapsTo_ball, Complex.norm_deriv_le_div_of_mapsTo_ball, Complex.dist_le_div_mul_dist_of_mapsTo_ball, Complex.norm_dslope_le_div_of_mapsTo_ball, Complex.affine_of_mapsTo_ball_of_norm_dslope_eq_div]
   E1: auto
 families: []
-requires: [V19.C01, V19.C02, V17.C07, V13]
+requires: [V19.C01, V19.C02, V17.C01, V17.C07, V13]
 reads_with: ["MIL"]
 lean: []
 mathlib: e54979a532247ae4eb9d5578a8fd40a1bc332101
@@ -67,7 +67,7 @@ So the continuous function $M - \phi \ge 0$ has integral $0$, and therefore $\ph
 ::: mathlib
 `Complex.eqOn_of_isPreconnected_of_isMaxOn_norm` · `Mathlib.Analysis.Complex.AbsMax`
 
-The statement takes `IsPreconnected U`, `IsOpen U`, `DifferentiableOn ℂ f U`, `c ∈ U` and `IsMaxOn (norm ∘ f) U c`, and concludes `EqOn f (const E (f c)) U`. The values may lie in any complex normed space `F` with `[StrictConvexSpace ℝ F]`. Without it only the norm is constant: `Complex.norm_eqOn_of_isPreconnected_of_isMaxOn`. The local forms are `Complex.eqOn_closedBall_of_isMaxOn_norm` and `Complex.eventually_eq_of_isLocalMax_norm`.
+The statement takes `IsPreconnected U`, `IsOpen U`, `DifferentiableOn ℂ f U`, `c ∈ U` and `IsMaxOn (norm ∘ f) U c`, and concludes `EqOn f (const E (f c)) U`. The values may lie in any complex normed space `F` with `[StrictConvexSpace ℝ F]`. Without it only the norm is constant: `Complex.norm_eqOn_of_isPreconnected_of_isMaxOn`. The local forms are `Complex.eqOn_closedBall_of_isMaxOn_norm` and `Complex.eventually_eq_of_isLocalMax_norm`, the next theorem.
 
 <?decl Complex.eqOn_of_isPreconnected_of_isMaxOn_norm?>
 :::
@@ -78,6 +78,20 @@ The statement takes `IsPreconnected U`, `IsOpen U`, `DifferentiableOn ℂ f U`, 
 For a bounded `U` and `DiffContOnCl ℂ f U`, a bound `‖f z‖ ≤ C` on `frontier U` gives `‖f z‖ ≤ C` on `closure U`. The point of the frontier is `Complex.exists_mem_frontier_isMaxOn_norm`, which needs `[FiniteDimensional ℂ E]` for compactness. Uniqueness from the frontier is `Complex.eqOn_closure_of_eqOn_frontier`.
 
 <?decl Complex.norm_le_of_forall_mem_frontier_norm_le?>
+:::
+
+The local theorem extends to functions of several variables, by restriction to complex lines. Let $E$ be a complex normed space. A map $f : E \to \mathbb{C}$ is complex differentiable at $x$ if it has a Fréchet derivative at $x$ that is complex linear (Volume 17, Chapter 1).
+
+**Theorem (Local maximum on a normed space).** Let $f : E \to \mathbb{C}$ be complex differentiable at every point of a neighbourhood of $c \in E$, and let $|f|$ have a local maximum at $c$. Then $f(y) = f(c)$ for all $y$ in a neighbourhood of $c$.
+
+*Proof.* Choose $\delta > 0$ such that $f$ is complex differentiable at every point of the ball $\|y - c\| < \delta$ and $|f(y)| \le |f(c)|$ there. Let $\|y - c\| < \delta/2$. For $t \in \mathbb{C}$ with $|t| < 2$, put $g(t) = f(c + t(y - c))$. The point $c + t(y - c)$ is at distance $|t|\,\|y - c\| < \delta$ from $c$. The map $t \mapsto c + t(y - c)$ is complex affine, so by the chain rule $g$ is holomorphic on $D(0, 2)$. Also $|g(t)| \le |f(c)| = |g(0)|$, so $|g|$ has a maximum on $D(0, 2)$ at $0$. By the local maximum modulus theorem, $g$ is constant on $D(0, 2)$. In particular $f(y) = g(1) = g(0) = f(c)$. $\square$
+
+::: mathlib
+`Complex.eventually_eq_of_isLocalMax_norm` · `Mathlib.Analysis.Complex.AbsMax`
+
+The statement is `(∀ᶠ z in 𝓝 c, DifferentiableAt ℂ f z) → IsLocalMax (norm ∘ f) c → ∀ᶠ y in 𝓝 c, f y = f c`, for `f : E → F`. The target `F` may be any complex normed space with `[StrictConvexSpace ℝ F]`, not only `ℂ`. Without strict convexity only the norm is locally constant: `Complex.norm_eventually_eq_of_isLocalMax`.
+
+<?decl Complex.eventually_eq_of_isLocalMax_norm?>
 :::
 
 **Theorem (Open mapping).** Let $U$ be a domain and $f$ holomorphic and nonconstant on $U$. Then $f(V)$ is open for every open $V \subseteq U$.
@@ -122,6 +136,10 @@ The statement takes `DifferentiableOn ℂ f (ball 0 R)`, `MapsTo f (ball 0 R) (c
 
 **Example.** For $|a| < 1$, the map $\varphi_a(z) = (z - a)/(1 - \bar a z)$ sends $\mathbb{D}$ into $\mathbb{D}$. On $|z| = 1$, $|1 - \bar a z| = |\bar z - \bar a| = |z - a|$, so $|\varphi_a| = 1$ there. By the corollary, $|\varphi_a| \le 1$ on $\bar{\mathbb{D}}$, and by the principle $|\varphi_a| < 1$ inside.
 
+**Example.** Let $f(z_1, z_2) = z_1 z_2$ on $\mathbb{C}^2$. Then $|f|$ has no local maximum. Otherwise, by the theorem on normed spaces, $f$ would be constant on a ball around some point $(a, b)$. But $\partial f/\partial z_1 = z_2$ and $\partial f/\partial z_2 = z_1$ vanish together only at $(0, 0)$, and every ball contains points where they do not vanish.
+
+**Counterexample.** Strict convexity of the target is needed in the Mathlib form. Give $\mathbb{C}^2$ the norm $\|(u, v)\| = \max(|u|, |v|)$, which is not strictly convex, and let $f(z) = (1, z/2)$. For $|z| \le 2$, $\|f(z)\| = 1$, so the norm has a local maximum at $0$. But $f$ is not constant near $0$.
+
 ### The library around it
 
 The Riemann mapping theorem is not stated at this commit: the module `Mathlib.Analysis.Complex.RiemannMapping` holds only private first steps toward it, such as an injective map of a simply connected proper open set into the unit disc.
@@ -140,6 +158,7 @@ Common errors of a learner:
 4. (B) Show that a holomorphic bijection $f : \mathbb{D} \to \mathbb{D}$ with $f(0) = 0$ is a rotation. Hint: apply Schwarz to $f$ and $f^{-1}$.
 5. (B) Show that a nonconstant polynomial maps $\mathbb{C}$ onto $\mathbb{C}$. Hint: the image is open, and closed since $|p(z)| \to \infty$.
 6. (C) Let $f$ be holomorphic on $\mathbb{D}$ with $|f| \le 1$. Prove the Schwarz-Pick inequality $\left|\frac{f(z) - f(w)}{1 - \overline{f(w)}f(z)}\right| \le \left|\frac{z - w}{1 - \bar w z}\right|$.
+7. (B) Let $E$ be a complex normed space, $U \subseteq E$ open and connected, and $f : E \to \mathbb{C}$ complex differentiable at every point of $U$. Let $|f|$ have a maximum on $U$ at $c \in U$. Show that $f$ is constant on $U$. Hint: the set where $f = f(c)$ is open by the theorem on normed spaces.
 
 ### Notes and history
 

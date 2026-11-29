@@ -5,8 +5,8 @@ modules:
   - Mathlib.Analysis.Complex.CauchyIntegral
   - Mathlib.Analysis.Complex.HasPrimitives
 explains:
-  E3: [Complex.integral_boundary_rect_eq_zero_of_differentiable_on_off_countable, Complex.circleIntegral_eq_of_differentiable_on_annulus_off_countable, Complex.circleIntegral_eq_zero_of_differentiable_on_off_countable, DifferentiableOn.isExactOn_ball]
-  E2: [Complex.integral_boundary_rect_eq_zero_of_differentiableOn, Complex.integral_boundary_rect_eq_zero_of_continuousOn_of_differentiableOn, Complex.integral_boundary_rect_of_hasFDerivAt_real_off_countable, Complex.circleIntegral_sub_center_inv_smul_eq_of_differentiable_on_annulus_off_countable, DiffContOnCl.circleIntegral_eq_zero, Complex.wedgeIntegral, Complex.wedgeIntegral_add_wedgeIntegral_eq, Complex.IsConservativeOn, Complex.IsExactOn, DifferentiableOn.isConservativeOn, Complex.IsConservativeOn.hasDerivAt_wedgeIntegral, Complex.IsConservativeOn.isExactOn_ball, Differentiable.isExactOn_univ, Complex.isConservativeOn_and_continuousOn_iff_isDifferentiableOn, Complex.IsExactOn.differentiableOn]
+  E3: [Complex.integral_boundary_rect_eq_zero_of_differentiable_on_off_countable, Complex.circleIntegral_eq_of_differentiable_on_annulus_off_countable, Complex.circleIntegral_eq_zero_of_differentiable_on_off_countable, DifferentiableOn.isExactOn_ball, DiffContOnCl.circleIntegral_eq_zero]
+  E2: [Complex.integral_boundary_rect_eq_zero_of_differentiableOn, Complex.integral_boundary_rect_eq_zero_of_continuousOn_of_differentiableOn, Complex.integral_boundary_rect_of_hasFDerivAt_real_off_countable, Complex.circleIntegral_sub_center_inv_smul_eq_of_differentiable_on_annulus_off_countable, Complex.wedgeIntegral, Complex.wedgeIntegral_add_wedgeIntegral_eq, Complex.IsConservativeOn, Complex.IsExactOn, DifferentiableOn.isConservativeOn, Complex.IsConservativeOn.hasDerivAt_wedgeIntegral, Complex.IsConservativeOn.isExactOn_ball, Differentiable.isExactOn_univ, Complex.IsExactOn.differentiableOn]
   E1: auto
 families: []
 requires: [V19.C01, V17.C02, V18.C08]
@@ -90,10 +90,24 @@ and the same for $r$. So $\oint_{C(c,R)} f - \oint_{C(c,r)} f = 0$. $\square$
 ::: mathlib
 `Complex.circleIntegral_eq_zero_of_differentiable_on_off_countable` · `Mathlib.Analysis.Complex.CauchyIntegral`
 
-The hypotheses are `0 ≤ R`, `s.Countable`, `ContinuousOn f (closedBall c R)` and `∀ z ∈ ball c R \ s, DifferentiableAt ℂ f z`; the conclusion is `∮ z in C(c, R), f z = 0`. The short form is `DiffContOnCl.circleIntegral_eq_zero`. The annulus theorem is `Complex.circleIntegral_eq_of_differentiable_on_annulus_off_countable`. The interior version of Goursat used there is `Complex.integral_boundary_rect_eq_zero_of_continuousOn_of_differentiableOn`.
+The hypotheses are `0 ≤ R`, `s.Countable`, `ContinuousOn f (closedBall c R)` and `∀ z ∈ ball c R \ s, DifferentiableAt ℂ f z`; the conclusion is `∮ z in C(c, R), f z = 0`. The short form `DiffContOnCl.circleIntegral_eq_zero` is the next theorem. The annulus theorem is `Complex.circleIntegral_eq_of_differentiable_on_annulus_off_countable`. The interior version of Goursat used there is `Complex.integral_boundary_rect_eq_zero_of_continuousOn_of_differentiableOn`.
 
 <?decl Complex.circleIntegral_eq_zero_of_differentiable_on_off_countable?>
 <?decl Complex.circleIntegral_eq_of_differentiable_on_annulus_off_countable?>
+:::
+
+A function $f$ is *differentiable on $U$ and continuous on its closure* when it is complex differentiable at every point of the open set $U$ and continuous on $\overline{U}$. For a disc this is exactly the hypothesis of the previous theorem, and it allows the radius $0$.
+
+**Theorem (Cauchy's theorem for a disc, closure form).** Let $R \ge 0$, and let $f$ be complex differentiable on the open disc $D(c, R)$ and continuous on its closure. Then $\oint_{C(c,R)} f = 0$.
+
+*Proof.* If $R = 0$, the integrand $f(c + Re^{i\theta})\, iRe^{i\theta}$ has the factor $R = 0$, so the integral is $0$. Let $R > 0$. In a normed real vector space the closure of the open ball $D(c, R)$ is the closed ball $|z - c| \le R$: each point $z$ with $|z - c| = R$ is the limit of $c + t(z - c)$ as $t \to 1$ from below. So $f$ is continuous on the closed disc and holomorphic on the open disc, and the previous theorem gives $\oint_{C(c,R)} f = 0$. $\square$
+
+::: mathlib
+`DiffContOnCl.circleIntegral_eq_zero` · `Mathlib.Analysis.Complex.CauchyIntegral`
+
+The statement is `0 ≤ R → DiffContOnCl ℂ f (ball c R) → ∮ z in C(c, R), f z = 0`. The predicate `DiffContOnCl ℂ f U` asks `DifferentiableOn ℂ f U` and `ContinuousOn f (closure U)`. The closure of the ball is `closure_ball`, which needs `R ≠ 0`; this is why the proof treats $R = 0$ apart.
+
+<?decl DiffContOnCl.circleIntegral_eq_zero?>
 :::
 
 For $z, w \in \mathbb{C}$, the *wedge integral* $W(z, w; f)$ is the integral of $f$ along the horizontal segment from $z$ to $\operatorname{Re} w + i\operatorname{Im} z$, followed by the vertical segment to $w$.
@@ -109,7 +123,7 @@ The supremum tends to $0$ as $h \to 0$ by the continuity of $f$ at $w$. Hence $F
 ::: mathlib
 `DifferentiableOn.isExactOn_ball` · `Mathlib.Analysis.Complex.HasPrimitives`
 
-The statement is `DifferentiableOn ℂ f (ball c r) → IsExactOn f (ball c r)`, for `f : ℂ → E` with `E` complete. The wedge integral is `Complex.wedgeIntegral c w f`, and `Complex.wedgeIntegral_add_wedgeIntegral_eq` says that `wedgeIntegral z w f + wedgeIntegral w z f` is the boundary integral of the rectangle. `Complex.IsConservativeOn f U` asks that it vanish for rectangles in `U`. The steps are `DifferentiableOn.isConservativeOn` and `Complex.IsConservativeOn.hasDerivAt_wedgeIntegral`. For an entire function, `Differentiable.isExactOn_univ` gives a primitive on `ℂ`. The converse, `Complex.isConservativeOn_and_continuousOn_iff_isDifferentiableOn`, is Morera's theorem; it needs Section 3.
+The statement is `DifferentiableOn ℂ f (ball c r) → IsExactOn f (ball c r)`, for `f : ℂ → E` with `E` complete. The wedge integral is `Complex.wedgeIntegral c w f`, and `Complex.wedgeIntegral_add_wedgeIntegral_eq` says that `wedgeIntegral z w f + wedgeIntegral w z f` is the boundary integral of the rectangle. `Complex.IsConservativeOn f U` asks that it vanish for rectangles in `U`. The steps are `DifferentiableOn.isConservativeOn` and `Complex.IsConservativeOn.hasDerivAt_wedgeIntegral`. For an entire function, `Differentiable.isExactOn_univ` gives a primitive on `ℂ`. The converse, `Complex.isConservativeOn_and_continuousOn_iff_isDifferentiableOn`, is Morera's theorem. Section 4 of this chapter proves it in full.
 
 <?decl DifferentiableOn.isExactOn_ball?>
 :::
@@ -119,6 +133,8 @@ The statement is `DifferentiableOn ℂ f (ball c r) → IsExactOn f (ball c r)`,
 **Example.** For $n \in \mathbb{Z}$, compute $\oint_{C(0,R)} z^n\,dz = \int_0^{2\pi} R^n e^{in\theta} iRe^{i\theta}\,d\theta = iR^{n+1}\int_0^{2\pi} e^{i(n+1)\theta}\,d\theta$. The last integral is $2\pi$ for $n = -1$ and $0$ otherwise. So $\oint z^{-1}\,dz = 2\pi i$. So $z^{-1}$ has no primitive on $\mathbb{C} \setminus \{0\}$.
 
 **Example.** For $f(z) = \bar z$ and $Q$ the unit square, $\eta(f; 0, 1 + i) = 2i$. Indeed the bottom gives $\int_0^1 x\,dx = 1/2$, the top $-\int_0^1 (x - i)\,dx = -1/2 + i$, the right side $i\int_0^1 (1 - iy)\,dy = i + 1/2$, and the left side $-i\int_0^1 (-iy)\,dy = -1/2$. The sum is $2i$, twice the area. So Goursat needs complex differentiability.
+
+**Example.** Let $f(z) = \sum_{n \ge 1} z^n/n^2$. The terms are bounded by $1/n^2$ on the closed unit disc, so the series converges uniformly there and $f$ is continuous on $|z| \le 1$. It is a power series of radius $1$, so $f$ is holomorphic on $D(0,1)$. The closure form gives $\oint_{C(0,1)} f = 0$, although $f$ is not complex differentiable at $1$: its derivative $\sum z^{n-1}/n$ tends to $\infty$ as $z \to 1$ along $(0, 1)$. A direct check agrees: by uniform convergence the integral is $\sum_n \oint_{C(0,1)} z^n/n^2\,dz$, and each term is $0$ by the first example.
 
 ### The library around it
 
@@ -133,6 +149,7 @@ Common errors of a learner:
 3. (B) Show that $\oint_{C(0,R)} \frac{dz}{z^2 + 1}$ is the same for all $R > 1$, and that it tends to $0$ as $R \to \infty$. Conclude that it is $0$. Hint: the annulus theorem, and $|z^2 + 1| \ge R^2 - 1$ on the circle.
 4. (B) Compute $\eta(\bar z; z, w)$ for any rectangle, and show that it is $2i$ times the area.
 5. (C) Let $f$ be continuous on $\mathbb{C}$ and holomorphic outside the real axis. Show that $f$ has a primitive on every disc. Hint: a rectangle that meets the axis is a limit of rectangles that do not.
+6. (A) Let $f(z) = \sqrt{1 - z}$ with the principal branch. Show that $f$ is holomorphic on $D(0,1)$ and continuous on the closed disc, and deduce $\oint_{C(0,1)} f = 0$. Hint: $1 - z$ lies in the slit plane for $|z| < 1$.
 
 ### Notes and history
 

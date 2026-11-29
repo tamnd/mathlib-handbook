@@ -6,8 +6,8 @@ modules:
   - Mathlib.Analysis.Complex.LocallyUniformLimit
   - Mathlib.Analysis.Complex.SummableUniformlyOn
 explains:
-  E3: [Complex.differentiableOn_update_limUnder_of_bddAbove, Complex.analyticAt_of_differentiable_on_punctured_nhds_of_continuousAt, TendstoLocallyUniformlyOn.differentiableOn, TendstoLocallyUniformlyOn.deriv, Complex.differentiableOn_tsum_of_summable_norm]
-  E2: [Complex.differentiableOn_compl_singleton_and_continuousAt_iff, Complex.differentiableOn_dslope, Complex.differentiableOn_update_limUnder_of_isLittleO, Complex.differentiableOn_update_limUnder_insert_of_isLittleO, Complex.tendsto_limUnder_of_differentiable_on_punctured_nhds_of_isLittleO, Complex.tendsto_limUnder_of_differentiable_on_punctured_nhds_of_bounded_under, Complex.cderiv, Complex.cderiv_eq_deriv, Complex.norm_cderiv_le, Complex.exists_cthickening_tendstoUniformlyOn, Complex.tendstoUniformlyOn_deriv_of_cthickening_subset, Complex.hasSum_deriv_of_summable_norm, SummableLocallyUniformlyOn.differentiableOn]
+  E3: [Complex.differentiableOn_update_limUnder_of_bddAbove, Complex.analyticAt_of_differentiable_on_punctured_nhds_of_continuousAt, TendstoLocallyUniformlyOn.differentiableOn, TendstoLocallyUniformlyOn.deriv, Complex.differentiableOn_tsum_of_summable_norm, Complex.differentiableOn_update_limUnder_insert_of_isLittleO]
+  E2: [Complex.differentiableOn_compl_singleton_and_continuousAt_iff, Complex.differentiableOn_dslope, Complex.differentiableOn_update_limUnder_of_isLittleO, Complex.tendsto_limUnder_of_differentiable_on_punctured_nhds_of_isLittleO, Complex.tendsto_limUnder_of_differentiable_on_punctured_nhds_of_bounded_under, Complex.cderiv, Complex.cderiv_eq_deriv, Complex.norm_cderiv_le, Complex.exists_cthickening_tendstoUniformlyOn, Complex.tendstoUniformlyOn_deriv_of_cthickening_subset, Complex.hasSum_deriv_of_summable_norm, SummableLocallyUniformlyOn.differentiableOn]
   E1: auto
 families: []
 requires: [V19.C01, V19.C02, V17.C07, V18.C08, V13]
@@ -54,7 +54,7 @@ $$\operatorname{cderiv}_r f(w) = \frac{1}{2\pi i}\oint_{|z - w| = r} \frac{f(z)}
 $$\left|\frac{h(z) - h(c)}{z - c}\right| = |z - c|\,|f(z)| \le M|z - c| \to 0,$$
 so $h$ is complex differentiable at $c$ with $h'(c) = 0$. So $h$ is holomorphic on $D(c, R)$. By Chapter 2, Section 3, $h(z) = \sum_{n \ge 0} a_n (z - c)^n$ on $D(c, R)$, with $a_0 = h(c) = 0$ and $a_1 = h'(c) = 0$. The series $g(z) = \sum_{n \ge 2} a_n (z - c)^{n - 2}$ has the same radius of convergence, so $g$ is holomorphic on $D(c, R)$. For $z \ne c$, $g(z) = h(z)/(z - c)^2 = f(z)$. So $f(z) \to g(c) = a_2$ as $z \to c$, and $f$ with the value $a_2$ at $c$ is $g$. $\square$
 
-The proof used the bound only to get $(z - c) f(z) \to 0$. So the theorem holds under the weaker hypothesis $f(z) = o(1/|z - c|)$. The function $1/(z - c)$ shows that this is sharp.
+The proof used the bound only to get $(z - c) f(z) \to 0$. So the theorem holds under the weaker hypothesis $f(z) = o(1/|z - c|)$. The function $1/(z - c)$ shows that this is sharp. The theorem on the little-$o$ form below proves a version of this in full.
 
 **Corollary.** If $f$ is holomorphic on a punctured neighbourhood of $c$ and continuous at $c$, then $f$ is analytic at $c$.
 
@@ -74,6 +74,24 @@ For `s ∈ 𝓝 c`, `DifferentiableOn ℂ f (s \ {c})` and `BddAbove (norm ∘ f
 From `∀ᶠ z in 𝓝[≠] c, DifferentiableAt ℂ f z` and `ContinuousAt f c` it concludes `AnalyticAt ℂ f c`. The set form is `Complex.differentiableOn_compl_singleton_and_continuousAt_iff`. A typical use is `Complex.differentiableOn_dslope`.
 
 <?decl Complex.analyticAt_of_differentiable_on_punctured_nhds_of_continuousAt?>
+:::
+
+For a set $s$, a function $f$ is *differentiable on $s$* when, at each $z \in s$, the difference quotient $(f(w) - f(z))/(w - z)$ has a limit as $w \to z$ with $w \in s \setminus \{z\}$. The next theorem takes this weak hypothesis, on a set that contains a punctured disc around $c$.
+
+**Theorem (Removable singularities, little-$o$ form).** Let $s \subseteq \mathbb{C}$ contain $D(c, \rho) \setminus \{c\}$ for some $\rho > 0$, and let $f$ be differentiable on $s$. Let $f(z) - f(c) = o(1/|z - c|)$ as $z \to c$ with $z \ne c$. Then $L = \lim_{z \to c,\, z \ne c} f(z)$ exists, and the function $F$ equal to $f$ off $c$ and to $L$ at $c$ is differentiable on $s \cup \{c\}$.
+
+*Proof.* Step 1. The hypothesis says $(z - c)(f(z) - f(c)) \to 0$, and $(z - c) f(c) \to 0$. So $(z - c) f(z) \to 0$ as $z \to c$ with $z \ne c$.
+
+Step 2. Let $P = D(c, \rho) \setminus \{c\}$. It is open and lies in $s$. So for $z \in P$, the set $s$ is a neighbourhood of $z$, the limit of the difference quotient within $s$ is a limit, and $f$ is complex differentiable at $z$. So $f$ is holomorphic on $P$. Define $h(z) = (z - c)^2 f(z)$ for $z \in P$ and $h(c) = 0$. By Step 1, $(h(z) - h(c))/(z - c) = (z - c) f(z) \to 0$, so $h$ is holomorphic on $D(c, \rho)$ with $h(c) = h'(c) = 0$. As in the proof of Riemann's theorem, $g(z) = h(z)/(z - c)^2$ for $z \ne c$ extends to a holomorphic function $g$ on $D(c, \rho)$. Then $f = g$ on $P$, so $f(z) \to g(c)$, and $L = g(c)$. Hence $F = g$ on $D(c, \rho)$, and $F$ is differentiable at $c$.
+
+Step 3. Let $z \in s$ with $z \ne c$, and let $N = D(z, |z - c|)$. Then $c \notin N$, so $F = f$ on $N$, and $(s \cup \{c\}) \cap N = s \cap N$. The difference quotient of $F$ at $z$ within $s \cup \{c\}$ near $z$ is that of $f$ within $s$. So $F$ is differentiable at $z$ within $s \cup \{c\}$. $\square$
+
+::: mathlib
+`Complex.differentiableOn_update_limUnder_insert_of_isLittleO` · `Mathlib.Analysis.Complex.RemovableSingularity`
+
+The hypotheses are `s ∈ 𝓝[≠] c`, `DifferentiableOn ℂ f s` and `(fun z ↦ f z - f c) =o[𝓝[≠] c] fun z ↦ (z - c)⁻¹`. The conclusion is `DifferentiableOn ℂ (update f c (limUnder (𝓝[≠] c) f)) (insert c s)`. Here `Function.update` changes one value and `Filter.limUnder` picks the limit. The variant for `s ∈ 𝓝 c` is `Complex.differentiableOn_update_limUnder_of_isLittleO`, and the limit itself is `Complex.tendsto_limUnder_of_differentiable_on_punctured_nhds_of_isLittleO`.
+
+<?decl Complex.differentiableOn_update_limUnder_insert_of_isLittleO?>
 :::
 
 **Lemma (Integrals of the Cauchy kernel).** Let $f$ be continuous on the circle $|z - c| = r$. Then
@@ -130,6 +148,10 @@ The statement takes `Summable u`, `∀ i, DifferentiableOn ℂ (F i) U`, `IsOpen
 
 **Example.** On $\mathbb{D}$, $f_n(z) = z^n/n$ tends to $0$ uniformly. The derivatives $z^{n-1}$ tend to $0$ locally uniformly but not uniformly on $\mathbb{D}$, since $f_n'(x) \to 1$ as $x \to 1$ for each $n$. So the theorem cannot promise more than locally uniform convergence of the derivatives.
 
+**Example.** Let $f(z) = (e^z - 1 - z)/z^2$ on $s = \mathbb{C} \setminus \{0\}$. The series of $e^z$ gives $f(z) = \sum_{n \ge 0} z^n/(n + 2)!$ for $z \ne 0$, so $f$ is bounded near $0$ and the little-$o$ condition holds. The theorem gives an entire function with the value $L = 1/2$ at $0$. In the same way $(e^z - 1)/z$ extends with the value $1$.
+
+**Counterexample.** Let $f(z) = 1/(z - c)$ on $\mathbb{C} \setminus \{c\}$. Then $(z - c)(f(z) - f(c)) = 1 - (z - c)f(c) \to 1$, so the little-$o$ condition fails. And $|f(z)| \to \infty$, so no value at $c$ makes $f$ continuous.
+
 ### The library around it
 
 Common errors of a learner:
@@ -147,6 +169,7 @@ The index of this edition has no declaration for Hurwitz's theorem on the zeros 
 4. (B) Show that $\sum_{n \ge 1} 2^{-n}\sin(nz)$ is holomorphic on the strip $|\operatorname{Im} z| < \log 2$, and that it diverges for $|\operatorname{Im} z| > \log 2$. Hint: apply the corollary on $|\operatorname{Im} z| < \sigma$ for each $\sigma < \log 2$.
 5. (B) Show that $\sum_{n \ge 1} (z - n)^{-2}$ is holomorphic on $\mathbb{C} \setminus \{1, 2, 3, \dots\}$. Hint: on a disc that avoids the positive integers, bound the terms by $C/n^2$ for large $n$, and apply the corollary on that disc.
 6. (C) Prove Hurwitz's theorem: if $f_n \to f$ locally uniformly on a domain, each $f_n$ has no zeros, and $f$ is not identically zero, then $f$ has no zeros. Hint: on a small circle around a zero, compare $\frac{1}{2\pi i}\oint f_n'/f_n$ with $\frac{1}{2\pi i}\oint f'/f$.
+7. (A) Show that $z/(e^z - 1)$, on $0 < |z| < 2\pi$, extends to a holomorphic function on $D(0, 2\pi)$ with the value $1$ at $0$.
 
 ### Notes and history
 

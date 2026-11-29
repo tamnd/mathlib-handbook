@@ -10,11 +10,11 @@ modules:
   - Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
   - Mathlib.Analysis.SpecialFunctions.Stirling
 explains:
-  E3: [Complex.Gamma, Complex.GammaIntegral, Complex.GammaIntegral_convergent, Complex.Gamma_add_one, Complex.Gamma_nat_eq_factorial, Complex.differentiableAt_Gamma, Real.convexOn_log_Gamma, Real.BohrMollerup.tendsto_logGammaSeq, Complex.digamma]
+  E3: [Complex.Gamma, Complex.GammaIntegral, Complex.GammaIntegral_convergent, Complex.Gamma_add_one, Complex.Gamma_nat_eq_factorial, Complex.differentiableAt_Gamma, Real.convexOn_log_Gamma, Real.BohrMollerup.tendsto_logGammaSeq, Complex.digamma, Stirling.tendsto_stirlingSeq_sqrt_pi]
   E2: [Complex.partialGamma, Complex.partialGamma_add_one, Complex.tendsto_partialGamma, Complex.GammaIntegral_add_one, Complex.Gamma_eq_integral, Complex.Gamma_zero, Complex.Gamma_neg_nat_eq_zero, Complex.Gamma_conj, Complex.Gamma_ofReal, Real.Gamma, Real.Gamma_pos_of_pos, Complex.hasDerivAt_Gamma_of_re_pos, Complex.tendsto_self_mul_Gamma_nhds_zero, Complex.not_continuousAt_Gamma_neg_nat, Real.Gamma_mul_add_mul_le_rpow_Gamma_mul_rpow_Gamma, Real.BohrMollerup.logGammaSeq, Real.BohrMollerup.f_add_nat_le, Real.BohrMollerup.f_add_nat_ge, Real.BohrMollerup.tendsto_log_gamma, Complex.digamma_def, Complex.digamma_apply_add_one, Complex.digamma_one, Complex.digamma_nat_add_one, Meromorphic.Gamma, MeromorphicNFOn.Gamma]
   E1: auto
 families: []
-requires: [V19.C02, V19.C04, V18.C05, V18.C06, V18.C07, V15.C05]
+requires: [V19.C02, V19.C04, V18.C05, V18.C06, V18.C07, V15.C05, V15.C07]
 reads_with: ["MIL"]
 lean: []
 mathlib: e54979a532247ae4eb9d5578a8fd40a1bc332101
@@ -149,6 +149,24 @@ Step 3. The two bounds differ by $x \log(n / (n - 1)) \to 0$, and they do not de
 <?decl Complex.digamma?>
 :::
 
+**Theorem 9 (Stirling's limit).** Let $s_n = n!/(\sqrt{2n}\,(n/e)^n)$ for $n \ge 1$. Then $s_n \to \sqrt{\pi}$. So $n!/(\sqrt{2\pi n}\,(n/e)^n) \to 1$, and $\Gamma(n + 1)/(\sqrt{2\pi n}\,(n/e)^n) \to 1$ by Theorem 3.
+
+*Proof.* Step 1 (the sequence decreases). A direct computation gives $\log s_n - \log s_{n+1} = (n + \tfrac12)\log(1 + 1/n) - 1$. Put $x = 1/(2n + 1)$. Then $1 + 1/n = (1 + x)/(1 - x)$ and $n + \tfrac12 = 1/(2x)$. The series $\log((1 + x)/(1 - x)) = 2(x + x^3/3 + x^5/5 + \cdots)$ for $|x| < 1$ gives $\log s_n - \log s_{n+1} = x^2/3 + x^4/5 + \cdots$. This is positive, so $s_n$ decreases.
+
+Step 2 (a positive limit). The series of Step 1 is at most $\tfrac13(x^2 + x^4 + \cdots) = \tfrac13 x^2/(1 - x^2)$. Here $1 - x^2 = 4n(n + 1)/(2n + 1)^2$, so $x^2/(1 - x^2) = 1/(4n(n + 1))$. Thus $\log s_n - \log s_{n+1} \le \tfrac14(1/n - 1/(n + 1))$, and the sum telescopes: $\log s_n \ge \log s_1 - \tfrac14 = 1 - \tfrac12\log 2 - \tfrac14 > 0$. A decreasing sequence that is bounded below converges, so $s_n \to a$ with $a \ge e^{1 - \log 2/2 - 1/4} > 0$.
+
+Step 3 (the Wallis relation). Expand the definitions: $s_n^4/s_{2n}^2 = 2^{4n}(n!)^4/(n\,((2n)!)^2)$. The Wallis partial product $W_n = \prod_{k=1}^n (2k)^2/((2k - 1)(2k + 1))$ is equal to $2^{4n}(n!)^4/(((2n)!)^2(2n + 1))$. So $W_n = (s_n^4/s_{2n}^2) \cdot n/(2n + 1)$.
+
+Step 4 (the value). The Wallis product of Volume 15, Chapter 7, Section 2 gives $W_n \to \pi/2$. Step 2 and Step 3 give $W_n \to (a^4/a^2) \cdot \tfrac12 = a^2/2$, because $a > 0$. So $a^2 = \pi$ and $a = \sqrt{\pi}$. The last two claims follow from $\sqrt{2n}\,\sqrt{\pi} = \sqrt{2\pi n}$ and $\Gamma(n + 1) = n!$. $\square$
+
+::: mathlib
+`Stirling.tendsto_stirlingSeq_sqrt_pi` · `Mathlib.Analysis.SpecialFunctions.Stirling`
+
+The sequence is `Stirling.stirlingSeq`, with the same formula as $s_n$ in Theorem 9. `Stirling.stirlingSeq_has_pos_limit_a` is Step 2, `Stirling.second_wallis_limit` gives $W_n \to a^2/2$ from a nonzero limit $a$, as in Step 4, and `Stirling.factorial_isEquivalent_stirling` gives the asymptotic form $n! \sim \sqrt{2\pi n}\,(n/e)^n$.
+
+<?decl Stirling.tendsto_stirlingSeq_sqrt_pi?>
+:::
+
 ### Examples
 
 **Example (The value at one half).** The substitution $x = u^2$ gives $\Gamma(1/2) = \int_0^\infty x^{-1/2} e^{-x} dx = 2 \int_0^\infty e^{-u^2} du = \sqrt{\pi}$, by the Gaussian integral of Volume 18, Chapter 6, Section 2. The functional equation then gives $\Gamma(3/2) = \sqrt{\pi}/2$ and $\Gamma(-1/2) = \Gamma(1/2)/(-1/2) = -2\sqrt{\pi}$.
@@ -160,6 +178,10 @@ The value is in the file of the Gaussian integral.
 
 <?decl Real.Gamma_one_half_eq?>
 :::
+
+**Example (Stirling at ten).** $10! = 3628800$. The approximation is $\sqrt{20\pi}\,(10/e)^{10} \approx 7.9267 \times 453999 \approx 3598696$. The ratio is about $1.0083$, close to $1 + 1/120$. So $s_{10} \approx 1.0083\,\sqrt{\pi} \approx 1.787$, a little above the limit, as Step 1 predicts.
+
+**Example (The central binomial coefficient).** Apply Theorem 9 to $(2n)!$ and to $n!$: $\binom{2n}{n} = (2n)!/(n!)^2$, and the quotient of the approximations is $\sqrt{4\pi n}\,(2n/e)^{2n}/(2\pi n\,(n/e)^{2n}) = 4^n/\sqrt{\pi n}$. So $\binom{2n}{n}\sqrt{\pi n}/4^n \to 1$. For $n = 10$ the value is $184756$ and the approximation is about $187078$.
 
 **Counterexample (Without log-convexity).** Let $g(x) = \Gamma(x) \, (1 + \tfrac12 \sin 2\pi x)$ on $(0, \infty)$. Then $g > 0$, $g(1) = 1$ and $g(x + 1) = x \, g(x)$, because $\sin 2\pi x$ has period $1$. But $g \ne \Gamma$, for example at $x = 5/4$. So Theorem 7 needs the convexity.
 
@@ -182,6 +204,8 @@ Common errors of a learner:
 3. (B) Show that $\Gamma(n + \tfrac12) = \dfrac{(2n)!}{4^n \, n!} \sqrt{\pi}$.
 4. (B) Show that the function $g$ of the counterexample is not log-convex on $(0, \infty)$. Hint: Theorem 7.
 5. (C) Deduce from Theorem 7 the Gauss product $\Gamma(x) = \lim_n \dfrac{n^x \, n!}{x (x + 1) \cdots (x + n)}$ for $x > 0$, and show that the limit is also correct for $-1 < x < 0$. Hint: apply the formula to $x + 1$.
+6. (A) Show that $(n!)^{1/n} \, e/n \to 1$. Hint: Theorem 9 and $(2\pi n)^{1/(2n)} \to 1$.
+7. (B) Show that $\Gamma(n + \tfrac12)/(\sqrt{n}\,\Gamma(n)) \to 1$. Hint: Exercise 3 and the central binomial coefficient example.
 
 ### Notes and history
 
