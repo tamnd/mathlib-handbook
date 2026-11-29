@@ -10,7 +10,7 @@ modules:
   - Mathlib.Algebra.Category.HopfAlgCat.Basic
 explains:
   E3: [AlgCat.adj, AlgCat.intEquivalence, commAlgCatEquivUnder, instHasColimitsCommAlgCat, instHasLimitsCommAlgCat, CoalgCat.comonEquivalence, CoalgCat.instMonoidalCategoryAux]
-  E2: [AlgCat, AlgCat.of, AlgCat.ofHom, AlgCat.free, AlgCat.hasForgetToRing, AlgCat.hasForgetToModule, AlgEquiv.toAlgebraIso, AlgCat.restrictScalars, CommAlgCat, CommAlgCat.of, CommAlgCat.ofHom, CommAlgCat.isoMk, CommAlgCat.homEquivCommRingCat, CommAlgCat.isoEquivAlgEquiv, CoalgCat, CoalgCat.of, CoalgCat.ofHom, CoalgCat.Hom.toCoalgHom, CoalgCat.hasForgetToModule, CoalgEquiv.toCoalgIso, CoalgCat.toComon, CoalgCat.ofComon, BialgCat, BialgCat.of, BialgCat.ofHom, BialgCat.hasForgetToAlgebra, BialgCat.hasForgetToCoalgebra, HopfAlgCat, HopfAlgCat.of, HopfAlgCat.ofHom, HopfAlgCat.hasForgetToBialgebra]
+  E2: [AlgCat.of, AlgCat.ofHom, AlgCat.free, AlgCat.hasForgetToRing, AlgCat.hasForgetToModule, AlgEquiv.toAlgebraIso, AlgCat.restrictScalars, CommAlgCat, CommAlgCat.of, CommAlgCat.ofHom, CommAlgCat.isoMk, CommAlgCat.homEquivCommRingCat, CommAlgCat.isoEquivAlgEquiv, CoalgCat, CoalgCat.of, CoalgCat.ofHom, CoalgCat.Hom.toCoalgHom, CoalgCat.hasForgetToModule, CoalgEquiv.toCoalgIso, CoalgCat.toComon, CoalgCat.ofComon, BialgCat, BialgCat.of, BialgCat.ofHom, BialgCat.hasForgetToAlgebra, BialgCat.hasForgetToCoalgebra, HopfAlgCat, HopfAlgCat.of, HopfAlgCat.ofHom, HopfAlgCat.hasForgetToBialgebra]
   E1: auto
 families: []
 requires: [V24.C04, V24.C05, V24.C07, V08.C02, V08.C03]
@@ -32,7 +32,7 @@ This section defines the five categories of Mathlib: algebras, commutative algeb
 
 ### Definitions
 
-**Definition (Algebra).** An $R$-algebra is a ring $A$ with a ring homomorphism $\eta \colon R \to A$ whose image is central. Equivalently, it is an $R$-module $A$ with $R$-linear maps $\mu \colon A \otimes A \to A$ and $\eta \colon R \to A$ that satisfy associativity $\mu \circ (\mu \otimes \mathrm{id}) = \mu \circ (\mathrm{id} \otimes \mu)$ and the unit laws $\mu \circ (\eta \otimes \mathrm{id}) = \mathrm{id} = \mu \circ (\mathrm{id} \otimes \eta)$, up to the unitors. A morphism is a ring homomorphism $f$ with $f \circ \eta_A = \eta_B$. The category is $\mathrm{Alg}_R$, and $\mathrm{CAlg}_R$ is its full subcategory of commutative algebras.
+**Definition (Algebra).** An $R$-algebra is a ring $A$ with a ring homomorphism $\eta \colon R \to A$ whose image is central. Equivalently, it is an $R$-module $A$ with $R$-linear maps $\mu \colon A \otimes A \to A$ and $\eta \colon R \to A$ that satisfy associativity $\mu \circ (\mu \otimes \mathrm{id}) = \mu \circ (\mathrm{id} \otimes \mu)$ and the unit laws $\mu \circ (\eta \otimes \mathrm{id}) = \mathrm{id} = \mu \circ (\mathrm{id} \otimes \eta)$, up to the unitors. A morphism is a ring homomorphism $f$ with $f \circ \eta_A = \eta_B$. The category is $\mathrm{Alg}_R$, and $\mathrm{CAlg}_R$ is its full subcategory of commutative algebras. Section 12 of this chapter treats $\mathrm{Alg}_R$ in full.
 
 **Definition (Coalgebra).** An $R$-coalgebra is an $R$-module $C$ with $R$-linear maps $\Delta \colon C \to C \otimes C$ (comultiplication) and $\varepsilon \colon C \to R$ (counit) such that
 $$(\Delta \otimes \mathrm{id}) \circ \Delta = (\mathrm{id} \otimes \Delta) \circ \Delta, \qquad (\varepsilon \otimes \mathrm{id}) \circ \Delta = \mathrm{id} = (\mathrm{id} \otimes \varepsilon) \circ \Delta,$$

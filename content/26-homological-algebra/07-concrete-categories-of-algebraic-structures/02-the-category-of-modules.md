@@ -11,7 +11,7 @@ modules:
   - Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
 explains:
   E3: [ModuleCat.abelian, ModuleCat.normalMono, ModuleCat.normalEpi, ModuleCat.adj, ModuleCat.extendRestrictScalarsAdj, ModuleCat.restrictCoextendScalarsAdj, ModuleCat.enoughProjectives, ModuleCat.enoughInjectives, ModuleCat.monoidalCategory]
-  E2: [ModuleCat, ModuleCat.of, ModuleCat.ofHom, ModuleCat.Hom, ModuleCat.Hom.hom, ModuleCat.hom_ext, ModuleCat.homEquiv, ModuleCat.isoMk, LinearEquiv.toModuleIso, CategoryTheory.Iso.toLinearEquiv, ModuleCat.instPreadditive, ModuleCat.instLinear, ModuleCat.instHasZeroObject, ModuleCat.homLinearEquiv, ModuleCat.endRingEquiv, ModuleCat.smulNatTrans, ModuleCat.free, ModuleCat.freeMk, ModuleCat.freeDesc, ModuleCat.freeHomEquiv, ModuleCat.restrictScalars, ModuleCat.extendScalars, ModuleCat.coextendScalars, ModuleCat.restrictScalarsEquivalenceOfRingEquiv, ModuleCat.projective_of_free, ModuleCat.projective_of_module_projective, instEnoughInjectivesModuleCatOfSmall, instEnoughInjectivesModuleCatInt, ModuleCat.MonoidalCategory.tensorLift, ModuleCat.instMonoidalPreadditive, ModuleCat.instMonoidalLinear]
+  E2: [ModuleCat.of, ModuleCat.ofHom, ModuleCat.Hom, ModuleCat.Hom.hom, ModuleCat.hom_ext, ModuleCat.homEquiv, ModuleCat.isoMk, LinearEquiv.toModuleIso, CategoryTheory.Iso.toLinearEquiv, ModuleCat.instPreadditive, ModuleCat.instLinear, ModuleCat.instHasZeroObject, ModuleCat.homLinearEquiv, ModuleCat.endRingEquiv, ModuleCat.smulNatTrans, ModuleCat.free, ModuleCat.freeMk, ModuleCat.freeDesc, ModuleCat.freeHomEquiv, ModuleCat.restrictScalars, ModuleCat.extendScalars, ModuleCat.coextendScalars, ModuleCat.restrictScalarsEquivalenceOfRingEquiv, ModuleCat.projective_of_free, ModuleCat.projective_of_module_projective, instEnoughInjectivesModuleCatOfSmall, instEnoughInjectivesModuleCatInt, ModuleCat.MonoidalCategory.tensorLift, ModuleCat.instMonoidalPreadditive, ModuleCat.instMonoidalLinear]
   E1: auto
 families: []
 requires: [V24.C05, V24.C07, V24.C08, V25.C02, V07.C01, V08.C02]
@@ -33,7 +33,7 @@ Volume 24, Chapter 8 states that $\mathrm{Mod}_R$ is abelian. Here the proof is 
 
 ### Definitions
 
-**Definition (Category of modules).** The category $\mathrm{Mod}_R$ has as objects the left $R$-modules and as morphisms the $R$-linear maps. The set $\mathrm{Hom}_R(M, N)$ is an abelian group under pointwise addition, and composition is bilinear: $(g + g') \circ f = g \circ f + g' \circ f$ and $g \circ (f + f') = g \circ f + g \circ f'$. So $\mathrm{Mod}_R$ is preadditive (Volume 25, Chapter 1). If $R$ is commutative, $\mathrm{Hom}_R(M, N)$ is an $R$-module, with $(rf)(m) = r f(m)$, and $\mathrm{Mod}_R$ is $R$-linear.
+**Definition (Category of modules).** The category $\mathrm{Mod}_R$ has as objects the left $R$-modules and as morphisms the $R$-linear maps. The set $\mathrm{Hom}_R(M, N)$ is an abelian group under pointwise addition, and composition is bilinear: $(g + g') \circ f = g \circ f + g' \circ f$ and $g \circ (f + f') = g \circ f + g \circ f'$. So $\mathrm{Mod}_R$ is preadditive (Volume 25, Chapter 1). If $R$ is commutative, $\mathrm{Hom}_R(M, N)$ is an $R$-module, with $(rf)(m) = r f(m)$, and $\mathrm{Mod}_R$ is $R$-linear. Section 12 of this chapter treats this definition in full.
 
 **Definition (Free module).** For a set $X$, the free module $R^{(X)}$ is the set of finitely supported functions $X \to R$. For $x \in X$, the basis element $e_x$ is the function with value $1$ at $x$ and $0$ elsewhere.
 
