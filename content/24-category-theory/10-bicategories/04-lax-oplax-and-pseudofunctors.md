@@ -11,8 +11,12 @@ modules:
   - Mathlib.CategoryTheory.Bicategory.Functor.LocallyDiscrete
   - Mathlib.CategoryTheory.Bicategory.Strict.Pseudofunctor
 explains:
-  E2: [CategoryTheory.PrelaxFunctor, CategoryTheory.LaxFunctor, CategoryTheory.LaxFunctor.map₂_associator, CategoryTheory.OplaxFunctor, CategoryTheory.Pseudofunctor, CategoryTheory.Pseudofunctor.mkOfOplax, CategoryTheory.StrictlyUnitaryPseudofunctor, CategoryTheory.StrictPseudofunctor, CategoryTheory.Functor.toPseudofunctor, CategoryTheory.Pseudofunctor.isoMapOfCommSq]
+  E2: [CategoryTheory.PrelaxFunctor, CategoryTheory.LaxFunctor, CategoryTheory.LaxFunctor.map₂_associator, CategoryTheory.OplaxFunctor, CategoryTheory.Pseudofunctor, CategoryTheory.Pseudofunctor.mkOfOplax, CategoryTheory.StrictlyUnitaryPseudofunctor, CategoryTheory.StrictPseudofunctor, CategoryTheory.Functor.toPseudofunctor, CategoryTheory.Pseudofunctor.isoMapOfCommSq, CategoryTheory.PrelaxFunctorStruct, CategoryTheory.LaxFunctor.PseudoCore]
   E1: auto
+lower:
+  CategoryTheory.PrelaxFunctor: "the common base of LaxFunctor, OplaxFunctor and Pseudofunctor, a map of bicategories with no comparison 2-morphisms"
+  CategoryTheory.PrelaxFunctorStruct: "the data of a PrelaxFunctor without the two functor laws on 2-morphisms"
+  CategoryTheory.LaxFunctor.PseudoCore: "the inverse comparisons that Pseudofunctor.mkOfLax needs, the lax form of OplaxFunctor.PseudoCore"
 families: []
 requires: [V24.C02]
 reads_with: []
@@ -35,7 +39,9 @@ The direction and the invertibility of these comparisons give four notions. A *l
 
 #### Prelax functors
 
-A `PrelaxFunctor B C` has a function `obj` on objects, a function `map` on 1-morphisms and a function `map₂` on 2-morphisms, and `map₂` keeps identities and vertical composites, `PrelaxFunctor.map₂_id` and `PrelaxFunctor.map₂_comp`. So for each $a$ and $b$ it gives a functor between the categories of 1-morphisms, `PrelaxFunctor.mapFunctor F a b`. Conversely, `PrelaxFunctor.mkOfHomFunctors` builds a prelax functor from a function on objects and a functor for each pair of objects. A prelax functor sends invertible 2-morphisms to invertible 2-morphisms, `PrelaxFunctor.map₂Iso`, since `map₂` is a functor. The structure without the functor laws is `PrelaxFunctorStruct`.
+**Definition (Prelax functor).** A prelax functor $F : B \to C$ between bicategories is a map $F$ on objects, a map on 1-morphisms that sends $f : a \to b$ to $F(f) : F(a) \to F(b)$, and a map on 2-morphisms that sends $\theta : f \to g$ to $F(\theta) : F(f) \to F(g)$, such that $F(\mathrm{id}_f) = \mathrm{id}_{F(f)}$ and $F(\theta \cdot \theta') = F(\theta) \cdot F(\theta')$ for vertical composites. It is the common base of lax functors, oplax functors and pseudofunctors: it asks for no comparison between $F(f \gg g)$ and $F(f) \gg F(g)$.
+
+A `PrelaxFunctor B C` has a function `obj` on objects, a function `map` on 1-morphisms and a function `map₂` on 2-morphisms, and `map₂` keeps identities and vertical composites, `PrelaxFunctor.map₂_id` and `PrelaxFunctor.map₂_comp`. So for each $a$ and $b$ it gives a functor between the categories of 1-morphisms, `PrelaxFunctor.mapFunctor F a b`. Conversely, `PrelaxFunctor.mkOfHomFunctors` builds a prelax functor from a function on objects and a functor for each pair of objects. A prelax functor sends invertible 2-morphisms to invertible 2-morphisms, `PrelaxFunctor.map₂Iso`, since `map₂` is a functor. The structure without the two laws on 2-morphisms is `PrelaxFunctorStruct`. It is defined between quivers whose hom types are quivers, and `PrelaxFunctor` extends it with `map₂_id` and `map₂_comp`.
 
 #### Lax and oplax functors
 
@@ -56,7 +62,11 @@ A pseudofunctor `F : B ⥤ᵖ C` has invertible comparisons, `F.mapId a : F.map 
 
 *Proof.* The data of a pseudofunctor are the data of the oplax functor with the inverses of the comparisons. The axioms of a pseudofunctor about the forward comparisons are the axioms of the oplax functor. The axioms about the inverses follow from them, since an equality $u \gg x = y \gg v$ with $u$ and $v$ invertible gives $x \gg v^{-1} = u^{-1} \gg y$. $\square$
 
-This is `Pseudofunctor.mkOfOplax'`, with `IsIso` instances as hypotheses. The variant `Pseudofunctor.mkOfOplax` takes the inverses as data, in the structure `OplaxFunctor.PseudoCore`, and `Pseudofunctor.mkOfLax` and `Pseudofunctor.mkOfLax'` do the same for lax functors. The composite of pseudofunctors is `Pseudofunctor.comp`. The lemmas `Pseudofunctor.mapComp_id_left` and `Pseudofunctor.mapComp_id_right` express `F.mapComp (𝟙 a) f` with the unitors and `F.mapId`, and `Pseudofunctor.whiskerLeftIso_mapId` is a variant.
+This is `Pseudofunctor.mkOfOplax'`, with `IsIso` instances as hypotheses. The variant `Pseudofunctor.mkOfOplax` takes the inverses as data, in the structure `OplaxFunctor.PseudoCore`, and `Pseudofunctor.mkOfLax` and `Pseudofunctor.mkOfLax'` do the same for lax functors.
+
+**Definition (Pseudo core of a lax functor).** For a lax functor $F$, a pseudo core is a choice of isomorphisms $F(\mathbb{1}_a) \cong \mathbb{1}_{F(a)}$ and $F(f \gg g) \cong F(f) \gg F(g)$ whose inverses are the comparisons `mapId` and `mapComp` of $F$. It is the data that makes the lax functor a pseudofunctor.
+
+This is `LaxFunctor.PseudoCore`, with the fields `mapIdIso` and `mapCompIso` and the conditions `mapIdIso_inv` and `mapCompIso_inv`. The constructor `Pseudofunctor.mkOfLax F h` takes a lax functor and a pseudo core. The composite of pseudofunctors is `Pseudofunctor.comp`. The lemmas `Pseudofunctor.mapComp_id_left` and `Pseudofunctor.mapComp_id_right` express `F.mapComp (𝟙 a) f` with the unitors and `F.mapId`, and `Pseudofunctor.whiskerLeftIso_mapId` is a variant.
 
 #### Strictly unitary and strict pseudofunctors
 

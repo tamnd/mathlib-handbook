@@ -23,6 +23,8 @@ explains:
   E3: [CategoryTheory.Functor, CategoryTheory.Functor.Faithful, CategoryTheory.Functor.Full, CategoryTheory.Functor.FullyFaithful, CategoryTheory.Functor.ReflectsIsomorphisms, CategoryTheory.ConcreteCategory]
   E2: [CategoryTheory.Functor.obj, CategoryTheory.Functor.map, CategoryTheory.Functor.map_id, CategoryTheory.Functor.map_comp, CategoryTheory.Functor.comp, CategoryTheory.Functor.id, CategoryTheory.Functor.mapIso, CategoryTheory.Functor.map_isIso, CategoryTheory.Functor.FullyFaithful.preimage, CategoryTheory.Functor.FullyFaithful.ofFullyFaithful, CategoryTheory.Functor.FullyFaithful.isIso_of_isIso_map, CategoryTheory.Functor.map_injective, CategoryTheory.Functor.Full.map_surjective, CategoryTheory.isIso_of_reflects_iso, CategoryTheory.Functor.FullyFaithful.reflectsIsomorphisms, CategoryTheory.forget, CategoryTheory.forget₂, CategoryTheory.Cat, CategoryTheory.Cat.of, CategoryTheory.Functor.monotone, Monotone.functor, OrderHom.equivFunctor, CategoryTheory.SingleObj.mapHom, CategoryTheory.Functor.op]
   E1: auto
+lower:
+  Monotone.functor: "one direction of the equivalence OrderHom.equivFunctor between monotone maps and functors of preorders, with the converse Functor.monotone"
 families: []
 requires: [V24.C01, V04.C02, V05.C02, V05.C05, V06.C01, V07.C06, V13.C01]
 reads_with: []

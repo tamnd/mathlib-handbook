@@ -15,6 +15,8 @@ modules:
 explains:
   E2: [CategoryTheory.CartesianMonoidalCategory, CategoryTheory.SemiCartesianMonoidalCategory, CategoryTheory.CartesianMonoidalCategory.lift, CategoryTheory.CartesianMonoidalCategory.ofHasFiniteProducts, CategoryTheory.Functor.Monoidal.nonempty_monoidal_iff_preservesFiniteProducts, CategoryTheory.Over.cartesianMonoidalCategory, CategoryTheory.strict_initial, CategoryTheory.MonoidalClosedFunctor, CategoryTheory.ExponentialIdeal, CategoryTheory.equivPUnit]
   E1: auto
+lower:
+  CategoryTheory.Over.cartesianMonoidalCategory: "an instance of the general structure CartesianMonoidalCategory for the slice Over X, whose content is that pullbacks are the products of the slice"
 families: []
 requires: [V24.C04, V24.C05]
 reads_with: []
@@ -58,6 +60,18 @@ The instances in the library include:
 - `CategoryTheory.Functor.cartesianMonoidalCategory` on `J ⥤ C` for a cartesian monoidal $C$, with the products computed at each object, which agrees with the pointwise structure of Section 5;
 - `CategoryTheory.SemilatticeInf.cartesianMonoidalCategory` on a meet-semilattice with a top element, with $a \otimes b = a \sqcap b$ and unit $\top$; it is a definition;
 - `CategoryTheory.Over.cartesianMonoidalCategory X` on the slice over $X$ of a category with pullbacks, with the pullback $Y \times_X Z$ as tensor product and the identity of $X$ as unit; it is an abbreviation.
+
+**Proposition.** Let $C$ have pullbacks and let $X$ be an object. In the slice $C/X$, the object $\mathrm{id}_X$ is terminal, and the product of $p : Y \to X$ and $q : Z \to X$ is the pullback $Y \times_X Z$ with its map to $X$.
+
+*Proof.* A map over $X$ from $w : W \to X$ to $\mathrm{id}_X$ is a map $u : W \to X$ with $u = w$, so there is exactly one. A pair of maps over $X$ from $w$ to $p$ and to $q$ is a pair $a : W \to Y$, $b : W \to Z$ with $p a = w = q b$. By the universal property of the pullback, such pairs correspond to maps $W \to Y \times_X Z$, and these maps are automatically over $X$. $\square$
+
+::: mathlib
+`CategoryTheory.Over.cartesianMonoidalCategory` · `Mathlib.CategoryTheory.Monoidal.Cartesian.Over`
+
+An abbreviation, not a global instance, built with `CategoryTheory.CartesianMonoidalCategory.ofChosenFiniteProducts` from `Over.mk (𝟙 X)` and the chosen pullbacks `Limits.pullback`. So `(R ⊗ S).left` is `Limits.pullback R.hom S.hom` by definition.
+
+<?decl CategoryTheory.Over.cartesianMonoidalCategory?>
+:::
 
 On the slice, the pullback functor `CategoryTheory.Over.pullback f` along a map $f$ is braided monoidal, by `CategoryTheory.Over.instBraidedPullback`. So the pullback of a monoid object over $X$ is a monoid object, by `CategoryTheory.Over.monObjMkPullbackSnd`, and the same holds for group objects.
 

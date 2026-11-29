@@ -8,8 +8,17 @@ modules:
   - Mathlib.Combinatorics.Quiver.Arborescence
   - Mathlib.Combinatorics.Quiver.Schreier
 explains:
-  E2: [Quiver.Symmetrify, Quiver.Symmetrify.lift_unique, Quiver.WeaklyConnectedComponent, Prefunctor.IsCovering, Prefunctor.IsCovering.pathStar_bijective, Quiver.geodesicArborescence, Quiver.SchreierGraph.reachable_iff]
+  E2: [Quiver.Symmetrify, Quiver.Symmetrify.lift_unique, Quiver.WeaklyConnectedComponent, Prefunctor.IsCovering, Prefunctor.IsCovering.pathStar_bijective, Quiver.geodesicArborescence, Quiver.SchreierGraph.reachable_iff, Quiver.arborescenceMk, Quiver.SchreierGraph.labelling, Quiver.SchreierGraph.labelling_isCovering, Quiver.SchreierGraph.evalWord, Quiver.SchreierGraph.evalWord_mem_closure, Quiver.SchreierGraph.exists_evalWord_of_mem_closure, Quiver.SchreierGraph.pathFromWord]
   E1: auto
+lower:
+  Quiver.arborescenceMk: "a criterion for the class Quiver.Arborescence by a height function, the tool for the proof of Quiver.geodesicArborescence"
+  Quiver.SchreierGraph.labelling: "the label map of a Schreier graph, the data for the covering statement SchreierGraph.labelling_isCovering"
+  Quiver.SchreierGraph.labelling_isCovering: "a direct check that the stars and costars of a Schreier graph are copies of S, an example of Prefunctor.IsCovering"
+  Quiver.SchreierGraph.evalWord: "the evaluation of words in the generators, a step toward SchreierGraph.reachable_iff"
+  Quiver.SchreierGraph.evalWord_mem_closure: "a step of the proof of SchreierGraph.reachable_iff, the form for words of FreeGroup.range_lift_eq_closure"
+  Quiver.SchreierGraph.exists_evalWord_of_mem_closure: "a step of the proof of SchreierGraph.reachable_iff, the converse of SchreierGraph.evalWord_mem_closure"
+  Quiver.SchreierGraph.pathFromWord: "the path of a word, a construction in the proof of SchreierGraph.reachable_iff"
+  Quiver.SchreierGraph.reachable_iff: "the description of the connected components of a Schreier graph as orbits of the generated subgroup, an elementary result with a proof of a few lines by induction on paths"
 families: []
 requires: [V05.C01, V05.C02]
 reads_with: []
@@ -69,17 +78,95 @@ The statement is `Prefunctor.IsCovering.pathStar_bijective`, about the map `Pref
 
 **Definition.** A quiver $V$ is an *arborescence* with root $r$ when, for each vertex $b$, there is exactly one path from $r$ to $b$.
 
-The class is `Quiver.Arborescence V`, with the root `Quiver.root V`, and `Quiver.instUniquePathRoot` gives the unique path as an instance of `Unique`. The constructor `Quiver.arborescenceMk` proves that a quiver is an arborescence from a height function: if each arrow raises the height, each vertex has at most one incoming arrow, and each vertex is reachable from the root, then the quiver is an arborescence.
+The class is `Quiver.Arborescence V`, with the root `Quiver.root V`, and `Quiver.instUniquePathRoot` gives the unique path as an instance of `Unique`. The constructor `Quiver.arborescenceMk` proves that a quiver is an arborescence from a height function.
+
+**Proposition.** Let $V$ be a quiver, $r$ a vertex and $h$ a function from the vertices to $\mathbb{N}$. Suppose that each arrow $a \to b$ has $h(a) < h(b)$, that two arrows with the same target are equal, and that each vertex $b \neq r$ is the target of an arrow. Then $V$ is an arborescence with root $r$.
+
+*Proof.* Existence of a path from $r$ to $b$ is by strong induction on $h(b)$. If $b = r$, take the empty path. Otherwise take an arrow $a \to b$; then $h(a) < h(b)$, so a path from $r$ to $a$ exists, and the arrow extends it. Uniqueness is by the same induction. A path raises the height along each arrow, so each path from $r$ to $r$ is empty. If $b \neq r$, two paths from $r$ to $b$ are not empty, and their last arrows have the same target, so they are equal and have the same source $a$. The two paths up to $a$ are equal by induction, since $h(a) < h(b)$. $\square$
+
+::: mathlib
+`Quiver.arborescenceMk` · `Mathlib.Combinatorics.Quiver.Arborescence`
+
+A noncomputable definition with the arguments `r`, `height`, `height_lt`, `unique_arrow` and `root_or_arrow`. The hypothesis on two arrows into one vertex is `a = b ∧ e ≍ f`, a heterogeneous equality, because the arrows have different types until the sources are known to be equal.
+
+<?decl Quiver.arborescenceMk?>
+:::
 
 The class `Quiver.RootedConnected r` says that each vertex is reachable from $r$. Under it, `Quiver.shortestPath r b` is a path of least length from $r$ to $b$, and `Quiver.shortest_path_spec` says that no path is shorter. The wide subquiver `Quiver.geodesicSubtree r` keeps, for each vertex $b \neq r$, the last arrow of the chosen shortest path to $b$. The instance `Quiver.geodesicArborescence` says that this subquiver is an arborescence. The proof applies `Quiver.arborescenceMk` with the length of the shortest path as the height: each kept arrow raises the height by one, and each vertex other than the root has exactly one kept incoming arrow. This is the directed form of the theorem that each connected graph has a spanning tree, and the proof does not use Zorn's lemma.
 
 #### Schreier graphs
 
-Let a group $G$ act on a set $X$, and let $\iota : S \to G$ be a family of elements. The *Schreier graph* has the vertices $X$ and, for each $x \in X$ and $s \in S$, an arrow $x \to \iota(s) \cdot x$ with label $s$. The type copy is `Quiver.SchreierGraph V ι`, with the quiver instance `Quiver.SchreierGraph.schreierGraphQuiver`, and `Quiver.SchreierGraph.equiv` identifies the vertices with $X$. The labels form the prefunctor `Quiver.SchreierGraph.labelling` to the one-vertex quiver `Quiver.SingleObj S`. For a group action the labelling is a covering: `Quiver.SchreierGraph.labellingStarEquiv` identifies each star with $S$, and `Quiver.SchreierGraph.labellingCostarEquiv` does the same for each costar.
+Let a group $G$ act on a set $X$, and let $\iota : S \to G$ be a family of elements. The results of this part show that the Schreier graph is a covering of a graph with one vertex, and that its connected components are the orbits of the subgroup $H = \langle \iota(S) \rangle$ generated by the family. The proof of the second fact goes through words in the generators: a word evaluates to an element of $H$, each element of $H$ is the value of a word, and a word gives a path.
 
-**Theorem.** Two vertices $x, y$ are joined by a zigzag path in the Schreier graph if and only if $y = g \cdot x$ for an element $g$ of the subgroup generated by $\iota(S)$.
+**Definition (Schreier graph).** The *Schreier graph* has the vertices $X$ and, for each $x \in X$ and $s \in S$, an arrow $x \to \iota(s) \cdot x$ with label $s$. The *labelling* is the prefunctor from the Schreier graph to the quiver with one vertex and one loop for each $s \in S$, which sends each arrow to its label.
 
-The statement is `Quiver.SchreierGraph.reachable_iff`. In one direction, a zigzag path gives a word in the generators and their inverses, and `Quiver.SchreierGraph.evalWord` evaluates it in $G$. The lemmas `Quiver.SchreierGraph.evalWord_cons_true` and `Quiver.SchreierGraph.evalWord_cons_false` say that a forward arrow multiplies by $\iota(s)$ and a backward arrow by $\iota(s)^{-1}$. In the other direction, `Quiver.SchreierGraph.pathFromWord` builds the path of a word. So the weakly connected components of the Schreier graph are the orbits of the subgroup generated by $\iota(S)$. For the action of $G$ on itself by left multiplication, the Schreier graph is the Cayley graph, and it is connected exactly when $\iota(S)$ generates $G$.
+The type copy is `Quiver.SchreierGraph V ι`, with the quiver instance `Quiver.SchreierGraph.schreierGraphQuiver`, and `Quiver.SchreierGraph.equiv` identifies the vertices with $X$. An arrow from $x$ to $y$ is an element $s$ with $\iota(s) \cdot x = y$.
+
+::: mathlib
+`Quiver.SchreierGraph.labelling` · `Mathlib.Combinatorics.Quiver.Schreier`
+
+The prefunctor `SchreierGraph V ι ⥤q SingleObj S` to `Quiver.SingleObj S`. It needs only a scalar multiplication `SMul M V`, not an action of a group.
+
+<?decl Quiver.SchreierGraph.labelling?>
+:::
+
+**Proposition.** For an action of a group, the labelling is a covering.
+
+*Proof.* The star of a vertex $x$ is the set of arrows out of $x$. An arrow out of $x$ is a label $s$, and its target $\iota(s) \cdot x$ is determined by $s$. So the star of $x$ is in bijection with $S$, which is the star of the one vertex. An arrow into $x$ is a label $s$ and a source $v$ with $\iota(s) \cdot v = x$. In a group action, $v = \iota(s)^{-1} \cdot x$ is determined by $s$, so the costar of $x$ is in bijection with $S$ too. $\square$
+
+::: mathlib
+`Quiver.SchreierGraph.labelling_isCovering` · `Mathlib.Combinatorics.Quiver.Schreier`
+
+The bijections are `Quiver.SchreierGraph.labellingStarEquiv` and `Quiver.SchreierGraph.labellingCostarEquiv`. The hypotheses are `[Group M]` and `[MulAction M V]`; the inverse of $\iota(s)$ is needed for the costar.
+
+<?decl Quiver.SchreierGraph.labelling_isCovering?>
+:::
+
+**Definition (Evaluation of a word).** A word is a finite list of pairs $(s, b)$ with $s \in S$ and a sign $b$. Its value is the product, from left to right, of the factors $\iota(s)$ for $b$ true and $\iota(s)^{-1}$ for $b$ false. The empty word has the value $1$. A word is the data of a zigzag path: a factor $\iota(s)$ is a forward arrow, and a factor $\iota(s)^{-1}$ is a backward arrow.
+
+::: mathlib
+`Quiver.SchreierGraph.evalWord` · `Mathlib.Combinatorics.Quiver.Schreier`
+
+The word has the type `List (S × Bool)`, and the value is `FreeGroup.lift ι (FreeGroup.mk w)`, the image of the word in the free group under the homomorphism that extends $\iota$. The recursion is `Quiver.SchreierGraph.evalWord_cons_true` and `Quiver.SchreierGraph.evalWord_cons_false`, and `Quiver.SchreierGraph.evalWord_append` says that the value of a concatenation is the product of the values.
+
+<?decl Quiver.SchreierGraph.evalWord?>
+:::
+
+**Proposition.** The value of each word is in $H$. Conversely, each element of $H$ is the value of a word.
+
+*Proof.* By induction on the word, its value is $1$ or a product $\iota(s) g$ or $\iota(s)^{-1} g$ with $g$ the value of a shorter word, and $H$ is a subgroup that contains $\iota(S)$. For the converse, let $W$ be the set of values of words. It contains $1$ and each $\iota(s)$. It is closed under products, because the value of a concatenation is the product of the values. It is closed under inverses, because the inverse of a value is the value of the reversed word with each sign changed. So $W$ is a subgroup that contains $\iota(S)$, and it contains $H$. $\square$
+
+::: mathlib
+`Quiver.SchreierGraph.evalWord_mem_closure` · `Mathlib.Combinatorics.Quiver.Schreier`
+
+The statement is `evalWord ι w ∈ Subgroup.closure (Set.range ι)`. The proof in the library reads it off `FreeGroup.range_lift_eq_closure`: the range of the lift from the free group is the subgroup generated by $\iota(S)$.
+
+<?decl Quiver.SchreierGraph.evalWord_mem_closure?>
+:::
+
+::: mathlib
+`Quiver.SchreierGraph.exists_evalWord_of_mem_closure` · `Mathlib.Combinatorics.Quiver.Schreier`
+
+The converse, `∃ w, evalWord ι w = g` for `g ∈ Subgroup.closure (Set.range ι)`. The library uses the same equality of the range with the closure, and then picks a list that represents the element of the free group.
+
+<?decl Quiver.SchreierGraph.exists_evalWord_of_mem_closure?>
+:::
+
+**Definition (The path of a word).** For a vertex $x$ and a word $w$, the path of $w$ at $x$ is the zigzag path from $x$ to $\mathrm{ev}(w) \cdot x$ defined by recursion on $w$. The empty word gives the empty path. For the word $(s, b)$ followed by $w$, take the path of $w$ at $x$, which ends at $\mathrm{ev}(w) \cdot x$, and add the arrow with label $s$ forward if $b$ is true and backward if $b$ is false.
+
+::: mathlib
+`Quiver.SchreierGraph.pathFromWord` · `Mathlib.Combinatorics.Quiver.Schreier`
+
+A path in `Quiver.Symmetrify (SchreierGraph V ι)` from `Symmetrify.of.obj x` to `Symmetrify.of.obj (evalWord ι w • x)`. The recursion is on the list, so two different words with the same value give two different paths.
+
+<?decl Quiver.SchreierGraph.pathFromWord?>
+:::
+
+**Proposition.** Two vertices $x, y$ are joined by a zigzag path in the Schreier graph if and only if $y = g \cdot x$ for an element $g$ of $H$.
+
+*Proof.* Let $p$ be a zigzag path from $x$ to $y$. By induction on $p$, its endpoint is $g \cdot x$ with $g \in H$: the empty path gives $g = 1$, a forward arrow with label $s$ multiplies $g$ on the left by $\iota(s)$, and a backward arrow multiplies it by $\iota(s)^{-1}$. Conversely, let $g \in H$. By the previous proposition, $g$ is the value of a word $w$, and the path of $w$ at $x$ joins $x$ to $g \cdot x$. $\square$
+
+The statement is `Quiver.SchreierGraph.reachable_iff`, with the two directions `Quiver.SchreierGraph.exists_mem_closure_of_path` and `Quiver.SchreierGraph.reachable_of_mem_closure`. So the weakly connected components of the Schreier graph are the orbits of $H$. For the action of $G$ on itself by left multiplication, the Schreier graph is the Cayley graph, and it is connected exactly when $\iota(S)$ generates $G$.
 
 #### Common errors
 

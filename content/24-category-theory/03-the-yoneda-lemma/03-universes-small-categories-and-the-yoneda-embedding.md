@@ -7,9 +7,12 @@ modules:
   - Mathlib.CategoryTheory.RepresentedBy
   - Mathlib.CategoryTheory.SmallRepresentatives
   - Mathlib.CategoryTheory.UnivLE
+  - Mathlib.CategoryTheory.Types.Basic
 explains:
-  E2: [CategoryTheory.shrinkYoneda, CategoryTheory.shrinkYonedaEquiv, CategoryTheory.fullyFaithfulShrinkYoneda, CategoryTheory.FunctorToTypes.shrink, CategoryTheory.Presheaf.restrictedYoneda, CategoryTheory.Functor.IsRepresentedBy, CategoryTheory.Functor.IsRepresentedBy.iff_exists_representableBy, CategoryTheory.SmallCategoryOfSet.exists_equivalence, CategoryTheory.SmallCategoryCardinalLT.exists_equivalence, UnivLE_iff_essSurj]
+  E2: [CategoryTheory.shrinkYoneda, CategoryTheory.shrinkYonedaEquiv, CategoryTheory.fullyFaithfulShrinkYoneda, CategoryTheory.FunctorToTypes.shrink, CategoryTheory.Presheaf.restrictedYoneda, CategoryTheory.Functor.IsRepresentedBy, CategoryTheory.Functor.IsRepresentedBy.iff_exists_representableBy, CategoryTheory.SmallCategoryOfSet.exists_equivalence, CategoryTheory.SmallCategoryCardinalLT.exists_equivalence, UnivLE_iff_essSurj, CategoryTheory.uliftFunctor]
   E1: auto
+lower:
+  CategoryTheory.uliftFunctor: "a tool for universe levels that moves a type to a larger universe; its content is that it is fully faithful, the instances uliftFunctor_full and uliftFunctor_faithful"
 families: []
 requires: [V24.C02]
 reads_with: []
@@ -77,6 +80,16 @@ The statement is `CategoryTheory.SmallCategoryOfSet.exists_equivalence`. The str
 #### Universe inequalities
 
 The class `UnivLE.{u, v}` says that each type in `Type u` is $v$-small. The functor `CategoryTheory.uliftFunctor.{u, v}` from `Type v` to `Type (max u v)` lifts a type to a larger universe, and it is fully faithful.
+
+**Definition (The lifting functor).** The functor $\mathrm{ULift} : \mathbf{Type}_u \to \mathbf{Type}_{\max(u, v)}$ sends a type $X$ to the type `ULift X`, a copy of $X$ in the larger universe, and a function $f : X \to Y$ to the function $\mathrm{up}(x) \mapsto \mathrm{up}(f(x))$. It lets a statement about types of two universes be read in one universe, for example a presheaf with values in `Type v` as a presheaf with values in `Type (max u v)`.
+
+::: mathlib
+`CategoryTheory.uliftFunctor` · `Mathlib.CategoryTheory.Types.Basic`
+
+The universe arguments come in the order `uliftFunctor.{v, u} : Type u ⥤ Type (max u v)`, so the first one is the level that is added. The instances `CategoryTheory.uliftFunctor_full` and `CategoryTheory.uliftFunctor_faithful` say that it is fully faithful, and `CategoryTheory.uliftFunctorTrivial` identifies it with the identity functor when the two levels are equal.
+
+<?decl CategoryTheory.uliftFunctor?>
+:::
 
 **Proposition.** The inequality `UnivLE.{max u v, v}` holds if and only if the lifting functor from `Type v` to `Type (max u v)` is essentially surjective. It is then an equivalence.
 

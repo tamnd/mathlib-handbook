@@ -10,8 +10,11 @@ modules:
   - Mathlib.CategoryTheory.InducedCategory
   - Mathlib.CategoryTheory.IsoCat
 explains:
-  E2: [CategoryTheory.eqToHom, CategoryTheory.eqToHom_trans, CategoryTheory.Functor.ext, CategoryTheory.Iso.homCongr, CategoryTheory.End, CategoryTheory.Aut.unitsEndEquivAut, CategoryTheory.InducedCategory, CategoryTheory.fullyFaithfulInducedFunctor, CategoryTheory.IsoCat, CategoryTheory.IsoCat.toEquivalence]
+  E2: [CategoryTheory.eqToHom, CategoryTheory.eqToHom_trans, CategoryTheory.Functor.ext, CategoryTheory.Iso.homCongr, CategoryTheory.End, CategoryTheory.Aut.unitsEndEquivAut, CategoryTheory.InducedCategory, CategoryTheory.fullyFaithfulInducedFunctor, CategoryTheory.IsoCat, CategoryTheory.IsoCat.toEquivalence, CategoryTheory.Functor.IsIso]
   E1: auto
+lower:
+  CategoryTheory.IsoCat: "the strict form of CategoryTheory.Equivalence, with equalities of functors in place of natural isomorphisms; the theory of the volume uses equivalences"
+  CategoryTheory.Functor.IsIso: "the property form of CategoryTheory.IsoCat for one functor; Functor.asIsomorphism turns it into an IsoCat with the strict inverse Functor.strictInv"
 families: []
 requires: [V24.C01, V05.C01, V05.C02]
 reads_with: []
@@ -89,12 +92,18 @@ A concrete category such as the category of groups often uses this construction.
 
 #### Isomorphisms of categories
 
+**Definition (Isomorphism of categories).** An *isomorphism of categories* $C \to D$ is a pair of functors $F : C \to D$ and $G : D \to C$ with $G \circ F = 1_C$ and $F \circ G = 1_D$, as equalities of functors. Equivalent categories need not be isomorphic: the category with one object and the category with two isomorphic objects and one morphism between each pair are equivalent, but their sets of objects have different sizes.
+
 An isomorphism of categories is a pair of functors $F : C \to D$ and $G : D \to C$ whose composites are equal to the identity functors. The structure `IsoCat C D` holds the two functors `IsoCat.functor` and `IsoCat.inverse` and the two equations `IsoCat.unit_eq` and `IsoCat.counit_eq`. It is stronger than an equivalence, which asks only for natural isomorphisms. The library has the usual groupoid operations:
 
 1. `IsoCat.refl`, `IsoCat.symm` and `IsoCat.trans` give the identity, the inverse and the composite.
 2. `IsoCat.toEquivalence` forgets to an equivalence. Its unit and counit are the isomorphisms `eqToIso` of the two equations.
 3. `Equivalence.toIsoCat` goes back when the composites of the equivalence fix each object.
 4. `IsoCat.objEquiv` gives the bijection on objects.
+
+**Proposition.** A functor $F : C \to D$ that is full, faithful and bijective on objects is part of an isomorphism of categories.
+
+*Proof.* Let $G$ send an object $d$ to the unique $c$ with $F(c) = d$. For $g : d \to d'$, the map $F : \mathrm{Hom}(G d, G d') \to \mathrm{Hom}(d, d')$ is a bijection, so $g = F(h)$ for exactly one $h$, and $G(g) = h$. Uniqueness shows that $G$ preserves identities and composites, and that $G \circ F$ and $F \circ G$ are the identity functors. $\square$
 
 The class `Functor.IsIso F` says that $F$ is fully faithful and bijective on objects. Such a functor has a strict inverse `Functor.strictInv F`, and `Functor.asIsomorphism F` gives an `IsoCat`. The proof builds the inverse on objects from the bijection, and on morphisms from the bijection `F.map` between hom sets. The instance `Functor.instIsEquivalence` says that $F$ is then an equivalence. The lemma `isIso_inducedFunctor_of_bijective` gives the main example: an induced category over a bijection. The library advises an equivalence over an `IsoCat` unless a construction needs the strict equations.
 

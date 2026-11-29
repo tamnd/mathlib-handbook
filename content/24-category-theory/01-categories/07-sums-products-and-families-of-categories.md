@@ -14,8 +14,13 @@ modules:
   - Mathlib.CategoryTheory.PUnit
   - Mathlib.CategoryTheory.Discrete.SumsProducts
 explains:
-  E2: [CategoryTheory.pi, CategoryTheory.isIso_pi_iff, CategoryTheory.Sigma.sigma, CategoryTheory.Sigma.desc, CategoryTheory.sum, CategoryTheory.hom_inl_inr_false, CategoryTheory.Sum.functorEquiv, CategoryTheory.prod.associativity, CategoryTheory.equiv_punit_iff_unique, CategoryTheory.equivalenceOfIsEmpty]
+  E2: [CategoryTheory.pi, CategoryTheory.isIso_pi_iff, CategoryTheory.Sigma.sigma, CategoryTheory.Sigma.desc, CategoryTheory.sum, CategoryTheory.hom_inl_inr_false, CategoryTheory.Sum.functorEquiv, CategoryTheory.prod.associativity, CategoryTheory.equiv_punit_iff_unique, CategoryTheory.equivalenceOfIsEmpty, CategoryTheory.Discrete.productEquiv, CategoryTheory.Discrete.sumEquiv, CategoryTheory.IsDiscrete.prod, CategoryTheory.IsDiscrete.sum]
   E1: auto
+lower:
+  CategoryTheory.Discrete.productEquiv: "the identity on objects between Discrete (J × K) and the product category, a direct check"
+  CategoryTheory.Discrete.sumEquiv: "the identity on objects between Discrete (J ⊕ K) and the sum category, a direct check"
+  CategoryTheory.IsDiscrete.prod: "an instance that follows from the Hom sets of the product category CategoryTheory.prod"
+  CategoryTheory.IsDiscrete.sum: "an instance that follows from the Hom sets of the sum category CategoryTheory.sum"
 families: []
 requires: []
 reads_with: []
@@ -84,6 +89,10 @@ $$\mathrm{Fun}(A \sqcup A', B) \simeq \mathrm{Fun}(A, B) \times \mathrm{Fun}(A',
 *Proof.* The functor sends $F$ to the pair of its restrictions $F \circ \mathrm{inl}$ and $F \circ \mathrm{inr}$, and a natural transformation to the pair of its whiskerings. The inverse sends a pair $(G, G')$ to the functor `CategoryTheory.Functor.sum'`. Its restrictions are $G$ and $G'$, up to an identity isomorphism, and a functor out of $A \sqcup A'$ is determined by its values on the two parts, because no morphism crosses between them. $\square$
 
 The equivalence is `CategoryTheory.Sum.functorEquiv`, and `CategoryTheory.Sum.functorEquivFunctorCompFstIso` and `CategoryTheory.Sum.functorEquivFunctorCompSndIso` say that its first and second components are the restrictions. The functions `CategoryTheory.Sum.natTransOfWhiskerLeftInlInr` and `CategoryTheory.Sum.natIsoOfWhiskerLeftInlInr` build a natural transformation or isomorphism of functors out of $A \sqcup A'$ from its two restrictions.
+
+**Proposition.** Call a category discrete when each $\mathrm{Hom}(X, Y)$ has at most one element and is empty when $X \ne Y$. If $C$ and $D$ are discrete, then $C \sqcup D$ and $C \times D$ are discrete. For types $J$ and $K$, there are equivalences of categories $\mathrm{Disc}(J \sqcup K) \simeq \mathrm{Disc}(J) \sqcup \mathrm{Disc}(K)$ and $\mathrm{Disc}(J \times K) \simeq \mathrm{Disc}(J) \times \mathrm{Disc}(K)$.
+
+*Proof.* In $C \sqcup D$, there is no morphism between an object of $C$ and an object of $D$, and the other Hom sets are those of $C$ or $D$. In $C \times D$, $\mathrm{Hom}((X, Y), (X', Y')) = \mathrm{Hom}(X, X') \times \mathrm{Hom}(Y, Y')$ has at most one element, and it is empty unless $X = X'$ and $Y = Y'$. For the equivalences, the objects on the two sides correspond, as elements of $J \sqcup K$ or of $J \times K$. Both sides are discrete by the first part, so each Hom set is a point when the objects are equal and empty otherwise. So the identity map on objects is an isomorphism of categories. $\square$
 
 The module `Mathlib.CategoryTheory.Discrete.SumsProducts` compares the discrete categories of Chapter 1 with these constructions. The equivalence `Discrete.sumEquiv` identifies `Discrete (J ⊕ K)` with the sum of `Discrete J` and `Discrete K`, and `Discrete.productEquiv` identifies `Discrete (J × K)` with the product of the two discrete categories. The instances `IsDiscrete.sum` and `IsDiscrete.prod` say that a sum and a product of discrete categories are discrete.
 

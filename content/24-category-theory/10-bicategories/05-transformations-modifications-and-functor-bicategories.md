@@ -12,8 +12,13 @@ modules:
   - Mathlib.CategoryTheory.Bicategory.FunctorBicategory.Oplax
   - Mathlib.CategoryTheory.Bicategory.FunctorBicategory.Pseudo
 explains:
-  E2: [CategoryTheory.Lax.LaxTrans, CategoryTheory.Oplax.OplaxTrans, CategoryTheory.Oplax.StrongTrans, CategoryTheory.Oplax.StrongTrans.mkOfOplax', CategoryTheory.Pseudofunctor.StrongTrans, CategoryTheory.Oplax.OplaxTrans.Modification, CategoryTheory.Pseudofunctor.StrongTrans.Modification, CategoryTheory.Pseudofunctor.StrongTrans.isoMk, CategoryTheory.Oplax.OplaxTrans.OplaxFunctor.bicategory, CategoryTheory.Pseudofunctor.StrongTrans.instBicategory]
+  E2: [CategoryTheory.Lax.LaxTrans, CategoryTheory.Oplax.OplaxTrans, CategoryTheory.Oplax.StrongTrans, CategoryTheory.Oplax.StrongTrans.mkOfOplax', CategoryTheory.Pseudofunctor.StrongTrans, CategoryTheory.Oplax.OplaxTrans.Modification, CategoryTheory.Pseudofunctor.StrongTrans.Modification, CategoryTheory.Pseudofunctor.StrongTrans.isoMk, CategoryTheory.Oplax.OplaxTrans.OplaxFunctor.bicategory, CategoryTheory.Pseudofunctor.StrongTrans.instBicategory, CategoryTheory.Lax.StrongTrans, CategoryTheory.Lax.StrongTrans.mkOfLax, CategoryTheory.Pseudofunctor.StrongTrans.mkOfOplax, CategoryTheory.Pseudofunctor.StrongTrans.categoryStruct]
   E1: auto
+lower:
+  CategoryTheory.Lax.StrongTrans: "the lax functor form of Oplax.StrongTrans, with the same fields and axioms"
+  CategoryTheory.Lax.StrongTrans.mkOfLax: "the lax form of Oplax.StrongTrans.mkOfOplax, which builds a strong transformation from a lax one with chosen inverses"
+  CategoryTheory.Pseudofunctor.StrongTrans.mkOfOplax: "a constructor that copies the fields of an Oplax.StrongTrans between the underlying oplax functors"
+  CategoryTheory.Pseudofunctor.StrongTrans.categoryStruct: "the scoped notation instance for StrongTrans.id and StrongTrans.vcomp, whose laws hold only up to modification in Pseudofunctor.StrongTrans.instBicategory"
 families: []
 requires: [V24.C02]
 reads_with: []
@@ -46,19 +51,31 @@ For $f : a \to b$, the naturality square of $\eta$ has the two composites $F(f) 
 
 Mathlib defines each kind of transformation for each kind of functor that it needs, and puts them in namespaces by the kind of functor. Between oplax functors, the structures are `Oplax.LaxTrans F G`, `Oplax.OplaxTrans F G` and `Oplax.StrongTrans F G`. Between lax functors, they are `Lax.LaxTrans F G`, `Lax.OplaxTrans F G` and `Lax.StrongTrans F G`. Between pseudofunctors, Mathlib uses the strong transformations, `Pseudofunctor.StrongTrans F G`, and `Pseudofunctor.StrongTrans.toOplax` sees one as a strong transformation between the underlying oplax functors.
 
+**Definition (Strong transformation of lax functors).** Let $F, G : B \to C$ be lax functors. A strong transformation $\eta : F \to G$ is a 1-morphism $\eta_a : F(a) \to G(a)$ for each object $a$ and an invertible 2-morphism $\eta_a \gg G(f) \cong F(f) \gg \eta_b$ for each $f : a \to b$, natural in $f$ and compatible with the comparisons of $F$ and $G$. It is the structure `Lax.StrongTrans F G`, and it is the lax form of `Oplax.StrongTrans`.
+
 The naturality 2-morphism is `η.naturality f`. The axioms say that it is natural in $f$ for 2-morphisms, `Oplax.OplaxTrans.naturality_naturality`, and compatible with the comparisons of $F$ and $G$ for identities and composites, `Oplax.OplaxTrans.naturality_id` and `Oplax.OplaxTrans.naturality_comp`. The lemmas with the same names in the other namespaces are the same axioms.
 
 **Proposition.** An oplax transformation whose naturality 2-morphisms are all invertible is a strong transformation.
 
 *Proof.* The data of a strong transformation are the components and the invertible naturality 2-morphisms, with the same axioms on the forward 2-morphisms. The axioms are those of the oplax transformation. $\square$
 
-This is `Oplax.StrongTrans.mkOfOplax'`, with `IsIso` instances as hypotheses. The variant `Oplax.StrongTrans.mkOfOplax` takes the inverses as data in the structure `Oplax.OplaxTrans.StrongCore`, and `Lax.StrongTrans.mkOfLax` and `Lax.StrongTrans.mkOfLax'` do the same for lax transformations. For pseudofunctors, `Pseudofunctor.StrongTrans.mkOfOplax` builds a strong transformation from a strong transformation between the underlying oplax functors.
+This is `Oplax.StrongTrans.mkOfOplax'`, with `IsIso` instances as hypotheses. The variant `Oplax.StrongTrans.mkOfOplax` takes the inverses as data in the structure `Oplax.OplaxTrans.StrongCore`, and `Lax.StrongTrans.mkOfLax` and `Lax.StrongTrans.mkOfLax'` do the same for lax transformations: a lax transformation $\eta$ with inverses of its naturality 2-morphisms, in the structure `Lax.LaxTrans.StrongCore η`, gives a strong transformation of lax functors, by the same proof.
+
+**Proposition.** Let $F$ and $G$ be pseudofunctors. A strong transformation between the underlying oplax functors of $F$ and $G$ is a strong transformation $F \to G$.
+
+*Proof.* The two structures have the same fields: the components, the invertible naturality 2-morphisms and the three axioms. The axioms only use the comparisons of $F$ and $G$, which are the same in the two views. $\square$
+
+This is `Pseudofunctor.StrongTrans.mkOfOplax`, which copies the fields. The function `Pseudofunctor.StrongTrans.toOplax` goes in the other direction.
 
 #### Composition of transformations
 
 The identity transformation `Oplax.OplaxTrans.id F` has the identity 1-morphisms as components and the unitors as naturality 2-morphisms. The composite `Oplax.OplaxTrans.vcomp η θ` has the components $\eta_a \gg \theta_a$, and its naturality 2-morphism is
 $$F(f) \gg (\eta_b \gg \theta_b) \cong (F(f) \gg \eta_b) \gg \theta_b \to (\eta_a \gg G(f)) \gg \theta_b \cong \eta_a \gg (G(f) \gg \theta_b) \to \eta_a \gg (\theta_a \gg H(f)) \cong (\eta_a \gg \theta_a) \gg H(f),$$
 made of associators and the whiskered naturality 2-morphisms of $\eta$ and $\theta$. The lax and the strong versions are `Lax.LaxTrans.vComp`, `Oplax.StrongTrans.vcomp` and `Pseudofunctor.StrongTrans.vcomp`. These give scoped `CategoryStruct` instances on the type of functors, one in each namespace, such as `Oplax.OplaxTrans.categoryStruct`. Open the namespace to use `η ≫ θ` for the composite and `𝟙 F` for the identity.
+
+**Definition (Composition of strong transformations).** For pseudofunctors $F, G, H : B \to C$, the identity strong transformation of $F$ and the composite of strong transformations $\eta : F \to G$ and $\theta : G \to H$, with components $(\theta \circ \eta)_a = \eta_a \gg \theta_a$, make the pseudofunctors $B \to C$ the objects of a category structure. It has no category laws: these hold only up to invertible modifications, in the bicategory below.
+
+This is the scoped instance `Pseudofunctor.StrongTrans.categoryStruct`, made of `Pseudofunctor.StrongTrans.id` and `Pseudofunctor.StrongTrans.vcomp`. Use `open scoped Pseudofunctor.StrongTrans`. The lemma `Pseudofunctor.StrongTrans.comp_app` gives the components of `η ≫ θ`.
 
 #### Modifications
 

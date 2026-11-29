@@ -8,8 +8,11 @@ modules:
   - Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts
 explains:
   E3: [CategoryTheory.Limits.HasZeroObject, CategoryTheory.Limits.IsZero, CategoryTheory.Limits.HasZeroMorphisms, CategoryTheory.Limits.kernel, CategoryTheory.Limits.cokernel, CategoryTheory.Limits.BinaryBicone, CategoryTheory.Limits.HasBinaryBiproduct]
-  E2: [CategoryTheory.Limits.isZero_zero, CategoryTheory.Limits.IsZero.iso, CategoryTheory.Limits.HasZeroObject.zeroIsoTerminal, CategoryTheory.Limits.HasZeroMorphisms.ext, CategoryTheory.Limits.comp_zero, CategoryTheory.Limits.zero_comp, CategoryTheory.Limits.HasZeroObject.zeroMorphismsOfZeroObject, CategoryTheory.Limits.IsZero.iff_id_eq_zero, CategoryTheory.Limits.zero_of_comp_mono, CategoryTheory.Limits.HasKernel, CategoryTheory.Limits.kernel.ι, CategoryTheory.Limits.kernel.lift, CategoryTheory.Limits.kernel.condition, CategoryTheory.Limits.KernelFork, CategoryTheory.Limits.cokernel.π, CategoryTheory.Limits.cokernel.desc, CategoryTheory.Limits.equalizer_as_kernel, CategoryTheory.Limits.isZero_kernel_of_mono, CategoryTheory.Limits.kernel.ι_of_mono, CategoryTheory.Limits.kernelZeroIsoSource, CategoryTheory.Limits.BinaryBicone.IsBilimit, CategoryTheory.Limits.BinaryBicone.isLimitSndKernelFork, CategoryTheory.Limits.biprod.inl, CategoryTheory.Limits.biprod.fst, CategoryTheory.Limits.biprod.isoProd]
+  E2: [CategoryTheory.Limits.isZero_zero, CategoryTheory.Limits.IsZero.iso, CategoryTheory.Limits.HasZeroObject.zeroIsoTerminal, CategoryTheory.Limits.HasZeroMorphisms.ext, CategoryTheory.Limits.comp_zero, CategoryTheory.Limits.zero_comp, CategoryTheory.Limits.HasZeroObject.zeroMorphismsOfZeroObject, CategoryTheory.Limits.IsZero.iff_id_eq_zero, CategoryTheory.Limits.zero_of_comp_mono, CategoryTheory.Limits.HasKernel, CategoryTheory.Limits.kernel.ι, CategoryTheory.Limits.kernel.lift, CategoryTheory.Limits.kernel.condition, CategoryTheory.Limits.KernelFork, CategoryTheory.Limits.cokernel.π, CategoryTheory.Limits.cokernel.desc, CategoryTheory.Limits.equalizer_as_kernel, CategoryTheory.Limits.isZero_kernel_of_mono, CategoryTheory.Limits.kernel.ι_of_mono, CategoryTheory.Limits.kernelZeroIsoSource, CategoryTheory.Limits.BinaryBicone.IsBilimit, CategoryTheory.Limits.BinaryBicone.isLimitSndKernelFork, CategoryTheory.Limits.biprod.inl, CategoryTheory.Limits.biprod.fst, CategoryTheory.Limits.biprod.isoProd, CategoryTheory.Limits.kernel.isLimitConeZeroCone, CategoryTheory.Limits.kernel.ofMono]
   E1: auto
+lower:
+  CategoryTheory.Limits.kernel.isLimitConeZeroCone: "the form with a chosen zero object of part 2 of the theorem on kernels and monomorphisms, CategoryTheory.Limits.isZero_kernel_of_mono"
+  CategoryTheory.Limits.kernel.ofMono: "the isomorphism form of CategoryTheory.Limits.isZero_kernel_of_mono, from uniqueness of limits"
 families: []
 requires: [V05, V07, V24.C01, V24.C04]
 reads_with: []
@@ -119,6 +122,12 @@ Part (2): for a mono `f`, `IsZero (kernel f)`. The equation `kernel.ι f = 0` is
 
 <?decl CategoryTheory.Limits.isZero_kernel_of_mono?>
 :::
+
+**Corollary.** Let $C$ have a zero object and let $f : X \to Y$ be a monomorphism. Then the zero morphism $0 \to X$ is a kernel of $f$. So if $f$ has a chosen kernel, that kernel is isomorphic to $0$.
+
+*Proof.* The fork with vertex $0$ and map $0 \to X$ satisfies $f \circ 0 = 0$. Let $g : W \to X$ with $f \circ g = 0 = f \circ 0$. Since $f$ is mono, $g = 0$, so $g$ factors through $0$, and the factorization is unique since $0$ is terminal. Two kernels of $f$ are isomorphic, as two limits of the same diagram. $\square$
+
+In Lean the fork is `kernel.zeroKernelFork f`, the limit property is `kernel.isLimitConeZeroCone f`, and the isomorphism is `kernel.ofMono f : kernel f ≅ 0`. The duals for an epimorphism are `cokernel.isColimitCoconeZeroCocone` and `cokernel.ofEpi`.
 
 **Theorem (Biproduct inclusions are kernels).** Let $(P, p_1, p_2, i_1, i_2)$ be a binary bicone whose cone is a product. Then $i_1 : X \to P$ is a kernel of $p_2$.
 

@@ -12,8 +12,22 @@ modules:
   - Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqualizers
 explains:
   E3: [CategoryTheory.Limits.piObj, CategoryTheory.Limits.prod, CategoryTheory.Limits.equalizer, CategoryTheory.Limits.pullback, CategoryTheory.Limits.has_limits_of_hasEqualizers_and_products]
-  E2: [CategoryTheory.Limits.Fan, CategoryTheory.Limits.Pi.lift, CategoryTheory.Limits.HasProducts, CategoryTheory.Limits.prod.fst, CategoryTheory.Limits.prod.lift, CategoryTheory.Limits.BinaryFan, CategoryTheory.Limits.Fork, CategoryTheory.Limits.parallelPair, CategoryTheory.Limits.equalizer.ι, CategoryTheory.Limits.equalizer.lift, CategoryTheory.Limits.HasEqualizers, CategoryTheory.Limits.mono_of_isLimit_fork, CategoryTheory.Limits.cospan, CategoryTheory.Limits.PullbackCone, CategoryTheory.Limits.pullback.fst, CategoryTheory.Limits.pullback.lift, CategoryTheory.Limits.HasPullbacks, CategoryTheory.Limits.PullbackCone.mono_fst_of_is_pullback_of_mono, CategoryTheory.Limits.pullback.fst_of_mono, CategoryTheory.Limits.Types.pullbackIsoPullback, CategoryTheory.Limits.Types.limitCone, CategoryTheory.Limits.Types.limitEquivSections, CategoryTheory.Limits.limitConeOfEqualizerAndProduct, CategoryTheory.Limits.hasFiniteLimits_of_hasTerminal_and_pullbacks]
+  E2: [CategoryTheory.Limits.Fan, CategoryTheory.Limits.Pi.lift, CategoryTheory.Limits.HasProducts, CategoryTheory.Limits.prod.fst, CategoryTheory.Limits.prod.lift, CategoryTheory.Limits.BinaryFan, CategoryTheory.Limits.Fork, CategoryTheory.Limits.parallelPair, CategoryTheory.Limits.equalizer.ι, CategoryTheory.Limits.equalizer.lift, CategoryTheory.Limits.HasEqualizers, CategoryTheory.Limits.mono_of_isLimit_fork, CategoryTheory.Limits.cospan, CategoryTheory.Limits.PullbackCone, CategoryTheory.Limits.pullback.fst, CategoryTheory.Limits.pullback.lift, CategoryTheory.Limits.HasPullbacks, CategoryTheory.Limits.PullbackCone.mono_fst_of_is_pullback_of_mono, CategoryTheory.Limits.pullback.fst_of_mono, CategoryTheory.Limits.Types.pullbackIsoPullback, CategoryTheory.Limits.Types.limitCone, CategoryTheory.Limits.Types.limitEquivSections, CategoryTheory.Limits.limitConeOfEqualizerAndProduct, CategoryTheory.Limits.hasFiniteLimits_of_hasTerminal_and_pullbacks, CategoryTheory.Limits.WalkingParallelPair, CategoryTheory.Limits.equalizer.fork, CategoryTheory.Limits.equalizer.ι_mono, CategoryTheory.Limits.isIso_limit_cone_parallelPair_of_self, CategoryTheory.Limits.HasPushouts, CategoryTheory.Limits.PullbackCone.mono_snd_of_is_pullback_of_mono, CategoryTheory.Limits.pullback.snd_of_mono, CategoryTheory.Limits.has_kernel_pair_of_mono, CategoryTheory.Limits.pullbackIsPullbackOfCompMono]
   E1: auto
+lower:
+  CategoryTheory.Limits.WalkingParallelPair: "the index category of the diagram of CategoryTheory.Limits.equalizer, which this section treats at E3"
+  CategoryTheory.Limits.parallelPair: "the diagram whose limit is CategoryTheory.Limits.equalizer; it encodes a pair of parallel maps as a functor"
+  CategoryTheory.Limits.equalizer.fork: "the chosen limit cone of CategoryTheory.Limits.equalizer, part of its API"
+  CategoryTheory.Limits.equalizer.ι_mono: "the instance form of mono_of_isLimit_fork for the chosen equalizer CategoryTheory.Limits.equalizer"
+  CategoryTheory.Limits.isIso_limit_cone_parallelPair_of_self: "a degenerate case of CategoryTheory.Limits.equalizer: the equalizer of a map with itself is the identity, up to isomorphism"
+  CategoryTheory.Limits.HasPullbacks: "the class that every cospan has a limit; the notion itself is CategoryTheory.Limits.pullback at E3 in this section"
+  CategoryTheory.Limits.HasPushouts: "the dual of HasPullbacks: the class that every span has a colimit, the pushout of Section 3"
+  CategoryTheory.Limits.PullbackCone.mono_fst_of_is_pullback_of_mono: "a first property of CategoryTheory.Limits.pullback: the stability of monomorphisms under pullback, with a proof of three lines"
+  CategoryTheory.Limits.PullbackCone.mono_snd_of_is_pullback_of_mono: "the symmetric form of PullbackCone.mono_fst_of_is_pullback_of_mono, with the mono on the other side of the cospan"
+  CategoryTheory.Limits.pullback.fst_of_mono: "the instance form of PullbackCone.mono_fst_of_is_pullback_of_mono for the chosen pullback"
+  CategoryTheory.Limits.pullback.snd_of_mono: "the instance form of PullbackCone.mono_snd_of_is_pullback_of_mono for the chosen pullback"
+  CategoryTheory.Limits.has_kernel_pair_of_mono: "the existence part of the characterization of monomorphisms by their kernel pair, with the limit PullbackCone.isLimitMkIdId"
+  CategoryTheory.Limits.pullbackIsPullbackOfCompMono: "a technical lemma of the pullback API: a pullback does not change under composition with a monomorphism"
 families: []
 requires: [V24.C01, V24.C02, V24.C03, V05]
 reads_with: []
@@ -38,7 +52,11 @@ Three shapes carry most of the theory of limits. A product is a limit of a famil
 
 A cone over $f, g : X \rightrightarrows Y$, a *fork*, has components $\pi_X$ and $\pi_Y = f \circ \pi_X = g \circ \pi_X$. So an equalizer is a limit of this diagram.
 
+**Definition (Walking parallel pair).** The *walking parallel pair* is the category with two objects $0$ and $1$, the two identities, and two morphisms $l, r : 0 \to 1$. A functor from it to $C$ is the same as a pair of parallel morphisms $f, g : X \to Y$: it sends $0$ to $X$, $1$ to $Y$, $l$ to $f$ and $r$ to $g$. There are no composable pairs of non-identity morphisms, so each assignment of this kind is a functor. A limit of this functor is an equalizer of $f$ and $g$, and the *chosen fork* is the limit cone that a choice of equalizers gives.
+
 **Definition (Pullback).** Let $f : X \to Z$ and $g : Y \to Z$. A *pullback* of $f$ and $g$ is an object $P$ with $p_1 : P \to X$ and $p_2 : P \to Y$ such that $f \circ p_1 = g \circ p_2$, and such that for each pair $a : W \to X$, $b : W \to Y$ with $f \circ a = g \circ b$ there is exactly one $u : W \to P$ with $p_1 \circ u = a$ and $p_2 \circ u = b$. It is a limit of the *cospan* $X \to Z \leftarrow Y$.
+
+**Definition (Categories with pullbacks).** A category $C$ *has pullbacks* when each pair $f : X \to Z$, $g : Y \to Z$ has a pullback, and *has pushouts* when each pair $f : Z \to X$, $g : Z \to Y$ has a pushout, the colimit of the span $X \leftarrow Z \to Y$. Sets, groups and topological spaces have both.
 
 **Definition (Finite limits).** A category is *finite* if it has finitely many objects and morphisms. $C$ *has finite limits* if every diagram of a finite shape has a limit.
 
@@ -81,9 +99,23 @@ So the product is the cartesian product. The equalizer of $f, g : X \to Y$ is th
 
 *Proof.* Let $a, b : W \to E$ with $e \circ a = e \circ b$. Put $h = e \circ a$. Then $f \circ h = g \circ h$, and both $a$ and $b$ are factorizations of $h$ through $e$. By uniqueness, $a = b$. $\square$
 
+**Proposition (The equalizer of a map with itself).** Let $f : X \to Y$, and let $e : E \to X$ be an equalizer of $f$ and $f$. Then $e$ is an isomorphism.
+
+*Proof.* The identity $1_X$ satisfies $f \circ 1_X = f \circ 1_X$, so $1_X = e \circ u$ for a unique $u : X \to E$. Then $e \circ (u \circ e) = e = e \circ 1_E$. Since $e$ is monic by the previous proposition, $u \circ e = 1_E$. So $u$ is an inverse of $e$. $\square$
+
 **Proposition (Pullbacks preserve monos).** Let $P$, with $p_1, p_2$, be a pullback of $f : X \to Z$ and $m : Y \to Z$. If $m$ is a monomorphism, then $p_1$ is a monomorphism.
 
 *Proof.* Let $a, b : W \to P$ with $p_1 \circ a = p_1 \circ b$. Then $m \circ p_2 \circ a = f \circ p_1 \circ a = f \circ p_1 \circ b = m \circ p_2 \circ b$. Since $m$ is monic, $p_2 \circ a = p_2 \circ b$. So $a$ and $b$ have the same components, and by the proposition on maps into a limit in Section 1, $a = b$. $\square$
+
+By the symmetry of the definition, if $f$ is a monomorphism, then $p_2$ is a monomorphism. So a pullback of a monomorphism along any map is a monomorphism.
+
+**Proposition (Kernel pairs of monos).** A morphism $m : X \to Y$ is a monomorphism if and only if the square with the sides $1_X, 1_X, m, m$ is a pullback. In particular, the pullback of a monomorphism along itself exists.
+
+*Proof.* Suppose that $m$ is monic. Let $a, b : W \to X$ with $m \circ a = m \circ b$. Then $a = b$, and $u = a$ is the only map with $1_X \circ u = a$ and $1_X \circ u = b$. Conversely, if the square is a pullback and $m \circ a = m \circ b$, then $a = u = b$ for the induced map $u$. $\square$
+
+**Proposition (Pullbacks and a mono below).** Let $f : X \to W$, $g : Y \to W$ and let $i : W \to Z$ be a monomorphism. A square $(P, p_1, p_2)$ is a pullback of $f$ and $g$ if and only if it is a pullback of $i \circ f$ and $i \circ g$.
+
+*Proof.* For $a : V \to X$ and $b : V \to Y$, the equation $i \circ f \circ a = i \circ g \circ b$ holds if and only if $f \circ a = g \circ b$, since $i$ is monic. So the two squares have the same cones, and the same universal property. $\square$
 
 **Theorem (Limits from products and equalizers).** Suppose $C$ has all products indexed by sets and all equalizers. Then $C$ is complete. If $C$ has finite products and equalizers, it has finite limits.
 
@@ -133,7 +165,19 @@ The theorem on limits in sets is `Types.limitCone`, whose apex is the type `F.se
 
 ### The library around it
 
-The two theorems of this section are in `Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqualizers`. `has_limits_of_hasEqualizers_and_products` gives `HasLimitsOfSize.{w, w} C` from `HasProducts.{w} C` and `HasEqualizers C`, with the cone `limitConeOfEqualizerAndProduct`. `hasFiniteLimits_of_hasTerminal_and_pullbacks` gives `HasFiniteLimits C`. The two results on monos are `mono_of_isLimit_fork` and `PullbackCone.mono_fst_of_is_pullback_of_mono`, with the instance `pullback.fst_of_mono`.
+The two theorems of this section are in `Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqualizers`. `has_limits_of_hasEqualizers_and_products` gives `HasLimitsOfSize.{w, w} C` from `HasProducts.{w} C` and `HasEqualizers C`, with the cone `limitConeOfEqualizerAndProduct`. `hasFiniteLimits_of_hasTerminal_and_pullbacks` gives `HasFiniteLimits C`. The two results on monos are `mono_of_isLimit_fork` and `PullbackCone.mono_fst_of_is_pullback_of_mono`, with the instance `pullback.fst_of_mono`. The other results of this section have these names:
+
+- `WalkingParallelPair`: the index category with the objects `WalkingParallelPair.zero` and `WalkingParallelPair.one` and the two morphisms `WalkingParallelPairHom.left` and `WalkingParallelPairHom.right`.
+- `parallelPair`: the functor from `WalkingParallelPair` that `f` and `g` define.
+- `equalizer.fork`: the chosen fork of `equalizer f g`, with the leg `equalizer.ι f g`.
+- `equalizer.ι_mono`: the instance that the leg `equalizer.ι f g` is a monomorphism.
+- `isIso_limit_cone_parallelPair_of_self`: the leg `c.ι` of a limit fork `c` of `f` and `f` is an isomorphism; `equalizer.isoSourceOfSelf` is the isomorphism `equalizer f f ≅ X`.
+- `HasPullbacks` and `HasPushouts`: the classes that all pullbacks and all pushouts exist, as limits of each `cospan` and colimits of each `span`.
+- `PullbackCone.mono_snd_of_is_pullback_of_mono` and `pullback.snd_of_mono`: the second projection is monic when `f` is monic.
+- `has_kernel_pair_of_mono`: the instance `HasPullback f f` for a monomorphism `f`, with the limit `PullbackCone.isLimitMkIdId`.
+- `pullbackIsPullbackOfCompMono`: the chosen pullback of `f` and `g` is a pullback of `f ≫ i` and `g ≫ i` when `i` is monic.
+
+The dual results for pushouts and epimorphisms are `pushout.inl_of_epi` and `pushout.inr_of_epi`.
 
 Common errors of a learner:
 

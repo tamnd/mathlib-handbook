@@ -10,10 +10,14 @@ modules:
   - Mathlib.CategoryTheory.Types.Epimorphisms
   - Mathlib.CategoryTheory.Types.Monomorphisms
   - Mathlib.CategoryTheory.Types.Set
+  - Mathlib.CategoryTheory.SingleObj
 explains:
   E3: [CategoryTheory.Iso, CategoryTheory.IsIso, CategoryTheory.Mono, CategoryTheory.Epi, CategoryTheory.SplitMono, CategoryTheory.Balanced]
-  E2: [CategoryTheory.Iso.symm, CategoryTheory.Iso.trans, CategoryTheory.Iso.ext, CategoryTheory.asIso, CategoryTheory.inv, CategoryTheory.IsIso.mono_of_iso, CategoryTheory.IsIso.epi_of_iso, CategoryTheory.cancel_mono, CategoryTheory.cancel_epi, CategoryTheory.mono_comp, CategoryTheory.mono_of_mono, CategoryTheory.SplitEpi, CategoryTheory.IsSplitMono, CategoryTheory.IsSplitEpi, CategoryTheory.retraction, CategoryTheory.section_, CategoryTheory.isIso_of_epi_of_isSplitMono, CategoryTheory.op_mono_iff, CategoryTheory.op_epi_iff, CategoryTheory.Groupoid, CategoryTheory.IsGroupoid, CategoryTheory.isIso_of_mono_of_epi, CategoryTheory.mono_iff_injective, CategoryTheory.epi_iff_surjective, CategoryTheory.isIso_iff_bijective, CategoryTheory.isSplitEpi_iff_surjective, PartialOrder.isIso_iff_eq]
+  E2: [CategoryTheory.Iso.symm, CategoryTheory.Iso.trans, CategoryTheory.Iso.ext, CategoryTheory.asIso, CategoryTheory.inv, CategoryTheory.IsIso.mono_of_iso, CategoryTheory.IsIso.epi_of_iso, CategoryTheory.cancel_mono, CategoryTheory.cancel_epi, CategoryTheory.mono_comp, CategoryTheory.mono_of_mono, CategoryTheory.SplitEpi, CategoryTheory.IsSplitMono, CategoryTheory.IsSplitEpi, CategoryTheory.retraction, CategoryTheory.section_, CategoryTheory.isIso_of_epi_of_isSplitMono, CategoryTheory.op_mono_iff, CategoryTheory.op_epi_iff, CategoryTheory.Groupoid, CategoryTheory.IsGroupoid, CategoryTheory.isIso_of_mono_of_epi, CategoryTheory.mono_iff_injective, CategoryTheory.epi_iff_surjective, CategoryTheory.isIso_iff_bijective, CategoryTheory.isSplitEpi_iff_surjective, PartialOrder.isIso_iff_eq, CategoryTheory.SingleObj.toEnd]
   E1: auto
+lower:
+  CategoryTheory.SingleObj.toEnd: "the API of the definition CategoryTheory.SingleObj: it identifies the monoid with the endomorphisms of the one object, by the definition of the hom set"
+  CategoryTheory.asIso: "the bundled form of the class CategoryTheory.IsIso: it packs f with the chosen inverse CategoryTheory.inv f as a term of CategoryTheory.Iso"
 families: []
 requires: [V04.C01, V05.C02, V06.C01, V13.C01]
 reads_with: []
@@ -53,6 +57,8 @@ A term of `X ≅ Y` is a structure with the data `hom : X ⟶ Y` and `inv : Y �
 
 <?decl CategoryTheory.IsIso?>
 :::
+
+**Definition (The isomorphism of an invertible map).** Let $f : X \to Y$ be a morphism that has an inverse. The isomorphism $\operatorname{asIso}(f) : X \cong Y$ is the pair $(f, f^{-1})$, where $f^{-1}$ is the inverse that the proof of invertibility gives. It turns the property "$f$ is invertible" into the data of an isomorphism, so that the lemmas about isomorphisms apply to $f$. Its forward map is $f$ by definition, and its inverse is the map `inv f`.
 
 **Definition (Groupoid).** A *groupoid* is a category in which each morphism is an isomorphism. A group is a groupoid with one object. In Mathlib, `Groupoid` is a class that extends `Category` with a field `inv` for each morphism, and `IsGroupoid` is the property version.
 
@@ -139,6 +145,20 @@ A bijection has an inverse function, and an isomorphism is mono and epi, so bije
 For `f : X ⟶ Y` in `Type u`, the statement is `Mono f ↔ Function.Injective f`, with `f` coerced to a function. The file also has `epi_iff_surjective`, `isIso_iff_bijective` and `isSplitEpi_iff_surjective`.
 
 <?decl CategoryTheory.mono_iff_injective?>
+:::
+
+The monoid of endomorphisms of an object, the monoid `End X` of Chapter 2, Section 5, gives back each monoid. Section 1 views a monoid $M$ as the category $BM$ with one object $\star$, whose morphisms are the elements of $M$.
+
+**Proposition.** Let $M$ be a monoid. The map that sends $m$ to the morphism $m : \star \to \star$ of $BM$ is an isomorphism of monoids from $M$ to $\mathrm{End}(\star)$.
+
+*Proof.* The map is a bijection, because $\mathrm{Hom}(\star, \star) = M$ by definition. The identity of $\star$ is the unit $1$ of $M$. The product of $\mathrm{End}(\star)$ is $f \cdot g = f \circ g$, and composition in $BM$ is the product of $M$, so the map respects products. $\square$
+
+::: mathlib
+`CategoryTheory.SingleObj.toEnd` · `Mathlib.CategoryTheory.SingleObj`
+
+The statement is `M ≃* End (SingleObj.star M)`. In `SingleObj M` the composite `f ≫ g` is `g * f`, by `CategoryTheory.SingleObj.comp_as_mul`, and the product of `End X` is also reversed relative to `≫`, so the two reversals cancel and the map is the identity on elements.
+
+<?decl CategoryTheory.SingleObj.toEnd?>
 :::
 
 ### Examples

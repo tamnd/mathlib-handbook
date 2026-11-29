@@ -12,8 +12,15 @@ modules:
   - Mathlib.CategoryTheory.Limits.Types.Multiequalizer
   - Mathlib.CategoryTheory.Limits.Types.Multicoequalizer
 explains:
-  E2: [CategoryTheory.Limits.Trident.IsLimit.mk, CategoryTheory.Limits.wideEqualizer, CategoryTheory.Limits.WidePullbackShape, CategoryTheory.Limits.hasWidePullback_of_isTerminal, CategoryTheory.Limits.MulticospanIndex, CategoryTheory.Limits.Multiequalizer.isoEqualizer, CategoryTheory.Limits.Multifork.IsLimit.sectionsEquiv, CategoryTheory.Limits.Types.isColimitOfMulticoequalizerDiagram]
+  E2: [CategoryTheory.Limits.Trident.IsLimit.mk, CategoryTheory.Limits.wideEqualizer, CategoryTheory.Limits.WidePullbackShape, CategoryTheory.Limits.hasWidePullback_of_isTerminal, CategoryTheory.Limits.MulticospanIndex, CategoryTheory.Limits.Multiequalizer.isoEqualizer, CategoryTheory.Limits.Multifork.IsLimit.sectionsEquiv, CategoryTheory.Limits.Types.isColimitOfMulticoequalizerDiagram, CategoryTheory.Limits.WalkingParallelFamily, CategoryTheory.Limits.parallelFamily, CategoryTheory.Limits.Trident, CategoryTheory.Limits.Trident.ι, CategoryTheory.Limits.wideEqualizer.ι_mono]
   E1: auto
+lower:
+  CategoryTheory.Limits.WalkingParallelFamily: "the index category of CategoryTheory.Limits.wideEqualizer, the generalization of WalkingParallelPair to a family of maps"
+  CategoryTheory.Limits.parallelFamily: "the diagram of CategoryTheory.Limits.wideEqualizer, the generalization of parallelPair to a family of maps"
+  CategoryTheory.Limits.Trident: "the cone over parallelFamily, the generalization of Fork to a family of maps"
+  CategoryTheory.Limits.Trident.ι: "the leg of a Trident to the source, the generalization of Fork.ι; the other leg is determined by it"
+  CategoryTheory.Limits.wideEqualizer: "the generalization of CategoryTheory.Limits.equalizer, which Section 2 treats at E3, to a family of parallel maps"
+  CategoryTheory.Limits.wideEqualizer.ι_mono: "the form of equalizer.ι_mono for wide equalizers, with the hypothesis that the family is not empty"
 families: []
 requires: [V24.C01, V24.C02, V24.C03]
 reads_with: []
@@ -37,6 +44,14 @@ This section explains the shapes `WalkingParallelFamily`, `WidePullbackShape` an
 #### Wide equalizers
 
 The index category `WalkingParallelFamily J` has two objects `WalkingParallelFamily.zero` and `WalkingParallelFamily.one`, the identities, and one morphism `WalkingParallelFamily.Hom.line j` from `zero` to `one` for each $j$. The diagram of a family `f : J → (X ⟶ Y)` is `parallelFamily f`. A cone over it is a `Trident f`, a cocone is a `Cotrident f`, and the chosen limit is `wideEqualizer f` with the inclusion `wideEqualizer.ι f` and the lift `wideEqualizer.lift`. The inclusion is a monomorphism, the instance `wideEqualizer.ι_mono`.
+
+**Definition (Wide equalizer).** Let $J$ be a set and $(f_j : X \to Y)_{j \in J}$ a family of parallel morphisms. The *walking parallel family* of $J$ is the category with two objects $0$ and $1$, the identities, and one morphism $l_j : 0 \to 1$ for each $j \in J$. The family defines a functor from it that sends $0$ to $X$, $1$ to $Y$ and $l_j$ to $f_j$. A cone over this functor, a *trident*, is an object $W$ with a map $\iota : W \to X$ such that $f_j \circ \iota = f_k \circ \iota$ for all $j, k$; its leg to $Y$ is $f_j \circ \iota$ for any $j$. A *wide equalizer* is a limit trident. For two maps it is the equalizer of Section 2.
+
+**Proposition.** If $J$ is not empty, the leg $\iota$ of a wide equalizer is a monomorphism.
+
+*Proof.* Let $a, b : V \to E$ with $\iota \circ a = \iota \circ b$. The map $h = \iota \circ a$ equalizes the family, and $a$ and $b$ both factor $h$ through $\iota$. They also agree after the leg to $Y$, which is $f_j \circ \iota$ for some $j \in J$. By the uniqueness of the factorization, $a = b$. $\square$
+
+The proof needs $J$ to be nonempty: for empty $J$ the leg to $Y$ is a second free map, and $\iota$ alone need not be monic. The Lean names are `WalkingParallelFamily`, `parallelFamily f`, `Trident f` with the leg `Trident.ι`, the chosen limit `wideEqualizer f`, and the instance `wideEqualizer.ι_mono`, which has the hypothesis `[Nonempty J]`.
 
 | Lean name | Statement |
 |---|---|

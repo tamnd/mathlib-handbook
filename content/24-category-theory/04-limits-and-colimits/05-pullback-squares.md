@@ -12,8 +12,13 @@ modules:
   - Mathlib.CategoryTheory.Limits.Shapes.Pullback.Equalizer
   - Mathlib.CategoryTheory.Limits.Shapes.Pullback.Connected
 explains:
-  E2: [CategoryTheory.IsPullback, CategoryTheory.IsPullback.paste_horiz, CategoryTheory.IsPullback.of_right, CategoryTheory.IsPullback.isIso_fst_of_mono, CategoryTheory.BicartesianSq, CategoryTheory.Limits.isPullback_equalizer_prod]
+  E2: [CategoryTheory.IsPullback, CategoryTheory.IsPullback.paste_horiz, CategoryTheory.IsPullback.of_right, CategoryTheory.IsPullback.isIso_fst_of_mono, CategoryTheory.BicartesianSq, CategoryTheory.Limits.isPullback_equalizer_prod, CategoryTheory.Limits.pasteHorizIsPullback, CategoryTheory.Limits.leftSquareIsPullback, CategoryTheory.Limits.pullbackRightPullbackFstIso, CategoryTheory.Limits.pullbackLeftPullbackSndIso]
   E1: auto
+lower:
+  CategoryTheory.Limits.pasteHorizIsPullback: "the form of the pasting lemma IsPullback.paste_horiz for a PullbackCone with IsLimit data in place of the predicate IsPullback; the section proves the lemma once for both forms"
+  CategoryTheory.Limits.leftSquareIsPullback: "the form of IsPullback.of_right, the converse half of the pasting lemma, for a PullbackCone with IsLimit data"
+  CategoryTheory.Limits.pullbackRightPullbackFstIso: "a corollary of the pasting lemma pasteHorizIsPullback for the chosen pullbacks, with a proof of three lines"
+  CategoryTheory.Limits.pullbackLeftPullbackSndIso: "the vertical form of pullbackRightPullbackFstIso, a corollary of the pasting lemma for the chosen pullbacks"
 families: []
 requires: [V24.C01, V24.C02, V24.C03]
 reads_with: []
@@ -67,6 +72,22 @@ $$\begin{array}{ccccc} X_{11} & \xrightarrow{h_{11}} & X_{12} & \xrightarrow{h_{
 *Proof.* Suppose that the left square is a pullback square. Let $a : W \to X_{13}$ and $b : W \to X_{21}$ with $v_{13} a = h_{22} h_{21} b$. The pair $(a, h_{21} b)$ satisfies the condition of the right square, so it gives $c : W \to X_{12}$ with $h_{12} c = a$ and $v_{12} c = h_{21} b$. The pair $(c, b)$ satisfies the condition of the left square, so it gives $u : W \to X_{11}$ with $h_{11} u = c$ and $v_{11} u = b$. Then $h_{12} h_{11} u = a$ and $v_{11} u = b$. The uniqueness of $u$ follows from the two uniqueness statements in the same order. Conversely, suppose that the outer rectangle is a pullback square. Let $c : W \to X_{12}$ and $b : W \to X_{21}$ with $v_{12} c = h_{21} b$. The pair $(h_{12} c, b)$ satisfies the condition of the outer rectangle and gives $u$ with $h_{12} h_{11} u = h_{12} c$ and $v_{11} u = b$. The two maps $h_{11} u$ and $c$ agree after $h_{12}$ and after $v_{12}$, so they are equal by the uniqueness of the right square. $\square$
 
 In Lean the first half is `IsPullback.paste_horiz`, the second half is `IsPullback.of_right`, and `IsPullback.paste_horiz_iff` is the equivalence. The vertical forms are `IsPullback.paste_vert`, `IsPullback.of_bot` and `IsPullback.paste_vert_iff`. The pushout forms are `IsPushout.paste_horiz`, `IsPushout.of_top` and `IsPushout.paste_vert_iff`, with the left square in the role of the known square. The module `Mathlib.CategoryTheory.Limits.Shapes.Pullback.Pasting` states the same lemma for cones: `pasteHorizIsPullback` builds a limit from two limits, `leftSquareIsPullback` recovers the left limit, and `pasteHorizIsPullbackEquiv` is the equivalence between the two kinds of limit. For the chosen pullbacks, `pullbackRightPullbackFstIso` identifies the pullback of `pullback.fst f g` along $f'$ with the pullback of $f' \circ f$ and $g$, and the instance `instHasPullbackComp` records that this pullback exists.
+
+**Proposition (Pasting lemma for cones).** Let $t_2$ be a pullback cone over the cospan $(h_{22}, v_{13})$, with apex $X_{12}$ and legs $v_{12}$ and $h_{12}$. Let $t_1$ be a pullback cone over the cospan $(h_{21}, v_{12})$, with apex $X_{11}$ and legs $v_{11}$ and $h_{11}$. Let $t$ be the pasted cone over the cospan $(h_{22} \circ h_{21}, v_{13})$, with the legs $v_{11}$ and $h_{12} \circ h_{11}$. If $t_2$ and $t_1$ are limits, then $t$ is a limit. If $t_2$ and $t$ are limits, then $t_1$ is a limit.
+
+*Proof.* This is the pasting lemma above, read for the squares of the cones $t_1$ and $t_2$. The proof there builds the lift and proves its uniqueness from the two universal properties, and it uses no choice of pullbacks. $\square$
+
+In Lean the first statement is `pasteHorizIsPullback`, which builds the limit structure on the cone `PullbackCone.pasteHoriz`, and the second statement is `leftSquareIsPullback`. They are data, not propositions, so they give the lift as a function.
+
+**Corollary.** Let $f : X \to Z$, $g : Y \to Z$, $f' : W \to X$ and $g' : V \to Y$. Then
+$$W \times_X (X \times_Z Y) \cong W \times_Z Y, \qquad (X \times_Z Y) \times_Y V \cong X \times_Z V,$$
+where the right sides are the pullbacks of $f \circ f'$ and $g$, and of $f$ and $g \circ g'$. The isomorphisms commute with the projections.
+
+*Proof.* For the first isomorphism, paste the pullback square of $f'$ and the first projection of $X \times_Z Y$ to the left of the pullback square of $f$ and $g$. By the pasting lemma the outer rectangle is a pullback of $f \circ f'$ and $g$. Two limits of the same cospan are isomorphic by a unique isomorphism that commutes with the legs, by Section 1. The second isomorphism is the same argument for two squares on top of each other. $\square$
+
+- `pullbackRightPullbackFstIso`: the isomorphism `pullback f' (pullback.fst f g) ≅ pullback (f' ≫ f) g`, with the lemmas `pullbackRightPullbackFstIso_hom_fst` and its variants for the legs.
+- `pullbackLeftPullbackSndIso`: the isomorphism `pullback (pullback.snd f g) g' ≅ pullback f (g' ≫ g)`, built from `pasteVertIsPullback`.
+- `pasteHorizIsPullback` and `leftSquareIsPullback`: the two halves of the pasting lemma for cones, combined in `pasteHorizIsPullbackEquiv`. The vertical forms are `pasteVertIsPullback` and `topSquareIsPullback`.
 
 #### Squares with a degenerate side
 

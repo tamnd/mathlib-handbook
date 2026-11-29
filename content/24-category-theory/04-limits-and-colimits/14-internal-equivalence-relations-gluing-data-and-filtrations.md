@@ -6,8 +6,11 @@ modules:
   - Mathlib.CategoryTheory.GlueData
   - Mathlib.CategoryTheory.Filtration.Basic
 explains:
-  E2: [CategoryTheory.JointlyMono₂, CategoryTheory.EquivalenceRelation, CategoryTheory.IsKernelPair.equivalenceRelation, CategoryTheory.EffectiveEquivalenceRelation, CategoryTheory.IsUniversallyEffectiveEquivalenceRelationCategory, CategoryTheory.GlueData, CategoryTheory.GlueData.glued, CategoryTheory.GlueData.ι_jointly_surjective, CategoryTheory.Filtration, CategoryTheory.FilteredObject.IsStrictHom]
+  E2: [CategoryTheory.JointlyMono₂, CategoryTheory.EquivalenceRelation, CategoryTheory.IsKernelPair.equivalenceRelation, CategoryTheory.EffectiveEquivalenceRelation, CategoryTheory.IsUniversallyEffectiveEquivalenceRelationCategory, CategoryTheory.GlueData, CategoryTheory.GlueData.glued, CategoryTheory.GlueData.ι_jointly_surjective, CategoryTheory.Filtration, CategoryTheory.FilteredObject.IsStrictHom, CategoryTheory.GlueData.ι]
   E1: auto
+lower:
+  CategoryTheory.GlueData.glued: "the multicoequalizer of GlueData.diagram, a colimit of Chapter 4 that the gluing of schemes and spaces in other volumes uses"
+  CategoryTheory.GlueData.ι: "the colimit maps of the multicoequalizer GlueData.glued, with the relation GlueData.glue_condition"
 families: []
 requires: [V24.C01, V24.C02]
 reads_with: []
@@ -74,7 +77,9 @@ A topological space can be built from open pieces $U_i$ and identifications of t
 
 The conditions are `GlueData.f_id`, which makes `f i i` an isomorphism, `GlueData.t_id`, which makes `t i i` the identity, `GlueData.t_fac`, which says that `t'` restricts `t`, and the cocycle condition `GlueData.cocycle`. The last one says that `t' i j k ≫ t' j k i ≫ t' k i j` is the identity on the triple overlap. From these the library proves `GlueData.t_inv`: the transition morphisms `t i j` and `t j i` are inverse, so each `t i j` is an isomorphism, by the instance `GlueData.t_isIso`.
 
-The glued object is a colimit. The multispan index `GlueData.diagram` has the objects $V_{ij}$ on the left, the objects $U_i$ on the right, and the two maps $f_{ij}$ and $t_{ij} \gg f_{ji}$ from $V_{ij}$. Its multicoequalizer is `GlueData.glued`, and `GlueData.ι i : D.U i ⟶ D.glued` are the inclusions. The relation `GlueData.glue_condition` says that the two routes from $V_{ij}$ to the glued object agree. The morphism `GlueData.π` from the coproduct `GlueData.sigmaOpens` of the pieces is an epimorphism, by `GlueData.π_epi`.
+**Definition (Glued object).** For gluing data $(U_i, V_{ij}, f_{ij}, t_{ij})$, the glued object $X$ is the colimit of the diagram with the two maps $f_{ij}$ and $f_{ji} \circ t_{ij}$ from $V_{ij}$ to $U_i$ and $U_j$. Its colimit maps $\iota_i : U_i \to X$ are the inclusions of the pieces, and $\iota_i \circ f_{ij} = \iota_j \circ f_{ji} \circ t_{ij}$. For open pieces of topological spaces, $X$ is the space glued along the overlaps.
+
+The multispan index `GlueData.diagram` has the objects $V_{ij}$ on the left, the objects $U_i$ on the right, and the two maps $f_{ij}$ and $t_{ij} \gg f_{ji}$ from $V_{ij}$. Its multicoequalizer is `GlueData.glued`, and `GlueData.ι i : D.U i ⟶ D.glued` are the inclusions. The relation `GlueData.glue_condition` says that the two routes from $V_{ij}$ to the glued object agree. The morphism `GlueData.π` from the coproduct `GlueData.sigmaOpens` of the pieces is an epimorphism, by `GlueData.π_epi`.
 
 The structure `GlueData'` asks for the overlaps only for $i \neq j$, which is the form of most examples. The construction `GlueData.ofGlueData'` fills in $V_{ii} = U_i$ and the missing transition morphisms.
 

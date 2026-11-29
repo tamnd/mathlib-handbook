@@ -19,6 +19,8 @@ modules:
 explains:
   E2: [CategoryTheory.EffectiveEpi, CategoryTheory.EffectiveEpiFamily, CategoryTheory.EffectiveEpi.desc, CategoryTheory.effectiveEpi_desc_iff_effectiveEpiFamily, CategoryTheory.Functor.PreservesEffectiveEpis, CategoryTheory.Functor.EffectivelyEnough, CategoryTheory.ExtremalEpi, CategoryTheory.HasLiftingProperty, CategoryTheory.Adjunction.hasLiftingProperty_iff, CategoryTheory.IsPushout.hasLiftingProperty]
   E1: auto
+lower:
+  CategoryTheory.HasLiftingProperty: "a relation between two morphisms that the section uses through its closure lemmas, such as CategoryTheory.IsPushout.hasLiftingProperty and CategoryTheory.Adjunction.hasLiftingProperty_iff; its main use here is the definition of CategoryTheory.StrongEpi"
 families: []
 requires: [V24.C01, V24.C02, V24.C04]
 reads_with: []
@@ -67,11 +69,13 @@ A morphism $f : X \to Y$ is an extremal epimorphism, `ExtremalEpi f`, when it is
 
 #### Lifting properties
 
-For morphisms $i : A \to B$ and $p : X \to Y$, the class `HasLiftingProperty i p` says that each commutative square
+**Definition (Lifting property).** Let $i : A \to B$ and $p : X \to Y$ be morphisms. The morphism $i$ has the *left lifting property* with respect to $p$, and $p$ has the *right lifting property* with respect to $i$, if each commutative square
 
 $$\begin{array}{ccc} A & \xrightarrow{f} & X \\ {\scriptstyle i}\downarrow & & \downarrow{\scriptstyle p} \\ B & \xrightarrow{g} & Y \end{array}$$
 
-has a lift $l : B \to X$ with $i \gg l = f$ and $l \gg p = g$. The square is `CommSq f i p g`, its lift is `CommSq.HasLift`, and `HasLiftingProperty.sq_hasLift` gives the lift. In the category of types, the injections have the left lifting property with respect to the surjections. A strong epimorphism is an epimorphism with the left lifting property with respect to all monomorphisms.
+has a lift $l : B \to X$ with $i \gg l = f$ and $l \gg p = g$. The lift need not be unique.
+
+The relation lets one class of morphisms be defined from another, as the strong epimorphisms are defined from the monomorphisms. In Lean it is the class `HasLiftingProperty i p`. The square is `CommSq f i p g`, its lift is `CommSq.HasLift`, and `HasLiftingProperty.sq_hasLift` gives the lift. In the category of types, the injections have the left lifting property with respect to the surjections. A strong epimorphism is an epimorphism with the left lifting property with respect to all monomorphisms.
 
 The relation is stable under many constructions:
 

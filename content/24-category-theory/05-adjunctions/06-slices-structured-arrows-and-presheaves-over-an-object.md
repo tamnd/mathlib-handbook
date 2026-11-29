@@ -15,8 +15,15 @@ modules:
   - Mathlib.CategoryTheory.Comma.Presheaf.Colimit
   - Mathlib.CategoryTheory.Discrete.StructuredArrow
 explains:
-  E2: [CategoryTheory.Over.pullback, CategoryTheory.Over.mapPullbackAdj, CategoryTheory.Over.star, CategoryTheory.Over.forgetAdjStar, CategoryTheory.overEquivOfIsInitial, CategoryTheory.OverClass, CategoryTheory.HomIsOver, CategoryTheory.Comma.final_fst, CategoryTheory.CostructuredArrow.grothendieckPrecompFunctorEquivalence, CategoryTheory.overEquivPresheafCostructuredArrow]
+  E2: [CategoryTheory.Over.pullback, CategoryTheory.Over.mapPullbackAdj, CategoryTheory.Over.star, CategoryTheory.Over.forgetAdjStar, CategoryTheory.overEquivOfIsInitial, CategoryTheory.OverClass, CategoryTheory.HomIsOver, CategoryTheory.Comma.final_fst, CategoryTheory.CostructuredArrow.grothendieckPrecompFunctorEquivalence, CategoryTheory.overEquivPresheafCostructuredArrow, CategoryTheory.CostructuredArrow.toOverCompOverEquivPresheafCostructuredArrow]
   E1: auto
+lower:
+  CategoryTheory.HomIsOver: "the class form of a morphism of Over S, the commuting triangle with the structure morphisms of OverClass"
+  CategoryTheory.OverClass: "the class form of an object of Over S, meant for algebraic geometry, with OverClass.asOver to the bundled form"
+  CategoryTheory.Over.forgetAdjStar: "the case of Over.mapPullbackAdj for the map to a terminal object"
+  CategoryTheory.Over.mapPullbackAdj: "base change in slices, a direct consequence of the universal property of pullbacks"
+  CategoryTheory.CostructuredArrow.toOverCompOverEquivPresheafCostructuredArrow: "the second claim of overEquivPresheafCostructuredArrow, its compatibility with the Yoneda embedding"
+  CategoryTheory.overEquivPresheafCostructuredArrow: "the equivalence between presheaves over A and presheaves on the category of elements, a construction of the Yoneda lemma of Chapter 3"
 families: []
 requires: [V24.C01, V24.C02, V24.C03, V24.C04]
 reads_with: []
@@ -47,11 +54,17 @@ Let $C$ have pullbacks and let $f : X \to Y$. The functor `Over.map f : Over X �
 
 The adjunction is `Over.mapPullbackAdj f`, and the instances `Over.instIsRightAdjointPullback` and `Over.faithful_pullback` record that `Over.pullback f` is a faithful right adjoint. Base change is functorial up to isomorphism: `Over.pullbackId` identifies the base change along an identity with the identity functor, and `Over.pullbackComp f g` identifies the base change along $f \gg g$ with the composite of the base changes. These isomorphisms come from the uniqueness of right adjoints, since `Over.map` is strictly functorial.
 
-With binary products, the functor `Over.star X : C ⥤ Over X` sends $Z$ to the projection $X \times Z \to X$, and `Over.forgetAdjStar X` is the adjunction `Over.forget X ⊣ Over.star X`. It is the case of `Over.mapPullbackAdj` for the map from $X$ to a terminal object, and `Over.forgetMapTerminal` and `Over.starPullbackIsoStar` express this. An adjunction $F \dashv G$ gives an adjunction between slices: `Over.postAdjunctionLeft` says that `Over.post F` is left adjoint to `Over.post G` followed by base change along the unit. The dual names for coslices are `Under.pushout`, `Under.mapPushoutAdj`, `Under.costar` and `Under.costarAdjForget`.
+**Proposition.** Let $C$ have binary products. The forgetful functor $C/X \to C$ is left adjoint to the functor $C \to C/X$ that sends $Z$ to the projection $X \times Z \to X$.
+
+*Proof.* A map from $a : W \to X$ to the projection $X \times Z \to X$ in $C/X$ is a map $W \to X \times Z$ with first component $a$, so it is the same as a map $W \to Z$ in $C$. This bijection is natural in $a$ and $Z$. $\square$
+
+The functor is `Over.star X : C ⥤ Over X`, and `Over.forgetAdjStar X` is the adjunction `Over.forget X ⊣ Over.star X`. It is the case of `Over.mapPullbackAdj` for the map from $X$ to a terminal object, and `Over.forgetMapTerminal` and `Over.starPullbackIsoStar` express this. An adjunction $F \dashv G$ gives an adjunction between slices: `Over.postAdjunctionLeft` says that `Over.post F` is left adjoint to `Over.post G` followed by base change along the unit. The dual names for coslices are `Under.pushout`, `Under.mapPushoutAdj`, `Under.costar` and `Under.costarAdjForget`.
 
 The module `Mathlib.CategoryTheory.Comma.Over.StrictInitial` treats a category with strict initial objects, such as the category of types or of topological spaces: each map into an initial object is an isomorphism. In such a category, the slice over an initial object $\varnothing$ has one object up to isomorphism, and `overEquivOfIsInitial` is the equivalence of `Over ∅` with the category with one object and one morphism. The dual `underEquivOfIsTerminal` needs strict terminal objects. The variants `MorphismProperty.overEquivOfIsInitial` and `MorphismProperty.underEquivOfIsTerminal` do the same for the subcategories of slices cut out by classes of morphisms.
 
 #### Objects over a base as a class
+
+**Definition (Object over a base, as a class).** An object $X$ over $S$ is an object with a chosen morphism $X \to S$, and a morphism $f : X \to Y$ of objects over $S$ is *over $S$* when it commutes with the two chosen morphisms. As classes, these let the library find the morphism to $S$ by type class search, as in algebraic geometry.
 
 The class `OverClass X S` holds a morphism `X ↘ S : X ⟶ S`, the *structure morphism*, written with the notation `↘` and the function `over`. The class `HomIsOver f S` says that a morphism $f : X \to Y$ between objects over $S$ commutes with the structure morphisms: $f \gg (Y \searrow S) = X \searrow S$. The instances `instHomIsOverId` and `instHomIsOverComp` say that identities and composites are over $S$. The class `IsOverTower X Y S` says that the structure morphism $X \to S$ factors through $Y$, which handles towers $X \to Y \to S$ such as a scheme over a field over $\mathbb{Q}$.
 
@@ -95,7 +108,7 @@ Let $A : C^{\mathrm{op}} \to \mathrm{Set}$ be a presheaf, and let $\int A$ be th
 $$\mathrm{PSh}(C)/A \simeq \mathrm{PSh}\Big(\int A\Big).$$
 Under it, the inclusion $\int A \to \mathrm{PSh}(C)/A$ corresponds to the Yoneda embedding of $\int A$.
 
-*Proof sketch.* In one direction, a presheaf $\eta : F \to A$ over $A$ gives the presheaf on $\int A$ that sends $(X, s)$ to the set of $u \in F(X)$ with $\eta(u) = s$. In the other direction, a presheaf $G$ on $\int A$ gives the presheaf $X \mapsto \coprod_{s \in A(X)} G(X, s)$, with the map to $A$ that takes the index $s$. The two constructions are inverse up to natural isomorphism. $\square$
+*Proof sketch.* In one direction, a presheaf $\eta : F \to A$ over $A$ gives the presheaf on $\int A$ that sends $(X, s)$ to the set of $u \in F(X)$ with $\eta(u) = s$. In the other direction, a presheaf $G$ on $\int A$ gives the presheaf $X \mapsto \coprod_{s \in A(X)} G(X, s)$, with the map to $A$ that takes the index $s$. The two constructions are inverse up to natural isomorphism. For the second claim, the first construction sends $s : y X \to A$ to the presheaf $(X', s') \mapsto \{u : X' \to X : s \circ y(u) = s'\}$, which is $\operatorname{Hom}((X', s'), (X, s))$ in $\int A$, the presheaf represented by $(X, s)$. $\square$
 
 The equivalence is `overEquivPresheafCostructuredArrow A`. The auxiliary namespace `OverPresheafAux` holds the two constructions: `OverPresheafAux.restrictedYoneda` and `OverPresheafAux.costructuredArrowPresheafToOver`, with the dependent pairs `OverPresheafAux.YonedaCollection` for the coproduct. The compatibility with the Yoneda embedding is `CostructuredArrow.toOverCompOverEquivPresheafCostructuredArrow`. The module `Mathlib.CategoryTheory.Comma.Presheaf.Colimit` has one declaration, `CostructuredArrow.toOverCompYonedaColimit`, which says that the relative Yoneda functor `CostructuredArrow.toOver yoneda A` turns the colimit of a diagram $F$ in `Over A` into the colimit of the presheaves that $F$ represents.
 

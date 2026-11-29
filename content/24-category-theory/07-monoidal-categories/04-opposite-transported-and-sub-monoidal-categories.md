@@ -13,8 +13,11 @@ modules:
   - Mathlib.CategoryTheory.Monoidal.Braided.Reflection
   - Mathlib.CategoryTheory.Monoidal.Discrete
 explains:
-  E2: [CategoryTheory.MonoidalOpposite, CategoryTheory.monoidalCategoryOp, CategoryTheory.Monoidal.transport, CategoryTheory.Monoidal.induced, CategoryTheory.ObjectProperty.IsMonoidal, CategoryTheory.ObjectProperty.fullMonoidalSubcategory, CategoryTheory.MorphismProperty.IsMonoidalStable, CategoryTheory.Skeleton.instMonoid, CategoryTheory.Monoidal.Reflective.isIso_tfae, CategoryTheory.Discrete.monoidal]
+  E2: [CategoryTheory.MonoidalOpposite, CategoryTheory.monoidalCategoryOp, CategoryTheory.Monoidal.transport, CategoryTheory.Monoidal.induced, CategoryTheory.ObjectProperty.IsMonoidal, CategoryTheory.ObjectProperty.fullMonoidalSubcategory, CategoryTheory.MorphismProperty.IsMonoidalStable, CategoryTheory.Skeleton.instMonoid, CategoryTheory.Monoidal.Reflective.isIso_tfae, CategoryTheory.Discrete.monoidal, CategoryTheory.Skeleton.instCommMonoid]
   E1: auto
+lower:
+  CategoryTheory.Skeleton.instMonoid: "the monoid of isomorphism classes of a monoidal category, a decategorification with a proof of three lines from the associator and the unitors"
+  CategoryTheory.Skeleton.instCommMonoid: "the braided form of Skeleton.instMonoid, where the braiding gives commutativity"
 families: []
 requires: [V24.C01, V24.C02, V24.C05]
 reads_with: []
@@ -76,6 +79,22 @@ In the other direction, the isomorphism classes of objects of a monoidal categor
 **Proposition.** Let $C$ be monoidal, and let $[X]$ be the isomorphism class of $X$. The rule $[X] \cdot [Y] = [X \otimes Y]$ makes the classes a monoid with unit $[\mathbb{1}]$. If $C$ is braided, the monoid is commutative.
 
 *Proof.* The rule is well defined, because the tensor product of two isomorphisms is an isomorphism. The associator gives $[(X \otimes Y) \otimes Z] = [X \otimes (Y \otimes Z)]$, and the unitors give $[\mathbb{1} \otimes X] = [X] = [X \otimes \mathbb{1}]$. A braiding gives $[X \otimes Y] = [Y \otimes X]$. $\square$
+
+::: mathlib
+`CategoryTheory.Skeleton.instMonoid` · `Mathlib.CategoryTheory.Monoidal.Skeleton`
+
+The skeleton `CategoryTheory.Skeleton C` first gets the monoidal structure transported along the equivalence with $C$. The monoid laws then hold as equalities, because isomorphic objects of a skeleton are equal.
+
+<?decl CategoryTheory.Skeleton.instMonoid?>
+:::
+
+::: mathlib
+`CategoryTheory.Skeleton.instCommMonoid` · `Mathlib.CategoryTheory.Monoidal.Skeleton`
+
+The instance needs `[BraidedCategory C]`. The commutativity $[X] [Y] = [Y] [X]$ comes from the braiding isomorphism $X \otimes Y \cong Y \otimes X$, by `CategoryTheory.commMonoidOfSkeletalBraided`.
+
+<?decl CategoryTheory.Skeleton.instCommMonoid?>
+:::
 
 The library states this on the skeleton of Chapter 2. The instance is `CategoryTheory.Skeleton.instMonoid`, with `CategoryTheory.Skeleton.toSkeleton_tensorObj` for the product of two classes, and `CategoryTheory.Skeleton.instCommMonoid` for the braided case. A monoidal functor gives a monoid homomorphism of the skeletons, `CategoryTheory.Skeleton.monoidHom`. For a skeletal category, the objects themselves form the monoid, by `CategoryTheory.monoidOfSkeletalMonoidal`.
 

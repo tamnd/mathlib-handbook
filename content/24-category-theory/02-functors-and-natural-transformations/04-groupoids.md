@@ -11,8 +11,22 @@ modules:
   - Mathlib.CategoryTheory.Groupoid.Subgroupoid
   - Mathlib.CategoryTheory.Core
 explains:
-  E2: [CategoryTheory.Groupoid.vertexGroup, CategoryTheory.Groupoid.vertexGroupIsomOfMap, CategoryTheory.Grpd.freeForgetAdjunction, CategoryTheory.FreeGroupoid.lift_unique, Quiver.FreeGroupoid.lift_unique, CategoryTheory.Subgroupoid.ker_isNormal, CategoryTheory.Subgroupoid.IsNormal.vertexSubgroup, CategoryTheory.Core.functorToCore]
+  E2: [CategoryTheory.Groupoid.vertexGroup, CategoryTheory.Groupoid.vertexGroupIsomOfMap, CategoryTheory.Grpd.freeForgetAdjunction, CategoryTheory.FreeGroupoid.lift_unique, Quiver.FreeGroupoid.lift_unique, CategoryTheory.Subgroupoid.ker_isNormal, CategoryTheory.Subgroupoid.IsNormal.vertexSubgroup, CategoryTheory.Core.functorToCore, CategoryTheory.Subgroupoid, CategoryTheory.Subgroupoid.IsNormal, CategoryTheory.Subgroupoid.comap, CategoryTheory.Subgroupoid.map, CategoryTheory.Subgroupoid.vertexSubgroup, Quiver.FreeGroupoid.instGroupoid, Quiver.FreeGroupoid.lift_spec, CategoryTheory.FreeGroupoid.lift, CategoryTheory.FreeGroupoid.lift_spec, CategoryTheory.Grpd.free]
   E1: auto
+lower:
+  CategoryTheory.Subgroupoid: "the groupoid form of Subgroup; its theory in Mathlib is the lattice of subgroupoids and the constructions comap, map and vertexSubgroup, which reduce to the group case at one object"
+  CategoryTheory.Subgroupoid.IsNormal: "the groupoid form of Subgroup.Normal; its results are Subgroupoid.ker_isNormal and Subgroupoid.IsNormal.vertexSubgroup, which this section states"
+  CategoryTheory.Subgroupoid.comap: "the preimage of a subgroupoid by a functor, the groupoid form of Subgroup.comap and the right adjoint of Subgroupoid.map"
+  CategoryTheory.Subgroupoid.map: "the image of a subgroupoid by a functor injective on objects, the groupoid form of Subgroup.map and left adjoint to Subgroupoid.comap by Subgroupoid.galoisConnection_map_comap"
+  CategoryTheory.Subgroupoid.vertexSubgroup: "the loops of a subgroupoid at one object as a subgroup of Groupoid.vertexGroup, a construction of the API of Subgroupoid"
+  Quiver.FreeGroupoid.lift_unique: "the uniqueness part of the universal property of the free groupoid, proved by the induction principle Quiver.FreeGroupoid.hom_rec"
+  CategoryTheory.FreeGroupoid.lift_unique: "the uniqueness part of the universal property of FreeGroupoid C, which passes from Quiver.FreeGroupoid.lift_unique to the quotient"
+  CategoryTheory.Grpd.freeForgetAdjunction: "the universal property of the free groupoid, FreeGroupoid.lift with FreeGroupoid.lift_spec and FreeGroupoid.lift_unique, in the language of adjunctions"
+  Quiver.FreeGroupoid.instGroupoid: "the groupoid structure on the quotient of paths, where the inverse of a path is its reverse"
+  Quiver.FreeGroupoid.lift_spec: "the existence part of the universal property of the free groupoid, the companion of Quiver.FreeGroupoid.lift_unique"
+  CategoryTheory.FreeGroupoid.lift: "the extension of a functor into a groupoid to FreeGroupoid C, built from Quiver.FreeGroupoid.lift on the quotient"
+  CategoryTheory.FreeGroupoid.lift_spec: "the existence part of the universal property of FreeGroupoid C, the companion of FreeGroupoid.lift_unique"
+  CategoryTheory.Grpd.free: "the left adjoint in Grpd.freeForgetAdjunction, which sends a category C to FreeGroupoid C and a functor to FreeGroupoid.map"
 families: []
 requires: [V24.C01, V05.C02, V05.C05, V05.C10]
 reads_with: []
@@ -47,7 +61,11 @@ The type `Grpd` is the category of small groupoids, with functors as morphisms. 
 
 The category `Grpd` has all small products, by the instance `Grpd.has_pi`. The product of a family $(G_j)$ is the product category $\prod_j G_j$, and `Grpd.piIsoPi` identifies it with the categorical product `∏ᶜ f`. The limit fan is `Grpd.piLimitFan`, with its universal property `Grpd.piLimitFanIsLimit`.
 
-The functor `Grpd.free : Cat ⥤ Grpd` sends a category to its free groupoid, and `Grpd.freeForgetAdjunction` says that it is left adjoint to `Grpd.forgetToCat`. Chapter 5 defines adjunctions. Here the adjunction says that a functor from a category $C$ to a groupoid $G$ is the same as a functor from the free groupoid on $C$ to $G$. The instance `Grpd.instReflectiveCatForgetToCat` records that `Grpd` is a reflective subcategory of `Cat`.
+**Corollary (Free groupoid adjunction).** The free groupoid functor from small categories to small groupoids is left adjoint to the forgetful functor.
+
+*Proof.* By the universal property below, the functors from the free groupoid on $C$ to a groupoid $G$ correspond to the functors from $C$ to $G$, by composition with $C \to F(C)$. This bijection is natural in $C$ and $G$, since it is a composition. Chapter 5 shows that such a natural bijection is an adjunction. $\square$
+
+The functor `Grpd.free : Cat ⥤ Grpd` sends a category to its free groupoid, and `Grpd.freeForgetAdjunction` says that it is left adjoint to `Grpd.forgetToCat`. The instance `Grpd.instReflectiveCatForgetToCat` records that `Grpd` is a reflective subcategory of `Cat`.
 
 #### The free groupoid on a quiver
 
@@ -66,6 +84,10 @@ The lemma `Quiver.FreeGroupoid.of_eq` records this definition. The inclusion of 
 | `Quiver.FreeGroupoid.lift_unique` | an extension that restricts to $\varphi$ is equal to `lift φ` |
 | `Quiver.freeGroupoidFunctor` | a prefunctor of quivers induces a functor of free groupoids |
 | `Quiver.freeGroupoidFunctor_comp` | this is compatible with composition |
+
+**Proposition (Universal property of the free groupoid).** Let $V$ be a quiver, $G$ a groupoid and $\varphi : V \to G$ a prefunctor. There is a unique functor $\bar\varphi$ from the free groupoid $F(V)$ to $G$ whose restriction to the arrows of $V$ is $\varphi$. The same holds for a category $C$ and a functor $\varphi : C \to G$, with the free groupoid $F(C)$ and the functor $C \to F(C)$.
+
+*Proof.* Send a path of arrows and reverses to the composite of the images, with $\varphi(a)^{-1}$ for the reverse of $a$. This map sends $a a^{-1}$ and $a^{-1} a$ to identities, so it is defined on the quotient, and it is a functor, since it sends the concatenation of paths to the composite. Uniqueness is the induction below. For a category $C$, apply this to the underlying prefunctor of $\varphi$: since $\varphi$ is a functor, the extension identifies the images of $f \gg g$ and of $f$ then $g$, and of identities, so it passes to the quotient that defines $F(C)$. Uniqueness passes to the quotient too. $\square$
 
 The proof of uniqueness is an induction on morphisms. The principle `Quiver.FreeGroupoid.hom_rec` says that a property of morphisms holds for each morphism when it holds for the images of the arrows, is closed under inverses and composition, and holds for identities. A functor out of a groupoid preserves inverses, so two functors that agree on the arrows agree on each morphism. The free group on a set $S$ is the vertex group of the free groupoid on the quiver with one vertex and one loop for each element of $S$.
 
@@ -88,6 +110,23 @@ The lemmas `FreeGroupoid.map_id` and `FreeGroupoid.map_comp` say that `map` is f
 #### Subgroupoids
 
 A subgroupoid $S$ of a groupoid $G$ is a set `S.arrows c d` of morphisms for each pair of objects, closed under composition (`Subgroupoid.mul`) and inverses (`Subgroupoid.inv`). It need not contain the identities of all objects. The set `S.objs` is the set of objects $c$ with a morphism of $S$ at $c$, and `Subgroupoid.id_mem_of_nonempty_isotropy` says that $S$ then contains the identity of $c$. The functor `S.hom` embeds the groupoid of $S$ into $G$ and is faithful, by `Subgroupoid.hom.faithful`.
+
+**Definition (Subgroupoid).** Let $G$ be a groupoid. A *subgroupoid* $S$ of $G$ is a set $S(c, d)$ of morphisms $c \to d$ for each pair of objects $c, d$, such that $f \in S(c, d)$ implies $f^{-1} \in S(d, c)$, and such that $f \in S(c, d)$ and $g \in S(d, e)$ imply $g \circ f \in S(c, e)$. It is the analogue of a subgroup for a group with many base points. A subgroup of a group $H$ is exactly a subgroupoid of the one object groupoid of $H$ that is not empty.
+
+**Definition (Vertex subgroup).** Let $c$ be an object with $S(c, c) \neq \emptyset$. Then $S(c, c)$ is a subgroup of the vertex group of $G$ at $c$, the *vertex subgroup* of $S$ at $c$. *Proof.* The set is closed under composition and inverses by the definition. For $f \in S(c, c)$ it contains $f^{-1} \circ f = 1_c$. $\square$
+
+**Definition (Normal subgroupoid).** A subgroupoid $S$ is *normal* when it contains $1_c$ for each object $c$, and when $p \circ \gamma \circ p^{-1} \in S(d, d)$ for each morphism $p : c \to d$ of $G$ and each loop $\gamma \in S(c, c)$. For a group this is the definition of a normal subgroup. The kernel of a functor is the main example, and its vertex subgroups are the kernels of the induced maps of vertex groups.
+
+**Definition (Preimage and image).** Let $\varphi : G \to H$ be a functor of groupoids. For a subgroupoid $T$ of $H$, the *preimage* $\varphi^{-1}(T)$ has the morphisms $f : c \to d$ with $\varphi(f) \in T(\varphi c, \varphi d)$. It is a subgroupoid, because $\varphi$ preserves composition and inverses. When $\varphi$ is injective on objects, the *image* $\varphi(S)$ of a subgroupoid $S$ of $G$ has the morphisms $\varphi(f)$ for $f \in S$. The hypothesis is needed: if $\varphi(b) = \varphi(b')$ with $b \neq b'$, then $\varphi(f)$ and $\varphi(g)$ for $f : a \to b$ and $g : b' \to e$ in $S$ are composable in $H$, but their composite need not be the image of a morphism of $S$.
+
+::: mathlib
+`CategoryTheory.Subgroupoid` · `Mathlib.CategoryTheory.Groupoid.Subgroupoid`
+
+The structure has the field `arrows`, a set of morphisms for each pair of objects, and the two closure fields. The vertex subgroup `Subgroupoid.vertexSubgroup S hc` needs a proof `hc : c ∈ S.objs`. The preimage is `Subgroupoid.comap φ S`, and the image `Subgroupoid.map φ hφ S` takes the proof `hφ` that `φ.obj` is injective.
+
+<?decl CategoryTheory.Subgroupoid?>
+<?decl CategoryTheory.Subgroupoid.IsNormal?>
+:::
 
 The subgroupoids form a complete lattice, ordered by inclusion of arrows, as `Subgroupoid.le_iff` says. The infimum is the intersection, by `Subgroupoid.mem_sInf_arrows`, and `Subgroupoid.mem_top` says that the top subgroupoid has every morphism. The library has the following constructions:
 

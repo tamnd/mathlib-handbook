@@ -10,8 +10,13 @@ modules:
   - Mathlib.CategoryTheory.MarkovCategory.Basic
   - Mathlib.CategoryTheory.MarkovCategory.Positive
 explains:
-  E2: [CategoryTheory.ComonObj, CategoryTheory.Comon, CategoryTheory.Comon.Comon_EquivMon_OpOp, CategoryTheory.Functor.mapComon, CategoryTheory.comonEquiv, CategoryTheory.BimonObj, CategoryTheory.Bimon.equivMonComon, CategoryTheory.HopfObj, CategoryTheory.HopfObj.hom_antipode, CategoryTheory.MarkovCategory, CategoryTheory.PositiveCategory]
+  E2: [CategoryTheory.ComonObj, CategoryTheory.Comon, CategoryTheory.Comon.Comon_EquivMon_OpOp, CategoryTheory.Functor.mapComon, CategoryTheory.comonEquiv, CategoryTheory.BimonObj, CategoryTheory.Bimon.equivMonComon, CategoryTheory.HopfObj, CategoryTheory.HopfObj.hom_antipode, CategoryTheory.MarkovCategory, CategoryTheory.PositiveCategory, CategoryTheory.MarkovCategory.isTerminalUnit, CategoryTheory.PositiveCategory.copy_comp_natural]
   E1: auto
+lower:
+  CategoryTheory.MarkovCategory: "a structure of categorical probability from the research literature, a CopyDiscardCategory with the one axiom MarkovCategory.discard_natural; its examples such as Stoch belong to probability"
+  CategoryTheory.MarkovCategory.isTerminalUnit: "the first consequence of the axiom MarkovCategory.discard_natural, with a proof of one line"
+  CategoryTheory.PositiveCategory: "a refinement of MarkovCategory from the research literature, with the one axiom PositiveCategory.copy_comp_natural"
+  CategoryTheory.PositiveCategory.copy_comp_natural: "the defining axiom of the class PositiveCategory, a field of the class and not a theorem with a proof"
 families: []
 requires: [V24.C04]
 reads_with: []
@@ -98,10 +103,28 @@ In the probabilistic reading, a map is a random process, and the axiom says that
 
 *Proof.* Let $f : X \to \mathbb{1}$. The discard map of $\mathbb{1}$ is the identity, so $f = f \gg \varepsilon_{\mathbb{1}} = \varepsilon_X$ by the axiom. So each object has exactly one map to $\mathbb{1}$. $\square$
 
+::: mathlib
+`CategoryTheory.MarkovCategory.isTerminalUnit` · `Mathlib.CategoryTheory.MarkovCategory.Basic`
+
+A definition of the data `IsTerminal (𝟙_ C)`, not a proposition, because a terminal structure holds the chosen maps. The proof is the uniqueness of maps to the unit, from the axiom `CategoryTheory.MarkovCategory.discard_natural`.
+
+<?decl CategoryTheory.MarkovCategory.isTerminalUnit?>
+:::
+
 The terminal structure is `CategoryTheory.MarkovCategory.isTerminalUnit`, and the instance `CategoryTheory.MarkovCategory.instSubsingletonHomTensorUnit` says that the hom type to the unit has at most one element.
 
 The copy maps are not natural in general: for a random process $f$, running $f$ and copying the result is not the same as copying the input and running $f$ twice, because the two runs are independent. The maps for which the copy is natural are the deterministic maps of Section 2. A positive Markov category satisfies a weak form of naturality: if $f \gg g$ is deterministic, then
 $$f \gg \Delta \gg (g \otimes Y) = \Delta \gg ((f \gg g) \otimes f).$$
+**Definition (Positive Markov category).** A Markov category $C$ is positive if, for all maps $f : X \to Y$ and $g : Y \to Z$ such that $f \gg g$ is deterministic, the equation above holds. It says that a deterministic result computed from a random intermediate result can be computed independently of that intermediate result, with the same joint distribution.
+
+::: mathlib
+`CategoryTheory.PositiveCategory.copy_comp_natural` · `Mathlib.CategoryTheory.MarkovCategory.Positive`
+
+The axiom is a field of the class `CategoryTheory.PositiveCategory`, with the determinism of `f ≫ g` as an instance argument `[Deterministic (f ≫ g)]`. The equation is `f ≫ Δ ≫ (g ⊗ₘ 𝟙 Y) = Δ ≫ (f ≫ g ⊗ₘ f)`.
+
+<?decl CategoryTheory.PositiveCategory.copy_comp_natural?>
+:::
+
 The class is `CategoryTheory.PositiveCategory`, and the axiom is `CategoryTheory.PositiveCategory.copy_comp_natural`. In a positive Markov category each isomorphism is deterministic, by the instance `CategoryTheory.PositiveCategory.instDeterministicOfIsIso`: apply the axiom to $f$ and $f^{-1}$, whose composite is the identity.
 
 The category `Stoch` of measurable spaces and Markov kernels is a positive Markov category, by `instPositiveCategoryStoch` in the probability part of the library. The docstring of its file says that the larger category of s-finite kernels is not positive.

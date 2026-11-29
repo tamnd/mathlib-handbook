@@ -11,6 +11,8 @@ modules:
 explains:
   E2: [Action, Action.functorCategoryEquivalence, Action.res, CategoryTheory.Functor.mapAction, Action.ofMulAction, Action.instAbelian, Action.instMonoidalCategory, Action.diagonalSuccIsoTensorTrivial, ContAction, CategoryTheory.ActionCategory]
   E1: auto
+lower:
+  Action: "a structure of an object of V with a monoid map to its endomorphisms, which reduces to SingleObj G functors into V by Action.functorCategoryEquivalence"
 families: []
 requires: [V05, V24.C01, V24.C02, V24.C04, V24.C07]
 reads_with: []
@@ -35,7 +37,9 @@ The section is in this chapter because the abelian structure of `Action V G` nee
 
 #### Objects and maps
 
-An object `M : Action V G` has an underlying object `M.V` of $V$ and an action `M.ρ : G →* End M.V`. A map `f : M ⟶ N` is a structure `Action.Hom` with a map `f.hom : M.V ⟶ N.V` and the condition `Action.Hom.comm`: for each $g$, the action of $g$ on $M$ followed by `f.hom` is `f.hom` followed by the action of $g$ on $N$. The lemma `Action.hom_ext` says that two maps are equal when their underlying maps are equal, and the functor `Action.forget V G` to $V$ is faithful, `Action.instFaithfulForget`.
+**Definition (Category of actions).** Let $G$ be a monoid and $V$ a category. The category $\mathrm{Action}(V, G)$ has as objects the pairs $(X, \rho)$ of an object $X$ of $V$ and a monoid homomorphism $\rho : G \to \operatorname{End}(X)$, and as maps $(X, \rho) \to (Y, \sigma)$ the maps $f : X \to Y$ with $f \circ \rho(g) = \sigma(g) \circ f$ for each $g$. This one definition contains $G$-sets, representations and $G$-modules as special cases.
+
+In Lean, an object `M : Action V G` has an underlying object `M.V` of $V$ and an action `M.ρ : G →* End M.V`. A map `f : M ⟶ N` is a structure `Action.Hom` with a map `f.hom : M.V ⟶ N.V` and the condition `Action.Hom.comm`: for each $g$, the action of $g$ on $M$ followed by `f.hom` is `f.hom` followed by the action of $g$ on $N$. The lemma `Action.hom_ext` says that two maps are equal when their underlying maps are equal, and the functor `Action.forget V G` to $V$ is faithful, `Action.instFaithfulForget`.
 
 A map of actions is an isomorphism when its underlying map is an isomorphism: the inverse automatically commutes with the actions. The instance `Action.isIso_of_hom_isIso` records this, and `Action.mkIso` builds an isomorphism from an isomorphism in $V$ and the condition. The *trivial* action `Action.trivial G X` has $\rho(g) = 1$ for each $g$, and `Action.ρAut` sends $g$ to an automorphism when $G$ is a group.
 

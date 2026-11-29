@@ -10,8 +10,11 @@ modules:
   - Mathlib.CategoryTheory.Inserter.Basic
   - Mathlib.CategoryTheory.Inserter.Limits
 explains:
-  E2: [CategoryTheory.Join, CategoryTheory.Join.edge, CategoryTheory.Join.mkFunctor, CategoryTheory.Join.opEquiv, CategoryTheory.Join.structuredArrowEquiv, CategoryTheory.Inserter, CategoryTheory.Inserter.τ, CategoryTheory.Inserter.isIso_iff, CategoryTheory.Inserter.hasLimitsOfShape]
+  E2: [CategoryTheory.Join, CategoryTheory.Join.edge, CategoryTheory.Join.mkFunctor, CategoryTheory.Join.opEquiv, CategoryTheory.Join.structuredArrowEquiv, CategoryTheory.Inserter, CategoryTheory.Inserter.τ, CategoryTheory.Inserter.isIso_iff, CategoryTheory.Inserter.hasLimitsOfShape, CategoryTheory.Inserter.proj]
   E1: auto
+lower:
+  CategoryTheory.Inserter.proj: "the forgetful functor of the inserter category CategoryTheory.Inserter, one part of its universal cone"
+  CategoryTheory.Inserter.τ: "the universal 2-cell of the inserter category CategoryTheory.Inserter; its naturality is the definition of a morphism of the inserter"
 families: []
 requires: [V24.C01]
 reads_with: []
@@ -68,6 +71,8 @@ The module `Mathlib.CategoryTheory.Join.Final` computes two comma categories. Fo
 #### Inserter categories
 
 Let $F, G : C \to D$ be two functors. The structure `Inserter F G` has a field `obj` in $C$ and a field `hom : F.obj obj ⟶ G.obj obj`. A morphism of the inserter is a morphism $f$ of $C$ that makes the square commute: `Inserter.comm` says that `F.map f.hom ≫ y.hom = x.hom ≫ G.map f.hom`. Two morphisms are equal when their underlying morphisms are equal, by `Inserter.hom_ext`.
+
+**Definition (Projection and 2-cell of the inserter).** The *projection* $\pi : \mathrm{Ins}(F, G) \to C$ sends an object $(c, h)$, with $h : F(c) \to G(c)$, to $c$, and a morphism to its underlying morphism of $C$. The *universal 2-cell* $\tau : F \circ \pi \to G \circ \pi$ has the component $h$ at $(c, h)$. It is natural: for a morphism $f : (c, h) \to (c', h')$ the naturality square is $h' \circ F(f) = G(f) \circ h$, which is the condition on $f$ in the definition of a morphism of the inserter.
 
 The functor `Inserter.proj F G` forgets the structure morphism, and `Inserter.τ F G` is the natural transformation from `proj ⋙ F` to `proj ⋙ G` whose component at an object is its field `hom`. This pair is universal among a functor $P$ to $C$ with a transformation $P \gg F \to P \gg G$, which is the reason for the name: the inserter inserts a 2-cell between $F$ and $G$. The library states the objects and the morphisms of this universal property, but not yet the universal property as a bicategorical limit.
 

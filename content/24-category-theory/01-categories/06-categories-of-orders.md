@@ -11,6 +11,8 @@ modules:
 explains:
   E2: [BddOrd, LinOrd, NonemptyFinLinOrd, NonemptyFinLinOrd.mono_iff_injective, NonemptyFinLinOrd.epi_iff_surjective, FinPartOrd, PartOrdEmb, PartOrdEmb.isColimitOfPredicateSet, ωCPO, ωCPO.instHasLimits]
   E1: auto
+lower:
+  ωCPO: "one of the concrete categories of orders of this section, the bundled form of the class OmegaCompletePartialOrder of Volume 4; its main result is ωCPO.instHasLimits"
 families: []
 requires: [V04]
 reads_with: []
@@ -66,7 +68,15 @@ Let $F : J \to \mathbf{PartOrdEmb}$ be a filtered diagram. Take the colimit $X$ 
 
 #### Omega complete partial orders
 
-An $\omega$-complete partial order is a partial order in which each increasing sequence $x_0 \le x_1 \le \dots$ has a least upper bound, and an $\omega$-continuous map is a monotone map that preserves these suprema. Volume 4 defines the class `OmegaCompletePartialOrder`. The category is `ωCPO`, with objects built by `ωCPO.of`.
+**Definition (The category of $\omega$-complete partial orders).** An $\omega$-complete partial order is a partial order in which each increasing sequence $x_0 \le x_1 \le \dots$ has a least upper bound, and an $\omega$-continuous map is a monotone map that preserves these suprema. The category $\omega\mathbf{CPO}$ has these orders as objects and these maps as morphisms. It is the setting of the fixed points of domain theory, and Volume 4 defines the class `OmegaCompletePartialOrder`.
+
+::: mathlib
+`ωCPO` · `Mathlib.Order.Category.OmegaCompletePartialOrder`
+
+A structure with the carrier type and an instance of `OmegaCompletePartialOrder`, built by `ωCPO.of`. The morphisms are the continuous homomorphisms `OmegaCompletePartialOrder.ContinuousHom`, and the category is a `LargeCategory`.
+
+<?decl ωCPO?>
+:::
 
 **Theorem.** The category $\omega\mathbf{CPO}$ has all small limits.
 

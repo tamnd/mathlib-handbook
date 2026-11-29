@@ -9,8 +9,11 @@ modules:
   - Mathlib.CategoryTheory.Subobject.Classifier.Defs
   - Mathlib.CategoryTheory.Subterminal
 explains:
-  E2: [CategoryTheory.Subobject.inf_eq_map_pullback, CategoryTheory.Subobject.isIso_iff_mk_eq_top, CategoryTheory.Limits.kernelSubobject_factors_iff, CategoryTheory.IsArtinianObject, CategoryTheory.IsNoetherianObject, CategoryTheory.exists_simple_subobject, CategoryTheory.Subobject.Classifier, CategoryTheory.hasSubobjectClassifier_iff_isRepresentable, CategoryTheory.IsSubterminal, CategoryTheory.subterminalsEquivMonoOverTerminal]
+  E2: [CategoryTheory.Subobject.inf_eq_map_pullback, CategoryTheory.Subobject.isIso_iff_mk_eq_top, CategoryTheory.Limits.kernelSubobject_factors_iff, CategoryTheory.IsArtinianObject, CategoryTheory.IsNoetherianObject, CategoryTheory.exists_simple_subobject, CategoryTheory.Subobject.Classifier, CategoryTheory.hasSubobjectClassifier_iff_isRepresentable, CategoryTheory.IsSubterminal, CategoryTheory.subterminalsEquivMonoOverTerminal, CategoryTheory.Subobject.Classifier.representableBy, CategoryTheory.SubobjectRepresentableBy.classifier]
   E1: auto
+lower:
+  CategoryTheory.Subobject.Classifier.representableBy: "the first direction of hasSubobjectClassifier_iff_isRepresentable, given as data"
+  CategoryTheory.SubobjectRepresentableBy.classifier: "the second direction of hasSubobjectClassifier_iff_isRepresentable, given as data"
 families: []
 requires: [V24.C03, V24.C04, V24.C05]
 reads_with: []
@@ -91,6 +94,22 @@ The structure `CategoryTheory.Subobject.Classifier C` has the fields `CategoryTh
 **Theorem.** A category $C$ with pullbacks has a subobject classifier if and only if the presheaf $X \mapsto \mathrm{Sub}(X)$ is representable.
 
 *Proof.* Let $\Omega$ be a classifier. The map $\mathrm{Hom}(X, \Omega) \to \mathrm{Sub}(X)$, $\varphi \mapsto \varphi^*(\top)$, is natural in $X$, because a pullback of a pullback is a pullback. It is surjective, because each subobject is the pullback along its characteristic map, and injective by the uniqueness of the characteristic map. Conversely, let $\Omega$ represent the presheaf, and let $\top \in \mathrm{Sub}(\Omega)$ be the subobject that corresponds to $\mathrm{id}_\Omega$, as in the Yoneda lemma of Chapter 3. Naturality says that each subobject $P$ of $X$ is the pullback of $\top$ along the map that corresponds to $P$, and this map is unique. The source $\Omega_0$ of $\top$ is terminal. A map $X \to \Omega_0$ exists, because the top subobject $\mathrm{id}_X$ is a pullback of $\top$. It is unique, because for each $\pi : X \to \Omega_0$ the square with sides $\mathrm{id}_X$, $\pi$, $\pi \gg \top$ and $\top$ is a pullback, as $\top$ is a monomorphism. So $\pi \gg \top$ is the unique map that classifies $\mathrm{id}_X$, and $\pi$ is determined because $\top$ is a monomorphism. $\square$
+
+::: mathlib
+`CategoryTheory.Subobject.Classifier.representableBy` · `Mathlib.CategoryTheory.Subobject.Classifier.Defs`
+
+The first direction of the proof, as data. For a classifier `h` in a category with pullbacks, it gives a `RepresentableBy` structure on the presheaf of subobjects with the object `h.Ω`, that is, a bijection of `X ⟶ h.Ω` with the subobjects of `X`, natural in `X`.
+
+<?decl CategoryTheory.Subobject.Classifier.representableBy?>
+:::
+
+::: mathlib
+`CategoryTheory.SubobjectRepresentableBy.classifier` · `Mathlib.CategoryTheory.Subobject.Classifier.Defs`
+
+The second direction. The abbreviation `CategoryTheory.SubobjectRepresentableBy Ω` is the type of representations of the presheaf of subobjects by `Ω`, and the definition builds a `Subobject.Classifier C` from one of them. It asks for `HasTerminal C` as well as `HasPullbacks C`.
+
+<?decl CategoryTheory.SubobjectRepresentableBy.classifier?>
+:::
 
 The two directions are `CategoryTheory.Subobject.Classifier.representableBy` and `CategoryTheory.SubobjectRepresentableBy.classifier`, and the statement is `CategoryTheory.hasSubobjectClassifier_iff_isRepresentable`. Since a representing object is unique up to isomorphism, two classifiers have isomorphic objects $\Omega$, by `CategoryTheory.Subobject.Classifier.uniqueUpToIso`. An equivalence of categories transports a classifier, by `CategoryTheory.Subobject.Classifier.ofEquivalence`.
 
