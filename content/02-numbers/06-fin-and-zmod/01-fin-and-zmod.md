@@ -7,8 +7,11 @@ modules:
   - Mathlib.Data.ZMod.Basic
 explains:
   E3: [ZMod, ZMod.intCast_zmod_eq_zero_iff_dvd, ZMod.commRing, ZMod.chineseRemainder]
-  E2: [ZMod.val, ZMod.val_lt, ZMod.natCast_self, ZMod.intCast_eq_intCast_iff, ZMod.natCast_zmod_val, ZMod.charP, ZMod.val_add, ZMod.val_mul, ZMod.natCast_eq_natCast_iff, ZMod.val_natCast, ZMod.intCast_surjective]
+  E2: [ZMod.val, ZMod.val_lt, ZMod.natCast_self, ZMod.intCast_eq_intCast_iff, ZMod.natCast_zmod_val, ZMod.charP, ZMod.val_add, ZMod.val_mul, ZMod.natCast_eq_natCast_iff, ZMod.val_natCast, ZMod.intCast_surjective, Fin.equivSubtype, finZeroElim]
   E1: auto
+lower:
+  Fin.equivSubtype: "the API of the definition Fin: it identifies Fin n with the subtype of the numbers below n"
+  finZeroElim: "the elimination of the empty type Fin 0, the base case of recursion on the length of a tuple"
 families: []
 requires: [V02.C03, V02.C05]
 reads_with: ["MIL"]
@@ -35,6 +38,26 @@ Lean has two types for the numbers modulo $n$. The type `Fin n` is in the core o
 **Definition (Fin n).** For $n \in \mathbb{N}$, $\operatorname{Fin}(n) = \{x \in \mathbb{N} : x < n\}$, with $x + y = (x + y) \bmod n$ and $x \cdot y = (x y) \bmod n$.
 
 In Lean a term `x : Fin n` is a pair of a value `x.val` and a proof `x.isLt : x.val < n`. The type `Fin 0` is empty, so it is not a ring.
+
+**Definition (Fin n as a subtype, and the empty case).** The map $x \mapsto x.\mathrm{val}$ is a bijection from $\operatorname{Fin}(n)$ onto the subset $\{i \in \mathbb{N} \mid i < n\}$. Since $\operatorname{Fin}(0)$ is empty, there is exactly one function from $\operatorname{Fin}(0)$ to each type.
+
+The bijection lets a proof use the general lemmas about subtypes of `ℕ` for `Fin n`. The empty function is the base case of each construction by recursion on $n$, such as a tuple of length $0$ in Section 4 of this chapter.
+
+::: mathlib
+`Fin.equivSubtype` · `Mathlib.Data.Fin.Basic`
+
+The equivalence `Fin n ≃ {i // i < n}` sends `a` to `⟨a.val, a.isLt⟩`. The two types have the same data, so both directions are the identity on values.
+
+<?decl Fin.equivSubtype?>
+:::
+
+::: mathlib
+`finZeroElim` · `Mathlib.Data.Fin.Basic`
+
+The function `finZeroElim` gives a term of `α x` for each `x : Fin 0`, for a family `α` of types over `Fin 0`. It is the elimination of an empty type, so it needs no case.
+
+<?decl finZeroElim?>
+:::
 
 **Definition (The ring ℤ/nℤ).** Let $n \in \mathbb{N}$. The *class* of $a \in \mathbb{Z}$ modulo $n$ is $[a] = \{b \in \mathbb{Z} : b \equiv a \pmod n\}$. The set $\mathbb{Z}/n\mathbb{Z}$ of the classes has $[a] + [b] = [a + b]$ and $[a] \cdot [b] = [a b]$.
 

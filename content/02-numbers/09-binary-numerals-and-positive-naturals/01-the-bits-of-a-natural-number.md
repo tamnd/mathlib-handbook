@@ -8,8 +8,11 @@ modules:
   - Mathlib.Data.Nat.BitIndices
   - Mathlib.Data.Nat.Size
 explains:
-  E2: [Nat.bit_val, Nat.binaryRec, Nat.bit_bodd_div2, Nat.testBit_land, Nat.lt_of_testBit, Nat.sum_map_two_pow_bitIndices, Nat.lt_size]
+  E2: [Nat.bit_val, Nat.binaryRec, Nat.bit_bodd_div2, Nat.testBit_land, Nat.lt_of_testBit, Nat.sum_map_two_pow_bitIndices, Nat.lt_size, Nat.exists_most_significant_bit]
   E1: auto
+lower:
+  Nat.exists_most_significant_bit: "a technical step of the bitwise API: it supplies the position i for Nat.lt_of_testBit"
+  Nat.lt_of_testBit: "a technical lemma of the bitwise API that compares two numbers at their highest differing bit, used for Nat.xor_trichotomy"
 families: []
 requires: [V01.C05, V02.C01]
 reads_with: []
@@ -73,7 +76,19 @@ The most useful form is the extensional one. Two numbers with the same bits are 
 
 **Proof sketch of `Nat.testBit_land`.** Binary induction on $m$ and $n$ together. For position $0$, the bit of $\mathrm{bit}(a, m') \mathbin{\&} \mathrm{bit}(b, n') = \mathrm{bit}(a \wedge b, m' \mathbin{\&} n')$ is $a \wedge b$ by `Nat.testBit_bit_zero`. For position $k + 1$, the bit is the bit $k$ of $m' \mathbin{\&} n'$ by `Nat.testBit_bit_succ`, and the hypothesis applies. $\square$
 
-With these lemmas, the laws of the operations follow from the laws of the Booleans: `Nat.land_comm`, `Nat.land_assoc`, `Nat.lor_comm`, `Nat.lor_assoc`, and in general `Nat.bitwise_comm` for a symmetric $f$. The lemma `Nat.lt_of_testBit` says: if $m$ and $n$ agree at each position above $i$, and the bit $i$ is false in $m$ and true in $n$, then $m < n$. Indeed the higher bits contribute the same amount to both numbers, the bit $i$ gives $2^i$ more to $n$, and the lower bits of $m$ sum to less than $2^i$.
+With these lemmas, the laws of the operations follow from the laws of the Booleans: `Nat.land_comm`, `Nat.land_assoc`, `Nat.lor_comm`, `Nat.lor_assoc`, and in general `Nat.bitwise_comm` for a symmetric $f$.
+
+The two comparison lemmas of the table describe the highest bit, which decides the order of two numbers.
+
+**Lemma.** Each $n \neq 0$ has a position $i$ such that the bit $i$ of $n$ is true and each bit $j > i$ of $n$ is false.
+
+*Proof.* Choose $k$ with $n < 2^k$. For $j \geq k$, $n < 2^j$, so the bit $j$ is false by `Nat.testBit_eq_false_of_lt`. Some bit of $n$ is true, because a number with no true bit is $0$ (`Nat.zero_of_testBit_eq_false`). So the set of the true positions is finite and not empty. Its greatest element is $i$. $\square$
+
+**Lemma.** Let $m$ and $n$ agree at each position above $i$, and let the bit $i$ be false in $m$ and true in $n$. Then $m < n$.
+
+*Proof.* Let $A$ be the sum of $2^j$ over the true positions $j > i$, the same for $m$ and $n$. The bits below $i$ of $m$ sum to at most $2^0 + \dots + 2^{i - 1} = 2^i - 1$. So $m \leq A + 2^i - 1 < A + 2^i \leq n$. $\square$
+
+These are `Nat.exists_most_significant_bit` and `Nat.lt_of_testBit`. Both lemmas are steps of the proof of `Nat.xor_trichotomy` below: the first one finds the highest true bit of $a \oplus b \oplus c$, and the second one compares at that bit.
 
 The module ends with facts on the exclusive or. Here $(m \oplus n) \bmod 2 = (m + n) \bmod 2$ (`Nat.xor_mod_two_eq`), $n \oplus 1 = n + 1$ for even $n$ (`Nat.xor_one_of_even`), and `Nat.xor_trichotomy` says that if $a \oplus b \oplus c \ne 0$ then one of $b \oplus c < a$, $c \oplus a < b$, $a \oplus b < c$ holds. This last fact is the key step of the theory of the game of Nim, which is in the combinatorial game theory of Mathlib.
 

@@ -9,6 +9,10 @@ explains:
   E3: [Choose.lucas_theorem, Nat.three_dvd_iff, Nat.zeckendorfEquiv]
   E2: [Choose.choose_modEq_choose_mod_mul_choose_div, Nat.nine_dvd_iff, List.IsZeckendorfRep, Nat.zeckendorf, Nat.greatestFib]
   E1: auto
+lower:
+  List.IsZeckendorfRep: "the domain of Nat.zeckendorfEquiv"
+  Nat.zeckendorf: "the forward map of Nat.zeckendorfEquiv"
+  Nat.greatestFib: "the greedy step of Nat.zeckendorf"
 families: []
 requires: [V01.C05]
 reads_with: []
@@ -44,7 +48,7 @@ The conditions exclude the three ways to shorten a sum of Fibonacci numbers: $F_
 ::: mathlib
 `List.IsZeckendorfRep` · `Mathlib.Data.Nat.Fib.Zeckendorf`
 
-The predicate says that the list `l ++ [0]` is a chain for the relation $b + 2 \leq a$. The extra $0$ at the end gives the condition $a_r \geq 2$ on the last entry.
+The predicate says that the list `l ++ [0]` is a chain for the relation $b + 2 \leq a$. The extra $0$ gives the condition $a_r \geq 2$.
 
 <?decl List.IsZeckendorfRep?>
 :::

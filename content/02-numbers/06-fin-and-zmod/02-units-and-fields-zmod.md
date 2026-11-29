@@ -8,8 +8,10 @@ modules:
   - Mathlib.Data.ZMod.Factorial
 explains:
   E3: [ZMod.unitOfCoprime, Nat.totient, ZMod.isUnit_iff_coprime]
-  E2: [ZMod.unitsEquivCoprime, ZMod.mul_inv_eq_gcd, ZMod.card_units_eq_totient, Nat.totient_prime, Nat.totient_mul, Nat.totient_prime_pow, Nat.totient_eq_card_coprime, ZMod.inv_zero, ZMod.val_coe_unit_coprime]
+  E2: [ZMod.unitsEquivCoprime, ZMod.mul_inv_eq_gcd, ZMod.card_units_eq_totient, Nat.totient_prime, Nat.totient_mul, Nat.totient_prime_pow, Nat.totient_eq_card_coprime, ZMod.inv_zero, ZMod.val_coe_unit_coprime, ZMod.cast_descFactorial]
   E1: auto
+lower:
+  ZMod.cast_descFactorial: "a congruence for a falling factorial modulo p, a companion of Wilson's theorem ZMod.wilsons_lemma with a proof of one line"
 families: []
 requires: [V02.C02, V02.C03]
 reads_with: ["MIL"]
@@ -223,6 +225,20 @@ The statement is `((p - 1)! : ZMod p) = -1` with `[Fact p.Prime]`. The proof in 
 <?decl ZMod.wilsons_lemma?>
 :::
 
+The same idea of a factor $p - i \equiv -i$ gives a congruence for a partial product of $(p - 1)!$. It needs no hypothesis on $p$.
+
+**Proposition.** Let $n \leq p$. Then $(p - 1)(p - 2) \cdots (p - n) \equiv (-1)^n \, n! \pmod p$.
+
+*Proof.* For $1 \leq i \leq n$, the factor $p - i$ is congruent to $-i$ modulo $p$. So the product is congruent to $\prod_{i = 1}^{n} (-i) = (-1)^n \, n!$. $\square$
+
+::: mathlib
+`ZMod.cast_descFactorial` · `Mathlib.Data.ZMod.Factorial`
+
+The product $(p - 1) \cdots (p - n)$ is the falling factorial `(p - 1).descFactorial n` of Chapter 1, and the statement is an equation of its cast in `ZMod p`. The hypothesis $n \leq p$ makes each factor $p - i$ with $i \leq n$ a true difference in `ℕ`, so that its cast is $\uparrow p - \uparrow i = -\uparrow i$.
+
+<?decl ZMod.cast_descFactorial?>
+:::
+
 ### Examples
 
 **Example (An inverse by the extended Euclidean algorithm).** Find $[5]^{-1}$ in $\mathbb{Z}/17\mathbb{Z}$. Euclid gives $17 = 3 \cdot 5 + 2$ and $5 = 2 \cdot 2 + 1$. Back: $1 = 5 - 2 \cdot 2 = 7 \cdot 5 - 2 \cdot 17$. So $[5]^{-1} = [7]$. Check: $35 = 2 \cdot 17 + 1$.
@@ -239,7 +255,7 @@ The statement is `((p - 1)! : ZMod p) = -1` with `[Fact p.Prime]`. The proof in 
 
 The units of `ZMod n` have the API of a general group of units: `Units.val`, `IsUnit.unit` and the coercion `(ZMod n)ˣ → ZMod n`. Other lemmas are `ZMod.isUnit_prime_iff_not_dvd`, `ZMod.coe_unitOfCoprime` and `Nat.sum_totient`, the identity $\sum_{d \mid n} \varphi(d) = n$. Fermat and Euler for a general finite field are in `Mathlib.FieldTheory.Finite.Basic`, and Wilson's theorem with its converse `Nat.prime_iff_fac_equiv_neg_one` is in `Mathlib.NumberTheory.Wilson`.
 
-Two small modules complete the picture. In `Mathlib.Data.ZMod.Coprime`, the lemma `ZMod.ne_zero_of_gcd_eq_one` says that an integer $a$ with $\gcd(a, p) = 1$ has a nonzero class in `ZMod p` for a prime $p$. In `Mathlib.Data.ZMod.Factorial`, the lemma `ZMod.cast_descFactorial` says that $(p - 1)(p - 2) \cdots (p - n) \equiv (-1)^n \, n! \pmod{p}$ for $n \leq p$: each factor $p - i$ is congruent to $-i$.
+Two small modules complete the picture. In `Mathlib.Data.ZMod.Coprime`, the lemma `ZMod.ne_zero_of_gcd_eq_one` says that an integer $a$ with $\gcd(a, p) = 1$ has a nonzero class in `ZMod p` for a prime $p$. The module `Mathlib.Data.ZMod.Factorial` has the congruence for the falling factorial after the theorem of Wilson above.
 
 ### Exercises
 

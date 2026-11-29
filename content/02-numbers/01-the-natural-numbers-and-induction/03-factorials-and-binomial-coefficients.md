@@ -8,8 +8,11 @@ modules:
   - Mathlib.Data.Nat.Choose.Multinomial
 explains:
   E3: [Nat.factorial, Nat.choose, add_pow, Finset.sum_pow_eq_sum_piAntidiag_of_commute]
-  E2: [Commute.add_pow, Nat.multinomial, Nat.factorial_succ, Nat.factorial_pos, Nat.dvd_factorial, Nat.choose_succ_succ, Nat.choose_eq_zero_of_lt, Nat.choose_mul_factorial_mul_factorial, Nat.choose_eq_factorial_div_factorial, Nat.choose_symm, Nat.sum_range_choose]
+  E2: [Commute.add_pow, Nat.multinomial, Nat.factorial_succ, Nat.factorial_pos, Nat.dvd_factorial, Nat.choose_succ_succ, Nat.choose_eq_zero_of_lt, Nat.choose_mul_factorial_mul_factorial, Nat.choose_eq_factorial_div_factorial, Nat.choose_symm, Nat.sum_range_choose, Nat.descFactorial, Nat.ascFactorial]
   E1: auto
+lower:
+  Nat.descFactorial: "the falling factorial, a companion of Nat.factorial; it is n!/(n - k)! by Nat.factorial_mul_descFactorial"
+  Nat.ascFactorial: "the rising factorial, a companion of Nat.factorial; it is (n + k)!/n! by Nat.factorial_mul_ascFactorial"
 families: []
 requires: [V01.C05]
 reads_with: ["MIL"]
@@ -54,6 +57,26 @@ The third equation is the rule of Pascal's triangle. The value for $k > n$ is $0
 The definition `Nat.choose` has exactly the three equations above, as `Nat.choose_zero_right`, `Nat.choose_zero_succ` and `Nat.choose_succ_succ`. The value for $k > n$ is $0$ by `Nat.choose_eq_zero_of_lt`. With dot notation, `n.choose k` is $\binom{n}{k}$. The count of subsets is `Finset.card_powersetCard` in the files on finite sets.
 
 <?decl Nat.choose?>
+:::
+
+**Definition (Falling and rising factorials).** For $n, k \in \mathbb{N}$, the falling factorial is $n (n - 1) \cdots (n - k + 1)$, with $k$ factors. It has the value $1$ at $k = 0$, and the value at $k + 1$ is $(n - k)$ times the value at $k$. The rising factorial is $n (n + 1) \cdots (n + k - 1)$, with the value $1$ at $k = 0$ and $(n + k)$ times the value at $k$ for $k + 1$.
+
+The falling factorial counts the ordered choices of $k$ distinct elements from a set of $n$ elements. It is $0$ for $k > n$, because the factor $n - n = 0$ appears. A proposition below connects both functions with the factorial.
+
+::: mathlib
+`Nat.descFactorial` · `Mathlib.Data.Nat.Factorial.Basic`
+
+The recursion is `Nat.descFactorial_zero` and `Nat.descFactorial_succ`, with the truncated subtraction $n - k$ of `ℕ`. The value is $0$ exactly when $n < k$, by `Nat.descFactorial_eq_zero_iff_lt`.
+
+<?decl Nat.descFactorial?>
+:::
+
+::: mathlib
+`Nat.ascFactorial` · `Mathlib.Data.Nat.Factorial.Basic`
+
+The recursion is `Nat.ascFactorial_zero` and `Nat.ascFactorial_succ`. The lemma `Nat.add_descFactorial_eq_ascFactorial` says that the rising factorial of $n + 1$ is the falling factorial of $n + k$.
+
+<?decl Nat.ascFactorial?>
 :::
 
 ### Theorems and proofs
@@ -162,6 +185,12 @@ The hypothesis `hc` says that the values of `f` on `s` commute in pairs. The fun
 
 <?decl Nat.multinomial?>
 :::
+
+**Proposition.** For $k \leq n$, $(n - k)! \cdot n (n - 1) \cdots (n - k + 1) = n!$. For all $n$ and $k$, $n! \cdot (n + 1) (n + 2) \cdots (n + k) = (n + k)!$.
+
+*Proof.* Both claims follow by induction on $k$, and for $k = 0$ both are $n! \cdot 1 = n!$. For the first claim, let $k + 1 \leq n$. Then $n - k = (n - k - 1) + 1$, so $(n - k)! = (n - k) \cdot (n - k - 1)!$, and the product for $k + 1$ is $(n - k)$ times the product for $k$. So the left side for $k + 1$ is the left side for $k$, which is $n!$ by the hypothesis. For the second claim, the product for $k + 1$ is $(n + k + 1)$ times the product for $k$, so the left side for $k + 1$ is $(n + k + 1) \cdot (n + k)! = (n + k + 1)!$. $\square$
+
+In Lean the two claims are `Nat.factorial_mul_descFactorial` and `Nat.factorial_mul_ascFactorial`. With the formula for $\binom{n}{k}$, the falling factorial is $k! \binom{n}{k}$: this is `Nat.descFactorial_eq_factorial_mul_choose`.
 
 ### Examples
 

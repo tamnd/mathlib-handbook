@@ -14,8 +14,11 @@ modules:
   - Mathlib.Data.NNReal.Star
 explains:
   E3: [NNReal, ENNReal]
-  E2: [ENNReal.toReal, ENNReal.ofReal, ENNReal.mul_top, ENNReal.coe_ne_top, ENNReal.add_eq_top, ENNReal.iSup_add]
+  E2: [ENNReal.toReal, ENNReal.ofReal, ENNReal.mul_top, ENNReal.coe_ne_top, ENNReal.add_eq_top, ENNReal.iSup_add, ENNReal.toNNReal, ENNReal.neTopEquivNNReal]
   E1: auto
+lower:
+  ENNReal.toNNReal: "the cast back to NNReal, the companion of ENNReal.toReal with the same junk value at the top"
+  ENNReal.neTopEquivNNReal: "the API of the definition ENNReal: the finite elements of ENNReal form a copy of NNReal"
 families: []
 requires: [V02.C05, V02.C07]
 reads_with: ["MIL"]
@@ -78,6 +81,26 @@ A length is a real number that is not negative, or infinite. So measure theory n
 The junk value at `⊤` is $0$. So `ENNReal.toReal_add` needs `a ≠ ⊤` and `b ≠ ⊤`. The lemma `ENNReal.toReal_mul` needs no hypothesis, because both sides are $0$ when a factor is `⊤`.
 
 <?decl ENNReal.toReal?>
+:::
+
+**Definition (The finite part).** For $a \in [0, \infty]$, $\operatorname{toNNReal}(a) = a$ if $a \neq \infty$, and $\operatorname{toNNReal}(\infty) = 0$. The restriction of this map to the set $\{a \mid a \neq \infty\}$ is a bijection onto $[0, \infty)$, with the inverse $r \mapsto r$.
+
+The first map is the cast back to `ℝ≥0`, with the same junk value as $\operatorname{toReal}$. In fact $\operatorname{toReal}(a)$ is the real number $\operatorname{toNNReal}(a)$. The bijection says that $[0, \infty]$ is $[0, \infty)$ with one point added, and nothing else. A proof uses it to move an infimum or a supremum over the finite elements to `ℝ≥0`.
+
+::: mathlib
+`ENNReal.toNNReal` · `Mathlib.Basic.ENNReal.Basic`
+
+`ENNReal.toNNReal` is `WithTop.untopD 0`. The lemmas `ENNReal.toNNReal_coe`, `ENNReal.coe_toNNReal` (with `a ≠ ⊤`) and `ENNReal.toNNReal_top` give its values, and `ENNReal.coe_toNNReal_eq_toReal` links it to `ENNReal.toReal`.
+
+<?decl ENNReal.toNNReal?>
+:::
+
+::: mathlib
+`ENNReal.neTopEquivNNReal` · `Mathlib.Basic.ENNReal.Basic`
+
+The equivalence `ENNReal.neTopEquivNNReal` sends `x` to `ENNReal.toNNReal x` and `r` back to `↑r`. The two inverse laws are `ENNReal.coe_toNNReal` and `ENNReal.toNNReal_coe`.
+
+<?decl ENNReal.neTopEquivNNReal?>
 :::
 
 ### Theorems and proofs

@@ -12,6 +12,8 @@ explains:
   E3: [Nat.Prime, Nat.exists_infinite_primes, Nat.primeFactorsList, Nat.primeFactorsList_unique]
   E2: [Nat.Prime.two_le, Nat.Prime.dvd_mul, Nat.minFac, Nat.minFac_prime, Nat.exists_prime_and_dvd, Nat.prime_def_lt, Nat.minFac_sq_le_self, Nat.Prime.coprime_iff_not_dvd, Nat.Prime.dvd_of_dvd_pow, Nat.not_bddAbove_setOfPred_prime, Nat.prod_primeFactorsList]
   E1: auto
+lower:
+  Nat.not_bddAbove_setOfPred_prime: "the form of Euclid's theorem Nat.exists_infinite_primes as a statement on the upper bounds of the set of primes"
 families: []
 requires: [V02.C01]
 reads_with: ["MIL"]
@@ -112,7 +114,7 @@ The statement is an equivalence, `p ∣ m * n ↔ p ∣ m ∨ p ∣ n`. The step
 ::: mathlib
 `Nat.exists_infinite_primes` · `Mathlib.Data.Nat.Prime.Infinite`
 
-The statement is `∀ n, ∃ p, n ≤ p ∧ p.Prime`, with `≤` in place of `<`; apply it to `n + 1` to get a prime above `n`. Mathlib uses the proof above. The form `Nat.not_bddAbove_setOfPred_prime` says that the set of primes has no upper bound.
+The statement is `∀ n, ∃ p, n ≤ p ∧ p.Prime`, with `≤` in place of `<`; apply it to `n + 1` to get a prime above `n`. Mathlib uses the proof above. The form `Nat.not_bddAbove_setOfPred_prime` says that the set of primes has no upper bound. It follows at once: for a bound $b$, the theorem gives a prime $p \geq b + 1$ above it.
 
 <?decl Nat.exists_infinite_primes?>
 :::

@@ -13,8 +13,10 @@ modules:
   - Mathlib.Data.ENNReal.BigOperators
   - Mathlib.Data.ENNReal.Lemmas
 explains:
-  E2: [ENNReal.mul_inv_cancel, ENNReal.inv_le_inv, ENNReal.mul_inv, ENNReal.div_eq_top_iff, ENNReal.le_div_iff_mul_le, ENNReal.exists_inv_nat_lt, ENNReal.mul_iSup, ENNReal.trichotomy, ENNReal.sum_eq_top, ENNReal.toReal_sum]
+  E2: [ENNReal.mul_inv_cancel, ENNReal.inv_le_inv, ENNReal.mul_inv, ENNReal.div_eq_top_iff, ENNReal.le_div_iff_mul_le, ENNReal.exists_inv_nat_lt, ENNReal.mul_iSup, ENNReal.trichotomy, ENNReal.sum_eq_top, ENNReal.toReal_sum, ENNReal.orderIsoIicOneBirational]
   E1: auto
+lower:
+  ENNReal.orderIsoIicOneBirational: "an order isomorphism of the API of the inverse in ENNReal, built from ENNReal.inv_le_inv; the real form is ENNReal.orderIsoUnitIntervalBirational"
 families: []
 requires: [V02.C07]
 reads_with: []
@@ -101,6 +103,12 @@ Because `ℝ≥0∞` is a `DivInvOneMonoid`, the power $a^n$ makes sense for $n 
 #### Order isomorphisms and suprema
 
 An element is a unit exactly when it is not $0$ and not $\infty$: `ENNReal.isUnit_iff`. For such an $a$, the multiplication by $a$ is an order isomorphism, `ENNReal.mulLeftOrderIso` and `ENNReal.mulRightOrderIso`. Two more order isomorphisms compare `ℝ≥0∞` with a bounded interval. `ENNReal.orderIsoIicOneBirational` is the map $x \mapsto (x^{-1} + 1)^{-1}$ from $[0, \infty]$ onto $[0, 1]$, with the inverse $y \mapsto (y^{-1} - 1)^{-1}$. `ENNReal.orderIsoUnitIntervalBirational` is the same map with values in the real interval $[0, 1]$.
+
+**Proposition.** The map $f(x) = (x^{-1} + 1)^{-1}$ is an order isomorphism from $[0, \infty]$ onto $[0, 1]$, with the inverse $g(y) = (y^{-1} - 1)^{-1}$.
+
+*Proof.* Since $x^{-1} + 1 \geq 1$, the value $f(x)$ is at most $1$. Let $x < y$. Inversion reverses the order, so $y^{-1} < x^{-1}$. Then $y^{-1} + 1 < x^{-1} + 1$, because $1 \neq \infty$, and a second inversion gives $f(x) < f(y)$. For $y \leq 1$, $y^{-1} \geq 1$, so $(y^{-1} - 1) + 1 = y^{-1}$ and $f(g(y)) = y$. A strictly increasing map with a right inverse is an order isomorphism. $\square$
+
+This is `ENNReal.orderIsoIicOneBirational`, and `ENNReal.orderIsoIicOneBirational_symm_apply` gives the inverse. The map lets a proof move a question about the unbounded order $[0, \infty]$ to a bounded interval.
 
 **Theorem.** For each family $(f_i)$ and each $a$, $a \cdot \sup_i f_i = \sup_i a f_i$.
 

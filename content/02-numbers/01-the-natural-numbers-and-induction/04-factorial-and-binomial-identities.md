@@ -17,8 +17,10 @@ modules:
   - Mathlib.Data.Nat.Choose.Lucas
   - Mathlib.Data.Nat.Choose.Multinomial
 explains:
-  E2: [Nat.doubleFactorial_two_mul, Nat.add_choose_eq, Nat.succ_mul_centralBinom_succ, Nat.centralBinom_le_four_pow, Nat.Prime.dvd_choose_self, Choose.choose_modEq_choose_mod_mul_choose_div_nat, Nat.multinomial_spec]
+  E2: [Nat.doubleFactorial_two_mul, Nat.add_choose_eq, Nat.succ_mul_centralBinom_succ, Nat.centralBinom_le_four_pow, Nat.Prime.dvd_choose_self, Choose.choose_modEq_choose_mod_mul_choose_div_nat, Nat.multinomial_spec, Nat.doubleFactorial]
   E1: auto
+lower:
+  Nat.doubleFactorial: "a variant of Nat.factorial whose factors step down by 2"
 families: []
 requires: [V01.C05]
 reads_with: []
@@ -53,7 +55,13 @@ The module `Mathlib.Data.Nat.Choose.Cast` gives the factorial formula in a divis
 
 #### Double factorials and superfactorials
 
-The double factorial $n!!$ is the product $n (n - 2) (n - 4) \cdots$, down to $1$ or $2$. The definition `Nat.doubleFactorial` in `Mathlib.Data.Nat.Factorial.DoubleFactorial` is the recursion $0!! = 1$, $1!! = 1$ and $(k + 2)!! = (k + 2) \cdot k!!$, and a postfix notation for it is available after `open Nat`. The recursion is `Nat.doubleFactorial_add_two`. The main identities are these.
+**Definition (Double factorial).** The double factorial is the function $\mathbb{N} \to \mathbb{N}$ with $0!! = 1$, $1!! = 1$ and $(k + 2)!! = (k + 2) \cdot k!!$.
+
+So $n!!$ is the product $n (n - 2) (n - 4) \cdots$, down to $1$ or $2$. For example, $7!! = 7 \cdot 5 \cdot 3 \cdot 1 = 105$ and $8!! = 8 \cdot 6 \cdot 4 \cdot 2 = 384$.
+
+- `Nat.doubleFactorial`: the double factorial, in `Mathlib.Data.Nat.Factorial.DoubleFactorial`. A postfix notation for it is available after `open Nat`.
+
+The recursion is `Nat.doubleFactorial_add_two`. The main identities are these.
 
 | Lean name | Statement |
 |---|---|

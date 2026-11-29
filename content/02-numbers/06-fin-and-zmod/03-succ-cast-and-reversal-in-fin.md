@@ -13,8 +13,22 @@ modules:
   - Mathlib.Data.Fin.Init
   - Mathlib.Data.Fin.Fin2
 explains:
-  E2: [Fin.succAbove, Fin.range_succAbove, Fin.predAbove, Fin.succAbove_predAbove, Fin.add_rev_cast, Fin.nonempty_embedding_iff, Fin.le_of_injective, Fin.even_iff]
+  E2: [Fin.succAbove, Fin.range_succAbove, Fin.predAbove, Fin.succAbove_predAbove, Fin.add_rev_cast, Fin.nonempty_embedding_iff, Fin.le_of_injective, Fin.even_iff, finCongr, Fin.succEmb, Fin.castSuccEmb, Fin.valEmbedding, Fin.equiv_iff_eq, Fin2.fz, Fin2.toNat, Fin2.optOfNat, Fin2.IsLT, Fin2.ofNat', Fin2.left]
   E1: auto
+lower:
+  Fin.succAbove: "the map that skips one value, an API definition of Fin used to insert or remove one entry of a tuple"
+  Fin.predAbove: "the left inverse of Fin.succAbove, an API definition of Fin"
+  finCongr: "the cast Fin.cast along an equality of lengths, packed as an equivalence"
+  Fin.succEmb: "the successor map Fin.succ packed as an embedding"
+  Fin.castSuccEmb: "the inclusion Fin.castSucc packed as an embedding"
+  Fin.valEmbedding: "the value map Fin.val packed as an embedding into the natural numbers"
+  Fin.equiv_iff_eq: "a two line corollary of Fin.nonempty_embedding_iff"
+  Fin2.fz: "the zero constructor of the inductive type Fin2, a variant of Fin for recursion on the length"
+  Fin2.toNat: "the value map of Fin2, defined by recursion on the constructors"
+  Fin2.optOfNat: "the partial inverse of Fin2.toNat, with the value none out of range"
+  Fin2.IsLT: "a helper class that finds a proof of m < n by instance search"
+  Fin2.ofNat': "the conversion from a numeral to Fin2 n with the bound found by Fin2.IsLT"
+  Fin2.left: "the inclusion of Fin2 n in Fin2 (k + n), a copy of a map of Fin"
 families: []
 requires: [V02.C01]
 reads_with: []
@@ -51,6 +65,10 @@ Lean core defines the maps of this table. The module `Mathlib.Data.Fin.SuccPred`
 | `Fin.cast` | $\operatorname{Fin}(n) \to \operatorname{Fin}(m)$ for $n = m$ | $i \mapsto i$ |
 
 The images of the first two maps are complements of one point. The lemma `Fin.range_succ` says that the range of `Fin.succ` is $\{0\}^c$, and `Fin.range_castSucc` says that the range of `Fin.castSucc` is the set of $i$ with $i < n$. The lemma `Fin.exists_succ_eq` says that $x$ is a successor if and only if $x \neq 0$.
+
+**Definition (Cast along an equality).** Let $n = m$. The cast $\operatorname{Fin}(n) \to \operatorname{Fin}(m)$ sends $i$ to the element with the same value $i$; the bound $i < n$ becomes $i < m$ by the equality. The cast along $m = n$ is its inverse, so the cast is a bijection.
+
+- `finCongr`: the cast as an equivalence `Fin n ≃ Fin m`. The lemma `finCongr_apply` says that it applies `Fin.cast`.
 
 The map `Fin.cast` changes the type and not the value. It is needed because `Fin (n + 0)` and `Fin n` are equal types only after a proof. The equivalence form is `finCongr`, with `finCongr_apply`. The lemma `Fin.cast_eq_cast` compares `Fin.cast` with the general `cast`, and `finCongr_eq_equivCast` does the same for equivalences. A good rule: use `Fin.cast` and `finCongr`, because their simp lemmas compute the value.
 
@@ -92,13 +110,29 @@ This is `Fin.add_rev_cast`, and `Fin.rev_add_cast` is the same sum in the other 
 
 #### Embeddings
 
-The module `Mathlib.Data.Fin.Embedding` packs the injective maps as terms of the type `α ↪ β` of embeddings. The naming pattern is the name of the map with the suffix `Emb`: `Fin.succEmb`, `Fin.castSuccEmb`, `Fin.castLEEmb`, `Fin.castAddEmb`, `Fin.addNatEmb`, `Fin.natAddEmb` and `Fin.succAboveEmb`. The embedding `Fin.valEmbedding` sends $i$ to its value in $\mathbb{N}$. The embedding `Fin.natAdd_castLEEmb` puts $\operatorname{Fin}(n)$ at the top of $\operatorname{Fin}(m)$, and `Fin.range_natAdd_castLEEmb` gives its range $\{i : m - n \leq i\}$. Each embedding has an apply lemma, such as `Fin.castSuccEmb_apply`, that simp uses to go back to the map.
+The module `Mathlib.Data.Fin.Embedding` packs the injective maps as terms of the type `α ↪ β` of embeddings. The naming pattern is the name of the map with the suffix `Emb`: `Fin.succEmb`, `Fin.castSuccEmb`, `Fin.castLEEmb`, `Fin.castAddEmb`, `Fin.addNatEmb`, `Fin.natAddEmb` and `Fin.succAboveEmb`. The embedding `Fin.valEmbedding` sends $i$ to its value in $\mathbb{N}$.
+
+**Proposition.** The successor $i \mapsto i + 1$ from $\operatorname{Fin}(n)$ to $\operatorname{Fin}(n + 1)$, the inclusion $i \mapsto i$ from $\operatorname{Fin}(n)$ to $\operatorname{Fin}(n + 1)$, and the value map from $\operatorname{Fin}(n)$ to $\mathbb{N}$ are injective.
+
+*Proof.* Two elements of $\operatorname{Fin}(n)$ with the same value are equal. The inclusion and the value map keep the value. The successor adds $1$ to the value, and $i + 1 = j + 1$ in $\mathbb{N}$ gives $i = j$. $\square$
+
+- `Fin.succEmb`: the successor as an embedding `Fin n ↪ Fin (n + 1)`.
+- `Fin.castSuccEmb`: the inclusion `Fin.castSucc` as an embedding `Fin n ↪ Fin (n + 1)`.
+- `Fin.valEmbedding`: the value map as an embedding `Fin n ↪ ℕ`, with `Fin.valEmbedding_apply`.
+
+The embedding `Fin.natAdd_castLEEmb` puts $\operatorname{Fin}(n)$ at the top of $\operatorname{Fin}(m)$, and `Fin.range_natAdd_castLEEmb` gives its range $\{i : m - n \leq i\}$. Each embedding has an apply lemma, such as `Fin.castSuccEmb_apply`, that simp uses to go back to the map.
 
 **Theorem.** There is an injection $\operatorname{Fin}(n) \to \operatorname{Fin}(m)$ if and only if $n \leq m$.
 
 *Proof.* If $n \leq m$, the map `Fin.castLE` is an injection. Conversely, an injection between finite sets cannot have a larger domain, by the pigeonhole principle. $\square$
 
-The theorem is `Fin.nonempty_embedding_iff`. Its corollary `Fin.equiv_iff_eq` says that $\operatorname{Fin}(m) \simeq \operatorname{Fin}(n)$ if and only if $m = n$. So the type `Fin n` determines $n$, even though two equal types `Fin n` and `Fin m` need a proof of $n = m$ to compare their elements.
+The theorem is `Fin.nonempty_embedding_iff`.
+
+**Corollary.** There is a bijection $\operatorname{Fin}(m) \simeq \operatorname{Fin}(n)$ if and only if $m = n$.
+
+*Proof.* A bijection $e$ and its inverse are injections in the two directions, so $m \leq n$ and $n \leq m$ by the theorem. If $m = n$, the identity is a bijection. $\square$
+
+This is `Fin.equiv_iff_eq`. So the type `Fin n` determines $n$, even though two equal types `Fin n` and `Fin m` need a proof of $n = m$ to compare their elements.
 
 The module `Mathlib.Data.Fin.Pigeonhole` states the pigeonhole principle for `Fin`. The lemma `Fin.le_of_injective` says that an injective map $\operatorname{Fin}(m) \to \operatorname{Fin}(n)$ gives $m \leq n$, and `Fin.le_of_embedding` is the same for an embedding. The lemma `Fin.le_of_surjective` gives $n \leq m$ for a surjection, and `Fin.lt_of_injective_of_notMem` gives $m < n$ when an injection misses a value. The lemma `Fin.card_range_le` says that a map from $\operatorname{Fin}(m)$ takes at most $m$ values. Each is a special case of a lemma for finite types, such as `Fintype.card_le_of_injective`, with $|\operatorname{Fin}(n)| = n$.
 
@@ -121,6 +155,19 @@ The small module `Mathlib.Data.Fin.Init` proves rules for the bitwise exclusive 
 The module `Mathlib.Data.Fin.FlagRange` turns a tuple into a maximal chain. Let $f : \operatorname{Fin}(n + 1) \to \alpha$ in a bounded partial order, with $f_0 = \bot$, $f_n = \top$, and $f_{k + 1}$ a weak cover of $f_k$ for each $k$: $f_k \leq f_{k + 1}$ with no element strictly between. Then `IsMaxChain.range_fin_of_covBy` says that the range of $f$ is a maximal chain, and `Flag.rangeFin` is this range as a `Flag`. For example, the subspaces $0 = V_0 \subset V_1 \subset \dots \subset V_n = V$ of a vector space $V$ with $\dim V_k = k$ form a maximal chain of subspaces.
 
 #### Fin2
+
+**Definition (Fin2).** The type $\operatorname{Fin2}(n)$ is generated by two rules: $\operatorname{Fin2}(n + 1)$ has an element $0$, and each $i \in \operatorname{Fin2}(n)$ gives a successor $\operatorname{fs}(i) \in \operatorname{Fin2}(n + 1)$. The value $\operatorname{toNat}$ is $0$ at $0$ and $\operatorname{toNat}(i) + 1$ at $\operatorname{fs}(i)$.
+
+**Proposition.** For each $i \in \operatorname{Fin2}(n)$, $\operatorname{toNat}(i) < n$.
+
+*Proof.* By induction on $i$. The element $0$ of $\operatorname{Fin2}(n + 1)$ has value $0 < n + 1$. If $\operatorname{toNat}(i) < n$, then $\operatorname{toNat}(\operatorname{fs}(i)) = \operatorname{toNat}(i) + 1 < n + 1$. $\square$
+
+- `Fin2.fz`: the constructor for $0$; the successor constructor is `Fin2.fs`.
+- `Fin2.toNat`: the value of an element, as above.
+- `Fin2.optOfNat`: the element with a given value $m$, or `none` if $m \geq n$.
+- `Fin2.IsLT`: a class that holds a proof of $m < n$, with instances that instance search can chain.
+- `Fin2.ofNat'`: the element with the value $m$, with the bound found by `Fin2.IsLT`.
+- `Fin2.left`: the inclusion $\operatorname{Fin2}(n) \to \operatorname{Fin2}(k + n)$ that keeps the value.
 
 The module `Mathlib.Data.Fin.Fin2` defines `Fin2 n`, an inductive type with two constructors: `fz : Fin2 (n + 1)` for $0$ and `fs : Fin2 n → Fin2 (n + 1)` for the successor. A function on `Fin2 n` is defined by pattern matching on these constructors, with no proof of a bound. This suits definitions by recursion on $n$, for example in the theory of polynomial functors. The conversions are `Fin2.toNat`, `Fin2.optOfNat`, `Fin2.toFin` and `Fin2.ofFin`, and `Fin2.equivFin` is the equivalence with `Fin n`. The class `Fin2.IsLT` lets `Fin2.ofNat'` find the proof of $m < n$ by instance search. The maps `Fin2.add`, `Fin2.left`, `Fin2.remapLeft`, `Fin2.insertPerm` and `Fin2.rev` copy the maps of `Fin`. The eliminators are `Fin2.cases'` and `Fin2.elim0`.
 
