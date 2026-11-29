@@ -9,8 +9,8 @@ modules:
   - Mathlib.Data.Int.Associated
   - Mathlib.Data.Int.NatPrime
 explains:
-  E3: [Nat.Prime, Nat.exists_infinite_primes, Nat.primeFactorsList]
-  E2: [Nat.Prime.two_le, Nat.Prime.dvd_mul, Nat.minFac, Nat.minFac_prime, Nat.exists_prime_and_dvd, Nat.prime_def_lt, Nat.minFac_sq_le_self, Nat.Prime.coprime_iff_not_dvd, Nat.Prime.dvd_of_dvd_pow, Nat.not_bddAbove_setOfPred_prime, Nat.prod_primeFactorsList, Nat.primeFactorsList_unique]
+  E3: [Nat.Prime, Nat.exists_infinite_primes, Nat.primeFactorsList, Nat.primeFactorsList_unique]
+  E2: [Nat.Prime.two_le, Nat.Prime.dvd_mul, Nat.minFac, Nat.minFac_prime, Nat.exists_prime_and_dvd, Nat.prime_def_lt, Nat.minFac_sq_le_self, Nat.Prime.coprime_iff_not_dvd, Nat.Prime.dvd_of_dvd_pow, Nat.not_bddAbove_setOfPred_prime, Nat.prod_primeFactorsList]
   E1: auto
 families: []
 requires: [V02.C01]
@@ -123,6 +123,8 @@ The statement is `∀ n, ∃ p, n ≤ p ∧ p.Prime`, with `≤` in place of `<`
 
 Uniqueness, by induction on the length $r$ of the first list. Suppose $p_1 \cdots p_r = q_1 \cdots q_s$, with all $p_i$ and $q_j$ prime. If $r = 0$, the product is $1$. A nonempty product of primes is at least $2$, so $s = 0$ and the lists are equal. If $r \geq 1$, then $p_1$ divides $q_1 \cdots q_s$, so $s \geq 1$, and the general form of Euclid's lemma gives $p_1 \mid q_j$ for some $j$. The only divisors of $q_j$ are $1$ and $q_j$, and $p_1 \neq 1$, so $p_1 = q_j$. Cancel this factor on both sides, which is possible because $p_1 \neq 0$. The result is an equality of a product of $r - 1$ primes with the product of the $q_i$ with $i \neq j$. By the hypothesis, these two lists are the same up to order. Add back $p_1 = q_j$. $\square$
 
+The words "the same up to order" have a precise meaning: one list is a permutation of the other. A list $l'$ is a permutation of $l$ if a bijection $\sigma$ of the positions gives $l'_i = l_{\sigma(i)}$ for each position $i$. Two lists are permutations of each other if and only if each value occurs the same number of times in both. The induction above builds the permutation: it matches $p_1$ with $q_j$, and it matches the other positions by the permutation of the hypothesis. Since `Nat.primeFactorsList n` is one prime factorization of $n$, each prime factorization of $n$ is a permutation of it.
+
 ::: mathlib
 `Nat.primeFactorsList_unique` · `Mathlib.Data.Nat.Factors`
 
@@ -149,6 +151,8 @@ The least factor of $91$ is $7$, and it is prime. The second part uses `Nat.minF
 
 **Example (A factorization).** Factor $360$ with the least factor at each step: $360 = 2 \cdot 180 = 2 \cdot 2 \cdot 90 = 2 \cdot 2 \cdot 2 \cdot 45 = 2^3 \cdot 3 \cdot 15 = 2^3 \cdot 3^2 \cdot 5$. So `Nat.primeFactorsList 360 = [2, 2, 2, 3, 3, 5]`, `Nat.primeFactors 360 = {2, 3, 5}`, and the factorization gives the exponents $3, 2, 1$.
 
+**Example (Uniqueness up to order).** The list $(3, 2, 5, 2, 3, 2)$ contains only primes, and its product is $3 \cdot 2 \cdot 5 \cdot 2 \cdot 3 \cdot 2 = 360$. By the uniqueness theorem it is a permutation of $(2, 2, 2, 3, 3, 5)$. Indeed $2$ occurs three times, $3$ twice and $5$ once in both lists. The list $(4, 9, 10)$ also has the product $360$, but it is not a permutation of $(2, 2, 2, 3, 3, 5)$. The theorem does not apply, because $4$, $9$ and $10$ are not prime.
+
 **Example (Euclid's numbers).** The number $m$ of the proof need not be prime; only its prime factors are new. With the product of the first primes in place of $n!$: $2 \cdot 3 \cdot 5 \cdot 7 \cdot 11 + 1 = 2311$ is prime, but $2 \cdot 3 \cdot 5 \cdot 7 \cdot 11 \cdot 13 + 1 = 30031 = 59 \cdot 509$.
 
 <?lean MathlibHandbook/V02/C02/Examples.lean#infinite?>
@@ -172,6 +176,7 @@ Two modules pass from `ℕ` to `ℤ`. `Mathlib.Data.Int.Associated` has one lemm
 7. (L) Prove that for each $n$ there is a prime $p > n$. The solution is `exists_prime_gt`.
 8. (L) Prove that $221$ is not prime. The solution is `not_prime_221`.
 9. (L) Prove that each $n \neq 1$ has a prime divisor. The solution is `exists_prime_dvd`.
+10. (B) Let $l$ and $l'$ be lists of primes with the same product. Prove that $l'$ is a permutation of $l$. Deduce that the number of prime factors of $n$, counted with multiplicity, does not depend on the factorization. *Hint.* Apply the uniqueness theorem to both lists and the same $n$.
 
 ### Notes and history
 

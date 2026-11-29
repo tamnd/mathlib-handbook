@@ -5,8 +5,8 @@ modules:
   - Mathlib.Data.Nat.GCD.Basic
   - Mathlib.Data.Int.GCD
 explains:
-  E3: [Nat.gcd_eq_gcd_ab, Int.gcd_eq_gcd_ab]
-  E2: [Nat.gcdA, Nat.gcdB, Nat.xgcd, Nat.xgcd_val, Nat.gcd_greatest, Int.gcd_dvd_iff, Int.gcd_least_linear, Nat.Coprime.dvd_mul_left, Nat.Coprime.dvd_mul_right, Nat.Coprime.lcm_eq_mul, Nat.exists_mul_mod_eq_one_of_coprime]
+  E3: [Nat.gcd_eq_gcd_ab, Int.gcd_eq_gcd_ab, Nat.xgcd]
+  E2: [Nat.gcdA, Nat.gcdB, Nat.xgcd_val, Nat.xgcdAux, Nat.gcd_greatest, Int.gcd_dvd_iff, Int.gcd_least_linear, Nat.Coprime.dvd_mul_left, Nat.Coprime.dvd_mul_right, Nat.Coprime.lcm_eq_mul, Nat.exists_mul_mod_eq_one_of_coprime]
   E1: auto
 families: []
 requires: [V02.C01]
@@ -53,6 +53,20 @@ The core of Lean defines `Nat.gcd` by Euclid's algorithm, below, and proves the 
 <?decl Nat.gcd_greatest?>
 :::
 
+**Definition (Extended Euclidean algorithm).** The algorithm works on two triples $(r, s, t)$ and $(r', s', t')$, with $r, r' \in \mathbb{N}$ and $s, t, s', t' \in \mathbb{Z}$. If $r = 0$, it returns $(r', s', t')$. If $r > 0$, let $q = \lfloor r' / r \rfloor$, and continue with the triples
+$$(r' \bmod r, \; s' - q s, \; t' - q t) \quad \text{and} \quad (r, s, t).$$
+For $a, b \in \mathbb{N}$, start with $(a, 1, 0)$ and $(b, 0, 1)$. The last two entries of the result are the pair $\operatorname{xgcd}(a, b) \in \mathbb{Z} \times \mathbb{Z}$.
+
+The first entries follow Euclid's algorithm on $(a, b)$, so the algorithm stops, and it returns $\gcd(a, b)$ as its first entry. The other entries keep the coefficients of $a$ and $b$ that give the first entry. So the pair is a solution of Bézout's identity, and the lemma after Bézout's identity below proves this. For example $\operatorname{xgcd}(0, b) = (0, 1)$, since the algorithm stops at once with $(b, 0, 1)$.
+
+::: mathlib
+`Nat.xgcd` · `Mathlib.Data.Int.GCD`
+
+The loop is the helper `Nat.xgcdAux r s t r' s' t'`, defined by strong recursion on `r`, and `Nat.xgcd a b` is the second component of `Nat.xgcdAux a 1 0 b 0 1`. The step for `0 < r` is `Nat.xgcdAux_rec`, and `Nat.xgcdAux_val` says that the result is `(Nat.gcd a b, Nat.xgcd a b)`.
+
+<?decl Nat.xgcd?>
+:::
+
 ### Theorems and proofs
 
 **Theorem (Division algorithm).** Let $a, b \in \mathbb{N}$ with $b > 0$. There are unique $q, r \in \mathbb{N}$ with $a = bq + r$ and $r < b$.
@@ -78,6 +92,12 @@ The induction is also the proof that the algorithm stops: the first argument dec
 The extended Euclidean algorithm computes the coefficients: if $\gcd(r, a) = rx' + ay'$ with $r = b - a \lfloor b / a \rfloor$, then
 $$\gcd(a, b) = (b - a \lfloor b / a \rfloor) x' + a y' = a (y' - \lfloor b / a \rfloor x') + b x'.$$
 For $a = 0$, $\gcd(0, b) = 0 \cdot 0 + b \cdot 1$.
+
+**Lemma (The extended algorithm is correct).** For $a, b \in \mathbb{N}$, let $\operatorname{xgcd}(a, b) = (x, y)$. Then $\gcd(a, b) = ax + by$.
+
+*Proof.* Call a triple $(r, s, t)$ good if $r = as + bt$. The start triples $(a, 1, 0)$ and $(b, 0, 1)$ are good. Suppose that $(r, s, t)$ and $(r', s', t')$ are good, with $r > 0$ and $q = \lfloor r' / r \rfloor$. Then
+$$r' \bmod r = r' - q r = (a s' + b t') - q (a s + b t) = a (s' - q s) + b (t' - q t),$$
+so the new triple is good. By strong induction on the first entry $r$, each pair of good triples gives a good result. The first entry of the result is $\gcd(a, b)$, because the first entries follow Euclid's algorithm and Euclid's step keeps the common divisors at each step. So $(\gcd(a, b), x, y)$ is good, which is the claim. $\square$
 
 ::: mathlib
 `Nat.gcd_eq_gcd_ab` · `Mathlib.Data.Int.GCD`
@@ -129,6 +149,10 @@ Check: $4 \cdot 252 = 1008$ and $5 \cdot 198 = 990$. The coefficients are not un
 
 <?lean MathlibHandbook/V02/C02/Examples.lean#bezout?>
 
+**Example (The extended algorithm on 252 and 198).** Write the triples $(r, s, t)$ in the order in which the algorithm makes them. They are $(252, 1, 0)$, $(198, 0, 1)$, $(54, 1, -1)$, $(36, -3, 4)$, $(18, 4, -5)$ and $(0, -11, 14)$. The first step has $q = \lfloor 198 / 252 \rfloor = 0$ and only swaps the two triples. The next quotients are $1, 3, 1, 2$, the quotients of Euclid's algorithm above. The algorithm stops at $r = 0$ and returns $(18, 4, -5)$, so $\operatorname{xgcd}(252, 198) = (4, -5)$. This is the pair that the computation by hand found. Each triple is good: for example $36 = 252 \cdot (-3) + 198 \cdot 4$, and $0 = 252 \cdot (-11) + 198 \cdot 14$.
+
+**Example (A zero argument).** For $b > 0$, the algorithm on $(b, 0)$ makes the triples $(b, 1, 0)$, $(0, 0, 1)$, and then stops with $(b, 1, 0)$. So $\operatorname{xgcd}(b, 0) = (1, 0)$, and $\gcd(b, 0) = b \cdot 1 + 0 \cdot 0$. With the first argument $0$ the result is $(0, 1)$, the values of `Nat.gcdA_zero_left` and `Nat.gcdB_zero_left`.
+
 **Example (Junk values).** In Lean, `7 / 0 = 0`, `7 % 0 = 7` and `Nat.gcd 0 0 = 0`. The identity `0 * (7 / 0) + 7 % 0 = 7` holds. The bound `7 % 0 < 0` is false, and this is why `Nat.mod_lt` asks for `0 < b`.
 
 **Counterexample (Gauss's lemma needs coprimality).** The number $6$ divides $4 \cdot 3 = 12$, but $6 \nmid 4$ and $6 \nmid 3$. Here $\gcd(6, 3) = 3 \neq 1$ and $\gcd(6, 4) = 2 \neq 1$, so the lemma does not apply to either factor.
@@ -146,6 +170,7 @@ The core of Lean has the lemmas `Nat.div_add_mod`, `Nat.mod_lt`, `Nat.gcd_comm` 
 5. (B) Prove that if $a$ and $b$ are coprime, $a \mid c$ and $b \mid c$, then $ab \mid c$. *Hint.* Write $c = au$ and apply Gauss's lemma to $b \mid au$.
 6. (B) Show that the equation $ax + by = c$ has a solution in integers if and only if $\gcd(a, b) \mid c$. Find all solutions of $6x + 10y = 14$. *Hint.* The difference of two solutions is a solution of $6x + 10y = 0$.
 7. (C) Prove that if Euclid's algorithm on $(a, b)$ with $a > b$ takes $k$ divisions, then $b \geq F_{k+1}$, where $F_n$ are the Fibonacci numbers. *Hint.* Induction on $k$; each quotient is at least $1$.
+8. (B) Run the extended Euclidean algorithm on $(13, 8)$, write all triples, and find $\operatorname{xgcd}(13, 8)$. Check that the result solves $13x + 8y = 1$. *Hint.* All quotients after the first are $1$, except the last.
 
 ### Notes and history
 
