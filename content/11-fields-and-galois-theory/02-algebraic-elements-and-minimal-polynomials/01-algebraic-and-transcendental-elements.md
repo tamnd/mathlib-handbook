@@ -14,8 +14,23 @@ modules:
   - Mathlib.RingTheory.Algebraic.LinearIndependent
 explains:
   E3: [IsAlgebraic, Transcendental, Algebra.IsAlgebraic, Algebra.IsAlgebraic.trans, IsAlgebraic.of_finite]
-  E2: [Algebra.IsAlgebraic.of_finite, IsAlgebraic.add, IsAlgebraic.inv, isAlgebraic_iff_isIntegral, transcendental_iff_injective, isAlgebraic_iff_not_injective, Polynomial.transcendental_X, IsAlgebraic.tower_top, Transcendental.of_tower_top, Subalgebra.algebraicClosure, Algebra.isAlgebraic_adjoin_iff, Subalgebra.isField_of_algebraic, Algebra.IsAlgebraic.cardinalMk_le_max, AlgebraicIndependent, IsTranscendenceBasis, exists_isTranscendenceBasis, IsTranscendenceBasis.isAlgebraic, Fintype.isPrimePow_card_of_field]
+  E2: [Algebra.IsAlgebraic.of_finite, IsAlgebraic.add, IsAlgebraic.inv, isAlgebraic_iff_isIntegral, transcendental_iff_injective, isAlgebraic_iff_not_injective, Polynomial.transcendental_X, IsAlgebraic.tower_top, Transcendental.of_tower_top, Subalgebra.algebraicClosure, Algebra.isAlgebraic_adjoin_iff, Subalgebra.isField_of_algebraic, Algebra.IsAlgebraic.cardinalMk_le_max, IsTranscendenceBasis, exists_isTranscendenceBasis, IsTranscendenceBasis.isAlgebraic, Fintype.isPrimePow_card_of_field, Algebra.denominator, Algebra.natDenominator, Algebra.denominator_dvd_iff, IsAlgebraic.denominator_ne_zero, Algebra.IsIntegral.isAlgebraic, Algebra.isAlgebraic_iff_isIntegral, IsAlgebraic.exists_integral_multiple, IsAlgebraic.iff_exists_smul_integral, IsIntegral.isAlgebraic, Transcendental.extendScalars]
   E1: auto
+lower:
+  Algebra.IsAlgebraic.of_finite: "the instance form of IsAlgebraic.of_finite for the whole algebra"
+  isAlgebraic_iff_isIntegral: "part 2 of the proposition Algebraic and integral, a division by the leading coefficient"
+  Subalgebra.algebraicClosure: "the version over a ring of the theorem that the algebraic elements form a field"
+  Algebra.denominator: "a tool for clearing denominators over a principal ideal ring, used in number theory more than in field theory"
+  Algebra.natDenominator: "the version over the integers of Algebra.denominator"
+  Algebra.denominator_dvd_iff: "the property that defines Algebra.denominator"
+  IsAlgebraic.denominator_ne_zero: "a direct consequence of IsAlgebraic.exists_integral_multiple"
+  Algebra.IsIntegral.isAlgebraic: "the instance form of IsIntegral.isAlgebraic"
+  Algebra.isAlgebraic_iff_isIntegral: "the version for algebras of isAlgebraic_iff_isIntegral"
+  IsAlgebraic.exists_integral_multiple: "part 3 of the proposition Algebraic and integral, with a proof of two sentences"
+  IsAlgebraic.iff_exists_smul_integral: "part 3 of the proposition Algebraic and integral over a reduced ring, a short computation"
+  IsIntegral.isAlgebraic: "part 1 of the proposition Algebraic and integral, since a monic polynomial is nonzero"
+  Transcendental.extendScalars: "the contrapositive of the transitivity of algebraic extensions"
+  exists_isTranscendenceBasis: "the existence part of the theorem Transcendence bases, by the lemma of Zorn, proved in Section 4"
 families: []
 requires: [V11.C01, V06.C05]
 reads_with: ["MIL"]
@@ -68,6 +83,16 @@ Equivalently, $\alpha$ is transcendental if the evaluation map $K[X] \to L$, $p 
 <?decl Algebra.IsAlgebraic?>
 :::
 
+**Definition (Denominator).** Let $R$ be a principal ideal ring and $x$ an element of an $R$-algebra $S$. The elements of $S$ that are integral over $R$ form a subring (Volume 10, Chapter 1), so the $r \in R$ such that $r x$ is integral over $R$ form an ideal of $R$. The denominator of $x$ is a generator $d$ of this ideal. So $d$ divides $r$ if and only if $r x$ is integral. Over $R = \mathbb{Z}$ the natural denominator is $|d|$.
+
+::: mathlib
+`Algebra.denominator` · `Mathlib.RingTheory.Algebraic.Denominator`
+
+`Algebra.denominator R x` is `Submodule.IsPrincipal.generator` of the colon ideal of the integral closure by `{x}`. The property of the definition is `Algebra.denominator_dvd_iff`: `denominator R x ∣ r ↔ IsIntegral R (r • x)`. The version over `ℤ` is `Algebra.natDenominator x : ℕ`, the `natAbs` of `denominator ℤ x`.
+
+<?decl Algebra.denominator?>
+:::
+
 ### Theorems and proofs
 
 **Theorem (Algebraic and finite).** Let $L/K$ be an extension and $\alpha \in L$. The following are equivalent.
@@ -97,6 +122,23 @@ The statement is `IsAlgebraic.of_finite R e : IsAlgebraic R e`, under `[Module.F
 <?decl IsAlgebraic.of_finite?>
 :::
 
+**Proposition (Algebraic and integral).** Let $R$ be a commutative ring and $x$ an element of an $R$-algebra $A$.
+1. If $R$ is not the zero ring and $x$ is integral over $R$, then $x$ is algebraic over $R$.
+2. Over a field $K$, $x$ is algebraic if and only if $x$ is integral.
+3. If $x$ is algebraic over $R$, then $r x$ is integral over $R$ for some nonzero $r \in R$. If $R$ is reduced, the converse is true.
+
+*Proof.* (1) A monic polynomial is nonzero when $1 \neq 0$. (2) Divide a nonzero polynomial by its leading coefficient. (3) Let $p = \sum_{k=0}^n a_k X^k$ with $a_n \neq 0$ and $p(x) = 0$. Multiply $p(x) = 0$ by $a_n^{n-1}$: then $y = a_n x$ satisfies $y^n + \sum_{k<n} a_k a_n^{n-1-k} y^k = 0$, a monic equation. Conversely, if $q$ is monic of degree $m$ with $q(r x) = 0$, then $x$ is a root of $q(rX)$, whose leading coefficient $r^m$ is nonzero when $R$ is reduced. $\square$
+
+For a principal ideal ring $R$, part 3 says that an algebraic $x$ has a nonzero denominator. For a transcendental $x$ no nonzero multiple is integral, and the denominator is $0$.
+
+::: mathlib
+`IsAlgebraic.iff_exists_smul_integral` · `Mathlib.RingTheory.Algebraic.Integral`
+
+Under `[IsReduced R]`, the statement `IsAlgebraic R z ↔ ∃ y ≠ (0 : R), IsIntegral R (y • z)`. The forward direction alone, without the hypothesis, is `IsAlgebraic.exists_integral_multiple`. Part 1 is `IsIntegral.isAlgebraic`, with the instance `Algebra.IsIntegral.isAlgebraic` for algebras. Part 2 is `isAlgebraic_iff_isIntegral`, and `Algebra.isAlgebraic_iff_isIntegral` for algebras. The nonzero denominator is `IsAlgebraic.denominator_ne_zero`.
+
+<?decl IsAlgebraic.iff_exists_smul_integral?>
+:::
+
 **Theorem (The algebraic elements form a field).** Let $L/K$ be an extension. The set $A$ of elements of $L$ that are algebraic over $K$ is an intermediate field.
 
 *Proof.* Let $\alpha, \beta \in A$. The element $\beta$ is algebraic over $K$, so also over $K(\alpha)$, with the same polynomial. By the theorem, $K(\alpha)/K$ and $K(\alpha)(\beta)/K(\alpha)$ are finite. By the tower law, $K(\alpha, \beta)/K$ is finite. By the corollary, each element of $K(\alpha, \beta)$ is algebraic over $K$. This includes $\alpha \pm \beta$, $\alpha\beta$ and, for $\alpha \neq 0$, $\alpha^{-1}$. Each $a \in K$ is a root of $X - a$. $\square$
@@ -117,6 +159,12 @@ The statement is `Algebra.IsAlgebraic.trans R S A : Algebra.IsAlgebraic R A` for
 <?decl Algebra.IsAlgebraic.trans?>
 :::
 
+**Corollary (Transcendental over an algebraic subring).** Let $K \subseteq L \subseteq M$ be fields with $L/K$ algebraic, and let $\gamma \in M$ be transcendental over $K$. Then $\gamma$ is transcendental over $L$.
+
+*Proof.* If $\gamma$ were algebraic over $L$, then the proof of the theorem, applied to $\gamma$ alone, would make $\gamma$ algebraic over $K$. $\square$
+
+In Mathlib this is `Transcendental.extendScalars`, for an algebraic $R$-algebra $S$ with no zero divisors in place of $L$.
+
 **Theorem (Countability).** The set of algebraic numbers is countable. So there are transcendental real numbers, and they form an uncountable set.
 
 *Proof.* The polynomials of degree at most $n$ correspond to $\mathbb{Q}^{n+1}$, so $\mathbb{Q}[X]$ is countable. A nonzero polynomial has finitely many roots in $\mathbb{C}$ (Volume 6, Chapter 5), so the algebraic numbers form a countable union of finite sets. Since $\mathbb{R}$ is uncountable, the rest is uncountable. $\square$
@@ -127,7 +175,7 @@ In Mathlib, the theorem is `Algebraic.countable`, and `Algebra.IsAlgebraic.cardi
 
 **Theorem (Transcendence bases).** Each extension $L/K$ has a transcendence basis, and any two have the same cardinality.
 
-The existence follows from the lemma of Zorn: a maximal algebraically independent family is a transcendence basis. The equality of the cardinalities uses an exchange argument, as for bases of vector spaces. This volume uses the theorem only in Chapter 3, to classify algebraically closed fields, and does not prove it. The common cardinality is the transcendence degree.
+The existence follows from the lemma of Zorn: a maximal algebraically independent family is a transcendence basis. The equality of the cardinalities uses an exchange argument, as for bases of vector spaces. Section 4 proves the theorem and treats algebraic independence in full. Chapter 3 uses the theorem to classify the algebraically closed fields. The common cardinality is the transcendence degree.
 
 ::: mathlib
 `IsTranscendenceBasis` · `Mathlib.RingTheory.AlgebraicIndependent.Defs`
@@ -153,7 +201,7 @@ Three lemmas connect algebraicity to the structure of subalgebras. `Algebra.isAl
 
 For finite fields, `Fintype.isPrimePow_card_of_field` says that the size of a finite field is a prime power.
 
-An algebraic element over a principal ideal ring has a denominator. For $R$ a principal ideal ring and $x$ in an $R$-algebra $S$, `Algebra.denominator R x` is a generator of the ideal of the $r \in R$ such that $r x$ is integral over $R$. So `Algebra.denominator_dvd_iff` says that the denominator divides $r$ if and only if `IsIntegral R (r • x)`, and `Algebra.isIntegral_denominator_smul` says that the denominator itself clears $x$. Over $\mathbb{Z}$, `Algebra.natDenominator x` is the absolute value of this generator. The definition makes sense for every $x$, but `IsAlgebraic.denominator_ne_zero` needs $x$ algebraic: for a transcendental $x$ no nonzero multiple is integral, and the denominator is the junk value $0$. For example, $x = 1/2 \in \mathbb{Q}$ has the denominator $\pm 2$ over $\mathbb{Z}$.
+For the denominator, `Algebra.isIntegral_denominator_smul` says that the denominator itself clears $x$. The definition makes sense for every $x$; for a transcendental $x$ the denominator is the junk value $0$. For example, $x = 1/2 \in \mathbb{Q}$ has the denominator $\pm 2$ over $\mathbb{Z}$.
 
 The module `Mathlib.RingTheory.Algebraic.Pi` makes the functions $S \to T$ into an algebra over $R[X]$, with a polynomial acting by evaluation: `polynomial_smul_apply'` says $(p \cdot f)(x) = p(x) \cdot f(x)$, and `Polynomial.algebraMap_pi_self_eq_eval` says that the algebra map $R[X] \to (R \to R)$ sends $p$ to the function $z \mapsto p(z)$. The structures `Polynomial.algebraPi` and `Polynomial.hasSMulPi` are not global instances, because they would clash with the pointwise action `Pi.instSMul`. A proof that needs them declares them as local instances. A small fact about transcendental elements is `Transcendental.linearIndependent_sub_inv`: if $x$ is transcendental over a field $F$, then the elements $(x - a)^{-1}$ for $a \in F$ are linearly independent over $F$. In particular, an extension with a transcendental element has dimension at least $|F|$.
 

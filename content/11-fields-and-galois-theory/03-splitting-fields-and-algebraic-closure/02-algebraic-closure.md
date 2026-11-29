@@ -12,8 +12,15 @@ modules:
   - Mathlib.FieldTheory.IsAlgClosed.Spectrum
 explains:
   E3: [IsAlgClosed, IsAlgClosure, AlgebraicClosure, IsAlgClosed.lift, IsAlgClosure.equiv, algebraicClosure]
-  E2: [IsAlgClosed.exists_root, IsAlgClosed.of_exists_root, IsAlgClosed.splits, IsAlgClosed.degree_eq_one_of_irreducible, IsAlgClosed.algebraMap_bijective_of_isIntegral, IsAlgClosure.of_splits, AlgebraicClosure.maxIdeal, AlgebraicClosure.spanCoeffs, AlgebraicClosure.spanCoeffs_ne_top, AlgebraicClosure.subProdXSubC, AlgebraicClosure.Vars, AlgebraicClosure.Monics, AlgebraicClosure.toSplittingField, mem_algebraicClosure_iff, IsAlgClosed.algebraicClosure_eq_bot_iff, IntermediateField.exists_algHom_of_splits, IsAlgClosed.ringEquiv_of_equiv_of_char_eq, IsAlgClosed.equivOfTranscendenceBasis, IsRealClosed]
+  E2: [IsAlgClosed.exists_root, IsAlgClosed.of_exists_root, IsAlgClosed.splits, IsAlgClosed.degree_eq_one_of_irreducible, IsAlgClosed.algebraMap_bijective_of_isIntegral, IsAlgClosure.of_splits, AlgebraicClosure.maxIdeal, AlgebraicClosure.spanCoeffs, AlgebraicClosure.spanCoeffs_ne_top, AlgebraicClosure.subProdXSubC, AlgebraicClosure.Vars, AlgebraicClosure.Monics, AlgebraicClosure.toSplittingField, mem_algebraicClosure_iff, IsAlgClosed.algebraicClosure_eq_bot_iff, IntermediateField.exists_algHom_of_splits, IsAlgClosed.ringEquiv_of_equiv_of_char_eq, IsAlgClosed.equivOfTranscendenceBasis, IsRealClosed, spectrum.map_polynomial_aeval_of_degree_pos, spectrum.subset_polynomial_aeval, spectrum.map_polynomial_aeval_of_nonempty, spectrum.nonempty_of_isAlgClosed_of_finiteDimensional]
   E1: auto
+lower:
+  spectrum.map_polynomial_aeval_of_degree_pos: "the polynomial spectral mapping theorem, a use of algebraic closedness in linear algebra and not a result on field extensions; spectral theory is its home"
+  spectrum.subset_polynomial_aeval: "the easy inclusion of spectrum.map_polynomial_aeval_of_degree_pos, true over any field"
+  spectrum.map_polynomial_aeval_of_nonempty: "a variant of spectrum.map_polynomial_aeval_of_degree_pos that allows a constant polynomial"
+  spectrum.nonempty_of_isAlgClosed_of_finiteDimensional: "the existence of an eigenvalue, a use of algebraic closedness in linear algebra and not a result on field extensions"
+  IsAlgClosure.of_splits: "the criterion of the lemma on splitting over the base, a step of the proof that AlgebraicClosure is an algebraic closure"
+  IsAlgClosed.equivOfTranscendenceBasis: "the first half of the classification of algebraically closed fields, a corollary of IsAlgClosure.equiv for the field of rational functions on a transcendence basis"
 families: []
 requires: [V11.C02]
 reads_with: ["MIL"]
@@ -136,6 +143,31 @@ The isomorphism is not unique. Complex conjugation restricts to a nontrivial aut
 
 For the first statement, a bijection of transcendence bases gives an isomorphism of the fields $P(S)$ of rational functions, and each field is an algebraic closure of $P(S)$, so the uniqueness corollary applies. In Mathlib the two statements are `IsAlgClosed.equivOfTranscendenceBasis` and `IsAlgClosed.ringEquiv_of_equiv_of_char_eq`.
 
+**Proposition (Polynomial spectral mapping).** Let $A$ be an algebra over a field $k$, $a \in A$ and $p \in k[X]$. The spectrum $\sigma(a)$ is the set of the $\lambda \in k$ such that $a - \lambda$ is not invertible in $A$.
+1. $p(\sigma(a)) \subseteq \sigma(p(a))$.
+2. If $k$ is algebraically closed and $\deg p > 0$, then $\sigma(p(a)) = p(\sigma(a))$.
+3. If $k$ is algebraically closed and $\sigma(a)$ is not empty, then $\sigma(p(a)) = p(\sigma(a))$.
+
+*Proof.* (1) Let $\lambda \in \sigma(a)$. The polynomial $p - p(\lambda)$ has the root $\lambda$, so $p - p(\lambda) = (X - \lambda)\, q$ with $q \in k[X]$. Then $p(a) - p(\lambda) = (a - \lambda)\, q(a) = q(a)\, (a - \lambda)$. If $p(a) - p(\lambda)$ had an inverse $u$, then $q(a) u$ would be a right inverse and $u q(a)$ a left inverse of $a - \lambda$. So $p(\lambda) \in \sigma(p(a))$.
+
+(2) Let $\mu \in \sigma(p(a))$. Since $k$ is algebraically closed and $\deg(p - \mu) > 0$, $p - \mu = c \prod_i (X - \lambda_i)$ with $c \neq 0$. So $p(a) - \mu = c \prod_i (a - \lambda_i)$. The factors commute, so the product is invertible if each factor is. Thus some $a - \lambda_i$ is not invertible. Then $\lambda_i \in \sigma(a)$ and $\mu = p(\lambda_i)$. With (1) this gives the equality.
+
+(3) For $\deg p > 0$, use (2). Let $p = c$ be constant. Since $\sigma(a)$ is not empty, $A \neq 0$, so $\sigma(c) = \{c\}$, and $p(\sigma(a)) = \{c\}$ too. $\square$
+
+::: mathlib
+`spectrum.map_polynomial_aeval_of_degree_pos` · `Mathlib.FieldTheory.IsAlgClosed.Spectrum`
+
+The set `spectrum k (aeval a p)`, the spectrum of $p(a)$, equals the image of `spectrum k a` under `fun x ↦ eval x p`, for `[IsAlgClosed k]` and `0 < p.degree`, in a ring `A` with `[Algebra k A]`. Part 1 is `spectrum.subset_polynomial_aeval`, and part 3 is `spectrum.map_polynomial_aeval_of_nonempty`.
+
+<?decl spectrum.map_polynomial_aeval_of_degree_pos?>
+:::
+
+**Proposition (Eigenvalues exist).** Let $k$ be algebraically closed and $A \neq 0$ a $k$-algebra of finite dimension. Then each $a \in A$ has a nonempty spectrum.
+
+*Proof.* The powers $1, a, a^2, \dots$ are linearly dependent, so $p(a) = 0$ for some nonzero $p \in k[X]$. Since $A \neq 0$, $p$ is not a constant. Write $p = c \prod_i (X - \lambda_i)$. The product $c \prod_i (a - \lambda_i) = 0$ is not invertible, since $A \neq 0$, so some $a - \lambda_i$ is not invertible, and $\lambda_i \in \sigma(a)$. $\square$
+
+For a matrix algebra this is the existence of an eigenvalue of each square matrix over $\mathbb{C}$.
+
 ### Examples
 
 **Example (An algebraically closed field is infinite).** Let $M$ be a finite field with the elements $a_1, \dots, a_n$. The polynomial $f = (X - a_1)\cdots(X - a_n) + 1$ has degree $n \geq 1$, and $f(a_i) = 1$ for each $i$. So $f$ has no root, and $M$ is not algebraically closed. So the algebraic closure $\overline{\mathbb{F}}_p$ is infinite. Chapter 7 shows that it is the union of the finite fields $\mathbb{F}_{p^n}$. In Mathlib this is the instance `IsAlgClosed.instInfinite`.
@@ -148,7 +180,13 @@ For the first statement, a bijection of transcendence bases gives an isomorphism
 
 ### The library around it
 
-The module `Mathlib.FieldTheory.IsAlgClosed.Spectrum` uses algebraic closure for linear algebra. Let $A$ be an algebra over a field $k$ and $a \in A$. The spectrum $\sigma(a)$ is the set of $\lambda \in k$ such that $a - \lambda$ is not invertible. For a polynomial $p$, `spectrum.subset_polynomial_aeval` gives $p(\sigma(a)) \subseteq \sigma(p(a))$ over any field. Over an algebraically closed field, the spectral mapping theorem gives equality, $\sigma(p(a)) = p(\sigma(a))$, when $\deg p > 0$ (`spectrum.map_polynomial_aeval_of_degree_pos`) or when $\sigma(a)$ is nonempty (`spectrum.map_polynomial_aeval_of_nonempty`). *Proof sketch.* Let $\mu \in k$. Since $k$ is algebraically closed, $p - \mu = c \prod_i (X - \lambda_i)$ with $c \neq 0$, so $p(a) - \mu = c \prod_i (a - \lambda_i)$. The factors commute, so the product is invertible if and only if each factor is. Thus $\mu \in \sigma(p(a))$ if and only if some root $\lambda_i$ of $p - \mu$ lies in $\sigma(a)$, that is, $\mu \in p(\sigma(a))$. $\square$ The case of powers is `spectrum.map_pow_of_pos`. The module also proves `spectrum.nonempty_of_isAlgClosed_of_finiteDimensional`: in a nontrivial algebra of finite dimension over an algebraically closed field, each element has an eigenvalue. For an idempotent $e$, `IsIdempotentElem.spectrum_subset` gives $\sigma(e) \subseteq \{0, 1\}$.
+The module `Mathlib.FieldTheory.IsAlgClosed.Spectrum` holds the two propositions on the spectrum.
+
+- `spectrum.subset_polynomial_aeval`: the inclusion $p(\sigma(a)) \subseteq \sigma(p(a))$, over any field.
+- `spectrum.map_polynomial_aeval_of_nonempty`: the equality $\sigma(p(a)) = p(\sigma(a))$ over an algebraically closed field, for each $p$, when $\sigma(a)$ is not empty.
+- `spectrum.nonempty_of_isAlgClosed_of_finiteDimensional`: in a nontrivial algebra of finite dimension over an algebraically closed field, each element has a nonempty spectrum.
+
+The case of powers is `spectrum.map_pow_of_pos`. For an idempotent $e$, `IsIdempotentElem.spectrum_subset` gives $\sigma(e) \subseteq \{0, 1\}$.
 
 **Common errors of a learner.** The first error is to expect `IsAlgClosed.lift` to agree with a given embedding. It is arbitrary. The second error is to confuse `AlgebraicClosure K` with `algebraicClosure K E`. The third error is to use `IsAlgClosure ℚ ℂ`: it is false.
 

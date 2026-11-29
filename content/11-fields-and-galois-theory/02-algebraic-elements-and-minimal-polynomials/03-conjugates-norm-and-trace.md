@@ -14,8 +14,23 @@ modules:
   - Mathlib.FieldTheory.NormalizedTrace
 explains:
   E3: [IsConjRoot, Algebra.norm, Algebra.trace, Algebra.norm_eq_prod_roots, trace_eq_sum_roots, isConjRoot_iff_mem_minpoly_rootSet]
-  E2: [Algebra.norm_eq_matrix_det, Algebra.trace_eq_matrix_trace, Algebra.PowerBasis.norm_gen_eq_coeff_zero_minpoly, PowerBasis.trace_gen_eq_nextCoeff_minpoly, trace_eq_finrank_mul_minpoly_nextCoeff, Algebra.norm_norm, Algebra.trace_trace, Algebra.norm_algebraMap, Algebra.trace_algebraMap, Algebra.norm_eq_zero_iff, Algebra.traceForm, traceForm_nondegenerate, trace_eq_sum_embeddings, Algebra.norm_eq_prod_embeddings, Algebra.norm_eq_one_of_not_exists_basis, Algebra.trace_eq_zero_of_not_exists_basis, ConjRootClass, isConjRoot_of_algEquiv, Algebra.normalizedTrace]
+  E2: [Algebra.norm_eq_matrix_det, Algebra.trace_eq_matrix_trace, Algebra.PowerBasis.norm_gen_eq_coeff_zero_minpoly, PowerBasis.trace_gen_eq_nextCoeff_minpoly, trace_eq_finrank_mul_minpoly_nextCoeff, Algebra.norm_norm, Algebra.trace_trace, Algebra.norm_algebraMap, Algebra.trace_algebraMap, Algebra.norm_eq_zero_iff, Algebra.traceForm, traceForm_nondegenerate, trace_eq_sum_embeddings, Algebra.norm_eq_prod_embeddings, Algebra.norm_eq_one_of_not_exists_basis, Algebra.trace_eq_zero_of_not_exists_basis, ConjRootClass, isConjRoot_of_algEquiv, Algebra.normalizedTrace, notMem_iff_exists_ne_and_isConjRoot, isConjRoot_iff_exists_algEquiv, Algebra.normalizedTrace_self, Algebra.normalizedTrace_intermediateField, Algebra.normalizedTrace_trans, Module.Basis.traceDual, Module.Basis.traceDual_powerBasis_eq, Algebra.trace_algebraMap_of_basis, Algebra.trace_trace_of_basis]
   E1: auto
+lower:
+  Module.Basis.traceDual: "the dual basis of a nondegenerate bilinear form, used for discriminants in number theory"
+  Module.Basis.traceDual_powerBasis_eq: "an explicit formula for Module.Basis.traceDual, used in number theory for the different"
+  traceForm_nondegenerate: "a consequence of trace_eq_sum_embeddings and the independence of characters, with a proof of three sentences"
+  trace_eq_sum_embeddings: "the form of trace_eq_sum_roots for a separable extension, where each root is the image of one embedding"
+  Algebra.trace_algebraMap: "the formula for the trace of a scalar, a direct computation"
+  Algebra.trace_algebraMap_of_basis: "the version of Algebra.trace_algebraMap with an explicit basis"
+  Algebra.trace_trace: "the transitivity of the trace, a computation with a product basis"
+  Algebra.trace_trace_of_basis: "the version of Algebra.trace_trace with explicit bases"
+  Algebra.normalizedTrace: "a variant of Algebra.trace for algebraic extensions of infinite degree in characteristic zero: the trace over the simple extension divided by its degree"
+  Algebra.normalizedTrace_self: "the API of Algebra.normalizedTrace: its value for the trivial extension"
+  Algebra.normalizedTrace_intermediateField: "the API of Algebra.normalizedTrace: its compatibility with an intermediate field"
+  Algebra.normalizedTrace_trans: "the analogue for Algebra.normalizedTrace of the transitivity Algebra.trace_trace"
+  notMem_iff_exists_ne_and_isConjRoot: "a consequence of the theorem on the embeddings of a simple extension: a separable element outside K has a second root of its minimal polynomial"
+  isConjRoot_iff_exists_algEquiv: "the form for IsConjRoot of Normal.minpoly_eq_iff_mem_orbit, which Chapter 5, Section 1 proves"
 families: []
 requires: [V11.C01, V07.C05]
 reads_with: ["MIL"]
@@ -89,6 +104,30 @@ So $\alpha$ has exactly $\deg m$ images in $E$ when $m$ has $\deg m$ distinct ro
 <?decl IntermediateField.algHomAdjoinIntegralEquiv?>
 :::
 
+**Corollary.** Let $\alpha \in L$ be algebraic over $K$, and let $m_\alpha$ have $\deg m_\alpha$ distinct roots in $L$. Then $\alpha \notin K$ if and only if $\alpha$ has a conjugate $\beta \in L$ with $\beta \neq \alpha$.
+
+*Proof.* If $\alpha \in K$, then $m_\alpha = X - \alpha$, and $\alpha$ is its only root. If $\alpha \notin K$, then $\deg m_\alpha \ge 2$, so $m_\alpha$ has at least two distinct roots in $L$. A root $\beta \neq \alpha$ is a conjugate of $\alpha$, by the definition. $\square$
+
+::: mathlib
+`notMem_iff_exists_ne_and_isConjRoot` · `Mathlib.FieldTheory.Minpoly.IsConjRoot`
+
+The hypotheses are `IsSeparable K x` and that `minpoly K x` splits in `L`. The conclusion is `x ∉ ⊥ ↔ ∃ y, x ≠ y ∧ IsConjRoot K x y`, where `⊥` is the image of `K` in the lattice of intermediate fields.
+
+<?decl notMem_iff_exists_ne_and_isConjRoot?>
+:::
+
+**Proposition.** Let $L/K$ be a normal extension and $\alpha, \beta \in L$. Then $\beta$ is conjugate to $\alpha$ over $K$ if and only if $\sigma(\beta) = \alpha$ for some automorphism $\sigma$ of $L$ over $K$.
+
+*Proof idea.* An automorphism $\sigma$ over $K$ fixes the coefficients of $m_\beta$, so $m_\beta(\sigma(\beta)) = 0$, and $\sigma(\beta)$ is a conjugate of $\beta$. For the converse, the theorem above gives a $K$-embedding $K(\beta) \to L$ with $\beta \mapsto \alpha$. The theorem on conjugates of Chapter 5, Section 1 extends it to an automorphism of $L$ when $L/K$ is finite and normal. For an infinite normal extension, the same argument extends the embedding to $L$ by the extension theorem for algebraic closures (Chapter 3). $\square$
+
+::: mathlib
+`isConjRoot_iff_exists_algEquiv` · `Mathlib.FieldTheory.Minpoly.IsConjRoot`
+
+Under `[Normal K L]`, the statement `IsConjRoot K x y ↔ ∃ σ : Gal(L/K), σ y = x`. It is the form for `IsConjRoot` of `Normal.minpoly_eq_iff_mem_orbit`.
+
+<?decl isConjRoot_iff_exists_algEquiv?>
+:::
+
 **Theorem (Norm and trace from the minimal polynomial).** Let $L/K$ be finite, $\alpha \in L$, and $m_\alpha = X^n + c_{n-1}X^{n-1} + \dots + c_0$. Let $d = [L:K(\alpha)]$. Then the characteristic polynomial of $\mu_\alpha$ on $L$ is $m_\alpha^d$, and
 $$\operatorname{Tr}_{L/K}(\alpha) = -d\,c_{n-1}, \qquad N_{L/K}(\alpha) = \bigl((-1)^n c_0\bigr)^d.$$
 
@@ -123,11 +162,47 @@ The statement is `algebraMap K F (trace K L x) = finrank K⟮x⟯ L • ((minpol
 
 **Theorem (Transitivity).** For finite extensions $K \subseteq E \subseteq L$, $N_{L/K} = N_{E/K} \circ N_{L/E}$ and $\operatorname{Tr}_{L/K} = \operatorname{Tr}_{E/K} \circ \operatorname{Tr}_{L/E}$.
 
-The proof for the norm needs the determinant of a block matrix with commuting blocks, and this volume does not give it. In Mathlib it is `Algebra.trace_trace` and `Algebra.norm_norm`.
+*Proof idea.* For the trace, let $(e_i)$ be a basis of $E/K$ and $(f_j)$ a basis of $L/E$, so that $(e_i f_j)$ is a basis of $L/K$. Write $\alpha f_j = \sum_k a_{kj} f_k$ with $a_{kj} \in E$. The coefficient of $e_i f_j$ in $\alpha e_i f_j$ is the coefficient of $e_i$ in $a_{jj} e_i$. The sum over $i$ and $j$ is $\sum_j \operatorname{Tr}_{E/K}(a_{jj}) = \operatorname{Tr}_{E/K}(\operatorname{Tr}_{L/E}(\alpha))$. The proof for the norm needs the determinant of a block matrix with commuting blocks, and this volume does not give it. $\square$
+
+In Mathlib the transitivity is `Algebra.trace_trace` and `Algebra.norm_norm`; the version with explicit bases is `Algebra.trace_trace_of_basis`.
 
 **Definition (Trace form).** For $L/K$ finite, the trace form is the symmetric bilinear form $(x, y) \mapsto \operatorname{Tr}_{L/K}(xy)$ on $L$.
 
-Chapter 4 proves that the trace form is nondegenerate when $L/K$ is separable. In Mathlib it is `Algebra.traceForm`, and the result is `traceForm_nondegenerate`. For separable extensions the sums over roots become sums over embeddings into an algebraically closed field: `trace_eq_sum_embeddings` and `Algebra.norm_eq_prod_embeddings`.
+In Mathlib it is `Algebra.traceForm`. For separable extensions the sums over roots become sums over embeddings into an algebraically closed field $E$: by `trace_eq_sum_embeddings`, $\operatorname{Tr}_{L/K}(x) = \sum_\sigma \sigma(x)$, over the $K$-embeddings $\sigma \colon L \to E$, and `Algebra.norm_eq_prod_embeddings` is the analogue for the norm.
+
+**Proposition (Nondegenerate trace form).** Let $L/K$ be finite and separable. Then the trace form is nondegenerate.
+
+*Proof.* Let $x \neq 0$ with $\operatorname{Tr}(xy) = 0$ for each $y \in L$. With $y = x^{-1}z$, the trace is $0$ on $L$. By `trace_eq_sum_embeddings` the sum of the distinct embeddings $\sigma \colon L \to E$ is then $0$, which contradicts the independence of characters of Dedekind (Chapter 5, Section 2). $\square$
+
+**Definition (Trace dual basis).** Let $L/K$ be finite and separable and $(b_i)$ a basis of $L/K$. The trace dual basis is the basis $(b_i^\vee)$ with $\operatorname{Tr}(b_i^\vee b_j) = 1$ for $i = j$ and $0$ for $i \neq j$. It exists and is unique by the proposition.
+
+**Proposition (Dual of a power basis).** Let $L = K(\alpha)$ be separable over $K$, $f$ the minimal polynomial of $\alpha$, of degree $n$, and $f/(X - \alpha) = \sum_{i<n} a_i X^i$ in $L[X]$. Then the trace dual basis of $1, \alpha, \dots, \alpha^{n-1}$ is $(a_i / f'(\alpha))$.
+
+*Proof idea.* For $j < n$, interpolation at the $n$ distinct roots $\sigma(\alpha)$ of $f$ gives $\sum_\sigma \sigma\big(f/(X - \alpha)\big)\,\sigma(\alpha)^j / \sigma(f'(\alpha)) = X^j$. The coefficient of $X^i$ is $\operatorname{Tr}(a_i \alpha^j / f'(\alpha))$. $\square$
+
+::: mathlib
+`Module.Basis.traceDual_powerBasis_eq` · `Mathlib.RingTheory.Trace.Basic`
+
+The dual basis is `b.traceDual`, defined by `Module.Basis.traceDual` from `traceForm_nondegenerate`. For a power basis `pb`, the value at `i` is `(minpolyDiv K pb.gen).coeff i / aeval pb.gen (derivative (minpoly K pb.gen))`.
+
+<?decl Module.Basis.traceDual_powerBasis_eq?>
+:::
+
+The trace $\operatorname{Tr}_{L/K}$ needs a finite extension. In characteristic zero, a division by the degree extends it to each algebraic extension.
+
+**Definition (Normalized trace).** Let $K$ be a field of characteristic zero and $L/K$ an algebraic extension. The normalized trace of $a \in L$ is $T_{L/K}(a) = [K(a):K]^{-1} \operatorname{Tr}_{K(a)/K}(a)$.
+
+The normalized trace gives a $K$-linear map $L \to K$ with $T_{L/K}(1) = 1$, also when $[L:K]$ is infinite. The key fact is that each finite intermediate field $E$ with $a \in E$ gives the same value: $T_{L/K}(a) = [E:K]^{-1} \operatorname{Tr}_{E/K}(a)$. For the proof, transitivity gives $\operatorname{Tr}_{E/K}(a) = \operatorname{Tr}_{K(a)/K}(\operatorname{Tr}_{E/K(a)}(a)) = [E:K(a)] \operatorname{Tr}_{K(a)/K}(a)$, and $[E:K] = [E:K(a)]\,[K(a):K]$. For $a, b \in L$, the field $E = K(a, b)$ is finite, so the key fact with this $E$ gives the additivity, and it also gives $T_{L/K}(ca) = c \, T_{L/K}(a)$ for $c \in K$.
+
+**Proposition (Normalized trace).** Let $K$ have characteristic zero.
+
+(a) $T_{K/K}$ is the identity of $K$.
+
+(b) If $L/K$ is algebraic and $E$ is an intermediate field, then $T_{L/K}(a) = T_{E/K}(a)$ for $a \in E$.
+
+(c) If $K \subseteq E \subseteq L$ are algebraic extensions, then $T_{E/K} \circ T_{L/E} = T_{L/K}$.
+
+*Proof.* For (a), $K(a) = K$ for $a \in K$, and $\operatorname{Tr}_{K/K}(a) = a$. For (b), the field $K(a)$ is the same in $E$ and in $L$. For (c), let $a \in L$ and let $m$ be its minimal polynomial over $E$, of degree $d$. Let $E_0 \subseteq E$ be the field that the coefficients of $m$ generate over $K$. It is generated by finitely many algebraic elements, so it is finite over $K$. The polynomial $m$ is monic and irreducible over $E$, so also over $E_0$, and it is the minimal polynomial of $a$ over $E_0$. By the theorem on norm and trace from the minimal polynomial, $\operatorname{Tr}_{E(a)/E}(a)$ and $\operatorname{Tr}_{E_0(a)/E_0}(a)$ are both $-c_{d-1}$, with $c_{d-1}$ the coefficient of $X^{d-1}$ in $m$. So $b = T_{L/E}(a) = d^{-1} \operatorname{Tr}_{E_0(a)/E_0}(a)$, and $b \in E_0$. The key fact for $E_0 \subseteq E$ and for $E_0(a) \subseteq L$, with transitivity, gives $T_{L/K}(a) = [E_0(a):K]^{-1} \operatorname{Tr}_{E_0/K}(d b) = [E_0:K]^{-1} \operatorname{Tr}_{E_0/K}(b) = T_{E/K}(b)$. $\square$
 
 ### Examples
 
@@ -141,7 +216,13 @@ The conjugates are $a \pm b\sqrt d$, with the product $a^2 - db^2$ and the sum $
 
 ### The library around it
 
-`Mathlib.FieldTheory.NormalizedTrace` defines `Algebra.normalizedTrace F K` in characteristic zero: the trace of $x$ from $F(x)$ to $F$, divided by $[F(x):F]$, which makes sense also for infinite algebraic extensions.
+`Mathlib.FieldTheory.NormalizedTrace` treats the normalized trace.
+
+- `Algebra.trace_algebraMap_of_basis`: for a basis indexed by `ι`, `trace R S (algebraMap R S x) = Fintype.card ι • x`, the formula $\operatorname{Tr}(a) = na$ of the definition.
+- `Algebra.normalizedTrace`: for `CharZero F` and `Algebra.IsIntegral F K`, `Algebra.normalizedTrace F K : K →ₗ[F] F` is the trace of $x$ from $F(x)$ to $F$, divided by $[F(x):F]$; `Algebra.normalizedTrace_def` gives this formula.
+- `Algebra.normalizedTrace_self`: it states `Algebra.normalizedTrace F F = LinearMap.id`.
+- `Algebra.normalizedTrace_intermediateField`: for an intermediate field `E` and `a : E`, the normalized trace of `a` from `K` equals its normalized trace from `E`.
+- `Algebra.normalizedTrace_trans`: for a tower `F`, `E`, `K` of algebraic extensions in characteristic zero, it states that the composition of `Algebra.normalizedTrace E K`, with its scalars restricted to `F`, and `Algebra.normalizedTrace F E` is `Algebra.normalizedTrace F K`.
 
 **Common errors of a learner.** The first error is to forget the exponent $d$: the norm of $\sqrt 2$ from $\mathbb{Q}(\sqrt 2, \sqrt 3)$ to $\mathbb{Q}$ is $(-2)^2 = 4$, not $-2$. The second error is to use `Algebra.norm` for an infinite extension: the junk value $1$ makes each statement trivial.
 

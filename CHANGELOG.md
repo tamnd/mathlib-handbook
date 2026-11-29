@@ -6,6 +6,7 @@ Each release has a section. The newest release is first.
 
 ### Changed
 
+- V11 completes the docstring pass: 12 names get E3, 193 names are lowered to E2 with a reason, and the volume has 6 new theory sections ([#141](https://github.com/tamnd/mathlib-handbook/pull/141)).
 - V29 completes the docstring pass: 1 name gets E3, 178 names are lowered to E2 with a reason, and the volume has 9 new theory sections ([#140](https://github.com/tamnd/mathlib-handbook/pull/140)).
 - V06 completes the docstring pass: 20 names get E3, 170 names are lowered to E2 with a reason, and the volume has 16 new theory sections ([#139](https://github.com/tamnd/mathlib-handbook/pull/139)).
 

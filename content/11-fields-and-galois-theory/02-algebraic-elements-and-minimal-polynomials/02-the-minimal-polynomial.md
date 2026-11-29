@@ -11,9 +11,13 @@ modules:
   - Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
   - Mathlib.RingTheory.PowerBasis
 explains:
-  E3: [minpoly, minpoly.irreducible, minpoly.dvd, IntermediateField.adjoin.finrank, IntermediateField.adjoin.powerBasis, IntermediateField.adjoinRootEquivAdjoin, PowerBasis]
-  E2: [minpoly.monic, minpoly.aeval, minpoly.unique, minpoly.min, minpoly.ne_zero, minpoly.dvd_iff, minpoly.ker_aeval_eq_span_minpoly, minpoly.degree_dvd, minpoly.natDegree_le, minpoly.natDegree_eq_one_iff, minpoly.dvd_map_of_isScalarTower, "minpoly.isIntegrallyClosed_eq_field_fractions'", minpoly.zero, IntermediateField.finrank_eq_one_iff, IntermediateField.isSimpleOrder_of_finrank_prime, IntermediateField.mem_adjoin_simple_iff, IntermediateField.adjoin_simple_toSubalgebra_of_isAlgebraic, PowerBasis.finrank, IntermediateField.adjoin.powerBasis_dim, Polynomial.Irreducible.natDegree_dvd_finrank]
+  E3: [minpoly, minpoly.irreducible, minpoly.dvd, IntermediateField.adjoin.finrank, IntermediateField.adjoin.powerBasis, IntermediateField.adjoinRootEquivAdjoin, PowerBasis, minpoly.isIntegrallyClosed_eq_field_fractions]
+  E2: [minpoly.monic, minpoly.aeval, minpoly.unique, minpoly.min, minpoly.ne_zero, minpoly.dvd_iff, minpoly.ker_aeval_eq_span_minpoly, minpoly.degree_dvd, minpoly.natDegree_le, minpoly.natDegree_eq_one_iff, minpoly.dvd_map_of_isScalarTower, "minpoly.isIntegrallyClosed_eq_field_fractions'", minpoly.zero, IntermediateField.finrank_eq_one_iff, IntermediateField.isSimpleOrder_of_finrank_prime, IntermediateField.mem_adjoin_simple_iff, IntermediateField.adjoin_simple_toSubalgebra_of_isAlgebraic, PowerBasis.finrank, IntermediateField.adjoin.powerBasis_dim, Polynomial.Irreducible.natDegree_dvd_finrank, minpoly.isIntegrallyClosed_dvd, minpolyDiv, span_coeff_minpolyDiv]
   E1: auto
+lower:
+  minpoly.isIntegrallyClosed_dvd: "a corollary of minpoly.isIntegrallyClosed_eq_field_fractions, by division with remainder by a monic polynomial"
+  minpolyDiv: "an auxiliary polynomial, the quotient of minpoly by X - C x, used for the dual basis of the trace form"
+  span_coeff_minpolyDiv: "the main property of the auxiliary polynomial minpolyDiv, a step toward the dual basis of the trace form"
 families: []
 requires: [V11.C01, V06.C05, V06.C06]
 reads_with: ["MIL"]
@@ -30,9 +34,9 @@ reviewed_by: []
 
 An algebraic element $\alpha$ is a root of many polynomials. Among them is one monic polynomial of least degree, and it divides all the others. This minimal polynomial $m_\alpha$ determines the field $K(\alpha)$ up to isomorphism: $K(\alpha) \cong K[X]/(m_\alpha)$, and $[K(\alpha):K] = \deg m_\alpha$. So the degree of a simple extension is the degree of one polynomial, and the tower law of Chapter 1 turns into a tool to compute.
 
-To use this, one must recognise the minimal polynomial. A monic polynomial with root $\alpha$ is the minimal polynomial exactly when it is irreducible. So the section also proves three tests for irreducibility over $\mathbb{Q}$: the rational root test, the criterion of Eisenstein and reduction modulo a prime.
+To use this, one must recognise the minimal polynomial. A monic polynomial with root $\alpha$ is the minimal polynomial exactly when it is irreducible. So the section also proves three tests for irreducibility over $\mathbb{Q}$: the rational root test, the criterion of Eisenstein and reduction modulo a prime. Then it shows that over an integrally closed domain such as $\mathbb{Z}$, the minimal polynomial of an integral element has its coefficients in the ring.
 
-The section needs Section 1, Chapter 1, polynomials from Volume 6, Chapter 5, and principal ideal domains and irreducible elements from Volume 6, Chapter 6.
+The section needs Section 1, Chapter 1, polynomials from Volume 6, Chapter 5, and principal ideal domains and irreducible elements from Volume 6, Chapter 6. The theorem on integrally closed domains also uses integral elements from Volume 10, Chapter 1.
 
 ### Definitions
 
@@ -47,6 +51,14 @@ The theorem below shows that $m_\alpha$ exists and is unique. The degree of $\al
 
 <?decl minpoly?>
 :::
+
+The Mathlib definition works over a commutative ring $R$. For an element $\alpha$ that is integral over $R$, that is a root of a monic polynomial in $R[X]$, the polynomial `minpoly R α` is a monic polynomial of least degree in $R[X]$ with root $\alpha$. Over a ring it need not divide each polynomial with root $\alpha$. The theorem on integrally closed domains below gives a case where it does.
+
+**Definition (The quotient by $X - \alpha$).** Let $\alpha \in L$ be integral over $R$ and let $m$ be its minimal polynomial over $R$. Since $m(\alpha) = 0$, the polynomial $X - \alpha$ divides $m$ in $L[X]$. The quotient $m / (X - \alpha) \in L[X]$ is a monic polynomial of degree $\deg m - 1$.
+
+This quotient is a tool for the trace form of Section 3. Its coefficients give the dual basis of the basis $1, \alpha, \dots, \alpha^{n-1}$ for the trace form, and the proposition on its coefficients below is the first step.
+
+- `minpolyDiv`: `minpolyDiv R x : S[X]` is the quotient of `(minpoly R x).map (algebraMap R S)` by `X - C x` in the division by a monic polynomial; `minpolyDiv_spec` states that its product with `X - C x` is the minimal polynomial.
 
 ### Theorems and proofs
 
@@ -122,7 +134,35 @@ A polynomial of degree $2$ or $3$ over a field is irreducible exactly when it ha
 
 *Proof.* If $f$ factors over $\mathbb{Q}$, then by Gauss $f = gh$ with monic $g, h \in \mathbb{Z}[X]$ of positive degree. Reduction keeps the degrees of monic polynomials, so $\bar f = \bar g \bar h$ is a factorization of $\bar f$ into factors of positive degree. $\square$
 
-The lemma of Gauss says: a primitive $f \in \mathbb{Z}[X]$ is irreducible in $\mathbb{Z}[X]$ if and only if it is irreducible in $\mathbb{Q}[X]$, and a factorization over $\mathbb{Q}$ gives one over $\mathbb{Z}$ with the same degrees. Volume 9 proves it in full for each unique factorization domain. In Mathlib it is `Polynomial.IsPrimitive.Int.irreducible_iff_irreducible_map_cast`. The two tests are `Polynomial.irreducible_of_eisenstein_criterion` and `Polynomial.Monic.irreducible_of_irreducible_map`, and `minpoly.isIntegrallyClosed_eq_field_fractions'` says that the minimal polynomial over $\mathbb{Q}$ of an algebraic integer has integer coefficients.
+The lemma of Gauss says: a primitive $f \in \mathbb{Z}[X]$ is irreducible in $\mathbb{Z}[X]$ if and only if it is irreducible in $\mathbb{Q}[X]$, and a factorization over $\mathbb{Q}$ gives one over $\mathbb{Z}$ with the same degrees. Volume 9 proves it in full for each unique factorization domain. In Mathlib it is `Polynomial.IsPrimitive.Int.irreducible_iff_irreducible_map_cast`. The two tests are `Polynomial.irreducible_of_eisenstein_criterion` and `Polynomial.Monic.irreducible_of_irreducible_map`, and `minpoly.isIntegrallyClosed_eq_field_fractions'` says that the minimal polynomial over $\mathbb{Q}$ of an algebraic integer has integer coefficients. The next theorem proves this fact for each integrally closed domain.
+
+**Theorem (Minimal polynomials over an integrally closed domain).** Let $R$ be an integrally closed domain with field of fractions $K$. Let $L$ be an extension of $K$ and let $\alpha \in L$ be integral over $R$. Then the minimal polynomial $m_{\alpha, K}$ has its coefficients in $R$, and it is the minimal polynomial of $\alpha$ over $R$.
+
+*Proof.* The element $\alpha$ is a root of a monic polynomial $f \in R[X]$. Let $m = m_{\alpha, K}$. Then $m$ divides $f$ in $K[X]$. Let $E$ be an extension of $L$ in which $f$ is a product of linear factors. Such an extension exists: adjoin a root of an irreducible factor $p$ of $f$ with the field $L[X]/(p)$, as in the theorem on simple extensions, and repeat. Chapter 3 gives the details. In $E[X]$, $f = \prod_j (X - \beta_j)$, and $m$ divides $f$, so $m = \prod_{j \in J} (X - \beta_j)$ for a subset $J$ of the indices. Each $\beta_j$ is a root of the monic polynomial $f$, so it is integral over $R$. The coefficients of $m$ are, up to sign, the elementary symmetric polynomials in the $\beta_j$ with $j \in J$. Sums and products of integral elements are integral (Volume 10, Chapter 1). So each coefficient of $m$ is integral over $R$. The coefficients are in $K$, and $R$ is integrally closed, so they are in $R$. So $m \in R[X]$ is monic with root $\alpha$.
+
+Now let $g$ be the minimal polynomial of $\alpha$ over $R$, a monic polynomial of least degree in $R[X]$ with root $\alpha$. Since $m$ is a candidate, $\deg g \leq \deg m$. In $K[X]$, the polynomial $m$ divides $g$, and $g \neq 0$, so $\deg m \leq \deg g$. So $g = cm$ with $c \in K$ a nonzero constant. Both are monic, so $c = 1$ and $g = m$. $\square$
+
+The hypothesis on $R$ is necessary. The ring $R = \mathbb{Z}[\sqrt 5]$ is a domain with field of fractions $\mathbb{Q}(\sqrt 5)$. The element $\varphi = (1 + \sqrt 5)/2$ is a root of $X^2 - X - 1$, so it is integral over $R$. Its minimal polynomial over $\mathbb{Q}(\sqrt 5)$ is $X - \varphi$, and $\varphi \notin R$. So $R$ is not integrally closed, and the minimal polynomial over $K$ is not in $R[X]$.
+
+::: mathlib
+`minpoly.isIntegrallyClosed_eq_field_fractions` · `Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed`
+
+The setting has an integrally closed domain `R`, a fraction field `K` with `IsFractionRing R K`, a domain `S` that is an `R`-algebra, and a nontrivial ring `L` that is an algebra over `R`, `S` and `K` with the two scalar towers. For `hs : IsIntegral R s` with `s : S`, the theorem states `minpoly K (algebraMap S L s) = (minpoly R s).map (algebraMap R K)`. So the target `L` need not be a field. The Mathlib proof is shorter than the proof above. It uses the lemma of Gauss for integrally closed domains, `Polynomial.Monic.irreducible_iff_irreducible_map_fraction_map`: a monic polynomial over `R` that is irreducible over `R` stays irreducible over `K`. The variant `minpoly.isIntegrallyClosed_eq_field_fractions'` is the form for an `S` that is already a `K`-algebra.
+
+<?decl minpoly.isIntegrallyClosed_eq_field_fractions?>
+:::
+
+**Corollary (Divisibility over $R$).** In the setting of the theorem, let $p \in R[X]$ with $p(\alpha) = 0$. Then the minimal polynomial $m$ of $\alpha$ over $R$ divides $p$ in $R[X]$.
+
+*Proof.* The polynomial $m$ is monic, so division with remainder works in $R[X]$: $p = qm + r$ with $q, r \in R[X]$ and $\deg r < \deg m$. Then $r(\alpha) = 0$. By the theorem, $m = m_{\alpha, K}$, so $r$ is a polynomial over $K$ with root $\alpha$ and degree less than $\deg m_{\alpha, K}$. So $r = 0$. $\square$
+
+- `minpoly.isIntegrallyClosed_dvd`: for an integrally closed domain `R`, a domain `S` with `Module.IsTorsionFree R S` and `hs : IsIntegral R s`, each `p : R[X]` with `aeval s p = 0` satisfies `minpoly R s ∣ p`.
+
+**Proposition (Coefficients of the quotient).** Let $\alpha$ be integral over a ring $R$. Then the coefficients of $m/(X - \alpha)$ span the subring $R[\alpha]$ as an $R$-module.
+
+*Proof.* Let $m = \sum_{i=0}^{n} a_i X^i$ with $a_n = 1$, and let $m/(X - \alpha) = \sum_{i=0}^{n-1} b_i X^i$. A comparison of the coefficients in $m = (X - \alpha) \sum_i b_i X^i$ gives $b_{n-1} = 1$ and $b_i = a_{i+1} + \alpha b_{i+1}$. By induction, $b_{n-1-k} = \alpha^k + a_{n-1}\alpha^{k-1} + \dots + a_{n-k}$. So each $b_i$ is in $R[\alpha]$, and $\alpha^k$ is $b_{n-1-k}$ minus an $R$-combination of $1, \alpha, \dots, \alpha^{k-1}$. By induction on $k$, each $\alpha^k$ with $k < n$ is in the span of the $b_i$. Since $m$ is monic, $\alpha^n$ and all higher powers are $R$-combinations of $1, \alpha, \dots, \alpha^{n-1}$, so these powers span $R[\alpha]$. $\square$
+
+- `span_coeff_minpolyDiv`: for `IsIntegral R x`, it states `Submodule.span R (Set.range (minpolyDiv R x).coeff) = Subalgebra.toSubmodule R[x]`; the recursion of the proof is `coeff_minpolyDiv`.
 
 ### Examples
 
@@ -133,6 +173,8 @@ By Chapter 1, Section 1, $\mathbb{Q}(\theta) = \mathbb{Q}(\sqrt 2, \sqrt 3)$, an
 **Example (The minimal polynomial depends on the base).** Over $K = \mathbb{Q}(\sqrt 2)$, the same $\theta$ satisfies $(\theta - \sqrt 2)^2 = 3$, so it is a root of $X^2 - 2\sqrt 2 X - 1 \in K[X]$. This polynomial has no root in $K$, because a root would give $\sqrt 3 \in K$. So it is irreducible, and it is $m_{\theta, K}$. Its degree is $2 = [K(\theta):K]$, which matches the tower law $4 = 2 \cdot 2$. And it divides $X^4 - 10X^2 + 1$ in $K[X]$, as `minpoly.dvd_map_of_isScalarTower` predicts. Over $\mathbb{R}$, the polynomial is $X - \theta$.
 
 **Example (Eisenstein and cube roots).** $X^3 - 2$ is Eisenstein at $p = 2$, so it is $m_c$ for $c = \sqrt[3]{2}$, and $[\mathbb{Q}(c):\mathbb{Q}] = 3$ with the basis $1, c, c^2$. In the same way $X^n - 2$ is irreducible for each $n$. The polynomial $X^4 + 4$ has no rational root but is reducible: $X^4 + 4 = (X^2 + 2X + 2)(X^2 - 2X + 2)$. So the root criterion needs degree at most $3$.
+
+**Example (The golden ratio).** The number $\varphi = (1 + \sqrt 5)/2$ is a root of the monic polynomial $X^2 - X - 1 \in \mathbb{Z}[X]$, so it is integral over $\mathbb{Z}$. The polynomial has no rational root, so it is $m_{\varphi, \mathbb{Q}}$, and it has integer coefficients, as the theorem on integrally closed domains requires. In contrast, $\sqrt 5 / 2$ has the minimal polynomial $X^2 - 5/4$ over $\mathbb{Q}$. Its coefficients are not all integers, so by the theorem $\sqrt 5 / 2$ is not integral over $\mathbb{Z}$.
 
 ### The library around it
 
@@ -157,6 +199,8 @@ By Chapter 1, Section 1, $\mathbb{Q}(\theta) = \mathbb{Q}(\sqrt 2, \sqrt 3)$, an
 7. (B) Show that $X^4 + 1$ is irreducible over $\mathbb{Q}$ and find its factors over $\mathbb{Q}(\sqrt 2)$. Hint: substitute $X + 1$; over $\mathbb{Q}(\sqrt 2)$ use $X^4 + 1 = (X^2 + 1)^2 - 2X^2$.
 
 8. (C) Let $p$ be prime, $K$ a field, and $a \in K$ not a $p$-th power. Show that $X^p - a$ is irreducible over $K$. Hint: a monic factor of degree $k$ with $0 < k < p$ has constant term $\pm\beta$ with $\beta^p = a^k$ in a field where $X^p - a$ splits, and $\gcd(k, p) = 1$.
+
+9. (B) Use the theorem on integrally closed domains to show that $(1 + \sqrt 3)/2$ is not integral over $\mathbb{Z}$, and that a rational number that is integral over $\mathbb{Z}$ is an integer.
 
 ### Notes and history
 

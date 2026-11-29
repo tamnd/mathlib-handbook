@@ -11,8 +11,18 @@ modules:
   - Mathlib.FieldTheory.JacobsonNoether
 explains:
   E3: [GaloisField, FiniteField.algEquivOfCardEq, FiniteField.orderOf_frobeniusAlgHom, FiniteField.nonempty_algHom_iff_finrank_dvd, Irreducible.natDegree_dvd_iff_dvd_X_pow_card_pow_sub_X, littleWedderburn]
-  E2: [GaloisField.card, GaloisField.finrank, galois_poly_separable, FiniteField.isSplittingField_of_card_eq, FiniteField.ringEquivOfCardEq, GaloisField.instIsGaloisOfFinite, FiniteField.frobeniusAlgHom, FiniteField.instIsCyclicAlgEquivOfFinite, FiniteField.Extension, FiniteField.finrank_extension, Polynomial.irreducible_iff_dvd_X_pow_card_pow_sub_X_and_isCoprime, FiniteField.algebraMap_trace_eq_sum_pow, FiniteField.trace_to_zmod_nondegenerate, FiniteField.norm_surjective, Finite.isDomain_to_isField, BrauerGroup, JacobsonNoether.exists_separable_and_not_isCentral]
+  E2: [GaloisField.card, GaloisField.finrank, galois_poly_separable, FiniteField.isSplittingField_of_card_eq, FiniteField.ringEquivOfCardEq, GaloisField.instIsGaloisOfFinite, FiniteField.frobeniusAlgHom, FiniteField.instIsCyclicAlgEquivOfFinite, FiniteField.Extension, FiniteField.finrank_extension, Polynomial.irreducible_iff_dvd_X_pow_card_pow_sub_X_and_isCoprime, FiniteField.algebraMap_trace_eq_sum_pow, FiniteField.trace_to_zmod_nondegenerate, FiniteField.norm_surjective, Finite.isDomain_to_isField, BrauerGroup, JacobsonNoether.exists_separable_and_not_isCentral, GaloisField.algEquivGaloisField, FiniteField.algEquivExtension, FiniteField.card_algHom_of_finrank_dvd, FiniteField.algebraMap_norm_eq_prod_pow, JacobsonNoether.exists_separable_and_not_isCentral']
   E1: auto
+lower:
+  FiniteField.ringEquivOfCardEq: "the form of FiniteField.algEquivOfCardEq for ring isomorphisms, without an algebra over ZMod p"
+  GaloisField.algEquivGaloisField: "the uniqueness theorem FiniteField.algEquivOfCardEq with the model GaloisField p n as the target"
+  FiniteField.algEquivExtension: "the uniqueness of extensions of a given degree of a finite field, with the model FiniteField.Extension as the target; a relative form of FiniteField.algEquivOfCardEq"
+  FiniteField.card_algHom_of_finrank_dvd: "the count form of FiniteField.nonempty_algHom_iff_finrank_dvd, from the cyclic Galois group of FiniteField.orderOf_frobeniusAlgHom"
+  FiniteField.algebraMap_trace_eq_sum_pow: "the trace formula for finite fields, a special case of the trace as a sum of conjugates for the cyclic group of FiniteField.orderOf_frobeniusAlgHom"
+  FiniteField.algebraMap_norm_eq_prod_pow: "the norm formula for finite fields, the product form of FiniteField.algebraMap_trace_eq_sum_pow"
+  FiniteField.trace_to_zmod_nondegenerate: "a consequence of FiniteField.algebraMap_trace_eq_sum_pow: the trace is a polynomial of small degree, so it is not zero"
+  JacobsonNoether.exists_separable_and_not_isCentral: "a side result on noncommutative division rings, next to littleWedderburn in this section, whose main results are on finite fields"
+  JacobsonNoether.exists_separable_and_not_isCentral': "the form of JacobsonNoether.exists_separable_and_not_isCentral for a central division algebra over a given field"
 families: []
 requires: [V11.C05, V06.C04, V05.C06]
 reads_with: ["MIL"]
@@ -67,6 +77,34 @@ For `[Algebra (ZMod p) K]` and `[Algebra (ZMod p) K']` with `Fintype.card K = Fi
 <?decl FiniteField.algEquivOfCardEq?>
 :::
 
+**Corollary.** (a) Two finite fields with the same number of elements are isomorphic as rings. (b) A field $K$ of characteristic $p$ with $p^n$ elements is isomorphic over $\mathbb{F}_p$ to $\mathbb{F}_{p^n}$. (c) Let $k$ be a finite field and $n \geq 1$. Two extensions of $k$ of degree $n$ are isomorphic over $k$.
+
+*Proof.* Parts (a) and (b) are the theorem, since $\mathbb{F}_{p^n}$ has $p^n$ elements by the theorem on existence. For (c), let $|k| = q$ and let $l$ be an extension of degree $n$, so $|l| = q^n$. Each element of $l$ is a root of $X^{q^n} - X$, which has at most $q^n$ roots, so this polynomial splits in $l$ and its roots are all of $l$. So $l$ is a splitting field of $X^{q^n} - X$ over $k$, and two splitting fields of one polynomial are isomorphic over $k$ (Chapter 3). $\square$
+
+::: mathlib
+`FiniteField.ringEquivOfCardEq` · `Mathlib.FieldTheory.Finite.GaloisField`
+
+The ring isomorphism `K ≃+* K'` from `Fintype.card K = Fintype.card K'`, without a given algebra structure over `ZMod p`. It is the form of `FiniteField.algEquivOfCardEq` for rings.
+
+<?decl FiniteField.ringEquivOfCardEq?>
+:::
+
+::: mathlib
+`GaloisField.algEquivGaloisField` · `Mathlib.FieldTheory.Finite.GaloisField`
+
+The isomorphism `K ≃ₐ[ZMod p] GaloisField p n` from `Nat.card K = p ^ n`, Part (b).
+
+<?decl GaloisField.algEquivGaloisField?>
+:::
+
+::: mathlib
+`FiniteField.algEquivExtension` · `Mathlib.FieldTheory.Finite.Extension`
+
+The isomorphism `l ≃ₐ[k] FiniteField.Extension k p n` from `Module.finrank k l = n`, Part (c), with `FiniteField.Extension k p n` as the fixed model of the extension of degree `n`.
+
+<?decl FiniteField.algEquivExtension?>
+:::
+
 **Theorem (Galois group).** Let $F$ have $q$ elements and $[L:F] = n$. Then $L/F$ is Galois, and $\operatorname{Gal}(L/F)$ is cyclic of order $n$, generated by the Frobenius $\varphi(x) = x^q$.
 
 *Proof.* $L$ has $q^n$ elements, so it is the splitting field over $F$ of the separable polynomial $X^{q^n} - X$, and $L/F$ is Galois (Chapter 5, Section 2), with $|\operatorname{Gal}(L/F)| = n$. The power $\varphi^k$ is $x \mapsto x^{q^k}$. If $1 \leq k < n$ and $\varphi^k = 1$, then all $q^n$ elements of $L$ are roots of $X^{q^k} - X$, which has at most $q^k < q^n$ roots. So $\varphi$ has order exactly $n$, and it generates the group of order $n$. $\square$
@@ -89,6 +127,43 @@ The statement `orderOf (frobeniusAlgHom K L) = finrank K L` for a finite `L` ove
 The statement `Nonempty (K →ₐ[F] L) ↔ finrank F K ∣ finrank F L` for a finite `L`, over any field `F`.
 
 <?decl FiniteField.nonempty_algHom_iff_finrank_dvd?>
+:::
+
+**Corollary.** Let $F \subseteq K$ and $F \subseteq L$ be extensions of finite fields with $[K:F] \mid [L:F]$. Then there are exactly $[K:F]$ embeddings $K \to L$ over $F$.
+
+*Proof.* By the corollary on subfields there is an embedding $\iota \colon K \to L$ over $F$. Each embedding $\tau \colon K \to L$ over $F$ has an image with $|K|$ elements, so $\tau(K) = \iota(K)$ by the uniqueness of the subfield of that size. Then $\iota^{-1} \circ \tau$ is in $\operatorname{Gal}(K/F)$, so $\tau \mapsto \iota^{-1} \circ \tau$ is a bijection from the embeddings onto $\operatorname{Gal}(K/F)$. This group has order $[K:F]$ by the theorem on the Galois group. $\square$
+
+::: mathlib
+`FiniteField.card_algHom_of_finrank_dvd` · `Mathlib.FieldTheory.Finite.GaloisField`
+
+The statement `finrank F K ∣ finrank F L → Fintype.card (K →ₐ[F] L) = finrank F K` for finite `K` and `L`, over any field `F`.
+
+<?decl FiniteField.card_algHom_of_finrank_dvd?>
+:::
+
+**Proposition (Trace and norm).** Let $F$ have $q$ elements and $[L:F] = n$. For $x \in L$,
+$$\operatorname{Tr}_{L/F}(x) = \sum_{i=0}^{n-1} x^{q^i}, \qquad N_{L/F}(x) = \prod_{i=0}^{n-1} x^{q^i}.$$
+
+*Proof.* The group $\operatorname{Gal}(L/F)$ is $\{\varphi^i : 0 \leq i < n\}$, with $\varphi^i(x) = x^{q^i}$. By the theorem on conjugates (Chapter 5, Section 1), the elements $\sigma(x)$ for $\sigma$ in this group run through the distinct roots of the minimal polynomial $m$ of $x$. Each root occurs $d = [L : F(x)]$ times, since the stabilizer of $x$ is $\operatorname{Gal}(L/F(x))$, of order $d$. So the sum of the $\sigma(x)$ is $d$ times the sum of the roots of $m$, and their product is the $d$th power of the product of the roots. By the theorem on norm and trace from the minimal polynomial (Chapter 2, Section 3), these are $\operatorname{Tr}_{L/F}(x)$ and $N_{L/F}(x)$. $\square$
+
+::: mathlib
+`FiniteField.algebraMap_trace_eq_sum_pow` · `Mathlib.FieldTheory.Finite.Trace`
+
+The statement `algebraMap K L (Algebra.trace K L x) = ∑ i ∈ Finset.range (finrank K L), x ^ Nat.card K ^ i`, with the trace mapped into `L`. The norm is `FiniteField.algebraMap_norm_eq_prod_pow`, with `Algebra.norm` and a product.
+
+<?decl FiniteField.algebraMap_trace_eq_sum_pow?>
+:::
+
+**Corollary.** Let $F$ be a finite field of characteristic $p$ and $a \in F$, $a \neq 0$. Then there is $b \in F$ with $\operatorname{Tr}_{F/\mathbb{F}_p}(ab) \neq 0$. So the trace form $(x, y) \mapsto \operatorname{Tr}_{F/\mathbb{F}_p}(xy)$ is nondegenerate.
+
+*Proof.* Let $|F| = p^n$. By the proposition, $\operatorname{Tr}(y) = \sum_{i<n} y^{p^i}$, a nonzero polynomial in $y$ of degree $p^{n-1} < |F|$. So it has a non-root $y \in F$, and $b = a^{-1} y$ gives $\operatorname{Tr}(ab) = \operatorname{Tr}(y) \neq 0$. $\square$
+
+::: mathlib
+`FiniteField.trace_to_zmod_nondegenerate` · `Mathlib.FieldTheory.Finite.Trace`
+
+The statement `a ≠ 0 → ∃ b, Algebra.trace (ZMod (ringChar F)) F (a * b) ≠ 0` for a finite field `F`.
+
+<?decl FiniteField.trace_to_zmod_nondegenerate?>
 :::
 
 **Theorem (Irreducible polynomials).** Let $F$ have $q$ elements and $n \geq 1$. Then $X^{q^n} - X$ is the product of all the monic irreducible polynomials in $F[X]$ whose degree divides $n$. If $N_d$ is the number of monic irreducible polynomials of degree $d$, then
@@ -123,6 +198,18 @@ But for each primitive $n$th root $\zeta \neq 1$, $|q - \zeta| > q - 1$, since $
 The instance `littleWedderburn D : Field D` for `[DivisionRing D] [Finite D]`. It creates the multiplication data of a field from that of `D`, so it is a definition, not a theorem. `Finite.isDomain_to_isField` is the version that states `IsField D` for a finite domain, without new data.
 
 <?decl littleWedderburn?>
+:::
+
+**Proposition (Jacobson and Noether).** Let $D$ be a division ring with center $Z$, algebraic over $Z$, with $D \neq Z$. Then there is $x \in D$ with $x \notin Z$ that is separable over $Z$.
+
+*Proof.* For $x \in D$, the ring $Z(x)$ is a field, and in characteristic $0$ each $x$ is separable, so let the characteristic be $p > 0$ and assume that no $x \notin Z$ is separable. As in Chapter 4, for each $x$ some power $x^{p^m}$ is separable over $Z$, so it is in $Z$; hence there is $a \notin Z$ with $a^p \in Z$. The map $\delta(y) = ay - ya$ is the difference of the commuting left and right multiplications by $a$, so $\delta^p(y) = a^p y - y a^p = 0$, while $\delta \neq 0$. So there is $y$ with $c = \delta(y) \neq 0$ and $\delta(c) = 0$, that is, $ac = ca$. For $u = c^{-1} a y$, a computation gives $au - ua = c^{-1} a c = a$, so $a u a^{-1} = u + 1$, and then $a u^{p^m} a^{-1} = (u + 1)^{p^m} = u^{p^m} + 1$ for all $m$; this is not possible for the $m$ with $u^{p^m} \in Z$. $\square$
+
+::: mathlib
+`JacobsonNoether.exists_separable_and_not_isCentral` · `Mathlib.FieldTheory.JacobsonNoether`
+
+The statement for `[DivisionRing D]` and `[Algebra.IsAlgebraic (Subring.center D) D]`: from `Subring.center D ≠ ⊤` follows `∃ x ∉ Subring.center D, IsSeparable (Subring.center D) x`. The variant `JacobsonNoether.exists_separable_and_not_isCentral'` is the same statement for a central division algebra over a field `L`, with `[Algebra.IsCentral L D]` and `⊥ ≠ ⊤`.
+
+<?decl JacobsonNoether.exists_separable_and_not_isCentral?>
 :::
 
 ### Examples
