@@ -11,8 +11,14 @@ modules:
   - Mathlib.Data.List.MinMax
 explains:
   E3: [List.Triplewise, List.triplewise_iff_getElem, List.destutter, List.isChain_destutter, List.destutter_eq_self_iff, List.SortedLE, List.sortedLE_iff_pairwise, List.sortedLE_iff_isChain, List.orderedInsert, List.insertionSort, List.perm_insertionSort, List.sortedLE_insertionSort, List.Pairwise.orderedInsert, List.sortedLE_mergeSort, List.mergeSort_eq_insertionSort, List.sublist_of_subperm_of_sortedLE, List.argmax, List.argmax_eq_some_iff, List.maximum, List.maximum_eq_coe_iff, List.Perm.maximum_eq]
-  E2: [List.Pairwise.rel_get_of_lt, List.pairwise_iff_forall_infix, List.tfae_iff_pairwise, List.tfae_of_cycle, List.pairwise_of_reflexive_of_forall_ne, List.Pairwise.set_pairwise, List.triplewise_cons, List.isChain_iff_forall₂, List.IsChain.sublist, List.isChain_reverse, List.IsChain.iterate, List.isChain_cons_eq_iff_eq_replicate, List.relationReflTransGen_of_exists_isChain, List.chains, WellFounded.list_chain', List.isChain_ofFn, List.destutter', List.destutter_sublist, List.destutter_idem, List.Pairwise.destutter_eq_dedup, List.SortedLT, List.sortedLT_iff_nodup_and_sortedLE, List.sortedLE_iff_monotone_get, List.sortedLE_reverse, List.sortedLT_range, List.decidableSortedLE, List.perm_orderedInsert, List.orderedInsert_eq_take_drop, List.pairwise_insertionSort, List.length_insertionSort, List.sublist_insertionSort, List.Pairwise.insertionSort_eq, List.Pairwise.merge, List.pairwise_mergeSort', List.mergeSort_eq_self, List.Subset.antisymm_of_sortedLT, List.sublist_of_subperm_of_pairwise, List.argmin, List.minimum, List.argmax_mem, List.le_of_mem_argmax, List.argmax_cons, List.maximum_cons, List.maximum_nil, List.maximum_mem]
+  E2: [List.Pairwise.rel_get_of_lt, List.pairwise_iff_forall_infix, List.tfae_iff_pairwise, List.tfae_of_cycle, List.pairwise_of_reflexive_of_forall_ne, List.Pairwise.set_pairwise, List.triplewise_cons, List.isChain_iff_forall₂, List.IsChain.sublist, List.isChain_reverse, List.IsChain.iterate, List.isChain_cons_eq_iff_eq_replicate, List.relationReflTransGen_of_exists_isChain, List.chains, WellFounded.list_chain', List.isChain_ofFn, List.destutter', List.isChain_destutter', List.destutter_sublist, List.destutter_idem, List.Pairwise.destutter_eq_dedup, List.SortedLT, List.sortedLT_iff_nodup_and_sortedLE, List.sortedLE_iff_monotone_get, List.sortedLE_reverse, List.sortedLT_range, List.decidableSortedLE, List.perm_orderedInsert, List.orderedInsert_eq_take_drop, List.pairwise_insertionSort, List.length_insertionSort, List.sublist_insertionSort, List.Pairwise.insertionSort_eq, List.Pairwise.merge, List.pairwise_mergeSort', List.mergeSort_eq_self, List.Subset.antisymm_of_sortedLT, List.sublist_of_subperm_of_pairwise, List.argmin, List.minimum, List.argmax_mem, List.le_of_mem_argmax, List.argmax_cons, List.maximum_cons, List.maximum_nil, List.maximum_mem]
   E1: auto
+lower:
+  List.destutter': "the helper of List.destutter with the last kept entry as a parameter, given in Definition (Destutter) and used in its proof"
+  List.destutter_sublist: "a part of Proposition (Destutter), proved there by the induction on the helper"
+  List.isChain_destutter': "the chain part of Proposition (Destutter) for the helper, the induction step of its proof"
+  List.argmin: "the dual of List.argmax, which has the full treatment"
+  List.minimum: "the dual of List.maximum, which has the full treatment"
 families: []
 requires: [V04.C01, V04.C02, V03.C02, V33.C01]
 reads_with: []
@@ -121,7 +127,7 @@ example : List.destutter (· ≠ ·) [1, 1, 2, 2, 2, 3, 1] = [1, 2, 3, 1] := by 
 ::: mathlib
 `List.destutter_eq_self_iff` · `Mathlib.Data.List.Destutter`
 
-`destutter'`, `destutter`, `isChain_destutter`, `destutter_sublist`, `destutter_idem`, `destutter_eq_self_iff` and `Pairwise.destutter_eq_dedup`.
+`destutter'`, `isChain_destutter'` (the chain part for `destutter' R a l`), `destutter`, `isChain_destutter`, `destutter_sublist`, `destutter_idem`, `destutter_eq_self_iff` and `Pairwise.destutter_eq_dedup`.
 
 <?decl List.destutter_eq_self_iff?>
 :::

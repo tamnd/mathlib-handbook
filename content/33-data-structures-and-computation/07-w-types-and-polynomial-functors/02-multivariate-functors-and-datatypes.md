@@ -17,7 +17,7 @@ modules:
   - Mathlib.Data.QPF.Multivariate.Constructions.Sigma
 explains:
   E3: [TypeVec, TypeVec.Arrow, TypeVec.append1, TypeVec.append1_drop_last, TypeVec.splitFun, MvFunctor, MvFunctor.LiftP, MvFunctor.supp, LawfulMvFunctor, MvPFunctor, MvPFunctor.Obj, MvPFunctor.liftP_iff, MvPFunctor.supp_eq, MvPFunctor.WPath, MvPFunctor.W, MvPFunctor.wRec_eq, MvPFunctor.M, MvPFunctor.M.dest_corec, MvQPF, MvQPF.comp_map, MvQPF.Fix, MvQPF.Fix.rec_eq, MvQPF.mvqpfFix, MvQPF.Cofix, MvQPF.Cofix.bisim, MvQPF.Prj.mvqpf, MvQPF.Comp]
-  E2: [TypeVec.id, TypeVec.comp, TypeVec.drop, TypeVec.last, TypeVec.drop_append1, TypeVec.last_append1, TypeVec.appendFun, TypeVec.dropFun, TypeVec.lastFun, TypeVec.appendFun_comp, MvFunctor.map, MvFunctor.LiftR, MvFunctor.ofEquiv, MvPFunctor.map, MvPFunctor.const, MvPFunctor.comp, MvPFunctor.drop, MvPFunctor.last, MvPFunctor.wp, MvPFunctor.wMk, MvPFunctor.wRec, MvPFunctor.wMk', MvPFunctor.wDest', MvPFunctor.M.Path, MvPFunctor.mp, MvPFunctor.M.corec, MvPFunctor.M.dest, MvPFunctor.M.mk, MvPFunctor.M.bisim, MvQPF.P, MvQPF.abs, MvQPF.repr, MvQPF.abs_repr, MvQPF.abs_map, MvQPF.id_map, MvQPF.lawfulMvFunctor, MvQPF.liftR_iff, MvQPF.supp_eq, MvQPF.IsUniform, MvPFunctor.instMvQPFObj, MvQPF.recF, MvQPF.WEquiv, MvQPF.recF_eq_of_wEquiv, MvQPF.Fix.map, MvQPF.Fix.rec, MvQPF.Fix.mk, MvQPF.Fix.dest, MvQPF.Fix.rec_unique, MvQPF.Fix.ind, MvQPF.IsPrecongr, MvQPF.Mcongr, MvQPF.Cofix.corec, MvQPF.Cofix.dest, MvQPF.Cofix.mk, MvQPF.Cofix.dest_corec, MvQPF.Cofix.bisim', MvQPF.mvqpfCofix, MvQPF.Comp.inst, MvQPF.Const, MvQPF.Const.mvqpf, MvQPF.Prj, MvQPF.quotientQPF, MvQPF.Quot1, MvQPF.relQuot, MvQPF.Sigma, MvQPF.Pi, MvQPF.Sigma.inst, MvQPF.Pi.inst, MvQPF.liftP_iff]
+  E2: [TypeVec.id, TypeVec.comp, TypeVec.drop, TypeVec.last, TypeVec.drop_append1, TypeVec.last_append1, TypeVec.appendFun, TypeVec.dropFun, TypeVec.lastFun, TypeVec.appendFun_comp, MvFunctor.map, MvFunctor.LiftR, MvFunctor.ofEquiv, MvPFunctor.map, MvPFunctor.const, MvPFunctor.comp, MvPFunctor.drop, MvPFunctor.last, MvPFunctor.wp, MvPFunctor.wMk, MvPFunctor.wRec, MvPFunctor.wMk', MvPFunctor.wDest', MvPFunctor.M.Path, MvPFunctor.mp, MvQPF.P, MvQPF.abs, MvQPF.repr, MvQPF.abs_repr, MvQPF.abs_map, MvQPF.id_map, MvQPF.lawfulMvFunctor, MvQPF.liftR_iff, MvQPF.supp_eq, MvQPF.IsUniform, MvPFunctor.instMvQPFObj, MvQPF.recF, MvQPF.WEquiv, MvQPF.recF_eq_of_wEquiv, MvQPF.Fix.map, MvQPF.Fix.rec_unique, MvQPF.IsPrecongr, MvQPF.Mcongr, MvQPF.Cofix.dest_corec, MvQPF.Cofix.bisim', MvQPF.mvqpfCofix, MvQPF.Comp.inst, MvQPF.Const, MvQPF.Const.mvqpf, MvQPF.Prj, MvQPF.quotientQPF, MvQPF.Quot1, MvQPF.relQuot, MvQPF.Sigma, MvQPF.Pi, MvQPF.Sigma.inst, MvQPF.Pi.inst, MvQPF.liftP_iff]
   E1: auto
 families: []
 requires: [V01.C03, V24.C02, V33.C05, V33.C06]
@@ -180,6 +180,8 @@ So Fix can be applied again to the result. This is how a rose tree, which contai
 
 <?decl MvQPF.Prj.mvqpf?>
 :::
+
+Section 3 of this chapter states the constructors, destructors, recursors and corecursors of `MvQPF.Fix`, `MvQPF.Cofix` and `MvPFunctor.M`, with their proofs.
 
 The index of this edition has no declaration for a datatype command that builds these QPFs from a declaration; in Mathlib, the constructions are used by hand.
 

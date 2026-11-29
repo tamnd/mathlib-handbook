@@ -8,6 +8,9 @@ explains:
   E3: [Stream'.Seq, Stream'.IsSeq, Stream'.Seq.destruct, Stream'.Seq.corec, Stream'.Seq.corec_eq, Stream'.Seq.IsBisimulation, Stream'.Seq.coinduction, Stream'.Seq.Terminates, Stream'.Seq.append, Stream'.Seq.join, Stream'.Seq.append_assoc, Stream'.Seq.join_cons, Stream'.Seq.take, Stream'.Seq.ofList]
   E2: [Stream'.Seq.nil, Stream'.Seq.cons, "Stream'.Seq.get?", Stream'.Seq.head, Stream'.Seq.tail, Stream'.Seq.BisimO, Stream'.Seq.coinduction2, Stream'.Seq.TerminatedAt, Stream'.Seq.length, Stream'.Seq.length', Stream'.Seq.ofStream, Stream'.Seq.toList, Stream'.Seq.toStream, Stream'.Seq.map, Stream'.Seq.cons_append, Stream'.Seq.nil_append, Stream'.Seq.append_nil, Stream'.Seq.map_append, Stream'.Seq.join_nil, Stream'.Seq.join_append, Stream'.Seq.ofList_append, Stream'.Seq.terminates_ofList, Stream'.Seq.terminatedAt_ofList, Stream'.Seq.toList_ofList, "Stream'.Seq.ofList_get?", Stream'.Seq.map_comp, Stream'.Seq.map_id, Stream'.Seq.destruct_nil, Stream'.Seq.destruct_cons, Stream'.Seq.destruct_eq_none, Stream'.Seq.destruct_eq_cons, Stream'.Seq.corec_nil, Stream'.Seq.corec_cons, Stream'.Seq.not_terminates_iff, Stream'.Seq.ge_stable, Stream'.Seq.terminates_cons_iff, Stream'.Seq.length_cons, Stream'.Seq.take_zero, Stream'.Seq.take_succ_cons, Stream'.Seq1, Stream'.Seq1.ret, Stream'.Seq1.bind, Stream'.Seq1.lawfulMonad]
   E1: auto
+lower:
+  "Stream'.Seq.get?": "the access function of the subtype Stream'.Seq, given in Definition (Sequence) and used by every lemma on entries"
+  Stream'.Seq.map: "the API of Stream'.Seq: Option.map at each entry, given in Definition (Append, map and join) with Stream'.Seq.map_comp and Stream'.Seq.map_id"
 families: []
 requires: [V01.C02, V03.C02, V24.C06, V33.C04]
 reads_with: []

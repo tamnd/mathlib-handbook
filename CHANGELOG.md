@@ -6,6 +6,7 @@ Each release has a section. The newest release is first.
 
 ### Changed
 
+- Volume 33 gives each open docstring candidate an E3 treatment or E2 text with a reason in `lower`: 2 names at E3 and 51 lowered, with 3 new theory sections (#117).
 - Volume 31 gives each open docstring candidate an E3 treatment or E2 text with a reason in `lower`: 3 names at E3 and 20 lowered (#116).
 - Volume 21 gives each open docstring candidate of spec 04.4 an E3 treatment or E2 text with a reason in `lower`: 1 name at E3 and 25 lowered (#115).
 
