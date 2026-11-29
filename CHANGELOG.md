@@ -6,9 +6,15 @@ Each release has a section. The newest release is first.
 
 ### Changed
 
-- V24: the docstring pass of M8 gives 3 names E3 and lowers 156 names with a reason. It adds 1 new theory section (134).
-- V03: the docstring pass of M8 gives 8 names E3 and lowers 105 names with a reason. It adds 6 new theory sections (132).
-- V25: the docstring pass of M8 gives 9 names E3 and lowers 127 names with a reason. It adds 8 new theory sections (131).
+- V24: the docstring pass of M8 gives 3 names E3 and lowers 156 names with a reason. It adds 1 new theory section (#134).
+
+## v0.8.8 - 2026-11-29
+
+### Changed
+
+- `EDITION` pins mathlib at `5160607c8c`, mathlib-lean at `268738e6c9` and mathlib-agent at `6728d97a0a`, the commits of their release v0.8.8.
+- V03: the docstring pass of M8 gives 8 names E3 and lowers 105 names with a reason. It adds 6 new theory sections (#132).
+- V25: the docstring pass of M8 gives 9 names E3 and lowers 127 names with a reason. It adds 8 new theory sections (#131).
 - Volume 8 gives each open docstring candidate an E3 treatment or E2 text with a reason in `lower`: 6 names at E3 and 123 lowered, with 4 new theory sections (#130).
 
 ## v0.8.7 - 2026-11-29
