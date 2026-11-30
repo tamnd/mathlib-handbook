@@ -18,6 +18,9 @@ modules:
 explains:
   E2: [LinearMap.toSpanSingleton, LinearMap.map_span, LinearMap.ext_on, Finsupp.linearCombination, Finsupp.range_linearCombination, Finsupp.mem_span_iff_linearCombination, Finsupp.lsum, Finsupp.supported, Submodule.mem_iSup_iff_exists_dfinsupp, iSupIndep_iff_linearIndependent_of_ne_zero]
   E1: auto
+lower:
+  Finsupp.linearCombination: "the map behind Submodule.span: Finsupp.range_linearCombination identifies its range with the span"
+  Finsupp.lsum: "the universal property of the free module of finitely supported functions, the API of Finsupp"
 families: []
 requires: [V03, V04]
 reads_with: []

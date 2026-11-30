@@ -11,6 +11,8 @@ explains:
   E3: [mem_span_insert_exchange, Module.rank, mk_eq_mk_of_basis, Module.Basis.ofVectorSpace, Submodule.exists_isCompl]
   E2: [exists_linearIndependent, Module.Basis.extend, StrongRankCondition, InvariantBasisNumber, Module.Basis.mk_eq_rank, linearIndependent_le_span_finset]
   E1: auto
+lower:
+  StrongRankCondition: "A class on the ring that holds for the rings of the volume. The section gives the full treatment to the invariance of rank, mk_eq_mk_of_basis, that uses it."
 families: []
 requires: [V07.C01, V01]
 reads_with: ["MIL"]

@@ -7,8 +7,12 @@ modules:
   - Mathlib.LinearAlgebra.Lagrange
 explains:
   E3: [Matrix.Pivot.exists_list_transvec_mul_mul_list_transvec_eq_diagonal, Matrix.invOf_add_mul_mul, Lagrange.interpolate]
-  E2: []
+  E2: [Matrix.invertibleConjTranspose, Matrix.isUnit_transpose, Matrix.isUnit_conjTranspose]
   E1: auto
+lower:
+  Matrix.invertibleConjTranspose: "an instance whose two equations follow from the conjugate transpose of a product"
+  Matrix.isUnit_transpose: "a two-line consequence of Matrix.invertibleTranspose and the double transpose"
+  Matrix.isUnit_conjTranspose: "the same argument as Matrix.isUnit_transpose with the conjugate transpose"
 families: []
 requires: [V07.C03, V06, V03]
 reads_with: ["MIL"]
@@ -94,6 +98,20 @@ The proof never uses that $R$ is commutative: each step keeps the order of the f
 The identity `⅟(A + U * C * V) = ⅟A - ⅟A * U * ⅟(⅟C + V * ⅟A * U) * V * ⅟A` over a ring, with instances `Invertible A`, `Invertible C`, `Invertible (⅟C + V * ⅟A * U)` and `Invertible (A + U * C * V)`. The last instance can come from `Matrix.invertibleAddMulMul`, the first part of the theorem. The form with `IsUnit` and the inverse `⁻¹` over a commutative ring is `Matrix.add_mul_mul_inv_eq_sub`.
 
 <?decl Matrix.invOf_add_mul_mul?>
+:::
+
+The identity often meets the transpose, for example in the form $(A + u w^{\mathsf{T}})^{\mathsf{T}} = A^{\mathsf{T}} + w u^{\mathsf{T}}$. Section 4 of this chapter gives the instance `Matrix.invertibleTranspose`. The two results below complete it.
+
+**Proposition (Transpose and units).** Let $R$ be a commutative semiring and $A$ a square matrix over $R$. Then $A^{\mathsf{T}}$ is a unit if and only if $A$ is a unit. Let $S$ be a semiring with an involution $x \mapsto x^*$ that preserves sums and reverses products, and $A$ a square matrix over $S$. Then the conjugate transpose $A^*$ is a unit if and only if $A$ is a unit, and $(A^{-1})^*$ is the inverse of $A^*$.
+
+*Proof.* Over $R$, the transpose reverses products, $(B C)^{\mathsf{T}} = C^{\mathsf{T}} B^{\mathsf{T}}$, since the entries commute. So $A B = B A = I$ gives $B^{\mathsf{T}} A^{\mathsf{T}} = A^{\mathsf{T}} B^{\mathsf{T}} = I$. The converse applies this to $A^{\mathsf{T}}$, since $(A^{\mathsf{T}})^{\mathsf{T}} = A$. Over $S$, the conjugate transpose reverses products, $(B C)^* = C^* B^*$, without commutativity, since $(x y)^* = y^* x^*$, and the same two steps apply. $\square$
+
+::: mathlib
+`Matrix.isUnit_transpose` · `Mathlib.LinearAlgebra.Matrix.Invertible`
+
+The equivalence `IsUnit Aᵀ ↔ IsUnit A` over a commutative semiring. The version for the conjugate transpose over a semiring with `StarRing` is `Matrix.isUnit_conjTranspose`. The instance `Matrix.invertibleConjTranspose` gives `Invertible Aᴴ` from `Invertible A`, with the inverse `(⅟A)ᴴ`, and `Matrix.conjTranspose_invOf` states this formula.
+
+<?decl Matrix.isUnit_transpose?>
 :::
 
 **Theorem (Lagrange interpolation).** Let $F$ be a field, $s$ a finite set with $|s| = n \ge 1$ and $v : s \to F$ injective. For each $r$, the polynomial $p = \operatorname{interp}(r)$ has degree less than $n$ and $p(v_i) = r_i$ for each $i \in s$. It is the only polynomial with these two properties.

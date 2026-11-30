@@ -6,8 +6,12 @@ modules:
   - Mathlib.LinearAlgebra.Matrix.Basis
 explains:
   E3: [LinearMap.toMatrix, Matrix.toLin, basis_toMatrix_mul_linearMap_toMatrix_mul_basis_toMatrix]
-  E2: [LinearMap.toMatrix_comp, LinearMap.toMatrix', Matrix.toLin', Matrix.mulVecLin, LinearMap.toMatrix_mulVec_repr, Module.Basis.toMatrix, Module.Basis.toMatrix_mul_toMatrix]
+  E2: [LinearMap.toMatrix_comp, LinearMap.toMatrix', Matrix.toLin', Matrix.mulVecLin, LinearMap.toMatrix_mulVec_repr, Module.Basis.toMatrix, Module.Basis.toMatrix_mul_toMatrix, algEquivMatrix]
   E1: auto
+lower:
+  LinearMap.toMatrix': "a special case of LinearMap.toMatrix for the standard bases of the coordinate spaces"
+  Matrix.toLin': "a special case of Matrix.toLin for the standard bases of the coordinate spaces"
+  algEquivMatrix: "the form of LinearMap.toMatrixAlgEquiv for the endomorphism algebra Module.End of a free module"
 families: []
 requires: [V07.C02]
 reads_with: ["MIL"]
@@ -51,6 +55,8 @@ The inverse equivalence `Matrix.toLin b c : Matrix m n R ≃ₗ[R] (M₁ →ₗ[
 
 <?decl Matrix.toLin?>
 :::
+
+**Definition (Standard bases).** On the coordinate spaces $R^n$ and $R^m$ with the standard bases $e_j$, the matrix of $f : R^n \to R^m$ has the column $j$ equal to $f(e_j)$. In the other direction, the map of an $m \times n$ matrix $A$ is $x \mapsto A x$. These two maps are the special cases of $f \mapsto [f]_{c,b}$ and $A \mapsto T_A$ for the standard bases, and they need no choice.
 
 ::: mathlib
 `Matrix.mulVecLin` · `Mathlib.LinearAlgebra.Matrix.ToLin`
@@ -128,6 +134,18 @@ The statement `toMatrix b d (f.comp g) = toMatrix c d f * toMatrix b c g`. The m
 :::
 
 For an endomorphism $f$ of $M$ with the basis $b$, the theorem says that $f \mapsto [f]_b$ is a ring isomorphism from $\operatorname{End}_R(M)$ to the $n \times n$ matrices. Mathlib records this as the algebra equivalence `LinearMap.toMatrixAlgEquiv`.
+
+**Corollary.** Let $M$ be a free $R$-module with a basis of $n$ elements. Then $\operatorname{End}_R(M)$ and the ring of $n \times n$ matrices over $R$ are isomorphic $R$-algebras.
+
+*Proof.* Choose a basis $b$. The map $f \mapsto [f]_b$ is a linear bijection, by the theorem on maps and matrices. It turns composition into product and sends $\mathrm{id}_M$ to $I$, by the composition theorem. So it is an isomorphism of $R$-algebras. $\square$
+
+::: mathlib
+`algEquivMatrix` · `Mathlib.LinearAlgebra.Matrix.ToLin`
+
+For a basis `h : Module.Basis n R M`, `algEquivMatrix h : Module.End R M ≃ₐ[R] Matrix n n R`. The variant `algEquivMatrix'` is the case of `n → R` with the standard basis.
+
+<?decl algEquivMatrix?>
+:::
 
 **Theorem (Change of basis matrices).** Let $b, b', b''$ be bases of $M$. Then $P_{b,b'} P_{b',b''} = P_{b,b''}$ and $P_{b,b} = I$. So $P_{b,b'}$ is invertible, with inverse $P_{b',b}$. For each $x$, $[x]_b = P_{b,b'} [x]_{b'}$.
 

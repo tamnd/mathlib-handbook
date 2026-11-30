@@ -13,6 +13,10 @@ modules:
 explains:
   E2: [Ideal.matrix, TwoSidedIdeal.matrix, TwoSidedIdeal.equivMatrix, TwoSidedIdeal.jacobson_matrix, Matrix.smul_eq_mulVec, Matrix.Module.matrixModule, Matrix.dualNumberEquiv, Matrix.instCharP, Matrix.num, Matrix.mem_subfield_of_mul_eq_one_of_mem_subfield_right]
   E1: auto
+lower:
+  TwoSidedIdeal.equivMatrix: "a result on the ideals of matrix rings that belongs to ring theory; its main use is that a matrix ring over a field is simple"
+  TwoSidedIdeal.jacobson_matrix: "a result of ring theory on the Jacobson radical; the special case TwoSidedIdeal.matrix_jacobson_bot gives the radical of a matrix ring"
+  Matrix.Module.matrixModule: "a variant of the action Matrix.smul_eq_mulVec for columns with entries in a module"
 families: []
 requires: [V04, V05, V06]
 reads_with: []
@@ -47,11 +51,13 @@ The membership rule is `Ideal.mem_matrix`. The construction is monotone (`Ideal.
 
 *Proof sketch.* The inverse sends a two-sided ideal $J$ of matrices to the set of entries of the matrices in $J$ (`TwoSidedIdeal.coe_equivMatrix_symm_apply`). This set is an ideal of $R$. For the composition in one order: if $M \in J$, then the product $E_{ki} M E_{jl}$ with the matrix units of Section 5 is the matrix with the single entry $M_{ij}$ at $(k, l)$, and it is in $J$. A sum of such matrices gives each matrix with entries in the ideal of entries, so $J$ is $\operatorname{Mat}_n$ of this ideal. The other order is clear. $\square$
 
-The order isomorphism is `TwoSidedIdeal.orderIsoMatrix`. Mathlib proves the result first for ring congruences, with `RingCon.matrix` and its inverse `RingCon.ofMatrix`, and transfers it to ideals; the relation between the two is `TwoSidedIdeal.matrix_ringCon`. A consequence is that $\operatorname{Mat}_n(K)$ is a simple ring for each field $K$, because $K$ has only the two ideals $0$ and $K$.
+The order isomorphism is `TwoSidedIdeal.orderIsoMatrix`, treated in Section 11 of this chapter. Mathlib proves the result first for ring congruences, with `RingCon.matrix` and its inverse `RingCon.ofMatrix`, and transfers it to ideals; the relation between the two is `TwoSidedIdeal.matrix_ringCon`. A consequence is that $\operatorname{Mat}_n(K)$ is a simple ring for each field $K$, because $K$ has only the two ideals $0$ and $K$.
 
 The Jacobson radical of an ideal $I$, the intersection of the maximal left ideals that contain $I$, also behaves well.
 
 **Theorem (`TwoSidedIdeal.jacobson_matrix`).** For a two-sided ideal $I$ of $R$, the Jacobson radical of $\operatorname{Mat}_n(I)$ is $\operatorname{Mat}_n$ of the Jacobson radical of $I$.
+
+*Proof idea.* The inclusion of $\operatorname{Mat}_n(J(I))$ in the radical comes from the left ideal version `Ideal.matrix_jacobson_le`. For the other inclusion, let $M$ be in the radical and fix $p, q$. Then $M E_{qp}$ is in the radical too. An element $x$ is in $J(I)$ when $1 - y x$ has a left inverse modulo $I$ for each $y$. Apply this criterion to $M E_{qp}$ and the matrices $y E_{pp}$. Since $E_{pp} M E_{qp} = M_{pq} E_{pp}$, the entry $(p, p)$ of the left inverse shows that $1 - y M_{pq}$ has a left inverse modulo $I$. So $M_{pq} \in J(I)$. $\square$
 
 The special case `TwoSidedIdeal.matrix_jacobson_bot` says that the Jacobson radical of $\operatorname{Mat}_n(R)$ is $\operatorname{Mat}_n(J(R))$. For left ideals, there is only the inclusion `Ideal.matrix_jacobson_le`, and `Ideal.single_mem_jacobson_matrix` says that a matrix unit with an entry in the radical is in the radical.
 

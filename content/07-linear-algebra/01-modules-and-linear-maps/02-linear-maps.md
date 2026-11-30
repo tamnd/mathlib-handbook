@@ -9,8 +9,13 @@ modules:
   - Mathlib.Algebra.Module.LinearMap.End
 explains:
   E3: [LinearMap, LinearMap.ker, LinearMap.range, LinearEquiv]
-  E2: [LinearMap.map_add, LinearMap.ext, LinearMap.comp, LinearMap.mem_ker, LinearMap.ker_eq_bot, Module.End, Module.End.mul_eq_comp]
+  E2: [LinearMap.map_add, LinearMap.ext, LinearMap.comp, LinearMap.mem_ker, LinearMap.ker_eq_bot, Module.End, Module.End.mul_eq_comp, LinearMap.id, Module.End.instSemiring, Module.End.instRing, LinearMap.rangeRestrict]
   E1: auto
+lower:
+  LinearMap.id: "the neutral element of LinearMap.comp, a basic part of the API of LinearMap"
+  Module.End.instSemiring: "the structure part of the definition Module.End: it gives the sum and the product by composition"
+  Module.End.instRing: "the form of Module.End.instSemiring with negation, for a module that is an additive group"
+  LinearMap.rangeRestrict: "the corestriction of a linear map to LinearMap.range, a step of the first isomorphism theorem"
 families: []
 requires: [V05, V04]
 reads_with: ["MIL"]
@@ -95,6 +100,18 @@ The statement `f * g = f ∘ₗ g`: the product in the ring is the composition, 
 <?decl Module.End.mul_eq_comp?>
 :::
 
+**Definition (Identity map).** The identity map $\operatorname{id}_M : M \to M$, $x \mapsto x$, is linear. It is the neutral element of the composition: $\operatorname{id}_N \circ f = f$ and $f \circ \operatorname{id}_M = f$ for each linear map $f : M \to N$.
+
+The identity map is the unit of the ring $\operatorname{End}_R(M)$. It also appears in each statement that a linear map is invertible: $g$ is an inverse of $f$ when $g \circ f = \operatorname{id}_M$ and $f \circ g = \operatorname{id}_N$.
+
+**Definition (Semiring and ring of endomorphisms).** Let $M$ be a module over a semiring $R$. The set $\operatorname{End}_R(M)$, with the pointwise sum, the composition as the product, the zero map and the identity map, is a semiring. If $M$ is an additive group, then $\operatorname{End}_R(M)$ with the pointwise negation $(-f)(x) = -f(x)$ is a ring.
+
+The axioms are direct checks. For example, the law $f \circ (g + h) = f \circ g + f \circ h$ holds because $f$ is additive, and the law $(g + h) \circ f = g \circ f + h \circ f$ holds by the definition of the pointwise sum. These structures give the meaning of $f + g$, $f g$, $f^n$ and $-f$ in the rest of the volume.
+
+**Definition (Restriction to the range).** Let $f : M \to N$ be linear. The map $f$ with its codomain restricted to the range is the linear map $M \to \operatorname{im} f$, $x \mapsto f(x)$. It is surjective, and its kernel is $\ker f$.
+
+This map splits $f$ into a surjection $M \to \operatorname{im} f$ and the inclusion $\operatorname{im} f \to N$. The first isomorphism theorem of Section 3 starts from this factorization.
+
 ### Theorems and proofs
 
 **Theorem (Basic properties).** Let $f : M \to N$ be linear. Then $f(0) = 0$, $f(-x) = -f(x)$, and $f(r_1 x_1 + \dots + r_n x_n) = r_1 f(x_1) + \dots + r_n f(x_n)$.
@@ -170,6 +187,11 @@ In Mathlib the image is `Submodule.map f M₀` and the preimage is `Submodule.co
 ### The library around it
 
 The definition of `LinearMap` is in `Mathlib.Algebra.Module.LinearMap.Defs`, with `LinearMap.id`, `LinearMap.comp` and the classes `LinearMapClass` and `SemilinearMapClass`. These classes let one lemma, such as `map_add`, serve every kind of bundled map: linear maps, linear equivalences, algebra maps and continuous linear maps. The kernel and the range are in `Mathlib.Algebra.Module.Submodule.Ker` and `Mathlib.Algebra.Module.Submodule.Range`. The equivalences are in `Mathlib.Algebra.Module.Equiv.Defs`, and the ring `Module.End` is in `Mathlib.Algebra.Module.LinearMap.End`.
+
+- `LinearMap.id`: the identity map `M →ₗ[R] M`. The lemmas `LinearMap.id_comp` and `LinearMap.comp_id` state that it is neutral for the composition, and `Module.End.one_eq_id` states that it is the unit `1` of `Module.End R M`.
+- `Module.End.instSemiring`: the instance that makes `Module.End R M` a semiring for a module `M` over a semiring `R`, with the composition as the product.
+- `Module.End.instRing`: the instance that makes `Module.End R M` a ring when `M` is an additive group.
+- `LinearMap.rangeRestrict`: the map `f.rangeRestrict : M →ₗ[R] f.range` with the same values as `f`. The lemmas `LinearMap.range_rangeRestrict` and `LinearMap.ker_rangeRestrict` give its range, the whole module, and its kernel, `ker f`.
 
 The linear maps `M →ₗ[R] N` form a module over `R` when `R` is commutative. The proof needs commutativity: $(r f)(s x) = r f(s x) = r s f(x)$ must equal $s (r f)(x) = s r f(x)$.
 

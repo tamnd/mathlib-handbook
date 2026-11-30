@@ -7,6 +7,10 @@ modules:
 explains:
   E2: [Matrix.toMvPolynomial_eval_eq_apply, LinearMap.polyCharpoly_map_eq_charpoly, LinearMap.polyCharpoly_coeff_isHomogeneous, LinearMap.nilRank, LinearMap.exists_isNilRegular, LinearRecurrence.toInit, LinearRecurrence.solSpace_rank, LinearRecurrence.geom_sol_iff_root_charPoly]
   E1: auto
+lower:
+  LinearMap.polyCharpoly_map_eq_charpoly: "the evaluation property of the definition LinearMap.polyCharpoly, a consequence of Matrix.charpoly.univ_map_eval₂Hom; Section 9 proves it"
+  LinearMap.polyCharpoly_coeff_isHomogeneous: "the form of Matrix.charpoly.univ_coeff_isHomogeneous for a linear family, by a linear substitution of the variables"
+  LinearMap.nilRank: "a numerical invariant of LinearMap.polyCharpoly, its trailing degree by LinearMap.nilRank_eq_polyCharpoly_natTrailingDegree"
 families: []
 requires: [V04, V05]
 reads_with: []
@@ -51,7 +55,7 @@ This is `LinearMap.polyCharpoly_map_eq_charpoly`, and `LinearMap.polyCharpoly_co
 
 *Proof sketch.* For $t \in R$, the matrix of $\varphi(t x)$ is $t$ times the matrix of $\varphi(x)$. The characteristic polynomial of $t A$ is $\det(X - t A)$, and its coefficient of $X^i$ is $t^{d - i}$ times the coefficient of $\det(X - A)$. The proof in Mathlib works with the universal polynomial, where this scaling is an identity of polynomials. $\square$
 
-This is `LinearMap.polyCharpoly_coeff_isHomogeneous`. The behavior under base change is `LinearMap.polyCharpoly_baseChange`.
+This is `LinearMap.polyCharpoly_coeff_isHomogeneous`. The behavior under base change is `LinearMap.polyCharpoly_baseChange`. Section 9 of this chapter defines the polynomial of a family from the universal characteristic polynomial and proves these two theorems in full.
 
 #### Nil rank and nil regular elements
 

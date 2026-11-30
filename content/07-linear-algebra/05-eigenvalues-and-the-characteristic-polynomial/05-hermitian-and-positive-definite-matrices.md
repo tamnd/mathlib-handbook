@@ -10,6 +10,12 @@ modules:
 explains:
   E2: [Matrix.IsHermitian, Matrix.IsHermitian.commute_iff, Matrix.PosSemidef, Matrix.PosDef, Matrix.posDef_iff_dotProduct_mulVec, Matrix.PosDef.det_pos, Matrix.det_fromBlocks₁₁, Matrix.lt_two_mul_of_mul_diagonal_posDef_of_for_le_of_hasEigen]
   E1: auto
+lower:
+  Matrix.IsHermitian: "a definition by one equation with the conjugate transpose, whose closure lemmas follow from the rules of the conjugate transpose"
+  Matrix.PosSemidef: "a definition by a sign condition on the quadratic form; Section 8 proves its main lemma on the kernel, and the rest of its Mathlib theory is closure lemmas"
+  Matrix.PosDef: "the strict form of Matrix.PosSemidef; Section 8 proves that it gives a unit, and Matrix.posDef_iff_dotProduct_mulVec restates it with vectors"
+  Matrix.det_fromBlocks₁₁: "the Schur complement formula for the upper left block, with the same factorization proof as Matrix.det_fromBlocks₂₂ in Section 8"
+  Matrix.lt_two_mul_of_mul_diagonal_posDef_of_for_le_of_hasEigen: "a technical bound on the eigenvalues of a Z-matrix, used for the Cartan matrices of Section 4 of Chapter 6; the general eigenvalue bound of the chapter is the theorem of Gershgorin"
 families: []
 requires: [V03, V05, V06]
 reads_with: []
@@ -84,7 +90,7 @@ For a block matrix $\begin{pmatrix} A & B \\ C & D \end{pmatrix}$ with an invert
 
 *Proof.* Take the determinant of the factorization above. The two triangular factors have identity blocks on the diagonal, so their determinants are $1$ (Chapter 4 Section 1). The determinant of the block diagonal factor is the product of the determinants of the blocks. $\square$
 
-The version with an invertible $D$ is `Matrix.det_fromBlocks₂₂`, and `Matrix.det_fromBlocks_one₁₁` is the case $A = 1$. The inverse of a block triangular matrix is `Matrix.invOf_fromBlocks_zero₂₁_eq`, and `Matrix.isUnit_fromBlocks_zero₂₁` says when it is a unit. The instance `Matrix.fromBlocks₁₁Invertible` builds an inverse of the block matrix from inverses of $A$ and of the Schur complement, with the formula `Matrix.invOf_fromBlocks₁₁_eq`.
+The version with an invertible $D$ is `Matrix.det_fromBlocks₂₂`, and `Matrix.det_fromBlocks_one₁₁` is the case $A = 1$. The inverse of a block triangular matrix is `Matrix.invOf_fromBlocks_zero₂₁_eq`, and `Matrix.isUnit_fromBlocks_zero₂₁` says when it is a unit. Section 8 proves these facts. The instance `Matrix.fromBlocks₁₁Invertible` builds an inverse of the block matrix from inverses of $A$ and of the Schur complement, with the formula `Matrix.invOf_fromBlocks₁₁_eq`.
 
 The determinant formula gives an identity for rectangular matrices.
 
@@ -107,6 +113,8 @@ So each eigenvalue is in one of the discs of Gershgorin. Section 8 of this chapt
 A Z-matrix is a real matrix with $A_{ij} \le 0$ for $i \ne j$. The module `Mathlib.LinearAlgebra.Matrix.ZMatrix` studies such matrices when $D A$ is positive definite for a diagonal matrix $D$ with positive entries. The Cartan matrices of Chapter 6 Section 4 are the main examples. First, `Matrix.diag_pos_of_mul_diagonal_posDef` says that the diagonal entries of $A$ are then positive.
 
 **Theorem (`Matrix.lt_two_mul_of_mul_diagonal_posDef_of_for_le_of_hasEigen`).** Over a linearly ordered commutative ring with the trivial star, such as $\mathbb{R}$, let $d$ be a vector with positive entries such that $\operatorname{diag}(d) A$ is positive definite. If $A_{ij} \le 0$ for $i \ne j$, $A_{ii} \le \mu$ for each $i$, and $\rho$ is an eigenvalue of `Matrix.toLin' A`, then $\rho < 2 \mu$.
+
+*Proof.* Suppose $\rho \ge 2 \mu$, and put $D = \operatorname{diag}(d)$ and $N = \mu I - A$. The entries of $N$ are $\ge 0$, and $N v = (\mu - \rho) v$ for an eigenvector $v$ of $A$. Let $|v|$ be the vector of the absolute values. Positive definiteness of $D A$ at $|v|$ gives $q = |v|^{\mathsf{T}} D N |v| < \mu \sum_i d_i |v_i|^2$. The triangle inequality gives $(\rho - \mu) |v_i| = |(N v)_i| \le (N |v|)_i$, and $0 < \mu \le \rho - \mu$, since the diagonal entries of $A$ are positive, so $\mu \sum_i d_i |v_i|^2 \le q$. This is a contradiction. $\square$
 
 For a Cartan matrix, with $2$ on the diagonal, this says that each eigenvalue is less than $4$.
 

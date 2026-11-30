@@ -8,8 +8,16 @@ modules:
   - Mathlib.Algebra.Module.LinearMap.FiniteRange
   - Mathlib.Algebra.Module.LinearMap.Index
 explains:
-  E2: [Submodule.spanRank, Submodule.spanFinrank, Submodule.spanRank_finite_iff_fg, Submodule.spanRank_sup_le_sum_spanRank, IsLocalRing.spanFinrank_eq_finrank_quotient, LinearMap.HasFiniteRange, LinearMap.HasNoetherianRange, LinearMap.IsQuasiInverse, LinearMap.index, LinearMap.index_comp]
+  E2: [Submodule.spanRank, Submodule.spanFinrank, Submodule.spanRank_finite_iff_fg, Submodule.spanRank_sup_le_sum_spanRank, IsLocalRing.spanFinrank_eq_finrank_quotient, LinearMap.HasFiniteRange, LinearMap.HasNoetherianRange, LinearMap.IsQuasiInverse, LinearMap.index, LinearMap.index_comp, Submodule.rank_le_spanRank, Submodule.rank_eq_spanRank_of_free, Submodule.spanRank_baseChange_le, IsLocalRing.spanFinrank_maximalIdeal_eq_finrank_cotangentSpace, TensorProduct.spanFinrank_top_eq_of_residueField]
   E1: auto
+lower:
+  Submodule.spanRank: "the least cardinal of a generating set, a finiteness invariant; its main result here is Submodule.spanRank_finite_iff_fg"
+  Submodule.spanFinrank: "the natural number form of Submodule.spanRank, equal to it on finitely generated submodules by Submodule.FG.spanRank_eq_spanFinrank"
+  Submodule.rank_le_spanRank: "the comparison of Module.rank with Submodule.spanRank, a consequence of the strong rank condition"
+  Submodule.rank_eq_spanRank_of_free: "the case of equality in Submodule.rank_le_spanRank for a free module"
+  Submodule.spanRank_baseChange_le: "the behaviour of Submodule.spanRank under base change, a one line consequence of the generators of the base change"
+  IsLocalRing.spanFinrank_maximalIdeal_eq_finrank_cotangentSpace: "the special case of IsLocalRing.spanFinrank_eq_finrank_quotient for the maximal ideal"
+  TensorProduct.spanFinrank_top_eq_of_residueField: "a form of IsLocalRing.spanFinrank_eq_finrank_quotient with the base change to the residue field"
 families: []
 requires: [V05, V06]
 reads_with: []
@@ -38,7 +46,14 @@ For a submodule $p \le M$, `Submodule.spanRank p` is the least cardinal of a set
 
 This is `Submodule.spanRank_finite_iff_fg`, stated as `p.spanRank < Cardinal.aleph0 ↔ p.FG`. For a finitely generated $p$, `Submodule.FG.exists_span_finset_card_eq_spanFinrank` gives a finite set of generators of the least size.
 
-The basic values are $0$ for $\bot$ (`Submodule.spanRank_bot`, and `Submodule.spanRank_eq_zero_iff_eq_bot`), and $1$ for a nonzero principal submodule (`Submodule.spanFinrank_singleton`, `Submodule.spanFinrank_eq_one_iff`). The span of a set $s$ has span rank at most $|s|$ (`Submodule.spanRank_span_le_card`), with equality for a linearly independent set (`Submodule.spanRank_span_of_linearIndepOn`). For a free module, the span rank of $\top$ is the rank (`Submodule.rank_eq_spanRank_of_free`), and in general the rank is at most the span rank (`Submodule.rank_le_spanRank`).
+The basic values are $0$ for $\bot$ (`Submodule.spanRank_bot`, and `Submodule.spanRank_eq_zero_iff_eq_bot`), and $1$ for a nonzero principal submodule (`Submodule.spanFinrank_singleton`, `Submodule.spanFinrank_eq_one_iff`). The span of a set $s$ has span rank at most $|s|$ (`Submodule.spanRank_span_le_card`), with equality for a linearly independent set (`Submodule.spanRank_span_of_linearIndepOn`). 
+
+**Proposition.** Let $R$ satisfy the strong rank condition. Then $\operatorname{rank} M \le \operatorname{spanRank}(M)$, with equality if $M$ is free.
+
+*Proof.* Under the strong rank condition, a linearly independent family in a module with a generating set $s$ has at most $|s|$ elements (Chapter 2). Apply this to a generating set of the least size; this gives the inequality. If $M$ is free, a basis is a generating set, so the span rank is at most the rank. $\square$
+
+- `Submodule.rank_le_spanRank`: `Module.rank R M` is at most the span rank of $\top$, under the strong rank condition.
+- `Submodule.rank_eq_spanRank_of_free`: for a free module the two cardinals are equal.
 
 #### Maps and sums
 
@@ -48,7 +63,11 @@ A linear map does not increase the span rank: the image of a generating set gene
 
 *Proof.* Let $s$ and $t$ be generating sets of $p$ and $q$ of the least size. The set $s \cup t$ generates $p \sqcup q$, and its cardinal is at most $|s| + |t|$. $\square$
 
-This is `Submodule.spanRank_sup_le_sum_spanRank`. Base change does not increase the span rank (`Submodule.spanRank_baseChange_le`), and for a surjective map of rings $R \to S$ the span rank of an $S$-submodule is the same over $R$ (`Submodule.spanRank_restrictScalars_eq`).
+This is `Submodule.spanRank_sup_le_sum_spanRank`. **Proposition.** For an $R$-algebra $A$ and a submodule $N \le M$, the span rank of the base change $A \otimes_R N$ in $A \otimes_R M$ is at most the span rank of $N$.
+
+*Proof.* If $s$ generates $N$, then the elements $1 \otimes x$ for $x \in s$ generate the base change over $A$. $\square$
+
+This is `Submodule.spanRank_baseChange_le`, with a universe lift of the cardinal on the right side. In the other direction, for a surjective map of rings $R \to S$ the span rank of an $S$-submodule is the same over $R$ (`Submodule.spanRank_restrictScalars_eq`).
 
 #### Local rings and minimal generators
 
@@ -58,7 +77,14 @@ Over a local ring $R$ with maximal ideal $\mathfrak{m}$ and residue field $k = R
 
 *Proof.* The images of a generating set of $N$ span $N / \mathfrak{m} N$ over $k$, so the number of generators is at least the dimension. Conversely, lift a basis of $N / \mathfrak{m} N$ to elements $x_1, \ldots, x_d$ of $N$, and let $N'$ be their span. Then $N' + \mathfrak{m} N = N$, so $N' = N$ by Nakayama's lemma. $\square$
 
-This is `IsLocalRing.spanFinrank_eq_finrank_quotient`. For the maximal ideal, the vector space $\mathfrak{m} / \mathfrak{m}^2$ is the cotangent space, and `IsLocalRing.spanFinrank_maximalIdeal_eq_finrank_cotangentSpace` states that the least number of generators of $\mathfrak{m}$ is its dimension. The span rank is then the rank over the residue field: $\operatorname{spanFinrank}(N) = \operatorname{spanFinrank}(k \otimes N)$ (`TensorProduct.spanFinrank_top_eq_of_residueField`).
+This is `IsLocalRing.spanFinrank_eq_finrank_quotient`. **Corollary.** Let $R$ be a Noetherian local ring with maximal ideal $\mathfrak{m}$. Then the least number of generators of $\mathfrak{m}$ is $\dim_k \mathfrak{m} / \mathfrak{m}^2$. For a finitely generated submodule $N$, the least number of generators of $N$ equals the least number of generators of the $k$-vector space $k \otimes_R N$.
+
+*Proof.* Since $R$ is Noetherian, $\mathfrak{m}$ is finitely generated, and the theorem applies with $N = \mathfrak{m}$ and $\mathfrak{m} N = \mathfrak{m}^2$. For the second claim, $k \otimes_R N \simeq N / \mathfrak{m} N$, and the least number of generators of a vector space is its dimension. $\square$
+
+The vector space $\mathfrak{m} / \mathfrak{m}^2$ is the cotangent space.
+
+- `IsLocalRing.spanFinrank_maximalIdeal_eq_finrank_cotangentSpace`: the span rank of the maximal ideal is the dimension of the cotangent space over the residue field.
+- `TensorProduct.spanFinrank_top_eq_of_residueField`: for finitely generated $N$, the span rank of $k \otimes_R N$ over $k$ is the span rank of $N$.
 
 The file `Mathlib.Algebra.Module.MinimalGenerators` uses this to compare minimal presentations. Let $F_1 \to M$ and $F_2 \to M$ be surjections from free modules whose rank is the span rank of $M$. Then each map $h : F_1 \to F_2$ over $M$ is bijective (`LinearMap.bijective_of_surjective_of_rank_eq_of_of_comp_eq`). Two lists of generators of an ideal, both of the least length, differ by a linear automorphism of $R^n$ (`LinearEquiv.exists_of_length_eq_spanRank`).
 

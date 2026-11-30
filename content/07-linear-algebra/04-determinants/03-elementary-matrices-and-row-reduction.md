@@ -22,6 +22,10 @@ modules:
 explains:
   E2: [Equiv.Perm.permMatrix, Matrix.rowScale, Matrix.transvection, Matrix.Pivot.exists_list_transvec_mul_diagonal_mul_list_transvec, Matrix.diagonal_transvection_induction_of_det_ne_zero, Matrix.RowEquivalent, Matrix.IsRowEchelon, Echelon.Decomposition, LinearMap.transvection, LinearEquiv.mem_transvections_pow_mul_dilatransvections_of_not_isExceptional]
   E1: auto
+lower:
+  Equiv.Perm.permMatrix: "the matrix of a permutation, a special case of the matrix of a partial equivalence"
+  Matrix.IsRowEchelon: "the predicate behind the rank count Matrix.IsPivotedBy.rank_eq; Section 9 treats echelon forms"
+  Echelon.Decomposition: "the data of a certificate for Echelon.Decomposition.rank_eq and Echelon.Decomposition.prod_diag_mul_det"
 families: []
 requires: [V03, V05]
 reads_with: []
@@ -90,6 +94,8 @@ Below a zero row all rows are zero (`Matrix.IsRowEchelon.row_eq_zero_of_lt`). Th
 
 The structure is a certificate: a program finds $L$, $\sigma$ and the pivots, and the proof only checks them. From a certificate, `Echelon.Decomposition.rank_eq` gives the rank as the number of pivots, and `Echelon.Decomposition.prod_diag_mul_det` gives the determinant from the diagonals of $L$ and of the echelon form.
 
+Section 9 of this chapter proves these results and treats the reduced row echelon form.
+
 #### Transvections of a module
 
 The basis free form of a transvection uses a linear form.
@@ -106,7 +112,7 @@ The module `Mathlib.LinearAlgebra.Transvection.Generation` proves it with the bo
 
 #### Other computations and bounds
 
-Row reduction needs division. A division free method computes the determinant over each commutative ring. The module `Mathlib.LinearAlgebra.Matrix.Determinant.Bird.Defs` implements the algorithm of Bird, which iterates one simple step $n - 1$ times on an $n \times n$ matrix and uses $O(n^4)$ operations. The step is `BirdDet.Spec.stepEntry`, and the result is `BirdDet.Spec.birdDet` for a matrix. The version `BirdDet.birdDet` works on an array of entries in row major order, which is fast to evaluate. The module `Mathlib.LinearAlgebra.Matrix.Determinant.Bird.Correctness` proves that the algorithm is correct: `BirdDet.det_eq_birdDet` says that `BirdDet.birdDet n A` is the determinant of the matrix with the entries of the array $A$.
+Row reduction needs division. A division free method computes the determinant over each commutative ring. The module `Mathlib.LinearAlgebra.Matrix.Determinant.Bird.Defs` implements the algorithm of Bird, which iterates one simple step $n - 1$ times on an $n \times n$ matrix and uses $O(n^4)$ operations. The step is `BirdDet.Spec.stepEntry`, and the result is `BirdDet.Spec.birdDet` for a matrix. The version `BirdDet.birdDet` works on an array of entries in row major order, which is fast to evaluate. The module `Mathlib.LinearAlgebra.Matrix.Determinant.Bird.Correctness` proves that the algorithm is correct: `BirdDet.det_eq_birdDet` says that `BirdDet.birdDet n A` is the determinant of the matrix with the entries of the array $A$. Section 10 of this chapter proves it in full.
 
 The Laplace expansion of Section 1 becomes simpler when the rows add up to zero.
 

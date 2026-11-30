@@ -10,8 +10,21 @@ modules:
   - Mathlib.Algebra.Module.LocalizedModule.IsLocalization
   - Mathlib.Algebra.Module.LocalizedModule.Submodule
 explains:
-  E2: [LocalizedModule, IsLocalizedModule, LocalizedModule.mk_eq, LocalizedModule.mem_ker_mkLinearMap_iff, IsLocalizedModule.iso, IsLocalizedModule.map_exact, isLocalizedModule_iff_isLocalization', Submodule.localized'_eq_span, localizedQuotientEquiv]
+  E2: [LocalizedModule, IsLocalizedModule, LocalizedModule.mk_eq, LocalizedModule.mem_ker_mkLinearMap_iff, IsLocalizedModule.iso, IsLocalizedModule.map_exact, isLocalizedModule_iff_isLocalization', Submodule.localized'_eq_span, localizedQuotientEquiv, LocalizedModule.r, LocalizedModule.mk, LocalizedModule.mk_add_mk, LocalizedModule.mk_smul_mk, LocalizedModule.liftOn, LocalizedModule.liftOn₂, LocalizedModule.map_exact, Submodule.localized, Submodule.toLocalized, Submodule.toLocalizedQuotient]
   E1: auto
+lower:
+  IsLocalizedModule: "the predicate form of the construction LocalizedModule; the section treats it with its three axioms and IsLocalizedModule.iso, and the full theory of localization is in commutative algebra"
+  IsLocalizedModule.map_exact: "the exactness of localization, a standard property that follows in a few lines from LocalizedModule.mk_eq; it is a tool for localizedQuotientEquiv and the local criteria"
+  LocalizedModule.r: "the relation on pairs that defines LocalizedModule; it is a step of the construction, and LocalizedModule.mk_eq is the statement that users need"
+  LocalizedModule.mk: "the notation m / s for the elements of LocalizedModule; it is the API of the construction"
+  LocalizedModule.mk_add_mk: "the rule for the sum of two fractions, part of the API of LocalizedModule"
+  LocalizedModule.mk_smul_mk: "the rule for the action of Localization S on fractions, part of the API of LocalizedModule"
+  LocalizedModule.liftOn: "the tool to define a function on LocalizedModule from a function on representatives; a step of the construction"
+  LocalizedModule.liftOn₂: "the form of LocalizedModule.liftOn for functions of two fractions"
+  LocalizedModule.map_exact: "the form of IsLocalizedModule.map_exact for the construction LocalizedModule"
+  Submodule.localized: "the form of Submodule.localized' for the construction LocalizedModule"
+  Submodule.toLocalized: "the localization map of a submodule into Submodule.localized, the API of that definition"
+  Submodule.toLocalizedQuotient: "the localization map of a quotient module, a step to localizedQuotientEquiv"
 families: []
 requires: [V05, V06]
 reads_with: []
@@ -39,6 +52,19 @@ The type `LocalizedModule S M` is the quotient of $M \times S$ by the relation `
 *Proof.* This is the definition of the quotient by the relation, once the relation is known to be an equivalence. It is reflexive and symmetric by its form. For transitivity, let $u s' m = u s m'$ and $v s'' m' = v s' m''$. Multiply the first equation by $v s''$ and the second by $u s$; both sides then contain $u v s s'' m'$, so $(u v s') s'' m = (u v s') s m''$. $\square$
 
 This is `LocalizedModule.mk_eq`, and `LocalizedModule.r.isEquiv` is the proof that the relation is an equivalence. The sum is $m / s + m' / s' = (s' m + s m') / (s s')$ (`LocalizedModule.mk_add_mk`), and a fraction of $R$ acts by $(r / t) (m / s) = (r m) / (t s)$ (`LocalizedModule.mk_smul_mk`). So `LocalizedModule S M` is a module over `Localization S` and over $R$. Common factors cancel: `LocalizedModule.mk_cancel` states $(s m) / (s t) = m / t$. The proofs about elements use `LocalizedModule.induction_on`.
+
+**Definition (Functions on fractions).** Let $f$ be a function on $M \times S$ that takes the same value on equivalent pairs. Then $m / s \mapsto f(m, s)$ is a well defined function on $S^{-1}M$. Mathlib calls it `LocalizedModule.liftOn`, and `LocalizedModule.liftOn₂` is the form for a function of two fractions. The sum and the action of `Localization S` are defined in this way.
+
+**Proposition.** For $m, m' \in M$, $r \in R$ and $s, s', t \in S$: $m / s + m' / s' = (s' m + s m') / (s s')$ and $(r / t)(m / s) = (r m) / (t s)$.
+
+*Proof.* Both formulas are the definitions on representatives, through `LocalizedModule.liftOn₂`. It remains to show that the right sides do not depend on the representatives. Let $u s_1 m = u s m_1$ with $u \in S$. Multiply by $s'^2$ to get $u s_1 s'^2 m = u s s'^2 m_1$. Add $u s s_1 s' m'$ to both sides: this gives $u (s_1 s') (s' m + s m') = u (s s') (s' m_1 + s_1 m')$, so the two sums are equal. The proof for the action is the same, with the factor $r$ in place of the second summand. $\square$
+
+- `LocalizedModule.r`: the relation $(m, s) \sim (m', s')$ if $u s' m = u s m'$ for some $u \in S$, on $M \times S$.
+- `LocalizedModule.mk`: the class $m / s$ of the pair $(m, s)$ in `LocalizedModule S M`.
+- `LocalizedModule.liftOn`: the function on `LocalizedModule S M` given by a function on pairs that respects the relation.
+- `LocalizedModule.liftOn₂`: the same for a function of two elements of `LocalizedModule S M`.
+- `LocalizedModule.mk_add_mk`: the sum rule $m / s + m' / s' = (s' m + s m') / (s s')$.
+- `LocalizedModule.mk_smul_mk`: the action rule $(r / t)(m / s) = (r m) / (t s)$ for a fraction $r / t$ of `Localization S`.
 
 The map $m \mapsto m / 1$ is the linear map `LocalizedModule.mkLinearMap S M`.
 
@@ -80,7 +106,7 @@ A linear map $g : M \to N$ gives a linear map between localizations, `IsLocalize
 
 *Proof.* The composition is $0$ since $h g = 0$. Let $m / s$ go to $0$ in $S^{-1}M_2$. Then $h(m) / s = 0$, so $u h(m) = 0$ for some $u \in S$. Thus $h(u m) = 0$, and $u m = g(m_0)$ by exactness. So $m / s = g(m_0) / (u s)$, which is in the image. $\square$
 
-This is `IsLocalizedModule.map_exact`, with the form for the constructions `LocalizedModule.map_exact`. The consequences are in `Mathlib.Algebra.Module.LocalizedModule.Submodule`: the kernel and the range of the localized map are the localizations of the kernel and of the range (`LinearMap.ker_localizedMap_eq_localized₀_ker`, `LinearMap.range_localizedMap_eq_localized₀_range`). A localized map is surjective if and only if the localized cokernel is $0$ (`LinearMap.localizedMap_surjective_iff_subsingleton_localized_coker`). Over a ring where each element of $S$ is regular on $M$, the localization map is injective (`IsLocalizedModule.injective_iff_isRegular`).
+This is `IsLocalizedModule.map_exact`. The form for the constructions is `LocalizedModule.map_exact`: it states the same exactness for the maps `IsLocalizedModule.map` between the modules `LocalizedModule S M_i`. The consequences are in `Mathlib.Algebra.Module.LocalizedModule.Submodule`: the kernel and the range of the localized map are the localizations of the kernel and of the range (`LinearMap.ker_localizedMap_eq_localized₀_ker`, `LinearMap.range_localizedMap_eq_localized₀_range`). A localized map is surjective if and only if the localized cokernel is $0$ (`LinearMap.localizedMap_surjective_iff_subsingleton_localized_coker`). Over a ring where each element of $S$ is regular on $M$, the localization map is injective (`IsLocalizedModule.injective_iff_isRegular`).
 
 #### Submodules and quotients
 
@@ -97,6 +123,12 @@ This is `Submodule.localized'_eq_span`. The localization keeps the lattice opera
 *Proof.* Apply exactness to $0 \to M' \to M \to M / M' \to 0$. $\square$
 
 This is `localizedQuotientEquiv`. The equivalence `Submodule.localizedEquiv` identifies the submodule `Submodule.localized p M'` with the localization of the module $M'$.
+
+**Definition (Localization maps of a submodule and of a quotient).** For a submodule $M' \le M$, the map $M' \to S^{-1}M'$, $m \mapsto m / 1$, is a localization map. So is the map $M / M' \to S^{-1}M / S^{-1}M'$ that sends the class of $m$ to the class of $m / 1$. With the predicate `IsLocalizedModule`, these two maps transfer each result on localization maps to submodules and to quotients.
+
+- `Submodule.localized`: the submodule $S^{-1}M'$ of `LocalizedModule p M`, over `Localization p`, as the case of `Submodule.localized'` for the construction.
+- `Submodule.toLocalized`: the localization map $M' \to S^{-1}M'$ into `Submodule.localized p M'`; an instance states that it satisfies `IsLocalizedModule`.
+- `Submodule.toLocalizedQuotient`: the map $M / M' \to S^{-1}M / S^{-1}M'$; an instance states that it satisfies `IsLocalizedModule`, and `localizedQuotientEquiv` comes from it by `IsLocalizedModule.linearEquiv`.
 
 #### Common errors
 

@@ -7,6 +7,8 @@ modules:
 explains:
   E2: [Complex.basisOneI, Complex.equivRealProdLm, Complex.finrank_real_complex, Complex.lift, Complex.real_algHom_eq_id_or_conj, Module.complexToReal, finrank_real_of_complex, realPart, imaginaryPart, Complex.rank_rat_complex]
   E1: auto
+lower:
+  Complex.lift: "the universal property of C as a real algebra: an algebra map is the choice of a square root of -1; its main use is Complex.real_algHom_eq_id_or_conj"
 families: []
 requires: [V02, V06]
 reads_with: []

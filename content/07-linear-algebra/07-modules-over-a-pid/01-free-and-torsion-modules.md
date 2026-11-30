@@ -12,8 +12,12 @@ modules:
   - Mathlib.Algebra.Module.Torsion.Prod
 explains:
   E3: [Module.Free, Submodule.nonempty_basis_of_pid, Module.free_of_finite_type_torsion_free']
-  E2: [Module.Free.of_basis, Module.Free.chooseBasis, Module.Free.ChooseBasisIndex, Module.Free.of_divisionRing, Submodule.torsion, Module.IsTorsion, Module.IsTorsionFree, Submodule.torsionBy, Submodule.basisOfPid, Module.free_of_finite_type_torsion_free]
+  E2: [Module.Free.of_basis, Module.Free.chooseBasis, Module.Free.ChooseBasisIndex, Module.Free.of_divisionRing, Submodule.torsion, Module.IsTorsion, Module.IsTorsionFree, Submodule.torsionBy, Submodule.basisOfPid, Module.free_of_finite_type_torsion_free, Module.Basis.SmithNormalForm.bM, commRing_strongRankCondition]
   E1: auto
+lower:
+  Module.Basis.SmithNormalForm.bM: "a field of the structure Module.Basis.SmithNormalForm, whose existence Submodule.smithNormalForm of Section 2 proves in full"
+  commRing_strongRankCondition: "an instance that gives the strong rank condition of Chapter 2 Section 5 for commutative rings, a direct consequence of CommRing.orzechProperty"
+  Module.Free.of_divisionRing: "An instance that restates the existence of a basis, Module.Basis.ofVectorSpace, in the language of Module.Free. The theorem has its full treatment in Chapter 2."
 families: []
 requires: [V07.C02]
 reads_with: ["MIL"]
@@ -68,6 +72,10 @@ The index type of the chosen basis. For a free module of finite rank it has a `F
 <?decl Module.Free.ChooseBasisIndex?>
 :::
 
+**Proposition.** Each vector space over a division ring is a free module.
+
+*Proof.* The empty family is linearly independent, and Chapter 2 extends each linearly independent family to a basis, with the exchange lemma and the lemma of Zorn. A module with a basis is free. $\square$
+
 ::: mathlib
 `Module.Free.of_divisionRing` · `Mathlib.LinearAlgebra.Basis.VectorSpace`
 
@@ -111,6 +119,10 @@ The `a`-torsion `torsionBy R M a = {x | a • x = 0}`, a submodule. Section 2 us
 
 <?decl Submodule.torsionBy?>
 :::
+
+**Definition (The basis of $M$ in a Smith normal form).** Section 2 defines a Smith normal form of a submodule $N$ of a free module $M$: a basis $(e_i)_{i \in I}$ of $M$, a basis $(n_k)$ of $N$ and scalars $a_k$ with $n_k = a_k e_{f(k)}$ for an injective map $f$. The basis $(e_i)$ of the whole module $M$ is the part that adapts $M$ to the submodule: in it, $N$ is a direct sum of multiples of the basis lines.
+
+- `Module.Basis.SmithNormalForm.bM`: the basis `bM : Basis ι R M` of a Smith normal form `snf`, with the relation `snf.snf : bN i = a i • bM (f i)`.
 
 ### Theorems and proofs
 
@@ -158,6 +170,14 @@ The version with an explicit finite family `s` that spans `M`.
 <?decl Module.free_of_finite_type_torsion_free?>
 :::
 
+The rank of a free module is the size of a basis. It is well defined over each nontrivial commutative ring, by the next result and Chapter 2 Section 5.
+
+**Proposition.** Let $R$ be a nontrivial commutative ring. If $R^n \to R^m$ is an injective linear map, then $n \le m$. So $R$ has the strong rank condition.
+
+*Proof idea.* Each commutative ring has the property of Orzech: for a finitely generated module $M$, each surjective linear map from a submodule of $M$ onto $M$ is injective. The standard proof uses the determinant trick of Cayley and Hamilton. Let $f : R^n \to R^m$ be injective with $n > m$. Its image $N \subseteq R^m$ is isomorphic to $R^n$, and the projection of $R^n$ onto the first $m$ coordinates gives a surjective map $N \to R^m$ with a nonzero kernel. This contradicts the property of Orzech for $M = R^m$. $\square$
+
+- `commRing_strongRankCondition`: the instance `StrongRankCondition R` for a nontrivial commutative ring, found through `CommRing.orzechProperty`.
+
 ### Examples
 
 **Example (A submodule of $\mathbb{Z}^2$).** Let $N = \{(a, b) \in \mathbb{Z}^2 : a \equiv b \pmod 2\}$. The proof of the theorem finds a basis. The last coordinate maps $N$ onto $\mathbb{Z}$, since $(1, 1) \in N$; take $y = (1, 1)$. The intersection $N' = N \cap (\mathbb{Z} \times 0)$ is $2\mathbb{Z} \times 0$, with the basis $(2, 0)$. So $(2, 0), (1, 1)$ is a basis of $N$. Check: $(a, b) = \tfrac{a - b}{2}(2, 0) + b (1, 1)$, with $\tfrac{a - b}{2} \in \mathbb{Z}$. The index of $N$ in $\mathbb{Z}^2$ is $|\det \begin{pmatrix} 2 & 1 \\ 0 & 1 \end{pmatrix}| = 2$.
@@ -176,7 +196,7 @@ The free modules are in `Mathlib.LinearAlgebra.FreeModule.Basic`, with the rank 
 
 Three small files give instances of `Module.IsTorsionFree`. A module over a division ring is torsion free (`DivisionSemiring.to_moduleIsTorsionFree`), since each nonzero scalar is invertible. A product of torsion free modules is torsion free, for two factors (`Prod.moduleIsTorsionFree`) and for a family (`Pi.instModuleIsTorsionFree`), since $r (x_i)_i = 0$ means $r x_i = 0$ for each $i$.
 
-The rank of a free module is well defined over each nontrivial commutative ring. The instance `commRing_strongRankCondition` says that such a ring has the strong rank condition of Chapter 2 Section 5: an injective linear map $R^n \to R^m$ forces $n \le m$. The file `Mathlib.LinearAlgebra.FreeModule.StrongRankCondition` holds only this instance, so that the instance search finds it fast.
+The file `Mathlib.LinearAlgebra.FreeModule.StrongRankCondition` holds only the instance `commRing_strongRankCondition`, so that the instance search finds it fast.
 
 Common errors of a learner:
 

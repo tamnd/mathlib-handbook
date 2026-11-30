@@ -5,8 +5,17 @@ modules:
   - Mathlib.LinearAlgebra.Matrix.Rank
 explains:
   E3: [Matrix.rank, Matrix.rank_transpose]
-  E2: [Matrix.rank_eq_finrank_range_toLin, Matrix.finrank_span_range_col, Matrix.finrank_span_range_row, Matrix.rank_mul_le, Matrix.cRank, Matrix.rank_le_width]
+  E2: [Matrix.rank_eq_finrank_range_toLin, Matrix.finrank_span_range_col, Matrix.finrank_span_range_row, Matrix.rank_mul_le, Matrix.cRank, Matrix.rank_le_width, Matrix.eRank, Matrix.rank_mul_eq_left_of_isUnit_det, Matrix.rank_mul_eq_right_of_isUnit_det]
   E1: auto
+lower:
+  Matrix.rank_eq_finrank_range_toLin: "the API of the definition Matrix.rank: it says that the rank does not depend on the bases of the linear map"
+  Matrix.finrank_span_range_col: "the API of the definition Matrix.rank: it restates the definition as the dimension of the column space"
+  Matrix.finrank_span_range_row: "the form of Matrix.rank_transpose for the span of the rows"
+  Matrix.rank_mul_le: "a direct step from the inclusion of ranges of linear maps, used for Matrix.rank_transpose and the rank normal form Matrix.exists_rank_normal_form"
+  Matrix.cRank: "a variant of the definition Matrix.rank as a cardinal, for matrices with infinite index types"
+  Matrix.eRank: "a variant of the definition Matrix.rank with values in the extended natural numbers"
+  Matrix.rank_mul_eq_left_of_isUnit_det: "a special case of Matrix.rank_mul_le for an invertible factor on the right"
+  Matrix.rank_mul_eq_right_of_isUnit_det: "a special case of Matrix.rank_mul_le for an invertible factor on the left"
 families: []
 requires: [V07.C02]
 reads_with: ["MIL"]
@@ -33,6 +42,18 @@ In this section $K$ is a field and $A$ is an $m \times n$ matrix over $K$. The c
 
 The span of the columns is the range of the map $T_A : K^n \to K^m$, $x \mapsto A x$, since $A x = \sum_j x_j A_{\cdot j}$ is the combination of the columns with the coefficients $x_j$. So $\operatorname{rank} A = \dim \operatorname{im} T_A$.
 
+**Proposition.** For each matrix $A$, $\operatorname{rank} A = \dim \operatorname{span}(A_{\cdot 1}, \dots, A_{\cdot n})$.
+
+*Proof.* Mathlib defines the rank as the natural number of the cardinal rank of the span of the columns, and `Module.finrank` is the natural number of the cardinal rank. So the two sides are equal by definition. $\square$
+
+**Proposition (Rank in any bases).** Let $f : M_2 \to M_1$ be a linear map with the matrix $A$ in a basis $v_2$ of $M_2$ and a basis $v_1$ of $M_1$. Then $\operatorname{rank} A = \dim \operatorname{im} f$.
+
+*Proof.* The coordinate maps $c_2 : M_2 \to K^n$ and $c_1 : M_1 \to K^m$ are isomorphisms, and $c_1 \circ f = T_A \circ c_2$ by Section 2. So $c_1$ maps $\operatorname{im} f$ onto $T_A(c_2(M_2)) = \operatorname{im} T_A$. An isomorphism keeps the dimension, so $\dim \operatorname{im} f = \dim \operatorname{im} T_A = \operatorname{rank} A$. $\square$
+
+**Definition (Rank as a cardinal).** For a matrix $A$ over a semiring $R$ with index types of any size, $\operatorname{crank} A$ is the cardinal rank of the span of the columns of $A$. It measures matrices with infinitely many columns, where the span can have infinite rank.
+
+**Definition (Rank with infinite values).** The rank $\operatorname{erank} A$ in $\mathbb{N} \cup \{\infty\}$ is $\operatorname{crank} A$ when this cardinal is finite, and $\infty$ otherwise. It keeps each finite rank and forgets the size of an infinite rank.
+
 ::: mathlib
 `Matrix.rank` · `Mathlib.LinearAlgebra.Matrix.Rank`
 
@@ -47,6 +68,14 @@ The rank `A.rank : ℕ` of a matrix over a semiring, defined as `A.cRank.toNat`.
 The rank as a cardinal: `A.cRank = Module.rank R (span R (range A.col))`, where `A.col j` is the column `j`. It covers matrices with infinitely many columns. The rank in `ℕ∞` is `Matrix.eRank`.
 
 <?decl Matrix.cRank?>
+:::
+
+::: mathlib
+`Matrix.eRank` · `Mathlib.LinearAlgebra.Matrix.Rank`
+
+The rank in `ℕ∞`, defined as `A.cRank.toENat`. The lemma `Matrix.toENat_cRank` records this equality for rewriting.
+
+<?decl Matrix.eRank?>
 :::
 
 ::: mathlib
@@ -81,6 +110,18 @@ For any bases `v₁` of the target and `v₂` of the source, `A.rank = finrank R
 The bound `(A * B).rank ≤ min A.rank B.rank` over a commutative ring with the strong rank condition. The two halves are `Matrix.rank_mul_le_left` and `Matrix.rank_mul_le_right`. The equality for an invertible factor is `Matrix.rank_mul_eq_left_of_isUnit_det` and its mirror.
 
 <?decl Matrix.rank_mul_le?>
+:::
+
+**Corollary.** Let $R$ be a commutative ring and $A$ an $n \times n$ matrix over $R$ with $\det A$ a unit. Then $\operatorname{rank}(B A) = \operatorname{rank} B$ for each $m \times n$ matrix $B$. Also $\operatorname{rank}(A C) = \operatorname{rank} C$ for each $n \times p$ matrix $C$.
+
+*Proof.* A matrix with a unit determinant has an inverse, by Chapter 4, Section 2. So $T_A$ is a bijection of $R^n$. For the first claim, $\operatorname{im} T_{BA} = T_B(T_A(R^n)) = T_B(R^n) = \operatorname{im} T_B$. For the second claim, $T_A$ is a linear isomorphism, and it maps $\operatorname{im} T_C$ onto $\operatorname{im} T_{AC}$. An isomorphism keeps the rank. $\square$
+
+::: mathlib
+`Matrix.rank_mul_eq_left_of_isUnit_det` · `Mathlib.LinearAlgebra.Matrix.Rank`
+
+For a square `A` with `IsUnit A.det`: `(B * A).rank = B.rank`. The mirror `Matrix.rank_mul_eq_right_of_isUnit_det` gives `(A * B).rank = B.rank`. Both need only a commutative ring, not a field.
+
+<?decl Matrix.rank_mul_eq_left_of_isUnit_det?>
 :::
 
 **Theorem (Bounds).** $\operatorname{rank} A \le \min(m, n)$.
@@ -129,6 +170,8 @@ Rank: each elementary operation is the product on the left with an invertible ma
 
 The row operations change the span of the columns, but they keep the linear relations between the columns: $A x = 0$ if and only if $P A x = 0$ for an invertible $P$. So the columns of $A$ in the positions of the pivots of an echelon form are a basis of the column space of $A$.
 
+Row and column operations together reduce each matrix to a block matrix with an identity block of size $\operatorname{rank} A$ and zeros elsewhere. Section 10 of this chapter proves this rank normal form in full, as `Matrix.exists_rank_normal_form`.
+
 ### Examples
 
 **Example (Rank of a $3 \times 3$ matrix).** Let
@@ -162,6 +205,8 @@ The pivots are in the columns $1$ and $3$, so $\operatorname{rank} D = 2$. The k
 ### The library around it
 
 The rank and its properties are in `Mathlib.LinearAlgebra.Matrix.Rank`. The lemma `Matrix.rank_mul_ge` gives the inequality of Sylvester, $\operatorname{rank} A + \operatorname{rank} B \le \operatorname{rank}(A B) + n$, over a domain. The lemmas `Matrix.rank_transpose_mul_self` and `Matrix.rank_conjTranspose_mul_self` say that $A^{\mathsf{T}} A$ has the rank of $A$ over an ordered field, and that $A^{*} A$ has the rank of $A$ over a star-ordered field such as $\mathbb{C}$. Row reduction is in `Mathlib.LinearAlgebra.Matrix.Transvection`. The theorem `Matrix.Pivot.exists_list_transvec_mul_diagonal_mul_list_transvec` writes each square matrix over a field as $L D L'$, with $L$ and $L'$ products of transvections and $D$ diagonal.
+
+- `Matrix.rank_mul_eq_right_of_isUnit_det`: for a square matrix `A` with a unit determinant, `(A * B).rank = B.rank`.
 
 ### Exercises
 

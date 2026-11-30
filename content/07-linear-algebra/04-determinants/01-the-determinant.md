@@ -6,8 +6,17 @@ modules:
   - Mathlib.LinearAlgebra.Matrix.Block
 explains:
   E3: [Matrix.det, Matrix.det_transpose]
-  E2: [Matrix.det_apply, Matrix.detRowAlternating, Matrix.det_updateRow_add, Matrix.det_updateRow_smul, Matrix.det_zero_of_row_eq, Matrix.det_succ_row_zero, Matrix.det_fin_two, Matrix.det_fin_three, Matrix.det_smul, Matrix.det_of_isUpperTriangular, Matrix.det_updateRow_add_smul_self, Matrix.det_fromBlocks_zero₂₁]
+  E2: [Matrix.det_apply, Matrix.detRowAlternating, Matrix.det_updateRow_add, Matrix.det_updateRow_smul, Matrix.det_zero_of_row_eq, Matrix.det_succ_row_zero, Matrix.det_fin_two, Matrix.det_fin_three, Matrix.det_smul, Matrix.det_of_isUpperTriangular, Matrix.det_updateRow_add_smul_self, Matrix.det_fromBlocks_zero₂₁, Matrix.BlockTriangular, Matrix.BlockTriangular.det, Matrix.IsUpperTriangular, Matrix.IsLowerTriangular, Matrix.det_of_isLowerTriangular]
   E1: auto
+lower:
+  Matrix.BlockTriangular: "a definition of a shape of matrices; its main use is the determinant formula Matrix.BlockTriangular.det"
+  Matrix.detRowAlternating: "Matrix.det as an alternating map of the rows"
+  Matrix.det_zero_of_row_eq: "the alternating property of Matrix.det"
+  Matrix.det_of_isUpperTriangular: "the case of Matrix.BlockTriangular.det with blocks of size one"
+  Matrix.det_of_isLowerTriangular: "Matrix.det_of_isUpperTriangular for the transpose"
+  Matrix.IsUpperTriangular: "Matrix.BlockTriangular with the identity block map"
+  Matrix.IsLowerTriangular: "Matrix.BlockTriangular with the dual order as block map"
+  Matrix.BlockTriangular.det: "Matrix.det_fromBlocks_zero₂₁ for many blocks"
 families: []
 requires: [V07.C03, V05.C07]
 reads_with: ["MIL"]
@@ -62,6 +71,8 @@ The determinant as an alternating multilinear map `(n → R) [⋀^n]→ₗ[R] R`
 :::
 
 For a matrix $M$ and a vector $b$, the matrix $M[i := b]$ is $M$ with the row $i$ replaced by $b$. In Mathlib it is `M.updateRow i b`, and `M.updateCol j b` replaces a column.
+
+**Definition (Triangular matrix).** For a linearly ordered index type, $M$ is upper triangular if $M_{ij} = 0$ for $j < i$, and lower triangular if $M_{ij} = 0$ for $i < j$.
 
 ### Theorems and proofs
 
@@ -147,6 +158,18 @@ For `M.IsUpperTriangular` over a linearly ordered index type: `M.det = ∏ i, M 
 <?decl Matrix.det_of_isUpperTriangular?>
 :::
 
+**Definition (Block triangular matrix).** Let $b : m \to \alpha$ assign to each index a block in an ordered set $\alpha$. A square matrix $M$ indexed by $m$ is block triangular for $b$ if $M_{ij} = 0$ whenever $b(j) < b(i)$. For $b = \mathrm{id}$ on a linearly ordered $m$, this is an upper triangular matrix.
+
+The product of two block triangular matrices for the same $b$ over a linear order is block triangular. *Proof.* Let $b(j) < b(i)$. In $\sum_k M_{ik} N_{kj}$, either $b(k) < b(i)$, and then $M_{ik} = 0$, or $b(j) < b(i) \le b(k)$, and then $N_{kj} = 0$. $\square$
+
+::: mathlib
+`Matrix.BlockTriangular` · `Mathlib.LinearAlgebra.Matrix.Block`
+
+`M.BlockTriangular b` means `∀ ⦃i j⦄, b j < b i → M i j = 0`. The product rule is `Matrix.BlockTriangular.mul`, and `Matrix.upper_two_blockTriangular` covers `fromBlocks A B 0 D`.
+
+<?decl Matrix.BlockTriangular?>
+:::
+
 ::: mathlib
 `Matrix.det_smul` · `Mathlib.LinearAlgebra.Matrix.Determinant.Basic`
 
@@ -199,6 +222,10 @@ The statement `(fromBlocks A B 0 D).det = A.det * D.det`. The block matrix `from
 <?decl Matrix.det_fromBlocks_zero₂₁?>
 :::
 
+**Corollary (Many blocks).** Let $M$ be block triangular for $b : m \to \alpha$, $\alpha$ linearly ordered, and let $M_a$ be the block of the indices $i$ with $b(i) = a$. Then $\det M = \prod_a \det M_a$.
+
+*Proof.* Induction on the number of values of $b$. Put the indices of the least value $a$ first. The same permutation of rows and columns keeps the determinant. Then $M = \begin{pmatrix} M_a & B \\ 0 & D \end{pmatrix}$, and the theorem gives $\det M = \det M_a \det D$. $\square$
+
 ### Examples
 
 **Example (A $3 \times 3$ determinant by the expansion).** Let
@@ -224,6 +251,10 @@ It is block upper triangular with $A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatr
 ### The library around it
 
 The determinant is in `Mathlib.LinearAlgebra.Matrix.Determinant.Basic`, and the results on block triangular matrices are in `Mathlib.LinearAlgebra.Matrix.Block`. Other files compute special determinants: `Mathlib.LinearAlgebra.Vandermonde` for the Vandermonde matrix (Section 3), `Mathlib.LinearAlgebra.Matrix.SchurComplement` for the determinant of a $2 \times 2$ block matrix with an invertible block, and `Mathlib.LinearAlgebra.Matrix.Permutation` for the matrix of a permutation.
+
+- `Matrix.BlockTriangular.det`: `M.det` is the product of `(M.toSquareBlock b a).det` over the values `a` of `b`.
+- `Matrix.IsUpperTriangular`: `M.BlockTriangular id`.
+- `Matrix.IsLowerTriangular`: `M.BlockTriangular toDual`.
 
 ### Exercises
 

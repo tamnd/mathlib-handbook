@@ -7,6 +7,8 @@ modules:
 explains:
   E2: [ArchimedeanClass.mk_smul, FiniteArchimedeanClass.ball, FiniteArchimedeanClass.closedBall, FiniteArchimedeanClass.submodule, HahnEmbedding.ArchimedeanStrata, HahnEmbedding.ArchimedeanStrata.archimedeanClassMk_of_mem_stratum, HahnEmbedding.Seed, HahnEmbedding.Partial, HahnEmbedding.Partial.exists_domain_eq_top, hahnEmbedding_isOrderedModule]
   E1: auto
+lower:
+  hahnEmbedding_isOrderedModule: "the module form of the Hahn embedding theorem with a given seed; the classic theorem hahnEmbedding_isOrderedAddMonoid has its full treatment in Volume 9, Chapter 7, Section 12"
 families: []
 requires: [V04, V05]
 reads_with: []

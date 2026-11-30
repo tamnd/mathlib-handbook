@@ -9,6 +9,10 @@ modules:
 explains:
   E2: [LinearMap.coprod, LinearMap.prod_ext, LinearMap.graph, Submodule.exists_equiv_eq_graph, LinearMap.lsum, LinearMap.pi_ext, Submodule.quotientPi, Submodule.goursat]
   E1: auto
+lower:
+  LinearMap.coprod: "the map of the universal property of the coproduct Prod.instModule, the API of the product module"
+  LinearMap.prod_ext: "the extensionality lemma of LinearMap.coprod: a map out of a product is fixed by its two restrictions"
+  LinearMap.pi_ext: "the form of LinearMap.prod_ext for a finite family of modules"
 families: []
 requires: [V05]
 reads_with: []
@@ -89,7 +93,7 @@ For a finite index type, the product is also a coproduct.
 
 *Proof sketch.* The inverse sends $F$ to the family $F \circ \mathrm{single}_i$. One composite is the identity because $\mathrm{proj}_j \circ \mathrm{single}_i$ is the identity for $i = j$ and $0$ otherwise (`LinearMap.proj_comp_single_same` and `LinearMap.proj_comp_single_ne`). The other is the identity because each $x$ is $\sum_i \mathrm{single}_i (x_i)$ (`LinearMap.sum_single_apply`). $\square$
 
-The lemmas `LinearMap.lsum_apply`, `LinearMap.lsum_symm_apply` and `LinearMap.lsum_piSingle` evaluate the equivalence. The extensionality lemma `LinearMap.pi_ext` says that two maps out of a finite product agree when they agree on each `Pi.single i x`. The form `LinearMap.pi_ext'` compares the compositions with `LinearMap.single`. For maps out of $R^\iota$ itself, `LinearEquiv.piRing` identifies $\operatorname{Hom}(R^\iota, M)$ with $M^\iota$ through the values on the standard vectors, and `LinearMap.pi_apply_eq_sum_univ` writes $f x = \sum_i x_i f(e_i)$.
+The lemmas `LinearMap.lsum_apply`, `LinearMap.lsum_symm_apply` and `LinearMap.lsum_piSingle` evaluate the equivalence. The extensionality lemma `LinearMap.pi_ext` says that two maps out of a finite product agree when they agree on each `Pi.single i x`. The proof is the proof of `LinearMap.prod_ext`: each $x$ is the finite sum $\sum_i \mathrm{single}_i(x_i)$, and both maps are additive. The form `LinearMap.pi_ext'` compares the compositions with `LinearMap.single`. For maps out of $R^\iota$ itself, `LinearEquiv.piRing` identifies $\operatorname{Hom}(R^\iota, M)$ with $M^\iota$ through the values on the standard vectors, and `LinearMap.pi_apply_eq_sum_univ` writes $f x = \sum_i x_i f(e_i)$.
 
 The submodule `Submodule.pi I p` is the set of $x$ with $x_i \in p_i$ for $i \in I$ (`Submodule.mem_pi`). The lemmas `Submodule.iInf_comap_proj` and `Submodule.iSup_map_single` write it as an intersection of preimages and as a supremum of images. On the side of the maps, `LinearMap.ker_pi` gives $\ker (f_i)_i = \bigcap_i \ker f_i$, and `LinearMap.iSup_range_single` says that the images of the factors span the product. For a finite set $I$ and its complement $J$, `LinearMap.iSup_range_single_eq_iInf_ker_proj` identifies the span of the factors in $I$ with the common kernel of the projections in $J$.
 

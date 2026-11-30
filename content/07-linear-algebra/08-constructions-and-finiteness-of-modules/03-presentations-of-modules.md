@@ -13,8 +13,15 @@ modules:
   - Mathlib.Algebra.Module.Presentation.Tensor
   - Mathlib.Algebra.Module.FinitePresentation
 explains:
-  E2: [Module.Relations, Module.Relations.Solution.IsPresentation, Module.Relations.Solution.isPresentation_iff, Module.Presentation, Module.Presentation.cokernel, Module.free_iff_exists_presentation, Module.FinitePresentation, Module.finitePresentation_iff_exists_presentation, Module.FinitePresentation.fg_ker, Module.finitePresentation_iff_finite]
+  E2: [Module.Relations, Module.Relations.Solution.IsPresentation, Module.Relations.Solution.isPresentation_iff, Module.Presentation, Module.Presentation.cokernel, Module.free_iff_exists_presentation, Module.FinitePresentation, Module.finitePresentation_iff_exists_presentation, Module.FinitePresentation.fg_ker, Module.finitePresentation_iff_finite, Module.finitePresentation_of_surjective, Module.finitePresentation_of_ker, Module.FinitePresentation.isLocalizedModule_map]
   E1: auto
+lower:
+  Module.FinitePresentation: "the finiteness condition on a presentation; the section treats it through Module.finitePresentation_iff_exists_presentation, and Module.Presentation is the main object of the section"
+  Module.FinitePresentation.fg_ker: "a closure property of Module.FinitePresentation under kernels of surjections, with a short proof from a lifted presentation"
+  Module.finitePresentation_iff_finite: "the special case of Module.FinitePresentation over a Noetherian ring, a two line consequence of the Noetherian property of R to the n"
+  Module.finitePresentation_of_surjective: "a closure property of Module.FinitePresentation under quotients by finitely generated submodules, the companion of Module.FinitePresentation.fg_ker"
+  Module.finitePresentation_of_ker: "a closure property of Module.FinitePresentation under extensions, the companion of Module.FinitePresentation.fg_ker"
+  Module.FinitePresentation.isLocalizedModule_map: "the instance that Hom commutes with localization for a finitely presented source; it is the step behind Module.FinitePresentation.linearEquivMap"
 families: []
 requires: [V05, V06]
 reads_with: []
@@ -90,13 +97,26 @@ The definition does not depend on the choice of the generators.
 
 This is `Module.FinitePresentation.fg_ker`, and `Module.FinitePresentation.fg_ker_iff` is the converse for a finitely generated kernel. In an exact sequence $0 \to K \to M \to N \to 0$: if $M$ is finitely presented and $K$ is finitely generated, then $N$ is finitely presented (`Module.finitePresentation_of_surjective`); if $K$ and $N$ are finitely presented, then $M$ is (`Module.finitePresentation_of_ker`).
 
+**Proposition.** Let $0 \to K \to M \to N \to 0$ be an exact sequence of $R$-modules. If $M$ is finitely presented and $K$ is finitely generated, then $N$ is finitely presented. If $K$ and $N$ are finitely presented, then $M$ is finitely presented.
+
+*Proof.* For the first claim, take a surjection $\varphi : R^n \to M$ with finitely generated kernel $L$. The composite $R^n \to N$ is surjective, and its kernel $\varphi^{-1}(K)$ is spanned by $L$ and by preimages of finitely many generators of $K$. For the second claim, take surjections $R^a \to K$ and $R^b \to N$ with finitely generated kernels, and lift $R^b \to N$ to a map $R^b \to M$, which is possible since $R^b$ is free. This gives a map from the exact sequence $0 \to R^a \to R^a \oplus R^b \to R^b \to 0$ to $0 \to K \to M \to N \to 0$, surjective at the two ends. The snake lemma (Section 4) gives an exact sequence $0 \to \ker_1 \to \ker_2 \to \ker_3 \to 0$ of the kernels, and the middle map $R^a \oplus R^b \to M$ is surjective. So $\ker_2$ is an extension of two finitely generated modules, and it is finitely generated. $\square$
+
+- `Module.finitePresentation_of_surjective`: if $l : M \to N$ is surjective, $M$ is finitely presented and $\ker l$ is finitely generated, then $N$ is finitely presented.
+- `Module.finitePresentation_of_ker`: if $l : M \to N$ is surjective and $N$ and $\ker l$ are finitely presented, then $M$ is finitely presented.
+
 **Theorem.** Over a Noetherian ring, a module is finitely presented if and only if it is finitely generated.
 
 *Proof.* Let $M$ be finitely generated, with a surjection $R^n \to M$. Over a Noetherian ring, $R^n$ is a Noetherian module, so its submodule $\ker(R^n \to M)$ is finitely generated. $\square$
 
 This is `Module.finitePresentation_iff_finite`. Over the ring $k[x_1, x_2, \ldots]$ of polynomials in infinitely many variables, the module $k$ is finitely generated and not finitely presented.
 
-Finite presentation is the condition under which $\operatorname{Hom}$ commutes with localization. For $M$ finitely presented and a multiplicative set $S$, the localized map $\operatorname{Hom}(M, N) \to \operatorname{Hom}(S^{-1}M, S^{-1}N)$ is a localization (`Module.FinitePresentation.isLocalizedModule_map`), and `Module.FinitePresentation.linearEquivMap` is the equivalence $S^{-1}\operatorname{Hom}(M, N) \simeq \operatorname{Hom}(S^{-1}M, S^{-1}N)$. A map that is bijective after localization at a prime $\mathfrak{p}$ is already bijective after localization at one element $g \notin \mathfrak{p}$ (`Module.FinitePresentation.exists_notMem_bijective`).
+**Proposition.** Let $M$ be finitely presented over a commutative ring $R$, and let $f : M \to M'$ and $g : N \to N'$ be localizations at $S$. Then the map $\operatorname{Hom}_R(M, N) \to \operatorname{Hom}_R(M', N')$ that sends $h$ to its localization $h'$ with $h' \circ f = g \circ h$ is a localization at $S$.
+
+*Proof idea.* For $M = R^n$ the map is $g^n : N^n \to N'^n$, which is a localization. For a general $M$, take a presentation $R^m \to R^n \to M \to 0$. The functor $\operatorname{Hom}(-, N)$ turns it into an exact sequence $0 \to \operatorname{Hom}(M, N) \to N^n \to N^m$, and the same holds for $M'$ and $N'$. Localization is exact (Section 1), so the claim for $M$ follows from the claim for the free modules by a comparison of the kernels. $\square$
+
+- `Module.FinitePresentation.isLocalizedModule_map`: the instance that `IsLocalizedModule.map S f g` is a localization map at $S$ when $M$ is finitely presented.
+
+So finite presentation is the condition under which $\operatorname{Hom}$ commutes with localization: `Module.FinitePresentation.linearEquivMap` is the equivalence $S^{-1}\operatorname{Hom}(M, N) \simeq \operatorname{Hom}(S^{-1}M, S^{-1}N)$. A map that is bijective after localization at a prime $\mathfrak{p}$ is already bijective after localization at one element $g \notin \mathfrak{p}$ (`Module.FinitePresentation.exists_notMem_bijective`).
 
 #### Common errors
 

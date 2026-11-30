@@ -9,6 +9,10 @@ modules:
 explains:
   E2: [Submodule.LinearDisjoint, Submodule.linearDisjoint_iff, Submodule.LinearDisjoint.mulMap, Submodule.LinearDisjoint.of_basis_mul, Submodule.LinearDisjoint.linearIndependent_mul_of_flat, Submodule.LinearDisjoint.rank_inf_le_one_of_flat, LinearIndependent.algebraMap_comp_iff, FreeAlgebra.basisFreeMonoid, LinearAlgebra.FreeProduct, LinearAlgebra.FreeProduct.lift]
   E1: auto
+lower:
+  Submodule.LinearDisjoint: "a definition used mainly in field theory, where Subalgebra.LinearDisjoint and IntermediateField.LinearDisjoint build on it"
+  LinearAlgebra.FreeProduct: "the coproduct of a family of algebras, a construction of algebra built on TensorAlgebra and treated here only through its universal property"
+  LinearAlgebra.FreeProduct.lift: "the universal property of the coproduct LinearAlgebra.FreeProduct, a direct consequence of the universal property of TensorAlgebra and of the quotient"
 families: []
 requires: [V05, V06]
 reads_with: []

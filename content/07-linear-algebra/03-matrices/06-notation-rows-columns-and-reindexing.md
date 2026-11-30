@@ -14,6 +14,8 @@ modules:
 explains:
   E2: [Matrix.eta_fin_two, Matrix.mul_fin_two, Matrix.replicateCol, Matrix.updateRow, Matrix.reindexLinearEquiv, Matrix.uniqueRingEquiv, Matrix.stdBasis, Matrix.vec, Matrix.kronecker_mulVec_vec, dotProduct_self_eq_zero]
   E1: auto
+lower:
+  Matrix.uniqueRingEquiv: "a special case of the equivalence of matrices of matrices: a matrix ring indexed by a one-element type is the ring of entries"
 families: []
 requires: [V03, V05]
 reads_with: []

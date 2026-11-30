@@ -10,8 +10,15 @@ modules:
   - Mathlib.LinearAlgebra.Dimension.Constructions
 explains:
   E3: [Module.finrank, LinearMap.finrank_range_add_finrank_ker, LinearMap.rank_range_add_rank_ker, FiniteDimensional]
-  E2: [HasRankNullity, Module.finrank_eq_card_basis, Submodule.finrank_quotient_add_finrank, Submodule.finrank_sup_add_finrank_inf_eq, LinearMap.injective_iff_surjective, Submodule.finrank_le, FiniteDimensional.nonempty_linearEquiv_of_finrank_eq]
+  E2: [HasRankNullity, Module.finrank_eq_card_basis, Submodule.finrank_quotient_add_finrank, Submodule.finrank_sup_add_finrank_inf_eq, LinearMap.injective_iff_surjective, Submodule.finrank_le, FiniteDimensional.nonempty_linearEquiv_of_finrank_eq, rank_prod, rank_finsupp, rank_directSum, rank_tensorProduct]
   E1: auto
+lower:
+  rank_prod: "the count of a basis of a product, the union of two bases; the finite form is Module.finrank_prod"
+  rank_finsupp: "the count of the basis of finitely supported functions given by Finsupp.basis"
+  rank_directSum: "the count of a basis of a direct sum, the union of the bases of the summands, as for rank_prod"
+  rank_tensorProduct: "the count of the basis of a tensor product given by Module.Basis.tensorProduct"
+  Submodule.finrank_quotient_add_finrank: "A corollary of rank-nullity, LinearMap.finrank_range_add_finrank_ker, for the quotient map, with a two line proof."
+  LinearMap.injective_iff_surjective: "A corollary of rank-nullity, LinearMap.finrank_range_add_finrank_ker, with a short proof. The section gives the full treatment to the theorem itself."
 families: []
 requires: [V07.C01]
 reads_with: ["MIL"]
@@ -144,6 +151,18 @@ The statement `finrank K ↥(s ⊔ t) + finrank K ↥(s ⊓ t) = finrank K ↥s 
 <?decl Submodule.finrank_sup_add_finrank_inf_eq?>
 :::
 
+**Proposition (Rank of constructions).** Let $R$ be a ring with the strong rank condition, and let $M$, $M'$ and $M_i$ be free $R$-modules. Then $\operatorname{rank}(M \times M') = \operatorname{rank} M + \operatorname{rank} M'$, $\operatorname{rank} M^{(\iota)} = |\iota| \cdot \operatorname{rank} M$ for the finitely supported functions $\iota \to M$, and $\operatorname{rank} \bigoplus_i M_i = \sum_i \operatorname{rank} M_i$. If $R$ is commutative, then $\operatorname{rank}(M \otimes_R M') = \operatorname{rank} M \cdot \operatorname{rank} M'$.
+
+*Proof.* Take bases $(b_j)_{j \in J}$ of $M$ and $(c_k)_{k \in K}$ of $M'$. The vectors $(b_j, 0)$ and $(0, c_k)$ form a basis of $M \times M'$ indexed by $J \sqcup K$. The functions $e_i b_j$, with the value $b_j$ at $i$ and $0$ elsewhere, form a basis of $M^{(\iota)}$ indexed by $\iota \times J$. The union of bases of the $M_i$ is a basis of the direct sum, and the tensors $b_j \otimes c_k$ form a basis of $M \otimes_R M'$ indexed by $J \times K$. Over a ring with the strong rank condition, the rank of a free module is the cardinal of each basis (Section 5). $\square$
+
+::: mathlib
+`rank_prod` · `Mathlib.LinearAlgebra.Dimension.Constructions`
+
+`Module.rank R (M × M') = lift (Module.rank R M) + lift (Module.rank R M')`, with `Cardinal.lift` because `M` and `M'` can live in different universes. The form for `finrank` is `Module.finrank_prod`.
+
+<?decl rank_prod?>
+:::
+
 **Corollary (Injective and surjective).** Let $V$ and $W$ be finite dimensional with $\dim V = \dim W$, and let $f : V \to W$ be linear. Then $f$ is injective if and only if it is surjective, if and only if it is bijective. In particular this holds for each endomorphism of $V$.
 
 *Proof.* The map $f$ is injective if and only if $\dim \ker f = 0$. By rank-nullity this holds if and only if $\dim \operatorname{im} f = \dim V = \dim W$. By the theorem on subspaces, this holds if and only if $\operatorname{im} f = W$, that is, if $f$ is surjective. $\square$
@@ -191,6 +210,10 @@ The third coordinate is the first minus the second. So the range lies in the pla
 ### The library around it
 
 The definition of `finrank` and its basic lemmas are in `Mathlib.LinearAlgebra.Dimension.Finrank`. The rank-nullity theorem for cardinals and the class `HasRankNullity` are in `Mathlib.LinearAlgebra.Dimension.RankNullity`. The finite dimensional theory over a division ring is in `Mathlib.LinearAlgebra.FiniteDimensional.Defs`, `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` and `Mathlib.LinearAlgebra.FiniteDimensional.Basic`. The dimensions of products, of function spaces and of subspaces are in `Mathlib.LinearAlgebra.Dimension.Constructions`.
+
+- `rank_finsupp`: the rank of `ι →₀ M` is `lift #ι * lift (Module.rank R M)`.
+- `rank_directSum`: the rank of `⨁ i, M i` is `Cardinal.sum` of the ranks.
+- `rank_tensorProduct`: the rank of `M ⊗[S] M'` is the product of the ranks, also for a module over an `S`-algebra `R`.
 
 The tactic of choice is to reduce a statement on dimensions to `omega`: collect the equations from rank-nullity and the bounds from `Submodule.finrank_le`, then let `omega` do the arithmetic in `ℕ`.
 

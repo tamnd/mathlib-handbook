@@ -11,6 +11,10 @@ modules:
 explains:
   E2: [Matrix.toLinearMap₂', LinearMap.toMatrix₂, LinearMap.toMatrix₂_mul_basis_toMatrix, Matrix.toBilin, LinearMap.BilinForm.nondegenerate_iff_det_ne_zero, Matrix.SeparatingLeft, Matrix.Nondegenerate, Matrix.IsAdjointPair, LinearMap.ext_basis, LinearMap.liftQ₂]
   E1: auto
+lower:
+  Matrix.toLinearMap₂': "the inverse of LinearMap.toMatrix₂', the standard-basis form of Matrix.toLinearMap₂"
+  LinearMap.toMatrix₂: "the form of LinearMap.BilinForm.toMatrix, which has E3 in Section 5, for a bilinear map between two modules with two bases"
+  Matrix.toBilin: "the inverse of LinearMap.BilinForm.toMatrix, which has E3 in Section 5"
 families: []
 requires: [V03, V05, V06]
 reads_with: []
