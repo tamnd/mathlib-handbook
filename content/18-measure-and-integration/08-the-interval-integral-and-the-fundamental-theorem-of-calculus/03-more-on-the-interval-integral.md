@@ -16,7 +16,7 @@ modules:
   - Mathlib.MeasureTheory.Integral.ExpDecay
   - Mathlib.MeasureTheory.Integral.Gamma
 explains:
-  E2: [AbsolutelyContinuousOnInterval.integral_deriv_eq_sub, AbsolutelyContinuousOnInterval.const_of_ae_hasDerivAt_zero, intervalIntegral.integral_deriv_of_contDiffOn_Icc, MonotoneOn.intervalIntegral_deriv_mem_uIcc, norm_sub_le_integral_of_norm_deriv_le_of_le, exists_eq_const_mul_intervalIntegral_of_nonneg, Function.Periodic.intervalIntegral_add_eq, trapezoidal_error_le_of_c2, integrable_of_isBigO_exp_neg, integral_rpow_mul_exp_neg_rpow]
+  E2: [AbsolutelyContinuousOnInterval.integral_deriv_eq_sub, AbsolutelyContinuousOnInterval.const_of_ae_hasDerivAt_zero, intervalIntegral.integral_deriv_of_contDiffOn_Icc, MonotoneOn.intervalIntegral_deriv_mem_uIcc, norm_sub_le_integral_of_norm_deriv_le_of_le, Function.Periodic.intervalIntegral_add_eq, trapezoidal_error_le_of_c2, integrable_of_isBigO_exp_neg, integral_rpow_mul_exp_neg_rpow]
   E1: auto
 families: []
 requires: [V15, V16, V18.C03, V18.C04, V18.C05]
@@ -70,7 +70,7 @@ This is the mean value inequality with a variable bound. In a normed space, `nor
 
 #### Mean value theorems for integrals
 
-The file `Mathlib.MeasureTheory.Integral.IntervalIntegral.MeanValue` has the first mean value theorem for integrals. For a continuous $f$ and a nonnegative weight $g$, `exists_eq_const_mul_intervalIntegral_of_nonneg` gives $c$ in the interval with $\int_a^b f g = f(c) \int_a^b g$. The second mean value theorem, in the form of Bonnet, is `exists_le_const_mul_norm_intervalIntegral_of_nonneg_of_antitoneOn`: for $f \ge 0$ decreasing, $\|\int_a^b f g\| \le f(a) \|\int_a^\xi g\|$ for some $\xi \in [a, b]$. The file `Mathlib.MeasureTheory.Integral.IntervalAverage` defines the average of $f$ over the interval as $(b - a)^{-1} \int_a^b f$, `interval_average_eq`. It is symmetric in $a$ and $b$, `interval_average_symm`, and a continuous function takes its average value at an interior point, `exists_eq_interval_average`.
+The file `Mathlib.MeasureTheory.Integral.IntervalIntegral.MeanValue` has the first mean value theorem for integrals. For a continuous $f$ and a nonnegative weight $g$, `exists_eq_const_mul_intervalIntegral_of_nonneg` gives $c$ in the interval with $\int_a^b f g = f(c) \int_a^b g$. The second mean value theorem, in the form of Bonnet, is `exists_le_const_mul_norm_intervalIntegral_of_nonneg_of_antitoneOn`: for $f \ge 0$ decreasing, $\|\int_a^b f g\| \le f(a) \|\int_a^\xi g\|$ for some $\xi \in [a, b]$. Section 7 of this chapter proves both mean value theorems in full, together with the error bound of the trapezoidal rule. The file `Mathlib.MeasureTheory.Integral.IntervalAverage` defines the average of $f$ over the interval as $(b - a)^{-1} \int_a^b f$, `interval_average_eq`. It is symmetric in $a$ and $b$, `interval_average_symm`, and a continuous function takes its average value at an interior point, `exists_eq_interval_average`.
 
 #### Periodic functions
 

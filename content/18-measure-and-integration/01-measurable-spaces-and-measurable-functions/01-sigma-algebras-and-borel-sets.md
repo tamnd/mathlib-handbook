@@ -8,8 +8,15 @@ modules:
   - Mathlib.MeasureTheory.MeasurableSpace.CountablyGenerated
 explains:
   E3: [MeasurableSpace, MeasurableSet, MeasurableSpace.generateFrom, borel, BorelSpace]
-  E2: [OpensMeasurableSpace, MeasurableSet.iUnion, MeasurableSpace.measurableSet_generateFrom, MeasurableSpace.generateFrom_le, MeasurableSpace.giGenerateFrom, IsOpen.measurableSet, Real.borel_eq_generateFrom_Ioo_rat, Real.borel_eq_generateFrom_Iio_rat, borel_eq_generateFrom_of_subbasis, MeasurableSpace.CountablyGenerated]
+  E2: [OpensMeasurableSpace, MeasurableSet.iUnion, MeasurableSpace.measurableSet_generateFrom, MeasurableSpace.generateFrom_le, MeasurableSpace.giGenerateFrom, IsOpen.measurableSet, Real.borel_eq_generateFrom_Ioo_rat, Real.borel_eq_generateFrom_Iio_rat, borel_eq_generateFrom_of_subbasis, MeasurableSpace.CountablyGenerated, IsClosed.measurableSet, MeasurableSpace.SeparatesPoints, MeasurableSpace.countableGeneratingSet, MeasurableSpace.countablePartition]
   E1: auto
+lower:
+  IsOpen.measurableSet: "the defining property of the class OpensMeasurableSpace, read for one open set"
+  IsClosed.measurableSet: "a corollary of IsOpen.measurableSet by one complement"
+  MeasurableSpace.CountablyGenerated: "a finiteness condition on a σ-algebra, the analogue of second countability, whose main instance is BorelSpace.countablyGenerated"
+  MeasurableSpace.SeparatesPoints: "a side condition on a σ-algebra, the hypothesis of MeasurableSpace.measurableEquiv_nat_bool_of_countablyGenerated"
+  MeasurableSpace.countableGeneratingSet: "a choice of the countable family that the class MeasurableSpace.CountablyGenerated asserts"
+  MeasurableSpace.countablePartition: "a technical construction from MeasurableSpace.countableGeneratingSet that approximates the σ-algebra by finite partitions"
 families: []
 requires: [V03, V04, V13]
 reads_with: ["MIL"]
@@ -92,6 +99,42 @@ The class says `m = borel α`. Mathlib has instances for `ℝ`, `ℂ`, `ℝ≥0�
 
 **Definition (countably generated).** A measurable space $(X, \Sigma)$ is *countably generated* if $\Sigma = \sigma(\mathcal{C})$ for a countable family $\mathcal{C}$.
 
+This condition is a finiteness condition of the same kind as second countability of a topology. The proposition on second countable spaces below gives the main source of examples.
+
+**Definition (a countable generating family).** Let $(X, \Sigma)$ be countably generated. A *countable generating family* is a countable family $\mathcal{C}$ with $\emptyset \in \mathcal{C}$ and $\sigma(\mathcal{C}) = \Sigma$. The definition only fixes one such family, so that later constructions can refer to it.
+
+::: mathlib
+`MeasurableSpace.countableGeneratingSet` · `Mathlib.MeasureTheory.MeasurableSpace.CountablyGenerated`
+
+The family is a choice from the class `MeasurableSpace.CountablyGenerated`, with `∅` inserted so that it is nonempty. The lemmas `MeasurableSpace.countable_countableGeneratingSet` and `MeasurableSpace.generateFrom_countableGeneratingSet` give its two properties.
+
+<?decl MeasurableSpace.countableGeneratingSet?>
+:::
+
+**Definition (the partitions of a countably generated space).** Let $A_0, A_1, A_2, \dots$ enumerate a countable generating family of $(X, \Sigma)$. For $n \in \mathbb{N}$ let $\mathcal{P}_n$ be the family of the sets $B_0 \cap B_1 \cap \dots \cap B_{n-1}$ with $B_i \in \{A_i, A_i^c\}$ for each $i$, and $\mathcal{P}_0 = \{X\}$. Each $\mathcal{P}_n$ is a finite family of at most $2^n$ pairwise disjoint sets in $\Sigma$ with union $X$, and $\mathcal{P}_{n+1}$ refines $\mathcal{P}_n$.
+
+The partitions approximate $\Sigma$ by finite σ-algebras: the union of all $\mathcal{P}_n$ generates $\Sigma$, because each $A_i$ is the union of the blocks of $\mathcal{P}_{i+1}$ in it. Arguments on densities of measures use this approximation, one level $n$ at a time.
+
+::: mathlib
+`MeasurableSpace.countablePartition` · `Mathlib.MeasureTheory.MeasurableSpace.CountablyGenerated`
+
+`countablePartition α n` is `memPartition` of an enumeration of `countableGeneratingSet α`. Some blocks can be empty. The properties are `MeasurableSpace.finite_countablePartition`, `MeasurableSpace.disjoint_countablePartition`, `MeasurableSpace.sUnion_countablePartition`, `MeasurableSpace.measurableSet_countablePartition` and `MeasurableSpace.generateFrom_iUnion_countablePartition`.
+
+<?decl MeasurableSpace.countablePartition?>
+:::
+
+**Definition (separating points).** A measurable space $(X, \Sigma)$ *separates points* if for all $x \ne y$ in $X$ there is $A \in \Sigma$ with $x \in A$ and $y \notin A$. It is *countably separated* if a countable subfamily of $\Sigma$ already separates the points in this way.
+
+If each singleton is in $\Sigma$, then $\Sigma$ separates points: take $A = \{x\}$. So the Borel σ-algebra of a Hausdorff space separates points. The σ-algebra $\{\emptyset, X\}$ on a set with two points does not.
+
+::: mathlib
+`MeasurableSpace.SeparatesPoints` · `Mathlib.MeasureTheory.MeasurableSpace.CountablyGenerated`
+
+A class with the field `∀ x y, (∀ s, MeasurableSet s → (x ∈ s → y ∈ s)) → x = y`, the contrapositive of the definition. `MeasurableSpace.exists_measurableSet_of_ne` gives the form of the textbook. The countable form is the class `MeasurableSpace.CountablySeparated`.
+
+<?decl MeasurableSpace.SeparatesPoints?>
+:::
+
 ### Theorems and proofs
 
 **Proposition (closure properties).** Let $\Sigma$ be a σ-algebra on $X$. Then $X \in \Sigma$, and $\Sigma$ is closed under finite unions, countable intersections and differences.
@@ -136,12 +179,28 @@ The proposition says that `generateFrom` and the map `m ↦ {t | MeasurableSet[m
 <?decl MeasurableSpace.giGenerateFrom?>
 :::
 
+**Proposition (open sets are measurable).** Let $\Sigma$ be a σ-algebra on a topological space $X$ with $\mathcal{B}(X) \subseteq \Sigma$. Then each open set of $X$ is in $\Sigma$.
+
+*Proof.* An open set $U$ is a member of the family that generates $\mathcal{B}(X)$. So $U \in \mathcal{B}(X) \subseteq \Sigma$. $\square$
+
 ::: mathlib
 `IsOpen.measurableSet` · `Mathlib.MeasureTheory.Constructions.BorelSpace.Basic`
 
-Under `[OpensMeasurableSpace α]`, an open set is measurable. The forms `IsClosed.measurableSet`, `IsCompact.measurableSet` (in a Hausdorff space) and `IsGδ.measurableSet` follow.
+Under `[OpensMeasurableSpace α]`, an open set is measurable. The forms `IsCompact.measurableSet` (in a Hausdorff space) and `IsGδ.measurableSet` follow.
 
 <?decl IsOpen.measurableSet?>
+:::
+
+**Corollary (closed sets are measurable).** Let $\Sigma$ be a σ-algebra on $X$ with $\mathcal{B}(X) \subseteq \Sigma$. Then each closed set of $X$ is in $\Sigma$.
+
+*Proof.* Let $F$ be closed. Then $F^c$ is open, so $F^c \in \Sigma$ by the proposition. A σ-algebra is closed under complements, so $F = (F^c)^c \in \Sigma$. $\square$
+
+::: mathlib
+`IsClosed.measurableSet` · `Mathlib.MeasureTheory.Constructions.BorelSpace.Basic`
+
+The same hypothesis `[OpensMeasurableSpace α]`. The lemma is the reason that most measurability goals about sets defined by a closed condition, such as $\{x : f(x) \le g(x)\}$ for continuous $f$ and $g$, close at once.
+
+<?decl IsClosed.measurableSet?>
 :::
 
 **Theorem (generators of the Borel sets of $\mathbb{R}$).** Let $\mathcal{C}_1 = \{(a, b) : a, b \in \mathbb{Q},\ a < b\}$ and $\mathcal{C}_2 = \{(-\infty, q) : q \in \mathbb{Q}\}$. Then $\mathcal{B}(\mathbb{R}) = \sigma(\mathcal{C}_1) = \sigma(\mathcal{C}_2)$.

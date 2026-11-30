@@ -99,7 +99,7 @@ The file `Mathlib.Analysis.BoxIntegral.DivergenceTheorem` proves the divergence 
 $$\sum_i \Big( \int_{F_i^+} f_i - \int_{F_i^-} f_i \Big),$$
 where $F_i^+$ and $F_i^-$ are the upper and lower faces of $I$ normal to the coordinate $i$. The theorem needs no integrability of the divergence. This is the reason for the parameter `GP`. The lemma `BoxIntegral.hasIntegral_GP_pderiv` is the form for one partial derivative. The lemma `BoxIntegral.norm_volume_sub_integral_face_upper_sub_lower_smul_le` is the local estimate behind the proof.
 
-Chapter 8 states the divergence theorem for the Bochner integral. Its proof applies this theorem and then `MeasureTheory.IntegrableOn.hasBoxIntegral` to identify the two integrals when the divergence is integrable.
+Chapter 8 states the divergence theorem for the Bochner integral, and Section 4 of this chapter proves both theorems in full. The proof for the Bochner integral applies this theorem and then `MeasureTheory.IntegrableOn.hasBoxIntegral` to identify the two integrals when the divergence is integrable.
 
 #### Common errors
 

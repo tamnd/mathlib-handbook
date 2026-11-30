@@ -10,6 +10,9 @@ modules:
 explains:
   E2: [MeasureTheory.cylinder, MeasureTheory.generateFrom_measurableCylinders, MeasureTheory.IsProjectiveMeasureFamily, MeasureTheory.IsProjectiveLimit, MeasureTheory.projectiveFamilyContent, MeasureTheory.projectiveLimit, MeasureTheory.isCompactSystem_closedCompactCylinders]
   E1: auto
+lower:
+  MeasureTheory.generateFrom_measurableCylinders: "a comparison of two families of generators, proved in two steps here"
+  MeasureTheory.isCompactSystem_closedCompactCylinders: "a lemma of the proof of the theorem of Kolmogorov, proved here from the theorem of Tychonoff"
 families: []
 requires: [V13, V18.C01, V18.C02, V18.C04]
 reads_with: []
@@ -28,7 +31,7 @@ Section 1 builds the product of finitely many measures. Probability theory needs
 
 Two conditions are necessary. The family must be consistent: if $J \subseteq I$, then $P_J$ is the image of $P_I$ under the restriction from $I$ to $J$. Such a family is *projective*. The theorem of Kolmogorov says that this condition is also sufficient when every $\alpha_i$ is a Polish space with its Borel σ-algebra and the measures are finite. The limit is then unique.
 
-This section explains the Mathlib API for the three parts of the proof. The first part is the cylinder sets, which generate the product σ-algebra and form a set algebra. The second part is the content on the cylinders that a projective family defines. The third part is the extension of this content to a measure, which uses inner regularity and compact systems. The section needs the product σ-algebra and the π-λ theorem of Chapter 1, the extension theorem of Carathéodory of Chapter 2, the regular measures of Chapter 4 and the compact sets of Volume 13.
+This section explains the Mathlib API for the three parts of the proof. The first part is the cylinder sets, which generate the product σ-algebra and form a set algebra. The second part is the content on the cylinders that a projective family defines. The third part is the extension of this content to a measure, which uses inner regularity and compact systems. The section needs the product σ-algebra and the π-λ theorem of Chapter 1, the extension theorem of Carathéodory of Chapter 2, the regular measures of Chapter 4 and the compact sets of Volume 13. Section 4 of this chapter proves the theorem in full.
 
 ### The library around it
 
@@ -50,6 +53,10 @@ The two main facts are these:
 | `MeasureTheory.generateFrom_measurableCylinders` | the measurable cylinders generate `MeasurableSpace.pi` |
 | `MeasureTheory.isSetAlgebra_measurableCylinders` | the measurable cylinders form a set algebra |
 | `MeasurableSet.cylinder` | a cylinder with a measurable base is measurable in the product |
+
+**Proposition.** The measurable cylinders generate the product σ-algebra of $\prod_i \alpha_i$.
+
+*Proof.* The product σ-algebra is the smallest σ-algebra for which each coordinate $x \mapsto x_i$ is measurable. Then each restriction $x \mapsto (x_j)_{j \in s}$ to a finite set $s$ is measurable, so the cylinder of $s$ and a measurable $S$, which is the preimage of $S$, is in the product σ-algebra. Conversely, for an index $i$ and a measurable $A \subseteq \alpha_i$, the set $\{x : x_i \in A\}$ is the measurable cylinder over $\{i\}$ with base $A$. These sets generate the product σ-algebra. $\square$
 
 Together with the uniqueness lemma `MeasureTheory.ext_of_generate_finite` of Chapter 1, the first two facts show that two finite measures on the product are equal if they agree on all measurable cylinders. This is how uniqueness in the theorem of Kolmogorov is proved.
 
@@ -90,6 +97,10 @@ A content on a semiring that is σ-subadditive extends to a measure by the const
 #### Compact systems and the theorem of Kolmogorov
 
 A family of sets is a *compact system* if every countable subfamily with empty intersection has a finite subfamily with empty intersection. The predicate is `IsCompactSystem`. Compact sets in a Hausdorff space form a compact system. The set `MeasureTheory.closedCompactCylinders X` contains the cylinders whose base set is closed and compact, and the lemma `MeasureTheory.isCompactSystem_closedCompactCylinders` shows that they form a compact system. The proof uses the compactness of products of compact sets from Volume 13.
+
+**Proposition.** The cylinders with a closed compact base form a compact system.
+
+*Proof.* Let $C_n$ be the cylinder over $s_n$ with the closed compact base $S_n$, and assume that each finite intersection $C_1 \cap \dots \cap C_n$ is nonempty. Then the product is nonempty. Each $C_n$ is closed, as the preimage of a closed set under a continuous restriction. For an index $i$ in some $s_n$, take the first such $n$ and let $K_i$ be the image of $S_n$ under the coordinate $i$. It is compact and nonempty. For the other indices, let $K_i$ be one point. By the theorem of Tychonoff (Volume 13), $K = \prod_i K_i$ is compact. Take $x \in C_1 \cap \dots \cap C_n$. For each $i$ in $s_1 \cup \dots \cup s_n$, $x_i \in K_i$ by the choice of $K_i$. Change the other coordinates of $x$ to points of $K_i$. The new point is still in $C_1, \dots, C_n$, and it is in $K$. So the closed sets $C_n \cap K$ of the compact set $K$ have the finite intersection property, and their intersection is nonempty. So a countable family with empty intersection has a finite subfamily with empty intersection. $\square$
 
 The proof of σ-subadditivity has two steps:
 

@@ -15,6 +15,8 @@ modules:
 explains:
   E2: [MeasureTheory.LocallyIntegrable, MeasureTheory.LocallyIntegrableOn, MeasureTheory.locallyIntegrable_iff, Continuous.locallyIntegrable, MeasureTheory.integrable_iff_integrableAtFilter_cocompact, MeasureTheory.StronglyMeasurable.tsum, MeasureTheory.StronglyMeasurable.limUnder, Measurable.exists_eq_measurable_comp, aeSeq]
   E1: auto
+lower:
+  Continuous.locallyIntegrable: "the special case of ContinuousOn.locallyIntegrableOn for the whole space"
 families: []
 requires: [V13, V18.C01, V18.C02, V18.C04]
 reads_with: []
@@ -56,6 +58,10 @@ The basic sources of locally integrable functions are:
 | `MeasureTheory.locallyIntegrable_const` | a constant is locally integrable for a locally finite measure |
 | `Continuous.locallyIntegrable` | a continuous function is locally integrable for a locally finite measure |
 | `Monotone.locallyIntegrable` | a monotone function on an order with the order topology is locally integrable |
+
+**Proposition.** Let $\mu$ be a locally finite measure on a topological space $X$, with a σ-algebra that contains the open sets, and let $X$ or $E$ have a countable base. Then every continuous $f : X \to E$ is locally integrable.
+
+*Proof.* Each point has an open neighbourhood $U$ of finite measure, and by continuity a smaller one on which $\|f\|$ is bounded. A bounded strongly measurable function on a set of finite measure is integrable, by Section 1. Section 1 proves the same for a function continuous on a measurable set $K$. $\square$
 
 The closure properties have the usual names: `MeasureTheory.LocallyIntegrable.add`, `MeasureTheory.LocallyIntegrable.sub`, `MeasureTheory.LocallyIntegrable.neg`, `MeasureTheory.LocallyIntegrable.smul`, `MeasureTheory.LocallyIntegrable.indicator`, `MeasureTheory.locallyIntegrable_finsetSum`. The lemma `MeasureTheory.LocallyIntegrable.mono` says that a function dominated by a locally integrable function is locally integrable. The predicate depends only on the class of `f`, by `MeasureTheory.locallyIntegrable_congr`.
 

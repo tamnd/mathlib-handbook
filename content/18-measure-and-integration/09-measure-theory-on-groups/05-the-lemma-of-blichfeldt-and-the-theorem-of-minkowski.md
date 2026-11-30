@@ -3,9 +3,14 @@ title: The lemma of Blichfeldt and the theorem of Minkowski
 kind: theory
 modules:
   - Mathlib.MeasureTheory.Group.GeometryOfNumbers
+  - Mathlib.MeasureTheory.Group.FundamentalDomain
 explains:
-  E3: [MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure]
+  E3: [MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure, MeasureTheory.IsFundamentalDomain, MeasureTheory.exists_pair_mem_lattice_not_disjoint_vadd]
+  E2: [MeasureTheory.fundamentalInterior, MeasureTheory.fundamentalFrontier]
   E1: auto
+lower:
+  MeasureTheory.fundamentalInterior: "an auxiliary set that turns a fundamental domain up to null sets into one with disjoint translates"
+  MeasureTheory.fundamentalFrontier: "the null part that fundamentalInterior removes, used only in the proofs on fundamental domains"
 families: []
 requires: [V13, V18.C02, V18.C03, V18.C04, V18.C05]
 reads_with: []
@@ -31,6 +36,22 @@ The section works with a finite dimensional real vector space $E$ of dimension $
 **Definition (Fundamental domain).** A null measurable set $F \subseteq E$ is a *fundamental domain* of $L$ for $\mu$ if two conditions hold. First, for almost every $x \in E$ there is $\ell \in L$ with $\ell + x \in F$. Second, for $\ell \ne \ell'$ in $L$ the sets $\ell + F$ and $\ell' + F$ are almost disjoint: $\mu((\ell + F) \cap (\ell' + F)) = 0$.
 
 A fundamental domain is one copy of the quotient $E / L$ inside $E$. The half open square $[0, 1)^2$ is a fundamental domain of $\mathbb{Z}^2$, and so is the closed square $[0, 1]^2$, since the boundary is a null set. Two fundamental domains of $L$ have the same measure (Section 2 of this chapter). For a basis $b_1, \dots, b_n$ of $E$ and the lattice $L = \mathbb{Z} b_1 + \dots + \mathbb{Z} b_n$, the half open parallelepiped $\{\sum_i t_i b_i : 0 \le t_i < 1\}$ is a fundamental domain. In $\mathbb{R}^n$ with Lebesgue measure its measure is $|\det(b_1, \dots, b_n)|$ (Chapter 3, Section 2).
+
+::: mathlib
+`MeasureTheory.IsFundamentalDomain` · `Mathlib.MeasureTheory.Group.FundamentalDomain`
+
+The structure `IsFundamentalDomain G s μ` is the definition for a group `G` that acts on the left by `g • x`. It has three fields: `s` is null measurable, almost every `x` has some `g • x ∈ s`, and the sets `g • s` are pairwise almost disjoint. The form for an additive group, such as a lattice, is `MeasureTheory.IsAddFundamentalDomain`, with `g +ᵥ x`. The measure has the default value `volume`.
+
+<?decl MeasureTheory.IsFundamentalDomain?>
+:::
+
+A fundamental domain has a part that is a fundamental domain with disjoint translates. For a set $F$, the *fundamental interior* is the set of the points of $F$ that are in no other translate $\ell + F$ with $\ell \ne 0$, and the *fundamental frontier* is the set of the other points of $F$.
+
+**Proposition (Interior and frontier).** Let $F$ be a fundamental domain of $L$ for $\mu$. Then the fundamental frontier of $F$ is a null set. The fundamental interior $F^\circ$ is a fundamental domain, and its translates $\ell + F^\circ$ for $\ell \in L$ are pairwise disjoint.
+
+*Proof.* The frontier is the union over $\ell \ne 0$ of the sets $F \cap (\ell + F)$. Each of them is null by the second condition of the definition, and $L$ is countable, so the union is null. So $F^\circ$ differs from $F$ by a null set, and each translate $\ell + F^\circ$ differs from $\ell + F$ by a null set, since $\mu$ is invariant under translation. So $F^\circ$ is null measurable, almost every point has a translate in it, and its translates are almost disjoint, because the translates of $F$ are. Let $x \in (\ell + F^\circ) \cap (\ell' + F^\circ)$ with $\ell \ne \ell'$. Then $y = x - \ell'$ is in $F^\circ$, and $y = (\ell - \ell') + (x - \ell)$ is in the translate $(\ell - \ell') + F$ with $\ell - \ell' \ne 0$. So $y$ is in the frontier, which contradicts $y \in F^\circ$. $\square$
+
+The interior of the half open square $[0, 1)^2$ for $\mathbb{Z}^2$ is the square itself. For the closed square $[0, 1]^2$, the frontier is the boundary of the square, a null set, and the interior is the open square $(0, 1)^2$.
 
 ### Theorems and proofs
 
@@ -106,6 +127,10 @@ It adds `[Nontrivial E]`, `[DiscreteTopology L]` and `IsCompact s` to the hypoth
 
 ### Examples
 
+**Example (Fundamental domains of $\mathbb{Z}$ in $\mathbb{R}$).** Let $L = \mathbb{Z}$ act on $\mathbb{R}$ by translation, with Lebesgue measure. The interval $[a, a + 1)$ is a fundamental domain for each $a$: each $x$ has exactly one integer $k$ with $x + k \in [a, a + 1)$. The set $[0, \frac12) \cup [\frac32, 2)$ is also one, since its translates by $0$ and $-1$ fill $[0, 1)$. The interval $[0, 2)$ is not a fundamental domain: it meets its translate by $1$ in $[1, 2)$, which is not null. The interval $[0, \frac12)$ is not one either: no translate of $\frac34$ lies in it. All fundamental domains of $\mathbb{Z}$ have measure $1$.
+
+**Example (The lemma of Blichfeldt on the line).** Let $t = [0, \frac32)$ and $L = \mathbb{Z}$, with $F = [0, 1)$. Then $\lambda(t) = \frac32 > 1 = \lambda(F)$, and the lemma gives two points of $t$ whose difference is a nonzero integer, for example $\frac14$ and $\frac54$. For $t = [0, 1)$ the translates $k + t$ are disjoint, so the strict inequality is necessary.
+
 **Example (A disc and the square lattice).** Let $L = \mathbb{Z}^2$ in $\mathbb{R}^2$ with Lebesgue measure. The square $F = [0, 1)^2$ is a fundamental domain with $\mu(F) = 1$, so the bound is $2^2 \mu(F) = 4$. The open disc of radius $r$ has area $\pi r^2$. It is larger than $4$ when $r > 2 / \sqrt{\pi}$, a number close to $1.128$. So every such disc contains a nonzero lattice point. The conclusion is weak here: the point $(1, 0)$ already lies in the disc of radius $1.01$. The theorem is useful for lattices whose short vectors are hard to see, as in the next example.
 
 **Example (Sums of two squares).** Let $p$ be a prime such that $4$ divides $p - 1$. Elementary number theory gives an integer $u$ such that $p$ divides $u^2 + 1$. This is a well known fact outside measure theory: the group $(\mathbb{Z} / p \mathbb{Z})^\times$ is cyclic of order divisible by $4$. Let
@@ -121,6 +146,13 @@ It is the lattice with basis $(1, u)$ and $(0, p)$. The parallelogram spanned by
 ### The library around it
 
 The file `Mathlib.MeasureTheory.Group.GeometryOfNumbers` has the two forms of the theorem of Minkowski and the lemma of Blichfeldt for lattices. The general lemmas on fundamental domains are in `Mathlib.MeasureTheory.Group.FundamentalDomain`, and Section 2 of this chapter lists them. The multiplicative and additive versions of each lemma come in pairs: `MeasureTheory.IsFundamentalDomain.exists_ne_one_smul_eq` is the multiplicative twin of `MeasureTheory.IsAddFundamentalDomain.exists_ne_zero_vadd_eq`.
+
+The fundamental interior and frontier of the proposition on interior and frontier have these names:
+
+- `MeasureTheory.fundamentalInterior`: for a group `G` that acts on `α` and a set `s`, the set of the points of `s` that are in no `g • s` with `g ≠ 1`.
+- `MeasureTheory.fundamentalFrontier`: the set of the points of `s` that are in some `g • s` with `g ≠ 1`.
+
+The proposition is `MeasureTheory.IsFundamentalDomain.measure_fundamentalFrontier`, `MeasureTheory.IsFundamentalDomain.fundamentalInterior` and `MeasureTheory.pairwise_disjoint_fundamentalInterior`.
 
 Concrete lattices come from bases. For a basis `b` of `E`, the set `ZSpan.fundamentalDomain b` is the half open parallelepiped of the basis, and `ZSpan.isAddFundamentalDomain` proves that it is a fundamental domain of the span of `b` over $\mathbb{Z}$. In $\mathbb{R}^n$, `ZSpan.volume_fundamentalDomain` computes its volume as the absolute value of a determinant. The real number `ZLattice.covolume L μ` is the measure of any fundamental domain of a discrete lattice, by `ZLattice.covolume_eq_measure_fundamentalDomain`.
 
@@ -138,6 +170,7 @@ Common errors of a learner:
 4. (B) Let $t \subseteq \mathbb{R}$ be measurable with $\lambda(t) > k$ for an integer $k \ge 1$. Show that there is $x \in \mathbb{R}$ such that $x + \mathbb{Z}$ meets $t$ in at least $k + 1$ points. Hint: the function $\sum_{n} \mathbf{1}_{t}(x + n)$ on $[0, 1)$.
 5. (B) Let $L \subseteq \mathbb{R}^n$ be a discrete lattice with a fundamental domain of measure $d > 0$. Show that there is $\ell \in L \setminus \{0\}$ with $|\ell_i| \le d^{1/n}$ for each coordinate $i$. Hint: the compact form and a cube.
 6. (C) Prove that each prime $p$ is a sum of four squares. Hint: find integers $u, v$ such that $p$ divides $u^2 + v^2 + 1$, use the lattice of the $(a, b, c, d) \in \mathbb{Z}^4$ such that $p$ divides $c - u a - v b$ and $d - u b + v a$, of covolume $p^2$, and the open ball of radius $\sqrt{2p}$, of volume $2 \pi^2 p^2$.
+7. (A) Show that the closed square $[0, 1]^2$ is a fundamental domain of $\mathbb{Z}^2$ in $\mathbb{R}^2$, and find its fundamental interior and frontier.
 
 ### Notes and history
 

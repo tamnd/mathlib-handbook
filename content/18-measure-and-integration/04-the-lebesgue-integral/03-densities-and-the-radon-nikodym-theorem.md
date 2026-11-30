@@ -10,8 +10,17 @@ modules:
   - Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
 explains:
   E3: [MeasureTheory.Measure.withDensity, MeasureTheory.Measure.AbsolutelyContinuous, MeasureTheory.Measure.MutuallySingular, MeasureTheory.Measure.HaveLebesgueDecomposition, MeasureTheory.Measure.rnDeriv, MeasureTheory.Measure.withDensity_rnDeriv_eq, MeasureTheory.Measure.haveLebesgueDecomposition_of_sigmaFinite, MeasureTheory.Measure.absolutelyContinuous_iff_withDensity_rnDeriv_eq]
-  E2: [MeasureTheory.withDensity_apply, MeasureTheory.lintegral_withDensity_eq_lintegral_mul, MeasureTheory.withDensity_absolutelyContinuous, MeasureTheory.hahn_decomposition, MeasureTheory.Measure.exists_positive_of_not_mutuallySingular, MeasureTheory.Measure.singularPart, MeasureTheory.Measure.haveLebesgueDecomposition_add, MeasureTheory.Measure.rnDeriv_withDensity, MeasureTheory.Measure.setLIntegral_rnDeriv]
+  E2: [MeasureTheory.withDensity_apply, MeasureTheory.lintegral_withDensity_eq_lintegral_mul, MeasureTheory.withDensity_absolutelyContinuous, MeasureTheory.hahn_decomposition, MeasureTheory.Measure.exists_positive_of_not_mutuallySingular, MeasureTheory.Measure.singularPart, MeasureTheory.Measure.haveLebesgueDecomposition_add, MeasureTheory.Measure.rnDeriv_withDensity, MeasureTheory.Measure.setLIntegral_rnDeriv, MeasureTheory.Measure.ae_le_iff_absolutelyContinuous, AEMeasurable.singularPart, MeasureTheory.Measure.MutuallySingular.singularPart, MeasureTheory.Measure.rnDeriv_withDensity_left, MeasureTheory.Measure.rnDeriv_withDensity_right, MeasureTheory.Measure.inv_rnDeriv]
   E1: auto
+lower:
+  MeasureTheory.Measure.singularPart: "the second part of the Lebesgue decomposition, chosen from the class HaveLebesgueDecomposition, which is E3 in this section"
+  MeasureTheory.Measure.setLIntegral_rnDeriv: "the form on sets of withDensity_rnDeriv_eq, which is E3 in this section"
+  MeasureTheory.Measure.ae_le_iff_absolutelyContinuous: "a restatement of absolute continuity in the language of the filter ae, with a two line proof"
+  AEMeasurable.singularPart: "a consequence of the inequality between the singular part and the measure"
+  MeasureTheory.Measure.MutuallySingular.singularPart: "a consequence of the inequality between the singular part and the measure"
+  MeasureTheory.Measure.rnDeriv_withDensity_left: "a computation rule for rnDeriv, which is E3 in this section, from the uniqueness of the decomposition"
+  MeasureTheory.Measure.rnDeriv_withDensity_right: "a computation rule for rnDeriv, which is E3 in this section, from the uniqueness of the decomposition"
+  MeasureTheory.Measure.inv_rnDeriv: "a computation rule for rnDeriv, which is E3 in this section, from the chain rule"
 families: []
 requires: [V04, V13, V18.C01, V18.C02, V18.C03]
 reads_with: ["MIL"]
@@ -35,6 +44,12 @@ A measurable $f \ge 0$ turns a measure $\mu$ into a new measure $f \mu$ with $(f
 This is a measure: $(f\mu)(\emptyset) = 0$, and for disjoint $A_k$ the function $f \mathbf{1}_{\bigcup A_k}$ is the series $\sum_k f \mathbf{1}_{A_k}$, so the corollary on series of Section 2 gives countable additivity.
 
 **Definition (Absolute continuity).** A measure $\nu$ is *absolutely continuous* with respect to $\mu$, written $\nu \ll \mu$, if $\mu(A) = 0$ implies $\nu(A) = 0$.
+
+**Proposition (Absolute continuity and almost everywhere).** $\nu \ll \mu$ if and only if every property that holds $\mu$-almost everywhere holds $\nu$-almost everywhere.
+
+*Proof.* A property holds $\mu$-almost everywhere when the set where it fails is $\mu$-null. If $\nu \ll \mu$, that set is also $\nu$-null. Conversely, if $\mu(A) = 0$, the property $x \notin A$ holds $\mu$-almost everywhere, so it holds $\nu$-almost everywhere, and $\nu(A) = 0$. $\square$
+
+- `MeasureTheory.Measure.ae_le_iff_absolutelyContinuous`: the proposition, as `ae μ ≤ ae ν ↔ μ ≪ ν` for the filters of Chapter 2.
 
 **Definition (Mutual singularity).** Measures $\mu$ and $\nu$ are *mutually singular*, written $\mu \perp \nu$, if there is a measurable $S$ with $\mu(S) = 0$ and $\nu(X \setminus S) = 0$.
 
@@ -147,6 +162,16 @@ For uniqueness, let $f \nu = g \nu$, and let first $\nu$ be finite with $\int f 
 <?decl MeasureTheory.Measure.rnDeriv_withDensity?>
 :::
 
+**Definition (Singular part).** When $\mu = \mu_s + \xi \nu$ is the Lebesgue decomposition chosen from the class, the measure $\mu_s$ is the *singular part* of $\mu$ with respect to $\nu$. It satisfies $\mu_s \le \mu$ and $\mu_s \perp \nu$.
+
+**Proposition (The singular part is smaller).** Since $\mu_s \le \mu$: a function that is almost everywhere measurable for $\mu$ is almost everywhere measurable for $\mu_s$, and if $\mu \perp \nu'$, then $\mu_s \perp \nu'$ for the singular part $\mu_s$ of $\mu$ with respect to any $\nu$.
+
+*Proof.* A $\mu$-null set is $\mu_s$-null. So a measurable $g$ equal to $f$ off a $\mu$-null set is equal to $f$ off a $\mu_s$-null set. If $S$ is measurable with $\mu(S) = 0$ and $\nu'(X \setminus S) = 0$, then $\mu_s(S) = 0$ as well. $\square$
+
+- `MeasureTheory.Measure.singularPart`: the measure $\mu_s$, with `MeasureTheory.Measure.singularPart_le` and `MeasureTheory.Measure.mutuallySingular_singularPart`.
+- `AEMeasurable.singularPart`: the first claim.
+- `MeasureTheory.Measure.MutuallySingular.singularPart`: the second claim.
+
 ::: mathlib
 `MeasureTheory.Measure.withDensity_rnDeriv_eq` · `Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym`
 
@@ -155,6 +180,18 @@ The theorem of Radon and Nikodym: `μ ≪ ν → ν.withDensity (μ.rnDeriv ν) 
 <?decl MeasureTheory.Measure.withDensity_rnDeriv_eq?>
 <?decl MeasureTheory.Measure.setLIntegral_rnDeriv?>
 :::
+
+**Proposition (Computation rules for densities).** Let $\mu$ and $\nu$ be σ-finite and $f \ge 0$ measurable. Write $d\mu/d\nu$ for the density of the Lebesgue decomposition.
+
+1. If $f < \infty$ $\mu$-almost everywhere, then $d(f\mu)/d\nu = f \, d\mu/d\nu$ $\nu$-almost everywhere.
+2. If $0 < f < \infty$ $\nu$-almost everywhere, then $d\mu/d(f\nu) = f^{-1} \, d\mu/d\nu$ $\nu$-almost everywhere.
+3. If $\mu \ll \nu$, then $(d\mu/d\nu)^{-1} = d\nu/d\mu$ $\mu$-almost everywhere.
+
+*Proof idea.* For part 1, multiply $\mu = \mu_s + (d\mu/d\nu)\nu$ by $f$: the measure $f\mu_s$ is still singular to $\nu$, and the decomposition into a singular part and a density is unique for σ-finite $\nu$. For part 2, $f\nu$ and $\nu$ have the same null sets, and $\mu = \mu_s + (f^{-1} d\mu/d\nu)(f\nu)$ is a decomposition with respect to $f\nu$. For part 3, the chain rule of the library gives $(d\mu/d\nu)(d\nu/d\mu) = d\mu/d\mu = 1$ $\mu$-almost everywhere. $\square$
+
+- `MeasureTheory.Measure.rnDeriv_withDensity_left`: part 1.
+- `MeasureTheory.Measure.rnDeriv_withDensity_right`: part 2.
+- `MeasureTheory.Measure.inv_rnDeriv`: part 3; the chain rule is `MeasureTheory.Measure.rnDeriv_mul_rnDeriv`.
 
 The finite case of the Lebesgue decomposition extends to the measures of the instance in Mathlib. A measure is *s-finite* if it is a countable sum of finite measures (Chapter 2). Every σ-finite measure is s-finite.
 

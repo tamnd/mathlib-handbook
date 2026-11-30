@@ -11,8 +11,17 @@ modules:
   - Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 explains:
   E3: [intervalIntegral, IntervalIntegrable, intervalIntegral.integral_add_adjacent_intervals, intervalIntegral.integral_hasDerivAt_right, intervalIntegral.integral_eq_sub_of_hasDerivAt, MeasureTheory.integral_Ioi_of_hasDerivAt_of_tendsto]
-  E2: [intervalIntegrable_iff, intervalIntegral.integral_of_le, intervalIntegral.integral_same, intervalIntegral.integral_symm, intervalIntegral.integral_const, intervalIntegral.norm_integral_le_integral_norm, Continuous.intervalIntegrable, intervalIntegral.integral_comp_mul_deriv, integrableOn_Ioi_rpow_iff, integral_Ioi_rpow_of_lt, integral_exp_neg_Ioi_zero, integral_pow, integral_inv_one_add_sq, integral_Ioi_inv_one_add_sq, MeasureTheory.intervalIntegral_tendsto_integral_Ioi]
+  E2: [intervalIntegrable_iff, intervalIntegral.integral_of_le, intervalIntegral.integral_same, intervalIntegral.integral_symm, intervalIntegral.integral_const, intervalIntegral.norm_integral_le_integral_norm, Continuous.intervalIntegrable, intervalIntegral.integral_comp_mul_deriv, integrableOn_Ioi_rpow_iff, integral_Ioi_rpow_of_lt, integral_exp_neg_Ioi_zero, integral_pow, integral_inv_one_add_sq, integral_Ioi_inv_one_add_sq, MeasureTheory.intervalIntegral_tendsto_integral_Ioi, MeasureTheory.AECover.lintegral_tendsto_of_countably_generated, MeasureTheory.AECover.integral_tendsto_of_countably_generated, MeasureTheory.AECover.integrable_of_integral_norm_tendsto, MeasureTheory.integrableOn_Ioi_deriv_of_nonneg, MeasureTheory.integral_Ioi_of_hasDerivAt_of_nonneg, MeasureTheory.tendsto_limUnder_of_hasDerivAt_of_integrableOn_Ioi, MeasureTheory.tendsto_zero_of_hasDerivAt_of_integrableOn_Ioi, MeasureTheory.integral_deriv_smul_comp_Ioi]
   E1: auto
+lower:
+  MeasureTheory.AECover.lintegral_tendsto_of_countably_generated: "the form of MeasureTheory.AECover.integral_tendsto_of_countably_generated for the lower Lebesgue integral of a nonnegative function"
+  MeasureTheory.AECover.integral_tendsto_of_countably_generated: "the dominated convergence theorem for an exhaustion by sets, the general form of the limit step in the proof of MeasureTheory.integral_Ioi_of_hasDerivAt_of_tendsto"
+  MeasureTheory.AECover.integrable_of_integral_norm_tendsto: "the integrability test for improper integrals over an exhaustion, a tool to check the hypothesis of MeasureTheory.integral_Ioi_of_hasDerivAt_of_tendsto"
+  MeasureTheory.integrableOn_Ioi_deriv_of_nonneg: "the integrability half of MeasureTheory.integral_Ioi_of_hasDerivAt_of_nonneg"
+  MeasureTheory.integral_Ioi_of_hasDerivAt_of_nonneg: "a variant of MeasureTheory.integral_Ioi_of_hasDerivAt_of_tendsto that replaces the integrability of the derivative by its sign"
+  MeasureTheory.tendsto_limUnder_of_hasDerivAt_of_integrableOn_Ioi: "a converse step to MeasureTheory.integral_Ioi_of_hasDerivAt_of_tendsto: an integrable derivative gives a limit at infinity"
+  MeasureTheory.tendsto_zero_of_hasDerivAt_of_integrableOn_Ioi: "a corollary of MeasureTheory.tendsto_limUnder_of_hasDerivAt_of_integrableOn_Ioi for an integrable function"
+  MeasureTheory.integral_deriv_smul_comp_Ioi: "the form of intervalIntegral.integral_deriv_smul_comp on a half line"
 families: []
 requires: [V15, V18.C03, V18.C05]
 reads_with: ["MIL"]
@@ -88,6 +97,39 @@ $$\int_{(a, \infty)} f' \, d\lambda = m - f(a).$$
 
 *Proof.* For $n > a$, Mathlib's form of Theorem 4 gives $\int_a^n f' = f(n) - f(a)$. The functions $f' \mathbf{1}_{(a, n]}$ converge to $f' \mathbf{1}_{(a, \infty)}$ and are dominated by $|f'|$. By dominated convergence (Chapter 5), $\int_a^n f' \to \int_{(a, \infty)} f'$. The right side tends to $m - f(a)$. $\square$
 
+Theorem 7 is one of a family of results on improper integrals. The general results use an *exhaustion*: a family of measurable sets $\varphi_i$, indexed along a filter $l$, such that almost every point lies in $\varphi_i$ for all $i$ far enough along $l$. The intervals $(a, n]$ for $n \to \infty$ form an exhaustion of $(a, \infty)$. A filter is *countably generated* if it has a countable base, as the filter of $n \to \infty$ has. Then a function tends to a limit along $l$ if it tends to that limit along each sequence $i_n$ that tends to $l$.
+
+**Proposition (Limits over an exhaustion).** Let $(\varphi_i)$ be an exhaustion of $X$ for $\mu$ along a countably generated filter $l$.
+
+1. For a measurable $f : X \to [0, \infty]$, $\int_{\varphi_i} f \, d\mu \to \int_X f \, d\mu$ along $l$.
+2. For an integrable $f : X \to E$, $\int_{\varphi_i} f \, d\mu \to \int_X f \, d\mu$ along $l$.
+3. Let $l$ be a proper filter. If $f$ is integrable on each $\varphi_i$ and $\int_{\varphi_i} \|f\| \, d\mu \to I < \infty$ along $l$, then $f$ is integrable on $X$.
+
+*Proof.* Let $i_n$ be a sequence that tends to $l$. Then $\mathbf{1}_{\varphi_{i_n}} \to 1$ almost everywhere. For 1, the lemma of Fatou (Chapter 4) gives $\int f \le \liminf_n \int_{\varphi_{i_n}} f$, and $\int_{\varphi_{i_n}} f \le \int f$ for each $n$. For 2, apply dominated convergence (Chapter 5) to $\mathbf{1}_{\varphi_{i_n}} f$, dominated by $\|f\|$. For 3, the function $f$ is almost everywhere strongly measurable, because almost every point lies in one of the countably many sets $\varphi_{i_n}$. The lemma of Fatou gives $\int \|f\| \le \liminf_n \int_{\varphi_{i_n}} \|f\| = I$. $\square$
+
+The next result removes the hypothesis of integrability from Theorem 7 when the derivative has a sign. Then integrability is a consequence.
+
+**Proposition (Nonnegative derivatives).** Let $g : [a, \infty) \to \mathbb{R}$ be continuous at $a$ from the right, with a derivative $g'(x) \ge 0$ at each $x > a$, and let $g(x) \to l$ as $x \to \infty$. Then $g'$ is integrable on $(a, \infty)$, and
+$$\int_{(a, \infty)} g' \, d\lambda = l - g(a).$$
+
+*Proof idea.* The function $g$ is increasing by the mean value theorem, so $g \le l$. On a bounded interval $[a, b]$, the difference quotients of $g$ are nonnegative, and the lemma of Fatou bounds $\int_a^b g'$ by $g(b) - g(a)$. So $g'$ is integrable on $[a, b]$, and Theorem 5 of Section 5 gives $\int_a^b g' = g(b) - g(a) \le l - g(a)$. Monotone convergence as $b \to \infty$ gives the integrability on $(a, \infty)$, and Theorem 7 gives the value. $\square$
+
+An integrable derivative also forces the function to have a limit at infinity. This is a converse to Theorem 7.
+
+**Proposition (Limits from integrable derivatives).** Let $f : \mathbb{R} \to E$ have a derivative $f'(x)$ at each $x > a$, with $f'$ integrable on $(a, \infty)$.
+
+1. If $E$ is complete, then $f(x)$ has a limit as $x \to \infty$.
+2. If $f$ is also integrable on $(a, \infty)$, then $f(x) \to 0$ as $x \to \infty$.
+
+*Proof.* For $a < x < y$, Theorem 5 of Section 5 gives $f(y) - f(x) = \int_x^y f'$. So $\|f(y) - f(x)\| \le \int_{(x, \infty)} \|f'\|$, and the right side tends to $0$ as $x \to \infty$ by dominated convergence. Thus $f$ satisfies the criterion of Cauchy at infinity, and 1 follows. For 2, work in the completion of $E$, and let $c$ be the limit. If $c \ne 0$, then $\|f\| \ge \|c\|/2$ on some interval $(b, \infty)$, and $\int_{(a, \infty)} \|f\| = \infty$. So $c = 0$. $\square$
+
+The substitution rule of Section 5 also has a form on a half line.
+
+**Proposition (Substitution on a half line).** Let $f : [a, \infty) \to \mathbb{R}$ be continuous, with $f(x) \to \infty$ as $x \to \infty$ and a right derivative $f'(x)$ at each $x > a$. Let $g : \mathbb{R} \to E$ be continuous on $f((a, \infty))$ and integrable on $f([a, \infty))$, and let $f' \cdot (g \circ f)$ be integrable on $[a, \infty)$. Then
+$$\int_{(a, \infty)} f'(x) \, g(f(x)) \, dx = \int_{(f(a), \infty)} g(u) \, du.$$
+
+*Proof idea.* For $b > a$, the substitution rule of Section 5 gives $\int_a^b f' \cdot (g \circ f) = \int_{f(a)}^{f(b)} g$. As $b \to \infty$, the left side tends to the left side of the claim by dominated convergence. Since $f(b) \to \infty$ and $g$ is integrable on $[f(a), \infty)$, the right side tends to $\int_{(f(a), \infty)} g$. $\square$
+
 ### Examples
 
 **Example (Three integrals).** By Theorem 4 with $f(x) = x^{n+1}/(n+1)$, $\int_a^b x^n \, dx = \frac{b^{n+1} - a^{n+1}}{n + 1}$. Let $s < -1$ and $c > 0$. The function $f(x) = x^{s+1}/(s+1)$ tends to $0$ at $\infty$, and $f' = x^s$ is positive. Its integral on $(c, n]$ is $f(n) - f(c) \le -f(c)$, so $x^s$ is integrable on $(c, \infty)$ by monotone convergence, and Theorem 7 gives $\int_{(c, \infty)} x^s \, dx = -\frac{c^{s+1}}{s+1}$. With $f = -e^{-x}$ the same argument gives $\int_{(0, \infty)} e^{-x} \, dx = 1$. With $f = \arctan$, whose derivative $\frac{1}{1 + x^2}$ is given in Volume 15, Chapter 6, $\int_{(0, \infty)} \frac{dx}{1 + x^2} = \frac{\pi}{2}$.
@@ -119,6 +161,17 @@ The first form. The hypothesis `StronglyMeasurableAtFilter f (𝓝 b)` asks for 
 Integration by parts is `intervalIntegral.integral_mul_deriv_eq_deriv_mul`, for functions with values in a normed algebra. Substitution is `intervalIntegral.integral_comp_mul_deriv`, for real functions. The index of this edition has no declaration for `intervalIntegral.integral_comp_smul_deriv`.
 
 The computed integrals live in `Mathlib.Analysis.SpecialFunctions.Integrals.Basic`: `integral_pow`, `integral_exp`, `integral_sin`, `integral_inv_one_add_sq` (the value $\arctan b - \arctan a$) and others. The file `Mathlib.Analysis.SpecialFunctions.Integrals.Log` computes an integral with a singular integrand: `integral_log_sin_zero_pi` gives $\int_0^\pi \log(\sin x) \, dx = -\pi \log 2$, and `integral_log_sin_zero_pi_div_two` gives the value $-\frac{\pi}{2} \log 2$ on $[0, \pi/2]$. Improper integrals use `MeasureTheory.integral_Ioi_of_hasDerivAt_of_tendsto` and `MeasureTheory.intervalIntegral_tendsto_integral_Ioi`. The values of the first example are `integral_Ioi_rpow_of_lt`, `integral_exp_neg_Ioi_zero` and `integral_Ioi_inv_one_add_sq`, and `integrableOn_Ioi_rpow_iff` states that $x^s$ is integrable on $(t, \infty)$ with $t > 0$ if and only if $s < -1$.
+
+The exhaustions of the proposition on limits are `MeasureTheory.AECover μ l φ`. The other improper integrals of this section have these names:
+
+- `MeasureTheory.AECover.lintegral_tendsto_of_countably_generated`: for an `AECover` along a countably generated filter and an `AEMeasurable` function `f` to `ENNReal`, the lower integrals over `φ i` tend to the lower integral of `f`.
+- `MeasureTheory.AECover.integral_tendsto_of_countably_generated`: the same for the Bochner integral of an integrable `f`.
+- `MeasureTheory.AECover.integrable_of_integral_norm_tendsto`: if `f` is integrable on each `φ i` and the integrals of `‖f‖` over `φ i` tend to a real `I`, then `f` is integrable.
+- `MeasureTheory.integrableOn_Ioi_deriv_of_nonneg`: a nonnegative derivative of a function with a limit at infinity is integrable on `Ioi a`.
+- `MeasureTheory.integral_Ioi_of_hasDerivAt_of_nonneg`: under the same hypotheses, the integral of `g'` on `Ioi a` is `l - g a`.
+- `MeasureTheory.tendsto_limUnder_of_hasDerivAt_of_integrableOn_Ioi`: in a complete space, a function with an integrable derivative on `Ioi a` tends to `Filter.limUnder` of `f` at `atTop`.
+- `MeasureTheory.tendsto_zero_of_hasDerivAt_of_integrableOn_Ioi`: a function that is integrable on `Ioi a`, with an integrable derivative there, tends to `0`. It needs no completeness.
+- `MeasureTheory.integral_deriv_smul_comp_Ioi`: the substitution on a half line, with `f' x • (g ∘ f) x` and the integral of `g` on `Ioi (f a)`.
 
 ::: mathlib
 `MeasureTheory.ContinuousOn.hasBoxIntegral` · `Mathlib.Analysis.BoxIntegral.Integrability`

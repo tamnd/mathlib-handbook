@@ -11,8 +11,25 @@ modules:
   - Mathlib.MeasureTheory.Function.L2Space
 explains:
   E3: [MeasureTheory.AEEqFun, MeasureTheory.Lp, MeasureTheory.Lp.norm_def, MeasureTheory.Lp.instCompleteSpace, MeasureTheory.Lp.simpleFunc.dense, MeasureTheory.MemLp.exists_hasCompactSupport_eLpNorm_sub_le, MeasureTheory.L2.innerProductSpace, MeasureTheory.SimpleFunc.tendsto_approxOn]
-  E2: [MeasureTheory.AEEqFun.mk, MeasureTheory.AEEqFun.mk_eq_mk, MeasureTheory.Measure.aeEqSetoid, MeasureTheory.MemLp.toLp, MeasureTheory.MemLp.coeFn_toLp, MeasureTheory.Lp.mem_Lp_iff_memLp, MeasureTheory.Lp.instNormedAddCommGroup, MeasureTheory.Lp.ae_tendsto_of_cauchy_eLpNorm, MeasureTheory.Lp.cauchy_complete_eLpNorm, MeasureTheory.Lp.eLpNorm_lim_le_liminf_eLpNorm, MeasureTheory.Lp.simpleFunc, MeasureTheory.MemLp.induction, MeasureTheory.Integrable.induction, MeasureTheory.L2.inner_def, MeasureTheory.memLp_two_iff_integrable_sq]
+  E2: [MeasureTheory.AEEqFun.mk, MeasureTheory.AEEqFun.mk_eq_mk, MeasureTheory.Measure.aeEqSetoid, MeasureTheory.MemLp.toLp, MeasureTheory.MemLp.coeFn_toLp, MeasureTheory.Lp.mem_Lp_iff_memLp, MeasureTheory.Lp.instNormedAddCommGroup, MeasureTheory.Lp.ae_tendsto_of_cauchy_eLpNorm, MeasureTheory.Lp.cauchy_complete_eLpNorm, MeasureTheory.Lp.eLpNorm_lim_le_liminf_eLpNorm, MeasureTheory.Lp.simpleFunc, MeasureTheory.MemLp.induction, MeasureTheory.Integrable.induction, MeasureTheory.L2.inner_def, MeasureTheory.memLp_two_iff_integrable_sq, MeasureTheory.Lp.simpleFunc.coeToLp, MeasureTheory.Lp.simpleFunc.isDenseEmbedding, MeasureTheory.SimpleFunc.tendsto_approxOn_Lp_eLpNorm, MeasureTheory.Lp.simpleFunc.induction, MeasureTheory.Lp.induction, MeasureTheory.AEEqFun.mk_add_mk, MeasureTheory.AEEqFun.mk_sub, MeasureTheory.AEEqFun.neg_mk, MeasureTheory.AEEqFun.smul_mk, MeasureTheory.AEEqFun.coeFn_add, MeasureTheory.AEEqFun.coeFn_sub, MeasureTheory.AEEqFun.coeFn_neg, MeasureTheory.AEEqFun.coeFn_smul]
   E1: auto
+lower:
+  MeasureTheory.Lp.simpleFunc: "the subgroup of simple classes"
+  MeasureTheory.Lp.simpleFunc.coeToLp: "the inclusion of the simple classes into Lp as a continuous linear map"
+  MeasureTheory.Lp.simpleFunc.isDenseEmbedding: "Theorem 5 restated as a property of the inclusion map"
+  MeasureTheory.SimpleFunc.tendsto_approxOn_Lp_eLpNorm: "Proposition 8 combined with dominated convergence"
+  MeasureTheory.Lp.simpleFunc.induction: "an induction on the number of values of a simple function"
+  MeasureTheory.Lp.induction: "a consequence of Theorem 5 and of the induction on simple classes"
+  MeasureTheory.MemLp.induction: "Theorem 12 applied to representatives"
+  MeasureTheory.Integrable.induction: "the case of exponent 1 of the induction principle for functions"
+  MeasureTheory.AEEqFun.mk_add_mk: "the definition of the sum of classes"
+  MeasureTheory.AEEqFun.mk_sub: "the definition of the difference of classes"
+  MeasureTheory.AEEqFun.neg_mk: "the definition of the negative of a class"
+  MeasureTheory.AEEqFun.smul_mk: "the definition of a multiple of a class"
+  MeasureTheory.AEEqFun.coeFn_add: "representatives of a sum, Proposition 13"
+  MeasureTheory.AEEqFun.coeFn_sub: "representatives of a difference, Proposition 13"
+  MeasureTheory.AEEqFun.coeFn_neg: "representatives of a negative, Proposition 13"
+  MeasureTheory.AEEqFun.coeFn_smul: "representatives of a multiple, Proposition 13"
 families: []
 requires: [V13, V18.C04, V18.C05]
 reads_with: ["MIL"]
@@ -36,6 +53,10 @@ This section identifies functions that agree almost everywhere and obtains a nor
 **Definition ($L^p$).** Let $1 \le p \le \infty$. The space $L^p(\mu)$ is the set of the classes $[f]$ with $f \in \mathcal{L}^p(\mu)$, with $\|[f]\|_p = \|f\|_p$ and the operations $[f] + [g] = [f + g]$ and $c[f] = [cf]$.
 
 These are well defined, because $\|f\|_p$ does not see null sets (Section 1).
+
+**Definition (Simple classes).** Let $1 \le p < \infty$. A simple class is the class $[\varphi] \in L^p(\mu)$ of a simple function $\varphi$ in $\mathcal{L}^p(\mu)$. The simple classes form an additive subgroup $L^p_s(\mu)$ of $L^p(\mu)$, because a sum or a difference of simple functions is simple.
+
+A simple function $\varphi$ is in $\mathcal{L}^p$ exactly when $\mu(\{\varphi \ne 0\}) < \infty$. If $c > 0$ is the smallest value of $|\varphi|$ on $\{\varphi \ne 0\}$, then $c^p \mu(\{\varphi \ne 0\}) \le \int |\varphi|^p \, d\mu$. With the norm of $L^p$ and the inclusion map $L^p_s(\mu) \to L^p(\mu)$, the simple classes are a normed group, and the inclusion is linear and continuous.
 
 ### Theorems and proofs
 
@@ -125,12 +146,61 @@ For `hf : Measurable f`, `h₀ : y₀ ∈ s` and `[SeparableSpace s]`: `f x ∈ 
 <?decl MeasureTheory.SimpleFunc.tendsto_approxOn?>
 :::
 
+**Corollary 9 (Approximation in $L^p$).** Let $1 \le p < \infty$, let $E$ be a normed space and $s \subseteq E$ separable with $y_0 \in s$. Let $f : X \to E$ be measurable with $f(x) \in \overline{s}$ for almost every $x$ and $\int \|f - y_0\|^p \, d\mu < \infty$. Then $\|\varphi_N - f\|_p \to 0$.
+
+*Proof.* By the bound above, $\|\varphi_N(x) - f(x)\|^p \le \|f(x) - y_0\|^p$, an integrable function. By Proposition 8, $\|\varphi_N(x) - f(x)\|^p \to 0$ for almost every $x$. Dominated convergence (Chapter 5, Section 3) gives $\int \|\varphi_N - f\|^p \, d\mu \to 0$. $\square$
+
+**Corollary 10 (Dense embedding).** For $1 \le p < \infty$, the inclusion $L^p_s(\mu) \to L^p(\mu)$ is a dense embedding.
+
+*Proof.* The inclusion is injective, and $L^p_s(\mu)$ carries the norm of $L^p(\mu)$, so its topology is the induced topology. Its image is dense by Theorem 5. $\square$
+
+**Proposition 11 (Induction on simple classes).** Let $1 \le p < \infty$, and let $P$ be a property of simple classes. Assume that $P$ holds for $[c \mathbf{1}_A]$ for each $c \in E$ and each measurable $A$ with $\mu(A) < \infty$. Assume that $P([\varphi])$ and $P([\psi])$ imply $P([\varphi + \psi])$ when $\varphi$ and $\psi$ are simple functions in $\mathcal{L}^p$ with disjoint supports. Then $P$ holds for every simple class.
+
+*Proof.* Let $\varphi$ be a simple function in $\mathcal{L}^p$ with the nonzero values $c_1, \dots, c_k$, and let $A_j = \{\varphi = c_j\}$. The sets $A_j$ are measurable, disjoint and of finite measure, since $A_j \subseteq \{\varphi \ne 0\}$. Then $\varphi = \sum_j c_j \mathbf{1}_{A_j}$. Use induction on $k$. For $k = 0$, $\varphi = 0 = 0 \cdot \mathbf{1}_\emptyset$. For $k \ge 1$, $\varphi = c_1 \mathbf{1}_{A_1} + \psi$, where $\psi$ has $k - 1$ nonzero values and its support is disjoint from $A_1$. Both terms are in $\mathcal{L}^p$, so the hypotheses give $P([\varphi])$. $\square$
+
+**Theorem 12 (Induction on $L^p$).** Let $1 \le p < \infty$, and let $P$ be a property of elements of $L^p(\mu)$. Assume that $P$ holds for $[c \mathbf{1}_A]$ with $\mu(A) < \infty$, that $P([f])$ and $P([g])$ imply $P([f] + [g])$ when $f, g \in \mathcal{L}^p$ have disjoint supports, and that the set where $P$ holds is closed. Then $P$ holds on all of $L^p(\mu)$.
+
+*Proof.* By Proposition 11, $P$ holds on $L^p_s(\mu)$. This set is dense by Theorem 5, and the set where $P$ holds is closed and contains it. So it is all of $L^p(\mu)$. $\square$
+
+The same principle holds for functions. Let $P$ be a property of functions that does not change when a function in $\mathcal{L}^p$ changes on a null set. If it holds for the functions $c \mathbf{1}_A$, passes to sums with disjoint supports, and holds on a closed set of classes, then Theorem 12 for the property "$P$ holds for the representatives" shows that $P$ holds for every $f \in \mathcal{L}^p$. For $p = 1$ this is the induction principle for integrable functions.
+
+::: mathlib
+`MeasureTheory.Lp.induction` · `Mathlib.MeasureTheory.Function.SimpleFuncDenseLp`
+
+Corollary 9 is `SimpleFunc.tendsto_approxOn_Lp_eLpNorm`, with the hypothesis `eLpNorm (fun x ↦ f x - y₀) p μ < ⊤`. The simple classes are `Lp.simpleFunc E p μ`, an `AddSubgroup` of `Lp E p μ`, and `Lp.simpleFunc.coeToLp` is the inclusion as a continuous linear map. Corollary 10 is `Lp.simpleFunc.isDenseEmbedding`, Proposition 11 is `Lp.simpleFunc.induction`, and Theorem 12 is `Lp.induction`. All need `p ≠ ⊤`. The forms for functions are `MemLp.induction` and `Integrable.induction` below.
+
+<?decl MeasureTheory.SimpleFunc.tendsto_approxOn_Lp_eLpNorm?>
+<?decl MeasureTheory.Lp.simpleFunc?>
+<?decl MeasureTheory.Lp.simpleFunc.coeToLp?>
+<?decl MeasureTheory.Lp.simpleFunc.isDenseEmbedding?>
+<?decl MeasureTheory.Lp.simpleFunc.induction?>
+<?decl MeasureTheory.Lp.induction?>
+:::
+
+**Proposition 13 (Operations on classes).** Let $f, g : X \to E$ be almost everywhere strongly measurable and $c$ a scalar. The classes satisfy $[f] + [g] = [f + g]$, $[f] - [g] = [f - g]$, $-[f] = [-f]$ and $c[f] = [cf]$, and these operations do not depend on the choice of $f$ and $g$ in their classes. Conversely, let $u$ and $v$ be classes with representatives $\tilde{u}$ and $\tilde{v}$. Then a representative of $u + v$ is equal to $\tilde{u} + \tilde{v}$ almost everywhere, and the same holds for $u - v$, $-u$ and $cu$.
+
+*Proof.* If $f = f'$ outside a null set $N$ and $g = g'$ outside a null set $N'$, then $f + g = f' + g'$ outside $N \cup N'$, which is null. So $[f + g]$ depends only on $[f]$ and $[g]$, and this class is the sum. The same argument applies to $f - g$, $-f$ and $cf$. For the converse, $u = [\tilde{u}]$ and $v = [\tilde{v}]$, so $u + v = [\tilde{u} + \tilde{v}]$ by the first part. Two representatives of one class agree almost everywhere. $\square$
+
+::: mathlib
+`MeasureTheory.AEEqFun.mk_add_mk` · `Mathlib.MeasureTheory.Function.AEEqFun`
+
+The first part of Proposition 13 is `AEEqFun.mk_add_mk`, `AEEqFun.mk_sub`, `AEEqFun.neg_mk` and `AEEqFun.smul_mk`. The second part is `AEEqFun.coeFn_add`, `AEEqFun.coeFn_sub`, `AEEqFun.coeFn_neg` and `AEEqFun.coeFn_smul`, with the conclusion `=ᵐ[μ]`.
+
+<?decl MeasureTheory.AEEqFun.mk_add_mk?>
+<?decl MeasureTheory.AEEqFun.mk_sub?>
+<?decl MeasureTheory.AEEqFun.neg_mk?>
+<?decl MeasureTheory.AEEqFun.smul_mk?>
+<?decl MeasureTheory.AEEqFun.coeFn_add?>
+<?decl MeasureTheory.AEEqFun.coeFn_sub?>
+<?decl MeasureTheory.AEEqFun.coeFn_neg?>
+<?decl MeasureTheory.AEEqFun.coeFn_smul?>
+:::
+
 ### Examples
 
 **Example (Rounding to rationals).** Let $Y = s = \mathbb{R}$, $y_0 = 0$, and let $e_0 = 0, e_1, e_2, \dots$ list $\mathbb{Q}$. For $f(x) = x$ on $\mathbb{R}$, $\varphi_N(x)$ is the nearest of the numbers $e_0, \dots, e_N$ to $x$. By Proposition 8, $\varphi_N(x) \to x$ for every real $x$, and $|\varphi_N(x) - x| \le |x|$.
 
 **Counterexample (The closure is needed).** Let $s = [0, 1]$, $y_0 = 0$, and $f(x) = 2$ for all $x$. Every $\varphi_N$ takes values in $[0, 1]$, so $|\varphi_N(x) - 2| \ge 1$, and the approximation does not converge. Indeed $f(x) = 2 \notin \overline{s}$.
-
 
 **Counterexample (Convergence in $L^p$ without convergence almost everywhere).** On $[0, 1]$ write $n = 2^k + j$ with $0 \le j < 2^k$ and let $f_n = \mathbf{1}_{[j 2^{-k}, (j + 1) 2^{-k}]}$. Then $\|f_n\|_p = 2^{-k/p} \to 0$, so $f_n \to 0$ in $L^p$ for every $p < \infty$. For each $x$ and $k \ge 1$, at least one and at most two of the $2^k$ intervals of generation $k$ contain $x$. So $f_n(x) = 1$ and $f_n(x) = 0$ both occur for infinitely many $n$, and $f_n(x)$ converges at no point. The subsequence $f_{2^k} = \mathbf{1}_{[0, 2^{-k}]}$ converges to $0$ at every $x > 0$, as Corollary 4 predicts.
 

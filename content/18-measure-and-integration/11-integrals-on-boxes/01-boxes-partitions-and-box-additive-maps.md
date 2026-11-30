@@ -14,6 +14,8 @@ modules:
 explains:
   E2: [BoxIntegral.Box, BoxIntegral.Prepartition, BoxIntegral.Prepartition.IsPartition, BoxIntegral.TaggedPrepartition, BoxIntegral.TaggedPrepartition.IsHenstock, BoxIntegral.TaggedPrepartition.IsSubordinate, BoxIntegral.BoxAdditiveMap, BoxIntegral.Prepartition.splitMany, BoxIntegral.Box.subbox_induction_on, MeasureTheory.Measure.toBoxAdditive]
   E1: auto
+lower:
+  BoxIntegral.Box: "the basic data structure of the box integral, a product of half open intervals; the main results of the chapter are about BoxIntegral.integralSum and BoxIntegral.HasIntegral"
 families: []
 requires: [V13, V18.C02]
 reads_with: []
@@ -37,6 +39,18 @@ The space $\mathbb{R}^n$ is the type `ι → ℝ` for a finite type `ι`. The se
 ### The library around it
 
 #### Boxes
+
+**Definition (Box).** Let $\iota$ be a finite set. A *box* in $\mathbb{R}^\iota$ is a set $I = \prod_{i \in \iota} (l_i, u_i]$ with $l_i < u_i$ for each $i$. The points $l$ and $u$ are its lower and upper corners.
+
+Boxes are the cells of the partitions that define the integrals of this chapter. A box determines its corners, so the definition can store the corners in place of the set.
+
+::: mathlib
+`BoxIntegral.Box` · `Mathlib.Analysis.BoxIntegral.Box.Basic`
+
+The structure has the fields `lower` and `upper` of type `ι → ℝ` and the proof `lower_lt_upper`. The coercion to sets gives the product of the intervals $(l_i, u_i]$, by `BoxIntegral.Box.coe_eq_pi`.
+
+<?decl BoxIntegral.Box?>
+:::
 
 The structure `BoxIntegral.Box ι` holds two points `lower` and `upper` of `ι → ℝ` and a proof that `lower i < upper i` for every `i`. As a set, a box is the product of the half open intervals $(l_i, u_i]$. The lemma `BoxIntegral.Box.coe_eq_pi` states this. The half open form makes the boxes of a partition disjoint as sets. The closed box $[l, u]$ is `BoxIntegral.Box.Icc I`, and it is compact, by `BoxIntegral.Box.isCompact_Icc`.
 

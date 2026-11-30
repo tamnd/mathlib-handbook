@@ -7,10 +7,19 @@ modules:
   - Mathlib.MeasureTheory.Function.L1Space.HasFiniteIntegral
   - Mathlib.MeasureTheory.Function.L1Space.Integrable
   - Mathlib.MeasureTheory.Integral.IntegrableOn
+  - Mathlib.MeasureTheory.Function.LocallyIntegrable
+  - Mathlib.MeasureTheory.SpecificCodomains.ContinuousMap
 explains:
   E3: [MeasureTheory.StronglyMeasurable, MeasureTheory.AEStronglyMeasurable, MeasureTheory.HasFiniteIntegral, MeasureTheory.Integrable, stronglyMeasurable_iff_measurable_separable]
-  E2: [MeasureTheory.StronglyMeasurable.measurable, Measurable.stronglyMeasurable, Continuous.stronglyMeasurable, MeasureTheory.hasFiniteIntegral_iff_norm, MeasureTheory.Integrable.mono, MeasureTheory.Integrable.add, MeasureTheory.Integrable.smul, MeasureTheory.integrable_const, MeasureTheory.IntegrableOn, MeasureTheory.IntegrableOn.union]
+  E2: [MeasureTheory.StronglyMeasurable.measurable, Measurable.stronglyMeasurable, Continuous.stronglyMeasurable, MeasureTheory.hasFiniteIntegral_iff_norm, MeasureTheory.Integrable.mono, MeasureTheory.Integrable.add, MeasureTheory.Integrable.smul, MeasureTheory.integrable_const, MeasureTheory.IntegrableOn, MeasureTheory.IntegrableOn.union, ContinuousOn.locallyIntegrableOn, ContinuousMap.hasFiniteIntegral_of_bound, ContinuousMap.hasFiniteIntegral_mkD_of_bound, ContinuousMap.aeStronglyMeasurable_mkD_of_uncurry, MeasureTheory.AEFinStronglyMeasurable.exists_set_sigmaFinite, MeasureTheory.AEFinStronglyMeasurable.sigmaFiniteSet]
   E1: auto
+lower:
+  ContinuousOn.locallyIntegrableOn: "a consequence of the integrability of bounded functions on sets of finite measure, the form of Continuous.locallyIntegrable on a set"
+  ContinuousMap.hasFiniteIntegral_of_bound: "the domination criterion MeasureTheory.Integrable.mono for the sup norm of C(Y, E)"
+  ContinuousMap.hasFiniteIntegral_mkD_of_bound: "the form of ContinuousMap.hasFiniteIntegral_of_bound for a family of bare functions through ContinuousMap.mkD"
+  ContinuousMap.aeStronglyMeasurable_mkD_of_uncurry: "a special case of Continuous.stronglyMeasurable for a family of functions that is jointly continuous"
+  MeasureTheory.AEFinStronglyMeasurable.exists_set_sigmaFinite: "a technical lemma that reduces statements on integrable functions to a σ-finite piece of the space, with a three line proof"
+  MeasureTheory.AEFinStronglyMeasurable.sigmaFiniteSet: "the set chosen by AEFinStronglyMeasurable.exists_set_sigmaFinite, with no content of its own"
 families: []
 requires: [V13, V15, V18.C02, V18.C03, V18.C04]
 reads_with: ["MIL"]
@@ -65,6 +74,15 @@ Mathlib splits the definition. `NormedAddCommGroup E` gives an additive group wi
 
 <?decl MeasureTheory.AEStronglyMeasurable?>
 :::
+
+A function $f : X \to E$, for a Hausdorff space $E$ with a zero, is *almost everywhere finitely strongly measurable* if it is equal almost everywhere to the pointwise limit of simple functions $\varphi_n$ with $\mu(\{\varphi_n \neq 0\}) < \infty$. Each integrable function has this property, `MeasureTheory.Integrable.aefinStronglyMeasurable`.
+
+**Proposition (A σ-finite piece).** If $f$ is almost everywhere finitely strongly measurable, there is a measurable set $t$ such that $f = 0$ almost everywhere on $X \setminus t$ and the restriction of $\mu$ to $t$ is σ-finite.
+
+*Proof.* Let $f = g$ almost everywhere, with $g = \lim \varphi_n$ as above. Put $t = \bigcup_n \{\varphi_n \neq 0\}$, a countable union of measurable sets of finite measure, so $\mu$ restricted to $t$ is σ-finite. Off $t$ every $\varphi_n$ is $0$, so $g = 0$ there, because a limit in a Hausdorff space is unique. $\square$
+
+- `MeasureTheory.AEFinStronglyMeasurable.exists_set_sigmaFinite`: the proposition, for `AEFinStronglyMeasurable f μ`.
+- `MeasureTheory.AEFinStronglyMeasurable.sigmaFiniteSet`: a set $t$ chosen from the proposition.
 
 ::: mathlib
 `MeasureTheory.HasFiniteIntegral` · `Mathlib.MeasureTheory.Function.L1Space.HasFiniteIntegral`
@@ -146,6 +164,29 @@ For $cf$ the simple functions $c \varphi_n$ converge to $c f_0$, and $\int \|c f
 
 <?decl MeasureTheory.IntegrableOn?>
 <?decl MeasureTheory.IntegrableOn.union?>
+:::
+
+Two consequences of the last two results are used often. The first says that continuous functions are integrable near each point. A measure $\mu$ on a topological space is *locally finite* if every point has a neighbourhood of finite measure, and $f$ is *locally integrable on* a set $K$ if every $x \in K$ has a neighbourhood $U$ with $f$ integrable on $U \cap K$.
+
+**Proposition (Continuous functions are locally integrable).** Let $X$ be a topological space with a locally finite measure $\mu$ on a σ-algebra that contains the open sets, and let $X$ or $E$ have a countable base. If $K \subseteq X$ is measurable and $f : X \to E$ is continuous on $K$, then $f$ is locally integrable on $K$.
+
+*Proof.* Let $x \in K$. Choose an open $U \ni x$ with $\mu(U) < \infty$. By continuity of $f$ on $K$ at $x$, there is an open $V \ni x$ with $\|f\| \le \|f(x)\| + 1$ on $V \cap K$. Put $W = U \cap V$. The restriction of $f$ to $K$ is continuous, so it is strongly measurable for $\mu|_K$ by the countable base, as in the theorem on measurable and separable functions. On $W \cap K$ the function $f$ is bounded and $\mu(W \cap K) < \infty$, so the proposition on bounded functions gives that $f$ is integrable on $W \cap K$. $\square$
+
+The second concerns functions with values in the space $C(Y, E)$ of continuous maps from a compact space $Y$ to $E$, with the norm $\|h\|_\infty = \sup_{y \in Y} \|h(y)\|$. A family $f(x, y)$ of continuous functions of $y$ is then one function $x \mapsto f(x, \cdot)$ with values in a normed space.
+
+**Proposition (Functions with values in C(Y, E)).** Let $Y$ be compact and $f : X \to C(Y, E)$. If $b : X \to \mathbb{R}$ has $\int |b| \, d\mu < \infty$ and $\|f(x)(y)\| \le b(x)$ for all $y$ and almost every $x$, then $\int \|f\|_\infty \, d\mu < \infty$. If $X$ is a topological space with a σ-algebra that contains the open sets, $X$ or $C(Y, E)$ has a countable base, and $(x, y) \mapsto f(x)(y)$ is continuous on $X \times Y$, then $f$ is almost everywhere strongly measurable.
+
+*Proof.* For the first claim, $\|f(x)\|_\infty = \sup_y \|f(x)(y)\| \le b(x)$ for almost every $x$, and the lower integral is monotone. For the second, a map $X \to C(Y, E)$ whose two variable form is continuous is continuous for the norm $\|\cdot\|_\infty$, since $Y$ is compact (Volume 13). A continuous map is strongly measurable under the countable base, as in the theorem on measurable and separable functions. $\square$
+
+::: mathlib
+`ContinuousOn.locallyIntegrableOn` · `Mathlib.MeasureTheory.Function.LocallyIntegrable`
+
+The first proposition, with `[IsLocallyFiniteMeasure μ]`, `[OpensMeasurableSpace X]`, `[SecondCountableTopologyEither X E]`, `ContinuousOn f K` and `MeasurableSet K`. The case $K = X$ is `Continuous.locallyIntegrable`, in Section 5. The second proposition is `ContinuousMap.hasFiniteIntegral_of_bound` and, for a family `f : X → Y → E` of bare functions, `ContinuousMap.hasFiniteIntegral_mkD_of_bound` and `ContinuousMap.aeStronglyMeasurable_mkD_of_uncurry`. These use `ContinuousMap.mkD (f x) g`, which is `f x` as an element of `C(Y, E)` when `f x` is continuous and the default `g` otherwise. With `mkD`, the hypothesis needs only that `f x` is continuous for almost every `x`.
+
+<?decl ContinuousOn.locallyIntegrableOn?>
+<?decl ContinuousMap.hasFiniteIntegral_of_bound?>
+<?decl ContinuousMap.hasFiniteIntegral_mkD_of_bound?>
+<?decl ContinuousMap.aeStronglyMeasurable_mkD_of_uncurry?>
 :::
 
 ### Examples

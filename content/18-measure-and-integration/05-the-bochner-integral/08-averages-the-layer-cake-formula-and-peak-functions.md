@@ -11,8 +11,11 @@ modules:
   - Mathlib.MeasureTheory.Integral.LebesgueNormedSpace
   - Mathlib.MeasureTheory.Integral.Indicator
 explains:
-  E2: [MeasureTheory.average, MeasureTheory.setAverage_eq, MeasureTheory.laverage_eq, MeasureTheory.exists_notMem_null_le_integral, MeasureTheory.average_union, MeasureTheory.exists_eq_setAverage, exists_eq_const_mul_setIntegral_of_nonneg, MeasureTheory.lintegral_eq_lintegral_meas_le, MeasureTheory.lintegral_comp_eq_lintegral_meas_le_mul, tendsto_setIntegral_pow_smul_of_unique_maximum_of_isCompact_of_continuousOn]
+  E2: [MeasureTheory.average, MeasureTheory.setAverage_eq, MeasureTheory.laverage_eq, MeasureTheory.exists_notMem_null_le_integral, MeasureTheory.average_union, MeasureTheory.exists_eq_setAverage, MeasureTheory.lintegral_comp_eq_lintegral_meas_le_mul, tendsto_setIntegral_pow_smul_of_unique_maximum_of_isCompact_of_continuousOn]
   E1: auto
+lower:
+  MeasureTheory.lintegral_comp_eq_lintegral_meas_le_mul: "the weighted form of the layer cake formula MeasureTheory.lintegral_eq_lintegral_meas_le"
+  tendsto_setIntegral_pow_smul_of_unique_maximum_of_isCompact_of_continuousOn: "an application of the peak function lemma tendsto_setIntegral_peak_smul_of_integrableOn_of_tendsto to the powers of a function"
 families: []
 requires: [V13, V15, V16, V18.C02, V18.C03, V18.C04]
 reads_with: []
@@ -53,7 +56,7 @@ The file `Mathlib.MeasureTheory.Integral.MeanValue` combines these estimates wit
 
 $$\int_s f g \, d\mu = f(c) \int_s g \, d\mu$$
 
-for some $c \in s$. The version with $0 \le g$ only almost everywhere is `exists_eq_const_mul_setIntegral_of_ae_nonneg`.
+for some $c \in s$. The version with $0 \le g$ only almost everywhere is `exists_eq_const_mul_setIntegral_of_ae_nonneg`. Section 12 of this chapter proves the theorem in full.
 
 #### The layer cake formula
 
@@ -61,7 +64,7 @@ The file `Mathlib.MeasureTheory.Integral.Layercake` proves the layer cake formul
 
 $$\int_\alpha G(f(\omega)) \, d\mu(\omega) = \int_0^\infty \mu(\{f \ge t\}) \, g(t) \, dt.$$
 
-With $g(t) = p t^{p-1}$ this gives $\int f^p \, d\mu = \int_0^\infty p t^{p-1} \mu(\{f \ge t\}) \, dt$, the usual formula for the $L^p$ norm by the distribution function. The proof is the theorem of Tonelli of Chapter 6 for the region $\{(\omega, t) : 0 < t \le f(\omega)\}$. The statements with strict inequality, `MeasureTheory.lintegral_eq_lintegral_meas_lt`, follow because $\mu(\{f \ge t\})$ and $\mu(\{f > t\})$ differ only for countably many $t$, `MeasureTheory.countable_meas_le_ne_meas_lt`. For an integrable $f$, `MeasureTheory.Integrable.integral_eq_integral_meas_lt` gives the Bochner form. The integral $\int_0^x g$ is the interval integral of Chapter 8.
+With $g(t) = p t^{p-1}$ this gives $\int f^p \, d\mu = \int_0^\infty p t^{p-1} \mu(\{f \ge t\}) \, dt$, the usual formula for the $L^p$ norm by the distribution function. The proof is the theorem of Tonelli of Chapter 6 for the region $\{(\omega, t) : 0 < t \le f(\omega)\}$. The statements with strict inequality, `MeasureTheory.lintegral_eq_lintegral_meas_lt`, follow because $\mu(\{f \ge t\})$ and $\mu(\{f > t\})$ differ only for countably many $t$, `MeasureTheory.countable_meas_le_ne_meas_lt`. For an integrable $f$, `MeasureTheory.Integrable.integral_eq_integral_meas_lt` gives the Bochner form. The integral $\int_0^x g$ is the interval integral of Chapter 8. Section 12 of this chapter proves the plain form in full, without the theorem of Tonelli.
 
 #### Peak functions
 

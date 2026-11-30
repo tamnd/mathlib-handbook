@@ -3,6 +3,7 @@ title: Measurable algebraic operations and special functions
 kind: api
 modules:
   - Mathlib.MeasureTheory.Group.Arithmetic
+  - Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
   - Mathlib.MeasureTheory.Group.MeasurableEquiv
   - Mathlib.MeasureTheory.Group.Pointwise
   - Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
@@ -17,8 +18,14 @@ modules:
   - Mathlib.MeasureTheory.Function.SpecialFunctions.Arctan
   - Mathlib.MeasureTheory.Function.SpecialFunctions.Sinc
 explains:
-  E2: [MeasurableMul₂.toMeasurableMul, Measurable.mul, measurable_inv_iff, MeasurableSet.const_smul, Real.measurable_of_measurable_exp, measurable_of_re_im]
+  E2: [MeasurableMul₂.toMeasurableMul, Measurable.mul, measurable_inv_iff, MeasurableSet.const_smul, Real.measurable_of_measurable_exp, measurable_of_re_im, Measurable.add, AEMeasurable.add, Continuous.measurable2, ContinuousMap.borel_eq_iSup_comap_eval, ContinuousMap.measurable_iff_eval]
   E1: auto
+lower:
+  Measurable.add: "the additive twin of Measurable.mul, with the same proof"
+  AEMeasurable.add: "the almost everywhere form of Measurable.add, by a change of the functions on a null set"
+  Continuous.measurable2: "the two variable form of Continuous.measurable, the source of the classes MeasurableAdd₂ and MeasurableMul₂ on second countable spaces"
+  ContinuousMap.borel_eq_iSup_comap_eval: "a description of the Borel σ-algebra of the function space C(X, Y), used for random continuous functions and outside the main line of the chapter"
+  ContinuousMap.measurable_iff_eval: "the form for maps of ContinuousMap.borel_eq_iSup_comap_eval"
 families: []
 requires: [V04, V05, V13]
 reads_with: []
@@ -75,7 +82,26 @@ With the classes in place, the rules of Section 3 take one form for every type. 
 
 This is `Measurable.mul`. A product with a constant needs only the weak class: `Measurable.const_mul` and `Measurable.mul_const` assume `MeasurableMul M`. The names follow the pattern of the algebra library. `Measurable.add`, `Measurable.sub`, `Measurable.div`, `Measurable.inv`, `Measurable.neg` and `Measurable.pow` treat the other operations, and `Measurable.smul`, `Measurable.const_smul` and `Measurable.smul_const` treat an action. A lemma whose last component starts with fun, such as `Measurable.fun_mul`, states the same result with the function written as a lambda, $x \mapsto f(x) g(x)$, instead of `f * g`; the two forms help the automation in different situations. The versions with a prime, such as `Measurable.mul'`, treat functions of two variables. Finite sums and products follow: `Finset.measurable_sum`, `Finset.measurable_prod`, `List.measurable_prod` and `Multiset.measurable_sum`.
 
+**Proposition (Sums of measurable functions).** If `MeasurableAdd₂ M` holds and $f, g : \alpha \to M$ are measurable, then $f + g$ is measurable.
+
+*Proof.* The proof for products applies with the addition in place of the multiplication. $\square$
+
+**Proposition (Continuous functions of two measurable functions).** Let $X$ and $Y$ carry σ-algebras that contain their open sets, and let one of $X$ and $Y$ be second countable. Let $Z$ carry its Borel σ-algebra and let $c : X \times Y \to Z$ be continuous. If $f : \Omega \to X$ and $g : \Omega \to Y$ are measurable, then $\omega \mapsto c(f(\omega), g(\omega))$ is measurable.
+
+*Proof.* Let $X$ have a countable basis $(U_n)$. For an open $W \subseteq X \times Y$ and $(x, y) \in W$ there are $n$ and an open $V$ with $(x, y) \in U_n \times V \subseteq W$. Let $V_n$ be the union of all open $V$ with $U_n \times V \subseteq W$. Then $W = \bigcup_n U_n \times V_n$, a countable union of measurable rectangles, so $W$ is in the product σ-algebra. So $c$ is measurable for the product σ-algebra, by `Continuous.measurable` of Section 3. The map $\omega \mapsto (f(\omega), g(\omega))$ is measurable into the product (Section 3), and the composite is measurable. The case where $Y$ is second countable is the same. $\square$
+
+This proposition is the source of the strong classes on the spaces of analysis: on a second countable topological group the multiplication is continuous, so `MeasurableMul₂` holds, and on $\mathbb{R}$ both `MeasurableAdd₂` and `MeasurableMul₂` hold.
+
+- `Measurable.add`: under `[MeasurableAdd₂ M]`, `Measurable f → Measurable g → Measurable (f + g)`.
+- `Continuous.measurable2`: the proposition, with `[OpensMeasurableSpace α]`, `[OpensMeasurableSpace β]`, `[BorelSpace γ]` and `[SecondCountableTopologyEither α β]`, for `fun a ↦ c (f a) (g a)`.
+
 Each rule has a twin for almost everywhere measurable functions with the prefix `AEMeasurable`, such as `AEMeasurable.mul` and `AEMeasurable.const_smul`. Chapter 2 defines these functions, and the twins are in the same module.
+
+**Corollary (Sums of almost everywhere measurable functions).** Let $\mu$ be a measure on $\alpha$, let `MeasurableAdd₂ M` hold and let $f, g$ be almost everywhere measurable. Then $f + g$ is almost everywhere measurable.
+
+*Proof.* Choose measurable $f'$ and $g'$ with $f = f'$ and $g = g'$ outside null sets $N_1$ and $N_2$. Then $f' + g'$ is measurable, and it equals $f + g$ outside the null set $N_1 \cup N_2$. $\square$
+
+- `AEMeasurable.add`: under `[MeasurableAdd₂ M]`, `AEMeasurable f μ → AEMeasurable g μ → AEMeasurable (f + g) μ`. The measurable representative of an almost everywhere measurable function is `AEMeasurable.mk`.
 
 **Proposition (Inversion does not change measurability).** If `MeasurableInv G` holds and the inversion is an involution, then $f$ is measurable if and only if $x \mapsto f(x)^{-1}$ is measurable.
 
@@ -107,7 +133,18 @@ This is `measurable_of_re_im`, stated for any `RCLike` field.
 
 The module `Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousLinearMap` gives the space `E →L[𝕜] F` of continuous linear maps its Borel σ-algebra, with the instance `ContinuousLinearMap.instBorelSpace`. A continuous linear map is measurable (`ContinuousLinearMap.measurable`), and the evaluation at a point $x$ is measurable as a function of the map (`ContinuousLinearMap.measurable_apply`). The lemma `measurable_smul_const` says that $x \mapsto f(x) \cdot c$ is measurable if and only if $f$ is, for a fixed vector $c \ne 0$.
 
-The module `Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap` gives the space `C(X, Y)` of continuous maps its Borel σ-algebra for the compact open topology (the instance `ContinuousMap.measurableSpace`). The main result `ContinuousMap.borel_eq_iSup_comap_eval` says that this σ-algebra is the smallest one for which every evaluation $f \mapsto f(x)$ is measurable, when $X$ and $Y$ are second countable, $X$ is locally compact and $Y$ is regular. A practical form is `ContinuousMap.measurable_iff_eval`: a map into `C(X, Y)` is measurable if and only if each of its evaluations is measurable.
+The module `Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap` gives the space $C(X, Y)$ of continuous maps its Borel σ-algebra for the compact open topology (the instance `ContinuousMap.measurableSpace`). A random continuous function, such as the path of a Brownian motion, is a measurable map into this space. The next theorem says that such a map is the same as a family of random points $f(x)$, one for each $x \in X$.
+
+**Theorem (the Borel sets of a space of continuous maps).** Let $X$ and $Y$ be second countable, let $X$ be locally compact and let $Y$ be regular. Then the Borel σ-algebra of $C(X, Y)$ is the smallest σ-algebra for which each evaluation $e_x : f \mapsto f(x)$, $x \in X$, is measurable into $\mathcal{B}(Y)$.
+
+*Proof idea.* Each $e_x$ is continuous, so the smallest σ-algebra $\Sigma_e$ is contained in the Borel one. Under the hypotheses $C(X, Y)$ is second countable, so by `borel_eq_generateFrom_of_subbasis` of Section 1 it suffices to put each subbasic set $M(K, U) = \{f : f(K) \subseteq U\}$, with $K$ compact and $U$ open, in $\Sigma_e$. Regularity and a countable basis of $Y$ give countably many open $V$ with $\overline{V} \subseteq U$ such that $M(K, U)$ is the union of the sets $M(K, \overline{V})$, because the compact set $f(K)$ lies in one such $V$. For a countable dense set $Q \subseteq K$, continuity of $f$ gives $M(K, \overline{V}) = \bigcap_{q \in Q} e_q^{-1}(\overline{V})$, a countable intersection of sets of $\Sigma_e$. $\square$
+
+**Corollary (measurable maps into a space of continuous maps).** Under the same hypotheses, a map $g : Z \to C(X, Y)$ is measurable if and only if $z \mapsto g(z)(x)$ is measurable for each $x \in X$.
+
+*Proof.* By `measurable_iff_comap_le` of Section 3, $g$ is measurable if and only if the pull back of the σ-algebra of $C(X, Y)$ is in the σ-algebra of $Z$. By the theorem and `MeasurableSpace.comap_iSup`, this pull back is the supremum over $x$ of the pull backs of $\mathcal{B}(Y)$ by $e_x \circ g$. A supremum is below a σ-algebra if and only if each term is, that is, if and only if each $e_x \circ g$ is measurable. $\square$
+
+- `ContinuousMap.borel_eq_iSup_comap_eval`: the equality `borel C(X, Y) = ⨆ x, MeasurableSpace.comap (fun f ↦ f x) (borel Y)` under `[SecondCountableTopology X]`, `[SecondCountableTopology Y]`, `[LocallyCompactSpace X]` and `[RegularSpace Y]`.
+- `ContinuousMap.measurable_iff_eval`: under the same classes and `[BorelSpace Y]`, `Measurable g ↔ ∀ x, Measurable fun a ↦ g a x`.
 
 The module `Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop` treats `WithTop ι`, an order with a top element added, such as $[0, \infty]$ built from $[0, \infty)$. The equivalence `WithTop.measurableEquivSum` identifies `WithTop ι` with the sum of $\iota$ and a point, and `WithTop.MeasurableEquiv.neTopEquiv` identifies the set $\{r \ne \top\}$ with $\iota$. The lemmas `Measurable.withTop_coe` and `Measurable.untopD` pass a measurable function in and out of `WithTop`. The small module `Mathlib.MeasureTheory.Constructions.AddChar` gives the type of additive characters of a finite group the discrete σ-algebra, with the instances `AddChar.instMeasurableSpace` and `AddChar.instDiscreteMeasurableSpace`.
 

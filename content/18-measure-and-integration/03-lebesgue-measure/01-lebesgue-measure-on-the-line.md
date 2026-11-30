@@ -13,6 +13,8 @@ explains:
   E3: [StieltjesFunction, StieltjesFunction.measure, StieltjesFunction.measure_Ioc, StieltjesFunction.length_subadditive_Icc_Ioo, StieltjesFunction.measurableSet_Ioi, Real.volume_eq_stieltjes_id, Real.volume_Icc, MeasureTheory.Measure.Regular, Set.exists_isOpen_lt_add]
   E2: [StieltjesFunction.length, StieltjesFunction.outer, StieltjesFunction.outer_Ioc, StieltjesFunction.borel_le_measurable, StieltjesFunction.measure_singleton, StieltjesFunction.measure_Icc, StieltjesFunction.measure_Ioo, Monotone.stieltjesFunction, StieltjesFunction.id, Real.volume_Ioo, Real.volume_Ioc, Real.volume_singleton, Real.volume_univ, Real.volume_preimage_mul_left, Real.nullSingletonClass_volume, Set.Countable.measure_zero, MeasureTheory.NullSingletonClass, MeasureTheory.Measure.OuterRegular, MeasureTheory.Measure.InnerRegular, MeasurableSet.exists_isCompact_lt_add, MeasureTheory.Measure.Regular.of_sigmaCompactSpace_of_isLocallyFiniteMeasure]
   E1: auto
+lower:
+  Monotone.stieltjesFunction: "a normalization step before StieltjesFunction.measure: it replaces an increasing function by its right limits"
 families: []
 requires: [V13, V15, V18.C01, V18.C02]
 reads_with: ["MIL"]
@@ -42,6 +44,12 @@ A structure with the function `toFun`, the proof `mono'` of monotonicity and the
 
 <?decl StieltjesFunction?>
 :::
+
+**Definition (right continuous version).** Let $f : \mathbb{R} \to \mathbb{R}$ be increasing. Its *right continuous version* is $F(x) = f(x^+) = \inf_{y > x} f(y)$. It is a Stieltjes function, and it differs from $f$ only at the jumps of $f$, a countable set.
+
+So each increasing function gives a measure, through $F$. The measure sees the jumps of $f$ but not the value of $f$ at a jump.
+
+- `Monotone.stieltjesFunction`: for `hf : Monotone f`, the Stieltjes function `hf.stieltjesFunction` with the values `Function.rightLim f x`, by `Monotone.stieltjesFunction_eq`.
 
 **Definition (Lebesgue-Stieltjes outer measure).** For $A \subseteq \mathbb{R}$ let
 $$\lambda_F^*(A) = \inf \Big\{ \sum_{i=0}^{\infty} \big(F(b_i) - F(a_i)\big) : a_i \le b_i, \ A \subseteq \bigcup_{i} (a_i, b_i] \Big\}.$$

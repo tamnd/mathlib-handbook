@@ -6,7 +6,7 @@ modules:
   - Mathlib.MeasureTheory.Group.GeometryOfNumbers
   - Mathlib.MeasureTheory.Group.FoelnerFilter
 explains:
-  E2: [MeasureTheory.IsFundamentalDomain, MeasureTheory.IsFundamentalDomain.measure_eq, MeasureTheory.IsFundamentalDomain.lintegral_eq_tsum, MeasureTheory.IsFundamentalDomain.exists_ne_one_smul_eq, MeasureTheory.covolume, MeasureTheory.QuotientMeasureEqMeasurePreimage, MeasureTheory.exists_pair_mem_lattice_not_disjoint_vadd, IsFoelner, IsFoelner.amenable]
+  E2: [MeasureTheory.IsFundamentalDomain.measure_eq, MeasureTheory.IsFundamentalDomain.lintegral_eq_tsum, MeasureTheory.IsFundamentalDomain.exists_ne_one_smul_eq, MeasureTheory.covolume, MeasureTheory.QuotientMeasureEqMeasurePreimage, IsFoelner]
   E1: auto
 families: []
 requires: [V13, V18.C02, V18.C03, V18.C04, V18.C05]
@@ -38,7 +38,7 @@ The structure `MeasureTheory.IsFundamentalDomain G s μ` has three fields, for a
 2. almost every point $x$ has a translate $g \cdot x$ in `s`;
 3. the translates $g \cdot s$ for distinct $g$ are pairwise almost disjoint.
 
-The additive version `MeasureTheory.IsAddFundamentalDomain` is the one for lattices in $\mathbb{R}^n$. The measure is an `autoParam` with default `volume`.
+The additive version `MeasureTheory.IsAddFundamentalDomain` is the one for lattices in $\mathbb{R}^n$. The measure is an `autoParam` with default `volume`. Section 5 of this chapter gives the definition in full, with examples.
 
 There are three constructors. `MeasureTheory.IsFundamentalDomain.mk'` takes a null measurable set that meets every orbit in exactly one point. This is the usual way to prove that $[0, 1)$ is a fundamental domain. `MeasureTheory.IsFundamentalDomain.mk` takes the three fields. `MeasureTheory.IsFundamentalDomain.mk_of_measure_univ_le` works for a finite measure: it replaces the covering condition by $\mu(X) \le \sum_g \mu(g \cdot s)$.
 
@@ -54,7 +54,7 @@ Two fundamental domains have the same measure, by `MeasureTheory.IsFundamentalDo
 
 #### The lemma of Blichfeldt
 
-The lemma `MeasureTheory.IsFundamentalDomain.measure_le_of_pairwise_disjoint` says that if the pieces $g \cdot t \cap s$ are pairwise almost disjoint, then $\mu(t) \le \mu(s)$. The proof cuts $t$ along the translates of $s$ and moves each piece into $s$. The contrapositive is the lemma of Blichfeldt: `MeasureTheory.IsFundamentalDomain.exists_ne_one_smul_eq` says that if $\mu(s) < \mu(t)$, then there are points $x, y \in t$ and $g \ne 1$ with $g \cdot x = y$. For a lattice $L$ acting on a vector space, `MeasureTheory.exists_pair_mem_lattice_not_disjoint_vadd` says that two distinct translates $x + t$ and $y + t$ with $x, y \in L$ meet.
+The lemma `MeasureTheory.IsFundamentalDomain.measure_le_of_pairwise_disjoint` says that if the pieces $g \cdot t \cap s$ are pairwise almost disjoint, then $\mu(t) \le \mu(s)$. The proof cuts $t$ along the translates of $s$ and moves each piece into $s$. The contrapositive is the lemma of Blichfeldt: `MeasureTheory.IsFundamentalDomain.exists_ne_one_smul_eq` says that if $\mu(s) < \mu(t)$, then there are points $x, y \in t$ and $g \ne 1$ with $g \cdot x = y$. For a lattice $L$ acting on a vector space, `MeasureTheory.exists_pair_mem_lattice_not_disjoint_vadd` says that two distinct translates $x + t$ and $y + t$ with $x, y \in L$ meet. Section 5 of this chapter proves this form in full.
 
 #### The theorem of Minkowski
 
@@ -76,7 +76,7 @@ The file `Mathlib.MeasureTheory.Group.FoelnerFilter` treats sets that are almost
 $$\frac{\mu(g \cdot F_i \,\triangle\, F_i)}{\mu(F_i)} \to 0.$$
 The intervals $[-n, n]$ form a Følner sequence for the action of $\mathbb{R}$ on itself by translation. On a finite measure space the constant family equal to the whole space is Følner, by `IsFoelner.univ_of_isFiniteMeasure`.
 
-The filter `maxFoelner G μ` on sets is the largest Følner filter, and `isFoelner_iff_tendsto` says that a family is Følner if and only if it tends to this filter. Along an ultrafilter, the densities $\mu(s \cap F_i) / \mu(F_i)$ converge, and `IsFoelner.mean` is their limit. This mean is finitely additive, by `IsFoelner.mean_union_eq_add_of_disjoint`. It is invariant, by `IsFoelner.mean_smul_eq_mean`. The lemma `IsFoelner.amenable` packages these facts: a Følner family gives a finitely additive invariant mean $m$ with $m(X) = 1$. The lemma `amenable_of_maxFoelner_neBot` states the same under the hypothesis that `maxFoelner G μ` is not the trivial filter.
+The filter `maxFoelner G μ` on sets is the largest Følner filter, and `isFoelner_iff_tendsto` says that a family is Følner if and only if it tends to this filter. Along an ultrafilter, the densities $\mu(s \cap F_i) / \mu(F_i)$ converge, and `IsFoelner.mean` is their limit. This mean is finitely additive, by `IsFoelner.mean_union_eq_add_of_disjoint`. It is invariant, by `IsFoelner.mean_smul_eq_mean`. The lemma `IsFoelner.amenable` packages these facts: a Følner family gives a finitely additive invariant mean $m$ with $m(X) = 1$. The lemma `amenable_of_maxFoelner_neBot` states the same under the hypothesis that `maxFoelner G μ` is not the trivial filter. Section 7 of this chapter proves both in full.
 
 #### Common errors
 

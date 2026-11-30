@@ -8,10 +8,21 @@ modules:
   - Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
   - Mathlib.MeasureTheory.Function.EssSup
   - Mathlib.MeasureTheory.Integral.MeanInequalities
+  - Mathlib.MeasureTheory.Function.LpSpace.Basic
+  - Mathlib.MeasureTheory.Function.L2Space
 explains:
   E3: [MeasureTheory.eLpNorm, MeasureTheory.MemLp, essSup, ENNReal.lintegral_mul_le_Lp_mul_Lq, ENNReal.lintegral_Lp_add_le, MeasureTheory.eLpNorm_add_le, NNReal.lintegral_mul_le_Lp_mul_Lq]
-  E2: [MeasureTheory.eLpNorm', MeasureTheory.eLpNormEssSup, MeasureTheory.eLpNorm_eq_lintegral_rpow_eNorm_toReal, MeasureTheory.eLpNorm_one_eq_lintegral_eNorm, MeasureTheory.eLpNorm_exponent_top, MeasureTheory.eLpNorm_of_not_aestronglyMeasurable, essSup_eq_sInf, ENNReal.ae_le_essSup, MeasureTheory.eNorm_ae_le_eLpNormEssSup, MeasureTheory.eLpNorm_eq_zero_iff, MeasureTheory.MemLp.add, MeasureTheory.eLpNorm_add_le', MeasureTheory.eLpNorm_le_eLpNorm_mul_rpow_measure_univ, MeasureTheory.MemLp.mono_exponent, MeasureTheory.eLpNorm_smul_le_mul_eLpNorm]
+  E2: [MeasureTheory.eLpNorm', MeasureTheory.eLpNormEssSup, MeasureTheory.eLpNorm_eq_lintegral_rpow_eNorm_toReal, MeasureTheory.eLpNorm_one_eq_lintegral_eNorm, MeasureTheory.eLpNorm_exponent_top, MeasureTheory.eLpNorm_of_not_aestronglyMeasurable, essSup_eq_sInf, ENNReal.ae_le_essSup, MeasureTheory.eNorm_ae_le_eLpNormEssSup, MeasureTheory.eLpNorm_eq_zero_iff, MeasureTheory.MemLp.add, MeasureTheory.eLpNorm_add_le', MeasureTheory.eLpNorm_le_eLpNorm_mul_rpow_measure_univ, MeasureTheory.MemLp.mono_exponent, MeasureTheory.eLpNorm_smul_le_mul_eLpNorm, MeasureTheory.inhmgELpNorm, ENNReal.lintegral_mul_norm_pow_le, ENNReal.lintegral_prod_norm_pow_le, ContinuousLinearMap.compLp, MeasureTheory.Lp.posPart, MeasureTheory.Lp.negPart, MeasureTheory.L2.integrable_inner, MeasureTheory.L2.mem_L1_inner]
   E1: auto
+lower:
+  MeasureTheory.inhmgELpNorm: "a variant of the Lp seminorm for exponents below 1, a convenience of the library"
+  ENNReal.lintegral_mul_norm_pow_le: "the inequality of Hoelder with the exponents 1/p and 1/q, a change of variables in Theorem 2"
+  ENNReal.lintegral_prod_norm_pow_le: "the inequality of Hoelder for finitely many functions, an induction on the weighted form"
+  ContinuousLinearMap.compLp: "Proposition 8 for a continuous linear map, passed to classes"
+  MeasureTheory.Lp.posPart: "Proposition 8 for the map t to max(t, 0), passed to classes"
+  MeasureTheory.Lp.negPart: "the positive part of the negative class"
+  MeasureTheory.L2.integrable_inner: "Cauchy-Schwarz and Theorem 2, Corollary 9"
+  MeasureTheory.L2.mem_L1_inner: "Corollary 9 stated for the class of the function"
 families: []
 requires: [V15, V18.C04, V18.C05]
 reads_with: ["MIL"]
@@ -40,6 +51,10 @@ $$\|f\|_p = \Big( \int_X |f|^p \, d\mu \Big)^{1/p} \in [0, \infty].$$
 **Definition ($\mathcal{L}^p$).** The function $f$ belongs to $\mathcal{L}^p(\mu)$ if $\|f\|_p < \infty$.
 
 **Definition (Conjugate exponents).** Exponents $p, q \in [1, \infty]$ are conjugate if $\frac{1}{p} + \frac{1}{q} = 1$, with $\frac{1}{\infty} = 0$.
+
+**Definition (Inhomogeneous seminorm).** For $0 < p < 1$, put $N_p(f) = \int_X |f|^p \, d\mu$, without the root. For $p = 0$, put $N_0(f) = \mu(\{f \ne 0\})$, and for $p \ge 1$ put $N_p(f) = \|f\|_p$.
+
+For $p < 1$ the counterexample below shows that $\|\cdot\|_p$ fails the triangle inequality. The function $N_p$ satisfies it for all $p$, so $N_p(f - g)$ is a distance on functions modulo null sets. For $0 < p < 1$ the reason is $(a + b)^p \le a^p + b^p$ for $a, b \ge 0$. If $a + b > 0$, then $t \le t^p$ for $t \in [0, 1]$ gives $\frac{a}{a + b} + \frac{b}{a + b} \le \frac{a^p + b^p}{(a + b)^p}$, and the left side is $1$. So $|f + g|^p \le |f|^p + |g|^p$, and integration gives $N_p(f + g) \le N_p(f) + N_p(g)$. For $p = 0$, the set $\{f + g \ne 0\}$ is inside $\{f \ne 0\} \cup \{g \ne 0\}$.
 
 The value $\|f\|_p$ does not change when $f$ changes on a null set. For $p < \infty$ this holds because the integral does not see null sets. For $p = \infty$ it is part of the next lemma.
 
@@ -118,6 +133,49 @@ The point of the corollary is the type of the values. A function with values in 
 For `f g : α → ℝ≥0` with `AEMeasurable f μ` and `AEMeasurable g μ`, and `p.HolderConjugate q` for real `p, q`: `∫⁻ a, ↑((f * g) a) ∂μ ≤ (∫⁻ a, ↑(f a) ^ p ∂μ) ^ (1 / p) * (∫⁻ a, ↑(g a) ^ q ∂μ) ^ (1 / q)`. Mathlib proves it from `ENNReal.lintegral_mul_le_Lp_mul_Lq`, because the coercion `ℝ≥0 → ℝ≥0∞` maps products to products.
 
 <?decl NNReal.lintegral_mul_le_Lp_mul_Lq?>
+:::
+
+**Corollary 6 (Hölder with weights).** Let $f, g : X \to [0, \infty]$ be almost everywhere measurable, and let $p, q \ge 0$ with $p + q = 1$. Then
+$$\int f^p g^q \, d\mu \le \Big( \int f \, d\mu \Big)^p \Big( \int g \, d\mu \Big)^q.$$
+
+*Proof.* If $q = 0$, then $p = 1$ and $g^0 = 1$, so both sides are $\int f \, d\mu$. The case $p = 0$ is the same. Otherwise $P = 1/p$ and $Q = 1/q$ are conjugate exponents in $(1, \infty)$. Theorem 2 for the functions $f^p$ and $g^q$ with values in $[0, \infty]$ gives
+$$\int f^p g^q \, d\mu \le \Big( \int f^{pP} \, d\mu \Big)^{1/P} \Big( \int g^{qQ} \, d\mu \Big)^{1/Q} = \Big( \int f \, d\mu \Big)^p \Big( \int g \, d\mu \Big)^q. \qquad \square$$
+
+**Corollary 7 (Hölder for finitely many functions).** Let $f_1, \dots, f_n : X \to [0, \infty]$ be almost everywhere measurable, and let $p_1, \dots, p_n \ge 0$ with $\sum_i p_i = 1$. Then
+$$\int \prod_i f_i^{p_i} \, d\mu \le \prod_i \Big( \int f_i \, d\mu \Big)^{p_i}.$$
+
+*Proof.* Induction on $n$. For $n = 1$, $p_1 = 1$ and the two sides are equal. Let $n \ge 2$. If $p_n = 1$, the other weights are $0$ and the claim is the case $n = 1$. Otherwise put $r = 1 - p_n > 0$ and $F = \prod_{i < n} f_i^{p_i / r}$. Then $\prod_i f_i^{p_i} = F^r f_n^{p_n}$. Corollary 6 gives $\int F^r f_n^{p_n} \, d\mu \le (\int F \, d\mu)^r (\int f_n \, d\mu)^{p_n}$. The weights $p_i / r$ for $i < n$ sum to $1$, so the induction hypothesis gives $\int F \, d\mu \le \prod_{i < n} (\int f_i \, d\mu)^{p_i / r}$. Raise this to the power $r$ and combine. $\square$
+
+::: mathlib
+`ENNReal.lintegral_mul_norm_pow_le` · `Mathlib.MeasureTheory.Integral.MeanInequalities`
+
+Corollary 6 is `ENNReal.lintegral_mul_norm_pow_le`, for real `p q` with `0 ≤ p`, `0 ≤ q` and `p + q = 1`, and functions `f g : α → ℝ≥0∞` with `AEMeasurable`. Corollary 7 is `ENNReal.lintegral_prod_norm_pow_le`, for a `Finset` of indices. The inhomogeneous seminorm is `inhmgELpNorm f p μ`. It takes the value `∞` when `f` is not almost everywhere strongly measurable, and its triangle inequality is `inhmgELpNorm_add_le`.
+
+<?decl ENNReal.lintegral_mul_norm_pow_le?>
+<?decl ENNReal.lintegral_prod_norm_pow_le?>
+<?decl MeasureTheory.inhmgELpNorm?>
+:::
+
+**Proposition 8 (Composition with a Lipschitz map).** Let $0 < p \le \infty$, and let $\varphi : E \to F$ satisfy $\varphi(0) = 0$ and $\|\varphi(y) - \varphi(z)\| \le c \|y - z\|$. If $f \in \mathcal{L}^p(\mu)$ has values in $E$, then $\varphi \circ f \in \mathcal{L}^p(\mu)$ and $\|\varphi \circ f\|_p \le c \|f\|_p$. If $f = g$ almost everywhere, then $\varphi \circ f = \varphi \circ g$ almost everywhere.
+
+*Proof.* The map $\varphi$ is continuous, so $\varphi \circ f$ is almost everywhere strongly measurable. For each $x$, $\|\varphi(f(x))\| = \|\varphi(f(x)) - \varphi(0)\| \le c \|f(x)\|$. For $p < \infty$, raise this to the power $p$ and integrate. For $p = \infty$, take the essential supremum. The last claim is clear. $\square$
+
+Two cases are frequent. A continuous linear map $L : E \to F$ satisfies the hypothesis with $c = \|L\|$. On $\mathbb{R}$, the map $t \mapsto \max(t, 0)$ satisfies it with $c = 1$, so the parts $f^+ = \max(f, 0)$ and $f^- = \max(-f, 0)$ of a real $f \in \mathcal{L}^p$ are in $\mathcal{L}^p$, with $\|f^+\|_p \le \|f\|_p$ and $\|f^-\|_p \le \|f\|_p$. By the last claim, the three operations pass to the classes of Section 2.
+
+**Corollary 9 (Pointwise inner product).** Let $E$ be a real or complex inner product space, and let $f, g \in \mathcal{L}^2(\mu)$ have values in $E$. Then $x \mapsto \langle f(x), g(x) \rangle$ is integrable, and $\int |\langle f(x), g(x) \rangle| \, d\mu(x) \le \|f\|_2 \|g\|_2$.
+
+*Proof.* The inner product is continuous, so the function is almost everywhere strongly measurable. The inequality of Cauchy-Schwarz in $E$ gives $|\langle f(x), g(x) \rangle| \le \|f(x)\| \, \|g(x)\|$. Theorem 2 with $p = q = 2$ for the functions $\|f\|$ and $\|g\|$ gives the bound, which is finite. $\square$
+
+::: mathlib
+`ContinuousLinearMap.compLp` · `Mathlib.MeasureTheory.Function.LpSpace.Basic`
+
+On the classes of Section 2, Proposition 8 for a continuous linear `L` is `ContinuousLinearMap.compLp`, a map `Lp E p μ → Lp F p μ` with the bound `ContinuousLinearMap.norm_compLp_le`. The general form is `LipschitzWith.compLp`. For real classes, `Lp.posPart f` is the case $t \mapsto \max(t, 0)$ and `Lp.negPart f` is `Lp.posPart (-f)`. Corollary 9 is `L2.integrable_inner` for `f g : α →₂[μ] E`, and `L2.mem_L1_inner` states that the class of the function is in `Lp 𝕜 1 μ`.
+
+<?decl ContinuousLinearMap.compLp?>
+<?decl MeasureTheory.Lp.posPart?>
+<?decl MeasureTheory.Lp.negPart?>
+<?decl MeasureTheory.L2.integrable_inner?>
+<?decl MeasureTheory.L2.mem_L1_inner?>
 :::
 
 ### Examples

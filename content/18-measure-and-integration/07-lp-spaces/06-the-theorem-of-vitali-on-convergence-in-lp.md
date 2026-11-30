@@ -6,8 +6,14 @@ modules:
   - Mathlib.MeasureTheory.Function.UnifTight
 explains:
   E3: [MeasureTheory.UniformIntegrable, MeasureTheory.tendstoInMeasure_iff_tendsto_Lp]
-  E2: []
+  E2: [MeasureTheory.unifIntegrable_finite, MeasureTheory.unifTight_finite, MeasureTheory.tendsto_Lp_of_tendsto_ae, MeasureTheory.Lp.finStronglyMeasurable, MeasureTheory.MemLp.aefinStronglyMeasurable]
   E1: auto
+lower:
+  MeasureTheory.unifIntegrable_finite: "the finite form of Lemma 1, a step of the proof of MeasureTheory.tendstoInMeasure_iff_tendsto_Lp"
+  MeasureTheory.unifTight_finite: "the tightness half of the finite form of Lemma 1, a step of the proof of MeasureTheory.tendstoInMeasure_iff_tendsto_Lp"
+  MeasureTheory.tendsto_Lp_of_tendsto_ae: "a variant of MeasureTheory.tendstoInMeasure_iff_tendsto_Lp with convergence almost everywhere in place of convergence in measure"
+  MeasureTheory.Lp.finStronglyMeasurable: "the tightness step of Lemma 1 for an element of MeasureTheory.Lp: its support is a countable union of sets of finite measure"
+  MeasureTheory.MemLp.aefinStronglyMeasurable: "the form of MeasureTheory.Lp.finStronglyMeasurable for a function with MeasureTheory.MemLp, up to a null set"
 families: []
 requires: [V18.C04, V18.C05]
 reads_with: []
@@ -93,6 +99,26 @@ For `1 ≤ p`, `p ≠ ⊤`, `∀ n, MemLp (f n) p μ` and `MemLp g p μ`: `Tends
 
 *Proof.* Proposition 4 of Section 1 gives $\|f_n\|_p \le K \mu(X)^{1/p - 1/q}$, a common bound. For a set $s$, the same proposition for the measure $\mu|_s$ gives $\|\mathbf{1}_s f_n\|_p \le \|f_n\|_q \, \mu(s)^{1/p - 1/q} \le K \mu(s)^{1/p - 1/q}$, which tends to $0$ with $\mu(s)$ uniformly in $n$, because $1/p - 1/q > 0$. $\square$
 
+Three supporting results follow from Lemma 1 and from the proof of Theorem 3. The first one is the finite form of Lemma 1.
+
+**Proposition (Finite families).** Let $f_1, \dots, f_m \in \mathcal{L}^p(\mu)$. Then the finite family $(f_1, \dots, f_m)$ is uniformly integrable and uniformly tight.
+
+*Proof.* Let $\varepsilon > 0$. Lemma 1 gives a number $\delta_j > 0$ and a set $s_j$ of finite measure for each $f_j$. The number $\delta = \min_j \delta_j$ and the set $s = s_1 \cup \dots \cup s_m$ work for all the $f_j$ together, because $\mathbf{1}_{X \setminus s} \le \mathbf{1}_{X \setminus s_j}$. $\square$
+
+The second one replaces convergence in measure by convergence almost everywhere. Then the functions $f_n$ need not be in $\mathcal{L}^p$ in advance.
+
+**Proposition (Vitali for convergence almost everywhere).** Let $f_n$ be almost everywhere strongly measurable, let $g \in \mathcal{L}^p(\mu)$, let $(f_n)$ be uniformly integrable and uniformly tight, and let $f_n \to g$ almost everywhere. Then $\|f_n - g\|_p \to 0$.
+
+*Proof.* Put $h_n = f_n - g$. The proof of Lemma 2 for differences uses only Minkowski's inequality, so $(h_n)$ is uniformly integrable and uniformly tight. Let $s$ be a set of finite measure. On $s$, the convergence $h_n \to 0$ almost everywhere gives convergence in measure, by the proposition on convergence in measure of Section 3 of Chapter 5. The second half of the proof of Theorem 3 uses convergence in measure only on such a set $s$. So it gives $\|h_n\|_p \to 0$. $\square$
+
+The third one is the tightness step of Lemma 1 in another form: a function of $\mathcal{L}^p$ lives on a countable union of sets of finite measure.
+
+**Proposition (Support of a function of $\mathcal{L}^p$).** Let $0 < p < \infty$ and let $f \in \mathcal{L}^p(\mu)$ be strongly measurable. Then there are simple functions $\varphi_k \to f$ at each point with $\mu(\{\varphi_k \ne 0\}) < \infty$ for each $k$. For an $f$ that is only almost everywhere strongly measurable, the same holds almost everywhere.
+
+*Proof.* Take simple functions $\psi_k \to f$ at each point. Put $\varphi_k = \psi_k$ where $\|\psi_k\| \le 2 \|f\|$ and $\varphi_k = 0$ elsewhere, as in Chapter 5, Section 2. Then $\varphi_k \to f$, and $\|\varphi_k\| \le 2 \|f\|$, so $\varphi_k \in \mathcal{L}^p$. A simple function has finitely many values. Let $c > 0$ be the least norm of a nonzero value of $\varphi_k$. The inequality of Markov gives $\mu(\{\varphi_k \ne 0\}) \le c^{-p} \|\varphi_k\|_p^p < \infty$. $\square$
+
+This property is the hypothesis of the uniqueness theorems of Chapter 10: a function with this property is determined almost everywhere by its integrals over the sets of finite measure.
+
 ### Examples
 
 **Example (a dominated family).** Let $|f_i| \le h$ almost everywhere for all $i$, with $h \in \mathcal{L}^p$. By Lemma 1 for $h$ and the first properties, $(f_i)$ is uniformly integrable and uniformly tight, and $\|f_i\|_p \le \|h\|_p$. So Theorem 3 contains the dominated convergence theorem in $L^p$: if $f_n \to g$ almost everywhere on a set of finite measure that carries all the functions, then $f_n \to g$ in measure by Section 3 of Chapter 5, and Theorem 3 gives $\|f_n - g\|_p \to 0$.
@@ -104,6 +130,14 @@ For `1 ≤ p`, `p ≠ ⊤`, `∀ n, MemLp (f n) p μ` and `MemLp g p μ`: `Tends
 ### The library around it
 
 The two files of this section are `Mathlib.MeasureTheory.Function.UniformIntegrable` and `Mathlib.MeasureTheory.Function.UnifTight`. Lemma 1 is `MeasureTheory.unifIntegrable_const` and `MeasureTheory.unifTight_const`, and Lemma 2 rests on `MeasureTheory.UnifIntegrable.sub` and `MeasureTheory.unifIntegrable_finite`. The single function estimate of Lemma 1 is `MeasureTheory.MemLp.eLpNorm_indicator_le`. Mathlib proves the finite case of Theorem 3 with the theorem of Egorov and then reduces the general case to it with tightness. The proof above avoids Egorov and uses convergence in measure directly.
+
+The supporting results of this section have these names:
+
+- `MeasureTheory.unifIntegrable_finite`: for $1 \le p$, $p \ne \infty$ and a finite index type, a family of functions with `MemLp (f i) p μ` is `UnifIntegrable f p μ`.
+- `MeasureTheory.unifTight_finite`: for $p \ne \infty$ and a finite index type, a family of functions with `MemLp (f i) p μ` is `UnifTight f p μ`.
+- `MeasureTheory.tendsto_Lp_of_tendsto_ae`: for $1 \le p$, $p \ne \infty$, a sequence of `AEStronglyMeasurable` functions that is `UnifIntegrable` and `UnifTight` and tends almost everywhere to a `g` with `MemLp g p μ` satisfies `eLpNorm (f n - g) p μ → 0`.
+- `MeasureTheory.Lp.finStronglyMeasurable`: for $p \ne 0$ and $p \ne \infty$, a representative of an element of `MeasureTheory.Lp G p μ` is `FinStronglyMeasurable`, the Mathlib name of the property of the last proposition.
+- `MeasureTheory.MemLp.aefinStronglyMeasurable`: for $p \ne 0$ and $p \ne \infty$, a function with `MemLp f p μ` is `AEFinStronglyMeasurable`, the same property up to a null set.
 
 The predicate `UniformIntegrable` appears in probability theory. On a finite measure space, `MeasureTheory.uniformIntegrable_iff` gives the criterion by truncation of Section 5, and Corollary 5 is one way to check it.
 

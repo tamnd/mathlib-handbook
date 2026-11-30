@@ -7,10 +7,15 @@ modules:
   - Mathlib.MeasureTheory.Integral.Marginal
 explains:
   E3: [MeasureTheory.lintegral_prod, MeasureTheory.integral_prod, MeasureTheory.integrable_prod_iff, MeasureTheory.integral_integral_swap, MeasureTheory.integral_fintype_prod_eq_prod]
-  E2: [MeasureTheory.lintegral_prod_symm, MeasureTheory.lintegral_lintegral_swap, MeasureTheory.lintegral_prod_mul, MeasureTheory.integrable_prod_iff', MeasureTheory.integral_prod_symm, MeasureTheory.integral_prod_mul, MeasureTheory.setIntegral_prod, MeasureTheory.Integrable.integral_prod_left, MeasureTheory.Integrable.prod_right_ae, MeasureTheory.Integrable.swap, MeasureTheory.integral_fintype_prod_eq_pow]
+  E2: [MeasureTheory.lintegral_prod_symm, MeasureTheory.lintegral_lintegral_swap, MeasureTheory.lintegral_prod_mul, MeasureTheory.integrable_prod_iff', MeasureTheory.integral_prod_symm, MeasureTheory.integral_prod_mul, MeasureTheory.setIntegral_prod, MeasureTheory.Integrable.integral_prod_left, MeasureTheory.Integrable.prod_right_ae, MeasureTheory.Integrable.swap, MeasureTheory.integral_fintype_prod_eq_pow, MeasureTheory.Integrable.integral_prod_right, MeasureTheory.integral_integral_swap_of_hasCompactSupport, MeasureTheory.lmarginal, MeasureTheory.lmarginal_union]
   E1: auto
+lower:
+  MeasureTheory.Integrable.integral_prod_right: "part 2 of the theorem of Fubini in the other order, through the swap map"
+  MeasureTheory.integral_integral_swap_of_hasCompactSupport: "a variant of the theorem of Fubini, reduced to finite measures on the projections of the support"
+  MeasureTheory.lmarginal: "a name for the integral over some coordinates of a finite product"
+  MeasureTheory.lmarginal_union: "the theorem of Tonelli for the splitting of a finite product into two parts"
 families: []
-requires: [V18.C02, V18.C03, V18.C04, V18.C05]
+requires: [V13, V18.C02, V18.C03, V18.C04, V18.C05]
 reads_with: ["MIL"]
 lean: []
 mathlib: e54979a532247ae4eb9d5578a8fd40a1bc332101
@@ -30,6 +35,12 @@ Section 1 built $\mu \otimes \nu$ so that the measure of a set is the integral o
 For $f : X \times Y \to E$ and $x \in X$, the section is $f_x(y) = f(x, y)$. The iterated integrals of $f$ are
 $$\int_X \Big( \int_Y f(x, y) \, d\nu(y) \Big) d\mu(x) \quad\text{and}\quad \int_Y \Big( \int_X f(x, y) \, d\mu(x) \Big) d\nu(y).$$
 The double integral is $\int_{X \times Y} f \, d(\mu \otimes \nu)$. In this section $\mu$ and $\nu$ are s-finite, so that Section 1 applies to both orders.
+
+**Definition (Marginal).** Let $\mu_i$ be a σ-finite measure on $X_i$ for each index $i$, let $f : \prod_i X_i \to [0, \infty]$ and let $s$ be a finite set of indices. The marginal of $f$ over $s$ is the function on $\prod_i X_i$ given by
+$$\Big(\int \cdots \int_s f \, d\mu\Big)(x) = \int f(x[s \mapsto y]) \, d\Big(\bigotimes_{i \in s} \mu_i\Big)(y),$$
+where $y \in \prod_{i \in s} X_i$ and $x[s \mapsto y]$ is the point with the coordinates $y_i$ for $i \in s$ and $x_i$ for $i \notin s$.
+
+The marginal integrates out the coordinates in $s$ and keeps the other coordinates of $x$. It does not depend on $x_i$ for $i \in s$. For $s = \emptyset$ it is $f$, and for a finite index set and $s$ the set of all indices it is the constant $\int f \, d(\bigotimes_i \mu_i)$.
 
 ### Theorems and proofs
 
@@ -62,6 +73,25 @@ In practice: bound one iterated integral of $|f|$, then exchange the order for $
 
 *Proof.* Theorem 1 gives $\int |g(x)| |h(y)| \, d(\mu \otimes \nu) = \int |g| \, d\mu \int |h| \, d\nu < \infty$. Then Theorem 2 gives the formula, since the inner integral is $g(x) \int h \, d\nu$. $\square$
 
+**Corollary 5 (The other partial integral).** If $f : X \times Y \to E$ is integrable for $\mu \otimes \nu$, then $y \mapsto \int f(x, y) \, d\mu(x)$ is $\nu$-integrable.
+
+*Proof.* Let $\sigma(y, x) = (x, y)$. By Corollary 4 of Section 1 in its s-finite form, $\sigma$ sends $\nu \otimes \mu$ to $\mu \otimes \nu$. So $g = f \circ \sigma$ is integrable for $\nu \otimes \mu$. Part 2 of Theorem 2 for $g$ says that $y \mapsto \int g(y, x) \, d\mu(x) = \int f(x, y) \, d\mu(x)$ is $\nu$-integrable. $\square$
+
+**Proposition 6 (Continuous functions with compact support).** Let $X$ and $Y$ be topological spaces in which open sets are measurable, and let $\mu$ and $\nu$ be finite on compact sets. Let $f : X \times Y \to E$ be continuous with compact support. Then the two iterated integrals of $f$ are equal. The measures need not be s-finite.
+
+*Proof.* Let $K$ be the support of $f$. Its projections $U \subseteq X$ and $V \subseteq Y$ are compact, so they have finite measure. Choose measurable sets $U' \supseteq U$ and $V' \supseteq V$ of finite measure. If $x \notin U'$, then $f(x, y) = 0$ for all $y$, and if $y \notin V'$, then $f(x, y) = 0$ for all $x$. So the two iterated integrals do not change when $\mu$ and $\nu$ are replaced by their restrictions $\mu'$ to $U'$ and $\nu'$ to $V'$, which are finite measures.
+
+Next, $f$ is measurable for the product σ-algebra. Let $\varepsilon > 0$. By continuity and compactness, finitely many open rectangles $A_k \times B_k$ cover $K$, and $f$ varies by less than $\varepsilon$ on each of them. The rectangles generate a finite algebra of measurable sets. Each atom of this algebra inside the union lies in one rectangle. Let $g$ take on each such atom the value of $f$ at one of its points, and the value $0$ outside the union. Then $\|f - g\| \le \varepsilon$ everywhere. So $f$ is a uniform limit of measurable simple functions.
+
+Finally $f$ is bounded and $\mu' \otimes \nu'$ is finite, so $f$ is integrable for $\mu' \otimes \nu'$. Theorem 2 in both orders for $\mu'$ and $\nu'$ gives the equality. $\square$
+
+**Proposition 7 (Marginal over a union).** Let each $\mu_i$ be σ-finite, let $f \ge 0$ be measurable, and let $s$ and $t$ be disjoint finite sets of indices. Then
+$$\int \cdots \int_{s \cup t} f \, d\mu = \int \cdots \int_s \Big(\int \cdots \int_t f \, d\mu\Big) d\mu.$$
+
+*Proof.* A point of $\prod_{i \in s \cup t} X_i$ is a pair $(y, z)$ with $y \in \prod_{i \in s} X_i$ and $z \in \prod_{i \in t} X_i$. Under this bijection, $\bigotimes_{i \in s \cup t} \mu_i$ corresponds to $(\bigotimes_{i \in s} \mu_i) \otimes (\bigotimes_{i \in t} \mu_i)$, because the two measures agree on boxes $\prod_i A_i$ and the finite product measure is fixed by its values on boxes (Section 1). Since $s$ and $t$ are disjoint, $x[s \cup t \mapsto (y, z)] = (x[s \mapsto y])[t \mapsto z]$. Fix $x$ and apply Theorem 1:
+$$\Big(\int \cdots \int_{s \cup t} f \, d\mu\Big)(x) = \int \int f\big((x[s \mapsto y])[t \mapsto z]\big) \, dz \, dy = \int \Big(\int \cdots \int_t f \, d\mu\Big)(x[s \mapsto y]) \, dy,$$
+where $dy$ and $dz$ are the products of the $\mu_i$ over $s$ and over $t$. The right side is the marginal over $s$ at $x$. $\square$
+
 ::: mathlib
 `MeasureTheory.lintegral_prod` · `Mathlib.MeasureTheory.Measure.Prod`
 
@@ -81,6 +111,24 @@ Fubini is `integral_prod (f) (hf : Integrable f (μ.prod ν))`, for `f` with val
 <?decl MeasureTheory.integrable_prod_iff?>
 <?decl MeasureTheory.integral_integral_swap?>
 <?decl MeasureTheory.Integrable.prod_right_ae?>
+:::
+
+::: mathlib
+`MeasureTheory.Integrable.integral_prod_right` · `Mathlib.MeasureTheory.Integral.Prod`
+
+Corollary 5 is `Integrable.integral_prod_right`, with `[SFinite μ]` and `[SFinite ν]`. Proposition 6 is `integral_integral_swap_of_hasCompactSupport`. It asks for `OpensMeasurableSpace` on both factors and `IsFiniteMeasureOnCompacts` for both measures, and for no class `SFinite`. Its proof restricts the measures to the projections of the support and applies `integral_integral_swap`.
+
+<?decl MeasureTheory.Integrable.integral_prod_right?>
+<?decl MeasureTheory.integral_integral_swap_of_hasCompactSupport?>
+:::
+
+::: mathlib
+`MeasureTheory.lmarginal` · `Mathlib.MeasureTheory.Integral.Marginal`
+
+The marginal is `lmarginal μ s f` for a family `μ i` of measures and `s : Finset δ`, with the notation `∫⋯∫⁻_s, f ∂μ`. It writes $x[s \mapsto y]$ as `Function.updateFinset x s y` and needs `DecidableEq δ`. Proposition 7 is `lmarginal_union`, with `SigmaFinite (μ i)` for each `i`, a measurable `f` and `Disjoint s t`. Its proof uses the bijection `MeasurableEquiv.piFinsetUnion`.
+
+<?decl MeasureTheory.lmarginal?>
+<?decl MeasureTheory.lmarginal_union?>
 :::
 
 ### Examples

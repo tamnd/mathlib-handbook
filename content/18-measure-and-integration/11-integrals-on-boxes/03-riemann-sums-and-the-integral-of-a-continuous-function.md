@@ -3,9 +3,14 @@ title: Riemann sums and the integral of a continuous function
 kind: theory
 modules:
   - Mathlib.Analysis.BoxIntegral.Basic
+  - Mathlib.Analysis.BoxIntegral.Box.Basic
 explains:
   E3: [BoxIntegral.integralSum]
+  E2: [BoxIntegral.Box.Icc, BoxIntegral.Box.distortion]
   E1: auto
+lower:
+  BoxIntegral.Box.Icc: "the API of the structure BoxIntegral.Box: the closure of a box as an order embedding into sets"
+  BoxIntegral.Box.distortion: "an auxiliary quantity of the structure BoxIntegral.Box that the filters of BoxIntegral.IntegrationParams use to bound the shape of the boxes"
 families: []
 requires: [V13, V18.C02, V18.C03, V18.C05]
 reads_with: []
@@ -29,6 +34,32 @@ This section defines the Riemann sum over a tagged partition of a box in $\mathb
 A *box* in $\mathbb{R}^n$ is a set $I = \prod_{i = 1}^n (a_i, b_i]$ with $a_i < b_i$. Its closure is the closed box $[I] = \prod_i [a_i, b_i]$, and its volume is
 $$|I| = \prod_{i = 1}^n (b_i - a_i).$$
 The volume is the Lebesgue measure of $I$ (Chapter 3, Section 2). A *prepartition* of $I$ is a finite set of pairwise disjoint boxes contained in $I$. It is a *partition* if the union of its boxes is $I$. A *tagged prepartition* $\pi$ adds to each box $J$ of the prepartition a tag $t_J \in [I]$. It is *Henstock* if $t_J \in [J]$ for each $J$, and it is *subordinate* to a number $\delta > 0$ if $[J]$ lies in the closed ball of radius $\delta$ about $t_J$ for each $J$. These are the objects of Section 1 of this chapter.
+
+**Definition (Closed box).** The *closed box* of a box $I = \prod_i (a_i, b_i]$ is $[I] = \prod_i [a_i, b_i]$, the closure of $I$.
+
+The closed box is compact, and continuity hypotheses of the theory are on $[I]$. The map $I \mapsto [I]$ is injective and preserves the order in both directions: $I \le J$ if and only if $[I] \subseteq [J]$.
+
+::: mathlib
+`BoxIntegral.Box.Icc` · `Mathlib.Analysis.BoxIntegral.Box.Basic`
+
+The closed box is an order embedding `BoxIntegral.Box ι ↪o Set (ι → ℝ)`, so it carries the proof that it preserves and reflects the order. The lemma `BoxIntegral.Box.Icc_def` says `Box.Icc I = Set.Icc I.lower I.upper`, the lemma `BoxIntegral.Box.isCompact_Icc` gives the compactness and `BoxIntegral.Box.le_iff_Icc` the order.
+
+<?decl BoxIntegral.Box.Icc?>
+:::
+
+**Definition (Distortion).** The *distortion* of a box $I = \prod_i (a_i, b_i]$ is
+$$\sigma(I) = \max_i \frac{\max_j (b_j - a_j)}{b_i - a_i},$$
+the ratio of the longest edge to the shortest edge.
+
+A cube has distortion $1$, and a thin box has a large distortion. Since the metric on $\mathbb{R}^n$ is the sup metric, the distance from $a$ to $b$ is the longest edge, so $d(a, b) \le \sigma(I) \, (b_i - a_i)$ for each $i$. The integral of Henstock and Kurzweil with a bound on the distortion of the boxes of a partition is the one that Section 2 of this chapter uses for the divergence theorem.
+
+::: mathlib
+`BoxIntegral.Box.distortion` · `Mathlib.Analysis.BoxIntegral.Box.Basic`
+
+The definition is the supremum over `i` of `nnDist I.lower I.upper / nnDist (I.lower i) (I.upper i)`, a value in `NNReal`. The bound is `BoxIntegral.Box.dist_le_distortion_mul`, and `BoxIntegral.Prepartition.distortion` is the largest distortion of the boxes of a prepartition.
+
+<?decl BoxIntegral.Box.distortion?>
+:::
 
 **Definition (Riemann sum).** Let $f : \mathbb{R}^n \to \mathbb{R}$ and let $\pi$ be a tagged prepartition of a box $I$. The *Riemann sum*, or *integral sum*, of $f$ over $\pi$ is
 $$S(f, \pi) = \sum_{J \in \pi} |J| \, f(t_J).$$

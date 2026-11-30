@@ -12,8 +12,21 @@ modules:
   - Mathlib.MeasureTheory.Order.UpperLower
   - Mathlib.MeasureTheory.Topology
 explains:
-  E2: [Continuous.ae_eq_iff_eq, MeasureTheory.Measure.interior_eq_empty_of_null, MeasureTheory.Measure.support_eq_sInter, MeasureTheory.Measure.measure_compl_support, MeasureTheory.Measure.everywherePosSubset_ae_eq, MeasureTheory.Ioo_ae_eq_Icc', IsUnifLocDoublingMeasure.exists_measure_closedBall_le_mul, MeasureTheory.Measure.MeasureDense.of_generateFrom_isSetAlgebra_finite, IsAntichain.volume_eq_zero]
+  E2: [Continuous.ae_eq_iff_eq, MeasureTheory.Measure.interior_eq_empty_of_null, MeasureTheory.Measure.support, MeasureTheory.Measure.compl_support_eq_sUnion, MeasureTheory.Measure.isClosed_support, MeasureTheory.Measure.support_eq_sInter, MeasureTheory.Measure.measure_compl_support, MeasureTheory.Measure.support_mem_ae, MeasureTheory.Measure.support_mem_ae_of_isLindelof, MeasureTheory.Measure.measure_compl_support_of_innerRegularWRT_isCompact_isOpen, MeasureTheory.Measure.support_mem_ae_of_innerRegularWRT_isCompact_isOpen, MeasureTheory.Measure.everywherePosSubset_ae_eq, MeasureTheory.Ioo_ae_eq_Icc', IsUnifLocDoublingMeasure, IsUnifLocDoublingMeasure.doublingConstant, IsUnifLocDoublingMeasure.exists_measure_closedBall_le_mul, MeasureTheory.IsSeparable, MeasureTheory.Measure.MeasureDense.of_generateFrom_isSetAlgebra_finite, Set.OrdConnected.null_frontier, IsAntichain.volume_eq_zero]
   E1: auto
+lower:
+  MeasureTheory.Measure.support: "a definition that no later section of this volume uses; this survey section states it with its first properties"
+  MeasureTheory.Measure.compl_support_eq_sUnion: "a reformulation of the definition of the support, with a one line proof"
+  MeasureTheory.Measure.isClosed_support: "an immediate consequence of compl_support_eq_sUnion, since a union of open sets is open"
+  MeasureTheory.Measure.support_eq_sInter: "a characterization of the support with a two line proof from compl_support_eq_sUnion"
+  MeasureTheory.Measure.support_mem_ae: "the filter form of the null complement of the support, for a hereditarily Lindelof space"
+  MeasureTheory.Measure.support_mem_ae_of_isLindelof: "the filter form of the null complement of the support, under a Lindelof hypothesis"
+  MeasureTheory.Measure.measure_compl_support_of_innerRegularWRT_isCompact_isOpen: "a variant of measure_compl_support with inner regularity in place of a Lindelof hypothesis"
+  MeasureTheory.Measure.support_mem_ae_of_innerRegularWRT_isCompact_isOpen: "the filter form of measure_compl_support_of_innerRegularWRT_isCompact_isOpen"
+  IsUnifLocDoublingMeasure: "a hypothesis class for the covering and differentiation theorems of Chapter 8, where it is used"
+  IsUnifLocDoublingMeasure.doublingConstant: "a chosen constant of the class IsUnifLocDoublingMeasure, with no content of its own"
+  MeasureTheory.IsSeparable: "a hypothesis class whose use in this volume is the separability of Lp spaces in Chapter 7"
+  Set.OrdConnected.null_frontier: "a consequence of the null frontier of upper and lower sets, with a three line proof"
 families: []
 requires: [V13, V18.C01, V18.C02]
 reads_with: []
@@ -44,9 +57,33 @@ for continuous $f, g$ with values in a Hausdorff space. Proof: the set $\{x \mid
 
 #### The support of a measure
 
-The support `MeasureTheory.Measure.support μ` is the set of points $x$ such that every neighbourhood of $x$ has positive measure. The definition in Lean uses the filter of small sets of the neighbourhood filter, `MeasureTheory.Measure.mem_support_iff`. The complement of the support is the union of the open null sets, so the support is closed, `MeasureTheory.Measure.isClosed_support`, and it is the smallest closed set with a null complement, `MeasureTheory.Measure.support_eq_sInter`:
-$$\operatorname{supp} \mu = \bigcap \{ t \mid t \text{ closed}, \ \mu(t^c) = 0 \}.$$
-Is the complement of the support a null set? It is a union of open null sets, but the union can be uncountable. In a hereditarily Lindelöf space, for example a second countable space, a countable subfamily covers the union, and so $\mu((\operatorname{supp}\mu)^c) = 0$, `MeasureTheory.Measure.measure_compl_support`. In the language of filters, the support is in `ae μ`, `MeasureTheory.Measure.support_mem_ae`. Other versions replace the Lindelöf hypothesis by regularity of the measure, `MeasureTheory.Measure.measure_compl_support_of_regular` and `MeasureTheory.Measure.measure_compl_support_of_innerRegular`.
+**Definition (Support of a measure).** Let $\mu$ be a measure on a topological space $X$ whose σ-algebra contains the open sets. The *support* of $\mu$ is the set of the points $x$ such that every open set $U \ni x$ has $\mu(U) > 0$.
+
+- `MeasureTheory.Measure.support`: the support; the definition in Lean uses the filter of small sets of the neighbourhood filter, `MeasureTheory.Measure.mem_support_iff`.
+
+**Proposition (Complement of the support).** The complement of the support is the union of the open null sets:
+$$(\operatorname{supp} \mu)^c = \bigcup \{ U \mid U \text{ open}, \ \mu(U) = 0 \}.$$
+So the support is closed, and $\operatorname{supp} \mu = \bigcap \{ t \mid t \text{ closed}, \ \mu(t^c) = 0 \}$.
+
+*Proof.* A point $x$ is not in the support if and only if some open $U \ni x$ has $\mu(U) = 0$, which is the first claim. A union of open sets is open, so the support is closed. If $t$ is closed with $\mu(t^c) = 0$, then $t^c$ is an open null set, so $t^c \subseteq (\operatorname{supp} \mu)^c$ and $\operatorname{supp} \mu \subseteq t$. Conversely, if $x \notin \operatorname{supp} \mu$, take an open null $U \ni x$; the closed set $t = U^c$ has $\mu(t^c) = 0$ and $x \notin t$. $\square$
+
+- `MeasureTheory.Measure.compl_support_eq_sUnion`: the first claim.
+- `MeasureTheory.Measure.isClosed_support`: the support is closed.
+- `MeasureTheory.Measure.support_eq_sInter`: the support as an intersection of closed sets.
+
+Is the complement of the support a null set? It is a union of open null sets, but the union can be uncountable.
+
+**Proposition (The support has full measure).** The equality $\mu((\operatorname{supp} \mu)^c) = 0$ holds in two cases: when $(\operatorname{supp} \mu)^c$ is a Lindelöf set, for example when $X$ is second countable, and when $\mu(U) = \sup\{\mu(K) : K \subseteq U \text{ compact}\}$ for every open $U$.
+
+*Proof.* In the first case, the open null sets cover $(\operatorname{supp} \mu)^c$, so countably many of them cover it, and a countable union of null sets is null. In the second case, a compact $K \subseteq (\operatorname{supp} \mu)^c$ is covered by finitely many open null sets, so $\mu(K) = 0$; the hypothesis for the open set $(\operatorname{supp} \mu)^c$ then gives measure $0$. $\square$
+
+- `MeasureTheory.Measure.measure_compl_support`: the first case, with the class `HereditarilyLindelofSpace`.
+- `MeasureTheory.Measure.support_mem_ae`: the same, in the form $\operatorname{supp} \mu \in$ `ae μ`.
+- `MeasureTheory.Measure.support_mem_ae_of_isLindelof`: the first case, for a Lindelöf complement.
+- `MeasureTheory.Measure.measure_compl_support_of_innerRegularWRT_isCompact_isOpen`: the second case.
+- `MeasureTheory.Measure.support_mem_ae_of_innerRegularWRT_isCompact_isOpen`: the second case, in the form of the filter.
+
+Other versions use the classes of regular measures, `MeasureTheory.Measure.measure_compl_support_of_regular` and `MeasureTheory.Measure.measure_compl_support_of_innerRegular`.
 
 The support behaves well under the operations of Chapter 2. The support of a sum is the union of the supports, `MeasureTheory.Measure.support_add`. A smaller or absolutely continuous measure has a smaller support, `MeasureTheory.Measure.support_mono` and `MeasureTheory.Measure.AbsolutelyContinuous.support_mono`. A measure that is positive on open sets has the whole space as its support, `MeasureTheory.Measure.support_eq_univ`, and the zero measure has empty support, `MeasureTheory.Measure.support_zero`.
 
@@ -60,13 +97,24 @@ The file `Mathlib.MeasureTheory.Measure.Interval` says that the end points of an
 
 #### Doubling measures
 
-A measure on a metric space is uniformly locally doubling when there is a constant $C$ with
-$$\mu(B(x, 2\varepsilon)) \le C \, \mu(B(x, \varepsilon))$$
-for all $x$ and all small enough $\varepsilon > 0$, with closed balls. The class is `IsUnifLocDoublingMeasure`, and `IsUnifLocDoublingMeasure.exists_measure_closedBall_le_mul` gives the constant. The function `IsUnifLocDoublingMeasure.doublingConstant` chooses one. An induction on the number of doublings gives a bound for any ratio of radii, `IsUnifLocDoublingMeasure.measure_mul_le_scalingConstantOf_mul`: for $t \le K$ and small $r$, $\mu(B(x, tr)) \le C_K \, \mu(B(x, r))$, where $C_K$ is `IsUnifLocDoublingMeasure.scalingConstantOf μ K`. The Lebesgue measure and every Haar measure on a finite dimensional space are doubling. Doubling measures are the setting of the Vitali covering theorem and the Lebesgue differentiation theorem of Chapter 8.
+**Definition (Uniformly locally doubling measure).** A measure $\mu$ on a metric space is *uniformly locally doubling* if there are a constant $C$ and a radius $\varepsilon_0 > 0$ with
+$$\mu(\overline{B}(x, 2\varepsilon)) \le C \, \mu(\overline{B}(x, \varepsilon))$$
+for all $x$ and all $0 < \varepsilon < \varepsilon_0$. A *doubling constant* of $\mu$ is such a $C$.
+
+- `IsUnifLocDoublingMeasure`: the class, with the existence of $C$ as its field; `IsUnifLocDoublingMeasure.exists_measure_closedBall_le_mul` restates it.
+- `IsUnifLocDoublingMeasure.doublingConstant`: a constant $C$ chosen from the class.
+
+An induction on the number of doublings gives a bound for any ratio of radii, `IsUnifLocDoublingMeasure.measure_mul_le_scalingConstantOf_mul`: for $t \le K$ and small $r$, $\mu(B(x, tr)) \le C_K \, \mu(B(x, r))$, where $C_K$ is `IsUnifLocDoublingMeasure.scalingConstantOf μ K`. The Lebesgue measure and every Haar measure on a finite dimensional space are doubling. Doubling measures are the setting of the Vitali covering theorem and the Lebesgue differentiation theorem of Chapter 8.
 
 #### Separable measures
 
-A family $\mathcal{A}$ of measurable sets is measure dense for $\mu$, `MeasureTheory.Measure.MeasureDense μ 𝒜`, when it approximates each measurable set of finite measure: `MeasureTheory.Measure.MeasureDense.approx` gives $t \in \mathcal{A}$ with $\mu(s \mathbin{\triangle} t) < \varepsilon$. The family of all measurable sets is measure dense, `MeasureTheory.measureDense_measurableSet`. A measure is separable, the class `MeasureTheory.IsSeparable`, when a countable family is measure dense. The main source of examples: if $\mathcal{A}$ is an algebra of sets that generates the σ-algebra and $\mu$ is finite, then $\mathcal{A}$ is measure dense, `MeasureTheory.Measure.MeasureDense.of_generateFrom_isSetAlgebra_finite`. The proof shows that the sets that can be approximated form a σ-algebra; it is the same argument as in Chapter 2, Section 5. A countable generating family generates a countable algebra, so a σ-finite measure on a countably generated space is separable, `MeasureTheory.isSeparable_of_sigmaFinite`. The use of this class is in Chapter 7: for a separable measure and a separable Banach space $E$, the space $L^p(\mu, E)$ with $1 \le p < \infty$ is second countable, `MeasureTheory.Lp.SecondCountableTopology`.
+A family $\mathcal{A}$ of measurable sets is measure dense for $\mu$, `MeasureTheory.Measure.MeasureDense μ 𝒜`, when it approximates each measurable set of finite measure: `MeasureTheory.Measure.MeasureDense.approx` gives $t \in \mathcal{A}$ with $\mu(s \mathbin{\triangle} t) < \varepsilon$. The family of all measurable sets is measure dense, `MeasureTheory.measureDense_measurableSet`. 
+
+**Definition (Separable measure).** A measure $\mu$ is *separable* if there is a countable family $\mathcal{A}$ of measurable sets that is measure dense for $\mu$.
+
+- `MeasureTheory.IsSeparable`: the class of separable measures.
+
+The main source of examples: if $\mathcal{A}$ is an algebra of sets that generates the σ-algebra and $\mu$ is finite, then $\mathcal{A}$ is measure dense, `MeasureTheory.Measure.MeasureDense.of_generateFrom_isSetAlgebra_finite`. The proof shows that the sets that can be approximated form a σ-algebra; it is the same argument as in Chapter 2, Section 5. A countable generating family generates a countable algebra, so a σ-finite measure on a countably generated space is separable, `MeasureTheory.isSeparable_of_sigmaFinite`. The use of this class is in Chapter 7: for a separable measure and a separable Banach space $E$, the space $L^p(\mu, E)$ with $1 \le p < \infty$ is second countable, `MeasureTheory.Lp.SecondCountableTopology`.
 
 #### Preimages under continuous maps
 
@@ -74,7 +122,15 @@ The file `Mathlib.MeasureTheory.Measure.ContinuousPreimage` studies a family $f_
 
 #### Order and the Lebesgue measure
 
-The file `Mathlib.MeasureTheory.Order.UpperLower` is about the Lebesgue measure on $\mathbb{R}^\iota$ for a finite type $\iota$, with the coordinatewise order. The frontier of an upper set or a lower set is a null set, `IsUpperSet.null_frontier` and `IsLowerSet.null_frontier`. The idea: near a point of the frontier, a small cube in the direction of increase lies inside the set, and a small cube in the other direction lies outside, so the frontier has density less than $1$ at each of its points; by the Lebesgue density theorem it is null. It follows that an order connected set is null measurable, `Set.OrdConnected.nullMeasurableSet`, and an antichain is a null set, `IsAntichain.volume_eq_zero`. For the last result, an antichain is order connected and has empty interior, so it lies in its own frontier. The file `Mathlib.MeasureTheory.Topology` has one lemma, `ae_restrict_le_codiscreteWithin`: for a second countable space and a measure with no point masses, a set whose complement in $U$ is discrete is almost all of $U$.
+The file `Mathlib.MeasureTheory.Order.UpperLower` is about the Lebesgue measure on $\mathbb{R}^\iota$ for a finite type $\iota$, with the coordinatewise order. The frontier of an upper set or a lower set is a null set, `IsUpperSet.null_frontier` and `IsLowerSet.null_frontier`. The idea: near a point of the frontier, a small cube in the direction of increase lies inside the set, and a small cube in the other direction lies outside, so the frontier has density less than $1$ at each of its points; by the Lebesgue density theorem it is null. 
+
+**Proposition (Order connected sets).** Let $s \subseteq \mathbb{R}^\iota$ be order connected: $a, b \in s$ and $a \le x \le b$ imply $x \in s$. Then the frontier of $s$ is a null set.
+
+*Proof.* Let $U = \{x : a \le x \text{ for some } a \in s\}$ and $L = \{x : x \le b \text{ for some } b \in s\}$. They are an upper set and a lower set, and $s = U \cap L$ because $s$ is order connected. The frontier of an intersection lies in the union of the frontiers, and the frontiers of $U$ and $L$ are null sets. $\square$
+
+- `Set.OrdConnected.null_frontier`: the proposition, for `volume` on `ι → ℝ`.
+
+It follows that an order connected set is null measurable, `Set.OrdConnected.nullMeasurableSet`, and an antichain is a null set, `IsAntichain.volume_eq_zero`. For the last result, an antichain is order connected and has empty interior, so it lies in its own frontier. The file `Mathlib.MeasureTheory.Topology` has one lemma, `ae_restrict_le_codiscreteWithin`: for a second countable space and a measure with no point masses, a set whose complement in $U$ is discrete is almost all of $U$.
 
 #### Common errors
 

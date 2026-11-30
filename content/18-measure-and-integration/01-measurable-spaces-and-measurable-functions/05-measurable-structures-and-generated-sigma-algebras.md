@@ -9,13 +9,20 @@ modules:
   - Mathlib.MeasureTheory.MeasurableSpace.PreorderRestrict
   - Mathlib.MeasureTheory.MeasurableSpace.Invariants
   - Mathlib.MeasureTheory.MeasurableSpace.EventuallyMeasurable
+  - Mathlib.MeasureTheory.MeasurableSpace.CountablyGenerated
   - Mathlib.MeasureTheory.MeasurableSpace.Card
   - Mathlib.MeasureTheory.MeasurableSpace.NCard
   - Mathlib.MeasureTheory.Order.Lattice
   - Mathlib.MeasureTheory.Order.Group.Lattice
 explains:
-  E2: [MeasureTheory.measurableSet_generateFrom_singleton_iff, Filter.principal_isMeasurablyGenerated_iff, generateFrom_prod_eq, MeasurableSpace.comp_eq_of_measurable_invariants, MeasurableSpace.cardinal_measurableSet_le, Measurable.eventuallyMeasurable_of_eventuallyEq]
+  E2: [MeasureTheory.measurableSet_generateFrom_singleton_iff, Filter.principal_isMeasurablyGenerated_iff, generateFrom_prod_eq, MeasurableSpace.comp_eq_of_measurable_invariants, MeasurableSpace.cardinal_measurableSet_le, Measurable.eventuallyMeasurable_of_eventuallyEq, EventuallyMeasurable, EventuallyMeasurableSet, eventuallyMeasurableSpace, MeasurableSpace.measurableEquiv_nat_bool_of_countablyGenerated, MeasurableSpace.measurable_injection_nat_bool_of_countablySeparated]
   E1: auto
+lower:
+  eventuallyMeasurableSpace: "a general device for measurability up to small sets, whose main use is the null measurable sets of MeasureTheory.NullMeasurableSet in Chapter 2"
+  EventuallyMeasurableSet: "the membership predicate of eventuallyMeasurableSpace, a notation for its measurable sets"
+  EventuallyMeasurable: "the measurability of a map for eventuallyMeasurableSpace, the form for maps of EventuallyMeasurableSet"
+  MeasurableSpace.measurableEquiv_nat_bool_of_countablyGenerated: "a structure result on countably generated spaces outside the main line of the chapter, weaker than the classification of standard Borel spaces of Section 6"
+  MeasurableSpace.measurable_injection_nat_bool_of_countablySeparated: "a weak form of MeasurableSpace.measurableEquiv_nat_bool_of_countablyGenerated, with an injection in place of an isomorphism onto the image"
 families: []
 requires: [V03, V04, V13]
 reads_with: []
@@ -88,7 +95,21 @@ This is `MeasurableSpace.comp_eq_of_measurable_invariants`. The lemma `Measurabl
 
 #### Measurability modulo a filter
 
-Let $l$ be a filter that is closed under countable intersections, the class `CountableInterFilter`. A set $s$ is *eventually measurable* for $l$ if $s$ agrees with a measurable set outside a set whose complement is in $l$. The sets of this kind form a σ-algebra, `eventuallyMeasurableSpace m l`, and `EventuallyMeasurableSet m l s` and `EventuallyMeasurable m l f` are the sets and the maps that are measurable for it. Two filters make this useful. For the filter `ae μ` the construction gives the null measurable sets of Chapter 2, and for the filter of residual sets of a topological space it gives the sets with the property of Baire. The basic lemmas are `le_eventuallyMeasurableSpace`, `MeasurableSet.eventuallyMeasurableSet`, `eventuallyMeasurableSet_of_mem_filter` and the congruence lemmas `EventuallyMeasurableSet.congr` and `EventuallyMeasurable.congr`.
+Let $l$ be a filter on a measurable space $(X, \Sigma)$ that is closed under countable intersections, the class `CountableInterFilter`. Two such filters make this part useful. For the filter `ae μ` of a measure the construction gives the null measurable sets of Chapter 2. For the filter of residual sets of a topological space it gives the sets with the property of Baire.
+
+**Definition (eventually measurable set).** A set $s \subseteq X$ is *eventually measurable* for $l$ if there is $t \in \Sigma$ with $s = t$ eventually along $l$, that is, $\{x : x \in s \iff x \in t\} \in l$.
+
+**Definition (the σ-algebra modulo a filter).** The family $\Sigma_l$ of the eventually measurable sets is a σ-algebra on $X$, and $\Sigma \subseteq \Sigma_l$.
+
+*Proof.* Each $t \in \Sigma$ agrees with itself on $X \in l$, so $\Sigma \subseteq \Sigma_l$ and $\emptyset \in \Sigma_l$. If $s$ agrees with $t$ on a set $E \in l$, then $s^c$ agrees with $t^c$ on $E$. Let $s_n$ agree with $t_n \in \Sigma$ on $E_n \in l$ for each $n$. The filter is closed under countable intersections, so $E = \bigcap_n E_n \in l$, and $\bigcup_n s_n$ agrees with $\bigcup_n t_n \in \Sigma$ on $E$. $\square$
+
+**Definition (eventually measurable map).** A map $f : X \to Y$ into a measurable space is *eventually measurable* for $l$ if $f^{-1}(B) \in \Sigma_l$ for each measurable $B \subseteq Y$, that is, if $f$ is measurable for $\Sigma_l$.
+
+The three definitions give one notion of measurability up to small sets, with the filter as a parameter. Each lemma proved once for $\Sigma_l$ then holds for null measurability and for the property of Baire. The basic lemmas are `le_eventuallyMeasurableSpace`, `MeasurableSet.eventuallyMeasurableSet`, `eventuallyMeasurableSet_of_mem_filter` and the congruence lemmas `EventuallyMeasurableSet.congr` and `EventuallyMeasurable.congr`.
+
+- `eventuallyMeasurableSpace`: the σ-algebra `eventuallyMeasurableSpace m l` of the sets that are `l`-eventually equal to an `m`-measurable set.
+- `EventuallyMeasurableSet`: the predicate `EventuallyMeasurableSet m l s`, which is `MeasurableSet[eventuallyMeasurableSpace m l] s`.
+- `EventuallyMeasurable`: the predicate `EventuallyMeasurable m l f`, which is measurability of `f` for `eventuallyMeasurableSpace m l` on the domain.
 
 **Proposition.** If $f$ is measurable and $g = f$ eventually along $l$, then $g$ is eventually measurable.
 
@@ -105,6 +126,23 @@ The σ-algebra generated by a family $\mathcal{S}$ is the smallest σ-algebra th
 *Proof sketch.* Put $\kappa = \max(|\mathcal{S}|, 2)^{\aleph_0}$. By induction on $i < \omega_1$, each stage has at most $\kappa$ members: the stage $i$ is built from at most $|i| \cdot \kappa \le \kappa$ earlier sets, and the countable sequences of them number at most $\kappa^{\aleph_0} = \kappa$. The union of $\aleph_1 \le \kappa$ stages of size at most $\kappa$ has size at most $\kappa$. $\square$
 
 This is `MeasurableSpace.cardinal_measurableSet_le` for the σ-algebra `MeasurableSpace.generateFrom s`, with the stage bound `MeasurableSpace.cardinal_generateMeasurableRec_le`. The corollary `MeasurableSpace.cardinal_measurableSet_le_continuum` says that a family of at most $\mathfrak{c}$ sets generates at most $\mathfrak{c}$ sets. The Borel σ-algebra of $\mathbb{R}$ is generated by the countably many intervals with rational ends, so it has at most $\mathfrak{c}$ members. The Cantor set has $2^{\mathfrak{c}}$ subsets, and each is Lebesgue null, so some Lebesgue measurable sets are not Borel. The small module `Mathlib.MeasureTheory.MeasurableSpace.NCard` proves `measurable_encard` and `measurable_ncard`: on a countable type, the cardinality of a set is a measurable function of the set.
+
+#### Countably generated spaces and the Cantor space
+
+Section 1 defines the countably generated σ-algebras and the σ-algebras that separate points. Together the two conditions make a measurable space a copy of a subset of the Cantor space $\{0, 1\}^{\mathbb{N}}$ with its product σ-algebra. So questions about such spaces reduce to questions about sets of binary sequences.
+
+**Proposition (a measurable injection into the Cantor space).** Let $(X, \Sigma)$ be countably separated: there are $A_0, A_1, \dots \in \Sigma$ such that for $x \ne y$ some $A_n$ contains exactly one of $x$ and $y$. Then the map $F(x) = (\mathbf{1}_{A_n}(x))_{n \in \mathbb{N}}$ is a measurable injection $X \to \{0, 1\}^{\mathbb{N}}$.
+
+*Proof.* A map into a product is measurable if and only if each coordinate is measurable (`measurable_pi_iff`, Section 3). The coordinate $\mathbf{1}_{A_n}$ takes the value $1$ exactly on $A_n \in \Sigma$, so it is measurable. If $x \ne y$, some $A_n$ contains exactly one of them, so $F(x)_n \ne F(y)_n$. $\square$
+
+**Theorem (countably generated spaces that separate points).** Let $(X, \Sigma)$ be countably generated and separate points. Then there is a set $S \subseteq \{0, 1\}^{\mathbb{N}}$ such that $X$ and $S$, with the subspace σ-algebra, are isomorphic measurable spaces.
+
+*Proof.* Let $A_0, A_1, \dots$ generate $\Sigma$, and let $F$ be the map of the proposition. Fix $x$ and $y$ with $F(x) = F(y)$. The sets $B$ with $x \in B \iff y \in B$ form a σ-algebra, and it contains each $A_n$, so it contains $\Sigma$. Since $\Sigma$ separates points, $x = y$. So the generators separate points, and $F$ is a measurable injection by the proposition. Put $S = F(X)$. The sets $B \subseteq X$ such that $F(B)$ is measurable in $S$ form a σ-algebra, because $F : X \to S$ is a bijection and commutes with complements and unions. This σ-algebra contains each $A_n$, since $F(A_n) = S \cap \{\omega : \omega_n = 1\}$. So it contains $\Sigma$, and the inverse map $S \to X$ is measurable. $\square$
+
+The set $S$ need not be a Borel set of the Cantor space. So the theorem does not make $X$ a standard Borel space, and Exercise 6 of Section 6 asks for the reason.
+
+- `MeasurableSpace.measurable_injection_nat_bool_of_countablySeparated`: under `[CountablySeparated α]` there is `f : α → ℕ → Bool` that is measurable and injective. The proof first finds a countably generated σ-algebra below the given one that separates points, `MeasurableSpace.exists_countablyGenerated_le_of_countablySeparated`.
+- `MeasurableSpace.measurableEquiv_nat_bool_of_countablyGenerated`: under `[CountablyGenerated α]` and `[SeparatesPoints α]` there is `s : Set (ℕ → Bool)` with a measurable equivalence `α ≃ᵐ s`, built from the map `MeasurableSpace.mapNatBool`.
 
 #### Lattice operations
 

@@ -12,6 +12,8 @@ modules:
 explains:
   E2: [MeasureTheory.condExp_indicator, MeasureTheory.condExp_mul_of_stronglyMeasurable_left, MeasureTheory.condExp_stronglyMeasurable_mul_of_bound, MeasureTheory.eLpNorm_condExp_le_eLpNorm, ConvexOn.map_condExp_le, Convex.condExp_mem, MeasureTheory.Integrable.uniformIntegrable_condExp, MeasureTheory.condLExp, MeasureTheory.setLIntegral_condLExp, MeasureTheory.rnDeriv_ae_eq_condExp]
   E1: auto
+lower:
+  MeasureTheory.setLIntegral_condLExp: "the defining property in the API of the definition MeasureTheory.condLExp, a short consequence of the theorem of Radon and Nikodym for the trimmed measures"
 families: []
 requires: [V18.C04, V18.C05, V18.C07]
 reads_with: []
@@ -101,6 +103,12 @@ The function `MeasureTheory.condLExp m P X` has the notation `P⁻[X | m]` after
 | `MeasureTheory.condLExp_tsum` | the conditional expectation of a series is the series of the conditional expectations |
 | `MeasureTheory.condLExp_bot` | for a probability measure, `P⁻[X \| ⊥]` is the constant $\int^{-} X \, dP$ |
 | `MeasureTheory.condLExp_ne_top` | a finite lower integral gives a finite conditional expectation a.e. |
+
+**Proposition.** Let $m \le m_0$, let $P$ be a measure whose trim $P|_m$ is σ-finite, and let $X : \Omega \to [0, \infty]$. Then $\int^{-}_s P^{-}[X \mid m] \, dP = \int^{-}_s X \, dP$ for each set $s$ in $m$.
+
+*Proof idea.* If $X$ is $m$-measurable, then $P^{-}[X \mid m] = X$ and there is nothing to prove. Otherwise $P^{-}[X \mid m]$ is the density of the trim of $X P$ with respect to $P|_m$. This trim is absolutely continuous with respect to the σ-finite measure $P|_m$, so the theorem of Radon and Nikodym of Chapter 4, Section 3 applies. For $s$ in $m$, the integral of an $m$-measurable function over $s$ is the same for $P$ and for $P|_m$, so both sides equal $(X P)(s) = \int^{-}_s X \, dP$. $\square$
+
+Section 4 of this chapter proves the uniqueness `MeasureTheory.ae_eq_condLExp`, the pull-out property and the conditional inequality of Jensen in full.
 
 The series lemma has no summability hypothesis. This is the main advantage of the nonnegative version. Additivity is `MeasureTheory.condLExp_add_left`, with one function almost everywhere measurable.
 

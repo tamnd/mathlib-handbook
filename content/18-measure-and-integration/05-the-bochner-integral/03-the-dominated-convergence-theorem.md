@@ -8,8 +8,17 @@ modules:
   - Mathlib.MeasureTheory.Function.ConvergenceInDistribution
 explains:
   E3: [MeasureTheory.tendsto_integral_of_dominated_convergence, MeasureTheory.integral_tsum, MeasureTheory.tendstoUniformlyOn_of_ae_tendsto, MeasureTheory.TendstoInMeasure, intervalIntegral.continuous_of_dominated_interval]
-  E2: [MeasureTheory.tendsto_integral_filter_of_dominated_convergence, MeasureTheory.hasSum_integral_of_dominated_convergence, MeasureTheory.integral_tsum_of_summable_integral_norm, MeasureTheory.tendstoInMeasure_of_tendsto_ae, MeasureTheory.TendstoInMeasure.exists_seq_tendsto_ae]
+  E2: [MeasureTheory.tendsto_integral_filter_of_dominated_convergence, MeasureTheory.hasSum_integral_of_dominated_convergence, MeasureTheory.integral_tsum_of_summable_integral_norm, MeasureTheory.tendstoInMeasure_of_tendsto_ae, MeasureTheory.TendstoInMeasure.exists_seq_tendsto_ae, MeasureTheory.exists_seq_tendstoInMeasure_atTop_iff, MeasureTheory.tendstoInMeasure_of_tendsto_eLpNorm, intervalIntegral.continuous_primitive, intervalIntegral.hasSum_integral_of_dominated_convergence]
   E1: auto
+lower:
+  MeasureTheory.hasSum_integral_of_dominated_convergence: "MeasureTheory.integral_tsum with a bound for each term"
+  MeasureTheory.integral_tsum_of_summable_integral_norm: "MeasureTheory.integral_tsum with real integrals of the norms"
+  MeasureTheory.tendstoInMeasure_of_tendsto_ae: "a corollary of the theorem of Egorov, MeasureTheory.tendstoUniformlyOn_of_ae_tendsto"
+  MeasureTheory.TendstoInMeasure.exists_seq_tendsto_ae: "a step to the criterion MeasureTheory.exists_seq_tendstoInMeasure_atTop_iff"
+  MeasureTheory.exists_seq_tendstoInMeasure_atTop_iff: "a corollary of MeasureTheory.tendstoInMeasure_of_tendsto_ae and its converse for subsequences"
+  MeasureTheory.tendstoInMeasure_of_tendsto_eLpNorm: "the Markov inequality applied to MeasureTheory.TendstoInMeasure"
+  intervalIntegral.continuous_primitive: "a special case of intervalIntegral.continuous_of_dominated_interval"
+  intervalIntegral.hasSum_integral_of_dominated_convergence: "MeasureTheory.hasSum_integral_of_dominated_convergence for an oriented integral"
 families: []
 requires: [V13, V15, V18.C02, V18.C03, V18.C04]
 reads_with: ["MIL"]
@@ -72,10 +81,23 @@ $$\int \sum_k f_k \, d\mu = \sum_k \int f_k \, d\mu.$$
 ::: mathlib
 `MeasureTheory.integral_tsum` · `Mathlib.MeasureTheory.Integral.DominatedConvergence`
 
-`∫ a, ∑' i, f i a ∂μ = ∑' i, ∫ a, f i a ∂μ` for a countable index type, with `∀ i, AEStronglyMeasurable (f i) μ` and `∑' i, ∫⁻ a, ‖f i a‖ₑ ∂μ ≠ ⊤`. The form `integral_tsum_of_summable_integral_norm` takes integrable terms and a summable series of `∫ a, ‖F i a‖ ∂μ`. `hasSum_integral_of_dominated_convergence` allows a separate bound for each term.
+`∫ a, ∑' i, f i a ∂μ = ∑' i, ∫ a, f i a ∂μ` for a countable index type, with `∀ i, AEStronglyMeasurable (f i) μ` and `∑' i, ∫⁻ a, ‖f i a‖ₑ ∂μ ≠ ⊤`. The form `integral_tsum_of_summable_integral_norm` takes integrable terms and a summable series of `∫ a, ‖F i a‖ ∂μ`.
 
 <?decl MeasureTheory.integral_tsum?>
 <?decl MeasureTheory.integral_tsum_of_summable_integral_norm?>
+:::
+
+Some series have a better bound for each term.
+
+**Proposition (Series with a bound for each term).** Let $I$ be a countable set, and let $F_n : X \to E$ for $n \in I$ be almost everywhere strongly measurable. Let $b_n : X \to \mathbb{R}$ satisfy $\|F_n\| \le b_n$ almost everywhere, let $\sum_n b_n(x)$ converge for almost every $x$, and let $B = \sum_n b_n$ be integrable. If $\sum_n F_n(x) = f(x)$ for almost every $x$, then $\sum_n \int F_n \, d\mu = \int f \, d\mu$.
+
+*Proof.* For a finite set $s \subseteq I$, put $S_s = \sum_{n \in s} F_n$. Then $\|S_s\| \le \sum_{n \in s} b_n \le B$ almost everywhere, since the $b_n$ are nonnegative where they bound a norm. Along the finite sets $s$, ordered by inclusion, which have a countable cofinal sequence, $S_s(x) \to f(x)$ for almost every $x$. The form of the theorem for a countably generated filter gives $\int S_s \, d\mu \to \int f \, d\mu$. By linearity $\int S_s \, d\mu = \sum_{n \in s} \int F_n \, d\mu$, so the series of the integrals has the sum $\int f \, d\mu$. $\square$
+
+::: mathlib
+`MeasureTheory.hasSum_integral_of_dominated_convergence` · `Mathlib.MeasureTheory.Integral.DominatedConvergence`
+
+The arguments are `bound : ι → α → ℝ` with `[Countable ι]`, the bounds `∀ n, ∀ᵐ a ∂μ, ‖F n a‖ ≤ bound n a`, the summability `∀ᵐ a ∂μ, Summable fun n ↦ bound n a`, `Integrable (fun a ↦ ∑' n, bound n a) μ`, and `∀ᵐ a ∂μ, HasSum (fun n ↦ F n a) (f a)`. The conclusion is `HasSum (fun n ↦ ∫ a, F n a ∂μ) (∫ a, f a ∂μ)`.
+
 <?decl MeasureTheory.hasSum_integral_of_dominated_convergence?>
 :::
 
@@ -96,6 +118,23 @@ The theorem, with the interval written `Set.uIoc a b` and the integral `∫ t in
 
 <?decl intervalIntegral.continuous_of_dominated_interval?>
 <?decl MeasureTheory.continuous_of_dominated?>
+:::
+
+**Proposition (Series of oriented integrals).** Let $I$ be countable, $F_n : \mathbb{R} \to E$ almost everywhere strongly measurable on $I_{a,b}$, and $\|F_n(t)\| \le b_n(t)$ for almost every $t \in I_{a,b}$. Let $\sum_n b_n(t)$ converge for almost every $t \in I_{a,b}$, with a sum that is integrable on $I_{a,b}$. If $\sum_n F_n(t) = f(t)$ for almost every $t \in I_{a,b}$, then $\sum_n \int_a^b F_n \, d\mu = \int_a^b f \, d\mu$.
+
+*Proof.* Apply the proposition on series with a bound for each term to the measure $\nu = \mu|_{I_{a,b}}$. It gives $\sum_n \int F_n \, d\nu = \int f \, d\nu$. Multiply by the sign of the oriented integral, which does not depend on $n$. $\square$
+
+**Proposition (Continuity of a primitive).** Let $\mu$ be a measure on $\mathbb{R}$ with $\mu(\{t\}) = 0$ for every $t$. Let $f$ be integrable on every bounded interval. Then for each $a$, the map $b \mapsto \int_a^b f \, d\mu$ is continuous on $\mathbb{R}$.
+
+*Proof.* Fix $b_0$ and an interval $J = [c, d]$ that contains $a$ and $b_0$ in its interior. For $b \in J$, $\int_a^b f \, d\mu = \int_J \sigma(b, t) f(t) \, d\mu(t)$, where $\sigma(b, t) = \mathbf{1}_{(a, b]}(t)$ if $a \le b$ and $\sigma(b, t) = -\mathbf{1}_{(b, a]}(t)$ if $b < a$. The integrand has the bound $\|f\|$, which is integrable on $J$. For a fixed $t \ne b_0$, the map $b \mapsto \sigma(b, t)$ is constant near $b_0$. Let $b_k \to b_0$ in $J$. Then $\sigma(b_k, t) f(t) \to \sigma(b_0, t) f(t)$ for every $t \ne b_0$, so for $\mu$ almost every $t$, since $\{b_0\}$ is a null set. The dominated convergence theorem on $J$ gives $\int_a^{b_k} f \, d\mu \to \int_a^{b_0} f \, d\mu$. $\square$
+
+::: mathlib
+`intervalIntegral.hasSum_integral_of_dominated_convergence` · `Mathlib.MeasureTheory.Integral.DominatedConvergence`
+
+The series proposition with each hypothesis written for `t ∈ Set.uIoc a b`, and with `IntervalIntegrable (fun t ↦ ∑' n, bound n t) μ a b`. The continuity of a primitive is `intervalIntegral.continuous_primitive`. It asks `∀ a b, IntervalIntegrable f μ a b` and `[NullSingletonClass μ]`. The form on one interval is `intervalIntegral.continuousOn_primitive_interval`.
+
+<?decl intervalIntegral.hasSum_integral_of_dominated_convergence?>
+<?decl intervalIntegral.continuous_primitive?>
 :::
 
 **Theorem (Egorov).** Let $S$ be measurable with $\mu(S) < \infty$, let $f_n, f : X \to E$ be strongly measurable, and let $f_n \to f$ almost everywhere on $S$. Then $f_n \to f$ almost uniformly on $S$.
@@ -127,6 +166,25 @@ Part (a), with `[IsFiniteMeasure μ]` and `AEStronglyMeasurable` functions. Part
 
 <?decl MeasureTheory.tendstoInMeasure_of_tendsto_ae?>
 <?decl MeasureTheory.TendstoInMeasure.exists_seq_tendsto_ae?>
+:::
+
+**Corollary (Subsequence criterion).** Let $\mu(X) < \infty$ and let the $f_n$ be almost everywhere strongly measurable. Then $f_n \to f$ in measure if and only if every subsequence of $(f_n)$ has a further subsequence that converges to $f$ almost everywhere.
+
+*Proof.* If $f_n \to f$ in measure, then so does each subsequence, and part (b) gives a further subsequence that converges almost everywhere. Conversely, suppose that $f_n \not\to f$ in measure. Then there are $\varepsilon, \delta > 0$ and a subsequence $(f_{n_k})$ with $\mu(\{\|f_{n_k} - f\| \ge \varepsilon\}) \ge \delta$ for all $k$. By hypothesis a further subsequence converges almost everywhere, so it converges in measure by part (a). This contradicts the bound $\delta$. $\square$
+
+Convergence in the mean also gives convergence in measure. For $0 < p < \infty$, write $\|g\|_p = (\int \|g\|^p \, d\mu)^{1/p}$, and let $\|g\|_\infty$ be the essential supremum of $\|g\|$.
+
+**Proposition (Mean convergence gives convergence in measure).** Let $0 < p \le \infty$ and $\|f_n - f\|_p \to 0$. Then $f_n \to f$ in measure.
+
+*Proof.* Let $\varepsilon > 0$ and $A_n = \{\|f_n - f\| \ge \varepsilon\}$. For $p < \infty$, the Markov inequality of Chapter 4, Section 2, applied to $\|f_n - f\|^p$, gives $\mu(A_n) \le \varepsilon^{-p} \|f_n - f\|_p^p \to 0$. For $p = \infty$, $\|f_n - f\|_\infty < \varepsilon$ for large $n$, and then $\mu(A_n) = 0$. $\square$
+
+::: mathlib
+`MeasureTheory.exists_seq_tendstoInMeasure_atTop_iff` · `Mathlib.MeasureTheory.Function.ConvergenceInMeasure`
+
+The criterion, with `[IsFiniteMeasure μ]`, a target with an extended distance, and subsequences written as `StrictMono` maps `ns` and `ns'`. The proposition on mean convergence is `MeasureTheory.tendstoInMeasure_of_tendsto_eLpNorm`. It asks `p ≠ 0` and `Tendsto (fun n ↦ eLpNorm (f n - g) p μ) l (𝓝 0)` along any filter `l`.
+
+<?decl MeasureTheory.exists_seq_tendstoInMeasure_atTop_iff?>
+<?decl MeasureTheory.tendstoInMeasure_of_tendsto_eLpNorm?>
 :::
 
 ### Examples
