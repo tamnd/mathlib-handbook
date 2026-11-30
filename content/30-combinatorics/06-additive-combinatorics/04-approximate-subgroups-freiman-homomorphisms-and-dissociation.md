@@ -16,6 +16,10 @@ modules:
 explains:
   E2: [IsApproximateSubgroup, IsApproximateSubgroup.card_pow_le, IsApproximateSubgroup.of_small_tripling, CovBySMul.trans, Finset.exists_subset_mulSpan_card_le_of_forall_mulDissociated, IsMulFreimanHom.mono, Finset.card_succ_choose_two_lt_card_subsetSum_of_pos, Finset.doubling_lt_three_halves, add_eq_univ_of_one_le_schirelmannDensity_add_schnirelmannDensity, MvPolynomial.combinatorial_nullstellensatz_exists_eval_ne_zero]
   E1: auto
+lower:
+  IsApproximateSubgroup.card_pow_le: "the API of the definition IsApproximateSubgroup: the bound on the size of its powers"
+  IsApproximateSubgroup.of_small_tripling: "a short consequence of Finset.small_pow_of_small_tripling and the Ruzsa covering lemma, which Section 5 treats at E3"
+  IsMulFreimanHom.mono: "the API of the definition IsMulFreimanHom: the change to a smaller order"
 families: []
 requires: [V03.C03, V03.C06, V05.C04]
 reads_with: []
@@ -54,7 +58,30 @@ The image of a $K$-approximate subgroup by a group homomorphism is a $K$-approxi
 
 *Proof.* Let $F$ be a finset with $|F| \le K$ and $A^2 \subseteq F A$. By induction, $A^n \subseteq F^{n-1} A$. For the step, put the new factor on the left. In a non-abelian group the order of the factors matters, so write $A^{n+1} = A^2 A^{n-1} \subseteq F A\, A^{n-1} = F A^n \subseteq F F^{n-1} A$. Then $|A^n| \le |F|^{n-1} |A| \le K^{n-1}|A|$. $\square$
 
-This is `IsApproximateSubgroup.card_pow_le`. The case $n = 2$ is the doubling bound `IsApproximateSubgroup.card_mul_self_le`. In the other direction, `IsApproximateSubgroup.of_small_tripling` states that a finset $A$ with $1 \in A$, $A^{-1} = A$ and $|A^3| \le K|A|$ has a square $A^2$ that is a $K^3$-approximate subgroup.
+This is `IsApproximateSubgroup.card_pow_le`. The case $n = 2$ is the doubling bound `IsApproximateSubgroup.card_mul_self_le`.
+
+::: mathlib
+`IsApproximateSubgroup.card_pow_le` · `Mathlib.Combinatorics.Additive.ApproximateSubgroup`
+
+The statement takes `A : Finset G` with `IsApproximateSubgroup K ↑A` and gives `#(A ^ n) ≤ K ^ (n - 1) * #A` for each `n`. For $n = 0$ the bound is $1 \le |A|$, which holds since $1 \in A$.
+
+<?decl IsApproximateSubgroup.card_pow_le?>
+:::
+In the other direction, small tripling gives an approximate subgroup.
+
+**Theorem.** Let $A$ be a finset with $1 \in A$, $A^{-1} = A$ and $|A^3| \le K|A|$. Then $A^2$ is a $K^3$-approximate subgroup.
+
+*Proof.* The set $A$ is not empty, since $1 \in A$. By `Finset.small_pow_of_small_tripling` with $m = 5$, $|A^4 A| = |A^5| \le K^3 |A|$. The Ruzsa covering lemma `Finset.ruzsa_covering_mul` then gives a finset $F$ with $|F| \le K^3$ and $A^4 \subseteq F (A A^{-1}) = F A^2$. Now $(A^2)^2 = A^4$, the set $A^2$ contains $1$, and $(A^2)^{-1} = (A^{-1})^2 = A^2$. So $A^2$ is a $K^3$-approximate subgroup. $\square$
+
+This is `IsApproximateSubgroup.of_small_tripling`.
+
+::: mathlib
+`IsApproximateSubgroup.of_small_tripling` · `Mathlib.Combinatorics.Additive.ApproximateSubgroup`
+
+The statement takes `A : Finset G` and the hypotheses `1 ∈ A`, `A⁻¹ = A` and `#(A ^ 3) ≤ K * #A`, and it concludes `IsApproximateSubgroup (K ^ 3) (↑A ^ 2)`.
+
+<?decl IsApproximateSubgroup.of_small_tripling?>
+:::
 
 #### Small tripling and small powers
 
@@ -88,7 +115,17 @@ The small orders have direct forms. A homomorphism of order $1$ is any map from 
 
 *Proof.* If $A$ is empty, there is nothing to prove. Otherwise fix $a \in A$. Let $s$ and $t$ be multisets of $m$ elements of $A$ with equal products. Add $n - m$ copies of $a$ to each. The new multisets have $n$ elements and equal products, so their images have equal products. These images are the images of $s$ and $t$ multiplied by $f(a)^{n-m}$. Cancel this factor in $\beta$. $\square$
 
-This is `IsMulFreimanHom.mono`, and `IsMulFreimanIso.mono` is the form for isomorphisms. A standard example is `Fin.isAddFreimanIso_Iio`. For $m \ne 0$ and $m k \le n$, the map `Fin.val` is an additive Freiman isomorphism of order $m$ from the elements of `Fin n` below $k$ to the natural numbers below $k$.
+This is `IsMulFreimanHom.mono`, and `IsMulFreimanIso.mono` is the form for isomorphisms.
+
+::: mathlib
+`IsMulFreimanHom.mono` · `Mathlib.Combinatorics.Additive.FreimanHom`
+
+The statement is `m ≤ n → IsMulFreimanHom n A B f → IsMulFreimanHom m A B f`, with `β` a `CancelCommMonoid`. The additive form is `IsAddFreimanHom.mono`.
+
+<?decl IsMulFreimanHom.mono?>
+:::
+
+A standard example is `Fin.isAddFreimanIso_Iio`. For $m \ne 0$ and $m k \le n$, the map `Fin.val` is an additive Freiman isomorphism of order $m$ from the elements of `Fin n` below $k$ to the natural numbers below $k$.
 
 #### Subset sums
 

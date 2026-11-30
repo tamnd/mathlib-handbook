@@ -6,8 +6,14 @@ modules:
   - Mathlib.Combinatorics.Enumerative.Pentagonal.EulerFunction
 explains:
   E3: [PowerSeries.WithPiTopology.hasProd_one_sub_X_pow, hasProd_eulerFunction]
-  E2: [eulerFunction, eulerFunction_def, eulerFunction_eq_tprod, eulerFunction_eq_tsum_pentagonal, hasSum_eulerFunction_pentagonal, eulerFunction_eq_tsum_pentagonal_pair]
+  E2: [eulerFunction, eulerFunction_def, eulerFunction_eq_tprod, eulerFunction_eq_tsum_pentagonal, hasSum_eulerFunction_pentagonal, eulerFunction_eq_tsum_pentagonal_pair, PowerSeries.WithPiTopology.hasSum_pentagonalSeries, PowerSeries.coeff_prod_one_sub_X_pow_eventually_eq]
   E1: auto
+lower:
+  eulerFunction: "the definition of the value of the pentagonal series at a point, the subject of hasProd_eulerFunction"
+  eulerFunction_eq_tprod: "the form of hasProd_eulerFunction with tprod, from the uniqueness of limits in a normed ring"
+  eulerFunction_eq_tsum_pentagonal: "the form of the definition with a sum over the integers, a change of index by the injective map pentagonal"
+  PowerSeries.WithPiTopology.hasSum_pentagonalSeries: "the pentagonal series as the sum of its terms, a short consequence of the injectivity of pentagonal"
+  PowerSeries.coeff_prod_one_sub_X_pow_eventually_eq: "the step of the proof of hasProd_one_sub_X_pow in the language of filters, the lemma on the coefficients of the finite products"
 families: []
 requires: [V03.C03, V03.C06, V09.C07, V14.C05, V14.C07, V15.C05, V16.C01]
 reads_with: []
@@ -93,6 +99,32 @@ Let $\varepsilon > 0$. Choose $N$ with $2T_N < \varepsilon$, and let $s_0 = \{0,
 
 The proof shows the difference between the two settings. In $R[[X]]$ the coefficient of $X^m$ is exactly $c_m$ as soon as the first $m$ factors are present. At a point, the high coefficients of $P_s$ are not $c_m$, and the proof bounds their contribution by the convergent series $\sum q(m) r^m$.
 
+#### The supporting results
+
+The two theorems above need some smaller results. Mathlib states each of them, and the next statements give them with short proofs. The first one is the step of the formal proof in the language of filters. The others give the pentagonal series and its value at a point in the other forms that a user meets.
+
+**Lemma (Eventual equality of coefficients).** Let $R$ be a commutative ring and $n \ge 0$. For all finite sets $s \subseteq \mathbb{N}$ that are large enough, the coefficient of $X^n$ in $\prod_{i \in s} (1 - X^{i+1}) \in R[[X]]$ is $c_n$.
+
+*Proof.* "Large enough" means: for all $s$ in a set of the filter `Filter.atTop` on the finite sets, ordered by inclusion. The sets $s \supseteq \{0, \dots, n - 1\}$ form such a set, by `Filter.eventually_atTop`. For each of them the lemma on the coefficients of the finite products gives the coefficient $c_n$ in $\mathbb{Z}$, and the ring map $\mathbb{Z} \to R$ sends it to $c_n$ in $R$. $\square$
+
+**Proposition (The pentagonal series as a sum).** Let $R$ be a commutative ring with any topology, and give $R[[X]]$ the topology of coefficientwise convergence. Then $\sum_{k \in \mathbb{Z}} (-1)^k X^{\omega(k)}$ converges unconditionally to the pentagonal series.
+
+*Proof.* Fix $n$. Since $\omega$ is injective, at most one $k$ has $\omega(k) = n$. Let $t_0 = \{k\}$ if this $k$ exists, and $t_0 = \emptyset$ if not. For each finite $t \supseteq t_0$, the coefficient of $X^n$ in $\sum_{k \in t} (-1)^k X^{\omega(k)}$ is $c_n$. So each coefficient is eventually constant, and the argument of the formal theorem gives the convergence. $\square$
+
+**Definition (Euler function).** Let $R$ be a normed commutative ring. The *Euler function* is the map $E : R \to R$ with $E(x) = \sum_{n \ge 0} c_n x^n$, the value of the pentagonal series at $x$. Here the sum is the `∑'` of Mathlib: it is $0$ when the series does not converge.
+
+So $E$ is defined at each point, but it is the value of the series only where the series converges, for example for $\|x\| < 1$ in a complete ring.
+
+**Corollary (The product form).** Let $R$ be a complete normed commutative ring with $\|1\| = 1$, and let $\|x\| < 1$. Then $E(x) = \prod'_{n \ge 0} (1 - x^{n+1})$, where $\prod'$ is the product of Mathlib.
+
+*Proof.* A normed ring is a metric space, so it is Hausdorff, and an unconditional product has at most one limit. The theorem at a point gives the limit $E(x)$, so `HasProd.tprod_eq` gives $\prod' = E(x)$. $\square$
+
+**Proposition (The sum over the integers).** Let $R$ be a normed commutative ring and $x \in R$. Then $E(x) = \sum'_{k \in \mathbb{Z}} (-1)^k x^{\omega(k)}$.
+
+*Proof.* The map $\omega : \mathbb{Z} \to \mathbb{N}$ is injective, and $c_n x^n = 0$ when $n$ is not in the image of $\omega$. So `Function.Injective.tsum_eq` changes the sum over $n \in \mathbb{N}$ into the sum over $k \in \mathbb{Z}$ of $c_{\omega(k)} x^{\omega(k)} = (-1)^k x^{\omega(k)}$. The change of index keeps the summability in the two directions, so the equality also holds when the two sums are $0$. $\square$
+
+The equality has no hypothesis on $x$. For $\|x\| \ge 1$ both sides can be $0$ by the convention of `∑'`, and then the statement gives no information.
+
 ### Examples
 
 **Example (The first finite products).** For $s = \{0, 1, 2\}$,
@@ -112,6 +144,12 @@ The partial sums are $0.25$, $0.28125$, $0.2890625$, $0.28881836$, $0.28878784$,
 The module `Mathlib.Combinatorics.Enumerative.Pentagonal.PowerSeries` defines `PowerSeries.pentagonalSeries R` and proves `PowerSeries.WithPiTopology.hasProd_one_sub_X_pow` and `PowerSeries.WithPiTopology.tprod_one_sub_X_pow`. The topology of coefficientwise convergence is a scoped instance in the namespace `PowerSeries.WithPiTopology`, and `PowerSeries.WithPiTopology.tendsto_iff_coeff_tendsto` describes its convergent families.
 
 The module `Mathlib.Combinatorics.Enumerative.Pentagonal.EulerFunction` defines `eulerFunction` on a normed commutative ring. It proves `hasProd_eulerFunction` and `eulerFunction_eq_tprod` for the product, and `eulerFunction_eq_tsum_pentagonal` and `hasSum_eulerFunction_pentagonal` for the sum over $k \in \mathbb{Z}$ of $(-1)^k x^{\omega(k)}$. The form `eulerFunction_eq_tsum_pentagonal_pair` groups the terms of $-k$ and $k + 1$ in a sum over $\mathbb{N}$.
+
+- `eulerFunction`: the Euler function $E$ on a normed commutative ring, defined with `∑'`.
+- `eulerFunction_eq_tprod`: the corollary on the product form, for `‖x‖ < 1` in a complete ring.
+- `eulerFunction_eq_tsum_pentagonal`: the proposition on the sum over the integers, with no hypothesis on `x`.
+- `PowerSeries.WithPiTopology.hasSum_pentagonalSeries`: the pentagonal series as the sum of the terms $(-1)^k X^{\omega(k)}$ over $k \in \mathbb{Z}$.
+- `PowerSeries.coeff_prod_one_sub_X_pow_eventually_eq`: the lemma on the eventual equality of coefficients, with `Filter.atTop`.
 
 ### Exercises
 

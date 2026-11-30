@@ -10,6 +10,9 @@ explains:
   E3: [Finset.addConst, Finset.subConst, Finset.ruzsa_triangle_inequality_sub_sub_sub, Finset.ruzsa_triangle_inequality_sub_add_add, Finset.ruzsa_covering_add, Finset.pluennecke_petridis_inequality_add, Finset.pluennecke_ruzsa_inequality_nsmul_add, Finset.pluennecke_ruzsa_inequality_nsmul_sub_nsmul_add, Finset.addEnergy]
   E2: [Finset.mulConst, Finset.divConst, Finset.cast_addConst, Finset.cast_subConst, Finset.addConst_le_card, Finset.subConst_le_card, Finset.addConst_le_inv_dens, Finset.addConst_empty_left, Finset.addConst_empty_right, Finset.subConst_le_addConst_sq, Finset.addConst_le_subConst_sq, Finset.ruzsa_triangle_inequality_add_add_add, Finset.ruzsa_triangle_inequality_sub_add_sub, Finset.ruzsa_triangle_inequality_add_sub_sub, Finset.ruzsa_triangle_inequality_div_div_div, Finset.ruzsa_triangle_inequality_mul_mul_mul, Finset.pluennecke_petridis_inequality_mul, Finset.pluennecke_ruzsa_inequality_pow_mul, Finset.pluennecke_ruzsa_inequality_pow_div_pow_mul, Finset.pluennecke_ruzsa_inequality_nsmul_sub, Finset.pluennecke_ruzsa_inequality_nsmul_sub_nsmul_sub, Finset.ruzsa_covering_mul, Finset.mulEnergy, Finset.le_addEnergy, Finset.le_addEnergy_self, Finset.addEnergy_comm, Finset.addEnergy_mono, Finset.addEnergy_pos, Finset.addEnergy_eq_card_filter, Finset.addEnergy_eq_sum_sq, Finset.addEnergy_eq_sum_sq', Finset.card_sq_le_card_mul_addEnergy, Finset.le_card_add_mul_addEnergy]
   E1: auto
+lower:
+  Finset.mulEnergy: "the multiplicative form of Finset.addEnergy"
+  Finset.ruzsa_triangle_inequality_add_add_add: "a variant of Finset.ruzsa_triangle_inequality_sub_add_add, from the Plünnecke-Petridis lemma"
 families: []
 requires: [V03.C03, V03.C06, V05.C04]
 reads_with: []
@@ -59,7 +62,7 @@ For $x \in G$, let $r(x) = \#\{(a, b) \in A \times B : a + b = x\}$. A quadruple
 ::: mathlib
 `Finset.addEnergy` · `Mathlib.Combinatorics.Additive.Energy`
 
-`s.addEnergy t : ℕ` is the card of the finset of `((a, a'), (b, b'))` in `(s ×ˢ s) ×ˢ t ×ˢ t` with `a + b = a' + b'`, with the notation `E[s, t]`. The unfolding is `Finset.addEnergy_eq_card_filter`, and the sum of squares is `Finset.addEnergy_eq_sum_sq'` over `s + t`, or `Finset.addEnergy_eq_sum_sq` over a finite type. The trivial bounds are `Finset.le_addEnergy`, $|s||t| \le E[s, t]$, and `Finset.le_addEnergy_self`. The energy is symmetric, `Finset.addEnergy_comm`, and monotone, `Finset.addEnergy_mono`. The definition needs only an addition, not a group.
+`s.addEnergy t : ℕ` is the card of the finset of `((a, a'), (b, b'))` in `(s ×ˢ s) ×ˢ t ×ˢ t` with `a + b = a' + b'`, with the notation `E[s, t]`. The unfolding is `Finset.addEnergy_eq_card_filter`, and the sum of squares is `Finset.addEnergy_eq_sum_sq'` over `s + t`, or `Finset.addEnergy_eq_sum_sq` over a finite type. The trivial bounds are `Finset.le_addEnergy`, $|s||t| \le E[s, t]$, and `Finset.le_addEnergy_self`. The energy is symmetric, `Finset.addEnergy_comm`, and monotone, `Finset.addEnergy_mono`. The definition needs only an addition, not a group. The multiplicative form is `Finset.mulEnergy`, with the notation `Eₘ[s, t]`; Mathlib states the lemmas for it first.
 
 <?decl Finset.addEnergy?>
 :::

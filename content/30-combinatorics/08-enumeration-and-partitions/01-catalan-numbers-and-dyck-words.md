@@ -10,6 +10,12 @@ explains:
   E3: [catalan, catalan_succ, catalan_eq_centralBinom_div, succ_mul_catalan_eq_centralBinom, DyckWord, DyckWord.firstReturn, DyckWord.nest_insidePart_add_outsidePart, DyckWord.equivTree, DyckWord.card_dyckWord_semilength_eq_catalan, BinaryTree.treesOfNumNodesEq, BinaryTree.treesOfNumNodesEq_card_eq_catalan, Nat.largeSchroder]
   E2: [catalan_zero, catalan_one, catalan_two, catalan_three, catalan_succ', DyckWord.semilength, DyckWord.nest, DyckWord.insidePart, DyckWord.outsidePart, DyckWord.count_D_le_count_U, DyckWord.count_D_lt_count_U_of_lt_firstReturn, DyckWord.semilength_insidePart_add_semilength_outsidePart_add_one, DyckWord.firstReturn_add, DyckWord.toTree, DyckWord.ofTree, DyckWord.numNodes_toTree, DyckWord.equivTreesOfNumNodesEq, DyckWord.infix_of_le, BinaryTree.mem_treesOfNumNodesEq, BinaryTree.treesOfNumNodesEq_succ, BinaryTree.pairwiseNode, Nat.largeSchroder_succ, Nat.smallSchroder, Nat.smallSchroder_succ, Nat.smallSchroder_succ_eq_largeSchroder_div_two, Nat.two_mul_smallSchroder_succ, Nat.even_largeSchroder]
   E1: auto
+lower:
+  DyckWord.semilength: "the API of the structure DyckWord: the size by which DyckWord.card_dyckWord_semilength_eq_catalan counts"
+  DyckWord.toTree: "one of the two maps of the equivalence DyckWord.equivTree, which carries the content"
+  DyckWord.ofTree: "the inverse map of the equivalence DyckWord.equivTree"
+  DyckWord.equivTreesOfNumNodesEq: "the restriction of DyckWord.equivTree to one semilength, a step to DyckWord.card_dyckWord_semilength_eq_catalan"
+  Nat.smallSchroder_succ: "a recursion for Nat.smallSchroder that follows in a few lines from Nat.largeSchroder_succ"
 families: []
 requires: [V03.C03, V03.C06]
 reads_with: []
@@ -92,7 +98,15 @@ The definition uses `List.findIdx` on `range p.toList.length`: it is the first `
 
 *Proof.* Let $d_n$ be the number of Dyck words of semilength $n$. The empty word is the only one of semilength $0$, so $d_0 = 1$. By the lemma, $w \mapsto (p, q)$ is a bijection from the Dyck words of semilength $n + 1$ onto the pairs of Dyck words with semilengths $(i, n - i)$, $0 \le i \le n$. The inverse is $(p, q) \mapsto U p D q$. So $d_{n+1} = \sum_{i=0}^{n} d_i\, d_{n-i}$. This is the recursion of $C_n$ with the same start, so $d_n = C_n$ by strong induction. $\square$
 
-The same decomposition gives a bijection with binary trees. A binary tree is either empty or a node with a left and a right subtree. Send the empty word to the empty tree, and $U p D q$ to the node whose left subtree is the tree of $p$ and whose right subtree is the tree of $q$. The number of nodes is the semilength. So there are $C_n$ binary trees with $n$ nodes. For example $UUDDUD = U(UD)D(UD)$ goes to a root with two children, and $UDUDUD = U()D(UDUD)$ goes to a path of three nodes that always turns right.
+The same decomposition gives a bijection with binary trees. A binary tree is either empty or a node with a left and a right subtree.
+
+**Definition (Tree of a Dyck word).** The tree $T(w)$ of a Dyck word $w$ is the empty tree when $w$ is empty, and for $w = U p D q$ as in the lemma it is the node with the left subtree $T(p)$ and the right subtree $T(q)$. The word $W(t)$ of a binary tree $t$ is the empty word when $t$ is empty, and $U\, W(l)\, D\, W(r)$ when $t$ is a node with the subtrees $l$ and $r$.
+
+The recursion for $T$ is well founded, since $p$ and $q$ are shorter than $w$. These maps turn the count of Dyck words into a count of trees.
+
+**Corollary.** The maps $T$ and $W$ are inverse bijections, and the number of nodes of $T(w)$ is the semilength of $w$. So for each $n$, $T$ is a bijection from the Dyck words of semilength $n$ onto the binary trees with $n$ nodes, and there are $C_n$ binary trees with $n$ nodes.
+
+*Proof.* By the uniqueness in the lemma, $W(T(w)) = w$ by induction on the length of $w$, and $T(W(t)) = t$ by induction on $t$. The number of nodes of $T(U p D q)$ is $1 + |p| + |q| = |w|$ by the lemma, and the empty tree has $0$ nodes. $\square$ For example $UUDDUD = U(UD)D(UD)$ goes to a root with two children, and $UDUDUD = U()D(UDUD)$ goes to a path of three nodes that always turns right.
 
 ::: mathlib
 `DyckWord.equivTree` · `Mathlib.Combinatorics.Enumerative.DyckWord`
@@ -151,6 +165,14 @@ $L_n$ counts the lattice paths from $(0, 0)$ to $(n, n)$ with steps $(1, 0)$, $(
 <?decl Nat.largeSchroder?>
 :::
 
+The small numbers have a recursion of their own.
+
+**Proposition.** For $n \ge 2$, $s_n = 3 s_{n-1} + 2 \sum_{i=1}^{n-2} s_i\, s_{n-1-i}$.
+
+*Proof.* For $k \ge 1$, $L_k = 2 s_k$, and $L_0 = 1$. In the recursion $L_n = L_{n-1} + \sum_{i=0}^{n-1} L_i L_{n-1-i}$, the terms $i = 0$ and $i = n - 1$ are both $L_{n-1}$, so $L_n = 3 L_{n-1} + \sum_{i=1}^{n-2} L_i L_{n-1-i}$. All indices here are at least $1$, so this is $2 s_n = 6 s_{n-1} + 4 \sum_{i=1}^{n-2} s_i s_{n-1-i}$. Divide by $2$. $\square$
+
+For example $s_4 = 3 \cdot 11 + 2(s_1 s_2 + s_2 s_1) = 33 + 12 = 45$.
+
 ### Examples
 
 **Example (A check of the closed form).** For $n = 10$, $\binom{20}{10} = 184756 = 11 \cdot 16796$, so $C_{10} = 16796$, as in the table. The reflection form gives $\binom{20}{10} - \binom{20}{9} = 184756 - 167960 = 16796$.
@@ -168,6 +190,11 @@ This is $5 = C_0 C_2 + C_1 C_1 + C_2 C_0 = 2 + 1 + 2$.
 ### The library around it
 
 The Catalan files prove two counts, for Dyck words and for binary trees. The TODO of `Mathlib.Combinatorics.Enumerative.Catalan.Basic` asks for more: the index of this edition has no declaration that the Catalan numbers count triangulations of polygons, noncrossing partitions or permutations that avoid a pattern. Dyck words also carry a partial order: `p ≤ q` holds when `p` is reached from `q` by taking inside and outside parts, and `DyckWord.infix_of_le` says that `p` is then an infix of `q`. This order is used for well-founded recursion on Dyck words.
+
+- `DyckWord.semilength`: the semilength of a Dyck word, the count of the letters `D`.
+- `DyckWord.toTree` and `DyckWord.ofTree`: the maps $T$ and $W$ of the definition, the two halves of `DyckWord.equivTree`.
+- `DyckWord.equivTreesOfNumNodesEq`: the equivalence `{ p // p.semilength = n } ≃ treesOfNumNodesEq n` of the corollary.
+- `Nat.smallSchroder_succ`: for `1 < n`, `(n + 1).smallSchroder = 3 * n.smallSchroder + 2 * ∑ i ∈ Ioo 0 (n - 1), (i + 1).smallSchroder * (n - i).smallSchroder`; with the shift of the index of Mathlib, this is the proposition above.
 
 Common errors of a learner:
 

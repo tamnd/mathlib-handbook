@@ -8,8 +8,13 @@ modules:
   - Mathlib.Combinatorics.SetFamily.KruskalKatona
 explains:
   E3: [Finset.shadow, Finset.upShadow, Finset.Colex.IsInitSeg, Finset.Colex.initSeg, UV.compress, UV.compression, Finset.kruskal_katona, Finset.kruskal_katona_lovasz_form]
-  E2: [Finset.mem_shadow_iff, Finset.mem_upShadow_iff, Finset.shadow_mono, Finset.shadow_compls, Set.Sized.shadow, Finset.Colex.le_def, Finset.Colex.toColex_lt_toColex_iff_max'_mem, Finset.geomSum_lt_geomSum_iff_toColex_lt_toColex, Finset.Colex.IsInitSeg.total, Finset.Colex.shadow_initSeg, Finset.orderIsoColex, UV.IsCompressed, UV.card_compression, UV.compress_injOn, Set.Sized.uvCompression, UV.shadow_compression_subset_compression_shadow, UV.card_shadow_compression_le, Finset.UV.toColex_compress_lt_toColex, Finset.UV.isInitSeg_of_compressed, Finset.iterated_kk]
+  E2: [Finset.mem_shadow_iff, Finset.mem_upShadow_iff, Finset.shadow_mono, Finset.shadow_compls, Set.Sized.shadow, Finset.Colex.le_def, Finset.Colex.toColex_lt_toColex_iff_max'_mem, Finset.geomSum_lt_geomSum_iff_toColex_lt_toColex, Finset.Colex.IsInitSeg.total, Finset.Colex.shadow_initSeg, Finset.orderIsoColex, UV.IsCompressed, UV.card_compression, UV.compress_injOn, Set.Sized.uvCompression, UV.shadow_compression_subset_compression_shadow, UV.card_shadow_compression_le, Finset.UV.toColex_compress_lt_toColex, Finset.UV.isInitSeg_of_compressed, Finset.iterated_kk, Finset.Colex.forall_lt_mono, Finset.geomSum_le_geomSum_iff_toColex_le_toColex]
   E1: auto
+lower:
+  UV.card_compression: "a technical step of the proof of Finset.kruskal_katona: a compression keeps the size of the family"
+  UV.card_shadow_compression_le: "a technical step of the proof of Finset.kruskal_katona: a compression does not make the shadow larger"
+  Finset.Colex.forall_lt_mono: "the API of the colex order Finset.Colex: a strict upper bound on the elements passes down the order"
+  Finset.geomSum_le_geomSum_iff_toColex_le_toColex: "the form with the non-strict order of Finset.geomSum_lt_geomSum_iff_toColex_lt_toColex"
 families: []
 requires: [V03.C03, V03.C06, V04.C01]
 reads_with: []
@@ -72,6 +77,18 @@ Mathlib defines `UV.compress u v a` in any generalized Boolean algebra: it is `(
 
 ### Theorems and proofs
 
+Two facts on the colex order come first. The first one is the comparison of the Definitions with any base in place of $2$.
+
+**Lemma.** Let $n \ge 2$ and let $A$ and $B$ be finite sets of natural numbers. Then $\sum_{a \in A} n^a \le \sum_{b \in B} n^b$ holds exactly when $A \le_C B$.
+
+*Proof.* Let $A <_C B$, and let $c \in B$ be the largest element of $A \mathbin{\triangle} B$. The elements above $c$ are common to $A$ and $B$, and the elements of $A$ below $c$ contribute at most $n^0 + \cdots + n^{c-1} = (n^c - 1)/(n - 1) < n^c$. So the sum for $A$ is strictly smaller. Since $<_C$ is a linear order, this gives the strict equivalence. The non-strict statement is its negation with $A$ and $B$ exchanged, because $A \le_C B$ is the negation of $B <_C A$. $\square$
+
+**Lemma.** Let $A \le_C B$, and let each element of $B$ be smaller than $a$. Then each element of $A$ is smaller than $a$.
+
+*Proof.* Let $x \in A$. If $x \in B$, then $x < a$. Otherwise $x \in A \setminus B$, and the order gives $y \in B \setminus A$ with $x \le y$. Then $x \le y < a$. $\square$
+
+The second lemma uses only the description of `Finset.Colex.le_def`, so it holds for any partial order on the ground set.
+
 **Lemma (Compression keeps the size).** $|C_{UV}(\mathcal{A})| = |\mathcal{A}|$. If $\mathcal{A}$ is $r$-uniform, so is $C_{UV}(\mathcal{A})$.
 
 *Proof.* Call the two parts of the definition $\mathcal{P}$ and $\mathcal{Q}$. The members of $\mathcal{Q}$ are not in $\mathcal{A}$, and $\mathcal{P} \subseteq \mathcal{A}$, so the parts are disjoint. The members of $\mathcal{A}$ outside $\mathcal{P}$ are the sets $A \in \mathcal{A}$ with $C_{UV}(A) \notin \mathcal{A}$. For such $A$, $C_{UV}(A) \ne A$, so $A \cap U = \emptyset$ and $V \subseteq A$. On these sets $C_{UV}$ is injective: from $D = (A \cup U) \setminus V$ the set $A$ comes back as $(D \setminus U) \cup V$. So $C_{UV}$ maps $\mathcal{A} \setminus \mathcal{P}$ bijectively onto $\mathcal{Q}$, and $|C_{UV}(\mathcal{A})| = |\mathcal{P}| + |\mathcal{Q}| = |\mathcal{A}|$. A moved set loses $|V|$ elements and gains $|U| = |V|$, so its size does not change. $\square$
@@ -133,6 +150,11 @@ The Mathlib form iterates: with `i ≤ r ≤ k ≤ n`, an `r`-sized family with 
 ### The library around it
 
 The shadow of an initial segment is again one (`Finset.Colex.shadow_initSeg`), and complements exchange the shadows (`Finset.shadow_compls`).
+
+- `Finset.geomSum_le_geomSum_iff_toColex_le_toColex`: for `2 ≤ n`, the inequality `∑ k ∈ s, n ^ k ≤ ∑ k ∈ t, n ^ k` holds exactly when `toColex s ≤ toColex t`; this is the first lemma.
+- `Finset.Colex.forall_lt_mono`: if `toColex s ≤ toColex t` and each element of `t` is below `a`, then each element of `s` is below `a`; this is the second lemma.
+- `UV.card_compression`: the family `𝓒 u v s` has the same card as `s`, for any `u` and `v`; this is the first lemma on compressions.
+- `UV.card_shadow_compression_le`: if for each `x ∈ u` there is `y ∈ v` such that `𝒜` is compressed for `(u.erase x, v.erase y)`, then `#(∂ (𝓒 u v 𝒜)) ≤ #(∂ 𝒜)`; this is the second lemma on compressions, and Mathlib states it with no other hypothesis on `u` and `v`.
 
 Common errors of a learner:
 

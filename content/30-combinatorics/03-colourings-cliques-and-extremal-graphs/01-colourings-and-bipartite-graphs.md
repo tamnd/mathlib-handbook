@@ -9,8 +9,21 @@ modules:
   - Mathlib.Combinatorics.SimpleGraph.Partition
 explains:
   E3: [SimpleGraph.Coloring, SimpleGraph.Colorable, SimpleGraph.chromaticNumber, SimpleGraph.IsBipartite, SimpleGraph.chromaticNumber_le_two_iff_isBipartite, SimpleGraph.isBipartite_iff_forall_walk_even_length, SimpleGraph.Walk.three_le_chromaticNumber_of_odd_loop, SimpleGraph.IsBipartite.four_mul_encard_edgeSet_le]
-  E2: [SimpleGraph.Coloring.mk, SimpleGraph.Coloring.valid, SimpleGraph.Coloring.colorClass, SimpleGraph.Coloring.colorClasses, SimpleGraph.Coloring.colorClasses_isPartition, SimpleGraph.selfColoring, SimpleGraph.colorable_of_fintype, SimpleGraph.Colorable.mono_left, SimpleGraph.Colorable.of_hom, SimpleGraph.colorable_iff_exists_bdd_nat_coloring, SimpleGraph.colorable_iff_forall_connectedComponent, SimpleGraph.chromaticNumber_le_iff_colorable, SimpleGraph.Colorable.chromaticNumber_le, SimpleGraph.chromaticNumber_eq_iff_colorable_not_colorable, SimpleGraph.chromaticNumber_le_card, SimpleGraph.chromaticNumber_top, SimpleGraph.chromaticNumber_top_eq_top_of_infinite, SimpleGraph.chromaticNumber_bot, SimpleGraph.chromaticNumber_eq_card_iff, SimpleGraph.two_le_chromaticNumber_of_adj, SimpleGraph.IsClique.card_le_chromaticNumber, SimpleGraph.cliqueNum_le_chromaticNumber, SimpleGraph.CompleteBipartiteGraph.chromaticNumber, SimpleGraph.chromaticNumber_pathGraph, SimpleGraph.chromaticNumber_cycleGraph_of_odd, SimpleGraph.chromaticNumber_cycleGraph_of_even, SimpleGraph.cycleGraph.tricoloring, SimpleGraph.Coloring.even_length_iff_congr, SimpleGraph.IsBipartiteWith, SimpleGraph.IsBipartiteWith.disjoint, SimpleGraph.IsBipartiteWith.mem_of_adj, SimpleGraph.isBipartite_iff_exists_isBipartiteWith, SimpleGraph.chromaticNumber_eq_two_iff, SimpleGraph.IsBipartiteWith.encard_edgeSet_le, SimpleGraph.isBipartiteWith_sum_degrees_eq_card_edges, SimpleGraph.between, SimpleGraph.bipartiteDoubleCover]
+  E2: [SimpleGraph.Coloring.mk, SimpleGraph.Coloring.valid, SimpleGraph.Coloring.colorClass, SimpleGraph.Coloring.colorClasses, SimpleGraph.Coloring.colorClasses_isPartition, SimpleGraph.selfColoring, SimpleGraph.colorable_of_fintype, SimpleGraph.Colorable.mono_left, SimpleGraph.Colorable.of_hom, SimpleGraph.colorable_iff_exists_bdd_nat_coloring, SimpleGraph.colorable_iff_forall_connectedComponent, SimpleGraph.chromaticNumber_le_iff_colorable, SimpleGraph.Colorable.chromaticNumber_le, SimpleGraph.chromaticNumber_eq_iff_colorable_not_colorable, SimpleGraph.chromaticNumber_le_card, SimpleGraph.chromaticNumber_top, SimpleGraph.chromaticNumber_top_eq_top_of_infinite, SimpleGraph.chromaticNumber_bot, SimpleGraph.chromaticNumber_eq_card_iff, SimpleGraph.two_le_chromaticNumber_of_adj, SimpleGraph.IsClique.card_le_chromaticNumber, SimpleGraph.cliqueNum_le_chromaticNumber, SimpleGraph.CompleteBipartiteGraph.chromaticNumber, SimpleGraph.chromaticNumber_pathGraph, SimpleGraph.chromaticNumber_cycleGraph_of_odd, SimpleGraph.chromaticNumber_cycleGraph_of_even, SimpleGraph.cycleGraph.tricoloring, SimpleGraph.Coloring.even_length_iff_congr, SimpleGraph.IsBipartiteWith, SimpleGraph.IsBipartiteWith.disjoint, SimpleGraph.IsBipartiteWith.mem_of_adj, SimpleGraph.isBipartite_iff_exists_isBipartiteWith, SimpleGraph.chromaticNumber_eq_two_iff, SimpleGraph.IsBipartiteWith.encard_edgeSet_le, SimpleGraph.isBipartiteWith_sum_degrees_eq_card_edges, SimpleGraph.between, SimpleGraph.bipartiteDoubleCover, SimpleGraph.isBipartiteWith_sum_degrees_eq, SimpleGraph.isBipartiteWith_sum_degrees_eq_card_edges', SimpleGraph.completeBipartiteGraph_isContained_iff, SimpleGraph.Partition, SimpleGraph.Partition.PartsCardLe, SimpleGraph.Coloring.toPartition, SimpleGraph.Partition.toColoring, SimpleGraph.partitionable_iff_colorable]
   E1: auto
+lower:
+  SimpleGraph.between: "a construction of the module: it keeps the edges of G between two sets, and SimpleGraph.between_isBipartiteWith makes it bipartite"
+  SimpleGraph.bipartiteDoubleCover: "a construction that makes each graph bipartite, used in Section 3 for SimpleGraph.two_mul_extremalNumber_le_zarankiewicz_symm"
+  SimpleGraph.isBipartite_iff_exists_isBipartiteWith: "the link between the colouring form SimpleGraph.IsBipartite and the form with sets SimpleGraph.IsBipartiteWith"
+  SimpleGraph.isBipartiteWith_sum_degrees_eq_card_edges: "the bipartite form of the degree sum formula SimpleGraph.sum_degrees_eq_twice_card_edges"
+  SimpleGraph.isBipartiteWith_sum_degrees_eq_card_edges': "the form of SimpleGraph.isBipartiteWith_sum_degrees_eq_card_edges for the second set"
+  SimpleGraph.isBipartiteWith_sum_degrees_eq: "a corollary of SimpleGraph.isBipartiteWith_sum_degrees_eq_card_edges and its form for the second set"
+  SimpleGraph.completeBipartiteGraph_isContained_iff: "the translation of a copy of a complete bipartite graph into two sets with all edges between them"
+  SimpleGraph.Partition: "the form of SimpleGraph.Coloring without names for the colours"
+  SimpleGraph.Partition.PartsCardLe: "the bound on the number of parts in the definition SimpleGraph.Partitionable"
+  SimpleGraph.Coloring.toPartition: "one half of the translation that proves SimpleGraph.partitionable_iff_colorable"
+  SimpleGraph.Partition.toColoring: "the other half of the translation that proves SimpleGraph.partitionable_iff_colorable"
+  SimpleGraph.partitionable_iff_colorable: "the statement that the partition form agrees with SimpleGraph.Colorable"
 families: []
 requires: [V30.C01, V30.C02, V03.C03, V04.C01]
 reads_with: []
@@ -68,6 +81,14 @@ This section computes the chromatic numbers of complete graphs, cycles and the P
 
 <?decl SimpleGraph.IsBipartite?>
 :::
+
+**Definition (Bipartition).** Disjoint sets $s, t \subseteq V$ form a bipartition of $G$ when each edge of $G$ has one end in $s$ and the other end in $t$. For any sets $s$ and $t$, the graph $G[s, t]$ between $s$ and $t$ keeps the edges of $G$ with one end in $s$ and one end in $t$. The bipartite double cover of $G$ has the vertex set $V \times \{1, 2\}$, with $(v, i) \sim (w, j)$ when $v \sim w$ and $i \ne j$.
+
+The graph between two disjoint sets is bipartite with these sets. The double cover is bipartite with the two copies of $V$, and it has $2|E(G)|$ edges. Section 3 uses it to compare graphs with bipartite graphs.
+
+**Definition (Partition of a graph).** A partition of $G$ is a partition of $V$ into nonempty independent sets, its parts. The graph is $n$-partite when it has a partition with at most $n$ parts.
+
+A partition is a colouring that does not name its colours. The colour classes of a colouring $c$ form a partition. Conversely, a partition $P$ gives a colouring with the set of colours $P$: each vertex gets its own part.
 
 ### Theorems and proofs
 
@@ -141,6 +162,24 @@ The bound is attained by $K_{a, n-a}$ with $a = \lfloor n/2 \rfloor$, which has 
 <?decl SimpleGraph.IsBipartite.four_mul_encard_edgeSet_le?>
 :::
 
+**Proposition.** $G$ is bipartite if and only if it has a bipartition.
+
+*Proof.* A $2$-colouring gives the bipartition by its two colour classes. Conversely, for a bipartition $s, t$, colour the vertices of $s$ with $0$ and all other vertices with $1$. An edge has one end in $s$ and the other end in $t$, which is disjoint from $s$, so its ends get different colours. $\square$
+
+**Proposition.** Let $s, t$ be a finite bipartition of $G$. Then $\sum_{v \in s} \deg(v) = \sum_{w \in t} \deg(w) = |E(G)|$.
+
+*Proof.* Count the pairs $(v, e)$ with $v \in s$ and $e$ an edge at $v$. For a fixed $v$ there are $\deg(v)$ of them. For a fixed edge $e$ there is exactly one, since $e$ has exactly one end in $s$. The same count works for $t$. $\square$
+
+This is a bipartite form of the degree sum formula $\sum_v \deg(v) = 2|E|$ of Chapter 1: the edges are counted once from each side.
+
+**Proposition.** Let $A$ and $B$ be finite types. The graph $G$ contains a copy of $K_{A,B}$ if and only if $V$ has sets $L$ and $R$ with $|L| = |A|$ and $|R| = |B|$ such that each vertex of $L$ is adjacent to each vertex of $R$.
+
+*Proof.* A copy is an injective homomorphism $f$. Take $L = f(A)$ and $R = f(B)$. Their sizes are right since $f$ is injective, and $f$ maps the edges $ab$ to edges. Conversely, the adjacency forces $L \cap R = \emptyset$, since $G$ has no loop. Bijections $A \to L$ and $B \to R$ then give an injective map from $A \sqcup B$, and it is a homomorphism. $\square$
+
+**Proposition.** $G$ is $n$-partite if and only if $G$ is $n$-colourable.
+
+*Proof.* An $n$-colouring has at most $n$ nonempty colour classes, and they form a partition. A partition with $m \le n$ parts gives a colouring with its $m$ parts as colours, and an injection of the parts into $\{1, \ldots, n\}$ renames the colours. $\square$
+
 **Theorem (Greedy colouring).** A finite graph with maximum degree $\Delta$ satisfies $\chi(G) \le \Delta + 1$.
 
 *Proof.* List the vertices as $v_1, \ldots, v_n$, and colour them in this order with colours in $\{0, 1, \ldots, \Delta\}$. When $v_i$ is reached, at most $\deg(v_i) \le \Delta$ of its neighbours already have a colour, so they use at most $\Delta$ of the $\Delta + 1$ colours. Give $v_i$ the least colour that none of them uses. Each edge $v_i v_j$ with $i < j$ is then proper, since $v_j$ avoided the colour of $v_i$. $\square$
@@ -160,6 +199,19 @@ The index of this edition has no declaration for the greedy bound $\chi(G) \le \
 `Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex` has the definitions and the general bounds, `Mathlib.Combinatorics.SimpleGraph.Coloring.Constructions` has the parity arguments and the paths and cycles, and `Mathlib.Combinatorics.SimpleGraph.Bipartite` has the bipartitions and the edge bounds. Trees and forests are bipartite by `SimpleGraph.IsTree.isBipartite` of the previous chapter. The Turán graph has a colouring with $r$ colours, `SimpleGraph.Coloring.turanGraph`, used in Section 2.
 
 The module `Mathlib.Combinatorics.SimpleGraph.Partition` treats colourings that do not name their colours. A `SimpleGraph.Partition G` is a partition `P.parts` of the vertex set (`SimpleGraph.Partition.isPartition`) into independent sets (`SimpleGraph.Partition.independent`). Each vertex lies in one part `P.partOfVertex v`, and adjacent vertices lie in different parts (`SimpleGraph.Partition.partOfVertex_ne_of_adj`). The colour classes of a colouring form a partition, `SimpleGraph.Coloring.toPartition`, and a partition is a colouring by its own parts, `SimpleGraph.Partition.toColoring`. So a graph has a partition into at most $n$ parts, `G.Partitionable n`, exactly when it is $n$-colourable (`SimpleGraph.partitionable_iff_colorable`). The module `Mathlib.Combinatorics.SimpleGraph.Coloring.VertexColoring` has no declarations of its own.
+
+- `SimpleGraph.isBipartite_iff_exists_isBipartiteWith`: `G.IsBipartite ↔ ∃ s t, G.IsBipartiteWith s t`.
+- `SimpleGraph.isBipartiteWith_sum_degrees_eq_card_edges`: for finsets `s`, `t` with `G.IsBipartiteWith ↑s ↑t`, the sum of `G.degree v` over `s` is `G.edgeFinset.card`.
+- `SimpleGraph.isBipartiteWith_sum_degrees_eq_card_edges'`: the same sum over `t`.
+- `SimpleGraph.isBipartiteWith_sum_degrees_eq`: the sums over `s` and `t` agree, for a locally finite graph.
+- `SimpleGraph.completeBipartiteGraph_isContained_iff`: a copy of `completeBipartiteGraph α β` exists if and only if there are finsets `left` and `right` of the right sizes with `G.IsCompleteBetween ↑left ↑right`.
+- `SimpleGraph.between`: the graph `G.between s t`, with `SimpleGraph.between_adj` and `SimpleGraph.between_isBipartiteWith`.
+- `SimpleGraph.bipartiteDoubleCover`: a graph on `V ⊕ V` that joins `inl v` and `inr w` when `G.Adj v w`, with `SimpleGraph.isBipartite_bipartiteDoubleCover`.
+- `SimpleGraph.Partition`: a structure with the fields `parts`, `isPartition` and `independent`.
+- `SimpleGraph.Partition.PartsCardLe`: `P.PartsCardLe n` says that `P.parts` is finite with at most `n` elements.
+- `SimpleGraph.Coloring.toPartition`: the partition of a colouring into its colour classes.
+- `SimpleGraph.Partition.toColoring`: the colouring `G.Coloring ↑P.parts` of a partition.
+- `SimpleGraph.partitionable_iff_colorable`: `G.Partitionable n ↔ G.Colorable n`.
 
 Common errors of a learner:
 

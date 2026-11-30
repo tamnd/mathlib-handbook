@@ -11,6 +11,8 @@ explains:
   E3: [IsAddFreimanHom, SimpleGraph.triangle_counting, corners_theorem_nat, roth_3ap_theorem_nat]
   E2: [IsAddFreimanIso, isAddFreimanHom_one_iff, isAddFreimanHom_two, IsAddFreimanHom.comp, IsAddFreimanIso.isAddFreimanHom, Fin.isAddFreimanIso_Iic, Fin.isAddFreimanIso_Iio, ThreeAPFree.of_image, IsCornerFree.of_image, IsAddFreimanHom.threeAPFree, SimpleGraph.triangle_counting']
   E1: auto
+lower:
+  IsAddFreimanIso: "the API of the definition IsAddFreimanHom: the form that is a bijection and keeps the relations in both directions"
 families: []
 requires: [V30.C01, V30.C03, V03.C03, V03.C06]
 reads_with: []

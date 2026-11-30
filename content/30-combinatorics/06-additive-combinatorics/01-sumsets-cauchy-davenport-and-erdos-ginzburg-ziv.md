@@ -7,8 +7,15 @@ modules:
   - Mathlib.Combinatorics.Additive.ErdosGinzburgZiv
 explains:
   E3: [ZMod.cauchy_davenport, cauchy_davenport_add_of_linearOrder_isCancelAdd, cauchy_davenport_minOrder_add, Finset.addDysonETransform, Int.erdos_ginzburg_ziv, ZMod.erdos_ginzburg_ziv]
-  E2: [cauchy_davenport_mul_of_linearOrder_isCancelMul, cauchy_davenport_minOrder_mul, cauchy_davenport_of_isAddTorsionFree, cauchy_davenport_of_isMulTorsionFree, Finset.mulDysonETransform, Finset.addDysonETransform.subset, Finset.addDysonETransform.card, Finset.addDysonETransform_idem, Finset.addDysonETransform.vadd_finset_snd_subset_fst, Finset.addETransformLeft, Finset.addETransformRight, Finset.addETransformLeft.fst_add_snd_subset, Finset.addETransformRight.fst_add_snd_subset, Finset.AddETransform.card, Finset.mulETransformLeft, Finset.mulETransformRight, Int.erdos_ginzburg_ziv_multiset, ZMod.erdos_ginzburg_ziv_multiset]
+  E2: [cauchy_davenport_mul_of_linearOrder_isCancelMul, cauchy_davenport_minOrder_mul, cauchy_davenport_of_isAddTorsionFree, cauchy_davenport_of_isMulTorsionFree, Finset.mulDysonETransform, Finset.addDysonETransform.subset, Finset.addDysonETransform.card, Finset.addDysonETransform_idem, Finset.addDysonETransform.vadd_finset_snd_subset_fst, Finset.addETransformLeft, Finset.addETransformRight, Finset.addETransformLeft.fst_add_snd_subset, Finset.addETransformRight.fst_add_snd_subset, Finset.AddETransform.card, Finset.mulETransformLeft, Finset.mulETransformRight, Int.erdos_ginzburg_ziv_multiset, ZMod.erdos_ginzburg_ziv_multiset, Finset.MulETransform.card]
   E1: auto
+lower:
+  cauchy_davenport_mul_of_linearOrder_isCancelMul: "the multiplicative form of cauchy_davenport_add_of_linearOrder_isCancelAdd"
+  cauchy_davenport_minOrder_mul: "the multiplicative form of cauchy_davenport_minOrder_add, with the same proof"
+  Finset.mulDysonETransform: "the multiplicative form of Finset.addDysonETransform"
+  Finset.mulETransformLeft: "one of the pair of e-transforms for non-commutative groups, a tool of the proof of cauchy_davenport_minOrder_mul"
+  Finset.mulETransformRight: "one of the pair of e-transforms for non-commutative groups, a tool of the proof of cauchy_davenport_minOrder_mul"
+  Finset.MulETransform.card: "the size identity for the pair Finset.mulETransformLeft and Finset.mulETransformRight, a step of a proof"
 families: []
 requires: [V03.C03, V03.C06, V05.C04, V12.C01]
 reads_with: []
@@ -52,6 +59,13 @@ $$|A'| + |B'| = |A \cup (e + B)| + |A \cap (e + B)| = |A| + |e + B| = |A| + |B|.
 
 <?decl Finset.addDysonETransform?>
 :::
+
+**Lemma (The pair of e-transforms).** Let $G$ be a group, let $S, T \subseteq G$ be finite and let $e \in G$. Put $(S_1, T_1) = (S \cap Se, T \cup e^{-1}T)$ and $(S_2, T_2) = (S \cup Se, T \cap e^{-1}T)$. Then $S_1 T_1 \subseteq ST$, $S_2 T_2 \subseteq ST$ and
+$$|S_1| + |T_1| + |S_2| + |T_2| = 2(|S| + |T|).$$
+
+*Proof.* Let $x \in S_1$ and $y \in T_1$. If $y \in T$, then $xy \in ST$. If $y = e^{-1} t$ with $t \in T$, then $x = s e$ with $s \in S$, and $xy = st$. The case of $S_2 T_2$ is the same with the roles exchanged. For the sizes, $|X \cap Y| + |X \cup Y| = |X| + |Y|$, and $|Se| = |S|$, $|e^{-1}T| = |T|$. $\square$
+
+So one of the two transforms does not decrease $|S| + |T|$; this replaces the Dyson e-transform in the proof for non-commutative groups. In Mathlib, the size statement is `Finset.MulETransform.card`.
 
 ### Theorems and proofs
 

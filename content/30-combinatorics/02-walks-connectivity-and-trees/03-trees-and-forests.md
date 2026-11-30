@@ -3,10 +3,16 @@ title: Trees and forests
 kind: theory
 modules:
   - Mathlib.Combinatorics.SimpleGraph.Acyclic
+  - Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+  - Mathlib.Combinatorics.SimpleGraph.Star
 explains:
-  E3: [SimpleGraph.IsAcyclic, SimpleGraph.IsTree, SimpleGraph.isAcyclic_iff_subsingleton_path, SimpleGraph.IsTree.card_edgeFinset, SimpleGraph.IsTree.exists_ne_and_degree_eq_one, SimpleGraph.Connected.exists_isTree_le, SimpleGraph.isTree_iff_connected_and_card]
-  E2: [SimpleGraph.IsTree.mk, SimpleGraph.IsTree.connected, SimpleGraph.IsTree.isAcyclic, SimpleGraph.isTree_iff, SimpleGraph.isAcyclic_iff_forall_not_isCycle, SimpleGraph.not_isAcyclic_iff_exists_isCycle, SimpleGraph.IsAcyclic.subsingleton_path, SimpleGraph.IsTree.existsUnique_path, SimpleGraph.isTree_iff_existsUnique_path, SimpleGraph.IsBridge, SimpleGraph.isBridge_iff, SimpleGraph.adj_and_reachable_delete_edges_iff_exists_cycle, SimpleGraph.isAcyclic_iff_forall_adj_isBridge, SimpleGraph.IsTree.ncard_edgeSet_add_one, SimpleGraph.isTree_iff_isAcyclic_and_ncard_edgeSet_add_one_eq_card, SimpleGraph.IsAcyclic.ncard_edgeSet_add_card_connectedComponent, SimpleGraph.IsAcyclic.ncard_edgeSet_add_one_le_card, SimpleGraph.Connected.card_vert_le_card_edgeSet_add_one, SimpleGraph.exists_isCycle_of_card_le, SimpleGraph.IsTree.exists_vert_degree_one_of_nontrivial, SimpleGraph.IsTree.minDegree_eq_one_of_nontrivial, SimpleGraph.isTree_iff_minimal_connected, SimpleGraph.isTree_iff_maximal_isAcyclic, SimpleGraph.maximal_isAcyclic_iff_isTree, SimpleGraph.Connected.exists_isTree_le_of_le_of_isAcyclic, SimpleGraph.exists_isAcyclic_reachable_eq_le, SimpleGraph.IsAcyclic.anti, SimpleGraph.IsAcyclic.induce, SimpleGraph.isAcyclic_bot, SimpleGraph.IsAcyclic.isPath_iff_isTrail, SimpleGraph.IsAcyclic.isTree_connectedComponent, SimpleGraph.IsTree.isBipartite, SimpleGraph.IsAcyclic.isBipartite, SimpleGraph.IsTree.colorable_two, SimpleGraph.IsTree.dist_eq_dist_add_one_of_adj, SimpleGraph.IsAcyclic.cliqueFree_three, SimpleGraph.isTree_pathGraph]
+  E3: [SimpleGraph.IsAcyclic, SimpleGraph.IsTree, SimpleGraph.isAcyclic_iff_subsingleton_path, SimpleGraph.IsTree.card_edgeFinset, SimpleGraph.IsTree.exists_ne_and_degree_eq_one, SimpleGraph.Connected.exists_isTree_le, SimpleGraph.isTree_iff_connected_and_card, SimpleGraph.isBridge_iff_forall_cycle_notMem]
+  E2: [SimpleGraph.IsTree.mk, SimpleGraph.IsTree.connected, SimpleGraph.IsTree.isAcyclic, SimpleGraph.isTree_iff, SimpleGraph.isAcyclic_iff_forall_not_isCycle, SimpleGraph.not_isAcyclic_iff_exists_isCycle, SimpleGraph.IsAcyclic.subsingleton_path, SimpleGraph.IsTree.existsUnique_path, SimpleGraph.isTree_iff_existsUnique_path, SimpleGraph.IsBridge, SimpleGraph.isBridge_iff, SimpleGraph.adj_and_reachable_delete_edges_iff_exists_cycle, SimpleGraph.isAcyclic_iff_forall_adj_isBridge, SimpleGraph.IsTree.ncard_edgeSet_add_one, SimpleGraph.isTree_iff_isAcyclic_and_ncard_edgeSet_add_one_eq_card, SimpleGraph.IsAcyclic.ncard_edgeSet_add_card_connectedComponent, SimpleGraph.IsAcyclic.ncard_edgeSet_add_one_le_card, SimpleGraph.Connected.card_vert_le_card_edgeSet_add_one, SimpleGraph.exists_isCycle_of_card_le, SimpleGraph.IsTree.exists_vert_degree_one_of_nontrivial, SimpleGraph.IsTree.minDegree_eq_one_of_nontrivial, SimpleGraph.isTree_iff_minimal_connected, SimpleGraph.isTree_iff_maximal_isAcyclic, SimpleGraph.maximal_isAcyclic_iff_isTree, SimpleGraph.Connected.exists_isTree_le_of_le_of_isAcyclic, SimpleGraph.exists_isAcyclic_reachable_eq_le, SimpleGraph.IsAcyclic.anti, SimpleGraph.IsAcyclic.induce, SimpleGraph.isAcyclic_bot, SimpleGraph.IsAcyclic.isPath_iff_isTrail, SimpleGraph.IsAcyclic.isTree_connectedComponent, SimpleGraph.IsTree.isBipartite, SimpleGraph.IsAcyclic.isBipartite, SimpleGraph.IsTree.colorable_two, SimpleGraph.IsTree.dist_eq_dist_add_one_of_adj, SimpleGraph.IsAcyclic.cliqueFree_three, SimpleGraph.isTree_pathGraph, SimpleGraph.isTree_starGraph]
   E1: auto
+lower:
+  SimpleGraph.IsBridge: "the definition behind SimpleGraph.isBridge_iff_forall_cycle_notMem, which is at E3 in this section"
+  SimpleGraph.isTree_iff_existsUnique_path: "the form for trees of SimpleGraph.isAcyclic_iff_subsingleton_path, which is at E3 in this section"
+  SimpleGraph.isTree_starGraph: "a short check that the star graph of Chapter 1, Section 3 is connected and has no cycle"
 families: []
 requires: [V30.C01, V03.C03, V03.C04, V04.C01]
 reads_with: []
@@ -51,11 +57,19 @@ This section proves the standard characterisations. A graph is a forest if and o
 
 ### Theorems and proofs
 
-**Lemma (Bridges and cycles).** An edge $e = s(u, v)$ of $G$ lies on a cycle if and only if $u$ and $v$ are joined by a walk in $G \setminus \{e\}$. So $e$ is a bridge if and only if it lies on no cycle.
+**Theorem (Bridges and cycles).** An edge $e = s(u, v)$ of $G$ lies on a cycle if and only if $u$ and $v$ are joined by a walk in $G \setminus \{e\}$. So $e$ is a bridge if and only if it lies on no cycle.
+
+::: mathlib
+`SimpleGraph.isBridge_iff_forall_cycle_notMem` · `Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected`
+
+For `e ∈ G.edgeSet`, `G.IsBridge e ↔ ∀ ⦃u⦄ (p : G.Walk u u), p.IsCycle → e ∉ p.edges`. The first sentence of the theorem is `SimpleGraph.adj_and_reachable_delete_edges_iff_exists_cycle`, and `SimpleGraph.isBridge_iff` unfolds the definition of `SimpleGraph.IsBridge`.
+
+<?decl SimpleGraph.isBridge_iff_forall_cycle_notMem?>
+:::
 
 *Proof.* If $e$ lies on a cycle $u = v_0, v_1 = v, v_2, \ldots, v_n = u$, then the walk $v_1, \ldots, v_n$ does not use $e$, since the edges of a cycle are pairwise different.
 
-Conversely, suppose $G \setminus \{e\}$ has a walk from $v$ to $u$. By Section 1 it has a path $q$ from $v$ to $u$. The path $q$ does not use $e$, since it lies in $G \setminus \{e\}$. Put the step from $u$ to $v$ in front of $q$. The closed walk $u, v, \ldots, u$ is a cycle: its edges are pairwise different, since $q$ is a path and $e$ is not an edge of $q$, and its vertices after the first are those of $q$, which are pairwise different. $\square$
+Conversely, suppose $G \setminus \{e\}$ has a walk from $v$ to $u$. By Section 1 it has a path $q$ from $v$ to $u$. The path $q$ does not use $e$, since it lies in $G \setminus \{e\}$. Put the step from $u$ to $v$ in front of $q$. The closed walk $u, v, \ldots, u$ is a cycle: its edges are pairwise different, since $q$ is a path and $e$ is not an edge of $q$, and its vertices after the first are those of $q$, which are pairwise different. The second sentence follows: $e$ is a bridge exactly when no such walk exists, so exactly when $e$ lies on no cycle. $\square$
 
 **Theorem (Unique paths).** A graph is acyclic if and only if any two vertices are joined by at most one path. A graph is a tree if and only if any two vertices are joined by exactly one path, and there is at least one vertex.
 
@@ -72,7 +86,7 @@ The second statement follows, since connectivity gives at least one path. $\squa
 ::: mathlib
 `SimpleGraph.isAcyclic_iff_subsingleton_path` · `Mathlib.Combinatorics.SimpleGraph.Acyclic`
 
-`G.IsAcyclic ↔ ∀ u v, Subsingleton (G.Path u v)`: between two vertices there is at most one path. The forward direction is `SimpleGraph.IsAcyclic.subsingleton_path`. The form for trees is `SimpleGraph.isTree_iff_existsUnique_path`, `G.IsTree ↔ Nonempty V ∧ ∀ v w, ∃! p : G.Walk v w, p.IsPath`, with the direction `SimpleGraph.IsTree.existsUnique_path`. The lemma on bridges is `SimpleGraph.adj_and_reachable_delete_edges_iff_exists_cycle` in `Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected`, with `SimpleGraph.isBridge_iff` for the definition of `SimpleGraph.IsBridge`, and `SimpleGraph.isAcyclic_iff_forall_adj_isBridge` says that a graph is acyclic if and only if each edge is a bridge.
+`G.IsAcyclic ↔ ∀ u v, Subsingleton (G.Path u v)`: between two vertices there is at most one path. The forward direction is `SimpleGraph.IsAcyclic.subsingleton_path`. The form for trees is `SimpleGraph.isTree_iff_existsUnique_path`, `G.IsTree ↔ Nonempty V ∧ ∀ v w, ∃! p : G.Walk v w, p.IsPath`, with the direction `SimpleGraph.IsTree.existsUnique_path`. The theorem on bridges and cycles gives `SimpleGraph.isAcyclic_iff_forall_adj_isBridge`, which says that a graph is acyclic if and only if each edge is a bridge.
 
 <?decl SimpleGraph.isAcyclic_iff_subsingleton_path?>
 :::
@@ -111,7 +125,7 @@ For a tree on a nontrivial type with finitely many edges and finite degrees: `�
 
 **Theorem (Spanning trees).** Each finite connected graph $G$ has a spanning tree. So a connected graph on $n$ vertices has at least $n - 1$ edges.
 
-*Proof.* Among the connected spanning subgraphs $H \le G$, of which $G$ is one, choose one with the least number of edges. Suppose $H$ has a cycle, and let $e$ be an edge on it. By the lemma on bridges, the ends of $e$ are joined by a walk in $H \setminus \{e\}$. So each walk in $H$ can avoid $e$: replace each use of $e$ by that walk. Hence $H \setminus \{e\}$ is connected, and it has fewer edges than $H$. This contradicts the choice. So $H$ is acyclic, and it is a spanning tree. It has $n - 1$ edges, all of them edges of $G$. $\square$
+*Proof.* Among the connected spanning subgraphs $H \le G$, of which $G$ is one, choose one with the least number of edges. Suppose $H$ has a cycle, and let $e$ be an edge on it. By the theorem on bridges and cycles, the ends of $e$ are joined by a walk in $H \setminus \{e\}$. So each walk in $H$ can avoid $e$: replace each use of $e$ by that walk. Hence $H \setminus \{e\}$ is connected, and it has fewer edges than $H$. This contradicts the choice. So $H$ is acyclic, and it is a spanning tree. It has $n - 1$ edges, all of them edges of $G$. $\square$
 
 ::: mathlib
 `SimpleGraph.Connected.exists_isTree_le` · `Mathlib.Combinatorics.SimpleGraph.Acyclic`
@@ -141,9 +155,17 @@ The same counts give: a graph on $n$ vertices with at least $n$ edges has a cycl
 
 The library colours $v$ by the parity of $d(r, v)$ for a root $r$, using `SimpleGraph.IsTree.dist_eq_dist_add_one_of_adj`. The results are `SimpleGraph.IsTree.isBipartite`, `SimpleGraph.IsAcyclic.isBipartite` and `SimpleGraph.IsTree.colorable_two`; Chapter 3 defines colourings. A forest has no triangle: `SimpleGraph.IsAcyclic.cliqueFree_three`.
 
+**Proposition (Stars are trees).** Let $r \in V$, and let $S_r$ be the star graph of Chapter 1, Section 3, with $v \sim w$ when $v \neq w$ and one of $v$ and $w$ is $r$. Then $S_r$ is a tree.
+
+*Proof.* The set $V$ contains $r$, and each vertex $v \neq r$ is adjacent to $r$, so $S_r$ is connected. Each edge of $S_r$ contains $r$. A cycle $v_0, v_1, \ldots, v_n = v_0$ has $n \ge 3$ edges, and $r$ occurs at most once among $v_1, \ldots, v_n$. So at most two edges of the cycle contain $r$, those before and after this occurrence, and the other edges do not. This contradicts $n \ge 3$. $\square$
+
+The star $S_r$ on $n$ vertices is the tree $K_{1, n-1}$ of Exercise 1. In Mathlib this is `SimpleGraph.isTree_starGraph`, and `SimpleGraph.starGraph_adj` gives the adjacency.
+
 ### Examples
 
 **Example (The trees on four vertices).** A tree on $\{1, 2, 3, 4\}$ has $3$ edges. Its degrees sum to $6$, and each degree is at least $1$, so the degree sequence is $3, 1, 1, 1$ (a star) or $2, 2, 1, 1$ (a path). A star is determined by its center: $4$ trees. A path is a sequence of the four vertices up to reversal: $4!/2 = 12$ trees. So there are $16 = 4^{2}$ labelled trees on four vertices, in agreement with the formula $n^{n-2}$ of Cayley. The index of this edition has no declaration for the formula of Cayley.
+
+**Example (Bridges).** In a tree, each edge is a bridge, since a tree has no cycle. In a cycle $C_n$, no edge is a bridge. Let $G$ consist of two triangles $a, b, c$ and $x, y, z$ and the edge $s(c, x)$. Each edge of a triangle lies on that triangle, so it is not a bridge. A cycle through $s(c, x)$ would need a second edge between $\{a, b, c\}$ and $\{x, y, z\}$, and there is none. So $s(c, x)$ is the only bridge of $G$, and its deletion leaves the two triangles.
 
 **Example (A spanning tree of the Petersen graph).** Start at $\{1,2\}$. Take the three edges to its neighbours $\{3,4\}, \{3,5\}, \{4,5\}$. Each neighbour has two further neighbours: $\{3,4\}$ has $\{1,5\}$ and $\{2,5\}$, $\{3,5\}$ has $\{1,4\}$ and $\{2,4\}$, and $\{4,5\}$ has $\{1,3\}$ and $\{2,3\}$. These six vertices are pairwise different and different from the first four, so the six edges to them give $3 + 6 = 9$ edges on all $10$ vertices. The result is connected with $9 = 10 - 1$ edges, so it is a spanning tree by the characterisation. The Petersen graph has $15$ edges, so $15 - 9 = 6$ edges lie outside the tree. By Exercise 8 they close six different cycles with the tree.
 
@@ -171,6 +193,7 @@ Common errors of a learner:
 8. (B) Let $T$ be a spanning tree of a connected graph $G$ and $e$ an edge of $G$ not in $T$. Show that $T$ plus $e$ has exactly one cycle, and that the cycles of different edges $e$ are different.
 9. (C) Show that the center of a finite tree is a single vertex or two adjacent vertices. Hint: remove all leaves and show that the center does not change.
 10. (C) Let $T_1$ and $T_2$ be spanning trees of $G$ and $e$ an edge of $T_1$ not in $T_2$. Show that there is an edge $f$ of $T_2$ not in $T_1$ such that $T_1$ with $e$ replaced by $f$ is a spanning tree.
+11. (B) Let $G$ be a finite graph in which each degree is even. Show that no edge of $G$ is a bridge. Hint: if $s(u, v)$ were a bridge, apply the handshake lemma to the component of $u$ in $G \setminus \{s(u, v)\}$. Then deduce from the theorem on bridges and cycles that each edge of $G$ lies on a cycle.
 
 ### Notes and history
 

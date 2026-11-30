@@ -14,4 +14,8 @@ Section 5 defines Hamiltonian paths and cycles and Hamiltonian graphs, the cycle
 
 Section 6 studies connected subgraphs and induced subgraphs, odd components and sets of representatives for Tutte's theorem, $k$-edge-connectivity and bridges, and the ends of infinite graphs.
 
+Section 7 proves the basic facts on Hamiltonian graphs and on $k$-edge-connected graphs: a Hamiltonian graph has no bridge, the edge connectivity is at most the minimum degree, and $(k + 1)$-edge-connectivity reduces to $k$-edge-connectivity after the deletion of one edge.
+
+Section 8 defines on paper the operations of Section 4 that cut a walk at a position or at a vertex, rotate a closed walk, and move a walk to another graph, and proves that the cuts give back the walk, that a rotation of a cycle is a cycle and that an injective homomorphism sends paths to paths.
+
 The chapter needs Chapter 1 and the finite sets and lists of Volume 3. Chapter 3 uses walks for its proof that a graph is bipartite if and only if it has no odd cycle. The other chapters use connectivity and paths where they need them.

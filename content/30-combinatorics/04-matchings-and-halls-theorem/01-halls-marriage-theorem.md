@@ -8,6 +8,9 @@ explains:
   E3: [Finset.all_card_le_biUnion_card_iff_exists_injective, HallMarriageTheorem.hall_hard_inductive, Fintype.all_card_le_rel_image_card_iff_exists_injective, hallMatchingsFunctor]
   E2: [Fintype.all_card_le_filter_rel_iff_exists_injective, hallMatchingsOn, hallMatchingsOn.nonempty, hallMatchingsOn.restrict, Finset.all_card_le_biUnion_card_iff_existsInjective', HallMarriageTheorem.hall_hard_inductive_step_A, HallMarriageTheorem.hall_hard_inductive_step_B, HallMarriageTheorem.hall_cond_of_erase, HallMarriageTheorem.hall_cond_of_compl, HallMarriageTheorem.hall_cond_of_restrict]
   E1: auto
+lower:
+  Fintype.all_card_le_filter_rel_iff_exists_injective: "the variant of Fintype.all_card_le_rel_image_card_iff_exists_injective for a decidable relation"
+  Finset.all_card_le_biUnion_card_iff_existsInjective': "the variant of Finset.all_card_le_biUnion_card_iff_exists_injective for a finite index type"
 families: []
 requires: [V30.C01, V03.C03, V03.C04, V13.C05, V24.C02]
 reads_with: []

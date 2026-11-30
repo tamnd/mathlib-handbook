@@ -7,6 +7,8 @@ explains:
   E3: [SimpleGraph.IsSRGWith, SimpleGraph.IsSRGWith.param_eq, SimpleGraph.IsSRGWith.compl]
   E2: [SimpleGraph.bot_strongly_regular, SimpleGraph.IsSRGWith.top, SimpleGraph.IsSRGWith.matrix_eq, SimpleGraph.IsSRGWith.ediam_eq_two, SimpleGraph.IsSRGWith.card_neighborFinset_union_of_adj, SimpleGraph.IsSRGWith.card_neighborFinset_union_of_not_adj, SimpleGraph.IsSRGWith.compl_is_regular]
   E1: auto
+lower:
+  SimpleGraph.IsSRGWith.matrix_eq: "the matrix form of the definition SimpleGraph.IsSRGWith, one direction of the proposition on the square of the adjacency matrix"
 families: []
 requires: [V03.C03, V03.C06]
 reads_with: []

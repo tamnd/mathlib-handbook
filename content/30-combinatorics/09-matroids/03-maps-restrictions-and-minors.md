@@ -10,6 +10,10 @@ modules:
 explains:
   E2: [Matroid.map_dual, Matroid.comap_indep_iff, Matroid.restrict_indep_iff, Matroid.delete_indep_iff, Matroid.dual_delete, Matroid.IsBasis.contract_indep_iff, Matroid.contract_loops_eq, Matroid.contract_delete_comm, Matroid.IsMinor.exists_eq_contract_delete_disjoint, Matroid.IsMinor.trans]
   E1: auto
+lower:
+  Matroid.IsBasis.contract_indep_iff: "the API of the definition Matroid.contract: the independent sets of a contraction by a set, reduced to Matroid.Indep.contract_indep_iff for an independent set"
+  Matroid.contract_delete_comm: "a rule of computation for the operations Matroid.contract and Matroid.delete, a step of the proof of Matroid.IsMinor.trans"
+  Matroid.IsMinor.exists_eq_contract_delete_disjoint: "a normal form of the definition Matroid.IsMinor, a step of the proof of Matroid.IsMinor.trans"
 families: []
 requires: [V03.C01, V04.C01]
 reads_with: []
@@ -121,6 +125,14 @@ The contraction is defined by duality: `M ／ C = (M✶ ＼ C)✶`. Its ground s
 | `Matroid.contract_eq_delete_of_subset_loops` | if $X$ is a set of loops, then `M ／ X = M ＼ X` |
 | `Matroid.contract_eq_delete_of_subset_coloops` | if $X$ is a set of coloops, then `M ／ X = M ＼ X` |
 
+**Proposition.** Let $I$ be a basis of $X$. A set $J$ is independent in $M / X$ if and only if $J \cup I$ is independent in $M$ and $J$ is disjoint from $X$.
+
+*Proof idea.* By `Matroid.IsBasis.contract_eq_contract_delete`, $M / X = M / I \setminus (X \setminus I)$. A set is independent in this deletion when it is disjoint from $X \setminus I$ and independent in $M / I$. By `Matroid.Indep.contract_indep_iff`, the second condition says that $J$ is disjoint from $I$ and $J \cup I$ is independent. The two disjointness conditions together say that $J$ is disjoint from $X$. $\square$
+
+**Proposition.** For disjoint sets $C$ and $D$, $(M / C) \setminus D = (M \setminus D) / C$.
+
+*Proof idea.* Both sides have the ground set $E \setminus (C \cup D)$. Let $I$ be a basis of $C$ in $M$. Since $C$ is disjoint from $D$, $I$ is also a basis of $C$ in $M \setminus D$. By the previous proposition, a set $J$ is independent on each side exactly when $J$ is disjoint from $C \cup D$ and $J \cup I$ is independent in $M$. So the two matroids have the same independent sets, and they are equal by `Matroid.ext_indep`. $\square$
+
 The description of the loops follows from the closure formula. The loops of a matroid are the closure of $\emptyset$, so the loops of $M / C$ are $\operatorname{cl}_M(\emptyset \cup C) \setminus C$. In a graph this is the familiar rule: when the edges of $C$ are contracted, an edge becomes a loop exactly when its two ends are joined by a path in $C$.
 
 The lemma `Matroid.IsBasis.contract_eq_contract_delete` reduces a contraction to the contraction of an independent set. The elements of $X \setminus I$ are in the closure of $I$, so they are loops of $M / I$, and the contraction of loops is their deletion.
@@ -140,6 +152,10 @@ The relation `N ≤m M`, that is `Matroid.IsMinor N M`, says that $N = M / C \se
 | `Matroid.isStrictMinor_iff_isMinor_ssubset` | `N <m M` if and only if `N ≤m M` and $N.E \subsetneq M.E$ |
 | `Matroid.Indep.of_isMinor` | an independent set of a minor is independent in $M$ |
 | `Matroid.IsLoop.of_isMinor` | a loop of $M$ in the ground set of a minor $N$ is a loop of $N$ |
+
+**Proposition.** If $N$ is a minor of $M$, then $N = (M / C) \setminus D$ for disjoint sets $C, D \subseteq E$.
+
+*Proof idea.* By definition, $N = (M / C) \setminus D$ for some sets $C$ and $D$. Replace $C$ by $C \cap E$ and $D$ by $(D \cap E) \setminus C$. The contraction and the deletion of elements outside the ground set change nothing, and the elements of $C$ are no longer in the ground set of $M / C$. So $N$ does not change. $\square$
 
 The proof of transitivity shows the use of the normal form. Let $M_1 = M_2 / C_1 \setminus D_1$ and $M_2 = M_3 / C_2 \setminus D_2$, with $C_1$ and $D_2$ disjoint, which the disjoint form gives because $C_1 \subseteq M_2.E$. Then $M_1 = M_3 / C_2 \setminus D_2 / C_1 \setminus D_1 = M_3 / C_2 / C_1 \setminus D_2 \setminus D_1$ by `Matroid.contract_delete_comm`, and this is $M_3 / (C_2 \cup C_1) \setminus (D_2 \cup D_1)$.
 

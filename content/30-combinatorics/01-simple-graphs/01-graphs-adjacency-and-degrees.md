@@ -9,8 +9,16 @@ modules:
   - Mathlib.Combinatorics.SimpleGraph.Init
 explains:
   E3: [SimpleGraph, SimpleGraph.edgeSet, SimpleGraph.neighborFinset, SimpleGraph.degree, SimpleGraph.Dart, SimpleGraph.sum_degrees_eq_twice_card_edges, SimpleGraph.even_card_odd_degree_vertices]
-  E2: [SimpleGraph.Adj, SimpleGraph.neighborSet, SimpleGraph.edgeFinset, SimpleGraph.mem_edgeSet, SimpleGraph.mem_neighborFinset, SimpleGraph.card_neighborFinset_eq_degree, SimpleGraph.Adj.symm, SimpleGraph.Adj.ne, SimpleGraph.fromRel, SimpleGraph.completeGraph, SimpleGraph.emptyGraph, SimpleGraph.top_adj, SimpleGraph.bot_adj, SimpleGraph.compl_adj, SimpleGraph.le_iff_adj, SimpleGraph.edgeSetEmbedding, completeBipartiteGraph, SimpleGraph.LocallyFinite, SimpleGraph.IsRegularOfDegree, SimpleGraph.maxDegree, SimpleGraph.minDegree, SimpleGraph.complete_graph_degree, SimpleGraph.degree_compl, SimpleGraph.card_edgeFinset_top_eq_card_choose_two, SimpleGraph.card_edgeFinset_le_card_choose_two, SimpleGraph.Dart.edge, SimpleGraph.Dart.symm, SimpleGraph.dart_edge_eq_iff, SimpleGraph.dart_card_eq_sum_degrees, SimpleGraph.dart_card_eq_twice_card_edges, SimpleGraph.dart_fst_fiber_card_eq_degree, SimpleGraph.dart_edge_fiber_card, SimpleGraph.odd_card_odd_degree_vertices_ne, SimpleGraph.exists_ne_odd_degree_of_exists_odd_degree]
+  E2: [SimpleGraph.Adj, SimpleGraph.neighborSet, SimpleGraph.edgeFinset, SimpleGraph.mem_edgeSet, SimpleGraph.mem_neighborFinset, SimpleGraph.card_neighborFinset_eq_degree, SimpleGraph.Adj.symm, SimpleGraph.Adj.ne, SimpleGraph.fromRel, SimpleGraph.completeGraph, SimpleGraph.emptyGraph, SimpleGraph.top_adj, SimpleGraph.bot_adj, SimpleGraph.compl_adj, SimpleGraph.le_iff_adj, SimpleGraph.edgeSetEmbedding, completeBipartiteGraph, SimpleGraph.LocallyFinite, SimpleGraph.IsRegularOfDegree, SimpleGraph.maxDegree, SimpleGraph.minDegree, SimpleGraph.complete_graph_degree, SimpleGraph.degree_compl, SimpleGraph.card_edgeFinset_top_eq_card_choose_two, SimpleGraph.card_edgeFinset_le_card_choose_two, SimpleGraph.Dart.edge, SimpleGraph.Dart.symm, SimpleGraph.dart_edge_eq_iff, SimpleGraph.dart_card_eq_sum_degrees, SimpleGraph.dart_card_eq_twice_card_edges, SimpleGraph.dart_fst_fiber_card_eq_degree, SimpleGraph.dart_edge_fiber_card, SimpleGraph.odd_card_odd_degree_vertices_ne, SimpleGraph.exists_ne_odd_degree_of_exists_odd_degree, SimpleGraph.commonNeighbors, SimpleGraph.incidenceSet, SimpleGraph.incidenceFinset]
   E1: auto
+lower:
+  SimpleGraph.neighborSet: "the set form of the neighbourhood, on which SimpleGraph.neighborFinset and SimpleGraph.degree at E3 in this section are built"
+  SimpleGraph.edgeFinset: "the Finset form of SimpleGraph.edgeSet, at E3 in this section, used only to count the edges"
+  SimpleGraph.exists_ne_odd_degree_of_exists_odd_degree: "a direct corollary of the handshake lemma SimpleGraph.even_card_odd_degree_vertices"
+  SimpleGraph.odd_card_odd_degree_vertices_ne: "the handshake lemma SimpleGraph.even_card_odd_degree_vertices with one vertex of odd degree removed"
+  SimpleGraph.commonNeighbors: "the intersection of two neighbour sets, a helper notion for counts such as the parameters of SimpleGraph.IsSRGWith"
+  SimpleGraph.incidenceSet: "the edges at a vertex, in bijection with SimpleGraph.neighborSet by SimpleGraph.incidenceSetEquivNeighborSet"
+  SimpleGraph.incidenceFinset: "the Finset form of SimpleGraph.incidenceSet, whose card is the degree by SimpleGraph.card_incidenceFinset_eq_degree"
 families: []
 requires: [V03.C03, V03.C04, V03.C06, V04.C03]
 reads_with: []
@@ -38,6 +46,8 @@ An edge is an unordered pair. For $v, w \in V$, write $\{v, w\}$ for the unorder
 **Definition (Edge set).** The edge set of $G$ is the set $E(G) \subseteq \mathrm{Sym}^2 V$ of the pairs $s(v, w)$ with $v \sim w$. This is well defined, since $v \sim w$ if and only if $w \sim v$. No edge lies on the diagonal.
 
 **Definition (Neighbours and degree).** The neighbour set of a vertex $v$ is $N(v) = \{w \in V : v \sim w\}$. When $N(v)$ is finite, the degree of $v$ is $\deg(v) = |N(v)|$. A graph is locally finite when each neighbour set is finite. It is $d$-regular when each vertex has degree $d$. The numbers $\delta(G)$ and $\Delta(G)$ are the minimum and the maximum degree of a finite graph with at least one vertex.
+
+**Definition (Incidence set and common neighbours).** The incidence set of a vertex $v$ is the set $I(v) = \{e \in E(G) : v \in e\}$ of the edges at $v$. The common neighbours of two vertices $v$ and $w$ form the set $N(v) \cap N(w)$. The map $w \mapsto s(v, w)$ is a bijection from $N(v)$ onto $I(v)$, so $|I(v)| = \deg(v)$ when $N(v)$ is finite. The incidence sets give the rows of the incidence matrix of Section 2. The common neighbours count the walks of length $2$, and they give the parameters of the strongly regular graphs of Section 4.
 
 **Definition (Complete and empty graphs).** The complete graph $K_V$ has $v \sim w$ for all $v \neq w$. The empty graph has no edges. The complement $\overline{G}$ has $v \sim w$ if and only if $v \neq w$ and $v \not\sim w$ in $G$. For disjoint sets $A$ and $B$, the complete bipartite graph $K_{A,B}$ on $A \cup B$ has $v \sim w$ exactly when one vertex is in $A$ and the other in $B$.
 
@@ -118,6 +128,12 @@ The right side is even, since each term of the second sum is even. The left side
 <?decl SimpleGraph.even_card_odd_degree_vertices?>
 :::
 
+**Corollary (A partner of odd degree).** Let $G$ be a finite graph and $v$ a vertex of odd degree. Then the number of vertices $w \neq v$ of odd degree is odd. In particular, some vertex $w \neq v$ has odd degree.
+
+*Proof.* Let $O$ be the set of vertices of odd degree. By the handshake lemma, $|O|$ is even. Since $v \in O$, the set $O \setminus \{v\}$ has $|O| - 1$ elements, and this number is odd. An odd number is at least $1$, so $O \setminus \{v\}$ is not empty. $\square$
+
+So the vertices of odd degree never stand alone: each one has a partner. Chapter 2, Section 1 uses two such vertices as the two ends of an Eulerian trail.
+
 **Proposition (Degrees in the complete graph and the complement).** Let $|V| = n$. In $K_V$ each vertex has degree $n - 1$, and $|E(K_V)| = \binom{n}{2}$. For each graph $G$ on $V$, $\deg_{\overline{G}}(v) = n - 1 - \deg_G(v)$, and $|E(G)| \le \binom{n}{2}$.
 
 *Proof.* In $K_V$ the neighbours of $v$ are all vertices other than $v$, so $\deg(v) = n - 1$. By the degree-sum formula, $2|E(K_V)| = n(n-1)$, so $|E(K_V)| = n(n-1)/2 = \binom{n}{2}$. For the complement, the sets $N_G(v)$ and $N_{\overline{G}}(v)$ are disjoint, since $w \sim v$ in $\overline{G}$ means $w \not\sim v$ in $G$. Their union is $V \setminus \{v\}$, since each $w \neq v$ is adjacent to $v$ in exactly one of the two graphs. So $\deg_G(v) + \deg_{\overline{G}}(v) = n - 1$. Finally $G \le K_V$, so $E(G) \subseteq E(K_V)$ and $|E(G)| \le \binom{n}{2}$. $\square$
@@ -149,6 +165,10 @@ The index of this edition has no declaration for the Petersen graph. It can be d
 ### The library around it
 
 The file `Mathlib.Combinatorics.SimpleGraph.Basic` works for any type of vertices, and `Mathlib.Combinatorics.SimpleGraph.Finite` adds the `Finset` forms. The membership lemma for the neighbour finset is `SimpleGraph.mem_neighborFinset`. The adjacency of the top and the bottom is `SimpleGraph.top_adj` (`v ≠ w`) and `SimpleGraph.bot_adj` (`False`), and the adjacency of the complement is `SimpleGraph.compl_adj`. The graphs `SimpleGraph.completeGraph` and `SimpleGraph.emptyGraph` are abbreviations for `⊤` and `⊥`, and `completeBipartiteGraph V W` lives on the sum type `V ⊕ W`.
+
+- `SimpleGraph.incidenceSet`: `G.incidenceSet v : Set (Sym2 V)` is `{e ∈ G.edgeSet | v ∈ e}`, with `SimpleGraph.mem_incidenceSet` and the bijection `SimpleGraph.incidenceSetEquivNeighborSet` onto `G.neighborSet v`.
+- `SimpleGraph.incidenceFinset`: the `Finset` form of the incidence set, and `SimpleGraph.card_incidenceFinset_eq_degree` says that its card is `G.degree v`.
+- `SimpleGraph.commonNeighbors`: `G.commonNeighbors v w` is `G.neighborSet v ∩ G.neighborSet w`, with `SimpleGraph.mem_commonNeighbors`, `SimpleGraph.commonNeighbors_symm` and the bound `SimpleGraph.card_commonNeighbors_le_degree_left`.
 
 Common errors of a learner:
 

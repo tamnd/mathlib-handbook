@@ -8,6 +8,8 @@ modules:
 explains:
   E2: [Matroid.eRk_inter_add_eRk_union_le, Matroid.IsBase.encard_eq_eRank, Matroid.eRank_add_eRank_dual, Matroid.IsCircuit.eRk_add_one_eq, Matroid.eRk_insert_eq_add_one, Matroid.eRk_closure_eq, Matroid.IsRkFinite.union, Matroid.IsBase.cardinalMk_eq, Matroid.toENat_cRank_eq, Matroid.invariantCardinalRank_of_finitary]
   E1: auto
+lower:
+  Matroid.eRk_inter_add_eRk_union_le: "the third of the rank rules (R1) to (R3), with Matroid.eRk_le_encard and Matroid.eRk_mono; it is a property of the definition Matroid.eRk, and the section proves it in full from bases"
 families: []
 requires: [V02.C08, V03.C05, V31.C01]
 reads_with: []

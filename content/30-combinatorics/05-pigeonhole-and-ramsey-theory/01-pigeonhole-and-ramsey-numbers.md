@@ -9,6 +9,9 @@ explains:
   E3: [Finset.exists_lt_card_fiber_of_mul_lt_card_of_maps_to, Fintype.exists_lt_card_fiber_of_mul_lt_card, SimpleGraph.EdgeLabeling, SimpleGraph.TopEdgeLabeling, SimpleGraph.EdgeLabeling.labelGraph, SimpleGraph.card_topEdgeLabeling, Finset.rado_selection]
   E2: [Finset.exists_le_card_fiber_of_mul_le_card_of_maps_to, Fintype.exists_le_card_fiber_of_mul_le_card, Finset.exists_card_fiber_lt_of_card_lt_mul, Finset.exists_lt_card_fiber_of_nsmul_lt_card_of_maps_to, Finset.exists_lt_sum_fiber_of_maps_to_of_nsmul_lt_sum, Nat.exists_lt_modEq_of_infinite, SimpleGraph.EdgeLabeling.get, SimpleGraph.EdgeLabeling.mk, SimpleGraph.EdgeLabeling.pullback, SimpleGraph.EdgeLabeling.labelGraph_adj, SimpleGraph.TopEdgeLabeling.labelGraph_adj, SimpleGraph.toTopEdgeLabeling, SimpleGraph.toTopEdgeLabeling_labelGraph, SimpleGraph.toTopEdgeLabeling_labelGraph_compl, SimpleGraph.EdgeLabeling.pairwise_disjoint_labelGraph, SimpleGraph.EdgeLabeling.iSup_labelGraph, Set.Finite.rado_selection, Finset.rado_selection_subtype, Set.Finite.rado_selection_subtype]
   E1: auto
+lower:
+  Finset.rado_selection_subtype: "the form of Finset.rado_selection for a subtype"
+  Set.Finite.rado_selection: "the form of Finset.rado_selection with finite sets in place of finsets"
 families: []
 requires: [V30.C01, V30.C03, V03.C03, V03.C05]
 reads_with: []

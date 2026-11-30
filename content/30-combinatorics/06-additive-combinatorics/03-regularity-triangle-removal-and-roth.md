@@ -23,6 +23,15 @@ explains:
   E3: [SimpleGraph.edgeDensity, SimpleGraph.IsUniform, Finpartition.IsUniform, szemeredi_regularity, SimpleGraph.FarFromTriangleFree, SimpleGraph.triangle_removal, ThreeAPFree, rothNumberNat, IsCorner, IsCornerFree, corners_theorem, roth_3ap_theorem, rothNumberNat_isLittleO_id, Behrend.roth_lower_bound]
   E2: [SimpleGraph.interedges, SimpleGraph.edgeDensity_def, SimpleGraph.card_interedges_div_card, SimpleGraph.edgeDensity_le_one, SimpleGraph.edgeDensity_nonneg, SimpleGraph.edgeDensity_comm, SimpleGraph.edgeDensity_add_edgeDensity_compl, Rel.edgeDensity, Rel.interedges, SimpleGraph.not_isUniform_iff, SimpleGraph.IsUniform.symm, SimpleGraph.IsUniform.mono, SimpleGraph.isUniform_comm, SimpleGraph.isUniform_one, SimpleGraph.nonuniformWitnesses, Finpartition.nonUniforms, Finpartition.bot_isUniform, Finpartition.sparsePairs, SimpleGraph.regularityReduced, SimpleGraph.triangleRemovalBound, SimpleGraph.triangleRemovalBound_pos, SimpleGraph.FarFromTriangleFree.le_card_cliqueFinset, ThreeGPFree, threeAPFree_empty, threeAPFree_singleton, ThreeAPFree.mono, threeAPFree_iff_eq_right, addRothNumber, rothNumberNat_def, rothNumberNat_le, rothNumberNat_add_le, ThreeAPFree.le_rothNumberNat, isCorner_iff, isCornerFree_iff, IsCornerFree.mono, cornersTheoremBound, threeAPFree_sphere, Behrend.box, Behrend.sphere, Behrend.threeAPFree_sphere, Behrend.threeAPFree_image_sphere, Behrend.exists_large_sphere, Behrend.card_sphere_le_rothNumberNat, Behrend.roth_lower_bound_explicit]
   E1: auto
+lower:
+  Finpartition.nonUniforms: "the API of the definition Finpartition.IsUniform: the finset of the pairs of parts that it counts"
+  SimpleGraph.interedges: "the finset of edges between two sets, the numerator of SimpleGraph.edgeDensity"
+  Rel.interedges: "the form of SimpleGraph.interedges for an arbitrary relation"
+  Rel.edgeDensity: "the form of SimpleGraph.edgeDensity for an arbitrary relation"
+  ThreeGPFree: "the multiplicative form of ThreeAPFree"
+  addRothNumber: "the form of rothNumberNat for an arbitrary finset"
+  Behrend.sphere: "the finset of the construction behind Behrend.roth_lower_bound"
+  Behrend.card_sphere_le_rothNumberNat: "a step of the proof of Behrend.roth_lower_bound"
 families: []
 requires: [V30.C01, V30.C03, V03.C03, V03.C06]
 reads_with: []
