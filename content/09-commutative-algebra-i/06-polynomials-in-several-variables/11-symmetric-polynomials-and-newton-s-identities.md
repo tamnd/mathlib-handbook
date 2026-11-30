@@ -6,7 +6,8 @@ modules:
   - Mathlib.RingTheory.MvPolynomial.Symmetric.Defs
   - Mathlib.RingTheory.MvPolynomial.Symmetric.NewtonIdentities
 explains:
-  E3: [MvPolynomial.sum_homogeneousComponent, MvPolynomial.IsSymmetric, MvPolynomial.mul_esymm_eq_sum]
+  E3: [MvPolynomial.sum_homogeneousComponent, MvPolynomial.IsSymmetric, MvPolynomial.mul_esymm_eq_sum, MvPolynomial.esymm]
+  E2: []
   E1: auto
 families: []
 requires: [V06.C05, V09.C05]
@@ -42,6 +43,25 @@ The first properties follow from the fact that each $\operatorname{ren}_e$ is an
 Now let $\sigma$ be finite with $n$ elements. For $A \subseteq \sigma$ write $x^A = \prod_{i \in A} x_i$. For $k \ge 0$ the elementary symmetric polynomial and the power sum are
 $$e_k = \sum_{A \subseteq \sigma,\ |A| = k} x^A, \qquad p_k = \sum_{i \in \sigma} x_i^k.$$
 So $e_0 = 1$, $e_k = 0$ for $k > n$, and $p_0 = n$. A permutation $e$ maps the subsets of size $k$ bijectively to the subsets of size $k$, and it permutes the terms $x_i^k$. So $e_k$ and $p_k$ are symmetric. They are also homogeneous of degree $k$.
+
+**Definition (Elementary symmetric polynomial).** Let $\sigma$ be finite with $n$ elements and let $k \ge 0$. The elementary symmetric polynomial of degree $k$ is the sum of the products of $k$ distinct variables,
+$$e_k = \sum_{A \subseteq \sigma,\ |A| = k} \ \prod_{i \in A} x_i \in R[\sigma].$$
+
+::: mathlib
+`MvPolynomial.esymm` · `Mathlib.RingTheory.MvPolynomial.Symmetric.Defs`
+
+`MvPolynomial.esymm σ R k` is `∑ t ∈ powersetCard k univ, ∏ i ∈ t, X i` for `[Fintype σ]` over a `CommSemiring`. The product formula below is `MvPolynomial.prod_C_add_X_eq_sum_esymm`, with `Polynomial.X` in the role of $T$ and the variables $x_i$ as constants. The link with the elementary symmetric functions of a multiset is `MvPolynomial.esymm_eq_multiset_esymm`.
+
+<?decl MvPolynomial.esymm?>
+:::
+
+The polynomials $e_k$ are the coefficients of the polynomial whose roots are the variables. In the polynomial ring $R[\sigma][T]$,
+$$\prod_{i \in \sigma} (T + x_i) = \sum_{k = 0}^{n} e_k \, T^{n - k}.$$
+To see this, expand the product: for each $i$ choose the factor $T$ or the factor $x_i$. The choice of $x_i$ exactly for $i \in A$ gives the term $x^A T^{n - |A|}$, and the terms with $|A| = k$ add up to $e_k T^{n - k}$. Replace each $x_i$ by $-x_i$. As $e_k$ is homogeneous of degree $k$, this gives the formula of Vieta, $\prod_i (T - x_i) = \sum_k (-1)^k e_k T^{n - k}$. This is why the $e_k$ appear in the theory of equations, and the fundamental theorem of Section 10 says that they generate all symmetric polynomials. The first properties are these.
+
+1. $e_0 = 1$, $e_1 = \sum_i x_i$, $e_n = \prod_i x_i$, and $e_k = 0$ for $k > n$, because $\sigma$ has no subset with more than $n$ elements.
+2. $e_k$ has $\binom{n}{k}$ terms, each with the coefficient $1$. It is homogeneous of degree $k$ and symmetric.
+3. A ring homomorphism $R \to S$ maps $e_k$ over $R$ to $e_k$ over $S$, because the definition uses only the coefficient $1$.
 
 ::: mathlib
 `MvPolynomial.IsSymmetric` · `Mathlib.RingTheory.MvPolynomial.Symmetric.Defs`
@@ -121,6 +141,12 @@ Check at $x_1 = x_2 = x_3 = 1$: $e_1 = 3$, $e_2 = 3$, $e_3 = 1$, and $27 - 27 + 
 
 **Counterexample (Characteristic $2$).** Over $\mathbb{F}_2$ the elementary symmetric polynomial $e_2 = xy$ is not a polynomial in the power sums $p_k = x^k + y^k$, $k \ge 1$. Apply the $\mathbb{F}_2$-algebra homomorphism $\mathbb{F}_2[x, y] \to \mathbb{F}_2[t]$ with $x, y \mapsto t$. It maps each $p_k$ to $2 t^k = 0$, so it maps each polynomial in the $p_k$ to a constant. It maps $e_2$ to $t^2$, which is not constant. Newton's identity for $k = 2$ reads $0 = e_1 p_1 - p_2$ here, and it gives no information on $e_2$.
 
+**Example (Elementary symmetric polynomials in four variables).** Let $\sigma = \{1, 2, 3, 4\}$. Then $e_1 = x_1 + x_2 + x_3 + x_4$ and
+$$e_2 = x_1 x_2 + x_1 x_3 + x_1 x_4 + x_2 x_3 + x_2 x_4 + x_3 x_4,$$
+with $\binom{4}{2} = 6$ terms. Also $e_3 = x_1 x_2 x_3 + x_1 x_2 x_4 + x_1 x_3 x_4 + x_2 x_3 x_4$, $e_4 = x_1 x_2 x_3 x_4$ and $e_5 = 0$. At $x_1 = x_2 = x_3 = x_4 = 1$ the values are $4, 6, 4, 1$. These are the coefficients of $(T + 1)^4 = T^4 + 4T^3 + 6T^2 + 4T + 1$, as the product formula says.
+
+**Example (The coefficients of a polynomial from its roots).** Evaluate $e_1, e_2, e_3$ at $(x_1, x_2, x_3) = (1, 2, 3)$: $e_1 = 6$, $e_2 = 1 \cdot 2 + 1 \cdot 3 + 2 \cdot 3 = 11$ and $e_3 = 6$. The formula of Vieta gives $(T - 1)(T - 2)(T - 3) = T^3 - 6T^2 + 11T - 6$. A direct check: $(T - 1)(T - 2) = T^2 - 3T + 2$, and $(T^2 - 3T + 2)(T - 3) = T^3 - 6T^2 + 11T - 6$.
+
 ### The library around it
 
 Section 10 of this chapter is the guide to the library: the complete homogeneous polynomials `MvPolynomial.hsymm`, the grading by `MvPolynomial.homogeneousSubmodule`, the identity of Euler, and the fundamental theorem of symmetric polynomials. The fundamental theorem says that the map $R[y_1, \dots, y_n] \to R[x_1, \dots, x_n]$ with $y_i \mapsto e_i$ is injective with image the symmetric polynomials; it is `MvPolynomial.esymmAlgHom_fin_bijective` and `MvPolynomial.esymmAlgEquiv`. This section does not prove it. A permutation acts by `MvPolynomial.rename`, and `MvPolynomial.rename_esymm` says that a bijection of the variables maps $e_k$ to $e_k$.
@@ -134,6 +160,7 @@ Section 10 of this chapter is the guide to the library: the complete homogeneous
 5. (B) Let $K$ be a field of characteristic $0$ and $a_1, \dots, a_n \in K$ with $\sum_i a_i^k = 0$ for $k = 1, \dots, n$. Show that $a_1 = \cdots = a_n = 0$. Hint: show $e_k(a) = 0$ for $k \ge 1$ and compare $\prod_i (T - a_i)$ with $T^n$.
 6. (B) Show that a homogeneous polynomial $\varphi$ of degree $d$ is symmetric if and only if it is a linear combination of the orbit sums $\sum_{b} x^b$, where $b$ runs over the monomials of degree $d$ of the form $a \circ e$ for a fixed $a$.
 7. (C) Let $h_k$ be the sum of all monomials of degree $k$ in $x_1, \dots, x_n$. Prove that $\sum_{i = 0}^{k} (-1)^i e_i h_{k - i} = 0$ for $k \ge 1$, either with a sign reversing involution or with the product $\prod_i (1 - x_i T) \cdot \prod_i (1 - x_i T)^{-1}$ in $R[x_1, \dots, x_n][[T]]$.
+8. (A) Show that $e_k(1, \dots, 1) = \binom{n}{k}$ and that $\prod_{i \in \sigma} (1 + x_i) = \sum_{k = 0}^{n} e_k$. Compute $e_2(1, 2, 3, 4)$ in two ways: from the definition, and from $e_2 = \frac{1}{2}(e_1^2 - p_2)$.
 
 ### Notes and history
 

@@ -8,8 +8,16 @@ modules:
   - Mathlib.RingTheory.Polynomial.Cyclotomic.Factorization
   - Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
 explains:
-  E2: [Polynomial.prod_cyclotomic_eq_X_pow_sub_one, Polynomial.map_cyclotomic_int, Polynomial.natDegree_cyclotomic, Polynomial.isRoot_cyclotomic_iff, Polynomial.cyclotomic_eq_minpoly, Polynomial.cyclotomic_expand_eq_cyclotomic_mul, Polynomial.cyclotomic_mul_prime_pow_eq]
+  E2: [Polynomial.prod_cyclotomic_eq_X_pow_sub_one, Polynomial.map_cyclotomic_int, Polynomial.natDegree_cyclotomic, Polynomial.isRoot_cyclotomic_iff, Polynomial.cyclotomic_eq_minpoly, Polynomial.cyclotomic_expand_eq_cyclotomic_mul, Polynomial.cyclotomic_mul_prime_pow_eq, Polynomial.degree_cyclotomic, Polynomial.cyclotomic_eq_prod_X_pow_sub_one_pow_moebius, IsPrimitiveRoot.isRoot_cyclotomic, Polynomial.cyclotomic.irreducible]
   E1: auto
+lower:
+  Polynomial.prod_cyclotomic_eq_X_pow_sub_one: "the product formula of the proposition on cyclotomic polynomials of Section 2, moved from the complex numbers to any commutative ring"
+  Polynomial.degree_cyclotomic: "the degree formula of Section 2 in the form of degree, a companion of Polynomial.natDegree_cyclotomic"
+  Polynomial.cyclotomic_eq_prod_X_pow_sub_one_pow_moebius: "the Möbius inversion of Polynomial.prod_cyclotomic_eq_X_pow_sub_one in the field of rational functions"
+  IsPrimitiveRoot.isRoot_cyclotomic: "one direction of Polynomial.isRoot_cyclotomic_iff, which holds without the hypothesis that n is nonzero in the ring"
+  Polynomial.isRoot_cyclotomic_iff: "a computation rule for the roots of the cyclotomic polynomials, from the product formula Polynomial.prod_cyclotomic_eq_X_pow_sub_one and the separability of X^n - 1"
+  Polynomial.cyclotomic_eq_minpoly: "a consequence of IsPrimitiveRoot.totient_le_degree_minpoly, which Volume 11, Chapter 8, Section 1 proves in full"
+  Polynomial.cyclotomic.irreducible: "the form over the integers of the irreducibility of the cyclotomic polynomials, a corollary of Polynomial.cyclotomic_eq_minpoly; Volume 11, Chapter 8, Section 1 proves the theorem in full"
 families: []
 requires: [V06.C04, V06.C05, V06.C06]
 reads_with: []
@@ -42,9 +50,34 @@ which is `Polynomial.cyclotomic_prime_pow_eq_geom_sum`. The product formula hold
 $$\prod_{d \mid n} \Phi_d = X^n - 1 \quad (n > 0),$$
 which is `Polynomial.prod_cyclotomic_eq_X_pow_sub_one`. From it, `Polynomial.cyclotomic_eq_X_pow_sub_one_div` computes $\Phi_n$ by division by the $\Phi_d$ for the proper divisors $d$, and `Polynomial.cyclotomic.dvd_X_pow_sub_one` says that $\Phi_n$ divides $X^n - 1$. Möbius inversion of the product formula gives `Polynomial.cyclotomic_eq_prod_X_pow_sub_one_pow_moebius`, an equation in the field of rational functions. Over a field where $n$ is invertible, $\Phi_n$ is separable, `Polynomial.separable_cyclotomic`, and squarefree, `Polynomial.squarefree_cyclotomic`.
 
+**Proposition (Product formula and degree).** Let $R$ be a commutative ring and $n \ge 1$. Then $\prod_{d \mid n} \Phi_d = X^n - 1$ in $R[X]$. If $R$ is nontrivial, then $\deg \Phi_n = \varphi(n)$ for every $n \ge 0$.
+
+*Proof idea.* Over $\mathbb{C}$ both statements are parts 1 and 3 of the proposition on cyclotomic polynomials in Section 2. Part 2 of that proposition puts the polynomials in $\mathbb{Z}[X]$, and the map $\mathbb{Z}[X] \to \mathbb{C}[X]$ is injective, so the product formula holds in $\mathbb{Z}[X]$. Apply the ring homomorphism $\mathbb{Z}[X] \to R[X]$ to get it in $R[X]$. The polynomial $\Phi_n$ is monic, and the image of a monic polynomial in $R[X]$ is monic of the same degree when $1 \ne 0$ in $R$. For $n = 0$ the library puts $\Phi_0 = 1$, and $\varphi(0) = 0$. $\square$
+
+**Proposition (Möbius inversion).** Let $R$ be a domain, $K$ the field of rational functions over $R$, and $\mu$ the Möbius function. Then in $K$
+$$\Phi_n = \prod_{d e = n} (X^e - 1)^{\mu(d)}.$$
+
+*Proof.* For $n = 0$ both sides are $1$. Let $n \ge 1$. The factors are nonzero in the field $K$, so negative exponents make sense. By the product formula, $X^e - 1 = \prod_{c \mid e} \Phi_c$. Substitute this in the right side and collect the exponent of each $\Phi_c$ with $c \mid n$. It is $\sum_{d \mid n/c} \mu(d)$, which is $1$ for $c = n$ and $0$ for $c < n$. So the right side is $\Phi_n$. $\square$
+
+In the library these are `Polynomial.prod_cyclotomic_eq_X_pow_sub_one`, `Polynomial.degree_cyclotomic` and `Polynomial.cyclotomic_eq_prod_X_pow_sub_one_pow_moebius`. The last one sums over `Nat.divisorsAntidiagonal`, the pairs $(d, e)$ with $d e = n$, and uses `ArithmeticFunction.moebius` for $\mu$.
+
 **Roots.** The module `Mathlib.RingTheory.Polynomial.Cyclotomic.Roots` describes the roots. In a domain in which $n$ is nonzero,
 $$\Phi_n(\mu) = 0 \iff \mu \text{ is a primitive } n\text{-th root of unity},$$
 which is `Polynomial.isRoot_cyclotomic_iff`. The multiset of roots is the set of primitive roots, `Polynomial.cyclotomic.roots_eq_primitiveRoots_val`, and it has no repeated elements, `Polynomial.roots_cyclotomic_nodup`. Over a field of characteristic $0$, the polynomial $\Phi_n$ over $\mathbb{Z}$ is the minimal polynomial over $\mathbb{Z}$ of a primitive $n$-th root of unity $\mu$, `Polynomial.cyclotomic_eq_minpoly`, and the same holds over $\mathbb{Q}$, `Polynomial.cyclotomic_eq_minpoly_rat`. As a result $\Phi_n$ is irreducible over $\mathbb{Z}$, `Polynomial.cyclotomic.irreducible`, and over $\mathbb{Q}$. The proof of these statements uses the theorem that $\mu^p$ has the same minimal polynomial as $\mu$ for a prime $p \nmid n$, which needs reduction modulo $p$. Distinct cyclotomic polynomials over $\mathbb{Q}$ are coprime, `Polynomial.cyclotomic.isCoprime_rat`, and in characteristic $0$ the map $n \mapsto \Phi_n$ is injective, `Polynomial.cyclotomic_injective`.
+
+**Proposition.** Let $R$ be a domain, $n \ge 1$, and let $\mu \in R$ be a primitive $n$-th root of unity. Then $\Phi_n(\mu) = 0$. If also $n \neq 0$ in $R$, then every root of $\Phi_n$ in $R$ is a primitive $n$-th root of unity.
+
+*Proof.* The element $\mu$ is a root of $X^n - 1 = \prod_{d \mid n} \Phi_d$, and $R$ is a domain, so $\Phi_d(\mu) = 0$ for some $d \mid n$. If $d < n$, then $\Phi_d$ divides $X^d - 1$, so $\mu^d = 1$. This contradicts the primitivity of $\mu$, so $d = n$. Conversely, let $\Phi_n(\mu) = 0$. Then $\mu^n = 1$, and the order $d$ of $\mu$ divides $n$. If $d < n$, then $\mu$ is a root of $\Phi_d$ by the first part, so $\mu$ is a root of two distinct factors of $X^n - 1$ and a multiple root of $X^n - 1$. But the derivative $n X^{n - 1}$ takes the value $n \mu^{n - 1} \neq 0$ at $\mu$, because $n \neq 0$ and $\mu$ is a unit. So $\mu$ is a simple root (Section 3), a contradiction. $\square$
+
+- `IsPrimitiveRoot.isRoot_cyclotomic`: in a domain, for `0 < n` and `IsPrimitiveRoot μ n`, `μ` is a root of `cyclotomic n R`.
+- `Polynomial.isRoot_cyclotomic_iff`: with `[NeZero (n : R)]`, `μ` is a root of `cyclotomic n R` if and only if `IsPrimitiveRoot μ n`.
+
+**Proposition.** Let $K$ be a field of characteristic $0$, $n \ge 1$, and $\mu \in K$ a primitive $n$-th root of unity. Then $\Phi_n \in \mathbb{Z}[X]$ is the minimal polynomial of $\mu$ over $\mathbb{Z}$. In particular $\Phi_n$ is irreducible in $\mathbb{Z}[X]$.
+
+*Proof idea.* The minimal polynomial $f$ of $\mu$ over $\mathbb{Z}$ is monic, and it divides $\Phi_n$ because $\Phi_n(\mu) = 0$ by the previous proposition and by the lemma of Gauss (Section 1). The main step is $\deg f \ge \varphi(n)$. Its proof shows that $\xi^p$ is a root of $f$ for each root $\xi$ of $f$ and each prime $p \nmid n$, by reduction modulo $p$. Volume 11, Chapter 8, Section 1 proves this step in full. Since $\Phi_n$ is monic of degree $\varphi(n)$, it follows that $f = \Phi_n$. A minimal polynomial over $\mathbb{Z}$ is irreducible, and the field $\mathbb{C}$ with $\mu = e^{2\pi i/n}$ gives the irreducibility of $\Phi_n$. $\square$
+
+- `Polynomial.cyclotomic_eq_minpoly`: for `IsPrimitiveRoot μ n`, `0 < n` and `[CharZero K]`, `cyclotomic n ℤ = minpoly ℤ μ`.
+- `Polynomial.cyclotomic.irreducible`: for `0 < n`, `Irreducible (cyclotomic n ℤ)`.
 
 **Expansion and characteristic $p$.** The module `Mathlib.RingTheory.Polynomial.Cyclotomic.Expand` compares $\Phi_n(X^p)$ with $\Phi_{np}$. For a prime $p$,
 $$\Phi_n(X^p) = \Phi_{np} \Phi_n \text{ if } p \nmid n, \qquad \Phi_n(X^p) = \Phi_{np} \text{ if } p \mid n,$$

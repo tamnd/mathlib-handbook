@@ -7,7 +7,10 @@ modules:
   - Mathlib.Algebra.Polynomial.RuleOfSigns
 explains:
   E3: [Polynomial.rootMultiplicity, Polynomial.roots, Polynomial.roots_countP_pos_le_signVariations]
+  E2: [Polynomial.signVariations]
   E1: auto
+lower:
+  Polynomial.signVariations: "the count of sign changes of the coefficients, the bound in Polynomial.roots_countP_pos_le_signVariations"
 families: []
 requires: [V06.C05]
 reads_with: []
@@ -135,6 +138,8 @@ The statement `P.roots.countP (0 < ·) ≤ P.signVariations` under `[CommRing R]
 ### The library around it
 
 Section 5 of this chapter is the guide to the multiplicity of a root, and Section 6 is the guide to the multiset of roots: `Polynomial.roots_X_sub_C`, `Polynomial.roots_pow`, `Polynomial.roots_C_mul`, the comparison `Polynomial.roots.le_of_dvd` for a divisor, and the theory of split polynomials. Chapter 5, Section 3 relates the multiplicity to the derivative. The general notion of multiplicity in a monoid is `multiplicity`, and `Polynomial.rootMultiplicity_eq_multiplicity` compares the two. For negative roots, `Polynomial.roots_comp_neg_X` turns the roots of $P(-X)$ into the negatives of the roots of $P$, so the rule of signs applied to $P(-X)$ bounds the negative roots of $P$.
+
+- `Polynomial.signVariations`: the number $V(P)$ for `P : R[X]` over a semiring with `[LinearOrder R]`, defined as `List.signVariations` of `Polynomial.coeffList P`. The list function drops the zeros before it counts the adjacent pairs of opposite signs, as in the definition above.
 
 ### Exercises
 

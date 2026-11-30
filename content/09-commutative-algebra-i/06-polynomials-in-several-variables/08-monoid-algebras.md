@@ -9,8 +9,11 @@ modules:
   - Mathlib.Algebra.MonoidAlgebra.PointwiseSMul
   - Mathlib.Algebra.MonoidAlgebra.Cardinal
 explains:
-  E2: [MonoidAlgebra.single_mul_single, MonoidAlgebra.coeff_mul_antidiag, MonoidAlgebra.coeff_single_one_mul, MonoidAlgebra.liftNC_mul, MonoidAlgebra.lift, MonoidAlgebra.algHom_ext, MonoidAlgebra.curryRingEquiv, MonoidAlgebra.opRingEquiv, MonoidAlgebra.smul_apply_mulAction, MonoidAlgebra.cardinalMk_of_fintype]
+  E2: [MonoidAlgebra.single_mul_single, MonoidAlgebra.coeff_mul_antidiag, MonoidAlgebra.coeff_single_one_mul, MonoidAlgebra.liftNC_mul, MonoidAlgebra.lift, MonoidAlgebra.algHom_ext, MonoidAlgebra.curryRingEquiv, MonoidAlgebra.opRingEquiv, MonoidAlgebra.smul_apply_mulAction, MonoidAlgebra.cardinalMk_of_fintype, MonoidAlgebra.liftNC, AddMonoidAlgebra.liftNC]
   E1: auto
+lower:
+  MonoidAlgebra.liftNC: "the additive map behind MonoidAlgebra.liftNCRingHom and MonoidAlgebra.lift; it becomes multiplicative only under the hypothesis of MonoidAlgebra.liftNC_mul"
+  AddMonoidAlgebra.liftNC: "the form of MonoidAlgebra.liftNC for an additive exponent monoid, through Multiplicative G; the additive map behind AddMonoidAlgebra.lift"
 families: []
 requires: [V06.C05, V09.C05]
 reads_with: []
@@ -60,6 +63,11 @@ Two isomorphisms in this file change the monoid. `MonoidAlgebra.uniqueRingEquiv`
 #### Lifts
 
 The file `Mathlib.Algebra.MonoidAlgebra.Lift` defines the general lift `MonoidAlgebra.liftNC`. It takes an additive map $f \colon R \to S$ and any function $g \colon M \to S$ into a semiring, and sends $\sum r_m \, m$ to $\sum f(r_m) \, g(m)$. On single elements it is $f(r) \, g(m)$ (`MonoidAlgebra.liftNC_single`). The letters NC mean "not commutative": the lift is multiplicative only when the values of $f$ commute with the values of $g$. This is the content of `MonoidAlgebra.liftNC_mul`. Proof: by additivity, it is enough to check two single elements. Then $f(r_1 r_2) \, g(m_1 m_2) = f(r_1) f(r_2) g(m_1) g(m_2)$, and the hypothesis lets $f(r_2)$ move past $g(m_1)$. When $f$ is a ring homomorphism, $g$ a monoid homomorphism, and all values commute, `MonoidAlgebra.liftNCRingHom` is the resulting ring homomorphism, with `MonoidAlgebra.liftNCRingHom_single` as its value on single elements.
+
+**Definition (The general lift).** Let $R$ be a semiring, $M$ a monoid, $S$ a semiring, $f \colon R \to S$ an additive map and $g \colon M \to S$ any function. The lift of $f$ and $g$ is the additive map $R[M] \to S$ with $\sum_m r_m \, m \mapsto \sum_m f(r_m) \, g(m)$. It is the only additive map with $r \, m \mapsto f(r) \, g(m)$, because the elements $r \, m$ generate $R[M]$ as an additive monoid. For an additive monoid $M$ the same definition uses the exponent notation, $r \, x^m \mapsto f(r) \, g(m)$.
+
+- `MonoidAlgebra.liftNC`: for `f : k →+ R` and `g : G → R`, the additive map `MonoidAlgebra k G →+ R` with value `f b * g a` on `single a b` (`MonoidAlgebra.liftNC_single`).
+- `AddMonoidAlgebra.liftNC`: the additive version, with `g : Multiplicative G → R` and value `f b * g (Multiplicative.ofAdd a)` on `single a b` (`AddMonoidAlgebra.liftNC_single`).
 
 #### The algebra structure and the universal property
 

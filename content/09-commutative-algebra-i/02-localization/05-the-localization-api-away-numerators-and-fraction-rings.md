@@ -15,8 +15,11 @@ modules:
   - Mathlib.RingTheory.Localization.Cardinality
   - Mathlib.RingTheory.Localization.Pi
 explains:
-  E2: [IsLocalization.atUnits, "IsFractionRing.mk'_eq_div", IsFractionRing.lift, IsFractionRing.num_den_reduced, IsFractionRing.isUnit_den_iff, IsLocalization.exist_integer_multiples_of_finset, IsLocalization.of_saturation_eq, IsLocalization.cardinalMk_le, Localization.algebraMap_injective_of_span_eq_top]
+  E2: [IsLocalization.atUnits, "IsFractionRing.mk'_eq_div", IsFractionRing.lift, IsFractionRing.num_den_reduced, IsFractionRing.isUnit_den_iff, IsLocalization.exist_integer_multiples_of_finset, IsLocalization.of_saturation_eq, IsLocalization.cardinalMk_le, Localization.algebraMap_injective_of_span_eq_top, IsLocalization.IsInteger, IsLocalization.bijective_lift_piRingHom_algebraMap_comp_piEvalRingHom]
   E1: auto
+lower:
+  IsLocalization.IsInteger: "a predicate for the range of algebraMap, used as a short name in proofs about denominators such as IsLocalization.exists_integer_multiple"
+  IsLocalization.bijective_lift_piRingHom_algebraMap_comp_piEvalRingHom: "the bijective form of IsLocalization.iff_map_piEvalRingHom for finite products"
 families: []
 requires: [V06.C02, V09.C01]
 reads_with: []
@@ -61,7 +64,11 @@ Some results characterize fraction rings. A field is its own fraction ring, and 
 
 #### Integer elements and common denominators
 
-The module `Mathlib.RingTheory.Localization.Integer` names the elements of $S$ that come from $R$. The predicate `IsLocalization.IsInteger R a` says that $a$ is in the range of `algebraMap R S`. It is closed under sums and products: `IsLocalization.isInteger_add` and `IsLocalization.isInteger_mul`. Each element of $S$ becomes an integer after multiplication by an element of $M$, by `IsLocalization.exists_integer_multiple`.
+The module `Mathlib.RingTheory.Localization.Integer` names the elements of $S$ that come from $R$.
+
+**Definition (Integer element).** Let $g : R \to S$ be a ring homomorphism. An element $a \in S$ is an integer if $a = g(r)$ for some $r \in R$.
+
+The predicate is `IsLocalization.IsInteger R a`, and it says that $a$ is in the range of `algebraMap R S`. The definition needs only an algebra, not a localization. It is closed under sums and products: `IsLocalization.isInteger_add` and `IsLocalization.isInteger_mul`. Each element of $S$ becomes an integer after multiplication by an element of $M$, by `IsLocalization.exists_integer_multiple`.
 
 The finite form is the step that clears denominators. For a finite set $s \subseteq S$, `IsLocalization.exist_integer_multiples_of_finset` gives one $b \in M$ with $b a$ an integer for each $a \in s$. Proof: write each $a$ as $r_a / m_a$ and take $b = \prod_a m_a$. Then $b a = r_a \prod_{a' \neq a} m_{a'}$. The chosen $b$ is `IsLocalization.commonDenomOfFinset`, and `IsLocalization.integerMultiple` gives the numerators in $R$.
 
@@ -83,7 +90,13 @@ A localization does not see the difference between $M$ and its saturation, the s
 
 The module `Mathlib.RingTheory.Localization.Cardinality` bounds the size of a localization. In a common universe, `IsLocalization.cardinalMk_le` says that $\# S \leq \# R$. The proof: the map $R \times M \to S$, $(r, m) \mapsto r/m$, is surjective, and $\# (R \times M) = \# R$ when $R$ is infinite. For finite $R$, the map $R \to S$ is surjective: the image of $m \in M$ is a nonzero divisor in the finite image of $R$, so it is a unit there. When $M$ contains no zero divisor, the map $R \to S$ is injective, and `IsLocalization.cardinalMk` gives equality. The versions `FractionRing.cardinalMk` and `IsFractionRing.cardinalMk` state this for fraction rings.
 
-The module `Mathlib.RingTheory.Localization.Pi` treats a finite product $\prod_i R_i$. A localization of the product at $M$ is the product of the localizations of the factors at the images of $M$: this is `IsLocalization.iff_map_piEvalRingHom`, for a finite index type. On the concrete types, for a submonoid $S$ of one factor $R_i$, `Localization.mapPiEvalRingHom S` maps the localization of the product at the preimage of $S$ to the localization of $R_i$ at $S$, and `Localization.mapPiEvalRingHom_bijective` says that this map is bijective.
+The module `Mathlib.RingTheory.Localization.Pi` treats a finite product $\prod_i R_i$.
+
+**Proposition.** Let $\iota$ be finite, let $M$ be a submonoid of $\prod_{i \in \iota} R_i$, let $M_i$ be its image in $R_i$, and let $S_i$ be a localization of $R_i$ at $M_i$. Then the map from a localization of $\prod_i R_i$ at $M$ to $\prod_i S_i$, given by the universal property, is bijective.
+
+*Proof.* It suffices to check that the map $\prod_i R_i \to \prod_i S_i$ satisfies the three conditions of a localization at $M$. The image of each $y \in M$ is a unit, since each coordinate is. An element $(a_i / y_i)_i$, with $y_i$ the $i$-th coordinate of some $u_i \in M$, equals $x / u$ with $u = \prod_j u_j \in M$, where $x_i$ is $a_i$ times the $i$-th coordinate of $\prod_{j \ne i} u_j$. If $x$ maps to $0$, each $x_i$ is killed by the $i$-th coordinate of some $v_i \in M$, and $v = \prod_i v_i$ kills $x$. Both products are finite because $\iota$ is finite. $\square$
+
+This is `IsLocalization.bijective_lift_piRingHom_algebraMap_comp_piEvalRingHom`. The same fact, stated as a localization property of $\prod_i S_i$, is `IsLocalization.iff_map_piEvalRingHom`. On the concrete types, for a submonoid $S$ of one factor $R_i$, `Localization.mapPiEvalRingHom S` maps the localization of the product at the preimage of $S$ to the localization of $R_i$ at $S$, and `Localization.mapPiEvalRingHom_bijective` says that this map is bijective.
 
 #### Common errors
 

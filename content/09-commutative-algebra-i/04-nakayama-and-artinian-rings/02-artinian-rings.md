@@ -10,8 +10,13 @@ modules:
   - Mathlib.RingTheory.Jacobson.Artinian
 explains:
   E3: [IsArtinian, IsArtinianRing, IsArtinianRing.isField_of_isDomain, IsArtinianRing.setOfPred_isMaximal_finite, IsArtinianRing.isNilpotent_jacobson]
-  E2: [isArtinianRing_iff, set_has_minimal_iff_artinian, monotone_stabilizes_iff_artinian, IsArtinian.set_has_minimal, IsArtinian.induction, isArtinian_of_range_eq_ker, isArtinian_of_quotient_of_artinian, isArtinian_of_fg_of_artinian, IsArtinianRing.isPrime_iff_isMaximal, IsArtinianRing.isMaximal_of_isPrime, IsArtinianRing.instFiniteMaximalSpectrum, IsArtinianRing.isNilpotent_nilradical, IsArtinianRing.jacobson_eq_radical, IsArtinianRing.of_finite, Function.Surjective.isArtinianRing, IsArtinianRing.localization_artinian, IsArtinian.surjective_of_injective_endomorphism, IsArtinianRing.isUnit_iff_mem_nonZeroDivisors]
+  E2: [isArtinianRing_iff, set_has_minimal_iff_artinian, monotone_stabilizes_iff_artinian, IsArtinian.set_has_minimal, IsArtinian.induction, isArtinian_of_range_eq_ker, isArtinian_of_quotient_of_artinian, isArtinian_of_fg_of_artinian, IsArtinianRing.isPrime_iff_isMaximal, IsArtinianRing.isMaximal_of_isPrime, IsArtinianRing.instFiniteMaximalSpectrum, IsArtinianRing.isNilpotent_nilradical, IsArtinianRing.jacobson_eq_radical, IsArtinianRing.of_finite, Function.Surjective.isArtinianRing, IsArtinianRing.localization_artinian, IsArtinian.surjective_of_injective_endomorphism, IsArtinianRing.isUnit_iff_mem_nonZeroDivisors, IsArtinianRing.localization_surjective, IsArtinian.isSemisimpleModule_iff_jacobson, Module.finite_iff_isArtinianRing]
   E1: auto
+lower:
+  IsArtinianRing.isMaximal_of_isPrime: "the instance form of the corollary IsArtinianRing.isPrime_iff_isMaximal of the E3 theorem IsArtinianRing.isField_of_isDomain"
+  IsArtinianRing.localization_surjective: "a consequence of the proof of the E3 theorem IsArtinianRing.isField_of_isDomain: each element of S is invertible modulo the localization map"
+  IsArtinian.isSemisimpleModule_iff_jacobson: "the module form of the argument of the E3 theorem IsArtinianRing.setOfPred_isMaximal_finite, a tool for the structure theory of Section 3"
+  Module.finite_iff_isArtinianRing: "a comparison of finiteness conditions for algebras that depends on Zariski's lemma of Chapter 6; it is not used in the structure theory of this chapter"
 families: []
 requires: [V07.C01, V07.C02, V09.C01, V09.C02, V09.C03]
 reads_with: ["MIL"]
@@ -102,6 +107,14 @@ The theorem, with conclusion `IsField R`. The corollary is `IsArtinianRing.isPri
 <?decl IsArtinianRing.isField_of_isDomain?>
 :::
 
+The proof of the theorem on Artinian domains gives more: in an Artinian ring each element $s$ satisfies $s^n = s^{n+1} y$ for some $n$ and $y$. This makes every localization trivial in the following sense.
+
+**Proposition (Localizations of an Artinian ring).** Let $R$ be Artinian and $S \subseteq R$ multiplicative. Then the map $R \to S^{-1} R$ is surjective.
+
+*Proof.* Let $s \in S$. As in the proof of the theorem, $s^n (1 - s y) = 0$ for some $n$ and $y \in R$. In $S^{-1} R$ the element $s^n/1$ is a unit, so $1 = s y$ there, and $1/s = y/1$. So $r/s = (r y)/1$ is in the image of $R$. $\square$
+
+In the library this is `IsArtinianRing.localization_surjective`, for each `IsLocalization S L`.
+
 **Theorem (Finitely many maximal ideals).** An Artinian ring has only finitely many maximal ideals.
 
 *Proof.* Consider the set of all finite intersections $m_1 \cap \cdots \cap m_k$ of maximal ideals. It is nonempty, so it has a minimal element $m_1 \cap \cdots \cap m_n$. Let $m$ be any maximal ideal. Then $m \cap m_1 \cap \cdots \cap m_n$ is in the set and is contained in $m_1 \cap \cdots \cap m_n$, so they are equal by minimality. Hence $m \supseteq m_1 \cap \cdots \cap m_n \supseteq m_1 m_2 \cdots m_n$. A prime ideal that contains a product contains a factor, so $m \supseteq m_i$ for some $i$, and $m = m_i$ since $m_i$ is maximal. $\square$
@@ -127,6 +140,20 @@ The statement `IsNilpotent (Ring.jacobson R)`, which holds for noncommutative Ar
 
 <?decl IsArtinianRing.isNilpotent_jacobson?>
 :::
+
+The argument of the theorem on finitely many maximal ideals works for modules too. The Jacobson radical $J(M)$ of a module $M$ is the intersection of its maximal submodules. Semisimple modules are defined in Section 5.
+
+**Proposition (Artinian modules with zero radical).** Let $M$ be an Artinian module over a ring $R$. Then $M$ is semisimple if and only if $J(M) = 0$.
+
+*Proof.* Let $M$ be semisimple. For $x \ne 0$ the submodule $R x$ has a complement $C$, and $C$ is contained in a maximal submodule that does not contain $x$, since $M/C \cong R x$ is finitely generated and nonzero. So $x \notin J(M)$. Conversely let $J(M) = 0$. As in the proof of the theorem on maximal ideals, the minimal condition gives maximal submodules $N_1, \dots, N_k$ with $N_1 \cap \cdots \cap N_k = J(M) = 0$. So $M$ embeds into $M/N_1 \oplus \cdots \oplus M/N_k$, a finite direct sum of simple modules. A submodule $N$ of a semisimple module has a complement $C$, so $N$ is isomorphic to the quotient by $C$, which is a sum of simple modules. So $M$ is semisimple by the lemma on sums of simple modules in Section 5. $\square$
+
+In the library this is `IsArtinian.isSemisimpleModule_iff_jacobson`, with `Module.jacobson R M = ⊥`. For $M = R$ it shows that $R/J(R)$ is a semisimple ring when $R$ is Artinian.
+
+**Proposition (Finite algebras over an Artinian ring).** Let $R$ be Artinian and $A$ a commutative $R$-algebra of finite type. Then $A$ is a finite $R$-module if and only if $A$ is an Artinian ring.
+
+*Proof idea.* If $A$ is a finite $R$-module, it is an Artinian $R$-module by the corollary on constructions, and its ideals are $R$-submodules. Conversely, let $A$ be Artinian. For a maximal ideal $m$ of $A$, the field $A/m$ is a finitely generated algebra over the field $R/(m \cap R)$, since $m \cap R$ is prime and so maximal. Zariski's lemma (Chapter 6, Section 3) makes $A/m$ a finite module over $R$. The ideal $J(A)$ is nilpotent and $A$ has finitely many maximal ideals, so $A$ has a finite chain of ideals whose quotients are finite dimensional vector spaces over the fields $A/m$. So $A$ is a finite $R$-module. $\square$
+
+In the library this is `Module.finite_iff_isArtinianRing`, for `[Algebra.FiniteType R A]`.
 
 ### Examples
 

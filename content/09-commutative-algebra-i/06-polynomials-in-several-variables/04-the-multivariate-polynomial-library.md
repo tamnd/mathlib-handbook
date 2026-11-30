@@ -15,8 +15,13 @@ modules:
   - Mathlib.Algebra.MvPolynomial.Invertible
   - Mathlib.Algebra.MvPolynomial.Cardinal
 explains:
-  E2: [MvPolynomial.C_dvd_iff_dvd_coeff, MvPolynomial.eval_eq, MvPolynomial.map_injective, MvPolynomial.homEquiv, MvPolynomial.killCompl_comp_rename, MvPolynomial.aeval_id_rename, MvPolynomial.vars_aeval, MvPolynomial.counit_surjective, MvPolynomial.cardinalMk_eq_max, MvPolynomial.funext_set]
+  E2: [MvPolynomial.C_dvd_iff_dvd_coeff, MvPolynomial.eval_eq, MvPolynomial.map_injective, MvPolynomial.homEquiv, MvPolynomial.killCompl_comp_rename, MvPolynomial.aeval_id_rename, MvPolynomial.vars_aeval, MvPolynomial.counit_surjective, MvPolynomial.cardinalMk_eq_max, MvPolynomial.funext_set, MvPolynomial.rename, MvPolynomial.renameEquiv, MvPolynomial.counit, MvPolynomial.counitNat]
   E1: auto
+lower:
+  MvPolynomial.rename: "the change of variables of MvPolynomial, the special case of MvPolynomial.aeval at the family i to X (f i); its main properties are MvPolynomial.rename_rename and MvPolynomial.rename_injective"
+  MvPolynomial.renameEquiv: "the form of MvPolynomial.rename for an equivalence of types, an algebra isomorphism with inverse the renaming along the inverse equivalence"
+  MvPolynomial.counit: "the special case of MvPolynomial.ACounit with base ring the integers; its main property is MvPolynomial.counit_surjective"
+  MvPolynomial.counitNat: "the variant of MvPolynomial.counit over the natural numbers, the special case of MvPolynomial.ACounit for semirings"
 families: []
 requires: [V06.C05, V09.C05]
 reads_with: []
@@ -86,6 +91,13 @@ The map of coefficients keeps injectivity and surjectivity: `MvPolynomial.map_in
 
 The module `Mathlib.Algebra.MvPolynomial.Rename` treats `rename f` for $f : \sigma \to \tau$, the algebra homomorphism with $x_i \mapsto x_{f(i)}$. It is functorial: `MvPolynomial.rename_rename` says that renaming by $f$ then by $g$ is renaming by $g \circ f$. For an equivalence of types it is `MvPolynomial.renameEquiv`. Evaluation after renaming is evaluation at the composite point: `MvPolynomial.eval_rename`. For injective $f$ the coefficient of the image monomial is the old coefficient, by `MvPolynomial.coeff_rename_mapDomain`.
 
+**Definition (Renaming).** For a map $f : \sigma \to \tau$, the renaming $\operatorname{rename}_f : R[\sigma] \to R[\tau]$ is the unique $R$-algebra homomorphism with $x_i \mapsto x_{f(i)}$. It changes the names of the variables. It is the substitution $\operatorname{aeval}$ at the family $i \mapsto x_{f(i)}$, so all lemmas on substitution apply to it.
+
+**Definition (Renaming along a bijection).** For a bijection $e : \sigma \to \tau$, the renaming along $e$ is the $R$-algebra isomorphism $R[\sigma] \to R[\tau]$ with inverse $\operatorname{rename}_{e^{-1}}$. The two composites are the identity by `MvPolynomial.rename_rename`, because $e^{-1} \circ e$ and $e \circ e^{-1}$ are identity maps.
+
+- `MvPolynomial.rename`: for `f : σ → τ`, the `R`-algebra homomorphism `MvPolynomial σ R →ₐ[R] MvPolynomial τ R` with `rename f (X i) = X (f i)` (`MvPolynomial.rename_X`).
+- `MvPolynomial.renameEquiv`: for `e : σ ≃ τ`, the `R`-algebra equivalence `MvPolynomial σ R ≃ₐ[R] MvPolynomial τ R` whose forward map is `rename e` and whose inverse is `rename e.symm`.
+
 A polynomial involves only finitely many variables. The lemma `MvPolynomial.exists_fin_rename` says that each $p$ is `rename f q` for an injective map $f : \operatorname{Fin} n \to \sigma$ and some $q$. This reduces many questions to finitely many variables.
 
 For injective $f$ there is a map in the other direction. `MvPolynomial.killCompl hf` sends the variables in the image of $f$ back to $\sigma$ and the other variables to $0$. Its coefficients are given by `MvPolynomial.coeff_killCompl`. The result `MvPolynomial.killCompl_comp_rename` says that it is a left inverse of `rename f`. *Proof.* Both sides are $R$-algebra homomorphisms out of $R[\sigma]$, so it suffices to compare them on the variables. The composite sends $x_i$ to `killCompl hf` of $x_{f(i)}$, which is $x_i$ since $f(i)$ is in the image. $\square$ This gives a second proof that `rename f` is injective.
@@ -101,6 +113,13 @@ The lemma `MvPolynomial.aeval_id_rename` relates substitution and renaming. The 
 #### Counits, polynomials of polynomials and small facts
 
 The module `Mathlib.Algebra.MvPolynomial.Counit` defines `MvPolynomial.counit R`, the ring homomorphism $\mathbb{Z}[R] \to R$ that sends the variable $x_r$ to $r$. Here the variables are the elements of $R$. It is surjective (`MvPolynomial.counit_surjective`). *Proof.* The element $r$ is the image of $x_r$ by `MvPolynomial.counit_X`. $\square$ So each commutative ring is a quotient of a polynomial ring over $\mathbb{Z}$. The variants `MvPolynomial.counitNat` and `MvPolynomial.ACounit` do the same over $\mathbb{N}$ and over a base ring $A$.
+
+**Definition (Counit).** For a commutative ring $R$, the counit is the ring homomorphism $\mathbb{Z}[x_r : r \in R] \to R$ with $x_r \mapsto r$, from the polynomial ring over $\mathbb{Z}$ whose variables are the elements of $R$. It is surjective, so it presents $R$ as a quotient of a polynomial ring over $\mathbb{Z}$.
+
+**Definition (Counit over $\mathbb{N}$).** For a commutative semiring $A$, the counit over $\mathbb{N}$ is the ring homomorphism $\mathbb{N}[x_a : a \in A] \to A$ with $x_a \mapsto a$. It is the form of the counit for semirings, which are not $\mathbb{Z}$-algebras in general. It is surjective for the same reason (`MvPolynomial.counitNat_surjective`).
+
+- `MvPolynomial.counit`: for a commutative ring `R`, the ring homomorphism `MvPolynomial R ℤ →+* R` with `counit R (X r) = r` (`MvPolynomial.counit_X`); it is `MvPolynomial.ACounit` over `ℤ`.
+- `MvPolynomial.counitNat`: for a commutative semiring `A`, the ring homomorphism `MvPolynomial A ℕ →+* A` with `counitNat A (X a) = a` (`MvPolynomial.counitNat_X`).
 
 The module `Mathlib.Algebra.MvPolynomial.Polynomial` relates `eval₂` with values in a polynomial ring to evaluation of one variable after: `MvPolynomial.polynomial_eval_eval₂` and `MvPolynomial.eval_polynomial_eval_finSuccEquiv`. The module `Mathlib.Algebra.MvPolynomial.Invertible` holds the instance `MvPolynomial.invertibleC`: if $r$ is invertible in $R$, then $C(r)$ is invertible.
 

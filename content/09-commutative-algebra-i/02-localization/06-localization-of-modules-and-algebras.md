@@ -13,8 +13,19 @@ modules:
   - Mathlib.RingTheory.Localization.Submodule
   - Mathlib.RingTheory.Localization.AtPrime.Extension
 explains:
-  E2: [isLocalizedModule_iff_isBaseChange, IsLocalization.tensorRight, LinearIndependent.localization, IsLocalization.ker_map, Module.Finite.of_isLocalization, Module.Finite.of_localizationSpan, IsLocalization.integerNormalization_spec, IsLocalization.isLocalization_of_is_exists_mul_mem, Algebra.trace_localization, IsLocalization.coeSubmodule_mul]
+  E2: [isLocalizedModule_iff_isBaseChange, IsLocalization.tensorRight, LinearIndependent.localization, IsLocalization.ker_map, Module.Finite.of_isLocalization, Module.Finite.of_localizationSpan, IsLocalization.integerNormalization_spec, IsLocalization.isLocalization_of_is_exists_mul_mem, Algebra.trace_localization, IsLocalization.coeSubmodule_mul, Algebra.discr_localizationLocalization, Algebra.norm_localization, LinearIndependent.iff_fractionRing, Module.Basis.localizationLocalization, Module.Basis.ofIsLocalizedModule, Module.Finite.of_isLocalizedModule, Module.Finite.of_localizationSpan_finite, Module.FinitePresentation.exists_free_localizedModule_powers]
   E1: auto
+lower:
+  Algebra.discr_localizationLocalization: "a compatibility of the discriminant with localization, used in algebraic number theory of Volume 10; it follows from Algebra.trace_localization"
+  Algebra.norm_localization: "a compatibility of the norm with localization; the proof is the same as for Algebra.trace_localization"
+  Algebra.trace_localization: "a compatibility of the trace with localization, proved by Algebra.map_leftMulMatrix_localization"
+  LinearIndependent.iff_fractionRing: "the two directions are LinearIndependent.localization and restriction of scalars along an injective map"
+  LinearIndependent.localization: "a short lemma: clear one denominator in a linear relation"
+  Module.Basis.localizationLocalization: "the algebra form of Module.Basis.ofIsLocalizedModule"
+  Module.Basis.ofIsLocalizedModule: "the construction of a basis from LinearIndependent.localization and a spanning argument"
+  Module.Finite.of_isLocalizedModule: "the module form of Module.Finite.of_isLocalization, with the same two line proof"
+  Module.Finite.of_localizationSpan_finite: "the finite set version and proof step of Module.Finite.of_localizationSpan"
+  Module.FinitePresentation.exists_free_localizedModule_powers: "a spreading out lemma for free modules used in algebraic geometry; the main local criterion here is Module.Finite.of_localizationSpan"
 families: []
 requires: [V07.C01, V07.C08, V08.C02, V09.C01]
 reads_with: []
@@ -49,7 +60,19 @@ For algebras, the same result reads: `Algebra.isLocalization_iff_isPushout` says
 
 The module `Mathlib.RingTheory.Localization.Module` holds the linear algebra of localized modules. An $R$-linear map between two $R_S$-modules is automatically $R_S$-linear. This is `LinearMap.extendScalarsOfIsLocalization`, with the equivalence version `LinearEquiv.extendScalarsOfIsLocalization`. The reason: for $s \in S$ and $x \in M$, the element $f(s^{-1} x)$ satisfies $s f(s^{-1} x) = f(x)$, and $s$ acts bijectively on the target. The functor `LocalizedModule.map` sends an $R$-linear map to the induced $R_S$-linear map, and `IsLocalizedModule.mapEquiv` does the same for an isomorphism between two models.
 
-Linear independence passes to the localization: `LinearIndependent.localization` says that a family that is independent over $R$ in an $R_S$-module stays independent over $R_S$. Proof: a relation $\sum (r_i / s) b_i = 0$ gives $\sum r_i b_i = 0$ after multiplication by $s$, so all $r_i = 0$. For a fraction field, the converse also holds, and `LinearIndependent.iff_fractionRing` states the equivalence. A basis of $M$ gives a basis of the localization: `Module.Basis.ofIsLocalizedModule` for a module and `Module.Basis.localizationLocalization` for an algebra $A_S$ over $R_S$. The lemma `span_eq_top_localization_localization` says that a spanning set of $A$ over $R$ spans $A_S$ over $R_S$.
+Linear independence passes to the localization: `LinearIndependent.localization` says that a family that is independent over $R$ in an $R_S$-module stays independent over $R_S$. Proof: a relation $\sum (r_i / s) b_i = 0$ gives $\sum r_i b_i = 0$ after multiplication by $s$, so all $r_i = 0$. For a fraction field, the converse also holds.
+
+**Proposition.** Let $R$ be a domain with field of fractions $K$, and let $V$ be a $K$-vector space. A family $(b_i)$ in $V$ is linearly independent over $R$ if and only if it is linearly independent over $K$.
+
+*Proof.* The direction from $R$ to $K$ is the lemma above with $S = R \setminus \{0\}$. Conversely, a relation $\sum r_i b_i = 0$ over $R$ is a relation over $K$ with the coefficients $r_i / 1$, and the map $R \to K$ is injective, so each $r_i = 0$. $\square$
+
+This is `LinearIndependent.iff_fractionRing`.
+
+**Proposition.** Let $M_S$ be a localization of the $R$-module $M$ at $S$. If $(b_i)$ is a basis of $M$ over $R$, then the images $b_i/1$ are a basis of $M_S$ over $R_S$. If $A$ is an $R$-algebra with a basis $(b_i)$, then the images of the $b_i$ are a basis of the localization $A_S$ over $R_S$.
+
+*Proof.* The images are independent by the lemma above. They span $M_S$, because each element is $m/s$ with $m = \sum r_i b_i$, so $m/s = \sum (r_i/s) (b_i/1)$. The algebra case is the module case, since $A_S$ is a localization of the $R$-module $A$. $\square$
+
+The two bases are `Module.Basis.ofIsLocalizedModule` for a module and `Module.Basis.localizationLocalization` for an algebra $A_S$ over $R_S$. The lemma `span_eq_top_localization_localization` says that a spanning set of $A$ over $R$ spans $A_S$ over $R_S$.
 
 #### Localization of algebras
 
@@ -61,11 +84,21 @@ The module `Mathlib.RingTheory.Localization.Submodule` sends an ideal $I$ of $R$
 
 #### Finiteness and local criteria
 
-The module `Mathlib.RingTheory.Localization.Finiteness` has two kinds of results. The first kind passes finiteness to a localization. `Module.Finite.of_isLocalization` says that $A_S$ is finite over $R_S$ when $A$ is finite over $R$: the images of generators of $A$ over $R$ generate $A_S$, because each element of $A_S$ is $a/s$ with $a \in A$ and $s \in S$. The module version is `Module.Finite.of_isLocalizedModule`, and `Submodule.localized_fg` says that a finitely generated submodule has a finitely generated localization.
+The module `Mathlib.RingTheory.Localization.Finiteness` has two kinds of results. The first kind passes finiteness to a localization. `Module.Finite.of_isLocalization` says that $A_S$ is finite over $R_S$ when $A$ is finite over $R$: the images of generators of $A$ over $R$ generate $A_S$, because each element of $A_S$ is $a/s$ with $a \in A$ and $s \in S$. The same argument works for a module.
 
-The second kind goes back from the localizations to $M$. Let $t \subseteq R$ generate the unit ideal. Then `Module.Finite.of_localizationSpan` says that $M$ is finite over $R$ when each `LocalizedModule.Away g M` is finite over $R_g$, for $g \in t$. The proof sketch: since the ideal generated by $t$ is $R$, a finite subset of $t$ already generates $R$. For each $g$ of this subset, choose finitely many elements of $M$ whose images generate $M_g$, by `multiple_mem_span_of_mem_localization_span`. Let $N$ be the submodule that all these elements generate. Then $(M/N)_g = 0$ for each $g$, so each element of $M/N$ is killed by a power of each $g$. The powers generate the unit ideal, so $M/N = 0$. The same method gives `Ideal.fg_of_localizationSpan` for ideals and `RingHom.ker_fg_of_localizationSpan` for kernels.
+**Proposition.** If $M$ is a finite $R$-module and $M_S$ is a localization of $M$ at $S$, then $M_S$ is a finite $R_S$-module.
 
-The module `Mathlib.RingTheory.Localization.Free` adds the spreading out of a free localization. If $M$ is finitely presented and $M_S$ is free over $R_S$, then `Module.FinitePresentation.exists_free_localizedModule_powers` gives one $r \in S$ such that $M_r$ is already free over $R_r$, with the same rank. The version `Module.FinitePresentation.exists_basis_localizedModule_powers` lifts a given basis.
+*Proof.* Let $m_1, \ldots, m_k$ generate $M$. An element of $M_S$ is $m/s$ with $m = \sum r_j m_j$, so it equals $\sum (r_j / s) (m_j / 1)$. $\square$
+
+This is `Module.Finite.of_isLocalizedModule`, and `Submodule.localized_fg` says that a finitely generated submodule has a finitely generated localization.
+
+The second kind goes back from the localizations to $M$. Let $t \subseteq R$ generate the unit ideal. Then `Module.Finite.of_localizationSpan` says that $M$ is finite over $R$ when each `LocalizedModule.Away g M` is finite over $R_g$, for $g \in t$. The proof sketch: since the ideal generated by $t$ is $R$, a finite subset of $t$ already generates $R$. For each $g$ of this subset, choose finitely many elements of $M$ whose images generate $M_g$, by `multiple_mem_span_of_mem_localization_span`. Let $N$ be the submodule that all these elements generate. Then $(M/N)_g = 0$ for each $g$, so each element of $M/N$ is killed by a power of each $g$. The powers generate the unit ideal, so $M/N = 0$. The version `Module.Finite.of_localizationSpan_finite` takes a finite set $t$, and it is the step of the proof after the choice of the finite subset. The same method gives `Ideal.fg_of_localizationSpan` for ideals and `RingHom.ker_fg_of_localizationSpan` for kernels.
+
+The module `Mathlib.RingTheory.Localization.Free` adds the spreading out of a free localization. **Proposition.** Let $M$ be a finitely presented $R$-module, and let $S$ be a multiplicative set with $R_S \ne 0$. If $M_S$ is free over $R_S$, then there is $r \in S$ such that $M_r$ is free over $R_r$, of the same rank.
+
+*Proof idea.* The module $M_S$ is finite, so its rank is a finite number $n$. A basis gives an isomorphism $R_S^n \to M_S$. After clearing denominators, it comes from a map $\varphi : R^n \to M$, and its inverse comes from a map $\psi : M \to R^n$, because $\operatorname{Hom}(M, -)$ commutes with localization when $M$ is finitely presented. The composites $\psi \varphi$ and $\varphi \psi$ become the identity in the localization. They are determined by finitely many elements, so one $r \in S$ makes them the identity after localization at $r$. $\square$
+
+This is `Module.FinitePresentation.exists_free_localizedModule_powers`. The version `Module.FinitePresentation.exists_basis_localizedModule_powers` lifts a given basis.
 
 #### Integrality and localization
 
@@ -81,7 +114,11 @@ The prime form is `IsLocalization.localizationLocalizationAtPrimeIsoLocalization
 
 #### Norm, trace and extension of primes
 
-Let $A$ be a free $R$-algebra of finite rank. The module `Mathlib.RingTheory.Localization.NormTrace` says that norm and trace commute with localization: `Algebra.norm_localization` and `Algebra.trace_localization` give $\operatorname{Tr}_{A_S / R_S}(a) = \operatorname{Tr}_{A/R}(a)$ for $a \in A$, through the maps to $R_S$ and $A_S$. The proof: a basis $b$ of $A$ gives the basis `Module.Basis.localizationLocalization` of $A_S$, and `Algebra.map_leftMulMatrix_localization` says that the matrix of multiplication by $a$ in the new basis is the image of the old matrix. Trace and determinant commute with ring maps. The discriminant follows the same rule, `Algebra.discr_localizationLocalization`.
+Let $A$ be a free $R$-algebra of finite rank. The module `Mathlib.RingTheory.Localization.NormTrace` says that norm and trace commute with localization: `Algebra.norm_localization` and `Algebra.trace_localization` give $\operatorname{Tr}_{A_S / R_S}(a) = \operatorname{Tr}_{A/R}(a)$ for $a \in A$, through the maps to $R_S$ and $A_S$. The proof: a basis $b$ of $A$ gives the basis `Module.Basis.localizationLocalization` of $A_S$, and `Algebra.map_leftMulMatrix_localization` says that the matrix of multiplication by $a$ in the new basis is the image of the old matrix. Trace and determinant commute with ring maps. **Proposition.** Let $A$ be a free $R$-algebra of finite rank, let $S$ be a multiplicative subset of $R$, and let $A_S$ be the localization of $A$ at the image of $S$. For $a \in A$, $\mathrm{N}_{A_S/R_S}(a/1) = \mathrm{N}_{A/R}(a)/1$. For a basis $b$ of $A$, the discriminant of the localized basis is the image of the discriminant of $b$.
+
+*Proof.* The norm is the determinant of the matrix of multiplication by $a$, and the matrix in the localized basis is the image of the matrix in $b$. A ring map commutes with determinants. The discriminant is the determinant of the matrix $(\operatorname{Tr}(b_i b_j))$, and each trace commutes with localization. $\square$
+
+The two claims are `Algebra.norm_localization` and `Algebra.discr_localizationLocalization`.
 
 The module `Mathlib.RingTheory.Localization.AtPrime.Extension` compares primes of $A$ over a prime $\mathfrak{p}$ of $R$ with primes of $A_{\mathfrak{p}}$ over the maximal ideal of $R_{\mathfrak{p}}$. For an integral extension, `IsLocalization.AtPrime.mem_primesOver_of_isPrime` says that each maximal ideal of $A_{\mathfrak{p}}$ lies over the maximal ideal of $R_{\mathfrak{p}}$. For a maximal $\mathfrak{P}$ over $\mathfrak{p}$, `IsLocalization.AtPrime.equivQuotientMapOfIsMaximal` identifies $A/\mathfrak{P}$ with $A_{\mathfrak{p}} / \mathfrak{P} A_{\mathfrak{p}}$. So the inertia degree and the ramification index do not change: `IsLocalization.AtPrime.inertiaDeg_map_eq_inertiaDeg` and `IsLocalization.AtPrime.ramificationIdx_map_eq_ramificationIdx`.
 

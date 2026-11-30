@@ -16,8 +16,15 @@ modules:
   - Mathlib.RingTheory.SimpleRing.Matrix
   - Mathlib.RingTheory.SimpleRing.Principal
 explains:
-  E2: [TwoSidedIdeal.rel_iff, TwoSidedIdeal.ker_eq_bot, TwoSidedIdeal.mem_span_iff_mem_addSubgroup_closure, IsSimpleRing.one_mem_of_ne_zero_mem, RingHom.injective, isSimpleRing_iff_isField, IsSimpleRing.isField_center]
+  E2: [TwoSidedIdeal.rel_iff, TwoSidedIdeal.ker_eq_bot, TwoSidedIdeal.mem_span_iff_mem_addSubgroup_closure, IsSimpleRing.one_mem_of_ne_zero_mem, RingHom.injective, isSimpleRing_iff_isField, IsSimpleRing.isField_center, IsSimpleRing, IsSimpleRing.instNontrivial, IsSimpleRing.iff_injective_ringHom, DivisionRing.isSimpleRing]
   E1: auto
+lower:
+  IsSimpleRing: "a notion of noncommutative ring theory: for a commutative ring it is the notion of a field, by isSimpleRing_iff_isField, and Chapter 4 uses it only through the theorem of Wedderburn and Artin"
+  IsSimpleRing.instNontrivial: "a direct consequence of the definition, since a simple order has two distinct elements"
+  IsSimpleRing.iff_injective_ringHom: "the converse of RingHom.injective, a characterization of IsSimpleRing by homomorphisms"
+  DivisionRing.isSimpleRing: "the first example of IsSimpleRing, a one-line consequence of the existence of inverses"
+  RingHom.injective: "the main property of IsSimpleRing, the form for simple rings of the fact that a field homomorphism is injective"
+  isSimpleRing_iff_isField: "the statement that IsSimpleRing is the notion of a field in the commutative case, a short consequence of DivisionRing.isSimpleRing"
 families: []
 requires: [V06.C01, V06.C02]
 reads_with: []
@@ -93,7 +100,13 @@ A two-sided ideal is a left ideal, by the order embedding `TwoSidedIdeal.asIdeal
 
 **Definition (Simple ring).** A ring $R$ is simple if $R \ne 0$ and its only two-sided ideals are $0$ and $R$.
 
-The module `Mathlib.RingTheory.SimpleRing.Defs` defines the class `IsSimpleRing R` with the field `IsSimpleRing.simple : IsSimpleOrder (TwoSidedIdeal R)`, and `isSimpleRing_iff` unfolds it. The order-theoretic form says that the lattice has exactly two elements. The module `Mathlib.RingTheory.SimpleRing.Basic` gives the elementary consequences. The constructor `IsSimpleRing.of_eq_bot_or_eq_top` proves simplicity from the dichotomy, and the instance `IsSimpleRing.instNontrivial` records $R \ne 0$.
+The module `Mathlib.RingTheory.SimpleRing.Defs` defines the class `IsSimpleRing R` with the field `IsSimpleRing.simple : IsSimpleOrder (TwoSidedIdeal R)`, and `isSimpleRing_iff` unfolds it. The order-theoretic form says that the lattice has exactly two elements. The module `Mathlib.RingTheory.SimpleRing.Basic` gives the elementary consequences. The constructor `IsSimpleRing.of_eq_bot_or_eq_top` proves simplicity from the dichotomy.
+
+**Lemma.** A simple ring is not the zero ring.
+
+*Proof.* A simple order has $\bot \ne \top$. If $R = 0$, the ideals $0$ and $R$ are equal, so the lattice of two-sided ideals has one element. $\square$
+
+This is the instance `IsSimpleRing.instNontrivial`. Mathlib puts the condition $R \ne 0$ into the order-theoretic definition, so the lemma needs no hypothesis.
 
 **Theorem (Nonzero elements generate).** In a simple ring $R$ with unit, a two-sided ideal $I$ that contains a nonzero element $x$ contains $1$.
 
@@ -105,9 +118,19 @@ This is `IsSimpleRing.one_mem_of_ne_zero_mem`, with the variant `IsSimpleRing.on
 
 *Proof.* The kernel of $f$ is a two-sided ideal. It does not contain $1$, since $f(1) = 1 \ne 0$ in $S$. So $\ker f \ne R$, hence $\ker f = 0$, and $f$ is injective by `TwoSidedIdeal.ker_eq_bot`. $\square$
 
-The library calls this result `RingHom.injective`, with the variant `IsSimpleRing.injective_ringHom_or_subsingleton_codomain` for an arbitrary target. The converse holds too: `IsSimpleRing.iff_injective_ringHom` states that a nonzero ring is simple when every homomorphism to a nonzero ring is injective. The module `Mathlib.RingTheory.SimpleRing.Congr` transports the property: `IsSimpleRing.of_ringEquiv` along an isomorphism and `IsSimpleRing.of_surjective` along a surjection. It also has `isSimpleRing_iff_isTwoSided_imp`, the form with left ideals that satisfy `Ideal.IsTwoSided`.
+The library calls this result `RingHom.injective`, with the variant `IsSimpleRing.injective_ringHom_or_subsingleton_codomain` for an arbitrary target. The converse holds too.
 
-The examples come next. A division ring is simple, by the instance `DivisionRing.isSimpleRing`: a nonzero ideal contains a unit. The module `Mathlib.RingTheory.SimpleRing.Matrix` has the instance `IsSimpleRing.matrix`: the ring $M_n(A)$ of square matrices over a simple ring $A$ is simple for $n \ge 1$. The opposite ring of a simple ring is simple, by `IsSimpleRing.instMulOpposite`.
+**Proposition.** A nonzero ring $R$ is simple if and only if every ring homomorphism from $R$ to a nonzero ring is injective.
+
+*Proof.* One direction is the theorem above. Conversely, let $I \ne R$ be a two-sided ideal. The quotient $R/I$ is a nonzero ring, and the quotient map $R \to R/I$ has kernel $I$. By the hypothesis it is injective, so $I = 0$. $\square$
+
+This is `IsSimpleRing.iff_injective_ringHom`. The target ring `S` lies in the same universe as `R`, since the proof uses the quotient ring of `R`. The module `Mathlib.RingTheory.SimpleRing.Congr` transports the property: `IsSimpleRing.of_ringEquiv` along an isomorphism and `IsSimpleRing.of_surjective` along a surjection. It also has `isSimpleRing_iff_isTwoSided_imp`, the form with left ideals that satisfy `Ideal.IsTwoSided`.
+
+The examples come next. **Proposition.** Each division ring $D$ is simple.
+
+*Proof.* A division ring is not zero. Let $I$ be a nonzero two-sided ideal and $x \in I$ with $x \ne 0$. Then $x$ has an inverse, and $1 = x^{-1} x \in I$. So $I = D$. $\square$
+
+This is the instance `DivisionRing.isSimpleRing`, and so each field is simple. The module `Mathlib.RingTheory.SimpleRing.Matrix` has the instance `IsSimpleRing.matrix`: the ring $M_n(A)$ of square matrices over a simple ring $A$ is simple for $n \ge 1$. The opposite ring of a simple ring is simple, by `IsSimpleRing.instMulOpposite`.
 
 **Theorem (Commutative simple rings).** A commutative ring is simple if and only if it is a field.
 

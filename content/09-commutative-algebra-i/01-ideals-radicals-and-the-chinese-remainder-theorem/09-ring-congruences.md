@@ -9,8 +9,22 @@ modules:
   - Mathlib.RingTheory.Congruence.Opposite
   - Mathlib.RingTheory.Congruence.Star
 explains:
-  E2: [ringConGen, RingCon.ringConGen_le, RingCon.eq, RingCon.lift, RingCon.kerLift_injective, RingCon.quotientKerEquivOfSurjective, RingCon.correspondence, RingCon.finsetSum, RingCon.op_iff]
+  E2: [ringConGen, RingCon.ringConGen_le, RingCon.eq, RingCon.lift, RingCon.kerLift_injective, RingCon.quotientKerEquivOfSurjective, RingCon.correspondence, RingCon.finsetSum, RingCon.op_iff, RingCon.Quotient, RingCon.ker, RingCon.liftₐ, RingCon.map, RingCon.comapQuotientEquivRange, RingCon.comapQuotientEquivRangeS, RingCon.comapQuotientEquivRangeₐ, RingCon.quotientKerEquivRange, RingCon.quotientKerEquivRangeS, RingCon.quotientKerEquivRangeₐ, RingCon.quotientQuotientEquivQuotient, RingCon.quotientQuotientEquivQuotientₐ]
   E1: auto
+lower:
+  RingCon.Quotient: "the general quotient type for semirings; for a commutative ring the volume uses the quotient by an ideal of Section 7, which is the definition a student must know"
+  RingCon.ker: "the congruence form of the kernel; for rings the volume uses RingHom.ker, an ideal"
+  RingCon.lift: "the congruence form of the universal property whose main form for commutative rings is Ideal.Quotient.lift"
+  RingCon.liftₐ: "the algebra form of RingCon.lift, with the same proof"
+  RingCon.map: "a special case of RingCon.lift for the projection to a coarser quotient"
+  RingCon.comapQuotientEquivRange: "the ring form of RingCon.comapQuotientEquivRangeS"
+  RingCon.comapQuotientEquivRangeS: "the second isomorphism theorem for congruences, a direct consequence of RingCon.quotientKerEquivRangeS"
+  RingCon.comapQuotientEquivRangeₐ: "the algebra form of RingCon.comapQuotientEquivRangeS"
+  RingCon.quotientKerEquivRange: "the ring form of RingCon.quotientKerEquivRangeS; for commutative rings the volume uses RingHom.quotientKerEquivRange"
+  RingCon.quotientKerEquivRangeS: "the first isomorphism theorem for congruences; the main form for commutative rings is RingHom.quotientKerEquivRange of Section 7"
+  RingCon.quotientKerEquivRangeₐ: "the algebra form of RingCon.quotientKerEquivRangeS"
+  RingCon.quotientQuotientEquivQuotient: "the third isomorphism theorem for congruences; the main form for ideals is DoubleQuot.quotQuotEquivQuotOfLE"
+  RingCon.quotientQuotientEquivQuotientₐ: "the algebra form of RingCon.quotientQuotientEquivQuotient"
 families: []
 requires: [V05.C05, V06.C01, V06.C02]
 reads_with: []
@@ -34,6 +48,8 @@ The six modules of this section build the type `RingCon R` of ring congruences, 
 #### The type of congruences and the quotient ring
 
 The module `Mathlib.RingTheory.Congruence.Defs` defines the structure `RingCon R` for a type with `Add R` and `Mul R`. It extends `Con R` with the field `add'`, so a congruence `c` gives `c.toCon : Con R` and `c.toAddCon : AddCon R`. The structure has a coercion to a function `R → R → Prop`, so `c a b` is the statement $a \sim b$. The lemmas `RingCon.refl`, `RingCon.symm` and `RingCon.trans` give the equivalence, and `RingCon.add` and `RingCon.mul` give the compatibility: from `c w x` and `c y z` they give `c (w + y) (x + z)` and `c (w * y) (x * z)`. Two congruences with the same relation are equal by `RingCon.ext`.
+
+**Definition (Quotient by a congruence).** Let $c$ be a congruence on $R$. The quotient $R/c$ is the set of equivalence classes of $c$, with $\bar x + \bar y = \overline{x + y}$ and $\bar x \, \bar y = \overline{x y}$. The compatibility of $c$ with both operations makes these rules independent of the representatives.
 
 The quotient is the type `RingCon.Quotient c`, written `c.Quotient`. An element `a : R` gives its class `(a : c.Quotient)` through the coercion `RingCon.instCoeTCQuotient`, and `RingCon.toQuotient` is the same map as a function. The basic fact is `RingCon.eq`:
 
@@ -65,11 +81,23 @@ The proof is an induction on the finset $s$ with `RingCon.add` in the step and `
 
 #### Homomorphisms and the isomorphism theorems
 
-The module `Mathlib.RingTheory.Congruence.Hom` connects congruences with ring homomorphisms. The kernel of $f : M \to P$ is the congruence `RingCon.ker f`, and `RingCon.ker_apply` says that it relates $x$ and $y$ exactly when $f(x) = f(y)$. The kernel of the projection is the congruence itself: `RingCon.ker_mk'_eq`.
+The module `Mathlib.RingTheory.Congruence.Hom` connects congruences with ring homomorphisms. **Definition (Kernel of a homomorphism).** The kernel of a ring homomorphism $f : M \to P$ is the congruence on $M$ that relates $x$ and $y$ when $f(x) = f(y)$.
 
-The universal property is `RingCon.lift`. For a ring homomorphism $f : M \to P$ and a proof of $c \le \ker f$, it gives a ring homomorphism $\bar f : M/c \to P$ with $\bar f(\bar x) = f(x)$, and this equation is `RingCon.lift_mk'`. The map is well defined because $c\ x\ y$ implies $f(x) = f(y)$. The lemma `RingCon.lift_unique` says that $\bar f$ is the only homomorphism with this property, and `RingCon.Quotient.hom_ext` says that two homomorphisms out of the quotient are equal when they agree after composition with the projection. The algebra version is `RingCon.liftₐ`, and `RingCon.liftₐEquiv` states the universal property as an equivalence between the algebra maps that kill $c$ and the algebra maps out of the quotient.
+It is a congruence because $f$ preserves sums and products. This is `RingCon.ker f`, defined as the pullback of equality along $f$, and `RingCon.ker_apply` says that it relates $x$ and $y$ exactly when $f(x) = f(y)$. The kernel of the projection is the congruence itself: `RingCon.ker_mk'_eq`.
 
-The first isomorphism theorem has several forms. The map `RingCon.kerLift f` is the lift of $f$ to the quotient by its kernel, and `RingCon.kerLift_injective` says that it is injective. Proof: if $\bar f(\bar x) = \bar f(\bar y)$, then $f(x) = f(y)$, so $x$ and $y$ are related by `RingCon.ker f`, and `RingCon.eq` gives $\bar x = \bar y$. The image of `RingCon.kerLift f` is the image of $f$ (`RingCon.kerLift_range_eq`). This gives three equivalences, by the kind of image:
+**Proposition (Universal property).** Let $c$ be a congruence on $M$ and let $f : M \to P$ be a ring homomorphism with $c \le \ker f$. There is a unique ring homomorphism $\bar f : M/c \to P$ with $\bar f(\bar x) = f(x)$ for each $x$.
+
+*Proof.* Set $\bar f(\bar x) = f(x)$. If $c\ x\ y$, then $f(x) = f(y)$, so the value does not depend on the representative. The map preserves sums and products because $f$ does and the operations of $M/c$ come from those of $M$. It is unique because each element of $M/c$ is a class $\bar x$. $\square$
+
+The universal property is `RingCon.lift`. For a ring homomorphism $f : M \to P$ and a proof of $c \le \ker f$, it gives a ring homomorphism $\bar f : M/c \to P$ with $\bar f(\bar x) = f(x)$, and this equation is `RingCon.lift_mk'`. The map is well defined because $c\ x\ y$ implies $f(x) = f(y)$. The lemma `RingCon.lift_unique` says that $\bar f$ is the only homomorphism with this property, and `RingCon.Quotient.hom_ext` says that two homomorphisms out of the quotient are equal when they agree after composition with the projection. The algebra version is `RingCon.liftₐ`: for an $R$-algebra map $f$ with $c \le \ker f$, it gives an $R$-algebra map out of the quotient, by the same proof. The lemma `RingCon.liftₐEquiv` states the universal property as an equivalence between the algebra maps that kill $c$ and the algebra maps out of the quotient.
+
+The first isomorphism theorem has several forms. The map `RingCon.kerLift f` is the lift of $f$ to the quotient by its kernel, and `RingCon.kerLift_injective` says that it is injective. Proof: if $\bar f(\bar x) = \bar f(\bar y)$, then $f(x) = f(y)$, so $x$ and $y$ are related by `RingCon.ker f`, and `RingCon.eq` gives $\bar x = \bar y$. The image of `RingCon.kerLift f` is the image of $f$ (`RingCon.kerLift_range_eq`). This gives three equivalences, by the kind of image.
+
+**Proposition (First isomorphism theorem).** For a ring homomorphism $f : M \to P$, the map $\bar x \mapsto f(x)$ is an isomorphism $M/\ker f \cong f(M)$.
+
+*Proof.* The map `RingCon.kerLift f` is an injective homomorphism, and its image is $f(M)$. An injective homomorphism is an isomorphism onto its image. $\square$
+
+The image $f(M)$ is a subsemiring of $P$, a subring when $M$ and $P$ are rings, and a subalgebra for an algebra map. The library has one equivalence for each case:
 
 | Lean name | Statement |
 | --- | --- |
@@ -79,7 +107,19 @@ The first isomorphism theorem has several forms. The map `RingCon.kerLift f` is 
 | `RingCon.quotientKerEquivOfSurjective` | $M/\ker f \cong P$ when $f$ is surjective |
 | `RingCon.quotientKerEquivOfRightInverse` | $M/\ker f \cong P$ when $f$ has a right inverse |
 
-For two congruences with $c \le d$ on the same ring, `RingCon.map c d h` is the induced homomorphism $M/c \to M/d$, and `RingCon.factorₐ` is its algebra form. The third isomorphism theorem is `RingCon.quotientQuotientEquivQuotient`: the quotient of $M/c$ by the kernel of this map is isomorphic to $M/d$. Its algebra form is `RingCon.quotientQuotientEquivQuotientₐ`. The correspondence theorem is the order isomorphism `RingCon.correspondence`: the congruences on $M/c$ correspond to the congruences on $M$ that are at least $c$. The proof sends a congruence $d \ge c$ to the relation $\bar x \sim \bar y \iff d\ x\ y$, which is well defined because $c \le d$. The inverse pulls a congruence on $M/c$ back along the projection.
+**Proposition (Second isomorphism theorem).** Let $f : N \to M$ be a ring homomorphism, let $c$ be a congruence on $M$, and let $d$ be the pullback of $c$ along $f$, so $d\ x\ y$ means $c\ f(x)\ f(y)$. Then $N/d$ is isomorphic to the image of $N$ in $M/c$.
+
+*Proof.* The composite $g : N \to M \to M/c$ has the kernel $d$, by `RingCon.eq`. Apply the first isomorphism theorem to $g$. $\square$
+
+This is `RingCon.comapQuotientEquivRangeS`, with the image as a subsemiring. For rings, `RingCon.comapQuotientEquivRange` gives the image as a subring, and `RingCon.comapQuotientEquivRangeₐ` is the algebra form. The congruence $d$ is an argument with a proof of `d = c.comap f`, so a user can pass a congruence that is only propositionally equal to the pullback. For an ideal $I$ of a commutative ring and a subring $N$, this is the classical statement $N/(N \cap I) \cong (N + I)/I$.
+
+For two congruences with $c \le d$ on the same ring, `RingCon.map c d h` is the induced homomorphism $M/c \to M/d$, $\bar x \mapsto \bar x$. It is the lift of the projection $M \to M/d$, which kills $c$ because $c \le d$. The algebra form is `RingCon.factorₐ`.
+
+**Proposition (Third isomorphism theorem).** Let $c \le d$ be congruences on $M$, and let $\varphi : M/c \to M/d$ be the induced map. Then $(M/c)/\ker \varphi \cong M/d$.
+
+*Proof.* The map $\varphi$ is onto, because each class of $d$ is the image of a class of $c$. Apply the first isomorphism theorem in the form for a surjective map. $\square$
+
+This is `RingCon.quotientQuotientEquivQuotient`, and its algebra form is `RingCon.quotientQuotientEquivQuotientₐ`. The library builds it from the same statement for setoids, and checks the two operations by induction on the classes. The correspondence theorem is the order isomorphism `RingCon.correspondence`: the congruences on $M/c$ correspond to the congruences on $M$ that are at least $c$. The proof sends a congruence $d \ge c$ to the relation $\bar x \sim \bar y \iff d\ x\ y$, which is well defined because $c \le d$. The inverse pulls a congruence on $M/c$ back along the projection.
 
 A congruence can also move along a function. For $f : M \to N$, `RingCon.mapGen f` is the congruence on $N$ generated by the pairs $(f(x), f(y))$ with $c\ x\ y$. In general this relation is larger than the image of $c$. When $f$ is a surjective ring homomorphism with $\ker f \le c$, `RingCon.mapGen_eq_map_of_surjective` says that no generation is needed: the congruence relates $f(x)$ and $f(y)$ exactly when $c\ x\ y$. The equivalences `RingCon.comapQuotientEquivOfSurj` and `RingCon.congr` compare quotients of rings that are related by a surjection or by an isomorphism.
 

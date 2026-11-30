@@ -13,8 +13,15 @@ modules:
   - Mathlib.RingTheory.Adjoin.Singleton
   - Mathlib.RingTheory.Adjoin.Tower
 explains:
-  E2: [Algebra.adjoin_singleton_eq_range_aeval, Algebra.adjoin_union_eq_adjoin_adjoin, Subalgebra.fg_def, Subalgebra.FG.sup, isNoetherianRing_of_fg, "Algebra.fg_trans'", fg_of_fg_of_fg, Polynomial.algEquivOfTranscendental, AlgEquiv.adjoinSingletonEquivAdjoinRootMinpoly, Subalgebra.finrank_sup_le_of_free]
+  E2: [Algebra.adjoin_singleton_eq_range_aeval, Algebra.adjoin_union_eq_adjoin_adjoin, Subalgebra.fg_def, Subalgebra.FG.sup, isNoetherianRing_of_fg, "Algebra.fg_trans'", Polynomial.algEquivOfTranscendental, AlgEquiv.adjoinSingletonEquivAdjoinRootMinpoly, Subalgebra.finrank_sup_le_of_free, Algebra.adjoin.evalOfTranscendental, Transcendental.euclideanDomainAdjoin, Transcendental.uniqueFactorizationMonoid_adjoin, exists_fg_and_mem_baseChange]
   E1: auto
+lower:
+  Algebra.adjoin.evalOfTranscendental: "the evaluation out of R[s] for a transcendental s, the composite of the inverse of Polynomial.algEquivOfTranscendental with Polynomial.aeval"
+  Transcendental.euclideanDomainAdjoin: "the transport of the Euclidean domain structure of Polynomial F along Polynomial.algEquivOfTranscendental, a direct corollary of that isomorphism"
+  Transcendental.uniqueFactorizationMonoid_adjoin: "the transport of Polynomial.uniqueFactorizationMonoid along Polynomial.algEquivOfTranscendental, a direct corollary of that isomorphism"
+  Polynomial.algEquivOfTranscendental: "the restriction of Polynomial.aeval to its range for a transcendental element, the API that transports properties of Polynomial R to R[s]"
+  exists_fg_and_mem_baseChange: "a reduction step for tensor products of algebras, a direct consequence of TensorProduct.exists_finset and Subalgebra.fg_adjoin_finset"
+  "Algebra.fg_trans'": "the transitivity of finite generation in a tower, a step of the proof of fg_of_fg_of_fg; its module version is Algebra.fg_trans"
 families: []
 requires: [V06.C08, V07.C01, V07.C02, V09.C03, V09.C05]
 reads_with: []
@@ -61,6 +68,19 @@ The same module has results for extensions of fields. `Polynomial.lift_of_splits
 
 When $x$ is transcendental over $R$, `Polynomial.algEquivOfTranscendental` is the isomorphism $R[X] \cong R[x]$, $X \mapsto x$. It is $\operatorname{aeval}_x$ with its range restricted, and it is injective by the definition of `Transcendental`. The simp lemmas `Polynomial.algEquivOfTranscendental_apply` and `Polynomial.algEquivOfTranscendental_symm_aeval` compute it. All properties of $R[X]$ then pass to $R[x]$: `Transcendental.uniqueFactorizationMonoid_adjoin` (over a factorial $R$) and `Transcendental.euclideanDomainAdjoin` (over a field). The evaluation map `Algebra.adjoin.evalOfTranscendental` sends $x$ to a chosen value $c$, and `Algebra.adjoin.evalOfTranscendental_eq_zero_iff` is the factor theorem: an element of $R[x]$ maps to $0$ under $x \mapsto c$ exactly when $x - c$ divides it.
 
+**Definition (A transcendental element as a variable).** Let $x \in S$ be transcendental over $R$. The map $R[X] \to R[x]$, $p \mapsto p(x)$, is an $R$-algebra isomorphism. It is onto because $R[x]$ is the range of $\operatorname{aeval}_x$ (`Algebra.adjoin_singleton_eq_range_aeval`). It is injective because $p(x) = 0$ only for $p = 0$, which is the definition of a transcendental element.
+
+**Definition (Evaluation of $R[x]$).** Let $x$ be transcendental over $R$, let $T$ be a commutative $R$-algebra and let $c \in T$. The evaluation of $R[x]$ at $c$ is the $R$-algebra homomorphism $R[x] \to T$ that is the inverse of the isomorphism above followed by $p \mapsto p(c)$. It sends $p(x)$ to $p(c)$, so it substitutes $c$ for $x$.
+
+**Proposition.** Let $x \in S$ be transcendental over $R$. If $R$ is a unique factorization domain, then $R[x]$ is a unique factorization domain. If $R$ is a field, then $R[x]$ is a Euclidean domain.
+
+*Proof.* The ring $R[x]$ is isomorphic to $R[X]$ by the isomorphism above. If $R$ is a unique factorization domain, then $R[X]$ is one by the theorem of Gauss of Chapter 5, Section 1. If $R$ is a field, then $R[X]$ has division with remainder by the degree, so it is a Euclidean domain. An isomorphism of rings keeps both properties, because they are stated in terms of the ring operations only. $\square$
+
+- `Polynomial.algEquivOfTranscendental`: for `s` transcendental over `R`, the `R`-algebra isomorphism `Polynomial R ≃ₐ[R] R[s]` with `X ↦ s` (`Polynomial.algEquivOfTranscendental_apply`).
+- `Algebra.adjoin.evalOfTranscendental`: for `s` transcendental over `R` and `c : T`, the `R`-algebra homomorphism `R[s] →ₐ[R] T` that sends `aeval s p` to `aeval c p` (`Algebra.adjoin.evalOfTranscendental_aeval`).
+- `Transcendental.uniqueFactorizationMonoid_adjoin`: `UniqueFactorizationMonoid R[s]` for a transcendental `s` over a unique factorization monoid `R`.
+- `Transcendental.euclideanDomainAdjoin`: the `EuclideanDomain` structure on `F[s]` for `s` transcendental over a field `F`, transported from `Polynomial F` along the isomorphism.
+
 The bivariate module applies this to two variables. `Polynomial.Bivariate.Transcendental.algEquivAdjoin` is the isomorphism $R[X][Y] \cong (R[x])[Y]$ for a transcendental $x$. Its main use is `IsAlgebraic.adjoin_singleton`: if $x$ and $y$ are transcendental over $R$ and $y$ is algebraic over $R[x]$, then $x$ is algebraic over $R[y]$. The proof swaps the two variables of a nonzero polynomial $P(x, Y)$ with $P(x, y) = 0$.
 
 #### Finitely generated subalgebras
@@ -87,13 +107,19 @@ The theorem `isNoetherianRing_of_fg` says that a finitely generated subalgebra o
 
 `Mathlib.RingTheory.Adjoin.Tower` holds the transitivity of finite generation. `Algebra.fg_trans'` says: if $S$ is a finitely generated $R$-algebra and $A$ is a finitely generated $S$-algebra, then $A$ is a finitely generated $R$-algebra. Proof sketch: take generators $s$ of $S$ over $R$ and $t$ of $A$ over $S$. Then $R[s \cup t] = (R[s])[t]$ by `Algebra.adjoin_union_eq_adjoin_adjoin`, and this is $S[t] = A$. The module version is `Algebra.fg_trans`.
 
-The Artin-Tate lemma `fg_of_fg_of_fg` goes in the other direction. Let $A \to B \to C$ be a tower with $A$ Noetherian, $C$ a finitely generated $A$-algebra, $C$ a finite $B$-module, and $B \to C$ injective. Then $B$ is a finitely generated $A$-algebra. Proof sketch: `exists_subalgebra_of_fg` gives a finitely generated $A$-subalgebra $B_0 \subseteq B$ over which $C$ is still a finite module. It is generated by the coefficients that express the algebra generators of $C$ and the products of the module generators in terms of the module generators. Then $B_0$ is Noetherian by `isNoetherianRing_of_fg`, so the $B_0$-submodule $B$ of the finite $B_0$-module $C$ is finite. Thus $B$ is finitely generated over $B_0$, and `Algebra.fg_trans'` finishes the proof. The lemma is one route to the Nullstellensatz of this chapter.
+The Artin-Tate lemma `fg_of_fg_of_fg` goes in the other direction. Let $A \to B \to C$ be a tower with $A$ Noetherian, $C$ a finitely generated $A$-algebra, $C$ a finite $B$-module, and $B \to C$ injective. Then $B$ is a finitely generated $A$-algebra. Proof sketch: `exists_subalgebra_of_fg` gives a finitely generated $A$-subalgebra $B_0 \subseteq B$ over which $C$ is still a finite module. It is generated by the coefficients that express the algebra generators of $C$ and the products of the module generators in terms of the module generators. Then $B_0$ is Noetherian by `isNoetherianRing_of_fg`, so the $B_0$-submodule $B$ of the finite $B_0$-module $C$ is finite. Thus $B$ is finitely generated over $B_0$, and `Algebra.fg_trans'` finishes the proof. The lemma is one route to the Nullstellensatz of this chapter. Section 3 of this chapter states it as a theorem and proves it in full.
 
 #### Dimension and base change
 
 `Subalgebra.rank_sup_le_of_free` and `Subalgebra.finrank_sup_le_of_free` bound the size of a compositum: for subalgebras $A$ and $B$ of a commutative $R$-algebra that are free $R$-modules,
 $$\operatorname{finrank}_R(A \sqcup B) \le \operatorname{finrank}_R A \cdot \operatorname{finrank}_R B.$$
 Proof sketch: the products $a_i b_j$ of basis vectors span $A \sqcup B$ as an $R$-module, because $A \sqcup B$ is the span of the products $ab$ and the span of the $a_i b_j$ is closed under multiplication. Finally, `exists_fg_and_mem_baseChange` says that each element of $A \otimes_R B$ lies in the base change of some finitely generated subalgebra of $B$. This reduces statements about tensor products to the finitely generated case.
+
+**Proposition.** Let $A$ and $B$ be $R$-algebras with $A$ commutative. Each element $z \in A \otimes_R B$ lies in the image of $A \otimes_R C \to A \otimes_R B$ for some finitely generated $R$-subalgebra $C \subseteq B$.
+
+*Proof.* Write $z = \sum_{j=1}^{n} a_j \otimes b_j$ as a finite sum of pure tensors (`TensorProduct.exists_finset`). Let $C = R[b_1, \ldots, b_n]$. Then $C$ is finitely generated, and each $a_j \otimes b_j$ is the image of $a_j \otimes b_j \in A \otimes_R C$. A sum of elements of the image is in the image. $\square$
+
+- `exists_fg_and_mem_baseChange`: for `x : A ⊗[R] B` there is `C : Subalgebra R B` with `C.FG` and `x ∈ C.baseChange A`.
 
 #### Common errors
 

@@ -10,8 +10,20 @@ modules:
   - Mathlib.RingTheory.Ideal.AssociatedPrime.Localization
 explains:
   E3: [Ideal.IsPrimary, IsLasker, Submodule.isLasker, InfIrred.isPrimary, Submodule.IsMinimalPrimaryDecomposition, Submodule.isPrimary_decomposition_pairwise_ne_radical]
-  E2: [Ideal.isPrimary_iff, Ideal.isPrime_radical, Ideal.isPrimary_of_isMaximal_radical, Ideal.IsPrime.isPrimary, Ideal.IsPrimary.inf, Ideal.isPrimary_finsetInf, Submodule.IsPrimary, Submodule.IsLasker.exists_isMinimalPrimaryDecomposition, Submodule.IsMinimalPrimaryDecomposition.image_radical_eq_associated_primes, Ideal.IsMinimalPrimaryDecomposition.minimalPrimes_subset_image_radical, Submodule.associatedPrimes]
+  E2: [Ideal.isPrimary_iff, Ideal.isPrime_radical, Ideal.isPrimary_of_isMaximal_radical, Ideal.IsPrime.isPrimary, Ideal.IsPrimary.inf, Ideal.isPrimary_finsetInf, Submodule.IsPrimary, Submodule.IsLasker.exists_isMinimalPrimaryDecomposition, Submodule.IsMinimalPrimaryDecomposition.image_radical_eq_associated_primes, Ideal.IsMinimalPrimaryDecomposition.minimalPrimes_subset_image_radical, Submodule.associatedPrimes, IsAssociatedPrime, Submodule.IsAssociatedPrime, IsNoetherianRing.exists_relSeries_isQuotientEquivQuotientPrime, IsNoetherianRing.induction_on_isQuotientEquivQuotientPrime, associatedPrimes, associatedPrimes.finite, exists_le_isAssociatedPrime_of_isNoetherianRing, Submodule.isPrimary_iff_zero_divisor_quotient_imp_nilpotent_smul]
   E1: auto
+lower:
+  IsAssociatedPrime: "in this volume the associated primes appear as the radicals of a minimal primary decomposition, treated at E3 with Submodule.IsMinimalPrimaryDecomposition; the module theory of associated primes is used with regular sequences in Volume 10"
+  Submodule.IsAssociatedPrime: "the general form of IsAssociatedPrime for a submodule; the first uniqueness theorem identifies it with the radicals of a minimal decomposition"
+  Submodule.associatedPrimes: "the set of primes of Submodule.IsAssociatedPrime, a notation for the statement of the first uniqueness theorem"
+  IsNoetherianRing.exists_relSeries_isQuotientEquivQuotientPrime: "a structure lemma used to prove associatedPrimes.finite and IsNoetherianRing.induction_on_isQuotientEquivQuotientPrime"
+  IsNoetherianRing.induction_on_isQuotientEquivQuotientPrime: "an induction principle for proofs in the library, derived from IsNoetherianRing.exists_relSeries_isQuotientEquivQuotientPrime"
+  Submodule.IsLasker.exists_isMinimalPrimaryDecomposition: "the minimal form of the E3 theorem Submodule.isLasker, obtained by the reduction of the E3 result Submodule.isPrimary_decomposition_pairwise_ne_radical"
+  Submodule.IsMinimalPrimaryDecomposition.image_radical_eq_associated_primes: "the first uniqueness theorem; it is proved in full here as a property of the E3 structure Submodule.IsMinimalPrimaryDecomposition"
+  associatedPrimes: "the set of the primes of IsAssociatedPrime for the submodule zero, the case of Submodule.associatedPrimes used to state associatedPrimes.finite"
+  associatedPrimes.finite: "a consequence of the prime filtration IsNoetherianRing.exists_relSeries_isQuotientEquivQuotientPrime; the finiteness of the minimal primes over an ideal comes here from the Lasker-Noether theorem"
+  exists_le_isAssociatedPrime_of_isNoetherianRing: "the first step of the proof of IsNoetherianRing.exists_relSeries_isQuotientEquivQuotientPrime, stated for associated primes"
+  Submodule.isPrimary_iff_zero_divisor_quotient_imp_nilpotent_smul: "a reformulation of the definition Submodule.IsPrimary by zero divisors on the quotient module"
 families: []
 requires: [V06.C02, V06.C06, V09.C01]
 reads_with: ["MIL"]
@@ -120,6 +132,33 @@ Assume $r(I : x)$ is prime. Then $x \notin q_i$ for some $i$, and the prime $r(I
 
 The primes $p_i$ are the associated primes of $I$. Some are minimal among them, the others are embedded.
 
+**Definition (Associated prime).** Let $N$ be a submodule of an $R$-module $M$, and for $x \in M$ put $(N : x) = \{ r \in R : r x \in N \}$. A prime ideal $p$ is an associated prime of $N$ if $p = r(N : x)$ for some $x \in M$. The associated primes of $M$ are those of the submodule $0$: the primes $p = r(\operatorname{ann}(x))$ with $x \in M$.
+
+For $M = R$ and an ideal $N = I$ with a minimal primary decomposition, the first uniqueness theorem says that these are the primes $p_i$. Over a Noetherian ring, a prime of the form $r(\operatorname{ann}(x))$ is also of the form $\operatorname{ann}(y)$ for some $y \in M$, which is the definition in many textbooks. In Mathlib the definition is `Submodule.IsAssociatedPrime N p`, the set is `Submodule.associatedPrimes N`, and `IsAssociatedPrime p M` is the case $N = 0$. The comparison over a Noetherian ring is `isAssociatedPrime_iff`.
+
+**Proposition (Prime filtrations).** Let $R$ be Noetherian and $M$ a finitely generated $R$-module. There is a chain $0 = M_0 \subseteq M_1 \subseteq \cdots \subseteq M_n = M$ of submodules with $M_{i+1}/M_i \cong R/p_i$ for prime ideals $p_i$.
+
+*Proof.* First, a nonzero module $L$ over $R$ has an element $x$ with $\operatorname{ann}(x)$ prime. The ideals $\operatorname{ann}(x)$ with $x \ne 0$ form a nonempty set, so it has a maximal element $\operatorname{ann}(x)$, since $R$ is Noetherian. It is not $R$, since $x \ne 0$. Let $a b \in \operatorname{ann}(x)$ with $b \notin \operatorname{ann}(x)$. Then $b x \ne 0$, and $\operatorname{ann}(b x)$ contains $\operatorname{ann}(x)$ and $a$. By maximality $\operatorname{ann}(b x) = \operatorname{ann}(x)$, so $a \in \operatorname{ann}(x)$. Then $R x \cong R/\operatorname{ann}(x)$.
+
+Now $M$ is a Noetherian module. Among the submodules $N$ that have a chain from $0$ to $N$ with prime quotients, choose a maximal one ($N = 0$ has the empty chain). If $N \ne M$, apply the first step to $L = M/N$ to get $x \in M$ with $\bar x \neq 0$ and $\operatorname{ann}(\bar x) = p$ prime. Then $(N + R x)/N \cong R/p$, so $N + R x$ has such a chain and is strictly larger than $N$. This contradicts maximality, so $N = M$. $\square$
+
+This is `IsNoetherianRing.exists_relSeries_isQuotientEquivQuotientPrime`, with the chain as a `RelSeries`. It gives an induction principle: a property of finitely generated modules holds for all of them if it holds for $0$ and for each $R/p$, and if it passes from $M'$ and $M''$ to $M$ in each exact sequence $0 \to M' \to M \to M'' \to 0$. The proof is an induction on the length of the chain. This is `IsNoetherianRing.induction_on_isQuotientEquivQuotientPrime`.
+
+The set of associated primes of $M$ is written $\operatorname{Ass}(M)$. Two facts about it follow from the proposition and its proof.
+
+**Proposition (Existence and finiteness of associated primes).** Let $R$ be Noetherian and $M$ an $R$-module.
+
+1. For each $x \ne 0$ in $M$ there is $p \in \operatorname{Ass}(M)$ with $\operatorname{ann}(x) \subseteq p$.
+2. If $M$ is finitely generated, then $\operatorname{Ass}(M)$ is finite.
+
+*Proof.* (1) The ideals $\operatorname{ann}(rx)$ with $rx \ne 0$ contain $\operatorname{ann}(x)$. Choose a maximal one, $\operatorname{ann}(y)$. The first step of the proof above shows that it is prime, so it is an associated prime. (2) Take a prime filtration $0 = M_0 \subseteq \cdots \subseteq M_n = M$. For an exact sequence $0 \to M' \to M \to M'' \to 0$, let $p = \operatorname{ann}(x)$ be prime. If $Rx \cap M' \ne 0$, an element $rx \ne 0$ of $M'$ has the annihilator $p$, since $R/p$ is a domain. Otherwise $Rx$ maps injectively to $M''$. So $\operatorname{Ass}(M) \subseteq \operatorname{Ass}(M') \cup \operatorname{Ass}(M'')$. Each nonzero element of $R/p$ has the annihilator $p$, so $\operatorname{Ass}(R/p) = \{p\}$. Induction on $n$ gives $\operatorname{Ass}(M) \subseteq \{p_0, \dots, p_{n-1}\}$. $\square$
+
+**Proposition (Primary submodules and zero divisors).** Let $S \ne M$ be a submodule of $M$. Then $S$ is primary if and only if every $r \in R$ that kills a nonzero element of $M/S$ satisfies $r^n (M/S) = 0$ for some $n$.
+
+*Proof.* An element $r$ kills $\bar x \ne 0$ in $M/S$ exactly when $r x \in S$ and $x \notin S$. The condition $r^n (M/S) = 0$ says $r^n M \subseteq S$. So the statement is the definition of a primary submodule, read in the quotient. $\square$
+
+For $M = R$ this is the remark after the definition of a primary ideal: every zero divisor of $R/q$ is nilpotent.
+
 **Corollary (Minimal primes).** Let $R$ be Noetherian and $I \ne R$. Every prime $P \supseteq I$ contains a minimal associated prime of $I$. So the minimal primes over $I$ are the minimal associated primes, and there are finitely many.
 
 *Proof.* Take a primary decomposition. Then $P \supseteq q_1 \cap \cdots \cap q_k \supseteq q_1 \cdots q_k$, so $P \supseteq q_i$ for some $i$, and $P = r(P) \supseteq r(q_i) = p_i$. If $P$ is minimal over $I$, then $P = p_i$ since $p_i \supseteq I$. $\square$
@@ -146,7 +185,12 @@ An element $xg$ of $(x)$ lies in $(x^2, y)$, or in $(x, y)^2$, exactly when $g \
 
 Mathlib states the theory for submodules, and ideals are the case `M = R`. The radical of a primary submodule `J` is `(J.colon Set.univ).radical`.
 
-The associated primes have their own modules. `Mathlib.RingTheory.Ideal.AssociatedPrime.Basic` defines `IsAssociatedPrime I M`: the ideal $I$ is prime and equals the annihilator of one element of $M$. The set of these primes is `associatedPrimes R M`. Over a Noetherian ring, each nonzero element has an annihilator below an associated prime, `exists_le_isAssociatedPrime_of_isNoetherianRing`, so `associatedPrimes.nonempty` holds for a nontrivial module, and `biUnion_associatedPrimes_eq_zero_divisors` says that the union of the associated primes is the set of zero divisors on $M$. An injective linear map gives an inclusion of the sets, `associatedPrimes.subset_of_injective`, and an exact sequence $0 \to M' \to M \to M''$ gives `associatedPrimes.subset_union_of_exact`. `Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness` proves that a finite module over a Noetherian ring has finitely many associated primes, `associatedPrimes.finite`. The proof builds a chain $0 = M_0 \subset \dots \subset M_n = M$ with each quotient $M_{i+1}/M_i \cong R/\mathfrak{p}_i$ for a prime $\mathfrak{p}_i$, `IsNoetherianRing.exists_relSeries_isQuotientEquivQuotientPrime`, and each associated prime is one of the $\mathfrak{p}_i$. `Mathlib.RingTheory.Ideal.AssociatedPrime.Localization` compares the associated primes of $M$ and of a localization $S^{-1} M$, and proves that the minimal primes of the annihilator of a finite module are associated, `Module.associatedPrimes.minimalPrimes_annihilator_subset_associatedPrimes`.
+The associated primes have their own modules. `Mathlib.RingTheory.Ideal.AssociatedPrime.Basic` defines `IsAssociatedPrime I M`, the definition above for the submodule $0$. The set of these primes is `associatedPrimes R M`. Over a Noetherian ring, each nonzero element has an annihilator below an associated prime, `exists_le_isAssociatedPrime_of_isNoetherianRing`, so `associatedPrimes.nonempty` holds for a nontrivial module, and `biUnion_associatedPrimes_eq_zero_divisors` says that the union of the associated primes is the set of zero divisors on $M$. An injective linear map gives an inclusion of the sets, `associatedPrimes.subset_of_injective`, and an exact sequence $0 \to M' \to M \to M''$ gives `associatedPrimes.subset_union_of_exact`. `Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness` proves that a finite module over a Noetherian ring has finitely many associated primes, `associatedPrimes.finite`. The proof uses the prime filtration of the proposition above, and each associated prime is one of the primes $p_i$ of the chain. `Mathlib.RingTheory.Ideal.AssociatedPrime.Localization` compares the associated primes of $M$ and of a localization $S^{-1} M$, and proves that the minimal primes of the annihilator of a finite module are associated, `Module.associatedPrimes.minimalPrimes_annihilator_subset_associatedPrimes`.
+
+- `associatedPrimes`: the set of the primes `P` with `IsAssociatedPrime P M`, that is $\operatorname{Ass}(M)$.
+- `exists_le_isAssociatedPrime_of_isNoetherianRing`: over a Noetherian ring, for `x ≠ 0` there is an associated prime `P` with `⊥.colon {x} ≤ P`, part 1 of the proposition.
+- `associatedPrimes.finite`: for `[IsNoetherianRing A]` and `[Module.Finite A M]`, the set `associatedPrimes A M` is finite, part 2 of the proposition.
+- `Submodule.isPrimary_iff_zero_divisor_quotient_imp_nilpotent_smul`: for a module over a commutative ring, `S.IsPrimary` holds exactly when `S ≠ ⊤` and every `r` with `r • x = 0` for some `x ≠ 0` in `M ⧸ S` has `r ^ n • ⊤ = ⊥`.
 
 Common errors of a learner:
 

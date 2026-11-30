@@ -11,8 +11,12 @@ modules:
   - Mathlib.RingTheory.Polynomial.Subring
   - Mathlib.RingTheory.Polynomial.IsIntegral
 explains:
-  E2: [polyEquivTensor, matPolyEquiv, Polynomial.opRingEquiv, Ideal.polynomialQuotientEquivQuotientPolynomial, Polynomial.quotientSpanXSubCAlgEquiv, Polynomial.ker_evalRingHom, Polynomial.isIntegral_iff_isIntegral_coeff]
+  E2: [polyEquivTensor, matPolyEquiv, Polynomial.opRingEquiv, Ideal.polynomialQuotientEquivQuotientPolynomial, Polynomial.quotientSpanXSubCAlgEquiv, Polynomial.ker_evalRingHom, Polynomial.isIntegral_iff_isIntegral_coeff, Polynomial.isIntegral_coeff_of_dvd, MvPolynomial.isIntegral_iff_isIntegral_coeff]
   E1: auto
+lower:
+  Polynomial.isIntegral_coeff_of_dvd: "a technical step of the proof of Polynomial.isIntegral_iff_isIntegral_coeff, through a splitting ring of the monic factor"
+  Polynomial.isIntegral_iff_isIntegral_coeff: "a supporting result for integral extensions: it transfers integrality of the coefficients over R to integrality over R[X], with Polynomial.isIntegral_coeff_of_dvd as its main step"
+  MvPolynomial.isIntegral_iff_isIntegral_coeff: "the form of Polynomial.isIntegral_iff_isIntegral_coeff for polynomials in several variables"
 families: []
 requires: [V06.C05, V07.C03, V08.C02, V09.C01]
 reads_with: []
@@ -58,6 +62,18 @@ which is `Ideal.polynomialQuotientEquivQuotientPolynomial I`. The version for se
 **Integrality of coefficients.** The module `Mathlib.RingTheory.Polynomial.IsIntegral` proves that a polynomial over an $R$-algebra $S$ is integral over $R[X]$ exactly when all its coefficients are integral over $R$:
 $$f \text{ integral over } R[X] \iff f_n \text{ integral over } R \text{ for all } n,$$
 which is `Polynomial.isIntegral_iff_isIntegral_coeff`, with the multivariate version `MvPolynomial.isIntegral_iff_isIntegral_coeff`. A monic factor of a monic polynomial has integral coefficients, `Polynomial.isIntegral_coeff_of_dvd`. As a result, the polynomial ring over an integrally closed domain is integrally closed, the instance `instIsIntegrallyClosedPolynomialOfIsDomain`.
+
+**Proposition.** Let $S$ be an $R$-algebra, $p \in R[X]$ monic and $q \in S[X]$ monic with $q \mid p$ in $S[X]$. Then every coefficient of $q$ is integral over $R$.
+
+*Proof idea.* Adjoin roots of $q$ one at a time, as in the universal factorization ring of Section 12. This gives a ring $T \supseteq S$ with $q = \prod_i (X - a_i)$ in $T[X]$. Each $a_i$ is a root of $p$, and $p$ is monic over $R$, so each $a_i$ is integral over $R$. By Vieta's formulas the coefficients of $q$ are sums of products of the $a_i$, and the integral elements form a subring. So they are integral over $R$. $\square$
+
+- `Polynomial.isIntegral_coeff_of_dvd`: for monic `p` over `R` and monic `q` over `S` with `q ∣ p.map (algebraMap R S)`, each `q.coeff i` is integral over `R`.
+
+**Proposition.** Let $S$ be an $R$-algebra and $f \in S[X]$. Then $f$ is integral over $R[X]$ if and only if every coefficient $f_n$ is integral over $R$. The same holds for $f \in S[\sigma]$ over $R[\sigma]$, for any set $\sigma$ of variables.
+
+*Proof idea.* If each $f_n$ is integral over $R$, then each term $f_n X^n$ is integral over $R[X]$, and so is the sum $f$. Conversely, let $f^m + g_1 f^{m - 1} + \cdots + g_m = 0$ with $g_i \in R[X]$. Choose $r$ larger than the degrees of $f$ and of all $g_i$, and put $h = X^r - f$, a monic polynomial of $S[X]$. Substitute $f = X^r - h$ in the equation. All terms that contain $h$ have $h$ as a factor, so $h$ divides $X^{rm} + g_1 X^{r(m-1)} + \cdots + g_m$, which is monic in $R[X]$ by the choice of $r$. The previous proposition shows that the coefficients of $h$ are integral over $R$, and so are those of $f$. The case of several variables reduces to finitely many variables, and then to one variable by induction. $\square$
+
+- `MvPolynomial.isIntegral_iff_isIntegral_coeff`: for `f : MvPolynomial σ S`, `IsIntegral (MvPolynomial σ R) f` holds if and only if every `f.coeff n` is integral over `R`.
 
 #### Common errors
 

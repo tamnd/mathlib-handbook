@@ -11,6 +11,11 @@ explains:
   E3: [Polynomial.IsPrimitive.mul, Polynomial.IsPrimitive.irreducible_iff_irreducible_map_fraction_map, Polynomial.uniqueFactorizationMonoid, Polynomial.content, MvPolynomial.uniqueFactorizationMonoid, Polynomial.normalizedGcdMonoid]
   E2: [Polynomial.IsPrimitive, Polynomial.primPart, Polynomial.isPrimitive_primPart, Polynomial.content_mul, Polynomial.isPrimitive_iff_content_eq_one, Polynomial.Monic.isPrimitive, Polynomial.isPrimitive_of_dvd, Polynomial.content_primPart, Polynomial.IsPrimitive.Int.irreducible_iff_irreducible_map_cast, Polynomial.IsPrimitive.dvd_iff_fraction_map_dvd_fraction_map, Polynomial.Monic.irreducible_iff_irreducible_map_fraction_map, Polynomial.wfDvdMonoid, Polynomial.exists_irreducible_of_degree_pos]
   E1: [NormalizedGCDMonoid, GCDMonoid, UniqueFactorizationMonoid, ufm_of_decomposition_of_wfDvdMonoid, Polynomial.IsPrimitive.dvd_of_fraction_map_dvd_fraction_map, Polynomial.IsPrimitive.irreducible_of_irreducible_map_of_injective]
+lower:
+  Polynomial.content_mul: "the general form of the E3 theorem Polynomial.IsPrimitive.mul"
+  Polynomial.IsPrimitive.Int.irreducible_iff_irreducible_map_cast: "the case R = Z of the E3 theorem Polynomial.IsPrimitive.irreducible_iff_irreducible_map_fraction_map"
+  Polynomial.IsPrimitive.dvd_iff_fraction_map_dvd_fraction_map: "a step of the proof of the E3 theorem Polynomial.uniqueFactorizationMonoid"
+  Polynomial.Monic.irreducible_iff_irreducible_map_fraction_map: "the variant for monic polynomials of the E3 theorem Polynomial.IsPrimitive.irreducible_iff_irreducible_map_fraction_map"
 families: []
 requires: [V06.C05, V06.C06, V09.C01]
 reads_with: ["MIL"]
@@ -78,6 +83,10 @@ For the uniqueness, choose $s \in R$ nonzero with $sa \in R$ and $sb \in R$. The
 *Proof.* Suppose first that $f$ is irreducible in $K[X]$, and let $f = gh$ with $g, h \in R[X]$. In $K[X]$ one factor is a unit, so a nonzero constant, say $g = c \in R$. Then $c$ divides every coefficient of $f$, so $c$ is a unit of $R$. Also $f$ is not a unit, since its degree is positive. So $f$ is irreducible in $R[X]$.
 
 Now suppose that $f$ is irreducible in $R[X]$, and assume that $f = GH$ in $K[X]$ with $\deg G \ge 1$ and $\deg H \ge 1$. By the clearing lemma write $G = a g_0$ and $H = b h_0$ with $g_0, h_0 \in R[X]$ primitive. Then $f = (ab) g_0 h_0$ with $g_0 h_0$ primitive by Gauss's lemma, and also $f = 1 \cdot f$. The uniqueness in the clearing lemma makes $ab$ a unit $u$ of $R$. So $f = (u g_0) h_0$ in $R[X]$ with two factors of positive degree, a contradiction. Finally, $f$ is not a unit of $K[X]$, since its degree is positive. $\square$
+
+**Proposition (Monic polynomials over an integrally closed domain).** Let $R$ be a domain that contains each element of $K$ that is a root of a monic polynomial in $R[X]$. Then a monic $f \in R[X]$ is irreducible in $R[X]$ if and only if it is irreducible in $K[X]$.
+
+*Proof idea.* Let $f = gh$ in $K[X]$ with $g, h$ monic. The coefficients of $g$ are polynomials in the roots of $f$ in a splitting field, so they are integral over $R$ (Volume 10, Chapter 1) and lie in $R$. $\square$
 
 **Lemma (Divisibility over $R$ and over $K$).** Let $q \in R[X]$ be primitive and $g \in R[X]$. If $q \mid g$ in $K[X]$, then $q \mid g$ in $R[X]$.
 

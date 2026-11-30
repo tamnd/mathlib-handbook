@@ -91,7 +91,7 @@ The module also compares heights along an algebra. For primes $P$ over $p$ in No
 
 #### Height one primes and factorization
 
-The module `Mathlib.RingTheory.Ideal.UFD` gives a criterion. `UniqueFactorizationMonoid.iff_forall_isPrincipal_of_height_eq_one` says that a Noetherian domain is a unique factorization domain if and only if each prime of height $1$ is principal. One direction is short. In a unique factorization domain, a prime $p$ of height $1$ is nonzero, so it holds a nonzero element, and so one of its prime factors $\pi$. Then $0 < (\pi) \le p$, and $(\pi)$ is prime, so $(\pi) = p$ because the height is $1$. The converse uses the principal ideal theorem. The lemma `UniqueFactorizationMonoid.iff_localizationAway_of_prime` reduces the property to a localization $R[1/\pi]$ at a prime element.
+The module `Mathlib.RingTheory.Ideal.UFD` gives a criterion. `UniqueFactorizationMonoid.iff_forall_isPrincipal_of_height_eq_one` says that a Noetherian domain is a unique factorization domain if and only if each prime of height $1$ is principal. One direction is short. In a unique factorization domain, a prime $p$ of height $1$ is nonzero, so it holds a nonzero element, and so one of its prime factors $\pi$. Then $0 < (\pi) \le p$, and $(\pi)$ is prime, so $(\pi) = p$ because the height is $1$. The converse uses the principal ideal theorem. Section 6 proves both directions in full. The lemma `UniqueFactorizationMonoid.iff_localizationAway_of_prime` reduces the property to a localization $R[1/\pi]$ at a prime element.
 
 #### Common errors
 

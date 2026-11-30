@@ -9,8 +9,14 @@ modules:
   - Mathlib.Algebra.Polynomial.CancelLeads
   - Mathlib.Algebra.Polynomial.UnitTrinomial
 explains:
-  E2: [Polynomial.trailingDegree_eq_natTrailingDegree, Polynomial.coeff_mul_natTrailingDegree_add_natTrailingDegree, Polynomial.eraseLead_add_monomial_natDegree_leadingCoeff, Polynomial.card_support_eraseLead, Polynomial.induction_with_natDegree_le, Polynomial.coeff_reverse, Polynomial.reverse_mul_of_domain, Polynomial.eval₂_reverse_mul_pow, Polynomial.mirror_mirror, Polynomial.IsUnitTrinomial.irreducible_of_coprime]
+  E2: [Polynomial.trailingDegree_eq_natTrailingDegree, Polynomial.coeff_mul_natTrailingDegree_add_natTrailingDegree, Polynomial.eraseLead_add_monomial_natDegree_leadingCoeff, Polynomial.card_support_eraseLead, Polynomial.induction_with_natDegree_le, Polynomial.coeff_reverse, Polynomial.reverse_mul_of_domain, Polynomial.eval₂_reverse_mul_pow, Polynomial.mirror_mirror, Polynomial.IsUnitTrinomial.irreducible_of_coprime, Polynomial.IsUnitTrinomial, Polynomial.irreducible_of_mirror, Polynomial.mirror, Polynomial.mirror_mul_of_domain]
   E1: auto
+lower:
+  Polynomial.IsUnitTrinomial: "the predicate of a trinomial over the integers with coefficients plus or minus one, the setting of Polynomial.IsUnitTrinomial.irreducible_of_coprime"
+  Polynomial.IsUnitTrinomial.irreducible_of_coprime: "an irreducibility criterion for one special family over the integers, used for the trinomials X^n - X - 1"
+  Polynomial.irreducible_of_mirror: "the general mirror criterion behind Polynomial.IsUnitTrinomial.irreducible_of_coprime, with a short proof by cases"
+  Polynomial.mirror: "the reverse of a polynomial shifted to keep the trailing degree, a tool for Polynomial.irreducible_of_mirror"
+  Polynomial.mirror_mul_of_domain: "the multiplicativity of Polynomial.mirror, from that of the reverse and of the trailing degree"
 families: []
 requires: [V06.C05]
 reads_with: []
@@ -26,6 +32,36 @@ reviewed_by: []
 ### Overview
 
 Section 2 looked at the top of a polynomial: the degree and the leading coefficient. This section looks at the bottom and at operations that move terms. The trailing degree is the smallest exponent with a nonzero coefficient. The erasure of the leading term gives an induction on the number of terms. The reverse of a polynomial reads its coefficients backward, so that the top and the bottom change places. The mirror is a reverse that keeps the trailing degree. Two small files use these tools: one cancels the leading terms of two polynomials, and one studies trinomials over $\mathbb{Z}$ whose coefficients are units.
+
+### Definitions
+
+**Definition (Mirror).** Let $p \in R[X]$ with natural degree $d$ and natural trailing degree $k$. The mirror of $p$ is $\operatorname{mirror} p = \operatorname{rev}(p) \cdot X^{k}$. Its coefficient at $n$ is $p_{d + k - n}$ for $n \le d + k$, so it reverses the coefficients between the trailing degree and the degree and keeps both.
+
+For example the mirror of $X^2 + 2X^3 + 5X^4$ is $5X^2 + 2X^3 + X^4$, and the mirror of $X^2 - X - 1$ is $1 - X - X^2$.
+
+**Definition (Unit trinomial).** A polynomial $p \in \mathbb{Z}[X]$ is a unit trinomial if $p = u X^a + v X^b + w X^c$ with $a < b < c$ and $u, v, w \in \{1, -1\}$.
+
+For example $X^n - X - 1$ is a unit trinomial for every $n \geq 2$, and $X^3 + X^2 - 1$ is one. The polynomial $X^2 + 2X + 1$ is not, and neither is $X^2 - 1$, which has two terms.
+
+### Theorems and proofs
+
+**Proposition (The mirror is multiplicative).** If $R$ has no zero divisors, then $\operatorname{mirror}(pq) = \operatorname{mirror}(p) \operatorname{mirror}(q)$.
+
+*Proof.* If $p$ or $q$ is $0$, both sides are $0$. Otherwise the trailing degrees add, $\operatorname{tdeg}(pq) = \operatorname{tdeg} p + \operatorname{tdeg} q$, because the lowest coefficient of $pq$ is the product of the lowest coefficients, which is nonzero. The reverse is multiplicative by `Polynomial.reverse_mul_of_domain`. So $\operatorname{mirror}(pq) = \operatorname{rev}(p) \operatorname{rev}(q) X^{\operatorname{tdeg} p + \operatorname{tdeg} q}$, which is the product of the two mirrors. $\square$
+
+**Proposition (Irreducibility from the mirror).** Let $R$ be a commutative ring without zero divisors and let $f \in R[X]$. Suppose that
+
+1. $f$ is not a unit;
+2. every $k$ with $k \cdot \operatorname{mirror} k = f \cdot \operatorname{mirror} f$ is one of $\pm f$, $\pm \operatorname{mirror} f$;
+3. every common divisor of $f$ and $\operatorname{mirror} f$ is a unit.
+
+Then $f$ is irreducible.
+
+*Proof.* By 3, $f \ne 0$, since every element divides $0$. Let $f = gh$. It is enough to show that $g$ or $h$ is a unit. Put $k = g \cdot \operatorname{mirror} h$. The mirror is multiplicative and an involution, so $\operatorname{mirror} k = \operatorname{mirror}(g) \, h$ and $k \cdot \operatorname{mirror} k = gh \cdot \operatorname{mirror}(g) \operatorname{mirror}(h) = f \cdot \operatorname{mirror} f$. By 2 there are two cases. If $k = \pm f$, then $g \operatorname{mirror} h = \pm g h$, and cancelling $g \ne 0$ gives $\operatorname{mirror} h = \pm h$. Then $h$ divides $f$ and $\operatorname{mirror} f = \operatorname{mirror}(g) \operatorname{mirror}(h)$, so $h$ is a unit by 3. If $k = \pm \operatorname{mirror} f = \pm \operatorname{mirror}(g) \operatorname{mirror}(h)$, cancelling $\operatorname{mirror} h \ne 0$ gives $g = \pm \operatorname{mirror} g$, and in the same way $g$ divides $f$ and $\operatorname{mirror} f$, so $g$ is a unit. $\square$
+
+**Proposition (Irreducibility of unit trinomials).** A unit trinomial $p \in \mathbb{Z}[X]$ such that every common divisor of $p$ and $\operatorname{mirror} p$ is a unit is irreducible.
+
+*Proof idea.* Apply the previous proposition; conditions 1 and 3 hold. For condition 2, the coefficient of $k \cdot \operatorname{mirror} k$ in the middle degree is the sum of the squares of the coefficients of $k$ (`Polynomial.coeff_mul_mirror`). For $p$ this sum is $3$, so $k$ has exactly three coefficients $\pm 1$. A comparison of the other coefficients of $k \cdot \operatorname{mirror} k$ and $p \cdot \operatorname{mirror} p$ then pins down the exponents and the signs of $k$. $\square$
 
 ### The library around it
 
@@ -75,6 +111,14 @@ The mirror exchanges the leading and the trailing coefficients (`Polynomial.mirr
 The file `Mathlib.Algebra.Polynomial.CancelLeads` defines, over a ring, `Polynomial.cancelLeads` $p$ $q$ as $\operatorname{lc}(p) X^{\operatorname{natDeg} p - \operatorname{natDeg} q} q - \operatorname{lc}(q) X^{\operatorname{natDeg} q - \operatorname{natDeg} p} p$. The two top terms cancel, so `Polynomial.natDegree_cancelLeads_lt_of_natDegree_le_natDegree` says that the degree drops below $\operatorname{natDeg} q$ when $\operatorname{natDeg} p \le \operatorname{natDeg} q$ and $q$ is not constant. A common divisor of $p$ and $q$ divides the result (`Polynomial.dvd_cancelLeads_of_dvd_of_dvd`). This is the step of a pseudo division, which works without dividing by the leading coefficient.
 
 The file `Mathlib.Algebra.Polynomial.UnitTrinomial` defines `Polynomial.trinomial` $k$ $m$ $n$ $u$ $v$ $w$ as $u X^k + v X^m + w X^n$ (`Polynomial.trinomial_def`). For $k < m < n$ and nonzero outer coefficients, its degree is $n$, its trailing degree is $k$ and its leading coefficient is $w$ (`Polynomial.trinomial_natDegree`, `Polynomial.trinomial_natTrailingDegree`, `Polynomial.trinomial_leadingCoeff`), and its mirror is $w X^k + v X^{n + k - m} + u X^n$ (`Polynomial.trinomial_mirror`). A polynomial over $\mathbb{Z}$ is a unit trinomial, `Polynomial.IsUnitTrinomial`, when it has three terms with coefficients $\pm 1$ (`Polynomial.isUnitTrinomial_iff`). The main result `Polynomial.IsUnitTrinomial.irreducible_of_coprime` says that a unit trinomial $p$ is irreducible when $p$ and its mirror have no common nonunit factor. Proof outline: it applies `Polynomial.irreducible_of_mirror`. A factorization $p = gh$ gives $k = g \cdot \operatorname{mirror} h$ with $k \cdot \operatorname{mirror} k = p \cdot \operatorname{mirror} p$. The coefficient of this product at $d + k$ is $3$ by `Polynomial.coeff_mul_mirror`, so $k$ has three terms with coefficients $\pm 1$, and a comparison of the remaining coefficients shows that $k$ is $\pm p$ or $\pm \operatorname{mirror} p$. The criterion is used for the irreducibility of the trinomials $X^n - X - 1$ over $\mathbb{Z}$.
+
+#### The statements of this section in Mathlib
+
+- `Polynomial.mirror`: `p.reverse * X ^ p.natTrailingDegree`.
+- `Polynomial.mirror_mul_of_domain`: `(p * q).mirror = p.mirror * q.mirror` over `[NoZeroDivisors R]`.
+- `Polynomial.irreducible_of_mirror`: from `¬IsUnit f`, the condition on all `k` with `f * f.mirror = k * k.mirror`, and `IsRelPrime f f.mirror`, conclude `Irreducible f`.
+- `Polynomial.IsUnitTrinomial`: a predicate on `ℤ[X]`, unfolded by `Polynomial.isUnitTrinomial_iff`.
+- `Polynomial.IsUnitTrinomial.irreducible_of_coprime`: a unit trinomial relatively prime to its mirror is irreducible.
 
 #### Common errors
 

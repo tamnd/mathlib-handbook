@@ -9,8 +9,14 @@ modules:
   - Mathlib.RingTheory.MvPolynomial.Symmetric.FundamentalTheorem
   - Mathlib.RingTheory.MvPolynomial.Symmetric.NewtonIdentities
 explains:
-  E2: [MvPolynomial.homogeneousSubmodule, MvPolynomial.IsHomogeneous.totalDegree, MvPolynomial.IsHomogeneous.funext, MvPolynomial.weightedHomogeneousComponent, MvPolynomial.IsHomogeneous.sum_X_mul_pderiv, MvPolynomial.symmetricSubalgebra, MvPolynomial.psum, MvPolynomial.esymmAlgHom_fin_bijective]
+  E2: [MvPolynomial.homogeneousSubmodule, MvPolynomial.IsHomogeneous.totalDegree, MvPolynomial.IsHomogeneous.funext, MvPolynomial.weightedHomogeneousComponent, MvPolynomial.IsHomogeneous.sum_X_mul_pderiv, MvPolynomial.symmetricSubalgebra, MvPolynomial.psum, MvPolynomial.esymmAlgHom_fin_bijective, MvPolynomial.hsymm, MvPolynomial.msymm, MvPolynomial.psum_eq_mul_esymm_sub_sum]
   E1: auto
+lower:
+  MvPolynomial.symmetricSubalgebra: "the bundled form of the predicate MvPolynomial.IsSymmetric as a subalgebra, with membership given by MvPolynomial.mem_symmetricSubalgebra"
+  MvPolynomial.psum: "one of the four families of symmetric polynomials of the module; it enters the main results only through Newton's identities MvPolynomial.mul_esymm_eq_sum"
+  MvPolynomial.hsymm: "one of the four families of symmetric polynomials of the module, with the symmetry lemma MvPolynomial.hsymm_isSymmetric; the main results of the module are about MvPolynomial.esymm"
+  MvPolynomial.msymm: "one of the four families of symmetric polynomials of the module, with the symmetry lemma MvPolynomial.msymm_isSymmetric; the main results of the module are about MvPolynomial.esymm"
+  MvPolynomial.psum_eq_mul_esymm_sub_sum: "a variant of MvPolynomial.mul_esymm_eq_sum that solves Newton's identity for the power sum"
 families: []
 requires: [V06.C05, V09.C05]
 reads_with: []
@@ -55,6 +61,27 @@ which is `MvPolynomial.IsHomogeneous.sum_X_mul_pderiv`. The weighted version is 
 - the monomial symmetric polynomials `MvPolynomial.msymm σ R μ` for a partition $\mu$, with `MvPolynomial.msymm_isSymmetric`.
 
 For a partition $\mu$ the products `MvPolynomial.esymmPart`, `MvPolynomial.hsymmPart` and `MvPolynomial.psumPart` multiply the members of a family over the parts of $\mu$. The polynomial $e_n$ is the sum of the products over the subsets of size $n$, `MvPolynomial.esymm_eq_sum_subtype`, and it is the elementary symmetric function of the multiset of variables, `MvPolynomial.esymm_eq_multiset_esymm`. Evaluation turns it into the elementary symmetric function `Multiset.esymm` of the values, `MvPolynomial.aeval_esymm_eq_multiset_esymm`.
+
+The four families and the subalgebra have the following definitions. Let $\sigma$ be finite and $k \ge 0$.
+
+**Definition (The subalgebra of symmetric polynomials).** The set $R[\sigma]^{\mathrm{sym}}$ of the symmetric polynomials in $R[\sigma]$ is an $R$-subalgebra, because each renaming $\operatorname{rename}_e$ is an $R$-algebra homomorphism. It is the ring that the fundamental theorem below describes.
+
+**Definition (Power sum).** The power sum of degree $k$ is $p_k = \sum_{i \in \sigma} x_i^k$. It is homogeneous of degree $k$, and $p_0$ is the number of variables. A permutation of the variables permutes the terms, so $p_k$ is symmetric.
+
+**Definition (Complete homogeneous symmetric polynomial).** The complete homogeneous symmetric polynomial of degree $k$ is $h_k = \sum_{|a| = k} x^a$, the sum of all monomials of degree $k$, each with the coefficient $1$. So $h_0 = 1$ and $h_1 = p_1 = e_1$. A permutation maps the set of monomials of degree $k$ onto itself, so $h_k$ is symmetric.
+
+**Definition (Monomial symmetric polynomial).** Let $\mu$ be a partition of $k$. The monomial symmetric polynomial $m_\mu$ is the sum of the monomials $x^a$ whose nonzero exponents, as a multiset, are the parts of $\mu$. For example $m_{(1, \dots, 1)} = e_k$ and $m_{(k)} = p_k$ for $k \ge 1$. The nonzero $m_\mu$, for the partitions $\mu$ of $k$, form a basis of the symmetric polynomials of degree $k$ over $R$, by the coefficient criterion of Section 11.
+
+**Corollary.** For $k \ge 1$ the power sum $p_k$ is given by the lower power sums and the elementary symmetric polynomials:
+$$p_k = (-1)^{k+1} k \, e_k - \sum_{i = 1}^{k - 1} (-1)^i e_i \, p_{k - i}.$$
+
+*Proof.* Newton's identity of Section 11 says $\sum_{i = 0}^{k - 1} (-1)^i e_i \, p_{k - i} + (-1)^k \, k \, e_k = 0$. The term $i = 0$ is $e_0 p_k = p_k$. Move the other terms to the right side. $\square$
+
+- `MvPolynomial.symmetricSubalgebra`: the subalgebra `Subalgebra R (MvPolynomial σ R)` with carrier the polynomials `φ` with `φ.IsSymmetric` (`MvPolynomial.mem_symmetricSubalgebra`).
+- `MvPolynomial.psum`: `psum σ R k = ∑ i, X i ^ k`, symmetric by `MvPolynomial.psum_isSymmetric`.
+- `MvPolynomial.hsymm`: `hsymm σ R k` is the sum over `s : Sym σ k` of the product of the variables in `s`, symmetric by `MvPolynomial.hsymm_isSymmetric`.
+- `MvPolynomial.msymm`: `msymm σ R μ` for `μ : k.Partition` is the sum of the same products over the `s : Sym σ k` whose multiplicities give `μ` (`Nat.Partition.ofSym`), symmetric by `MvPolynomial.msymm_isSymmetric`.
+- `MvPolynomial.psum_eq_mul_esymm_sub_sum`: the corollary, with the sum over the pairs `(i, j)` of `antidiagonal k` with `0 < i < k`.
 
 **The fundamental theorem.** The module `Mathlib.RingTheory.MvPolynomial.Symmetric.FundamentalTheorem` studies the algebra map
 $$R[y_1, \dots, y_n] \to R[x]^{\mathrm{sym}}, \qquad y_i \mapsto e_i,$$

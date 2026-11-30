@@ -9,6 +9,8 @@ explains:
   E3: [IsLocalization.orderIsoOfPrime, IsLocalization.isPrime_iff_isPrime_disjoint, Localization.AtPrime.isLocalRing]
   E2: [IsLocalization.map_under, IsLocalization.under_map_of_isPrime_disjoint, IsLocalization.isPrime_of_isPrime_disjoint, IsLocalization.mem_map_algebraMap_iff, IsLocalization.map_algebraMap_ne_top_iff_disjoint, "IsLocalization.mk'_mem_iff", IsLocalization.disjoint_under_iff, IsLocalization.AtPrime.isLocalRing, IsLocalization.AtPrime.map_eq_maximalIdeal, IsLocalization.AtPrime.to_map_mem_maximal_iff, IsLocalization.AtPrime.isUnit_to_map_iff, IsLocalization.AtPrime.orderIsoOfPrime, IsLocalization.AtPrime.equivQuotMaximalIdeal, IsLocalization.map_radical, IsLocalization.instQuotientIdealAlgebraMapSubmonoidMapRingHomAlgebraMap, nonunits, Ideal.under]
   E1: auto
+lower:
+  IsLocalization.AtPrime.isLocalRing: "the same statement as the E3 instance Localization.AtPrime.isLocalRing, stated for any model of the localization"
 families: []
 requires: [V09.C01, V06.C02, V06.C03]
 reads_with: ["MIL"]
