@@ -16,8 +16,17 @@ modules:
   - Mathlib.NumberTheory.MulChar.Lemmas
 explains:
   E3: [MulChar, DirichletCharacter, DirichletCharacter.sum_characters_eq, DirichletCharacter.sum_char_inv_mul_char_eq]
-  E2: [MulChar.equivToUnitHom, MulChar.toUnitHom, MulChar.ofUnitHom, MulChar.IsQuadratic, MulChar.sum_eq_zero_of_ne_one, MulChar.exists_apply_ne_one_of_hasEnoughRootsOfUnity, MulChar.card_eq_card_units_of_hasEnoughRootsOfUnity, DirichletCharacter.card_eq_totient_of_hasEnoughRootsOfUnity, DirichletCharacter.sum_characters_eq_zero, DirichletCharacter.Even, DirichletCharacter.Odd, DirichletCharacter.changeLevel, DirichletCharacter.conductor, DirichletCharacter.IsPrimitive, DirichletCharacter.primitiveCharacter, gaussSum, gaussSum_mul_gaussSum_eq_card, gaussSum_sq]
+  E2: [MulChar.equivToUnitHom, MulChar.toUnitHom, MulChar.ofUnitHom, MulChar.IsQuadratic, MulChar.sum_eq_zero_of_ne_one, MulChar.exists_apply_ne_one_of_hasEnoughRootsOfUnity, MulChar.card_eq_card_units_of_hasEnoughRootsOfUnity, DirichletCharacter.card_eq_totient_of_hasEnoughRootsOfUnity, DirichletCharacter.sum_characters_eq_zero, DirichletCharacter.Even, DirichletCharacter.Odd, DirichletCharacter.changeLevel, DirichletCharacter.conductor, DirichletCharacter.IsPrimitive, DirichletCharacter.primitiveCharacter, gaussSum, gaussSum_mul_gaussSum_eq_card, gaussSum_sq, MulChar.commGroup, MulChar.mulEquiv_units, MulChar.mulCharEquiv, MulChar.subgroupOrderIsoSubgroupMulChar]
   E1: auto
+lower:
+  MulChar.commGroup: "the group structure on characters in the definition of MulChar, an instance with no content beyond the pointwise product"
+  MulChar.equivToUnitHom: "the identification of a character with a homomorphism of unit groups, the API of the definition MulChar"
+  MulChar.exists_apply_ne_one_of_hasEnoughRootsOfUnity: "the separation part of the theorem on the number of characters, the general form of DirichletCharacter.sum_characters_eq for MulChar"
+  MulChar.mulEquiv_units: "the isomorphism form of the count MulChar.card_eq_card_units_of_hasEnoughRootsOfUnity, a transfer of CommGroup.monoidHom_mulEquiv_of_hasEnoughRootsOfUnity to MulChar"
+  MulChar.mulCharEquiv: "the double duality of finite abelian groups, a corollary of MulChar.exists_apply_ne_one_of_hasEnoughRootsOfUnity and MulChar.mulEquiv_units"
+  MulChar.subgroupOrderIsoSubgroupMulChar: "the annihilator correspondence of subgroups, a transfer of CommGroup.subgroupOrderIsoSubgroupMonoidHom to MulChar"
+  gaussSum_mul_gaussSum_eq_card: "the form over a general finite field of the theorem on Gauss sums that the section proves for the prime field"
+  gaussSum_sq: "the case of a quadratic character of gaussSum_mul_gaussSum_eq_card"
 families: [MulChar.*, DirichletCharacter.*, gaussSum_*]
 requires: [V12.C03, V05.C03, V05.C04, V06.C04]
 reads_with: ["MIL"]
@@ -122,6 +131,12 @@ The statement of (3): for `IsUnit a`, `∑ χ, χ a⁻¹ * χ b = if a = b then 
 <?decl DirichletCharacter.sum_characters_eq?>
 :::
 
+The count and the separation give the full duality theory. Let $M$ be a finite commutative monoid, $n$ the exponent of $M^\times$, and $R$ a commutative ring with enough $n$-th roots of unity: a primitive $n$-th root of unity, and a cyclic group of $n$-th roots of unity. Write $\widehat M$ for the group of characters $M \to R$.
+
+**Proposition (Duality for characters).** Under these hypotheses: (a) if $R$ is nontrivial and $a \ne 1$ in $M^\times$, then $\chi(a) \ne 1$ for some $\chi \in \widehat M$; (b) $\widehat M \cong M^\times$, by an isomorphism that is not canonical; (c) evaluation $a \mapsto (\chi \mapsto \chi(a))$ is an isomorphism $M^\times \to \widehat{\widehat M}$; (d) $H \mapsto H^\perp = \{\chi : \chi(h) = 1 \text{ for all } h \in H\}$ is an order reversing bijection from the subgroups of $M^\times$ to the subgroups of $\widehat M$.
+
+*Proof idea.* Write $M^\times \cong \prod_i \mathbb{Z}/n_i$ with $n_i \mid n$, by the structure theorem of finite abelian groups. A character of $\mathbb{Z}/n_i$ is fixed by the image of $1$, which is an $n_i$-th root of unity, and the cyclic group of $n$-th roots of unity of $R$ has exactly $n_i$ of them. So the dual of $\mathbb{Z}/n_i$ is cyclic of order $n_i$, and the product gives (b). Part (a) follows, because a factor where $a$ has a nonzero coordinate has a character that is not $1$ at $a$. In (c) evaluation is injective by (a), and both groups have $\lvert M^\times \rvert$ elements by (b). In (d) the inverse map sends $X \le \widehat M$ to the set where all $\chi \in X$ are $1$, and (a) for the quotient $M^\times/H$ shows that the two maps are inverse. $\square$
+
 **Theorem (Gauss sums).** Let $p$ be a prime, $\zeta = e^{2\pi i/p}$, and for a character $\chi$ modulo $p$ let $\tau(\chi) = \sum_{a \in \mathbb{F}_p}\chi(a)\zeta^a$. If $\chi \ne 1$, then $\tau(\chi)\tau(\overline\chi) = \chi(-1)p$, and so $|\tau(\chi)|^2 = p$.
 
 *Proof.* First, for $b \in \mathbb{F}_p$, $\sum_{c \in \mathbb{F}_p}\zeta^{bc}$ is $p$ if $b = 0$ and $0$ otherwise, as a geometric sum of the $p$-th roots of unity. Now
@@ -139,6 +154,16 @@ For the Legendre symbol, $\overline\chi = \chi$, so $\tau(\chi)^2 = \left(\frac{
 
 <?decl gaussSum?>
 :::
+
+The same computation works over any finite field. Let $F$ be a finite field with $q$ elements, $\chi : F \to R'$ a multiplicative character and $\psi : F \to R'$ an additive character, and write $g(\chi, \psi) = \sum_{a}\chi(a)\psi(a)$.
+
+**Proposition.** If $R'$ is a domain, $\chi \ne 1$ and $\psi$ is primitive, then $g(\chi, \psi)\,g(\chi^{-1}, \psi^{-1}) = q$.
+
+*Proof.* Substitute $b = ac$ in $\sum_{a, b \ne 0}\chi(a)\chi^{-1}(b)\psi(a - b)$. This gives $\sum_{c \ne 0}\chi^{-1}(c)\sum_{a \ne 0}\psi(a(1 - c))$. The inner sum is $q - 1$ for $c = 1$ and $-1$ otherwise, since $\psi$ is primitive. So the product is $q - \sum_{c \ne 0}\chi^{-1}(c) = q$. $\square$
+
+**Corollary.** If in addition $\chi$ is quadratic, then $g(\chi, \psi)^2 = \chi(-1)q$.
+
+*Proof.* Here $\chi^{-1} = \chi$, and the substitution $a \mapsto -a$ gives $g(\chi, \psi^{-1}) = \chi(-1)g(\chi, \psi)$. So the Proposition reads $\chi(-1)g(\chi, \psi)^2 = q$, and $\chi(-1)^2 = 1$. $\square$
 
 ### Examples
 
@@ -160,6 +185,15 @@ The character $\chi_2$ is the Legendre symbol modulo $5$. Each row other than $\
 ### The library around it
 
 Mathlib separates three levels. `MulChar` is the general notion for any commutative monoid, with the duality theory of `Mathlib.NumberTheory.MulChar.Duality`. `DirichletCharacter R n` is the special case on `ZMod n`, with the conductor and the primitive characters in `Mathlib.NumberTheory.DirichletCharacter.Basic`. The Legendre and Jacobi symbols of Chapter 3 are built from the quadratic character `quadraticChar` of a finite field and the characters `ZMod.χ₄` and `ZMod.χ₈`, which are `MulChar` values. Gauss sums are in `Mathlib.NumberTheory.GaussSum`.
+
+- `MulChar.commGroup`: the group structure on `MulChar R R'`, with the pointwise product and the inverse $\chi^{-1}(a) = \chi(a^{-1})$ on units.
+- `MulChar.equivToUnitHom`: the bijection `MulChar R R' ≃ (Rˣ →* R'ˣ)` of the Remarks above.
+- `MulChar.exists_apply_ne_one_of_hasEnoughRootsOfUnity`: part (a) of the duality, for `a ≠ 1` in a finite `M` and `HasEnoughRootsOfUnity R (Monoid.exponent Mˣ)`.
+- `MulChar.mulEquiv_units`: part (b), `Nonempty (MulChar M R ≃* Mˣ)`, from `CommGroup.monoidHom_mulEquiv_of_hasEnoughRootsOfUnity`.
+- `MulChar.mulCharEquiv`: part (c), `MulChar (MulChar M R) R ≃* Mˣ`.
+- `MulChar.subgroupOrderIsoSubgroupMulChar`: part (d), an order isomorphism `Subgroup Mˣ ≃o (Subgroup (MulChar M R))ᵒᵈ`.
+- `gaussSum_mul_gaussSum_eq_card`: `gaussSum χ ψ * gaussSum χ⁻¹ ψ⁻¹ = Fintype.card R` for `χ ≠ 1` and a primitive `ψ` on a finite field.
+- `gaussSum_sq`: `gaussSum χ ψ ^ 2 = χ (-1) * Fintype.card R` for a nontrivial quadratic `χ`.
 
 The additive characters that enter a Gauss sum are in `Mathlib.NumberTheory.LegendreSymbol.AddCharacter`. An additive character `ψ : AddChar R R'` is *primitive*, `AddChar.IsPrimitive`, if each shift $x \mapsto \psi(ax)$ with $a \neq 0$ is nontrivial. On a field each nontrivial character is primitive, by `AddChar.IsPrimitive.of_ne_one`. The orthogonality relations are `AddChar.sum_eq_zero_of_ne_one` and `AddChar.sum_mulShift`: for primitive $\psi$, $\sum_x \psi(xb)$ is $\lvert R \rvert$ for $b = 0$ and $0$ otherwise. On `ZMod n`, a root of unity $\zeta$ with $\zeta^n = 1$ gives `AddChar.zmodChar n`, with $a \mapsto \zeta^a$, and it is primitive when $\zeta$ is a primitive root, by `AddChar.zmodChar_primitive_of_primitive_root`. For a finite field $F$ and a field $F'$ of a different characteristic, `AddChar.FiniteField.primitiveChar F F'` is a primitive character with values in a cyclotomic extension of $F'$, of the type `AddChar.PrimitiveAddChar`. The module `Mathlib.NumberTheory.LegendreSymbol.Complex` gives the complex version `AddChar.FiniteField.primitiveChar_to_Complex`, with `AddChar.FiniteField.primitiveChar_to_Complex_isPrimitive`. The module `Mathlib.NumberTheory.AddCharacter.Trace` builds characters of an algebra $A$ over `ZMod n` from the trace: `AddChar.traceChar A hζ` is $x \mapsto \zeta^{\operatorname{Tr}(x)}$, by `AddChar.traceChar_apply`, and on a finite field of characteristic $p$ it is primitive, by `AddChar.isPrimitive_traceChar`.
 

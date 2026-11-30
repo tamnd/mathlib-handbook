@@ -5,8 +5,12 @@ modules:
   - Mathlib.NumberTheory.DiophantineApproximation.Basic
 explains:
   E3: [Real.exists_int_int_abs_mul_sub_le, Real.exists_nat_abs_mul_sub_round_le, Real.exists_rat_abs_sub_le_and_den_le]
-  E2: [Real.infinite_rat_abs_sub_lt_one_div_den_sq_iff_irrational]
+  E2: [Real.infinite_rat_abs_sub_lt_one_div_den_sq_iff_irrational, Rat.finite_rat_abs_sub_lt_one_div_den_sq, Real.exists_pi_nat_abs_mul_sub_lt]
   E1: auto
+lower:
+  Real.infinite_rat_abs_sub_lt_one_div_den_sq_iff_irrational: "the combination of Real.infinite_rat_abs_sub_lt_one_div_den_sq_of_irrational, a corollary of Real.exists_rat_abs_sub_le_and_den_le, with its converse Rat.finite_rat_abs_sub_lt_one_div_den_sq"
+  Rat.finite_rat_abs_sub_lt_one_div_den_sq: "the converse half of Real.infinite_rat_abs_sub_lt_one_div_den_sq_iff_irrational, for a rational number"
+  Real.exists_pi_nat_abs_mul_sub_lt: "the simultaneous form of Real.exists_int_int_abs_mul_sub_le for d real numbers, by the same pigeonhole argument"
 families: []
 requires: [V02.C04, V02.C07]
 reads_with: ["MIL"]
@@ -110,7 +114,15 @@ The theorem: `{q : ℚ | |ξ - q| < 1 / q.den ^ 2}.Infinite ↔ Irrational ξ`.
 
 ### The library around it
 
-The module `Mathlib.NumberTheory.DiophantineApproximation.Basic` also proves Legendre's theorem `Real.exists_rat_eq_convergent`: if $|\xi - q| < \frac{1}{2\operatorname{den}(q)^2}$, then $q$ is a convergent of the continued fraction of $\xi$. The convergents are `Real.convergent ξ n`. Section 3 of this chapter uses this result for Pell's equation. Hurwitz's theorem, with the constant $\frac{1}{\sqrt 5 \, q^2}$, is in `Mathlib.NumberTheory.DiophantineApproximation.Hurwitz`. Chapter 10 of this volume treats the other direction: numbers that are approximated too well, the Liouville numbers, are transcendental.
+The module `Mathlib.NumberTheory.DiophantineApproximation.Basic` also proves Legendre's theorem `Real.exists_rat_eq_convergent`: if $|\xi - q| < \frac{1}{2\operatorname{den}(q)^2}$, then $q$ is a convergent of the continued fraction of $\xi$. The convergents are `Real.convergent ξ n`. Section 3 of this chapter uses this result for Pell's equation. Hurwitz's theorem, with the constant $\frac{1}{\sqrt 5 \, q^2}$, is in `Mathlib.NumberTheory.DiophantineApproximation.Hurwitz`. Section 9 of this chapter proves Legendre's theorem and Hurwitz's theorem. Chapter 10 of this volume treats the other direction: numbers that are approximated too well, the Liouville numbers, are transcendental.
+
+**Proposition (Simultaneous approximation).** Let $\xi_1, \dots, \xi_d$ be real and $n \ge 1$. There are a natural number $k$ with $1 \le k \le n^d$ and integers $j_1, \dots, j_d$ with $|k\xi_i - j_i| < \frac1n$ for all $i$.
+
+*Proof idea.* Cut $[0, 1)^d$ into $n^d$ boxes of side $\frac1n$. The $n^d + 1$ points $(\{k\xi_1\}, \dots, \{k\xi_d\})$ for $k = 0, \dots, n^d$ give two points $k < k'$ in the same box, by the pigeonhole principle. Then $k' - k$ has the property, as in the proof of the theorem. $\square$
+
+- `Real.exists_pi_nat_abs_mul_sub_lt`: the proposition, `∃ j k, 0 < k ∧ k ≤ n ^ d ∧ ∀ i, |k * ξ i - j i| < 1 / n` for `ξ : Fin d → ℝ` and `0 < n`.
+- `Rat.finite_rat_abs_sub_lt_one_div_den_sq`: for `ξ : ℚ`, the set `{q : ℚ | |ξ - q| < 1 / q.den ^ 2}` is finite. This is the second half of the proof of the theorem on irrationality and approximation.
+- `Real.infinite_rat_abs_sub_lt_one_div_den_sq_iff_irrational`: the theorem on irrationality and approximation, with its box above.
 
 Common errors of a learner:
 

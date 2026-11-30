@@ -7,9 +7,11 @@ modules:
   - Mathlib.NumberTheory.ArithmeticFunction.Liouville
   - Mathlib.NumberTheory.ArithmeticFunction.Carmichael
 explains:
-  E3: [ArithmeticFunction.moebius, ArithmeticFunction.sum_eq_iff_sum_mul_moebius_eq, ArithmeticFunction.vonMangoldt, ArithmeticFunction.liouville, ArithmeticFunction.carmichael]
-  E2: [ArithmeticFunction.moebius_apply_prime_pow, ArithmeticFunction.moebius_apply_of_squarefree, ArithmeticFunction.moebius_ne_zero_iff_squarefree, ArithmeticFunction.isMultiplicative_moebius, ArithmeticFunction.moebius_mul_coe_zeta, ArithmeticFunction.coe_zeta_mul_moebius, ArithmeticFunction.prod_eq_iff_prod_pow_moebius_eq, ArithmeticFunction.IsMultiplicative.prodPrimeFactors_one_sub, ArithmeticFunction.vonMangoldt_apply, ArithmeticFunction.vonMangoldt_sum, ArithmeticFunction.vonMangoldt_mul_zeta, ArithmeticFunction.moebius_mul_log_eq_vonMangoldt, ArithmeticFunction.liouville_apply, ArithmeticFunction.isMultiplicative_liouville, ArithmeticFunction.carmichael_eq_exponent, ArithmeticFunction.pow_carmichael, ArithmeticFunction.carmichael_dvd_totient, ArithmeticFunction.carmichael_mul, ArithmeticFunction.carmichael_two_pow_of_ne_two, ArithmeticFunction.carmichael_pow_of_prime_ne_two]
+  E3: [ArithmeticFunction.moebius, ArithmeticFunction.sum_eq_iff_sum_mul_moebius_eq, ArithmeticFunction.vonMangoldt, ArithmeticFunction.liouville, ArithmeticFunction.carmichael, ArithmeticFunction.vonMangoldt_sum]
+  E2: [ArithmeticFunction.moebius_apply_prime_pow, ArithmeticFunction.moebius_apply_of_squarefree, ArithmeticFunction.moebius_ne_zero_iff_squarefree, ArithmeticFunction.isMultiplicative_moebius, ArithmeticFunction.moebius_mul_coe_zeta, ArithmeticFunction.coe_zeta_mul_moebius, ArithmeticFunction.prod_eq_iff_prod_pow_moebius_eq, ArithmeticFunction.IsMultiplicative.prodPrimeFactors_one_sub, ArithmeticFunction.vonMangoldt_apply, ArithmeticFunction.vonMangoldt_mul_zeta, ArithmeticFunction.moebius_mul_log_eq_vonMangoldt, ArithmeticFunction.liouville_apply, ArithmeticFunction.isMultiplicative_liouville, ArithmeticFunction.carmichael_eq_exponent, ArithmeticFunction.pow_carmichael, ArithmeticFunction.carmichael_dvd_totient, ArithmeticFunction.carmichael_mul, ArithmeticFunction.carmichael_two_pow_of_ne_two, ArithmeticFunction.carmichael_pow_of_prime_ne_two, ArithmeticFunction.sum_moebius_mul_log_eq]
   E1: auto
+lower:
+  ArithmeticFunction.sum_moebius_mul_log_eq: "the Moebius inversion of ArithmeticFunction.vonMangoldt_sum, written with log d in place of log(n/d)"
 families: []
 requires: [V12.C01, V02.C06, V03.C06, V05.C04]
 reads_with: ["MIL"]
@@ -152,7 +154,9 @@ For odd $p$ the group $(\mathbb{Z}/p^k)^\times$ is cyclic, so its exponent is it
 
 ### The library around it
 
-The file `Moebius.lean` has the three inversion theorems for sums, for additive groups and for products, and also versions with the suffix `_on` for a set of indices closed under divisors, such as `sum_eq_iff_sum_mul_moebius_eq_on`. `VonMangoldt.lean` has `vonMangoldt_apply_prime`, `vonMangoldt_apply_pow`, `vonMangoldt_nonneg` and `vonMangoldt_le_log`, which Chapter 7 uses for the Chebyshev functions. 
+The file `Moebius.lean` has the three inversion theorems for sums, for additive groups and for products, and also versions with the suffix `_on` for a set of indices closed under divisors, such as `sum_eq_iff_sum_mul_moebius_eq_on`. `VonMangoldt.lean` has `vonMangoldt_apply_prime`, `vonMangoldt_apply_pow`, `vonMangoldt_nonneg` and `vonMangoldt_le_log`, which Chapter 7 uses for the Chebyshev functions.
+
+- `ArithmeticFunction.sum_moebius_mul_log_eq`: `∑ d ∈ n.divisors, (μ d : ℝ) * log d = -Λ n`, the last form of the theorem of von Mangoldt above.
 
 Common errors of a learner:
 

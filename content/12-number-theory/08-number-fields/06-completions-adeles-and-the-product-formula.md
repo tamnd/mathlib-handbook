@@ -12,8 +12,25 @@ modules:
   - Mathlib.NumberTheory.NumberField.FiniteAdeleRing
   - Mathlib.NumberTheory.NumberField.AdeleRing
 explains:
-  E2: [NumberField.InfinitePlace.Completion.ringEquivRealOfIsReal, NumberField.InfinitePlace.Completion.ringEquivComplexOfIsComplex, NumberField.FinitePlace.norm_lt_one_iff_mem, NumberField.FinitePlace.prod_eq_inv_abs_norm, NumberField.prod_abs_eq_one, NumberField.InfinitePlace.sum_inertiaDeg_eq_finrank, NumberField.AdeleRing.isUnit_iff, NumberField.AdeleRing.norm_algebraMap_eq_one_of_ne_zero]
+  E2: [NumberField.InfinitePlace.Completion.ringEquivRealOfIsReal, NumberField.InfinitePlace.Completion.ringEquivComplexOfIsComplex, NumberField.FinitePlace.norm_lt_one_iff_mem, NumberField.FinitePlace.prod_eq_inv_abs_norm, NumberField.InfinitePlace.sum_inertiaDeg_eq_finrank, NumberField.AdeleRing.isUnit_iff, NumberField.AdeleRing.norm_algebraMap_eq_one_of_ne_zero, NumberField.InfinitePlace.Completion, NumberField.InfinitePlace.Completion.extensionEmbedding, NumberField.InfinitePlace.Completion.extensionEmbeddingOfIsReal, NumberField.InfinitePlace.Completion.bijective_extensionEmbeddingOfIsReal, NumberField.InfinitePlace.Completion.isometry_extensionEmbeddingOfIsReal, NumberField.InfinitePlace.inertiaDeg, NumberField.FiniteAdeleRing.instNormFiniteAdeleRing, NumberField.InfiniteAdeleRing, NumberField.InfiniteAdeleRing.locallyCompactSpace, NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace, Rat.HeightOneSpectrum.primesEquiv]
   E1: auto
+lower:
+  NumberField.InfinitePlace.Completion.ringEquivRealOfIsReal: "the real case of the classification of archimedean completions: a closed subfield of the complex numbers that lies in the real numbers is the real numbers"
+  NumberField.InfinitePlace.Completion.ringEquivComplexOfIsComplex: "the complex case of the same classification, a closed subfield of the complex numbers that is not real"
+  NumberField.FinitePlace.prod_eq_inv_abs_norm: "the finite half of the product formula NumberField.prod_abs_eq_one, from unique factorization of the ideal (x) and the multiplicativity of Ideal.absNorm"
+  NumberField.InfinitePlace.sum_inertiaDeg_eq_finrank: "the archimedean analogue of the fundamental identity Ideal.sum_ramification_inertia_eq_finrank, a count of the complex embeddings of L over one embedding of K"
+  NumberField.AdeleRing.norm_algebraMap_eq_one_of_ne_zero: "the product formula NumberField.prod_abs_eq_one restated as the norm of a diagonal adele"
+  NumberField.InfinitePlace.Completion: "the construction of the completion at an infinite place, an abbreviation for the completion of WithAbs v; its content is the classification ringEquivRealOfIsReal and ringEquivComplexOfIsComplex"
+  NumberField.InfinitePlace.Completion.extensionEmbedding: "the extension of the embedding of an infinite place to its completion by the universal property of the completion, a step of the proof of ringEquivComplexOfIsComplex"
+  NumberField.InfinitePlace.Completion.extensionEmbeddingOfIsReal: "the real valued form of extensionEmbedding for a real place, a step of the proof of ringEquivRealOfIsReal"
+  NumberField.InfinitePlace.Completion.bijective_extensionEmbeddingOfIsReal: "the bijectivity that gives ringEquivRealOfIsReal, from the closed image that contains the closure of the rationals"
+  NumberField.InfinitePlace.Completion.isometry_extensionEmbeddingOfIsReal: "the isometry property of extensionEmbeddingOfIsReal, inherited from the isometry NumberField.InfinitePlace.isometry_embedding"
+  NumberField.InfinitePlace.inertiaDeg: "the local degree of completions at an infinite place, 1 or 2, the term of the sum in sum_inertiaDeg_eq_finrank"
+  NumberField.FiniteAdeleRing.instNormFiniteAdeleRing: "the norm of a finite adele as the product of its local norms, the definition behind the diagonal formula NumberField.FiniteAdeleRing.coe_norm_eq_inv_abs_norm"
+  NumberField.InfiniteAdeleRing: "the finite product of the archimedean completions, identified with the mixed space by ringEquiv_mixedSpace"
+  NumberField.InfiniteAdeleRing.locallyCompactSpace: "a corollary of ringEquiv_mixedSpace: a finite product of copies of the real and complex numbers is locally compact"
+  NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace: "the comparison of the infinite adele ring with the mixed space of the canonical embedding, from the classification of archimedean completions"
+  Rat.HeightOneSpectrum.primesEquiv: "the bookkeeping bijection between the height one primes of a ring of integers of the rationals and the prime numbers, used to compare adic completions with the p-adic numbers"
 families: []
 requires: [V10.C04, V12.C05, V14.C03, V14.C08]
 reads_with: []
@@ -36,15 +53,25 @@ These modules build the two kinds of completions, prove the product formula $\pr
 
 #### The completion at an infinite place
 
-An infinite place `v : InfinitePlace K` is an absolute value on $K$, but $K$ already has other uniform structures, one for each place. To complete $K$ at $v$, Mathlib puts the uniform structure of $v$ on the type synonym `WithAbs v` and takes `UniformSpace.Completion` of it. The result is `NumberField.InfinitePlace.Completion v`, written $v$`.Completion` in the text below. It is the completion `AbsoluteValue.Completion` of the absolute value of $v$, so the general lemmas about `AbsoluteValue.Completion` of Volume 14, Chapter 8 apply to it. The coercion from `WithAbs v` is a ring map with dense range (`AbsoluteValue.Completion.denseRange_coe`), and `AbsoluteValue.Completion.norm_coe` says that the norm of the image of $x$ is $v(x)$.
+An infinite place `v : InfinitePlace K` is an absolute value on $K$, but $K$ already has other uniform structures, one for each place. To complete $K$ at $v$, Mathlib puts the uniform structure of $v$ on the type synonym `WithAbs v` and takes `UniformSpace.Completion` of it. The result is `NumberField.InfinitePlace.Completion v`, written $v$`.Completion` in the text below.
 
-The embedding $\sigma$ of $v$ is an isometry from $(K, v)$ to $\mathbb{C}$ (`NumberField.InfinitePlace.isometry_embedding`). By the universal property of the completion, it extends to a ring map `NumberField.InfinitePlace.Completion.extensionEmbedding v : v.Completion →+* ℂ`, which is again an isometry (`NumberField.InfinitePlace.Completion.isometry_extensionEmbedding`). Its image is closed, because the completion is complete, and it contains $\sigma(K)$.
+**Definition (Completion at an infinite place).** The completion $K_v$ is the completion of $K$ for the metric $d(x, y) = v(x - y)$. In Lean, `NumberField.InfinitePlace.Completion v` is an abbreviation for the completion `AbsoluteValue.Completion` of the absolute value of $v$, so the general lemmas about `AbsoluteValue.Completion` of Volume 14, Chapter 8 apply to it. The coercion from `WithAbs v` is a ring map with dense range (`AbsoluteValue.Completion.denseRange_coe`), and `AbsoluteValue.Completion.norm_coe` says that the norm of the image of $x$ is $v(x)$.
+
+The embedding $\sigma$ of $v$ is an isometry from $(K, v)$ to $\mathbb{C}$ (`NumberField.InfinitePlace.isometry_embedding`).
+
+**Proposition.** The embedding $\sigma$ extends to an isometric ring map $K_v \to \mathbb{C}$ with closed image (`NumberField.InfinitePlace.Completion.extensionEmbedding`, `NumberField.InfinitePlace.Completion.isometry_extensionEmbedding`, `NumberField.InfinitePlace.Completion.isClosed_image_extensionEmbedding`).
+
+*Proof.* An isometry is uniformly continuous, and $\mathbb{C}$ is complete. So $\sigma$ extends to a continuous map on the completion, and this map is again an isometry and a ring map, because the identities hold on the dense subset $K$. The image of a complete space under an isometry is complete, so it is closed in $\mathbb{C}$. $\square$
 
 **Proposition.** If $v$ is real, then $v$`.Completion` $\cong \mathbb{R}$ (`NumberField.InfinitePlace.Completion.ringEquivRealOfIsReal`). If $v$ is complex, then $v$`.Completion` $\cong \mathbb{C}$ (`NumberField.InfinitePlace.Completion.ringEquivComplexOfIsComplex`).
 
-*Proof.* The image $E$ of `extensionEmbedding` is a closed subfield of $\mathbb{C}$ that contains $\mathbb{Q}$, so it contains the closure $\mathbb{R}$ of $\mathbb{Q}$. A subfield between $\mathbb{R}$ and $\mathbb{C}$ is $\mathbb{R}$ or $\mathbb{C}$. If $v$ is real, then $\sigma(K) \subseteq \mathbb{R}$, so $E = \overline{\sigma(K)} \subseteq \mathbb{R}$ and $E = \mathbb{R}$. If $v$ is complex, then $\sigma(K) \not\subseteq \mathbb{R}$, so $E = \mathbb{C}$. The map is injective because it is an isometry. $\square$
+*Proof.* The image $E$ of `NumberField.InfinitePlace.Completion.extensionEmbedding` is a closed subfield of $\mathbb{C}$ that contains $\mathbb{Q}$, so it contains the closure $\mathbb{R}$ of $\mathbb{Q}$. A subfield between $\mathbb{R}$ and $\mathbb{C}$ is $\mathbb{R}$ or $\mathbb{C}$. If $v$ is real, then $\sigma(K) \subseteq \mathbb{R}$, so $E = \overline{\sigma(K)} \subseteq \mathbb{R}$ and $E = \mathbb{R}$. If $v$ is complex, then $\sigma(K) \not\subseteq \mathbb{R}$, so $E = \mathbb{C}$. The map is injective because it is an isometry. $\square$
 
-For a real place, the map to $\mathbb{R}$ is `NumberField.InfinitePlace.Completion.extensionEmbeddingOfIsReal`. The isometric forms are `NumberField.InfinitePlace.Completion.isometryEquivRealOfIsReal` and `NumberField.InfinitePlace.Completion.isometryEquivComplexOfIsComplex`. So each completion is locally compact (`NumberField.InfinitePlace.Completion.locallyCompactSpace`). For $K = \mathbb{Q}$ the only infinite place gives the usual absolute value (`NumberField.InfinitePlace.Completion.Rat.norm_infinitePlace_completion`).
+**Proposition.** If $v$ is real, then the extension of the real embedding of $v$ is an isometric bijection $K_v \to \mathbb{R}$ (`NumberField.InfinitePlace.Completion.extensionEmbeddingOfIsReal`, `NumberField.InfinitePlace.Completion.isometry_extensionEmbeddingOfIsReal`, `NumberField.InfinitePlace.Completion.bijective_extensionEmbeddingOfIsReal`).
+
+*Proof.* The real embedding $K \to \mathbb{R}$ of $v$ is an isometry, so it extends to an isometric ring map on $K_v$ as above. An isometry is injective. The image is closed and contains $\mathbb{Q}$, so it contains $\mathbb{R}$. $\square$
+
+The equivalence `NumberField.InfinitePlace.Completion.ringEquivRealOfIsReal` of the classification above is this bijection. The isometric forms are `NumberField.InfinitePlace.Completion.isometryEquivRealOfIsReal` and `NumberField.InfinitePlace.Completion.isometryEquivComplexOfIsComplex`. So each completion is locally compact (`NumberField.InfinitePlace.Completion.locallyCompactSpace`). For $K = \mathbb{Q}$ the only infinite place gives the usual absolute value (`NumberField.InfinitePlace.Completion.Rat.norm_infinitePlace_completion`).
 
 #### Finite places
 
@@ -66,7 +93,11 @@ For a number field, `NumberField.FinitePlace K` is the type of absolute values o
 
 #### The rational case
 
-`Mathlib.NumberTheory.Padics.HeightOneSpectrum` compares the completions of $\mathbb{Q}$ at the primes of a ring $R$ of integers of $\mathbb{Q}$ with the fields $\mathbb{Q}_p$ of Chapter 5. The equivalence `Rat.HeightOneSpectrum.primesEquiv` matches the height one primes of $R$ with `Nat.Primes`, and `Rat.HeightOneSpectrum.natGenerator v` is the positive prime number that generates $v$ (`Rat.HeightOneSpectrum.span_natGenerator`). The valuation of $v$ and the $p$-adic valuation `Rat.padicValuation p` are equivalent (`Rat.HeightOneSpectrum.valuation_equiv_padicValuation`). So the two completions agree: `Rat.HeightOneSpectrum.adicCompletion.padicEquiv v` is a continuous $\mathbb{Q}$-algebra isomorphism from the adic completion to `ℚ_[p]`, and `Rat.HeightOneSpectrum.adicCompletionIntegers.padicIntEquiv v` does the same for the rings of integers and `ℤ_[p]`. The maps in the other direction are `Padic.adicCompletionEquiv` and `PadicInt.adicCompletionIntegersEquiv`.
+`Mathlib.NumberTheory.Padics.HeightOneSpectrum` compares the completions of $\mathbb{Q}$ at the primes of a ring $R$ of integers of $\mathbb{Q}$ with the fields $\mathbb{Q}_p$ of Chapter 5. **Proposition.** The height one primes of $R$ correspond to the prime numbers (`Rat.HeightOneSpectrum.primesEquiv`).
+
+*Proof.* The integral closure of $\mathbb{Z}$ in $\mathbb{Q}$ is $\mathbb{Z}$, so $R \cong \mathbb{Z}$. A nonzero prime ideal of $\mathbb{Z}$ is $(p)$ for exactly one positive prime $p$. $\square$
+
+The prime number of $v$ is `Rat.HeightOneSpectrum.natGenerator v` (`Rat.HeightOneSpectrum.span_natGenerator`). The valuation of $v$ and the $p$-adic valuation `Rat.padicValuation p` are equivalent (`Rat.HeightOneSpectrum.valuation_equiv_padicValuation`). So the two completions agree: `Rat.HeightOneSpectrum.adicCompletion.padicEquiv v` is a continuous $\mathbb{Q}$-algebra isomorphism from the adic completion to `ℚ_[p]`, and `Rat.HeightOneSpectrum.adicCompletionIntegers.padicIntEquiv v` does the same for the rings of integers and `ℤ_[p]`. The maps in the other direction are `Padic.adicCompletionEquiv` and `PadicInt.adicCompletionIntegersEquiv`.
 
 #### The product formula
 
@@ -75,9 +106,13 @@ Each place of $K$ has a multiplicity $m_w$: $1$ for a real place and $2$ for a c
 **Theorem (Product formula).** For $x \in K^\times$,
 $$\prod_{w \text{ infinite}} w(x)^{m_w} \cdot \prod_{w \text{ finite}} w(x) = 1.$$
 
-In Lean this is `NumberField.prod_abs_eq_one`; the finite product uses `finprod`, and `NumberField.FinitePlace.hasFiniteMulSupport` says that $w(x) = 1$ for all but finitely many $w$.
+In Lean this is `NumberField.prod_abs_eq_one`; the finite product uses `finprod`, and `NumberField.FinitePlace.hasFiniteMulSupport` says that $w(x) = 1$ for all but finitely many $w$. Section 13 of this chapter proves it in full. The proof splits into two halves.
 
-*Proof.* The infinite part is $\prod_\sigma |\sigma(x)| = |N_{K/\mathbb{Q}}(x)|$, since a complex place counts its two conjugate embeddings. For the finite part, `NumberField.FinitePlace.prod_eq_inv_abs_norm` states $\prod_{w} w(x) = |N_{K/\mathbb{Q}}(x)|^{-1}$. For $x \in \mathcal{O}_K$, the ideal $(x)$ is $\prod_{\mathfrak p} \mathfrak p^{v_{\mathfrak p}(x)}$, so $|N(x)| = N((x)) = \prod_{\mathfrak p} N(\mathfrak p)^{v_{\mathfrak p}(x)}$, and this is the inverse of $\prod_{\mathfrak p} |x|_{\mathfrak p}$. The form for integers is `NumberField.FinitePlace.prod_eq_inv_abs_norm_int`. A general $x$ is a quotient $a/b$ of integers, and both sides are multiplicative. The two parts multiply to $1$. $\square$
+**Proposition (Finite half).** For $x \in K^\times$, $\prod_{w \text{ finite}} w(x) = |N_{K/\mathbb{Q}}(x)|^{-1}$ (`NumberField.FinitePlace.prod_eq_inv_abs_norm`).
+
+*Proof.* For $x \in \mathcal{O}_K$, the ideal $(x)$ is $\prod_{\mathfrak p} \mathfrak p^{v_{\mathfrak p}(x)}$, so $|N(x)| = N((x)) = \prod_{\mathfrak p} N(\mathfrak p)^{v_{\mathfrak p}(x)}$, and this is the inverse of $\prod_{\mathfrak p} |x|_{\mathfrak p}$. The form for integers is `NumberField.FinitePlace.prod_eq_inv_abs_norm_int`. A general $x$ is a quotient $a/b$ of integers, and both sides are multiplicative. $\square$
+
+The infinite half is $\prod_w w(x)^{m_w} = |N_{K/\mathbb{Q}}(x)|$ (`NumberField.InfinitePlace.prod_eq_abs_norm`), since a complex place counts its two conjugate embeddings. The two halves multiply to $1$.
 
 For $K = \mathbb{Q}$ and $x = -12$: the infinite place gives $12$, the place at $2$ gives $2^{-2}$, the place at $3$ gives $3^{-1}$, and the other places give $1$. The product is $12 \cdot \frac14 \cdot \frac13 = 1$.
 
@@ -85,17 +120,25 @@ For $K = \mathbb{Q}$ and $x = -12$: the infinite place gives $12$, the place at 
 
 Let $L/K$ be an extension of number fields, $v$ an infinite place of $K$, and $w$ a place of $L$ over $v$ (the predicate `w.LiesOver v`). `Mathlib.NumberTheory.NumberField.Completion.LiesOverInstances` gives the instances `NumberField.LiesOver.instAlgebraCompletion`, `NumberField.LiesOver.instIsScalarTowerCompletion` and `NumberField.LiesOver.instContinuousSMulCompletion`. So $w$`.Completion` is a $v$`.Completion`-algebra, and the ring map between the completions is `AbsoluteValue.Completion.map`. By `AbsoluteValue.Completion.algebra_eq_of_liesOver`, this is the only algebra structure that is compatible with $K \to L$ and has a continuous action.
 
-`Mathlib.NumberTheory.NumberField.Completion.Ramification` defines the local degree `NumberField.InfinitePlace.inertiaDeg v w` as $[L_w : K_v]$ when $w$ lies over $v$, and $0$ otherwise (`NumberField.InfinitePlace.inertiaDeg_eq_finrank`). The local degree is $1$ or $2$: it is $2$ exactly when $v$ is real and $w$ is complex, that is, when $w$ is ramified over $v$ in the sense of Section 4 (`NumberField.InfinitePlace.IsRamified.finrank_eq_two`, `NumberField.InfinitePlace.IsUnramified.finrank_eq_one`). The multiplicities satisfy $m_v \cdot [L_w : K_v] = m_w$ (`NumberField.InfinitePlace.mult_mul_finrank`).
+**Definition (Local degree).** For places $v$ of $K$ and $w$ of $L$, the local degree `NumberField.InfinitePlace.inertiaDeg v w` is $[L_w : K_v]$ when $w$ lies over $v$, and $0$ otherwise (`NumberField.InfinitePlace.inertiaDeg_eq_finrank`). It is defined in `Mathlib.NumberTheory.NumberField.Completion.Ramification`. The local degree is $1$ or $2$: it is $2$ exactly when $v$ is real and $w$ is complex, that is, when $w$ is ramified over $v$ in the sense of Section 4 (`NumberField.InfinitePlace.IsRamified.finrank_eq_two`, `NumberField.InfinitePlace.IsUnramified.finrank_eq_one`). The multiplicities satisfy $m_v \cdot [L_w : K_v] = m_w$ (`NumberField.InfinitePlace.mult_mul_finrank`).
 
 **Theorem (Sum of local degrees).** $\sum_{w \mid v} [L_w : K_v] = [L : K]$ (`NumberField.InfinitePlace.sum_inertiaDeg_eq_finrank`).
 
-*About the proof.* The embeddings of $L$ into $\mathbb{C}$ that extend a fixed embedding $\sigma$ of $v$ are $[L : K]$ in number. If $v$ is complex, then each place $w$ over $v$ is complex and takes exactly one of these embeddings, and $[L_w : K_v] = 1$. If $v$ is real, then a real $w$ takes one extension of $\sigma$ and a complex $w$ takes two, and $[L_w : K_v]$ is $1$ or $2$ accordingly. In both cases the sum counts each extension of $\sigma$ once.
+*Proof idea.* The embeddings of $L$ into $\mathbb{C}$ that extend a fixed embedding $\sigma$ of $v$ are $[L : K]$ in number. If $v$ is complex, then each place $w$ over $v$ is complex and takes exactly one of these embeddings, and $[L_w : K_v] = 1$. If $v$ is real, then a real $w$ takes one extension of $\sigma$ and a complex $w$ takes two, and $[L_w : K_v]$ is $1$ or $2$ accordingly. In both cases the sum counts each extension of $\sigma$ once.
 
 #### The adele ring
 
-The infinite adele ring `NumberField.InfiniteAdeleRing K`, with the notation `K∞`, is the product $\prod_v K_v$ over the infinite places, a finite product. The ring equivalence `NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace` identifies it with the mixed space $\mathbb{R}^{r_1} \times \mathbb{C}^{r_2}$, and `NumberField.InfiniteAdeleRing.mixedEmbedding_eq_algebraMap_comp` says that the mixed embedding is the diagonal map $K \to K_\infty$ followed by this equivalence. The ring is locally compact (`NumberField.InfiniteAdeleRing.locallyCompactSpace`), and $K$ is dense in it (`NumberField.InfiniteAdeleRing.denseRange_algebraMap`). Its norm is $\|x\| = \prod_v \|x_v\|^{m_v}$ (`NumberField.InfiniteAdeleRing.norm_def`), and on the diagonal it is $|N_{K/\mathbb{Q}}(x)|$ (`NumberField.InfiniteAdeleRing.coe_norm_eq_abs_norm`).
+**Definition (Infinite adele ring).** The infinite adele ring `NumberField.InfiniteAdeleRing K`, with the notation `K∞`, is the product $K_\infty = \prod_v K_v$ over the infinite places, a finite product.
 
-The finite adele ring `IsDedekindDomain.FiniteAdeleRing R K` of Volume 10, with the notation `𝔸ᶠ[K]` for $R = \mathcal{O}_K$, gets a norm in `Mathlib.NumberTheory.NumberField.FiniteAdeleRing`: $\|x\| = \prod'_v \|x_v\|$ (`NumberField.FiniteAdeleRing.norm_def`). For a unit only finitely many factors differ from $1$, and the product is a `finprod` (`NumberField.FiniteAdeleRing.norm_eq_finprod_of_isUnit`). For a non unit the norm is $0$ (`NumberField.FiniteAdeleRing.norm_eq_zero_of_not_isUnit`). On the diagonal, $\|x\| = |N_{K/\mathbb{Q}}(x)|^{-1}$ for $x \ne 0$ (`NumberField.FiniteAdeleRing.coe_norm_eq_inv_abs_norm`), which is the finite half of the product formula.
+**Proposition.** $K_\infty \cong \mathbb{R}^{r_1} \times \mathbb{C}^{r_2}$ as rings (`NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace`), and $K_\infty$ is locally compact (`NumberField.InfiniteAdeleRing.locallyCompactSpace`).
+
+*Proof.* Apply `NumberField.InfinitePlace.Completion.ringEquivRealOfIsReal` at each real place and `NumberField.InfinitePlace.Completion.ringEquivComplexOfIsComplex` at each complex place. The product of these maps is a ring equivalence onto the mixed space. A finite product of copies of $\mathbb{R}$ and $\mathbb{C}$ is locally compact, and the maps are homeomorphisms. $\square$
+
+`NumberField.InfiniteAdeleRing.mixedEmbedding_eq_algebraMap_comp` says that the mixed embedding is the diagonal map $K \to K_\infty$ followed by this equivalence. The field $K$ is dense in $K_\infty$ (`NumberField.InfiniteAdeleRing.denseRange_algebraMap`). Its norm is $\|x\| = \prod_v \|x_v\|^{m_v}$ (`NumberField.InfiniteAdeleRing.norm_def`), and on the diagonal it is $|N_{K/\mathbb{Q}}(x)|$ (`NumberField.InfiniteAdeleRing.coe_norm_eq_abs_norm`).
+
+The finite adele ring `IsDedekindDomain.FiniteAdeleRing R K` of Volume 10, with the notation `𝔸ᶠ[K]` for $R = \mathcal{O}_K$, gets a norm in `Mathlib.NumberTheory.NumberField.FiniteAdeleRing`.
+
+**Definition (Norm of a finite adele).** The instance `NumberField.FiniteAdeleRing.instNormFiniteAdeleRing` puts $\|x\| = \prod'_v \|x_v\|$, the infinite product of the local norms (`NumberField.FiniteAdeleRing.norm_def`). For a unit only finitely many factors differ from $1$, and the product is a `finprod` (`NumberField.FiniteAdeleRing.norm_eq_finprod_of_isUnit`). For a non unit the norm is $0$ (`NumberField.FiniteAdeleRing.norm_eq_zero_of_not_isUnit`). On the diagonal, $\|x\| = |N_{K/\mathbb{Q}}(x)|^{-1}$ for $x \ne 0$ (`NumberField.FiniteAdeleRing.coe_norm_eq_inv_abs_norm`), which is the finite half of the product formula.
 
 The adele ring is `NumberField.AdeleRing R K := InfiniteAdeleRing K × FiniteAdeleRing R K`, with the notations `𝔸[R, K]` and `𝔸[K]`. It is a topological commutative $K$-algebra, and $K$ embeds diagonally (`NumberField.AdeleRing.algebraMap_injective`). The image of $K$ is the additive subgroup `NumberField.AdeleRing.principalSubgroup`. The maps `NumberField.AdeleRing.ofCompletion` and `NumberField.AdeleRing.ofAdicCompletion` put an element of one completion at its place and $1$ at the other places.
 

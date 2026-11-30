@@ -9,7 +9,7 @@ modules:
   - Mathlib.NumberTheory.ModularForms.ProperlyDiscontinuous
   - Mathlib.NumberTheory.HeckeRing.Defs
 explains:
-  E2: [ModularGroup.fd, ModularGroup.exists_smul_mem_fd, ModularGroup.cases_of_mem_fd_smul_mem_fd, Subgroup.IsArithmetic, CongruenceSubgroup.Gamma, CongruenceSubgroup.Gamma0, CongruenceSubgroup.IsCongruenceSubgroup, IsCusp, Subgroup.strictWidthInfty, IsHeckeTriple]
+  E2: [ModularGroup.cases_of_mem_fd_smul_mem_fd, Subgroup.IsArithmetic, CongruenceSubgroup.Gamma, CongruenceSubgroup.Gamma0, CongruenceSubgroup.IsCongruenceSubgroup, IsCusp, Subgroup.strictWidthInfty, IsHeckeTriple]
   E1: auto
 families: []
 requires: [V19.C09, V05]
@@ -41,7 +41,7 @@ the set `ModularGroup.fd`, and its interior $\mathcal{D}^\circ$, with strict ine
 
 *Proof.* Since $\mathrm{Im}(gz) = \mathrm{Im}(z)/\lvert cz + d \rvert^2$ and the bottom rows $(c, d)$ are coprime pairs, only finitely many pairs make $\lvert cz + d \rvert$ small, so $\mathrm{Im}(gz)$ has a maximum over $g$ (`ModularGroup.exists_max_im`). Take $g$ with the maximum, and a power of $T$ that moves the real part into $[-\frac12, \frac12]$. If the result had $\lvert z \rvert < 1$, then $S$ would increase the imaginary part (`ModularGroup.im_lt_im_S_smul`), a contradiction. For the second part, the bound $\mathrm{Im}(z)^2 > 3/4$ on $\mathcal{D}^\circ$ forces $\lvert c \rvert \leq 1$, and the cases $c = 0$ and $c = \pm 1$ are checked by hand. $\square$
 
-The first part is `ModularGroup.exists_smul_mem_fd`. The library proves a finer form of the second part: `ModularGroup.cases_of_mem_fd_smul_mem_fd` lists, for $z$ and $gz$ both in $\mathcal{D}$, all the possible $g$ up to sign, with the boundary conditions on $z$ for each one. The stabilizers of the corner points are `ModularGroup.stabilizer_I` for $i$, of order $4$, and `ModularGroup.stabilizer_ρ` for $\rho = e^{2\pi i/3}$, of order $6$. `ModularGroup.stabilizer_of_ne` says that each other point of $\mathcal{D}$ (other than $\rho + 1$) has stabilizer $\{\pm 1\}$. Other facts:
+The first part is `ModularGroup.exists_smul_mem_fd`. Section 5 of this chapter proves it in full, with the definitions of $\mathcal{D}$ and $\mathcal{D}^\circ$. The library proves a finer form of the second part: `ModularGroup.cases_of_mem_fd_smul_mem_fd` lists, for $z$ and $gz$ both in $\mathcal{D}$, all the possible $g$ up to sign, with the boundary conditions on $z$ for each one. The stabilizers of the corner points are `ModularGroup.stabilizer_I` for $i$, of order $4$, and `ModularGroup.stabilizer_ρ` for $\rho = e^{2\pi i/3}$, of order $6$. `ModularGroup.stabilizer_of_ne` says that each other point of $\mathcal{D}$ (other than $\rho + 1$) has stabilizer $\{\pm 1\}$. Other facts:
 
 | Lean name | Statement |
 |---|---|

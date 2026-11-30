@@ -12,7 +12,7 @@ modules:
   - Mathlib.NumberTheory.SiegelsLemma
   - Mathlib.NumberTheory.NumberField.House
 explains:
-  E2: [liouville_liouvilleNumber, LiouvilleWith.irrational, volume_setOfPred_liouville, dense_liouville, Int.Matrix.exists_ne_zero_int_vec_norm_le, NumberField.one_le_house_of_isIntegral]
+  E2: [liouville_liouvilleNumber, LiouvilleWith.irrational, volume_setOfPred_liouville, dense_liouville, NumberField.one_le_house_of_isIntegral]
   E1: auto
 families: []
 requires: [V12.C04, V12.C08, V13, V18]
@@ -98,7 +98,7 @@ The module also proves Dirichlet's approximation theorem on the circle. `AddCirc
 
 *Idea of the proof.* Let $B \ge 1$ be an integer and consider the $(B + 1)^n$ vectors $t$ with entries in $\{0, \dots, B\}$. Each coordinate of $A t$ lies in an interval of length at most $n B \|A\|$, so $A t$ takes at most $(n B \|A\| + 1)^m$ values. For the $B$ of the statement, $(B + 1)^n$ is larger. By the pigeonhole principle, two vectors $t_1 \ne t_2$ have $A t_1 = A t_2$, and $t = t_1 - t_2$ is a solution with $\|t\|_\infty \le B$. $\square$
 
-The Lean statement is `Int.Matrix.exists_ne_zero_int_vec_norm_le`, for `A : Matrix α β ℤ` with `Fintype.card α < Fintype.card β`. The norm on matrices is the sup norm of the instance `Matrix.seminormedAddCommGroup`, which is not a global instance; the module opens it locally. The variant `Int.Matrix.exists_ne_zero_int_vec_norm_le'` assumes $A \ne 0$ and drops the maximum with $1$, using `Int.Matrix.one_le_norm_A_of_ne_zero`.
+The Lean statement is `Int.Matrix.exists_ne_zero_int_vec_norm_le`, for `A : Matrix α β ℤ` with `Fintype.card α < Fintype.card β`. The norm on matrices is the sup norm of the instance `Matrix.seminormedAddCommGroup`, which is not a global instance; the module opens it locally. The variant `Int.Matrix.exists_ne_zero_int_vec_norm_le'` assumes $A \ne 0$ and drops the maximum with $1$, using `Int.Matrix.one_le_norm_A_of_ne_zero`. Section 4 of this chapter proves Siegel's lemma in full.
 
 #### The house of an algebraic number
 

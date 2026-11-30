@@ -11,8 +11,10 @@ modules:
   - Mathlib.NumberTheory.Zsqrtd.ToReal
 explains:
   E3: [Pell.Solution₁, Pell.exists_of_not_isSquare, Pell.IsFundamental, Pell.existsUnique_pos_generator]
-  E2: [Pell.is_pell_solution_iff_mem_unitary, Pell.Solution₁.x_mul, Pell.Solution₁.y_mul, Pell.Solution₁.x_inv, Pell.Solution₁.y_inv, Pell.exists_iff_not_isSquare, Pell.Solution₁.exists_pos_of_not_isSquare, Pell.IsFundamental.exists_of_not_isSquare, Pell.pos_generator_iff_fundamental, Pell.IsFundamental.subsingleton, Real.infinite_rat_abs_sub_lt_one_div_den_sq_of_irrational, Real.exists_rat_eq_convergent]
+  E2: [Pell.is_pell_solution_iff_mem_unitary, Pell.Solution₁.x_mul, Pell.Solution₁.y_mul, Pell.Solution₁.x_inv, Pell.Solution₁.y_inv, Pell.exists_iff_not_isSquare, Pell.Solution₁.exists_pos_of_not_isSquare, Pell.IsFundamental.exists_of_not_isSquare, Pell.pos_generator_iff_fundamental, Pell.IsFundamental.subsingleton, Real.infinite_rat_abs_sub_lt_one_div_den_sq_of_irrational]
   E1: auto
+lower:
+  Real.infinite_rat_abs_sub_lt_one_div_den_sq_of_irrational: "the form with rational numbers of the corollary of Dirichlet's theorem Real.exists_rat_abs_sub_le_and_den_le, one half of Real.infinite_rat_abs_sub_lt_one_div_den_sq_iff_irrational"
 families: [Pell.Solution₁.*, Pell.IsFundamental.*, Zsqrtd.*]
 requires: [V06.C06, V06.C08, V02.C04]
 reads_with: ["MIL"]
@@ -80,7 +82,7 @@ The equation $x^2 - dy^2 = -1$ is a different problem. Its solutions are the uni
 ::: mathlib
 `Real.exists_int_int_abs_mul_sub_le` · `Mathlib.NumberTheory.DiophantineApproximation.Basic`
 
-The lemma: for `0 < n`, `∃ j k, 0 < k ∧ k ≤ n ∧ |k * ξ - j| ≤ 1 / (n + 1)`. Section 7 of this chapter proves it in full, with the forms with the nearest integer and with a rational number. The corollary in the form with rational numbers is `Real.infinite_rat_abs_sub_lt_one_div_den_sq_of_irrational`: the set of `q : ℚ` with `|ξ - q| < 1 / q.den ^ 2` is infinite.
+The lemma: for `0 < n`, `∃ j k, 0 < k ∧ k ≤ n ∧ |k * ξ - j| ≤ 1 / (n + 1)`. Section 7 of this chapter proves it in full, with the forms with the nearest integer and with a rational number. The corollary in the form with rational numbers is `Real.infinite_rat_abs_sub_lt_one_div_den_sq_of_irrational`: the set of `q : ℚ` with `|ξ - q| < 1 / q.den ^ 2` is infinite. Its proof is the proof of the corollary, with the rational $j/k$ in lowest terms in place of the pair $(j, k)$.
 
 <?decl Real.exists_int_int_abs_mul_sub_le?>
 :::
@@ -132,7 +134,7 @@ The theorem: there is a unique `a₁` with `1 < a₁.x`, `0 < a₁.y` and `∀ a
 
 *Proof.* From $(x - y\sqrt d)(x + y\sqrt d) = 1$ and $x + y\sqrt d > 2y\sqrt d$,
 $$0 < \frac xy - \sqrt d = \frac{1}{y(x + y\sqrt d)} < \frac{1}{2y^2\sqrt d} < \frac{1}{2y^2}.$$
-Legendre's criterion says that a fraction $p/q$ with $|\xi - p/q| < \frac{1}{2q^2}$ is a convergent of $\xi$. Volume 6, Chapter 8 defines the convergents; this section uses the criterion without proof, in the Mathlib form below. $\square$
+Legendre's criterion says that a fraction $p/q$ with $|\xi - p/q| < \frac{1}{2q^2}$ is a convergent of $\xi$. Volume 6, Chapter 8 defines the convergents, and Section 9 of this chapter proves the criterion, Legendre's theorem, in full. $\square$
 
 ::: mathlib
 `Real.exists_rat_eq_convergent` · `Mathlib.NumberTheory.DiophantineApproximation.Basic`
@@ -164,7 +166,7 @@ In `Mathlib.NumberTheory.PellMatiyasevic` the parameter is a natural number $a$ 
 
 `Mathlib.NumberTheory.Zsqrtd.ToReal` defines `Zsqrtd.toReal`, the ring hom `ℤ√d →+* ℝ` for `0 ≤ d` that sends $a + b\sqrt d$ to the real number $a + b\sqrt d$ (`Zsqrtd.toReal_apply`). `Zsqrtd.toReal_injective` says that it is injective when $d$ is not a square. Through it, an order question on Pell solutions becomes a question on real numbers.
 
-The module `Mathlib.NumberTheory.DiophantineApproximation.ContinuedFractions` joins the convergents `Real.convergent` of the Basic module to the continued fractions `GenContFract.of` of the library: `Real.convs_eq_convergent` says that the two sequences agree, and `Real.exists_convs_eq_rat` gives Legendre's criterion, that a rational $q$ with $|\xi - q| < 1/(2\,\mathrm{den}(q)^2)$ is a convergent of $\xi$. The module `Mathlib.NumberTheory.DiophantineApproximation.Hurwitz` proves Hurwitz's theorem, `Real.infinite_rat_abs_sub_lt_one_div_sqrt_five_mul_den_sq_of_irrational`: an irrational $\xi$ has infinitely many rationals $x/y$ with $|\xi - x/y| < 1/(\sqrt5\,y^2)$. The proof works with Farey pairs, `Real.Hurwitz.IsFarey ξ p q r s`, two fractions $p/q < \xi < r/s$ with $qr - ps = 1$. The lemma `Real.Hurwitz.IsFarey.isGoodApprox_or` says that one of $p/q$, $r/s$ and the mediant $(p + r)/(q + s)$ is a good approximation in the sense of `Real.Hurwitz.IsGoodApprox`, and `Real.Hurwitz.exists_isFarey_large` gives Farey pairs with large denominators. The constant $\sqrt5$ is optimal, as the golden ratio shows.
+The module `Mathlib.NumberTheory.DiophantineApproximation.ContinuedFractions` joins the convergents `Real.convergent` of the Basic module to the continued fractions `GenContFract.of` of the library: `Real.convs_eq_convergent` says that the two sequences agree, and `Real.exists_convs_eq_rat` gives Legendre's criterion, that a rational $q$ with $|\xi - q| < 1/(2\,\mathrm{den}(q)^2)$ is a convergent of $\xi$. The module `Mathlib.NumberTheory.DiophantineApproximation.Hurwitz` proves Hurwitz's theorem, `Real.infinite_rat_abs_sub_lt_one_div_sqrt_five_mul_den_sq_of_irrational`: an irrational $\xi$ has infinitely many rationals $x/y$ with $|\xi - x/y| < 1/(\sqrt5\,y^2)$. The proof works with Farey pairs, `Real.Hurwitz.IsFarey ξ p q r s`, two fractions $p/q < \xi < r/s$ with $qr - ps = 1$. The lemma `Real.Hurwitz.IsFarey.isGoodApprox_or` says that one of $p/q$, $r/s$ and the mediant $(p + r)/(q + s)$ is a good approximation in the sense of `Real.Hurwitz.IsGoodApprox`, and `Real.Hurwitz.exists_isFarey_large` gives Farey pairs with large denominators. The constant $\sqrt5$ is optimal, as the golden ratio shows. Section 9 of this chapter proves Legendre's theorem and Hurwitz's theorem in full.
 
 Common errors of a learner:
 

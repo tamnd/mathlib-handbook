@@ -10,8 +10,10 @@ modules:
   - Mathlib.NumberTheory.Height.EllipticCurve
   - Mathlib.NumberTheory.MahlerMeasure
 explains:
-  E2: [Height.AdmissibleAbsValues, Height.mulHeight₁, Height.mulHeight, Height.mulHeight_smul_eq_mulHeight, Height.mulHeight_eval_le, Rat.mulHeight₁_eq_max, NumberField.finite_setOfPred_mulHeight₁_le, WeierstrassCurve.Affine.approx_parallelogram_law, WeierstrassCurve.Affine.finite_torsion, Polynomial.finite_mahlerMeasure_le]
+  E2: [Height.AdmissibleAbsValues, Height.mulHeight₁, Height.mulHeight, Height.mulHeight_smul_eq_mulHeight, Height.mulHeight_eval_le, Rat.mulHeight₁_eq_max, WeierstrassCurve.Affine.approx_parallelogram_law, WeierstrassCurve.Affine.finite_torsion, Polynomial.finite_mahlerMeasure_le]
   E1: auto
+lower:
+  Polynomial.finite_mahlerMeasure_le: "the Northcott property for integer polynomials, from the coefficient bound Polynomial.norm_coeff_le_choose_mul_mahlerMeasure; a step of the proof of Kronecker theorem Polynomial.pow_eq_one_of_mahlerMeasure_eq_one"
 families: []
 requires: [V11, V28]
 reads_with: []
@@ -79,7 +81,7 @@ For $K = \mathbb{Q}$ the height is the classical one: `Rat.mulHeight₁_eq_max` 
 
 *Proof.* Let $H(x) \leq B$. The denominator $n$ of $x$ is at most $B$, and $nx$ is an algebraic integer. Each conjugate of $nx$ has absolute value at most $nB$. So the characteristic polynomial of $nx$ has integer coefficients bounded in terms of $B$ and $[K : \mathbb{Q}]$, and there are only finitely many such polynomials and roots. $\square$
 
-This is `NumberField.finite_setOfPred_mulHeight₁_le`, with `NumberField.finite_setOfPred_logHeight₁_le` for $h$. The class `Northcott` of the order library says, for a function $f$, that each set $\{x \mid f(x) \leq B\}$ is finite. The instance for $H$ on a number field is `NumberField.instNorthcottRealMulHeight₁`, and the module `Mathlib.NumberTheory.Height.Northcott` gives the instance for $h$ from it.
+This is `NumberField.finite_setOfPred_mulHeight₁_le`, with `NumberField.finite_setOfPred_logHeight₁_le` for $h$. Section 14 of this chapter proves it in full. The class `Northcott` of the order library says, for a function $f$, that each set $\{x \mid f(x) \leq B\}$ is finite. The instance for $H$ on a number field is `NumberField.instNorthcottRealMulHeight₁`, and the module `Mathlib.NumberTheory.Height.Northcott` gives the instance for $h$ from it.
 
 #### Elliptic curves
 
@@ -100,7 +102,11 @@ The Mahler measure $M(p)$ of a complex polynomial, `Polynomial.mahlerMeasure`, i
 4. `Polynomial.pow_eq_one_of_mahlerMeasure_eq_one`: if $M(p) = 1$, each nonzero complex root of $p$ is a root of unity. This is Kronecker's theorem.
 5. `Polynomial.cyclotomic_dvd_of_mahlerMeasure_eq_one`: if $M(p) = 1$, $X \nmid p$ and $p$ is not constant, a cyclotomic polynomial divides $p$.
 
-The finiteness in item 2 comes from the bound $\lvert a_k \rvert \leq \binom{n}{k}M(p)$ on the coefficients, so the coefficients lie in a box, `Polynomial.boxPoly`. Item 4 follows: the powers $\alpha^m$ of a root are roots of polynomials of the same degree with $M = 1$, so they take only finitely many values.
+**Proposition.** For each $n$ and $B$, only finitely many $p \in \mathbb{Z}[X]$ have degree at most $n$ and $M(p) \leq B$ (`Polynomial.finite_mahlerMeasure_le`).
+
+*Proof.* The coefficients satisfy $\lvert a_k \rvert \leq \binom{n}{k}M(p)$ (`Polynomial.norm_coeff_le_choose_mul_mahlerMeasure`), so they are integers in a bounded box, `Polynomial.boxPoly`, and the box has finitely many integer points. $\square$
+
+Item 4 follows: the powers $\alpha^m$ of a root are roots of polynomials of the same degree with $M = 1$, so they take only finitely many values. Section 14 of this chapter proves items 3 to 5 in full.
 
 #### Common errors
 

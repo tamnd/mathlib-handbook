@@ -15,6 +15,9 @@ explains:
   E3: [LSeries, EulerProduct.eulerProduct_completely_multiplicative_tprod, DirichletCharacter.LSeries_eulerProduct_tprod, DirichletCharacter.LFunction_ne_zero_of_one_le_re, hasSum_zeta_two]
   E2: [LSeries.term, LSeriesSummable, LSeries.abscissaOfAbsConv, LSeries.abscissaOfAbsConv_le_of_le_const, LSeries_convolution', EulerProduct.eulerProduct_tprod, riemannZeta_eulerProduct_tprod, DirichletCharacter.LSeriesSummable_iff, DirichletCharacter.LSeries_ne_zero_of_one_lt_re, DirichletCharacter.LSeries.mul_mu_eq_one, ArithmeticFunction.LSeries_zeta_eq_riemannZeta, DirichletCharacter.LFunction, DirichletCharacter.LFunction_eq_LSeries, riemannZeta_ne_zero_of_one_le_re, DirichletCharacter.LFunction_apply_one_ne_zero, riemannZeta_residue_one]
   E1: auto
+lower:
+  DirichletCharacter.LFunction: "the continuation to all of the complex plane of the L-series of a Dirichlet character, defined as ZMod.LFunction of the character and studied in the Hurwitz zeta theory of Mathlib.NumberTheory.LSeries.ZMod"
+  DirichletCharacter.LFunction_eq_LSeries: "the agreement of DirichletCharacter.LFunction with LSeries for Re s > 1, the special case of ZMod.LFunction_eq_LSeries for a character"
 families: [LSeries.*, EulerProduct.*, DirichletCharacter.LSeries_*, DirichletCharacter.LFunction_*]
 requires: [V12.C02, V15.C01, V15.C05]
 reads_with: ["MIL"]
@@ -58,6 +61,10 @@ Remarks. The power is $n^{-s} = e^{-s\log n}$, and $|n^{-s}| = n^{-\operatorname
 
 <?decl DirichletCharacter.LFunction?>
 :::
+
+**Proposition.** Let $\chi$ be a Dirichlet character modulo $N \geq 1$. For $\operatorname{Re}s > 1$, the continuation `DirichletCharacter.LFunction χ` of Section 4 has the value $L(\chi, s) = \sum_{n \geq 1}\chi(n)n^{-s}$.
+
+*Proof idea.* By definition, the function is $N^{-s}\sum_{j \in \mathbb{Z}/N}\chi(j)\zeta(s, j/N)$, with the Hurwitz zeta function $\zeta(s, a)$. For $\operatorname{Re}s > 1$ each $\zeta(s, j/N)$ is the series of $(m + j/N)^{-s}$, and $N^{-s}(m + j/N)^{-s} = (mN + j)^{-s}$. The numbers $mN + j$ run over the integers $n \geq 1$ in the class of $j$, and $\chi(n) = \chi(j)$ on this class. $\square$
 
 ### Theorems and proofs
 

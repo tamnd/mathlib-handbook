@@ -10,6 +10,8 @@ explains:
   E3: [padicNorm, padicNorm.nonarchimedean, Padic, Rat.AbsoluteValue.equiv_real_or_padic, RatFunc.valuation_isEquiv_infty_or_adic]
   E2: [padicNorm.mul, padicNorm.add_eq_max_of_ne, padicNorm.dvd_iff_norm_le, padicNorm.values_discrete, padicNorm.padicNorm_p_of_prime, padicNorm.int_lt_one_iff, padicNormE, PadicSeq, PadicSeq.stationary, Padic.complete, Padic.rat_dense, Padic.valuation, Padic.norm_eq_zpow_neg_valuation, Padic.add_eq_max_of_ne, Rat.AbsoluteValue.padic, Rat.AbsoluteValue.real, Rat.AbsoluteValue.equiv_real_of_unbounded, Rat.AbsoluteValue.equiv_padic_of_bounded]
   E1: auto
+lower:
+  Rat.AbsoluteValue.real: "the usual absolute value of Q, the archimedean case in the theorem of Ostrowski, Rat.AbsoluteValue.equiv_real_or_padic"
 families: [padicNorm.*, Padic.*, PadicSeq.*, Rat.AbsoluteValue.*]
 requires: [V12.C01, V13.C03, V15.C01]
 reads_with: ["MIL"]
@@ -31,6 +33,8 @@ The completion uses Cauchy sequences, as in Volume 13, Chapter 3. The norm of $\
 ### Definitions
 
 **Definition (Absolute value).** An absolute value on a field $K$ is a function $f : K \to \mathbb{R}$ such that $f(x) \ge 0$, $f(x) = 0$ if and only if $x = 0$, $f(xy) = f(x)f(y)$, and $f(x + y) \le f(x) + f(y)$. It is nonarchimedean if $f(x + y) \le \max(f(x), f(y))$ for all $x, y$. It is trivial if $f(x) = 1$ for all $x \ne 0$. Two absolute values $f$ and $g$ are equivalent if $g = f^c$ for a real $c > 0$.
+
+**Definition (Usual absolute value of $\mathbb{Q}$).** The usual absolute value of $\mathbb{Q}$ is the function $q \mapsto |q|$, with $|q| = q$ for $q \ge 0$ and $|q| = -q$ for $q < 0$, as a function $\mathbb{Q} \to \mathbb{R}$. It is the archimedean case of Ostrowski's theorem below, and the completion of $\mathbb{Q}$ for it is $\mathbb{R}$.
 
 **Definition ($p$-adic norm).** Let $p$ be a prime. For a nonzero rational $q$, let $v_p(q) \in \mathbb{Z}$ be its $p$-adic valuation (Chapter 1): $q = p^{v_p(q)} \frac ab$ with $a, b$ integers prime to $p$. The $p$-adic norm is
 $$|q|_p = p^{-v_p(q)} \quad (q \ne 0), \qquad |0|_p = 0.$$
@@ -171,6 +175,8 @@ For $p = 2$ it reads $-1 = 1 + 2 + 4 + \cdots$.
 Mathlib has three norms in this area: `padicNorm p` on `ℚ`, `padicNormE` on `ℚ_[p]` with rational values, and the real norm `‖x‖`. The completion `CauSeq.Completion` also builds `ℝ`, so `ℚ_[p]` and `ℝ` come from one construction. The valuation has the lemmas `Padic.valuation_mul` and `Padic.le_valuation_add`.
 
 `Mathlib.NumberTheory.RatFunc.Ostrowski` proves the analogue of Ostrowski's theorem for the field of rational functions `RatFunc K` over a field $K$. The theorem above proves it in full; this paragraph gives the names of the steps. Here the objects are valuations `v` that are trivial on $K$ (`Valuation.IsTrivialOn K v`) and nontrivial. `RatFunc.valuation_isEquiv_infty_or_adic` says that exactly one of two cases holds: `v` is equivalent to the valuation at infinity `RatFunc.inftyValuation K`, or `v` is equivalent to the adic valuation of a height one prime of `Polynomial K`, that is, of a monic irreducible polynomial. The value of `v` on `RatFunc.X` decides the case. If $v(X) > 1$, then `RatFunc.valuation_isEquiv_inftyValuation_of_one_lt_valuation_X` gives the place at infinity, because `RatFunc.valuation_eq_valuation_X_zpow_intDegree_of_one_lt_valuation_X` computes $v(f) = v(X)^{\deg f}$. If $v(X) \leq 1$, then the polynomials with value less than $1$ form a prime ideal `RatFunc.valuationIdeal`, its generator of least degree is `RatFunc.uniformizingPolynomial`, and `RatFunc.valuation_isEquiv_adic_of_valuation_X_le_one` gives the adic case. `RatFunc.adicValuation_ne_inftyValuation` and `RatFunc.adicValuation_not_isEquiv_infty_valuation` show that the two cases do not overlap. This is the same picture as for `ℚ`, with the place at infinity in the role of the real absolute value.
+
+- `Rat.AbsoluteValue.real`: the usual absolute value of `ℚ` as an `AbsoluteValue ℚ ℝ`, the first case in `Rat.AbsoluteValue.equiv_real_or_padic`.
 
 Common errors of a learner:
 

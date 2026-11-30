@@ -10,8 +10,11 @@ modules:
   - Mathlib.NumberTheory.SelbergSieve
 explains:
   E3: [Nat.Primes.not_summable_one_div, primorial_le_four_pow, Nat.bertrand, Nat.exists_prime_gt_modEq_one, not_summable_one_div_on_primes]
-  E2: [one_half_le_sum_primes_ge_one_div, Nat.roughNumbersUpTo_card_le', Nat.Primes.summable_rpow, primorial, primorial_add_le, Nat.Prime.dvd_primorial_iff, bertrand_main_inequality, centralBinom_le_of_no_bertrand_prime, Nat.exists_prime_lt_and_le_two_mul, Nat.infinite_setOfPred_prime_modEq_one, Nat.frequently_atTop_modEq_one]
+  E2: [one_half_le_sum_primes_ge_one_div, Nat.roughNumbersUpTo_card_le', Nat.Primes.summable_rpow, primorial, primorial_add_le, Nat.Prime.dvd_primorial_iff, bertrand_main_inequality, centralBinom_le_of_no_bertrand_prime, Nat.exists_prime_lt_and_le_two_mul, Nat.infinite_setOfPred_prime_modEq_one, Nat.frequently_atTop_modEq_one, BoundingSieve.mainSum, BoundingSieve.errSum]
   E1: auto
+lower:
+  BoundingSieve.mainSum: "the main term of the basic inequality BoundingSieve.siftedSum_le_mainSum_errSum_of_upperMoebius of an upper bound sieve"
+  BoundingSieve.errSum: "the error term of the basic inequality BoundingSieve.siftedSum_le_mainSum_errSum_of_upperMoebius of an upper bound sieve"
 families: [primorial_*, Nat.Primes.*]
 requires: [V12.C01, V02.C02, V05.C04, V15.C01]
 reads_with: ["MIL"]
@@ -50,6 +53,19 @@ The proofs use counting, binomial coefficients and the $p$-adic valuation of Cha
 `Nat.smoothNumbers k` is the set of `n ≠ 0` with all prime factors `< k`, and `Nat.roughNumbersUpTo N k` is the finite set of `n ≤ N`, `n ≠ 0`, that are not `k`-smooth. Despite its name, this is the set of the numbers up to $N$ with at least one prime factor $\ge k$.
 
 <?decl Nat.roughNumbersUpTo?>
+:::
+
+**Definition (Main sum and error sum of a sieve).** Let $A$ be a finite set of natural numbers with weights $a_n \ge 0$, let $P$ be a squarefree product of primes, let $X$ be an approximation of $\sum_{n \in A}a_n$, and let $\nu$ be a multiplicative function with $0 < \nu(p) < 1$ for $p \mid P$. Write $A_d = \sum_{n \in A,\ d \mid n}a_n$ and $R_d = A_d - \nu(d)X$. For a function $\mu^+$, the main sum and the error sum are
+$$M(\mu^+) = \sum_{d \mid P}\mu^+(d)\,\nu(d), \qquad E(\mu^+) = \sum_{d \mid P}|\mu^+(d)|\,|R_d|.$$
+These two sums are the two terms of the basic inequality of an upper bound sieve. If $\sum_{d \mid m}\mu^+(d) \ge [m = 1]$ for each $m$, then the sifted sum $S = \sum_{n \in A,\ \gcd(n, P) = 1}a_n$ satisfies $S \le X\,M(\mu^+) + E(\mu^+)$. The proof is one line: $S \le \sum_{n \in A}a_n\sum_{d \mid \gcd(n, P)}\mu^+(d) = \sum_{d \mid P}\mu^+(d)A_d = X\,M(\mu^+) + \sum_{d \mid P}\mu^+(d)R_d$, and the last sum is at most $E(\mu^+)$.
+
+::: mathlib
+`BoundingSieve.mainSum`, `BoundingSieve.errSum` · `Mathlib.NumberTheory.SelbergSieve`
+
+For `s : BoundingSieve`, `mainSum muPlus = ∑ d ∈ divisors s.prodPrimes, muPlus d * s.nu d` and `errSum muPlus = ∑ d ∈ divisors s.prodPrimes, |muPlus d| * |s.rem d|`. The basic inequality is `BoundingSieve.siftedSum_le_mainSum_errSum_of_upperMoebius`, with the hypothesis `BoundingSieve.IsUpperMoebius muPlus`.
+
+<?decl BoundingSieve.mainSum?>
+<?decl BoundingSieve.errSum?>
 :::
 
 ### Theorems and proofs

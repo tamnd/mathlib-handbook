@@ -8,8 +8,11 @@ modules:
   - Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
   - Mathlib.NumberTheory.NumberField.Cyclotomic.Three
 explains:
-  E2: [IsCyclotomicExtension.Rat.isIntegralClosure_adjoin_singleton, IsCyclotomicExtension.Rat.discr, IsCyclotomicExtension.Rat.torsionOrder_eq, IsCyclotomicExtension.Rat.nrRealPlaces_eq_zero, IsCyclotomicExtension.Rat.galEquivZMod_apply_of_pow_eq, IsCyclotomicExtension.Rat.associated_zeta_sub_one_pow_prime, IsCyclotomicExtension.Rat.ramificationIdxIn_eq_of_prime, IsCyclotomicExtension.Rat.Three.Units.mem, IsCyclotomicExtension.Rat.Three.lambda_pow_four_dvd_cube_sub_one_of_dvd_sub_one]
+  E2: [IsCyclotomicExtension.Rat.discr, IsCyclotomicExtension.Rat.torsionOrder_eq, IsCyclotomicExtension.Rat.nrRealPlaces_eq_zero, IsCyclotomicExtension.Rat.galEquivZMod_apply_of_pow_eq, IsCyclotomicExtension.Rat.associated_zeta_sub_one_pow_prime, IsCyclotomicExtension.Rat.ramificationIdxIn_eq_of_prime, IsCyclotomicExtension.Rat.Three.Units.mem, IsCyclotomicExtension.Rat.Three.lambda_pow_four_dvd_cube_sub_one_of_dvd_sub_one]
   E1: auto
+lower:
+  IsCyclotomicExtension.Rat.discr: "the closed value of the invariant NumberField.discr for cyclotomic fields, a consequence of isIntegralClosure_adjoin_singleton and of the prime power case discr_prime_pow"
+  IsCyclotomicExtension.Rat.Three.Units.mem: "the case n = 3 of the Dirichlet unit theorem with unit rank 0, together with IsCyclotomicExtension.Rat.torsionOrder_eq; a step of the proof of Fermat last theorem for the exponent 3"
 families: []
 requires: [V11.C08, V12.C06, V07.C02]
 reads_with: []
@@ -38,7 +41,7 @@ A statement of this section has a number field `K` and the instance `[IsCyclotom
 
 **Theorem.** $\mathcal{O}_K = \mathbb{Z}[\zeta_n]$. In Lean, `IsCyclotomicExtension.Rat.isIntegralClosure_adjoin_singleton` says that the subring `ℤ[ζ]` is the integral closure of `ℤ` in `K`, and `IsCyclotomicExtension.Rat.adjoin_singleton_eq_top` says `ℤ[hζ.toInteger] = ⊤`. For the concrete field, `IsCyclotomicExtension.Rat.cyclotomicRing_isIntegralClosure` says the same of `CyclotomicRing n ℤ ℚ`.
 
-*About the proof.* The library first treats $n = p^k$. There $\pi = \zeta - 1$ satisfies an Eisenstein polynomial at $p$, so an element $x$ of $\mathcal{O}_K$ with $p x \in \mathbb{Z}[\zeta]$ is already in $\mathbb{Z}[\zeta]$. The discriminant of the basis $1, \zeta, \dots, \zeta^{\varphi(n) - 1}$ is $\pm$ a power of $p$, so $p^m\mathcal{O}_K \subseteq \mathbb{Z}[\zeta]$ for some $m$, and the first step gives equality. For general $n$ the field is a compositum of prime power cyclotomic fields with coprime discriminants, and the rings of integers combine.
+*About the proof.* The library first treats $n = p^k$. There $\pi = \zeta - 1$ satisfies an Eisenstein polynomial at $p$, so an element $x$ of $\mathcal{O}_K$ with $p x \in \mathbb{Z}[\zeta]$ is already in $\mathbb{Z}[\zeta]$. The discriminant of the basis $1, \zeta, \dots, \zeta^{\varphi(n) - 1}$ is $\pm$ a power of $p$, so $p^m\mathcal{O}_K \subseteq \mathbb{Z}[\zeta]$ for some $m$, and the first step gives equality. For general $n$ the field is a compositum of prime power cyclotomic fields with coprime discriminants, and the rings of integers combine. Section 12 proves the theorem in full.
 
 The equality comes in three bundled forms. `IsPrimitiveRoot.adjoinEquivRingOfIntegers` is the $\mathbb{Z}$-algebra isomorphism `ℤ[ζ] ≃ₐ[ℤ] 𝓞 K`. `IsPrimitiveRoot.integralPowerBasis` is a power basis of `𝓞 K` over `ℤ` with generator `hζ.toInteger` (`IsPrimitiveRoot.integralPowerBasis_gen`) and dimension `n.totient` (`IsPrimitiveRoot.integralPowerBasis_dim`). `IsPrimitiveRoot.subOneIntegralPowerBasis` has the generator $\zeta - 1$ instead. Each of them has a form for prime powers with the suffix `OfPrimePow`, such as `IsPrimitiveRoot.integralPowerBasisOfPrimePow`, which needs fewer instances.
 
@@ -47,6 +50,8 @@ The equality comes in three bundled forms. `IsPrimitiveRoot.adjoinEquivRingOfInt
 The discriminant of $K = \mathbb{Q}(\zeta_n)$ is
 $$d_K = (-1)^{\varphi(n)/2}\,\frac{n^{\varphi(n)}}{\prod_{p \mid n} p^{\varphi(n)/(p - 1)}},$$
 which is `IsCyclotomicExtension.Rat.discr`. Its absolute value is `IsCyclotomicExtension.Rat.natAbs_discr`. For $n = 4$: $\varphi(4) = 2$, so $d_K = -16/2^2 = -4$, the discriminant of $\mathbb{Q}(i)$. For $n = 3$: $d_K = -9/3 = -3$. The prime power cases are `IsCyclotomicExtension.Rat.discr_prime_pow`, `IsCyclotomicExtension.Rat.discr_prime_pow_succ` and `IsCyclotomicExtension.Rat.discr_prime`, with $d_K = (-1)^{(p-1)/2}p^{p-2}$ for $n = p$. The primed forms, such as `IsCyclotomicExtension.Rat.discr_odd_prime'`, compute `Algebra.discr` of the power basis of $\zeta - 1$ over $\mathbb{Q}$. Since only the primes that divide $n$ divide $d_K$, only these primes ramify in $K$.
+
+*Proof idea for the formula.* Since $\mathcal{O}_K = \mathbb{Z}[\zeta]$, $d_K$ is the discriminant of $1, \zeta, \dots, \zeta^{\varphi(n)-1}$, which is $\pm N(\Phi_n'(\zeta))$. For $n = p^k$, Step 1 of the proof in Section 12 computes this norm as $\pm p^{p^{k-1}((p-1)k-1)}$. For coprime $n_1$ and $n_2$, the fields $\mathbb{Q}(\zeta_{n_1})$ and $\mathbb{Q}(\zeta_{n_2})$ have coprime discriminants, and $|d_K| = |d_1|^{\varphi(n_2)}|d_2|^{\varphi(n_1)}$ (`NumberField.natAbs_discr_eq_natAbs_discr_pow_mul_natAbs_discr_pow`). Induction on $n$ gives the absolute value. The sign is $(-1)^{r_2}$ by `NumberField.sign_discr`, and $r_2 = \varphi(n)/2$. $\square$
 
 #### The element zeta minus one
 
@@ -93,7 +98,7 @@ The module `Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal` computes the rami
 
 *Proof.* Put $X = 1$ in $\Phi_p(X) = \prod_{i=1}^{p-1}(X - \zeta^i)$: then $p = \prod_{i=1}^{p-1}(1 - \zeta^i)$. For $1 \le i \le p - 1$, the quotient $u_i = (1 - \zeta^i)/(1 - \zeta) = 1 + \zeta + \dots + \zeta^{i-1}$ is in $\mathcal{O}_K$. With $j$ such that $ij \equiv 1 \pmod p$, the inverse $(1 - \zeta)/(1 - \zeta^i) = (1 - (\zeta^i)^j)/(1 - \zeta^i)$ is in $\mathcal{O}_K$ too, so $u_i$ is a unit. So $p = u(1 - \zeta)^{p-1}$ with $u$ a unit. The ideal $P = (\zeta - 1)$ is prime, so $p\mathcal{O}_K = P^{p-1}$ is the factorization of $p$: there is one prime above $p$ and $e = p - 1$. The relation $efg = [K : \mathbb{Q}] = p - 1$ gives $f = 1$. $\square$
 
-The table gives the general results. Here $n = p^{k+1}m$ with $p \nmid m$. The order of $p$ modulo $m$ is `orderOf` of the class of $p$ in `ZMod m`.
+The table gives the general results, and Section 12 proves them. Here $n = p^{k+1}m$ with $p \nmid m$. The order of $p$ modulo $m$ is `orderOf` of the class of $p$ in `ZMod m`.
 
 | Lean name | Statement |
 |---|---|

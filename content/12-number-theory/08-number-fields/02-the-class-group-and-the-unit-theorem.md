@@ -16,8 +16,19 @@ modules:
   - Mathlib.NumberTheory.ClassNumber.FunctionField
 explains:
   E3: [NumberField.classNumber, NumberField.exists_ideal_in_class_of_norm_le, NumberField.RingOfIntegers.instFintypeClassGroup, NumberField.Units.rank, NumberField.Units.exist_unique_eq_mul_prod]
-  E2: [NumberField.classNumber_eq_one_iff, NumberField.classNumber_pos, Rat.classNumber_eq, NumberField.minkowskiNormBound, NumberField.RingOfIntegers.isPrincipalIdealRing_of_abs_discr_lt, ClassGroup.fintypeOfAdmissibleOfFinite, IsCyclotomicExtension.Rat.three_pid, IsCyclotomicExtension.Rat.five_pid, IsCyclotomicExtension.Rat.seven_pid, NumberField.InfinitePlace, NumberField.InfinitePlace.IsReal, NumberField.InfinitePlace.IsComplex, NumberField.InfinitePlace.nrRealPlaces, NumberField.InfinitePlace.nrComplexPlaces, NumberField.InfinitePlace.card_add_two_mul_card_eq_rank, NumberField.isUnit_iff_norm, NumberField.Units.torsion, NumberField.Units.mem_torsion, NumberField.Units.torsionOrder, NumberField.Units.torsionOrder_eq_two_of_odd_finrank, NumberField.Units.logEmbedding, NumberField.Units.unitLattice, NumberField.Units.fundSystem, NumberField.Units.finrank_modTorsion]
+  E2: [NumberField.classNumber_eq_one_iff, NumberField.classNumber_pos, Rat.classNumber_eq, NumberField.minkowskiNormBound, NumberField.RingOfIntegers.isPrincipalIdealRing_of_abs_discr_lt, ClassGroup.fintypeOfAdmissibleOfFinite, IsCyclotomicExtension.Rat.three_pid, IsCyclotomicExtension.Rat.five_pid, IsCyclotomicExtension.Rat.seven_pid, NumberField.InfinitePlace, NumberField.InfinitePlace.IsReal, NumberField.InfinitePlace.IsComplex, NumberField.InfinitePlace.nrRealPlaces, NumberField.InfinitePlace.nrComplexPlaces, NumberField.InfinitePlace.card_add_two_mul_card_eq_rank, NumberField.isUnit_iff_norm, NumberField.Units.torsion, NumberField.Units.mem_torsion, NumberField.Units.torsionOrder, NumberField.Units.torsionOrder_eq_two_of_odd_finrank, NumberField.Units.logEmbedding, NumberField.Units.unitLattice, NumberField.Units.fundSystem, NumberField.Units.finrank_modTorsion, ClassGroup.fintypeOfAdmissibleOfAlgebraic, FunctionField.ringOfIntegers, FunctionField.classNumber, NumberField.RingOfIntegers.isPrincipalIdealRing_of_isPrincipal_of_pow_le_of_mem_primesOver_of_mem_Icc, NumberField.RingOfIntegers.isPrincipalIdealRing_of_isPrincipal_of_lt_or_isPrincipal_of_mem_primesOver_of_mem_Icc]
   E1: auto
+lower:
+  NumberField.minkowskiNormBound: "the constant of the Minkowski bound NumberField.exists_ideal_in_class_of_norm_le"
+  NumberField.isUnit_iff_norm: "the form over Q with an absolute value of NumberField.RingOfIntegers.isUnit_norm"
+  NumberField.Units.torsion: "the torsion factor of the unit group in Dirichlet's unit theorem NumberField.Units.exist_unique_eq_mul_prod"
+  NumberField.Units.mem_torsion: "the API of the definition NumberField.Units.torsion: membership by the infinite places, a step of the proof of the unit theorem"
+  NumberField.Units.fundSystem: "the chosen system of fundamental units in the statement of NumberField.Units.exist_unique_eq_mul_prod"
+  ClassGroup.fintypeOfAdmissibleOfAlgebraic: "the general form over a Euclidean domain with an admissible absolute value of the finiteness NumberField.RingOfIntegers.instFintypeClassGroup"
+  FunctionField.ringOfIntegers: "the analogue for function fields of NumberField.RingOfIntegers"
+  FunctionField.classNumber: "the analogue for function fields of NumberField.classNumber"
+  NumberField.RingOfIntegers.isPrincipalIdealRing_of_isPrincipal_of_pow_le_of_mem_primesOver_of_mem_Icc: "a computational test for class number one that follows from the Minkowski bound NumberField.exists_ideal_in_class_of_norm_le"
+  NumberField.RingOfIntegers.isPrincipalIdealRing_of_isPrincipal_of_lt_or_isPrincipal_of_mem_primesOver_of_mem_Icc: "the form for Galois fields of the class number one test isPrincipalIdealRing_of_isPrincipal_of_pow_le_of_mem_primesOver_of_mem_Icc"
 families: [NumberField.Units.*, NumberField.InfinitePlace.*]
 requires: [V06.C06, V07.C07, V12.C04]
 reads_with: ["MIL"]
@@ -68,6 +79,19 @@ The ring $\mathcal{O}_K$ is a Dedekind domain (Section 1): each nonzero ideal is
 <?decl NumberField.Units.rank?>
 :::
 
+**Definition (Function field, ring of integers, class number).** Let $\mathbb{F}$ be a field. A function field over $\mathbb{F}$ is a finite extension $F$ of the field $\mathbb{F}(X)$ of rational functions. Its ring of integers is the integral closure of $\mathbb{F}[X]$ in $F$. For a finite field $\mathbb{F}_q$ and $F$ separable over $\mathbb{F}_q(X)$, the class group of this ring is finite, and its order is the class number of $F$.
+
+These are the analogues of $K$, $\mathcal{O}_K$ and $h_K$, with $\mathbb{F}_q[X]$ in the place of $\mathbb{Z}$.
+
+::: mathlib
+`FunctionField.ringOfIntegers` · `Mathlib.NumberTheory.FunctionField`
+
+`FunctionField.ringOfIntegers Fq F` is a `Subalgebra (Polynomial Fq) F`. The class number `FunctionField.classNumber Fq F` of `Mathlib.NumberTheory.ClassNumber.FunctionField` is the order of its class group, and `FunctionField.classNumber_eq_one_iff` is the test for a PID.
+
+<?decl FunctionField.ringOfIntegers?>
+<?decl FunctionField.classNumber?>
+:::
+
 ### Theorems and proofs
 
 **Theorem (Minkowski bound, cited).** Let $K$ have degree $n$ and $r_2$ complex places. Every class of $\mathrm{Cl}(K)$ contains an integral ideal $I$ with
@@ -107,6 +131,18 @@ The instance is `Fintype (ClassGroup (𝓞 K))`. Mathlib builds it as `ClassGrou
 <?decl NumberField.RingOfIntegers.instFintypeClassGroup?>
 :::
 
+**Proposition (Finiteness over an admissible base).** Let $R$ be an infinite Euclidean domain with an admissible absolute value, and let $S$ be a Dedekind domain that is a free $R$-module of finite rank. Then the class group of $S$ is finite.
+
+*Proof idea.* The proof of the theorem above works with $R$ in place of $\mathbb{Z}$, a basis of $S$ over $R$ in place of $\omega_1, \dots, \omega_n$, and the admissible absolute value in place of $\lvert\cdot\rvert$. The pigeonhole step uses the partition property of an admissible absolute value (The library around it) in place of the count of the $(m + 1)^n$ points. $\square$
+
+::: mathlib
+`ClassGroup.fintypeOfAdmissibleOfAlgebraic` · `Mathlib.NumberTheory.ClassNumber.Finite`
+
+The hypotheses are a basis `Module.Basis ι R S` with `ι` finite and an admissible `abv : AbsoluteValue R ℤ`. `ClassGroup.fintypeOfAdmissibleOfFinite` deduces the form for an integral closure, which number fields and function fields use.
+
+<?decl ClassGroup.fintypeOfAdmissibleOfAlgebraic?>
+:::
+
 **Example.** For $K = \mathbb{Q}(i)$ with basis $1, i$, both embeddings give $|1| + |i| = 2$, so $C = 4$. Each class contains an ideal of norm at most $4$. The ideals of norm $2$ and $4$ are $(1 + i)$ and $(2)$, both principal, and there is no ideal of norm $3$, since $3$ is prime in $\mathbb{Z}[i]$ and $N(3\mathbb{Z}[i]) = 9$. So $h_K = 1$, as the Minkowski bound also gives in the examples.
 
 **Theorem.** The class number of $K = \mathbb{Q}(\sqrt{-5})$ is $2$.
@@ -119,9 +155,24 @@ Each generator is divisible by $2$, and $P^2$ contains $(2 + 2\sqrt{-5}) - (-4 +
 
 The ideal $P$ is not principal. If $P = (\alpha)$, then $|N(\alpha)| = N(P) = 2$, and $\alpha = a + b\sqrt{-5}$ gives $a^2 + 5b^2 = 2$, which has no integer solution. So $\mathrm{Cl}(K) = \{[\mathcal{O}_K], [P]\}$ with $[P] \ne 1$ and $[P]^2 = [(2)] = 1$, and $h_K = 2$. $\square$
 
+**Corollary (A test for class number one).** Let $B = \lfloor M_K\rfloor$. Suppose that each prime ideal $P$ that lies over a prime $p \le B$ and has $N(P) = p^{f(P)} \le B$ is principal. Then $\mathcal{O}_K$ is a PID. If $K/\mathbb{Q}$ is Galois, it is enough that for each prime $p \le B$ one prime $P$ over $p$ is principal or has $N(P) > B$.
+
+*Proof.* By the Minkowski bound, each class contains an integral ideal $I$ with $N(I) \le B$. Write $I = P_1\cdots P_s$ with prime ideals $P_i$. Then $N(P_i) \le N(I) \le B$, so $P_i$ lies over a prime $p \le B$, and $P_i$ is principal by the hypothesis. So $I$ is principal and each class is trivial. In the Galois case, the Galois group permutes the primes over $p$ transitively, and it keeps the norm and sends a principal ideal $(\alpha)$ to the principal ideal $(\sigma(\alpha))$. So the condition on one $P$ gives the condition on all. $\square$
+
+::: mathlib
+`NumberField.RingOfIntegers.isPrincipalIdealRing_of_isPrincipal_of_pow_le_of_mem_primesOver_of_mem_Icc`, `NumberField.RingOfIntegers.isPrincipalIdealRing_of_isPrincipal_of_lt_or_isPrincipal_of_mem_primesOver_of_mem_Icc` · `Mathlib.NumberTheory.NumberField.ClassNumber`
+
+The first is the general test, and the second is the form with `[IsGalois ℚ K]`. Both use `Ideal.primesOver` and `Ideal.inertiaDeg`.
+
+<?decl NumberField.RingOfIntegers.isPrincipalIdealRing_of_isPrincipal_of_pow_le_of_mem_primesOver_of_mem_Icc?>
+<?decl NumberField.RingOfIntegers.isPrincipalIdealRing_of_isPrincipal_of_lt_or_isPrincipal_of_mem_primesOver_of_mem_Icc?>
+:::
+
 **Proposition (The kernel of the logarithm).** Let $L : \mathcal{O}_K^\times \to \mathbb{R}^{r_1 + r_2}$, $L(u) = (m_w\log w(u))_w$ with $m_w = 1$ for real and $m_w = 2$ for complex places. Then $\ker L = \mu_K$, and $\mu_K$ is finite.
 
 *Proof.* A root of unity $\zeta$ has $w(\zeta) = 1$ for each $w$, so $\mu_K \subseteq \ker L$. Conversely, let $S$ be the set of $\alpha \in \mathcal{O}_K$ with $|\sigma(\alpha)| \le 1$ for all embeddings $\sigma$. For $\alpha \in S$, the characteristic polynomial $\prod_\sigma(X - \sigma(\alpha))$ has integer coefficients, and the coefficient of $X^{n-k}$ has absolute value at most $\binom nk$. There are finitely many such polynomials, each with at most $n$ roots, so $S$ is finite. The kernel of $L$ is a subgroup contained in $S$, so it is a finite group, and each of its elements has finite order, so it is a root of unity. $\square$
+
+In the form of Mathlib, a unit $u$ is in $\mu_K$ if and only if $w(u) = 1$ for each infinite place $w$ (`NumberField.Units.mem_torsion`). This is the condition $L(u) = 0$ of the proposition.
 
 **Theorem (Dirichlet's unit theorem, cited in part).** $\mathcal{O}_K^\times \cong \mu_K \times \mathbb{Z}^r$ with $r = r_1 + r_2 - 1$. There are fundamental units $\varepsilon_1, \dots, \varepsilon_r$ such that every unit is uniquely $\zeta\varepsilon_1^{e_1}\cdots\varepsilon_r^{e_r}$ with $\zeta \in \mu_K$ and $e_i \in \mathbb{Z}$.
 
@@ -130,7 +181,7 @@ The ideal $P$ is not principal. If $P = (\alpha)$, then $|N(\alpha)| = N(P) = 2$
 ::: mathlib
 `NumberField.Units.exist_unique_eq_mul_prod` · `Mathlib.NumberTheory.NumberField.Units.DirichletTheorem`
 
-`∀ x : (𝓞 K)ˣ, ∃! ζe : torsion K × (Fin (rank K) → ℤ), x = ζe.1 * ∏ i, fundSystem K i ^ ζe.2 i`. The units `fundSystem K` are a chosen system of fundamental units. The rank statement is `finrank_modTorsion : finrank ℤ (Additive ((𝓞 K)ˣ ⧸ torsion K)) = rank K`. The proof in Mathlib uses `logEmbedding K` and the lattice `unitLattice K`. A unit test over `ℚ` is `NumberField.isUnit_iff_norm : IsUnit x ↔ |N x| = 1`.
+`∀ x : (𝓞 K)ˣ, ∃! ζe : torsion K × (Fin (rank K) → ℤ), x = ζe.1 * ∏ i, fundSystem K i ^ ζe.2 i`. The units `fundSystem K` are a chosen system of fundamental units. The rank statement is `finrank_modTorsion : finrank ℤ (Additive ((𝓞 K)ˣ ⧸ torsion K)) = rank K`. The proof in Mathlib uses `logEmbedding K` and the lattice `unitLattice K`. A unit test over `ℚ` is `NumberField.isUnit_iff_norm : IsUnit x ↔ |N x| = 1`, the proposition on units and the norm of Section 1.
 
 <?decl NumberField.Units.exist_unique_eq_mul_prod?>
 :::

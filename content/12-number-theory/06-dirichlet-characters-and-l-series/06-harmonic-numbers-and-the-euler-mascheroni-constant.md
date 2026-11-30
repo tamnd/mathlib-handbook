@@ -9,7 +9,7 @@ modules:
   - Mathlib.NumberTheory.Harmonic.GammaDeriv
   - Mathlib.NumberTheory.Harmonic.ZetaAsymp
 explains:
-  E2: [harmonic, harmonic_le_one_add_log, harmonic_not_int, padicValRat_two_harmonic, Real.eulerMascheroniConstant, Real.tendsto_harmonic_sub_log, Real.eulerMascheroniConstant_eq_neg_deriv, tendsto_riemannZeta_sub_one_div, riemannZeta_one, riemannZeta_eq_inv_sub_add]
+  E2: [harmonic, harmonic_le_one_add_log, harmonic_not_int, padicValRat_two_harmonic, Real.eulerMascheroniConstant, Real.tendsto_harmonic_sub_log, Real.eulerMascheroniConstant_eq_neg_deriv, riemannZeta_one, riemannZeta_eq_inv_sub_add]
   E1: auto
 families: []
 requires: [V15, V19]
@@ -86,7 +86,7 @@ The module `Mathlib.NumberTheory.Harmonic.ZetaAsymp` proves the Laurent expansio
 
 **Theorem.** $\zeta(s) - \frac{1}{s - 1} \to \gamma$ as $s \to 1$, $s \neq 1$.
 
-This is `tendsto_riemannZeta_sub_one_div`. The proof first works on the real axis. For real $s \geq 1$ let $F(s) = \sum_{n \geq 1}\int_n^{n+1}\frac{x - n}{x^{s+1}}\,dx$. Then $F$ is continuous on $[1, \infty)$, $F(1) = 1 - \gamma$, and $F(s) = \frac{1}{s - 1} - \frac{\zeta(s)}{s}$ for $s > 1$. These three facts give the limit from the right, and the auxiliary functions are in the namespace ZetaAsymptotics. The complex statement follows from the theorem on removable singularities, since $\zeta(s) - \frac{1}{s - 1}$ is differentiable on a punctured neighbourhood of $1$ and bounded near $1$.
+This is `tendsto_riemannZeta_sub_one_div`. Section 8 of this chapter proves it in full. The proof first works on the real axis. For real $s \geq 1$ let $F(s) = \sum_{n \geq 1}\int_n^{n+1}\frac{x - n}{x^{s+1}}\,dx$. Then $F$ is continuous on $[1, \infty)$, $F(1) = 1 - \gamma$, and $F(s) = \frac{1}{s - 1} - \frac{\zeta(s)}{s}$ for $s > 1$. These three facts give the limit from the right, and the auxiliary functions are in the namespace ZetaAsymptotics. The complex statement follows from the theorem on removable singularities, since $\zeta(s) - \frac{1}{s - 1}$ is differentiable on a punctured neighbourhood of $1$ and bounded near $1$.
 
 The library packages the expansion in two functions. `riemannZeta₀ s` is $\zeta(s) - \frac{1}{s - 1}$ for $s \neq 1$ and $\gamma$ at $s = 1$. It is entire, `differentiable_riemannZeta₀`, and `riemannZeta_eq_inv_sub_add` says $\zeta(s) = \frac{1}{s - 1} + \zeta_0(s)$ for $s \neq 1$. The function `riemannZeta₁ s` is $1 + (s - 1)\zeta_0(s)$, the entire extension of $(s - 1)\zeta(s)$. Consequences:
 

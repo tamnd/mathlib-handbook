@@ -3,10 +3,13 @@ title: Mahler's theorem
 kind: theory
 modules:
   - Mathlib.NumberTheory.Padics.MahlerBasis
+  - Mathlib.NumberTheory.Padics.Measure.AmiceTransform
 explains:
-  E3: [PadicInt.hasSum_mahler]
-  E2: [PadicInt.fwdDiff_tendsto_zero, PadicInt.fwdDiff_iter_le_of_forall_le, IsUltrametricDist.norm_fwdDiff_iter_apply_le]
+  E3: [PadicInt.hasSum_mahler, AbstractMeasure.amiceTransformEquiv]
+  E2: [PadicInt.fwdDiff_tendsto_zero, PadicInt.fwdDiff_iter_le_of_forall_le, IsUltrametricDist.norm_fwdDiff_iter_apply_le, AbstractMeasure.amiceTransform]
   E1: auto
+lower:
+  AbstractMeasure.amiceTransform: "the underlying linear map of AbstractMeasure.amiceTransformEquiv, for a general coefficient ring R where only injectivity holds"
 families: []
 requires: [V13.C03, V13.C05]
 reads_with: ["MIL"]
@@ -27,7 +30,7 @@ the coefficients $a_n$ tend to $0$, and the series converges uniformly on $\math
 
 Section 3 stated this theorem and described its Lean form. This section gives the full proof. The proof follows the argument of the Mathlib file. It has three steps. The first step is a bound for $\Delta^n f(0)$ from the uniform continuity of $f$ and the divisibility of $\binom{p^t}{j}$ by $p$. The second step shows that a series $\sum a_n\binom{x}{n}$ with $a_n \to 0$ converges uniformly. The third step compares the sum with $f$ on $\mathbb{N}$ by Newton's interpolation formula, and uses that $\mathbb{N}$ is dense in $\mathbb{Z}_p$.
 
-The section uses compactness and uniform continuity from Volume 13, and the norm on $\mathbb{Z}_p$ from Sections 1 and 2.
+The last part proves the theorem of Amice, which identifies the $p$-adic measures on $\mathbb{Z}_p$ with the power series over $\mathbb{Z}_p$. The section uses compactness and uniform continuity from Volume 13, and the norm on $\mathbb{Z}_p$ from Sections 1 and 2.
 
 ### Definitions
 
@@ -135,6 +138,33 @@ The statement is `HasSum (fun n ↦ mahlerTerm (Δ_[1]^[n] f 0) n) f` in `C(ℤ_
 
 **Example.** For $f(x) = x^2$, the first example gives $x^2 = \binom{x}{1} + 2\binom{x}{2}$ on $\mathbb{Z}_p$. Both sides are polynomials, so here the identity also follows from the fact that two polynomials which agree on $\mathbb{N}$ are equal.
 
+#### Measures and the Amice transform
+
+Mahler's theorem has a dual form. A function is a series in the $\binom{x}{n}$, so a continuous linear functional on functions is determined by its values on the $\binom{x}{n}$. These values form a power series.
+
+**Definition (Amice transform).** Let $R$ be a commutative topological ring that is a $\mathbb{Z}_p$-algebra. A *measure* on $\mathbb{Z}_p$ with values in $R$ is a continuous $R$-linear map $\mu : C(\mathbb{Z}_p, R) \to R$. Its *Amice transform* is the power series
+$$\mathcal{A}_\mu(X) = \sum_{n \ge 0}\mu\!\left(\binom{x}{n}\right)X^n \in R[[X]].$$
+
+Formally $\mathcal{A}_\mu(X) = \int (1 + X)^x\,d\mu(x)$, since $(1 + X)^x = \sum_n\binom{x}{n}X^n$. The transform is $R$-linear in $\mu$, because each coefficient is.
+
+**Theorem (Amice).** The Amice transform is a $\mathbb{Z}_p$-linear bijection from the measures on $\mathbb{Z}_p$ with values in $\mathbb{Z}_p$ to the power series ring $\mathbb{Z}_p[[X]]$.
+
+*Proof.* Write $a_n(f) = \Delta^n f(0)$ for $f \in C(\mathbb{Z}_p, \mathbb{Z}_p)$. First a computation: $\Delta\binom{x}{n} = \binom{x+1}{n} - \binom{x}{n} = \binom{x}{n-1}$ for $n \ge 1$ by Pascal's rule, and $\Delta\binom{x}{0} = 0$. So $\Delta^m\binom{x}{n} = \binom{x}{n - m}$ for $m \le n$ and $0$ for $m > n$, and at $x = 0$ this gives $a_m\big(\binom{x}{n}\big) = 1$ if $m = n$ and $0$ otherwise.
+
+Injectivity. Let $\mathcal{A}_\mu = 0$, so $\mu\big(\binom{x}{n}\big) = 0$ for all $n$. Let $f$ be continuous. By Mahler's theorem, $f = \sum_n a_n(f)\binom{x}{n}$ with convergence in the sup norm. The map $\mu$ is linear and continuous, so $\mu(f) = \sum_n a_n(f)\,\mu\big(\binom{x}{n}\big) = 0$. So $\mu = 0$.
+
+Surjectivity. Let $F = \sum_n b_nX^n$ with $b_n \in \mathbb{Z}_p$. Put $\mu(f) = \sum_n a_n(f)\,b_n$. The terms have $|a_n(f)b_n| \le |a_n(f)|$, which tends to $0$ by the theorem on the Mahler coefficients, so the series converges in the complete ultrametric ring $\mathbb{Z}_p$. Each $a_n$ is linear in $f$, so $\mu$ is linear. The sup bound gives $|a_n(f)| \le \|f\|$, so $|\mu(f)| \le \|f\|$, and $\mu$ is continuous. Finally $\mu\big(\binom{x}{n}\big) = \sum_m a_m\big(\binom{x}{n}\big)b_m = b_n$ by the computation, so $\mathcal{A}_\mu = F$. $\square$
+
+The inverse sends $X^n$ to the measure $f \mapsto \Delta^n f(0)$. The bound $|\mu(f)| \le \|f\|$ uses that the $b_n$ lie in $\mathbb{Z}_p$. For a general $R$ the transform is still injective, by the same argument, but its image is the set of bounded power series, which the library does not define yet.
+
+::: mathlib
+`AbstractMeasure.amiceTransformEquiv` · `Mathlib.NumberTheory.Padics.Measure.AmiceTransform`
+
+The theorem is the linear equivalence `AbstractMeasure ℤ_[p] ℤ_[p] ℤ_[p] ≃ₗ[ℤ_[p]] PowerSeries ℤ_[p]`. Its inverse is `AbstractMeasure.invTransform`, with the formula of the proof in `AbstractMeasure.invTransform_apply`, and `AbstractMeasure.amiceTransform_invTransform` is the computation of the last step. Injectivity for a general normed $R$ is `AbstractMeasure.injective_amiceTransform`, which uses `AbstractMeasure.ext_mahler`. The coefficients are `AbstractMeasure.coeff_amiceTransformEquiv`.
+
+<?decl AbstractMeasure.amiceTransformEquiv?>
+:::
+
 ### Examples
 
 **Example.** Let $u \in \mathbb{Z}_p$ with $|u| < 1$, and let $f(x) = (1 + u)^x$, the continuous character of Section 3. On $\mathbb{N}$, $\Delta f(x) = (1 + u)^{x+1} - (1 + u)^x = u(1 + u)^x$, so $\Delta^n f(0) = u^n$. Mahler's theorem gives
@@ -143,9 +173,13 @@ the binomial series. The coefficients $u^n$ tend to $0$ because $|u| < 1$. This 
 
 **Counterexample.** Continuity on $\mathbb{Z}_p$ is a real condition, and smallness of the values is not enough. The function $f(n) = n!$ on $\mathbb{N}$ has $|n!| \to 0$ as $n \to \infty$ in the usual order. But it is not continuous for the $p$-adic distance on $\mathbb{N}$: $|(1 + p^t) - 1| = p^{-t}$ is small, while $|1!| = 1$ and $|(1 + p^t)!| \le p^{-1}$. So $f$ has no continuous extension to $\mathbb{Z}_p$, and by Exercise 8 its coefficients $\Delta^n f(0)$ do not tend to $0$.
 
+**Example (Dirac measures).** Let $a \in \mathbb{Z}_p$ and let $\delta_a(f) = f(a)$. Then $\mathcal{A}_{\delta_a} = \sum_n\binom{a}{n}X^n$, the binomial series $(1 + X)^a$. For $a = 2$ this is $1 + 2X + X^2$. For $a = -1$, $\binom{-1}{n} = (-1)^n$, so $\mathcal{A}_{\delta_{-1}} = \sum_n(-1)^nX^n = (1 + X)^{-1}$ in $\mathbb{Z}_p[[X]]$.
+
+**Example (A difference measure).** Let $\mu(f) = \Delta^2 f(0) = f(2) - 2f(1) + f(0)$, so $\mu = \delta_2 - 2\delta_1 + \delta_0$. By linearity and the last example, $\mathcal{A}_\mu = (1 + X)^2 - 2(1 + X) + 1 = X^2$. This agrees with the formula for the inverse: $X^2$ corresponds to $f \mapsto \Delta^2 f(0)$.
+
 ### The library around it
 
-Section 3 describes the converse direction and the isometry. The convergence lemma above is `PadicInt.hasSum_mahlerSeries`, and its values on $\mathbb{N}$ are `PadicInt.mahlerSeries_apply_nat`. The coefficients of a Mahler series are recovered by `PadicInt.fwdDiff_mahlerSeries`, which gives uniqueness. With `PadicInt.hasSum_mahler` this makes `PadicInt.mahlerEquiv E` a linear isometry from `C(ℤ_[p], E)` to the sequences that tend to $0$. The norm of a term is `PadicInt.norm_mahlerTerm`.
+Section 3 describes the converse direction and the isometry. The Amice transform without the inverse is `AbstractMeasure.amiceTransform`: the $R$-linear map `AbstractMeasure ℤ_[p] R R →ₗ[R] PowerSeries R` for any commutative topological $\mathbb{Z}_p$-algebra $R$, with the coefficient formula `AbstractMeasure.coeff_amiceTransform`. The convergence lemma above is `PadicInt.hasSum_mahlerSeries`, and its values on $\mathbb{N}$ are `PadicInt.mahlerSeries_apply_nat`. The coefficients of a Mahler series are recovered by `PadicInt.fwdDiff_mahlerSeries`, which gives uniqueness. With `PadicInt.hasSum_mahler` this makes `PadicInt.mahlerEquiv E` a linear isometry from `C(ℤ_[p], E)` to the sequences that tend to $0$. The norm of a term is `PadicInt.norm_mahlerTerm`.
 
 The finite difference calculus is in `Mathlib.Algebra.Group.ForwardDiff`. Besides the two formulas, it has `fwdDiff_iter_eq_factorial`, which says that $\Delta^n x^n = n!$, and the results on the differences of products and of polynomials.
 
@@ -159,12 +193,13 @@ The finite difference calculus is in `Mathlib.Algebra.Group.ForwardDiff`. Beside
 6. (B) Show that $\|f\| = \max_n\|\Delta^n f(0)\|$ for each continuous $f$. Use the sup bound for one inequality and the convergence lemma for the other.
 7. (C) Let $f : \mathbb{Z}_p \to \mathbb{Z}_p$ be continuous. Show that $f$ is a uniform limit of polynomials with coefficients in $\mathbb{Q}_p$, and that in general the coefficients cannot be chosen in $\mathbb{Z}_p$. Take $f(x) = \binom{x}{p}$.
 8. (C) Show that a function $f : \mathbb{N} \to \mathbb{Z}_p$ extends to a continuous function on $\mathbb{Z}_p$ if and only if $\Delta^n f(0) \to 0$.
+9. (A) Find the measure whose Amice transform is $1 + X + X^2$, as a combination of Dirac measures. Hint: write the series in powers of $1 + X$.
 
 ### Notes and history
 
 The proof in this section is the proof of the Mathlib file. It avoids the use of a basis of locally constant functions and works directly with the coefficients. The same argument gives an explicit rate: if $f$ satisfies the hypothesis of the decay lemma for $s$ and $t$, then all coefficients after the index $sp^t$ are at most $\|f\|/p^s$.
 
-Mahler's theorem is the start of $p$-adic functional analysis. It shows that the functions $\binom{x}{n}$ form an orthonormal basis of the Banach space $C(\mathbb{Z}_p, \mathbb{Q}_p)$. The dual statement identifies the $p$-adic measures on $\mathbb{Z}_p$ with power series (the Amice transform of Section 3).
+Mahler's theorem is the start of $p$-adic functional analysis. It shows that the functions $\binom{x}{n}$ form an orthonormal basis of the Banach space $C(\mathbb{Z}_p, \mathbb{Q}_p)$. The dual statement identifies the $p$-adic measures on $\mathbb{Z}_p$ with power series, the theorem of Amice at the end of the section. The algebra structure of this identification, with the convolution of measures, is in Section 3.
 
 ### Reference
 
