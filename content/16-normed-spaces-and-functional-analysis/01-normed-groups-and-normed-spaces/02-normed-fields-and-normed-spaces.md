@@ -12,6 +12,9 @@ explains:
   E3: [NormedField, NontriviallyNormedField, NormedSpace, norm_smul, PiLp, NormSMulClass.toIsBoundedSMul, PiLp.normedSpace]
   E2: [norm_smul_le, NormedField.exists_one_lt_norm, NormedSpace.exists_lt_norm, NormedSpace.unbounded_univ, norm_smul_of_nonneg, closure_ball, WithLp, PiLp.norm_eq_sum, PiLp.norm_eq_of_L1, PiLp.norm_eq_of_L2, PiLp.norm_eq_ciSup]
   E1: auto
+lower:
+  closure_ball: "part 3 of the theorem on the geometry of balls, for a real space"
+  WithLp: "the type synonym that carries the norm of PiLp, the E3 definition of this section"
 families: []
 requires: [V02, V07, V13, V15]
 reads_with: ["MIL"]

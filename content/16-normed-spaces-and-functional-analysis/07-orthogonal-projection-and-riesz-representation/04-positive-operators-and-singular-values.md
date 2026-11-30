@@ -10,8 +10,12 @@ modules:
   - Mathlib.Analysis.InnerProductSpace.MeanErgodic
   - Mathlib.Analysis.InnerProductSpace.WeakOperatorTopology
 explains:
-  E2: [LinearMap.IsPositive, ContinuousLinearMap.IsPositive, ContinuousLinearMap.isPositive_iff', ContinuousLinearMap.IsPositive.adjoint_conj, ContinuousLinearMap.le_def, LinearMap.singularValues, LinearMap.trace_eq_sum_inner, LinearMap.IsSymmetric.directSum_isInternal_of_commute, ContinuousLinearMap.tendsto_birkhoffAverage_orthogonalProjection, ContinuousLinearMapWOT.tendsto_iff_forall_inner_apply_tendsto]
+  E2: [LinearMap.IsPositive, ContinuousLinearMap.isPositive_iff', ContinuousLinearMap.IsPositive.adjoint_conj, ContinuousLinearMap.le_def, LinearMap.trace_eq_sum_inner, LinearMap.IsSymmetric.directSum_isInternal_of_commute, ContinuousLinearMap.tendsto_birkhoffAverage_orthogonalProjection, ContinuousLinearMapWOT.tendsto_iff_forall_inner_apply_tendsto]
   E1: auto
+lower:
+  LinearMap.IsPositive: "the version of ContinuousLinearMap.IsPositive for linear maps, the same two conditions"
+  LinearMap.IsSymmetric.directSum_isInternal_of_commute: "the spectral theorem of Section 3 applied twice, to two commuting operators"
+  ContinuousLinearMapWOT.tendsto_iff_forall_inner_apply_tendsto: "the definition of the weak operator topology combined with the theorem of Riesz"
 families: []
 requires: [V07, V13, V16.C01, V16.C02, V16.C03, V16.C06]
 reads_with: []
@@ -37,6 +41,9 @@ The section also collects four small modules on symmetric and bounded operators.
 Let $E$ be an inner product space over $\mathbb{K}$. The module `Mathlib.Analysis.InnerProductSpace.Positive` defines two predicates with the same content. `LinearMap.IsPositive T` is for a linear map $T : E \to E$, and `ContinuousLinearMap.IsPositive T` is for a bounded one. Each says that $T$ is symmetric and that $\mathrm{Re} \langle T x, x \rangle \ge 0$ for all $x$. The lemma `ContinuousLinearMap.isPositive_iff` gives the useful form: $T$ is symmetric and $0 \le \langle T x, x \rangle$ in $\mathbb{K}$ with its order. In a Hilbert space, symmetric is the same as self adjoint, so `ContinuousLinearMap.isPositive_iff'` reads
 $$T \ge 0 \iff T = T^* \text{ and } \langle T x, x \rangle \ge 0 \text{ for all } x.$$
 Over $\mathbb{C}$, the condition of symmetry is automatic: `ContinuousLinearMap.isPositive_iff_complex` says that $T$ is positive when each $\langle T x, x \rangle$ is real and nonnegative. The reason is polarization: the values $\langle T x, x \rangle$ determine $\langle T x, y \rangle$ for all $x, y$, so if they are real, then $\langle T x, y \rangle = \overline{\langle T y, x \rangle}$. The lemmas `ContinuousLinearMap.isPositive_toLinearMap_iff` and `LinearMap.isPositive_toContinuousLinearMap_iff` move between the two predicates.
+
+
+**Definition (positive linear map).** A linear map $T : E \to E$ is positive if it is symmetric and $\mathrm{Re} \langle T x, x \rangle \ge 0$ for all $x \in E$. This is `LinearMap.IsPositive T`. Section 9 of this chapter defines positive operators in full and proves the criterion over $\mathbb{C}$.
 
 The positive operators form a convex cone that contains the identity and all products $S^* S$.
 
@@ -77,6 +84,9 @@ Let $T : E \to F$ be a linear map between finite dimensional inner product space
 
 The rank statement holds because $\ker(T^* T) = \ker T$: if $T^* T x = 0$, then $\lVert T x \rVert^2 = \langle T^* T x, x \rangle = 0$. So the number of nonzero eigenvalues of $T^* T$, counted with multiplicity, is $\dim E - \dim \ker T = \operatorname{rank} T$. Section 6 of Chapter 6 uses singular values for the norm determinant.
 
+
+Section 9 of this chapter proves the singular value decomposition in full, with the statement on the rank.
+
 The module `Mathlib.Analysis.InnerProductSpace.Trace` gives the trace in an orthonormal basis. The theorem `LinearMap.trace_eq_sum_inner` says
 $$\operatorname{tr} T = \sum_i \langle b_i, T b_i \rangle$$
 for every orthonormal basis $(b_i)$. The proof: the diagonal entry $(i, i)$ of the matrix of $T$ in the basis $b$ is the coefficient of $b_i$ in $T b_i$, and this coefficient is $\langle b_i, T b_i \rangle$ because $b$ is orthonormal. The other results are `InnerProductSpace.trace_rankOne`, the trace of the rank one operator $\langle y, \cdot \rangle x$ is $\langle y, x \rangle$, and `LinearMap.IsSymmetric.trace_eq_sum_eigenvalues`, the trace of a symmetric operator is the sum of its eigenvalues.
@@ -84,6 +94,11 @@ for every orthonormal basis $(b_i)$. The proof: the diagonal entry $(i, i)$ of t
 #### Commuting symmetric operators and semisimplicity
 
 The module `Mathlib.Analysis.InnerProductSpace.JointEigenspace` proves the spectral theorem for commuting families. Let $A$ and $B$ be symmetric operators on a finite dimensional space with $A B = B A$. Then `LinearMap.IsSymmetric.directSum_isInternal_of_commute` says that $E$ is the internal direct sum of the joint eigenspaces $E_\alpha(A) \cap E_\gamma(B)$, and `LinearMap.IsSymmetric.orthogonalFamily_eigenspace_inf_eigenspace` says that these spaces are orthogonal. The proof: $B$ commutes with $A$, so $B$ maps each eigenspace $E_\alpha(A)$ into itself. The restriction of $B$ to $E_\alpha(A)$ is symmetric, so the spectral theorem of Section 3 splits $E_\alpha(A)$ into eigenspaces of $B$. The forms `LinearMap.IsSymmetric.iSup_iInf_eq_top_of_commute` and `LinearMap.IsSymmetric.directSum_isInternal_of_pairwise_commute` do the same for a family $(T_i)$ of pairwise commuting symmetric operators, with the joint eigenspaces $\bigcap_i E_{\chi(i)}(T_i)$.
+
+
+**Proposition (commuting symmetric operators).** Let $A$ and $B$ be symmetric operators on a finite dimensional inner product space $E$ with $A B = B A$. Then $E$ is the internal direct sum of the spaces $E_\alpha(A) \cap E_\gamma(B)$, and these spaces are pairwise orthogonal.
+
+*Proof idea.* The operator $B$ maps each eigenspace $E_\alpha(A)$ into itself, and its restriction there is symmetric. The spectral theorem of Section 3 splits $E_\alpha(A)$ into the spaces $E_\alpha(A) \cap E_\gamma(B)$, and the eigenspaces of $A$ give the direct sum of the spaces $E_\alpha(A)$. $\square$
 
 The module `Mathlib.Analysis.InnerProductSpace.Semisimple` has two lemmas. `LinearMap.IsSymmetric.orthogonalComplement_mem_invtSubmodule` says that for a symmetric $T$, the orthogonal complement of an invariant subspace is invariant: if $T p \subseteq p$ and $y \perp p$, then $\langle T y, x \rangle = \langle y, T x \rangle = 0$ for $x \in p$. So each invariant subspace has an invariant complement, and `LinearMap.IsSymmetric.isFinitelySemisimple` concludes that $T$ is semisimple in the sense of Volume 7.
 
@@ -97,6 +112,11 @@ where $P$ is the orthogonal projection onto the fixed space $\{x : f x = x\}$. T
 
 The type `E →WOT[𝕜] F`, named `ContinuousLinearMapWOT`, is a copy of the space of bounded operators with the weak operator topology. Chapter 8 defines it for topological vector spaces with the topology of the functionals $T \mapsto \ell(T x)$. The module `Mathlib.Analysis.InnerProductSpace.WeakOperatorTopology` specializes it to a Hilbert space $F$: by the theorem of Riesz of Section 2, each functional on $F$ is $\langle y, \cdot \rangle$, so the topology is the topology of the numbers $\langle y, T x \rangle$. The lemma `ContinuousLinearMapWOT.tendsto_iff_forall_inner_apply_tendsto` says
 $$T_\alpha \to T \text{ in the weak operator topology} \iff \langle y, T_\alpha x \rangle \to \langle y, T x \rangle \text{ for all } x, y.$$
+
+**Proposition (convergence in the weak operator topology).** Let $F$ be a Hilbert space. A net $T_\alpha$ of bounded operators from $E$ to $F$ tends to $T$ in the weak operator topology if and only if $\langle y, T_\alpha x \rangle \to \langle y, T x \rangle$ for all $x \in E$ and $y \in F$.
+
+*Proof.* The weak operator topology is the coarsest topology for which each map $T \mapsto \ell(T x)$ is continuous, with $x \in E$ and $\ell$ a continuous functional on $F$. By the theorem of Riesz, the functionals $\ell$ are the maps $\langle y, \cdot \rangle$. A net converges in such a topology if and only if its images under all these maps converge. $\square$
+
 The lemmas `ContinuousLinearMapWOT.continuous_iff`, `ContinuousLinearMapWOT.continuousAt_iff` and `ContinuousLinearMapWOT.continuousOn_iff` give the same test for continuity, and `ContinuousLinearMapWOT.ext_inner` says that the numbers $\langle y, T x \rangle$ determine $T$. On $F \to F$, the instances `ContinuousLinearMapWOT.instStarRingId` and `ContinuousLinearMapWOT.instContinuousStarId` say that the adjoint is continuous in this topology, because $\langle y, T^* x \rangle = \overline{\langle x, T y \rangle}$. The adjoint is not continuous for the strong operator topology, so this is a property of the weak topology only.
 
 #### Common errors

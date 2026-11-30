@@ -13,6 +13,8 @@ modules:
 explains:
   E2: [ContinuousLinearMap.opNorm_le_bound₂, ContinuousLinearMap.le_opNorm₂, ContinuousLinearMap.opNorm_flip, LinearMap.mkContinuous₂_norm_le, ContinuousLinearMap.opNorm_mul, RegularNormedAlgebra, ContinuousLinearMap.opNNNorm_le_bound, ContinuousLinearMap.opNorm_prod, IsConformalMap, LinearMap.opNorm_extendOfNorm_le]
   E1: auto
+lower:
+  IsConformalMap: "a short predicate, a nonzero multiple of a LinearIsometry; it serves the calculus of conformal maps of Volume 17"
 families: []
 requires: [V07, V13, V15, V16.C01]
 reads_with: []

@@ -8,8 +8,12 @@ modules:
   - Mathlib.Analysis.Hofer
 explains:
   E3: [QuotientAddGroup.norm_mk, QuotientAddGroup.instNormedAddCommGroup, Submodule.Quotient.completeSpace, UniformSpace.Completion.toComplₗᵢ]
-  E2: [QuotientAddGroup.norm_mk_eq_zero_iff_mem_closure, Submodule.Quotient.norm_mk_lt, Submodule.Quotient.norm_mk_le, Submodule.Quotient.normedSpace, Submodule.Quotient.normedAddCommGroup, UniformSpace.Completion.norm_coe, UniformSpace.Completion.instNormedAddCommGroup, UniformSpace.Completion.instNormedSpace]
+  E2: [QuotientAddGroup.norm_mk_eq_zero_iff_mem_closure, Submodule.Quotient.norm_mk_lt, Submodule.Quotient.norm_mk_le, Submodule.Quotient.normedSpace, Submodule.Quotient.normedAddCommGroup, UniformSpace.Completion.norm_coe, UniformSpace.Completion.instNormedAddCommGroup, UniformSpace.Completion.instNormedSpace, NormedAddGroupHom.IsQuotient, AddSubgroup.norm_normedMk, NormedAddGroupHom.IsQuotient.norm_lift]
   E1: auto
+lower:
+  NormedAddGroupHom.IsQuotient: "a predicate that states that a map has the quotient norm of QuotientAddGroup.norm_mk, the E3 definition of this section"
+  AddSubgroup.norm_normedMk: "the norm of the quotient map, a short consequence of QuotientAddGroup.norm_mk"
+  NormedAddGroupHom.IsQuotient.norm_lift: "the lift of an element with a norm bound, the form for a quotient map of Submodule.Quotient.norm_mk_lt"
 families: []
 requires: [V07, V13, V16.C01, V16.C02, V16.C03]
 reads_with: ["MIL"]
@@ -51,6 +55,18 @@ The value does not depend on the choice of $x$: if $\pi(x) = \pi(x')$, then $x' 
 <?decl QuotientAddGroup.norm_mk?>
 :::
 
+**Definition (Quotient map).** Let $E$ and $F$ be seminormed groups. A bounded homomorphism $f : E \to F$ is a *quotient map* if it is surjective and $\|f(x)\| = \inf\{\|x + m\| : m \in \ker f\}$ for all $x \in E$.
+
+So $F$ carries the quotient norm of $E / \ker f$. The map $\pi : E \to E/M$ is a quotient map, since its kernel is $M$.
+
+::: mathlib
+`NormedAddGroupHom.IsQuotient` · `Mathlib.Analysis.Normed.Group.Quotient`
+
+`f.IsQuotient` for `f : NormedAddGroupHom M N` is a structure of type `Prop` with the fields `surjective` and `norm : ∀ x, ‖f x‖ = sInf ((fun m ↦ ‖x + m‖) '' f.ker)`. The map $\pi$ is `AddSubgroup.normedMk S`, and `NormedAddGroupHom.isQuotientQuotient` states that it is a quotient map. A quotient map does not increase the norm, by `NormedAddGroupHom.IsQuotient.norm_le`.
+
+<?decl NormedAddGroupHom.IsQuotient?>
+:::
+
 **Definition (Completion).** A *completion* of a normed space $E$ is a Banach space $\hat E$ with a linear isometry $\iota : E \to \hat E$ whose image is dense.
 
 ### Theorems and proofs
@@ -75,6 +91,23 @@ The first half needs the completeness of $E$, and the second half holds in each 
 The instance `NormedAddCommGroup (M ⧸ S)` from a hypothesis `[hS : IsClosed (S : Set M)]`. It needs this instance argument, so in a proof one writes `haveI : IsClosed (S : Set M) := h` first. Part (2) is `QuotientAddGroup.norm_mk_eq_zero_iff_mem_closure`. For submodules the normed group instance is `Submodule.Quotient.normedAddCommGroup`.
 
 <?decl QuotientAddGroup.instNormedAddCommGroup?>
+:::
+
+**Proposition (The norm of the quotient map).** Let $M$ be a subgroup of a seminormed group $E$.
+
+1. If $\overline M \ne E$, then $\|\pi\| = 1$ for the quotient map $\pi : E \to E/M$.
+2. Let $f : E \to F$ be a quotient map. For $n \in F$ and $\varepsilon > 0$ there is $x \in E$ with $f(x) = n$ and $\|x\| < \|n\| + \varepsilon$.
+
+*Proof.* (1) The bound $\|\pi\| \le 1$ is part (1) of the theorem. Let $x \notin \overline M$, so $d = \|\pi(x)\| > 0$, and let $\delta > 0$. Choose $m \in M$ with $\|x - m\| < (1 + \delta) d$. Then $y = x - m$ has $\pi(y) = \pi(x)$ and $\|\pi(y)\| / \|y\| > 1/(1 + \delta)$. So $\|\pi\| \ge 1/(1 + \delta)$ for each $\delta > 0$. (2) The norm of $n = f(x_0)$ is an infimum over $x_0 + \ker f$, so some $x = x_0 + m$ has $\|x\| < \|n\| + \varepsilon$, and $f(x) = n$. $\square$
+
+Part (1) needs no lemma of Riesz: a vector of the class $\pi(x)$ close to the distance $d(x, M)$ does the work.
+
+::: mathlib
+`AddSubgroup.norm_normedMk` · `Mathlib.Analysis.Normed.Group.Quotient`
+
+`AddSubgroup.norm_normedMk S h : ‖S.normedMk‖ = 1` from `h : (S.topologicalClosure : Set M) ≠ Set.univ`. The bound without hypothesis is `AddSubgroup.norm_normedMk_le`. Part (2) is `NormedAddGroupHom.IsQuotient.norm_lift`, and for the map $\pi$ of a submodule it is `Submodule.Quotient.norm_mk_lt`.
+
+<?decl AddSubgroup.norm_normedMk?>
 :::
 
 **Theorem (Quotients of Banach spaces).** Let $E$ be a Banach space and $M$ a closed subspace. Then $E/M$ with the quotient norm is a Banach space.
@@ -129,7 +162,7 @@ Common errors of a learner:
 
 1. (A) Show that the space of convergent sequences $c$ is a closed subspace of $\ell^\infty$, and that $c_0$ is a closed subspace of $c$ with $c/c_0$ isometric to $\mathbb{R}$ by $\pi(x) \mapsto \lim x_n$.
 2. (A) In $\mathbb{R}^2$ with $\|\cdot\|_\infty$ and $M = \mathbb{R}(1, 1)$, compute $\|\pi(x_1, x_2)\|$.
-3. (A) Show that the quotient map $\pi : E \to E/M$ has $\|\pi\| = 1$ when $M$ is a closed subspace with $M \ne E$. Hint: the lemma of Riesz.
+3. (A) Show that the quotient map $\pi : E \to E/M$ of a normed space has $\|\pi\| = 1$ when $M$ is a closed subspace with $M \ne E$, with the lemma of Riesz in place of the proof of the proposition.
 4. (B) Show that $\pi$ maps the open unit ball of $E$ onto the open unit ball of $E/M$.
 5. (B) Show that $\{f \in C[0,1] : f(0) = 0\}$ is closed and that the quotient $C[0,1] / \{f : f(0) = 0\}$ is isometric to $\mathbb{R}$.
 6. (B) Show that the space of Lipschitz functions $f$ on $[0,1]$ with $f(0) = 0$ is not closed in $C[0,1]$. Find its closure.

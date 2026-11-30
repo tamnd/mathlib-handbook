@@ -9,7 +9,7 @@ modules:
   - Mathlib.Analysis.LocallyConvex.StrongTopology
   - Mathlib.Analysis.LocallyConvex.PointwiseConvergence
 explains:
-  E2: [Bornology.IsVonNBounded, Bornology.isVonNBounded_iff, Bornology.isBounded_iff_isVonNBounded, WithSeminorms.isVonNBounded_iff_seminorm_bounded, LinearMap.clmOfExistsBoundedImage, LinearMap.continuous_of_locally_bounded, MontelSpace, MontelSpace.finiteDimensional_of_normedSpace, PointwiseConvergenceCLM.withSeminorms, WithSeminorms.isBigOTVS_iff]
+  E2: [Bornology.isVonNBounded_iff, Bornology.isBounded_iff_isVonNBounded, WithSeminorms.isVonNBounded_iff_seminorm_bounded, LinearMap.clmOfExistsBoundedImage, LinearMap.continuous_of_locally_bounded, MontelSpace, MontelSpace.finiteDimensional_of_normedSpace, PointwiseConvergenceCLM.withSeminorms, WithSeminorms.isBigOTVS_iff]
   E1: auto
 families: []
 requires: [V07, V13, V14, V16.C01, V16.C03]
@@ -29,11 +29,13 @@ In a metric space a set is bounded when it lies in some ball. A topological vect
 
 The bounded sets control the continuity of linear maps and the topologies on spaces of maps. A linear map from a metrizable space is continuous if and only if it maps bounded sets to bounded sets. The space of continuous linear maps carries the topology of uniform convergence on bounded sets, the strong topology, and the topology of pointwise convergence. A space in which each closed bounded set is compact is a Montel space, and a normed Montel space has finite dimension, by the theorem of Riesz.
 
+Section 8 of this chapter defines von Neumann bounded sets in full and proves that a set is bounded if and only if $\varepsilon_n x_n \to 0$ for each sequence $(x_n)$ in the set, for a fixed sequence of nonzero scalars $\varepsilon_n \to 0$.
+
 ### The library around it
 
 The predicate `Bornology.IsVonNBounded 𝕜 s` states that each neighborhood of $0$ absorbs $s$, by `Bornology.isVonNBounded_iff`. The bounded sets form a bornology, `Bornology.vonNBornology 𝕜 E`. Finite unions, closures, sums and images by continuous linear maps of bounded sets are bounded. The lemmas are `Bornology.isVonNBounded_union`, `Bornology.IsVonNBounded.closure`, `Bornology.isVonNBounded_add` and `Bornology.IsVonNBounded.image`. A compact set is bounded, by `IsCompact.isVonNBounded`, and so is the range of a convergent sequence, by `Filter.Tendsto.isVonNBounded_range`. A product set is bounded if and only if each projection is bounded, by `Bornology.isVonNBounded_pi_iff`.
 
-In a normed space, `Bornology.isBounded_iff_isVonNBounded` states that the two notions of boundedness agree. The lemma `NormedSpace.isBounded_iff_subset_smul_ball` gives the form with a multiple of the unit ball. In a space with a family of seminorms $(p_i)$, `WithSeminorms.isVonNBounded_iff_seminorm_bounded` states that $s$ is bounded if and only if each $p_i$ is bounded on $s$. The lemma `WithSeminorms.isVonNBounded_iff_finset_seminorm_bounded` gives the form with finite suprema, and `WithSeminorms.image_isVonNBounded_iff_seminorm_bounded` gives the form for an image. There is also a form with sequences. The lemma `Bornology.isVonNBounded_iff_smul_tendsto_zero` states that $s$ is bounded if and only if $\varepsilon_n x_n \to 0$ for each sequence $x_n$ in $s$ and each sequence of scalars $\varepsilon_n \to 0$ with $\varepsilon_n \ne 0$.
+In a normed space, `NormedSpace.isVonNBounded_iff` states that the two notions of boundedness agree. The lemma `Bornology.isBounded_iff_isVonNBounded` is of a different kind: it states that the bounded sets of the bornology `vonNBornology` are exactly the von Neumann bounded sets. The lemma `NormedSpace.isBounded_iff_subset_smul_ball` gives the form with a multiple of the unit ball. In a space with a family of seminorms $(p_i)$, `WithSeminorms.isVonNBounded_iff_seminorm_bounded` states that $s$ is bounded if and only if each $p_i$ is bounded on $s$. The lemma `WithSeminorms.isVonNBounded_iff_finset_seminorm_bounded` gives the form with finite suprema, and `WithSeminorms.image_isVonNBounded_iff_seminorm_bounded` gives the form for an image. There is also a form with sequences. The lemma `Bornology.isVonNBounded_iff_smul_tendsto_zero` states that $s$ is bounded if and only if $\varepsilon_n x_n \to 0$ for each sequence $x_n$ in $s$ and each sequence of scalars $\varepsilon_n \to 0$ with $\varepsilon_n \ne 0$.
 
 The module `Mathlib.Analysis.LocallyConvex.ContinuousOfBounded` gives the link with continuity. The map `LinearMap.clmOfExistsBoundedImage` turns a linear map that maps some neighborhood of $0$ to a bounded set into a continuous linear map. When the source is first countable, `LinearMap.continuous_of_locally_bounded` states that a linear map that maps bounded sets to bounded sets is continuous. The proof argues by sequences. If $f$ is not continuous at $0$, there is a sequence $x_n \to 0$ with $f(x_n)$ outside a neighborhood of $0$. A sequence of scalars $c_n \to \infty$ with $c_n x_n \to 0$ gives a bounded set with an unbounded image.
 
@@ -51,13 +53,13 @@ The topology of pointwise convergence uses the family of finite sets. The type i
 
 #### Common errors
 
-1. Confusing `Bornology.IsBounded` and `Bornology.IsVonNBounded`. The first uses the bornology of a metric, and the second uses the neighborhoods of $0$. They agree for normed spaces, by `Bornology.isBounded_iff_isVonNBounded`, but only the second makes sense in a general topological vector space.
+1. Confusing `Bornology.IsBounded` and `Bornology.IsVonNBounded`. The first uses the bornology of a metric, and the second uses the neighborhoods of $0$. They agree for normed spaces, by `NormedSpace.isVonNBounded_iff`, but only the second makes sense in a general topological vector space.
 2. Using `LinearMap.continuous_of_locally_bounded` without `FirstCountableTopology` on the source. The proof needs sequences. For a space with seminorms, `WithSeminorms.firstCountableTopology` gives this instance from a countable family.
 3. Expecting the strong topology on operators between normed spaces to be the topology of pointwise convergence. The type `E →L[𝕜] F` has the operator norm topology. Use `E →Lₚₜ[𝕜] F` for pointwise convergence.
 
 ### Exercises
 
-1. (A) Show that the set $\{n e_n\}$ in $\ell^2$ is not bounded, with `Bornology.isBounded_iff_isVonNBounded`.
+1. (A) Show that the set $\{n e_n\}$ in $\ell^2$ is not bounded, with `NormedSpace.isVonNBounded_iff`.
 2. (A) Show that the set of functions $f_n(t) = t^n$ is bounded in the continuous functions on $[0, 1]$ with the sup norm.
 3. (B) In the space of continuous functions on $\mathbb{R}$ with the seminorms $p_n(f) = \sup_{|t| \le n} |f(t)|$, show with `WithSeminorms.isVonNBounded_iff_seminorm_bounded` that a set is bounded if and only if it is uniformly bounded on each compact interval.
 4. (B) Use `Bornology.isVonNBounded_iff_smul_tendsto_zero` to show that the range of a convergent sequence is bounded, and compare with `Filter.Tendsto.isVonNBounded_range`.

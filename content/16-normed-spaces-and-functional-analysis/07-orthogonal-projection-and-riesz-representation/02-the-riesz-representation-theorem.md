@@ -8,8 +8,13 @@ modules:
   - Mathlib.Analysis.InnerProductSpace.LinearPMap
 explains:
   E3: [InnerProductSpace.toDualMap, InnerProductSpace.toDual, IsCoercive.continuousLinearEquivOfBilin, LinearPMap.adjoint]
-  E2: [InnerProductSpace.toDualMap_apply_apply, InnerProductSpace.toDual_apply_apply, InnerProductSpace.toDual_symm_apply, InnerProductSpace.continuousLinearMapOfBilin, InnerProductSpace.continuousLinearMapOfBilin_apply, IsCoercive, IsCoercive.bounded_below, IsCoercive.ker_eq_bot, IsCoercive.isClosed_range, IsCoercive.range_eq_top, IsCoercive.continuousLinearEquivOfBilin_apply, IsCoercive.unique_continuousLinearEquivOfBilin]
+  E2: [InnerProductSpace.toDualMap_apply_apply, InnerProductSpace.toDual_apply_apply, InnerProductSpace.toDual_symm_apply, InnerProductSpace.continuousLinearMapOfBilin, InnerProductSpace.continuousLinearMapOfBilin_apply, IsCoercive, IsCoercive.bounded_below, IsCoercive.ker_eq_bot, IsCoercive.isClosed_range, IsCoercive.range_eq_top, IsCoercive.continuousLinearEquivOfBilin_apply, IsCoercive.unique_continuousLinearEquivOfBilin, LinearPMap.IsFormalAdjoint, LinearPMap.adjoint_isFormalAdjoint, IsSelfAdjoint.isClosed, ContinuousLinearMap.toPMap_adjoint_eq_adjoint_toPMap_of_dense]
   E1: auto
+lower:
+  LinearPMap.IsFormalAdjoint: "the predicate behind LinearPMap.adjoint, an identity of inner products on two domains"
+  LinearPMap.adjoint_isFormalAdjoint: "the defining identity of LinearPMap.adjoint, restated as a formal adjoint"
+  IsSelfAdjoint.isClosed: "a direct consequence of LinearPMap.adjoint_isClosed"
+  ContinuousLinearMap.toPMap_adjoint_eq_adjoint_toPMap_of_dense: "the compatibility of LinearPMap.adjoint with ContinuousLinearMap.adjoint, by uniqueness of the adjoint"
 families: []
 requires: [V07, V16.C01, V16.C02, V16.C04, V16.C06]
 reads_with: ["MIL"]
@@ -97,6 +102,48 @@ The definition is correct, by these steps. For $y \in D^*$, the functional $x \m
 `T.adjoint : F →ₗ.[𝕜] E` for a partial linear map `T : E →ₗ.[𝕜] F` with `[CompleteSpace E]`. The domain is described by `LinearPMap.mem_adjoint_domain_iff`, and `LinearPMap.adjoint_apply_eq` is the uniqueness for `Dense (T.domain : Set E)`. The properties are `LinearPMap.adjoint_isFormalAdjoint`, `LinearPMap.IsFormalAdjoint.le_adjoint` and `LinearPMap.adjoint_isClosed`, all with the density hypothesis. Without it the definition returns $0$.
 
 <?decl LinearPMap.adjoint?>
+:::
+
+**Definition (formal adjoint).** Let $T : D_T \to F$ and $S : D_S \to E$ be linear maps on subspaces $D_T \subseteq E$ and $D_S \subseteq F$. The map $S$ is a *formal adjoint* of $T$ if $\langle T x, y \rangle = \langle x, S y \rangle$ for each $x \in D_T$ and $y \in D_S$.
+
+A formal adjoint is an identity of integration by parts on a small domain, such as the smooth functions with compact support. The relation is symmetric: $S$ is a formal adjoint of $T$ exactly when $T$ is a formal adjoint of $S$, by conjugation of both sides.
+
+::: mathlib
+`LinearPMap.IsFormalAdjoint` · `Mathlib.Analysis.InnerProductSpace.LinearPMap`
+
+`T.IsFormalAdjoint S` for `T : E →ₗ.[𝕜] F` and `S : F →ₗ.[𝕜] E` is the condition `⟪T x, y⟫ = ⟪(x : E), S y⟫` for `x : T.domain` and `y : S.domain`. The symmetry is `LinearPMap.IsFormalAdjoint.symm`.
+
+<?decl LinearPMap.IsFormalAdjoint?>
+:::
+
+**Proposition (the adjoint is the largest formal adjoint).** Let $E$ be a Hilbert space and $T : D \to F$ linear with $D$ dense. Then $T^*$ is a formal adjoint of $T$, that is, $\langle T^* y, x \rangle = \langle y, T x \rangle$ for $y \in D^*$ and $x \in D$. Each formal adjoint $S$ of $T$ has $D_S \subseteq D^*$ and $S = T^*$ on $D_S$.
+
+*Proof.* The first claim is the defining identity of $T^*$. The second claim is the step on formal adjoints in the proof of correctness of the definition above. $\square$
+
+The library states the first claim as `LinearPMap.adjoint_isFormalAdjoint` and the second as `LinearPMap.IsFormalAdjoint.le_adjoint` of Section 5.
+
+**Proposition (self-adjoint operators are closed).** Let $E$ be a Hilbert space and $A : D \to E$ linear with $D$ dense and $A^* = A$. Then $A$ is closed.
+
+*Proof.* The graph of $T^*$ is closed for each densely defined $T$, by the last step of the proof of correctness of the definition. Apply this to $T = A$: the graph of $A = A^*$ is closed. $\square$
+
+::: mathlib
+`IsSelfAdjoint.isClosed` · `Mathlib.Analysis.InnerProductSpace.LinearPMap`
+
+The star of `A : E →ₗ.[𝕜] E` is `A.adjoint`, so `IsSelfAdjoint A` says $A^* = A$. The lemma has no density hypothesis: `IsSelfAdjoint.dense_domain` proves density from $A^* = A$. If $D$ is not dense, the library adjoint is $0$ on the set of $y$ with $x \mapsto \langle y, A x \rangle$ bounded. Then $A = A^*$ is $0$ on $D$, so this set is all of $E$, and $D = E$, a contradiction.
+
+<?decl IsSelfAdjoint.isClosed?>
+:::
+
+**Proposition (adjoint of a restricted bounded operator).** Let $E$ and $F$ be Hilbert spaces, $A : E \to F$ a bounded operator and $D \subseteq E$ a dense subspace. The adjoint of the restriction $A|_D$ has the domain $F$ and is the bounded adjoint $A^*$ of Section 3.
+
+*Proof.* For $y \in F$ and $x \in D$, $|\langle y, A x \rangle| \le \|y\| \, \|A\| \, \|x\|$, so each $y$ is in the domain of $(A|_D)^*$. Also $\langle A^* y, x \rangle = \langle y, A x \rangle$ for $x \in D$. The uniqueness in the definition gives $(A|_D)^* y = A^* y$. $\square$
+
+::: mathlib
+`ContinuousLinearMap.toPMap_adjoint_eq_adjoint_toPMap_of_dense` · `Mathlib.Analysis.InnerProductSpace.LinearPMap`
+
+For complete $E$ and $F$ and `Dense (p : Set E)`, the adjoint of the restriction `A.toPMap p` is the bounded adjoint of `A` as a partial map with the domain `⊤`.
+
+<?decl ContinuousLinearMap.toPMap_adjoint_eq_adjoint_toPMap_of_dense?>
 :::
 
 ### Examples

@@ -12,7 +12,7 @@ modules:
   - Mathlib.Analysis.Matrix.LDL
   - Mathlib.Analysis.Matrix.MeasurableSpace
 explains:
-  E2: [Matrix.linftyOpNormedRing, Matrix.frobeniusNormedRing, Matrix.norm_le_iff, Matrix.toLpLin, Matrix.IsHermitian.eigenvalues, Matrix.IsHermitian.spectral_theorem, Matrix.IsHermitian.posDef_iff_eigenvalues_pos, Matrix.nonneg_iff_posSemidef, Matrix.PosSemidef.hadamard, LDL.lower_conj_diag]
+  E2: [Matrix.linftyOpNormedRing, Matrix.frobeniusNormedRing, Matrix.norm_le_iff, Matrix.toLpLin, Matrix.IsHermitian.eigenvalues, Matrix.IsHermitian.spectral_theorem, Matrix.IsHermitian.posDef_iff_eigenvalues_pos, Matrix.nonneg_iff_posSemidef, Matrix.PosSemidef.hadamard]
   E1: auto
 families: []
 requires: [V07, V13, V16.C01, V16.C02, V16.C06]
@@ -50,7 +50,7 @@ The predicates `Matrix.PosSemidef` and `Matrix.PosDef` are in linear algebra. Th
 
 The module `Mathlib.Analysis.Matrix.Order` defines the Loewner order: $A \le B$ when $B - A$ is positive semidefinite, by `Matrix.le_iff`. The order is scoped, so use `open scoped MatrixOrder`. The lemma `Matrix.nonneg_iff_posSemidef` states that $0 \le A$ if and only if $A$ is positive semidefinite, and `Matrix.posSemidef_iff_isHermitian_and_spectrum_nonneg` gives the form with the spectrum. The instance `Matrix.instStarOrderedRing` states that the nonnegative matrices are the matrices of the form $B^* B$. The theorem of Schur is `Matrix.PosSemidef.hadamard`: the entrywise product of two positive semidefinite matrices is positive semidefinite. The lemmas `Matrix.PosDef.hadamard` and `Matrix.PosDef.kronecker` give the positive definite form and the Kronecker product.
 
-The module `Mathlib.Analysis.Matrix.LDL` decomposes a positive definite matrix $S$ on an ordered index type. The matrix `LDL.lower` is lower triangular, by `LDL.isLowerTriangular_lower`, and `LDL.diag` is diagonal. The lemma `LDL.lower_conj_diag` states that $S = L D L^*$. The proof applies the Gram-Schmidt process to the standard basis for the inner product of $S$, as `LDL.lowerInv_eq_gramSchmidtBasis` states. Last, `Mathlib.Analysis.Matrix.MeasurableSpace` gives the matrices the product measurable space. The lemma `Matrix.measurable_iff` states that a map into matrices is measurable if and only if each entry is measurable.
+The module `Mathlib.Analysis.Matrix.LDL` decomposes a positive definite matrix $S$ on an ordered index type. The matrix `LDL.lower` is lower triangular, by `LDL.isLowerTriangular_lower`, and `LDL.diag` is diagonal. The lemma `LDL.lower_conj_diag` states that $S = L D L^*$. The proof applies the Gram-Schmidt process to the standard basis for the inner product of $S$, as `LDL.lowerInv_eq_gramSchmidtBasis` states. Section 8 of this chapter proves the LDL decomposition in full. Last, `Mathlib.Analysis.Matrix.MeasurableSpace` gives the matrices the product measurable space. The lemma `Matrix.measurable_iff` states that a map into matrices is measurable if and only if each entry is measurable.
 
 #### Common errors
 

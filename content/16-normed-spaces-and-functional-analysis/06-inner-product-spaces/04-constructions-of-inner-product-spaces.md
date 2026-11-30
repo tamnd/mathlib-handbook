@@ -14,6 +14,12 @@ modules:
 explains:
   E2: [OrthogonalFamily, OrthogonalFamily.norm_sum, WithLp.prod_inner_apply, Submodule.orthogonalDecomposition, TensorProduct.inner_tmul, TensorProduct.norm_tmul, OrthonormalBasis.tensorProduct, Matrix.gram, Matrix.posSemidef_gram, Matrix.posDef_gram_iff_linearIndependent]
   E1: auto
+lower:
+  OrthogonalFamily: "the definition behind OrthogonalFamily.norm_sum, a predicate on a family of isometries into one space"
+  OrthonormalBasis.tensorProduct: "the product basis of a tensor product, a direct consequence of TensorProduct.inner_tmul"
+  Matrix.gram: "the matrix of inner products of a family, a definition whose content is in Matrix.posSemidef_gram and Matrix.posDef_gram_iff_linearIndependent"
+  Matrix.posSemidef_gram: "a one line computation, the matrix form of the positivity of the inner product"
+  Matrix.posDef_gram_iff_linearIndependent: "the definite case of Matrix.posSemidef_gram, by the same computation"
 families: []
 requires: [V07, V13, V16.C01, V16.C02]
 reads_with: []
@@ -82,6 +88,8 @@ The hard part of the construction is positivity: $\langle t, t \rangle > 0$ for 
 | `TensorProduct.mapL` | the tensor product $f \otimes g$ of two bounded operators |
 | `TensorProduct.norm_mapL_le` | $\lVert f \otimes g \rVert \le \lVert f \rVert \lVert g \rVert$ |
 | `TensorProduct.adjoint_mapL` | $(f \otimes g)^* = f^* \otimes g^*$ |
+
+The family `OrthonormalBasis.tensorProduct b₁ b₂` sends $(i, j)$ to $b_1(i) \otimes b_2(j)$. *Proof idea.* By `TensorProduct.inner_tmul`, $\langle b_1(i) \otimes b_2(j), b_1(k) \otimes b_2(l) \rangle = \langle b_1(i), b_1(k) \rangle \langle b_2(j), b_2(l) \rangle$, so the family is orthonormal, and it is a basis by Volume 7. Section 8 of this chapter proves the positivity of the inner product and the isometry properties below.
 
 The algebraic equivalences of Volume 7 become isometries. The commutativity $E \otimes F \cong F \otimes E$ is `TensorProduct.commIsometry`, the associativity is `TensorProduct.assocIsometry`, and the unit laws $\mathbb{K} \otimes E \cong E$ and $E \otimes \mathbb{K} \cong E$ are `TensorProduct.lidIsometry` and `TensorProduct.ridIsometry`. A pair of isometries gives `TensorProduct.mapIsometry`, a pair of isometric equivalences gives `TensorProduct.congrIsometry`, and a pair of continuous linear equivalences gives `TensorProduct.congrL`. The one sided forms are `ContinuousLinearMap.lTensor` and `ContinuousLinearMap.rTensor`, with the isometric versions `LinearIsometry.lTensor` and `LinearIsometryEquiv.rTensor`. Each comes with a lemma, with a name that ends in apply or tmul, that computes it on pure tensors, and with lemmas such as `TensorProduct.mapL_comp` and `TensorProduct.mapL_pow` for composition and powers.
 

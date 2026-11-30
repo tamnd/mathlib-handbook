@@ -4,10 +4,19 @@ kind: theory
 modules:
   - Mathlib.Analysis.Normed.Operator.ContinuousLinearMap
   - Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+  - Mathlib.Analysis.Normed.Operator.Mul
+  - Mathlib.Analysis.Normed.Group.SemiNormedGrp
 explains:
   E3: [LinearMap.mkContinuous, continuous_of_linear_of_bound, SemilinearMapClass.bound_of_continuous, IsBoundedLinearMap]
-  E2: [LinearMap.mkContinuousOfExistsBound, IsBoundedLinearMap.toContinuousLinearMap, ContinuousLinearMap.isBoundedLinearMap, LinearMap.bound_of_ball_bound, LinearMap.bound_of_shell, AddMonoidHomClass.continuous_of_bound]
+  E2: [LinearMap.mkContinuousOfExistsBound, IsBoundedLinearMap.toContinuousLinearMap, ContinuousLinearMap.isBoundedLinearMap, LinearMap.bound_of_ball_bound, LinearMap.bound_of_shell, AddMonoidHomClass.continuous_of_bound, IsBoundedBilinearMap, IsBoundedBilinearMap.continuous, IsBoundedBilinearMap.deriv, IsBoundedBilinearMap.linearDeriv, NonUnitalAlgHom.Lmul, SemiNormedGrp]
   E1: auto
+lower:
+  IsBoundedBilinearMap: "the unbundled predicate for a bilinear map with a bound; the bundled form E →L F →L G of Section 2 is the main tool"
+  IsBoundedBilinearMap.continuous: "the bilinear form of the E3 theorem continuous_of_linear_of_bound, with a short proof"
+  IsBoundedBilinearMap.deriv: "the derivative of a bounded bilinear map, a tool of the calculus of Volume 17 through IsBoundedBilinearMap.hasFDerivAt"
+  IsBoundedBilinearMap.linearDeriv: "the version without continuity of IsBoundedBilinearMap.deriv, a step in its construction"
+  NonUnitalAlgHom.Lmul: "the left multiplication of a normed algebra as an algebra map, an example of a bounded bilinear map"
+  SemiNormedGrp: "a bundling device of category theory for the normed group homomorphisms of Section 3, with few theorems of its own"
 families: []
 requires: [V07, V13, V16.C01]
 reads_with: ["MIL"]
@@ -47,6 +56,31 @@ The word "bounded" here does not mean that the image $T(E)$ is bounded, which ha
 The type `E →L[𝕜] F` is a structure that extends the linear maps `E →ₗ[𝕜] F` with a field `cont` that says the map is continuous. It is defined for any topological modules, which is the subject of Volume 14. An element `f` coerces to a function, so `f x` makes sense, and to a linear map, written `(f : E →ₗ[𝕜] F)` or `f.toLinearMap`. The general form is the semilinear `E →SL[σ] F`, where `σ : 𝕜 →+* 𝕜₂` is a ring map and `f (c • x) = σ c • f x`. With `σ` the complex conjugation it covers the conjugate linear maps of Chapter 7, and `E →L[𝕜] F` is the special case `σ = RingHom.id 𝕜`.
 
 <?decl ContinuousLinearMap?>
+:::
+
+**Definition (Bounded bilinear map).** Let $E$, $F$ and $G$ be normed spaces over $\mathbb{K}$. A map $B : E \times F \to G$ is a *bounded bilinear map* if it is linear in each variable and there is $C > 0$ with
+$$\|B(x, y)\| \le C\,\|x\|\,\|y\| \quad \text{for all } x \in E,\ y \in F.$$
+
+The examples are the product of a normed algebra, the scalar multiplication $\mathbb{K} \times E \to E$, the evaluation $L(E, F) \times E \to F$ and the composition $L(F, G) \times L(E, F) \to L(E, G)$ of Section 2.
+
+::: mathlib
+`IsBoundedBilinearMap` · `Mathlib.Analysis.Normed.Operator.BoundedLinearMaps`
+
+`IsBoundedBilinearMap 𝕜 f` is a structure of type `Prop` for a function `f : E × F → G` of one variable in the product. Its fields are `add_left`, `smul_left`, `add_right`, `smul_right` and `bound : ∃ C > 0, ∀ x y, ‖f (x, y)‖ ≤ C * ‖x‖ * ‖y‖`. The bundled form is a map `E →L[𝕜] F →L[𝕜] G`, and `IsBoundedBilinearMap.toContinuousLinearMap` gives it.
+
+<?decl IsBoundedBilinearMap?>
+:::
+
+**Definition (The category of seminormed groups).** The category `SemiNormedGrp` has the seminormed abelian groups as objects. A morphism $V \to W$ is a group homomorphism $f$ with a bound $\|f(v)\| \le C\|v\|$, a *normed group homomorphism* of Section 3. The composition is the composition of maps.
+
+The composite of two bounded homomorphisms is bounded, with the product of the constants, so the composition is well defined. The bounded linear maps of this section are the morphisms of the same kind between normed spaces, with linearity in addition.
+
+::: mathlib
+`SemiNormedGrp` · `Mathlib.Analysis.Normed.Group.SemiNormedGrp`
+
+`SemiNormedGrp` is a structure with a type `carrier` and an instance `SeminormedAddCommGroup carrier`, built with `SemiNormedGrp.of V`. A morphism is a `SemiNormedGrp.Hom`, a wrapper around a `NormedAddGroupHom`. The subcategory `SemiNormedGrp₁` keeps only the homomorphisms with $\|f(v)\| \le \|v\|$. Section 3 gives the completion functor, the kernels and the cokernels.
+
+<?decl SemiNormedGrp?>
 :::
 
 ### Theorems and proofs
@@ -111,6 +145,21 @@ The theorem is special to functionals. For a linear map into an infinite dimensi
 <?decl LinearMap.continuous_iff_isClosed_ker?>
 :::
 
+**Proposition (Bounded bilinear maps).** Let $B : E \times F \to G$ be a bounded bilinear map with constant $C$. Then $B$ is continuous. At each point $p = (p_1, p_2)$, the map $D_p(q_1, q_2) = B(p_1, q_2) + B(q_1, p_2)$ is in $L(E \times F, G)$, and
+$$\|B(p + q) - B(p) - D_p(q)\| \le C\,\|q\|^2.$$
+
+*Proof.* Bilinearity gives $B(p + q) - B(p) - D_p(q) = B(q_1, q_2)$, with norm at most $C\|q_1\|\,\|q_2\| \le C\|q\|^2$ for the max norm on $E \times F$. The map $D_p$ is linear, with $\|D_p(q)\| \le C(\|p_1\| + \|p_2\|)\,\|q\|$, so it is continuous. So $\|B(p + q) - B(p)\| \le C(\|p_1\| + \|p_2\|)\|q\| + C\|q\|^2$, which tends to $0$ with $q$. $\square$
+
+The inequality says that $D_p$ is the derivative of $B$ at $p$ in the sense of the calculus of Volume 17. This is the product rule: for the product of a normed algebra, $D_{(a, b)}(h, k) = ak + hb$.
+
+::: mathlib
+`IsBoundedBilinearMap.continuous` · `Mathlib.Analysis.Normed.Operator.BoundedLinearMaps`
+
+`IsBoundedBilinearMap.continuous h : Continuous f`, useful with `Continuous.comp₂`. The map $D_p$ is `IsBoundedBilinearMap.deriv h p : E × F →L[𝕜] G`, with `IsBoundedBilinearMap.deriv_apply : h.deriv p q = f (p.1, q.2) + f (q.1, p.2)`. Its version without continuity is `IsBoundedBilinearMap.linearDeriv h p : E × F →ₗ[𝕜] G`. The statement that $D_p$ is the derivative is `IsBoundedBilinearMap.hasFDerivAt`, in the calculus files.
+
+<?decl IsBoundedBilinearMap.continuous?>
+:::
+
 ### Examples
 
 **Example (Integration is bounded).** Let $C[0,1]$ be the continuous real functions on $[0,1]$ with $\|f\|_\infty = \max_t |f(t)|$, and $I(f) = \int_0^1 f(t)\,dt$. Then $|I(f)| \le \int_0^1 |f| \le \|f\|_\infty$, so $I$ is bounded with $C = 1$. The constant $1$ is the best one, since $f = 1$ gives $I(f) = 1 = \|f\|_\infty$. In the same way $(Vf)(t) = \int_0^t f(s)\,ds$ is a bounded operator $C[0,1] \to C[0,1]$ with $\|Vf\|_\infty \le \|f\|_\infty$.
@@ -126,6 +175,10 @@ The theorem is special to functionals. For a linear map into an infinite dimensi
 ### The library around it
 
 The file `Mathlib.Analysis.Normed.Operator.ContinuousLinearMap` has the constructors from a bound: `LinearMap.mkContinuous`, `LinearMap.mkContinuousOfExistsBound` and `LinearMap.toContinuousLinearMap₁` for maps from the scalar field. The file `Mathlib.Analysis.Normed.Operator.BoundedLinearMaps` has the unbundled predicate `IsBoundedLinearMap` and its closure properties, and the bounded bilinear maps `IsBoundedBilinearMap`, with the bound $\|B(x, y)\| \le C\|x\|\,\|y\|$. Each bundled continuous linear map `f` has the lemmas `map_add`, `map_smul`, `map_sub`, `map_zero` and `map_sum` from the classes of Volume 7, and `f.continuous` and `f.uniformContinuous` from its field. The composition is `g.comp f`, written `g ∘L f`, the identity is `ContinuousLinearMap.id 𝕜 E`, and two maps are equal when they agree at each point, by the extensionality lemma `ContinuousLinearMap.ext`.
+
+- `IsBoundedBilinearMap.deriv`: the derivative $D_p$ of a bounded bilinear map at $p$, as a continuous linear map.
+- `IsBoundedBilinearMap.linearDeriv`: the same map $D_p$ as a linear map, before the proof of continuity.
+- `NonUnitalAlgHom.Lmul`: the left multiplication $a \mapsto (b \mapsto ab)$ of a normed algebra $R$, as an algebra map from $R$ to $L(R, R)$.
 
 Common errors of a learner:
 

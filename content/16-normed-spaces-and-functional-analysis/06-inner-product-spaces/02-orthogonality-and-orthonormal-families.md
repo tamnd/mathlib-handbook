@@ -8,8 +8,21 @@ modules:
   - Mathlib.Analysis.InnerProductSpace.Orthogonal
 explains:
   E3: [Orthonormal, Orthonormal.sum_inner_products_le, InnerProductSpace.gramSchmidt, OrthonormalBasis, InnerProductSpace.gramSchmidt_orthogonal, Submodule.orthogonal]
-  E2: [orthonormal_iff_ite, Orthonormal.linearIndependent, Orthonormal.norm_eq_one, Orthonormal.inner_eq_zero, Orthonormal.tsum_inner_products_le, norm_add_sq_eq_norm_sq_add_norm_sq_real, norm_add_sq_eq_norm_sq_add_norm_sq_iff_real_inner_eq_zero, InnerProductSpace.gramSchmidt_def, InnerProductSpace.span_gramSchmidt, InnerProductSpace.gramSchmidt_ne_zero, InnerProductSpace.gramSchmidtNormed, InnerProductSpace.gramSchmidtNormed_orthonormal, InnerProductSpace.gramSchmidtOrthonormalBasis, stdOrthonormalBasis, OrthonormalBasis.repr, OrthonormalBasis.repr_apply_apply, OrthonormalBasis.sum_repr', OrthonormalBasis.sum_sq_norm_inner_right, Orthonormal.exists_orthonormalBasis_extension, Submodule.mem_orthogonal, Submodule.isClosed_orthogonal, Submodule.inf_orthogonal_eq_bot, Submodule.le_orthogonal_orthogonal]
+  E2: [orthonormal_iff_ite, Orthonormal.linearIndependent, Orthonormal.norm_eq_one, Orthonormal.inner_eq_zero, Orthonormal.tsum_inner_products_le, norm_add_sq_eq_norm_sq_add_norm_sq_real, norm_add_sq_eq_norm_sq_add_norm_sq_iff_real_inner_eq_zero, InnerProductSpace.gramSchmidt_def, InnerProductSpace.span_gramSchmidt, InnerProductSpace.gramSchmidt_ne_zero, InnerProductSpace.gramSchmidtNormed, InnerProductSpace.gramSchmidtNormed_orthonormal, InnerProductSpace.gramSchmidtOrthonormalBasis, stdOrthonormalBasis, OrthonormalBasis.repr, OrthonormalBasis.repr_apply_apply, OrthonormalBasis.sum_repr', OrthonormalBasis.sum_sq_norm_inner_right, Orthonormal.exists_orthonormalBasis_extension, Submodule.mem_orthogonal, Submodule.isClosed_orthogonal, Submodule.inf_orthogonal_eq_bot, Submodule.le_orthogonal_orthogonal, InnerProductSpace.gramSchmidt_linearIndependent, InnerProductSpace.gramSchmidtBasis, Module.Basis.toOrthonormalBasis, exists_orthonormalBasis, FiniteDimensional.orthonormalBasisSingleton]
   E1: auto
+lower:
+  Orthonormal.tsum_inner_products_le: "the form of Orthonormal.sum_inner_products_le with a sum over the whole index set in place of a finite sum"
+  InnerProductSpace.span_gramSchmidt: "a part of the theorem of Gram and Schmidt, InnerProductSpace.gramSchmidt_orthogonal gives the other part"
+  InnerProductSpace.gramSchmidt_ne_zero: "a step of the proof that the Gram-Schmidt family of an independent family is a basis, see InnerProductSpace.gramSchmidt_linearIndependent"
+  InnerProductSpace.gramSchmidt_linearIndependent: "a consequence of InnerProductSpace.gramSchmidt_orthogonal and InnerProductSpace.gramSchmidt_ne_zero"
+  InnerProductSpace.gramSchmidtNormed: "the normalized form of InnerProductSpace.gramSchmidt, each vector divided by its norm"
+  InnerProductSpace.gramSchmidtOrthonormalBasis: "the orthonormal basis that InnerProductSpace.gramSchmidt gives for a family of the right size, a form of OrthonormalBasis"
+  InnerProductSpace.gramSchmidtBasis: "the basis form of InnerProductSpace.gramSchmidt_linearIndependent for a basis"
+  stdOrthonormalBasis: "the choice of an orthonormal basis indexed by Fin n, the existence part of the corollary on OrthonormalBasis"
+  Orthonormal.exists_orthonormalBasis_extension: "the extension part of the corollary on OrthonormalBasis, a consequence of InnerProductSpace.gramSchmidt"
+  exists_orthonormalBasis: "the case of the empty family in Orthonormal.exists_orthonormalBasis_extension"
+  Module.Basis.toOrthonormalBasis: "a constructor of OrthonormalBasis from a basis that is an Orthonormal family"
+  FiniteDimensional.orthonormalBasisSingleton: "a special case of Module.Basis.toOrthonormalBasis in dimension one"
 families: []
 requires: [V07, V16.C01, V16.C02, V16.C03]
 reads_with: ["MIL"]
@@ -110,6 +123,18 @@ For $i \ne a$, $P_i f_b$ is a multiple of $u_i$, so $\langle u_a, P_i f_b \rangl
 <?decl InnerProductSpace.gramSchmidt_orthogonal?>
 :::
 
+**Proposition.** If the family $(f_i)_{i \in \iota}$ is linearly independent, then the Gram-Schmidt family $(u_i)_{i \in \iota}$ is linearly independent.
+
+*Proof.* By the theorem of Gram-Schmidt, each $u_i$ is nonzero, and the $u_i$ are pairwise orthogonal. A family of pairwise orthogonal nonzero vectors is linearly independent: if $\sum_{i \in F} c_i u_i = 0$ for a finite set $F$, take the inner product with $u_j$ for $j \in F$. This gives $c_j \|u_j\|^2 = 0$, so $c_j = 0$. $\square$
+
+::: mathlib
+`InnerProductSpace.gramSchmidt_linearIndependent` · `Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho`
+
+`gramSchmidt_linearIndependent (h₀ : LinearIndependent 𝕜 f) : LinearIndependent 𝕜 (gramSchmidt 𝕜 f)`. With `span_gramSchmidt`, it gives the basis `gramSchmidtBasis` of the span. The nonvanishing of each vector is `gramSchmidt_ne_zero`.
+
+<?decl InnerProductSpace.gramSchmidt_linearIndependent?>
+:::
+
 **Corollary (orthonormal bases).** A finite dimensional inner product space has an orthonormal basis, and each orthonormal family extends to one. In an orthonormal basis $(e_i)$, $x = \sum_i \langle e_i, x \rangle e_i$ and $\|x\|^2 = \sum_i |\langle e_i, x \rangle|^2$. The map $x \mapsto (\langle e_i, x \rangle)_i$ is a linear isometry of $E$ onto the Euclidean space $\mathbb{K}^\iota$.
 
 *Proof.* Extend the orthonormal family to a basis $f_1, \dots, f_n$ of $E$ by linear algebra, with the given vectors first, and apply Gram-Schmidt. The first vectors are unchanged, since they are already orthonormal, and the result is orthonormal and spans $E$. The expansion and the norm follow from the theorem on independence, and the last statement is a restatement of the norm formula. $\square$
@@ -121,6 +146,17 @@ For $i \ne a$, $P_i f_b$ is a multiple of $u_i$, so $\langle u_a, P_i f_b \rangl
 
 <?decl OrthonormalBasis?>
 :::
+
+The corollary has several forms, because an orthonormal basis can come from different data.
+
+**Proposition (sources of orthonormal bases).** Let $E$ be an inner product space of finite dimension $n$.
+
+1. If $(f_i)_{i \in \iota}$ is a basis of $E$ and $\iota$ is ordered as in the theorem of Gram-Schmidt, then the vectors $u_i$ of Gram-Schmidt form a basis of $E$, and the vectors $e_i = u_i / \|u_i\|$ form an orthonormal basis.
+2. A basis of $E$ that is an orthonormal family is an orthonormal basis.
+3. There is a finite set $W \subseteq E$ whose elements form an orthonormal basis of $E$.
+4. If $n = 1$ and $\|v\| = 1$, then the one vector $v$ is an orthonormal basis of $E$.
+
+*Proof.* For 1, the proposition above gives that $(u_i)$ is independent, and the theorem of Gram-Schmidt gives that its span is the span of the $f_i$, that is $E$. Division by the nonzero numbers $\|u_i\|$ keeps this, and the $e_i$ are orthonormal. For 2, the family spans $E$ because it is a basis. For 3, apply the corollary to the empty family and take for $W$ the set of its vectors. For 4, the one vector $v$ is orthonormal and independent, and $n = 1$ makes it a basis. $\square$
 
 **Theorem (orthogonal complement).** For each subspace $K$ of $E$, $K^\perp$ is a closed subspace, $K \cap K^\perp = \{0\}$ and $K \subseteq K^{\perp\perp}$. Also $K^\perp = \overline{K}^\perp$.
 
@@ -145,6 +181,15 @@ For $i \ne a$, $P_i f_b$ is a multiple of $u_i$, so $\langle u_a, P_i f_b \rangl
 ### The library around it
 
 The vocabulary of this section is split over four files: `Orthonormal` for families, `GramSchmidtOrtho` for the process, `PiL2` for `EuclideanSpace` and `OrthonormalBasis`, and `Orthogonal` for `K.orthogonal`. An `OrthonormalBasis` is not a `Module.Basis`, but `OrthonormalBasis.toBasis` converts it, and `Module.Basis.toOrthonormalBasis` goes back when the basis is orthonormal.
+
+The proposition on sources of orthonormal bases has these forms:
+
+- `InnerProductSpace.gramSchmidtBasis`: for a basis `b` of `E`, the basis with the vectors `gramSchmidt 𝕜 b`, by `coe_gramSchmidtBasis`.
+- `InnerProductSpace.gramSchmidtNormed`: the family `gramSchmidtNormed 𝕜 f n`, the vector $u_n / \|u_n\|$, with norm $1$ when `f` is independent by `gramSchmidtNormed_unit_length`.
+- `InnerProductSpace.gramSchmidtOrthonormalBasis`: for `f : ι → E` with `finrank 𝕜 E = Fintype.card ι`, an orthonormal basis that equals `gramSchmidtNormed 𝕜 f i` at each `i` where that vector is not zero.
+- `Module.Basis.toOrthonormalBasis`: a `Module.Basis ι 𝕜 E` with a proof that it is orthonormal gives an `OrthonormalBasis ι 𝕜 E`.
+- `exists_orthonormalBasis`: there are `w : Finset E` and an orthonormal basis `b` indexed by `w` with `b` equal to the inclusion of `w`.
+- `FiniteDimensional.orthonormalBasisSingleton`: for `finrank 𝕜 E = 1` and `‖v‖ = 1`, the orthonormal basis indexed by a type with one element that takes the value `v`.
 
 Common errors:
 

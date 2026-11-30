@@ -7,10 +7,22 @@ modules:
   - Mathlib.Analysis.Normed.Operator.CompleteCodomain
   - Mathlib.Analysis.Normed.Ring.Units
   - Mathlib.Analysis.Normed.Operator.LinearIsometry
+  - Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+  - Mathlib.Analysis.Normed.Operator.Conformal
 explains:
   E3: [ContinuousLinearMap.le_opNorm, ContinuousLinearMap.opNorm_le_bound, ContinuousLinearMap.opNorm_comp_le, Units.isOpen, LinearIsometry]
-  E2: [ContinuousLinearMap.opNorm_nonneg, ContinuousLinearMap.opNorm_zero_iff, ContinuousLinearMap.norm_id_le, ContinuousLinearMap.opNorm_le_of_lipschitzWith, ContinuousLinearMap.toNormedAddCommGroup, ContinuousLinearMap.toNormedRing, SeparatingDual.completeSpace_continuousLinearMap_iff, Units.add, LinearIsometry.norm_map, LinearIsometry.norm_toContinuousLinearMap, LinearIsometryEquiv]
+  E2: [ContinuousLinearMap.opNorm_nonneg, ContinuousLinearMap.opNorm_zero_iff, ContinuousLinearMap.norm_id_le, ContinuousLinearMap.opNorm_le_of_lipschitzWith, ContinuousLinearMap.toNormedAddCommGroup, ContinuousLinearMap.toNormedRing, SeparatingDual.completeSpace_continuousLinearMap_iff, Units.add, LinearIsometry.norm_map, LinearIsometry.norm_toContinuousLinearMap, LinearIsometryEquiv, NormedRing.inverse_add, NormedRing.inverse_add_norm, NormedRing.inverse_add_norm_diff_nth_order, Units.ofNearby, ContinuousLinearEquiv.isOpen, ball_subset_range_iff_surjective, isConformalMap_of_subsingleton]
   E1: auto
+lower:
+  Units.add: "the explicit unit behind the E3 theorem Units.isOpen"
+  LinearIsometryEquiv: "the bijective form of the E3 structure LinearIsometry, with the same norm facts"
+  NormedRing.inverse_add: "the algebraic step of the proposition on the inverse near a unit, a consequence of Units.isOpen"
+  NormedRing.inverse_add_norm: "the bound of the inverse near a unit, a consequence of the Neumann series of Units.isOpen"
+  NormedRing.inverse_add_norm_diff_nth_order: "the Taylor expansion of the inverse near a unit, a consequence of the Neumann series of Units.isOpen"
+  Units.ofNearby: "a variant of Units.add with the nearby point in place of the increment"
+  ContinuousLinearEquiv.isOpen: "the form for operators between two spaces of the E3 theorem Units.isOpen"
+  ball_subset_range_iff_surjective: "a short lemma on linear maps, a step of the open mapping theorem of Chapter 4"
+  isConformalMap_of_subsingleton: "the degenerate case of the definition IsConformalMap of Section 5, for the zero space"
 families: []
 requires: [V07, V13, V15, V16.C01]
 reads_with: ["MIL"]
@@ -54,6 +66,20 @@ A linear isometry is injective, since $Tx = 0$ gives $\|x\| = 0$, and it is cont
 `E →ₗᵢ[𝕜] F` is a structure that extends `E →ₗ[𝕜] F` with the field `norm_map' : ∀ x, ‖toLinearMap x‖ = ‖x‖`. The lemma `LinearIsometry.norm_map` gives `‖f x‖ = ‖x‖`. The equivalences are `E ≃ₗᵢ[𝕜] F`, the structure `LinearIsometryEquiv`. The conversion to a continuous linear map is `f.toContinuousLinearMap`, and its norm is $1$ when `E` is nontrivial (`LinearIsometry.norm_toContinuousLinearMap`).
 
 <?decl LinearIsometry?>
+:::
+
+A *conformal* linear map is a map $c\,\ell$ with a scalar $c \ne 0$ and a linear isometry $\ell$. It multiplies all lengths by $|c|$, so it keeps the angles. Section 5 gives the predicate `IsConformalMap`.
+
+**Proposition (Maps on the zero space).** Each continuous linear map $T : \{0\} \to F$ is conformal.
+
+*Proof.* The zero map $\{0\} \to F$ is a linear isometry, since $\|0\| = 0$. On $\{0\}$ there is only one linear map, so $T = 1 \cdot 0$. $\square$
+
+::: mathlib
+`isConformalMap_of_subsingleton` · `Mathlib.Analysis.Normed.Operator.Conformal`
+
+`isConformalMap_of_subsingleton f' : IsConformalMap f'` for `[Subsingleton M]`. It is the degenerate case of the definition: `IsConformalMap.ne_zero` needs a nontrivial space.
+
+<?decl isConformalMap_of_subsingleton?>
 :::
 
 **Definition (Dual space).** The *dual space* of a normed space $E$ over $\mathbb{K}$ is $E^* = L(E, \mathbb{K})$, the continuous linear functionals with the operator norm $\|f\| = \sup_{\|x\| \le 1} |f(x)|$.
@@ -154,6 +180,43 @@ For $R = L(E, E)$ with $E \neq 0$, $\|1\| = 1$ and the bound reads $\|(1 - t)^{-
 <?decl Units.isOpen?>
 :::
 
+**Proposition (The inverse near a unit).** Let $R$ be a complete normed ring and $x$ a unit of $R$.
+
+1. Each $y$ with $\|y - x\| < \|x^{-1}\|^{-1}$ is a unit.
+2. For $\|t\| \le \frac12\|x^{-1}\|^{-1}$, $(x + t)^{-1} = (1 + x^{-1}t)^{-1}x^{-1}$ and $\|(x + t)^{-1}\| \le (\|1\| + 1)\,\|x^{-1}\|$.
+3. For each $n$ and the same $t$, with $u = -x^{-1}t$,
+$$\Big\|(x + t)^{-1} - \sum_{i < n} u^i x^{-1}\Big\| \le (\|1\| + 1)\,\|x^{-1}\|^{n+1}\,\|t\|^n.$$
+
+*Proof.* Part 1 is the last theorem with $y = x + (y - x)$. For part 2, $\|u\| \le \|x^{-1}\|\,\|t\| \le \frac12$, and $x + t = x(1 - u)$. So $(x + t)^{-1} = (1 - u)^{-1}x^{-1}$, and the bound of the Neumann series gives $\|(1 - u)^{-1}\| \le \|1\| + 1$. For part 3, $(1 - u)^{-1} - \sum_{i<n} u^i = \sum_{i \ge n} u^i = u^n(1 - u)^{-1}$, with norm at most $\|u\|^n(\|1\| + 1)$. Multiply on the right by $x^{-1}$. $\square$
+
+Part 3 gives the Taylor polynomials of the inverse. For $n = 2$ it gives the derivative of the inverse: $t \mapsto -x^{-1}tx^{-1}$.
+
+::: mathlib
+`NormedRing.inverse_add_norm_diff_nth_order` · `Mathlib.Analysis.Normed.Ring.Units`
+
+The statement is `(fun t ↦ Ring.inverse (↑x + t) - (∑ i ∈ Finset.range n, (-↑x⁻¹ * t) ^ i) * ↑x⁻¹) =O[𝓝 0] fun t ↦ ‖t‖ ^ n`. The function `Ring.inverse` is the inverse on the units and $0$ elsewhere. The hypothesis on `R` is `[HasSummableGeomSeries R]`, true in each complete normed ring. Part 2 is `NormedRing.inverse_add` and `NormedRing.inverse_add_norm`, and the cases $n = 1, 2$ are `NormedRing.inverse_add_norm_diff_first_order` and `NormedRing.inverse_add_norm_diff_second_order`.
+
+<?decl NormedRing.inverse_add_norm_diff_nth_order?>
+:::
+
+**Corollary (Invertible operators form an open set).** Let $E$ be a Banach space and $F$ a normed space. The set of $T \in L(E, F)$ that are linear homeomorphisms is open in $L(E, F)$.
+
+*Proof.* Let $e$ be a linear homeomorphism and $\|S - e\| < \|e^{-1}\|^{-1}$. Then $\|e^{-1}S - \mathrm{id}_E\| \le \|e^{-1}\|\,\|S - e\| < 1$. The ring $L(E, E)$ is complete, so $e^{-1}S$ is a unit of $L(E, E)$ by the Neumann series. So $S = e \circ (e^{-1}S)$ is a composite of two linear homeomorphisms. $\square$
+
+::: mathlib
+`ContinuousLinearEquiv.isOpen` · `Mathlib.Analysis.Normed.Operator.BoundedLinearMaps`
+
+`IsOpen (range ((↑) : (E ≃L[𝕜] F) → E →L[𝕜] F))` with `[CompleteSpace E]`.
+
+<?decl ContinuousLinearEquiv.isOpen?>
+:::
+
+**Lemma (A range that contains a ball).** Let $f : E \to F$ be linear and $r > 0$. If the range of $f$ contains a ball $B(y, r)$, then $f$ is surjective.
+
+*Proof.* The range is a subspace, so it contains $B(y, r) - y = B(0, r)$. For $z \ne 0$ in $F$, choose a scalar $c$ with $\|z\| / |c| < r$. Then $z / c$ is in the range, so $z$ is in the range. $\square$
+
+This lemma is the last step of the open mapping theorem of Chapter 4, where the image of the unit ball contains a ball.
+
 ### Examples
 
 **Example (A matrix with the max norm).** Let $A = (a_{ij})$ be an $m \times n$ real matrix, seen as a map $(\mathbb{R}^n, \|\cdot\|_\infty) \to (\mathbb{R}^m, \|\cdot\|_\infty)$. Then
@@ -169,6 +232,12 @@ the largest row sum. Upper bound: $|(Ax)_i| \le \sum_j |a_{ij}|\,|x_j| \le \big(
 ### The library around it
 
 The file `Mathlib.Analysis.Normed.Operator.Basic` has the bounds of this section for semilinear maps between seminormed spaces, and the lemmas `opNorm_add_le`, `opNorm_smul_le`, `opNorm_neg`, `ratio_le_opNorm` and `isLeast_opNorm`. The file `Mathlib.Analysis.Normed.Operator.NormedSpace` has the instances for normed spaces and `LinearMap.bound_of_ball_bound`. The file `Mathlib.Analysis.Normed.Operator.Completeness` has the pointwise limits of a bounded family of operators, `ContinuousLinearMap.ofTendstoOfBoundedRange`, used in Chapter 4 with the uniform boundedness principle. The operator norm of a bilinear map is in `Mathlib.Analysis.Normed.Operator.Bilinear`, and the extension of a bounded operator from a dense subspace with the same norm is `ContinuousLinearMap.extend` with `ContinuousLinearMap.opNorm_extend_le`.
+
+- `ball_subset_range_iff_surjective`: a linear map whose range contains a ball is surjective.
+- `Units.add`: the unit $x + t$ for $\|t\| < \|x^{-1}\|^{-1}$, as an element of the type of units.
+- `Units.ofNearby`: the unit $y$ for $\|y - x\| < \|x^{-1}\|^{-1}$, as an element of the type of units.
+- `NormedRing.inverse_add`: near $0$, $(x + t)^{-1} = (1 + x^{-1}t)^{-1}x^{-1}$ for the total inverse `Ring.inverse`.
+- `NormedRing.inverse_add_norm`: the total inverse is bounded near a unit.
 
 Common errors of a learner:
 

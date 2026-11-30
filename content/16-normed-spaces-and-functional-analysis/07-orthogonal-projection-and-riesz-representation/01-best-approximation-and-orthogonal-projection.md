@@ -9,8 +9,10 @@ modules:
   - Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 explains:
   E3: [exists_norm_eq_iInf_of_complete_convex, norm_eq_iInf_iff_real_inner_le_zero, Submodule.HasOrthogonalProjection, Submodule.orthogonalProjectionOnto, Submodule.reflection, maximal_orthonormal_iff_basis_of_finiteDimensional, LinearIsometryEquiv.reflections_generate]
-  E2: [Submodule.exists_norm_eq_iInf_of_complete_subspace, Submodule.norm_eq_iInf_iff_inner_eq_zero, Submodule.HasOrthogonalProjection.ofCompleteSpace, Submodule.instHasOrthogonalProjectionOfCompleteSpace, Submodule.starProjection, Submodule.starProjection_apply, Submodule.sub_starProjection_mem_orthogonal, Submodule.starProjection_minimal, Submodule.orthogonalProjectionOnto_norm_le, Submodule.starProjection_norm_le, Submodule.norm_sq_eq_add_norm_sq_starProjection, Submodule.isCompl_orthogonal, Submodule.exists_add_mem_mem_orthogonal, Submodule.orthogonal_orthogonal, Submodule.orthogonal_orthogonal_eq_closure, Submodule.orthogonal_eq_bot_iff]
+  E2: [Submodule.exists_norm_eq_iInf_of_complete_subspace, Submodule.norm_eq_iInf_iff_inner_eq_zero, Submodule.HasOrthogonalProjection.ofCompleteSpace, Submodule.instHasOrthogonalProjectionOfCompleteSpace, Submodule.starProjection, Submodule.starProjection_apply, Submodule.sub_starProjection_mem_orthogonal, Submodule.starProjection_minimal, Submodule.orthogonalProjectionOnto_norm_le, Submodule.starProjection_norm_le, Submodule.norm_sq_eq_add_norm_sq_starProjection, Submodule.isCompl_orthogonal, Submodule.exists_add_mem_mem_orthogonal, Submodule.orthogonal_orthogonal, Submodule.orthogonal_orthogonal_eq_closure, Submodule.orthogonal_eq_bot_iff, Submodule.det_reflection]
   E1: auto
+lower:
+  Submodule.det_reflection: "a determinant computation for Submodule.reflection in a basis adapted to K and its orthogonal complement"
 families: []
 requires: [V07, V13, V16.C01, V16.C02, V16.C06]
 reads_with: ["MIL"]
@@ -97,6 +99,18 @@ The reflection keeps the component of $v$ in $K$ and changes the sign of the com
 `K.reflection : E ≃ₗᵢ[𝕜] E` under `[K.HasOrthogonalProjection]`, a linear isometric equivalence. The formula is `Submodule.reflection_apply : K.reflection p = 2 • K.starProjection p - p`. The properties are `Submodule.reflection_reflection` and `Submodule.reflection_mem_subspace_eq_self`. The hyperplane reflection that sends `v` to `w` for `‖v‖ = ‖w‖` is the lemma `Submodule.reflection_sub`.
 
 <?decl Submodule.reflection?>
+:::
+
+**Proposition (determinant of a reflection).** Let $E$ be finite dimensional and $K$ a subspace. Then $\det R_K = (-1)^{\dim K^\perp}$.
+
+*Proof.* Since $E = K \oplus K^\perp$, a basis of $K$ and a basis of $K^\perp$ together form a basis of $E$. In this basis, $R_K$ is diagonal: it fixes each vector of $K$ and sends each vector of $K^\perp$ to its negative. So the diagonal has $\dim K$ entries $1$ and $\dim K^\perp$ entries $-1$, and the determinant is $(-1)^{\dim K^\perp}$. $\square$
+
+::: mathlib
+`Submodule.det_reflection` · `Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional`
+
+The lemma assumes only `[FiniteDimensional 𝕜 K]` and states `LinearMap.det K.reflection.toLinearEquiv = (-1) ^ finrank 𝕜 Kᗮ`. When $E$ has infinite dimension, both sides are $1$: the library sets the determinant to $1$ without a finite basis, and the finite rank of the infinite dimensional $K^\perp$ is $0$. A reflection in a hyperplane has determinant $-1$, so it reverses the orientation.
+
+<?decl Submodule.det_reflection?>
 :::
 
 **Theorem (maximal orthonormal sets in finite dimension).** Let $E$ be finite dimensional and $v \subseteq E$ an orthonormal set. Then $v$ is maximal among orthonormal sets if and only if $v$ is a basis of $E$.
