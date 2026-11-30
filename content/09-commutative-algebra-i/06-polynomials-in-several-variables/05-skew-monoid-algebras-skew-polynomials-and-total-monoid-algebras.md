@@ -9,8 +9,10 @@ modules:
   - Mathlib.Algebra.SkewPolynomial.Basic
   - Mathlib.Algebra.TotalMonoidAlgebra.Defs
 explains:
-  E2: [SkewMonoidAlgebra.single_mul_single, SkewMonoidAlgebra.coeff_mul_single_one, SkewMonoidAlgebra.liftNCRingHom, SkewMonoidAlgebra.support_mul, SkewPolynomial.monomial_mul_monomial, SkewPolynomial.X_mul_monomial, TotalMonoidAlgebra.coeff_mul, TotalMonoidAlgebra.single_mul_single]
+  E2: [SkewMonoidAlgebra.single_mul_single, SkewMonoidAlgebra.coeff_mul_single_one, SkewMonoidAlgebra.liftNCRingHom, SkewMonoidAlgebra.support_mul, SkewPolynomial.monomial_mul_monomial, SkewPolynomial.X_mul_monomial, TotalMonoidAlgebra.coeff_mul, TotalMonoidAlgebra.single_mul_single, SkewPolynomial.X]
   E1: auto
+lower:
+  SkewPolynomial.X: "the generator of SkewPolynomial, defined as the monomial of degree 1 with coefficient 1; its behavior is given by SkewPolynomial.X_mul_monomial and SkewPolynomial.X_pow_eq_monomial"
 families: []
 requires: [V05.C06, V06.C01, V06.C05, V06.C08]
 reads_with: []
@@ -88,6 +90,10 @@ Proof: by `SkewMonoidAlgebra.coeff_mul`, a nonzero coefficient at $x$ needs a no
 The ring of skew polynomials is the abbreviation `SkewPolynomial R`, equal to `SkewMonoidAlgebra R (Multiplicative ℕ)`. The endomorphism $\varphi$ is not a parameter of the type. It comes from an instance `MulSemiringAction (Multiplicative ℕ) R`, and `SkewPolynomial.φ` is the action of `Multiplicative.ofAdd 1`, see `SkewPolynomial.φ_def`. An action of the free monoid on one generator is the same as one ring endomorphism, so this choice loses nothing. `SkewPolynomial.φ_iterate_apply` says that $\varphi^{n}(a)$ is the action of `ofAdd n` on $a$.
 
 The API copies the names of `Polynomial`. The basic objects are `SkewPolynomial.X`, `SkewPolynomial.C`, `SkewPolynomial.monomial`, `SkewPolynomial.coeff` and `SkewPolynomial.support`, indexed by natural numbers instead of `Multiplicative ℕ`. `SkewPolynomial.monomial_def` unfolds `monomial n a` to a single element of the skew monoid algebra. `SkewPolynomial.C` is an additive map. The ring map is `SkewPolynomial.CRingHom`, and `SkewPolynomial.CRingHom_eq_C` relates the two.
+
+**Definition (The variable of a skew polynomial ring).** Let $R$ be a semiring with an endomorphism $\varphi$. The variable $X$ of the skew polynomial ring $R[X; \varphi]$ is the monomial $1 \cdot X^1$. It does not commute with the constants: $X a = \varphi(a) X$ for $a \in R$. Each skew polynomial is a finite sum $\sum_n a_n X^n$, so $X$ and the constants generate the ring.
+
+- `SkewPolynomial.X`: the variable, defined as `monomial 1 1` (`SkewPolynomial.monomial_one_one_eq_X`); its powers are `SkewPolynomial.X_pow_eq_monomial` and its products with monomials are `SkewPolynomial.X_mul_monomial`.
 
 The multiplication rules are the core of the module.
 

@@ -9,8 +9,14 @@ modules:
   - Mathlib.RingTheory.ZMod.UnitsCyclic
 explains:
   E3: [Ideal.quotientInfRingEquivPiQuotient, Ideal.subset_union_prime]
-  E2: [Ideal.prod_eq_iInf_of_pairwise_isCoprime, Ideal.quotientInfToPiQuotient, Ideal.quotientInfToPiQuotient_surj, Ideal.quotientInfToPiQuotient_inj, Ideal.exists_forall_sub_mem_ideal, Ideal.isCoprime_biInf, Ideal.subset_union, Ideal.subset_union_prime_finite, "Ideal.subset_union_prime'", Ideal.IsPrime.prod_le, Ideal.IsPrime.inf_le, "Ideal.IsPrime.inf_le'", CompleteOrthogonalIdempotents]
+  E2: [Ideal.prod_eq_iInf_of_pairwise_isCoprime, Ideal.quotientInfToPiQuotient, Ideal.quotientInfToPiQuotient_surj, Ideal.quotientInfToPiQuotient_inj, Ideal.exists_forall_sub_mem_ideal, Ideal.isCoprime_biInf, Ideal.subset_union, Ideal.subset_union_prime_finite, "Ideal.subset_union_prime'", Ideal.IsPrime.prod_le, Ideal.IsPrime.inf_le, "Ideal.IsPrime.inf_le'", CompleteOrthogonalIdempotents, OrthogonalIdempotents, CompleteOrthogonalIdempotents.bijective_pi, existsUnique_isIdempotentElem_eq_of_ker_isNilpotent, CompleteOrthogonalIdempotents.lift_of_isNilpotent_ker]
   E1: auto
+lower:
+  CompleteOrthogonalIdempotents: "the idempotent form of a decomposition of a ring into a finite product, the data of the E3 theorem Ideal.quotientInfRingEquivPiQuotient for the ideals (1 - e i)"
+  OrthogonalIdempotents: "the notion CompleteOrthogonalIdempotents without the condition that the sum is 1"
+  CompleteOrthogonalIdempotents.bijective_pi: "the case of the ideals (1 - e i) of the Chinese remainder theorem Ideal.quotientInfRingEquivPiQuotient"
+  existsUnique_isIdempotentElem_eq_of_ker_isNilpotent: "a lifting lemma for idempotents along a map with nil kernel, a tool for the structure of Artinian rings in Chapter 4"
+  CompleteOrthogonalIdempotents.lift_of_isNilpotent_ker: "the form of existsUnique_isIdempotentElem_eq_of_ker_isNilpotent for a complete family of orthogonal idempotents"
 families: []
 requires: [V06.C02, V06.C03]
 reads_with: ["MIL"]
@@ -39,7 +45,7 @@ It is a ring homomorphism with kernel $I_1 \cap \dots \cap I_n$.
 
 **Definition (Orthogonal idempotents).** An element $e$ is idempotent if $e^2 = e$. Elements $e_1, \dots, e_n$ form a complete set of orthogonal idempotents if each $e_i$ is idempotent, $e_i e_j = 0$ for $i \ne j$, and $e_1 + \dots + e_n = 1$.
 
-In $R_1 \times \dots \times R_n$, the elements $\varepsilon_i$ with $1$ in place $i$ and $0$ elsewhere form a complete set of orthogonal idempotents.
+Idempotents $e_1, \dots, e_n$ with $e_i e_j = 0$ for $i \ne j$ are orthogonal, without the condition on the sum. In $R_1 \times \dots \times R_n$, the elements $\varepsilon_i$ with $1$ in place $i$ and $0$ elsewhere form a complete set of orthogonal idempotents.
 
 ### Theorems and proofs
 
@@ -92,10 +98,30 @@ For the general case, $1 - e_i = \sum_{j \ne i} e_j$. For $i \ne j$, $e_j (1 - e
 ::: mathlib
 `CompleteOrthogonalIdempotents` · `Mathlib.RingTheory.Idempotents`
 
-`CompleteOrthogonalIdempotents e` for a family `e : I → R` with `Fintype I` says that the `e i` are idempotent (`IsIdempotentElem`, Volume 5), pairwise orthogonal, and sum to `1`.
+`CompleteOrthogonalIdempotents e` for a family `e : I → R` with `Fintype I` says that the `e i` are idempotent (`IsIdempotentElem`, Volume 5), pairwise orthogonal, and sum to `1`. It extends `OrthogonalIdempotents e`, the same notion without the condition on the sum and for any index type. For a commutative ring, `CompleteOrthogonalIdempotents.bijective_pi` is the general case of the theorem: the map `RingHom.pi fun i ↦ Ideal.Quotient.mk (Ideal.span {1 - e i})` is bijective.
 
 <?decl CompleteOrthogonalIdempotents?>
 :::
+
+Chapter 4 needs idempotents of a ring $R$ that come from idempotents of a quotient $R / N$ with $N$ a nil ideal. The next proposition lifts them.
+
+**Proposition (Lifting idempotents).** Let $f : R \to S$ be a ring homomorphism with $R$ commutative, and let each element of $\ker f$ be nilpotent. Let $e = f(x)$ be an idempotent in the image of $f$. Then there is exactly one idempotent $e' \in R$ with $f(e') = e$.
+
+*Proof.* Existence. Since $f(x - x^2) = e - e^2 = 0$, the element $x - x^2$ is nilpotent, say $(x (1 - x))^n = 0$. Expand $1 = (x + (1 - x))^{2 n - 1}$ by the binomial theorem, and let $E$ be the sum of the terms with $x^k$ for $k \ge n$ and $F$ the sum of the other terms. Each term of $F$ has the factor $(1 - x)^n$. So $E F$ is a multiple of $x^n (1 - x)^n = 0$, and $E = E (E + F) = E^2$. Modulo $\ker f$ each term $x^k (1 - x)^j$ with $k, j \ge 1$ maps to $e^k (1 - e)^j = 0$, so $f(E) = e^{2 n - 1} = e$. Uniqueness. Let $e_1, e_2$ be idempotents with $f(e_1) = f(e_2)$, and $d = e_1 - e_2$. A direct computation gives $d^3 = d$, so $d = d^{2 m + 1}$ for each $m$. Since $d \in \ker f$ is nilpotent, $d = 0$. $\square$
+
+::: mathlib
+`existsUnique_isIdempotentElem_eq_of_ker_isNilpotent` · `Mathlib.RingTheory.Idempotents`
+
+The hypothesis on the kernel is `∀ x ∈ RingHom.ker f, IsNilpotent x`, and the idempotent `e` must lie in `f.range`. The target `S` can be noncommutative. The library proof uses another explicit idempotent, $1 - (1 - x^n)^n$, by `isIdempotentElem_one_sub_one_sub_pow_pow`.
+
+<?decl existsUnique_isIdempotentElem_eq_of_ker_isNilpotent?>
+:::
+
+**Corollary.** Let $f : R \to S$ be a ring homomorphism whose kernel consists of nilpotent elements, and let $e_1, \dots, e_n$ be a complete set of orthogonal idempotents of $S$ in the image of $f$. Then there is a complete set of orthogonal idempotents $e'_1, \dots, e'_n$ of $R$ with $f(e'_i) = e_i$.
+
+*Proof idea.* In the commutative case, lift each $e_i$ by the proposition. The products $e'_i e'_j$ for $i \ne j$ and the element $1 - \sum_i e'_i$ are idempotents that map to $0$, so they are $0$ by the uniqueness. For a noncommutative $R$, lift the idempotents one at a time inside the corner rings $u R u$ with $u = 1 - e'_1 - \cdots - e'_k$; the last one is $1$ minus the sum of the others. $\square$
+
+This is `CompleteOrthogonalIdempotents.lift_of_isNilpotent_ker`, for rings that need not be commutative.
 
 **Theorem (Prime avoidance).** Let $P_1, \dots, P_n$ be ideals of $R$, all of them prime except at most two. If an ideal $I$ satisfies $I \subseteq P_1 \cup \dots \cup P_n$, then $I \subseteq P_i$ for some $i$.
 

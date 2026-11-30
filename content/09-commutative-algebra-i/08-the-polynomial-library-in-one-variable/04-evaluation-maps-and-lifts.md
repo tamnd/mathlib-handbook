@@ -15,8 +15,20 @@ modules:
   - Mathlib.Algebra.Polynomial.DenomsClearable
   - Mathlib.Algebra.Polynomial.GroupRingAction
 explains:
-  E2: [Polynomial.eval₂_eq_sum, Polynomial.eval_comp, Polynomial.coeff_map, Polynomial.eval₂_hom, Polynomial.aeval_def, Polynomial.eval_unique, Polynomial.lifts_and_degree_eq_and_monic, Polynomial.aeval_eq_smeval, one_le_pow_mul_abs_eval_div, prodXSubSMul.coeff]
+  E2: [Polynomial.eval₂_eq_sum, Polynomial.eval_comp, Polynomial.coeff_map, Polynomial.eval₂_hom, Polynomial.aeval_def, Polynomial.eval_unique, Polynomial.lifts_and_degree_eq_and_monic, Polynomial.aeval_eq_smeval, one_le_pow_mul_abs_eval_div, prodXSubSMul.coeff, Polynomial.IsRoot, Polynomial.aeval, Polynomial.comp, Polynomial.compRingHom, Polynomial.evalRingHom, Polynomial.eval₂, Polynomial.eval₂AddMonoidHom, Polynomial.eval₂RingHom, Polynomial.map, Polynomial.mapAlgHom, Polynomial.mapRingHom]
   E1: auto
+lower:
+  Polynomial.IsRoot: "the predicate eval a p = 0 of Polynomial.eval, which Section 10 treats in full"
+  Polynomial.aeval: "Polynomial.eval₂ along the algebra map, the form of Polynomial.eval for elements of an algebra"
+  Polynomial.comp: "Polynomial.eval₂ along C at a polynomial, substitution of a polynomial for X"
+  Polynomial.compRingHom: "Polynomial.comp bundled as a ring map, by the product rule of Polynomial.eval₂"
+  Polynomial.evalRingHom: "Polynomial.eval bundled as a ring map, by the product rule of Polynomial.eval₂"
+  Polynomial.eval₂: "the general form of Polynomial.eval along a ring map, a sum over the coefficients"
+  Polynomial.eval₂AddMonoidHom: "Polynomial.eval₂ bundled as an additive map"
+  Polynomial.eval₂RingHom: "Polynomial.eval₂ bundled as a ring map into a commutative semiring"
+  Polynomial.map: "Polynomial.eval₂ along C composed with the ring map at X, the map of coefficients"
+  Polynomial.mapAlgHom: "Polynomial.map bundled as a map of algebras"
+  Polynomial.mapRingHom: "Polynomial.map bundled as a ring map"
 families: []
 requires: [V06.C05]
 reads_with: []
@@ -34,6 +46,33 @@ reviewed_by: []
 A polynomial $p \in R[X]$ becomes a function when a value is put in for $X$. The library has one basic construction for this, `Polynomial.eval₂`. For a ring map $f \colon R \to S$ and an element $x \in S$, it computes $\sum_n f(a_n) x^n$. Evaluation at a point of $R$, composition of polynomials, the map of coefficients along $f$ and the evaluation in an $R$-algebra are all special cases. So most lemmas in this section are proved once for `eval₂` and then copied.
 
 The section covers the files in the order of their dependencies. `Mathlib.Algebra.Polynomial.Eval.Defs` defines the maps, the other files of `Mathlib.Algebra.Polynomial.Eval` add facts about coefficients, degrees, scalars and subrings, and `Mathlib.Algebra.Polynomial.AlgebraMap` gives the algebra structure and `Polynomial.aeval`. Three smaller files follow: the polynomials that lift along a ring map, the evaluation in a module with powers, and the bound that clears denominators. The last file lets a group act on $R[X]$ through its action on $R$.
+
+### Definitions
+
+Section 10 of this chapter treats the evaluation $p(a)$ at a point of the coefficient ring in full. The definitions below are its general forms.
+
+**Definition (Evaluation along a ring map).** Let $f : R \to S$ be a map of semirings and $x \in S$. For $p = \sum_e a_e X^e \in R[X]$ put $\operatorname{eval₂} f\, x\, p = \sum_e f(a_e)\, x^e$. With $S = R$ and $f$ the identity this is the evaluation $p(x)$, and when $S$ is commutative it is the ring map $R[X] \to S$ of the universal property, determined by $C(a) \mapsto f(a)$ and $X \mapsto x$.
+
+For example, with $f : \mathbb{Z} \to \mathbb{Z}/5$ the reduction and $x = 2$, the polynomial $X^2 + 3X + 7$ goes to $4 + 6 + 7 = 17 = 2$ in $\mathbb{Z}/5$.
+
+**Definition (Evaluation in an algebra).** Let $R$ be a commutative semiring, $A$ an $R$-algebra and $x \in A$. The evaluation $\operatorname{aeval}_x : R[X] \to A$ is $\operatorname{eval₂}$ along the structure map $R \to A$, as a map of $R$-algebras. For example, for a square matrix $M$ over $R$, $\operatorname{aeval}_M(X^2 - 1) = M^2 - I$.
+
+**Definition (Roots).** An element $a \in R$ is a root of $p \in R[X]$ if $p(a) = 0$.
+
+**Definition (Composition).** For $p, q \in R[X]$, the composition $p \circ q = p(q)$ is $\operatorname{eval₂} C\, q\, p$: substitute $q$ for $X$ in $p$. Over a commutative semiring, $p \mapsto p \circ q$ is a ring map $R[X] \to R[X]$. For example $(X^2 + 1) \circ (X + 1) = X^2 + 2X + 2$.
+
+**Definition (Map of coefficients).** For a map of semirings $f : R \to S$, the polynomial $\operatorname{map} f\, p = \sum_e f(a_e) X^e \in S[X]$ applies $f$ to each coefficient. It is $\operatorname{eval₂}$ along $C \circ f$ at $X$, and it is a ring map $R[X] \to S[X]$. When $f : A \to B$ is a map of $R$-algebras, $\operatorname{map} f$ is a map of $R$-algebras $A[X] \to B[X]$. For example, the reduction $\mathbb{Z} \to \mathbb{Z}/2$ maps $3X^2 + 2X + 1$ to $X^2 + 1$.
+
+### Theorems and proofs
+
+**Proposition (The evaluations are homomorphisms).** Let $f : R \to S$ be a map of semirings and $x \in S$.
+
+1. $p \mapsto \operatorname{eval₂} f\, x\, p$ is additive.
+2. If $S$ is commutative, it is a ring map.
+3. If $R$ is commutative, then $p \mapsto p(a)$ is a ring map $R[X] \to R$ for each $a \in R$, and $p \mapsto p \circ q$ is a ring map $R[X] \to R[X]$ for each $q$.
+4. $\operatorname{map} f$ is a ring map $R[X] \to S[X]$, and a map of $R$-algebras when $f$ is one.
+
+*Proof.* Part 1 holds because $\operatorname{eval₂}$ is a sum over the coefficients and $f$ is additive. For part 2, $\operatorname{eval₂}$ sends $1$ to $f(1) = 1$, and the product rule `Polynomial.eval₂_mul` holds when $S$ is commutative: it is enough to check it on monomials, where it reads $f(a) f(b)\, x^{m+n} = f(a)\, x^m\, f(b)\, x^n$. Part 3 is part 2 with $f$ the identity of $R$ at $a$, and with $f = C$ at $q$. For part 4, the target $S[X]$ may be noncommutative, but the values $C(f(b))$ and the element $X$ commute, which is what the product rule needs; the map is $R$-linear when $f$ is, since $\operatorname{map} f\, (r \cdot p)$ has the coefficients $f(r a_e) = r f(a_e)$. $\square$
 
 ### The library around it
 
@@ -106,6 +145,15 @@ The file `Mathlib.Algebra.Polynomial.DenomsClearable` has a predicate and one bo
 #### Group actions on polynomials
 
 For a monoid $M$ that acts on $R$ by ring automorphisms, the instance `Polynomial.instMulSemiringAction` makes $M$ act on $R[X]$ on the coefficients. By `Polynomial.smul_eq_map` the action of $m$ is `map` along the ring map of $m$, and `Polynomial.smul_eval_smul` says $(m \cdot f)(m \cdot x) = m \cdot f(x)$. A finite group $G$ gives the polynomial `prodXSubSMul G R x`, the product of $X - y$ over the distinct elements $y$ of the orbit of $x$. It is monic (`prodXSubSMul.monic`) and has $x$ as a root (`prodXSubSMul.eval`). The lemma `prodXSubSMul.coeff` says that its coefficients are fixed by $G$. Proof: $g$ permutes the orbit of $x$, so it permutes the factors $X - y$, and the product does not change. So $x$ is a root of a monic polynomial with coefficients in the invariant subring, and $R$ is integral over $R^G$. The map `MulSemiringActionHom.polynomial` extends an equivariant ring map to polynomials.
+
+#### The statements of this section in Mathlib
+
+- `Polynomial.eval₂`: `(R →+* S) → S → R[X] → S`; `Polynomial.eval₂AddMonoidHom` is its additive form and `Polynomial.eval₂RingHom` its ring map form for `[CommSemiring S]`.
+- `Polynomial.evalRingHom`: `R → R[X] →+* R` over a commutative semiring.
+- `Polynomial.IsRoot`: `p.IsRoot a` unfolds to `p.eval a = 0`.
+- `Polynomial.aeval`: `A → R[X] →ₐ[R] A`.
+- `Polynomial.comp`: `p.comp q = p.eval₂ C q`; `Polynomial.compRingHom q` is the ring map `R[X] →+* R[X]`.
+- `Polynomial.map`: `(R →+* S) → R[X] → S[X]`; `Polynomial.mapRingHom` is the ring map and `Polynomial.mapAlgHom` the algebra map `A[X] →ₐ[R] B[X]` of an algebra map `A →ₐ[R] B`.
 
 #### Common errors
 

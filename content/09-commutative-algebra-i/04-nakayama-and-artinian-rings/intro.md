@@ -12,6 +12,8 @@ Section 4 is a guide to the library on simple and semisimple modules over any ri
 
 Section 5 proves the density theorem of Jacobson and the theorem of Wedderburn and Artin in full, with its special case for simple Artinian rings.
 
+Section 6 decomposes a semisimple module into its isotypic components, characterizes the simple Artinian rings as the isotypic semisimple rings, and proves the theorem of Wedderburn and Artin over an algebraically closed field.
+
 The chapter needs the Jacobson radical, the nilradical and the Chinese remainder theorem of Chapter 1, the local rings and the spectrum of Chapter 2, and the Noetherian rings and primary decomposition of Chapter 3. It also uses Volume 7, Chapters 1, 2 and 4. Volume 10 continues with the Krull dimension, the length of a module and the Krull intersection theorem.
 
 In Mathlib the Nakayama lemmas are stated for submodules with the ideal `Ring.jacobson R`, and the Artinian theory copies the Noetherian one with `WellFoundedLT` in place of `WellFoundedGT`.

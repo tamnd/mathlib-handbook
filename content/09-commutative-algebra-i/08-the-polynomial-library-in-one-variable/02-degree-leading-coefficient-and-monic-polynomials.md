@@ -15,8 +15,15 @@ modules:
   - Mathlib.Algebra.Polynomial.SpecificDegree
   - Mathlib.Algebra.Polynomial.Monic
 explains:
-  E2: [Polynomial.degree_eq_natDegree, Polynomial.coeff_mul_degree_add_degree, "Polynomial.leadingCoeff_mul'", Polynomial.degree_add_eq_left_of_degree_lt, Polynomial.degree_sub_lt_left, Polynomial.Monic.as_sum, Polynomial.natDegree_le_of_dvd, Polynomial.Monic.isUnit_iff, Polynomial.cardPowDegree_isEuclidean, Polynomial.IsMonicOfDegree.mul]
+  E2: [Polynomial.degree_eq_natDegree, Polynomial.coeff_mul_degree_add_degree, "Polynomial.leadingCoeff_mul'", Polynomial.degree_add_eq_left_of_degree_lt, Polynomial.degree_sub_lt_left, Polynomial.Monic.as_sum, Polynomial.natDegree_le_of_dvd, Polynomial.Monic.isUnit_iff, Polynomial.cardPowDegree_isEuclidean, Polynomial.IsMonicOfDegree.mul, Polynomial.Monic.degree_mul, Polynomial.cardPowDegree, Polynomial.degree_mul, Polynomial.leadingCoeff_add_of_degree_eq, Polynomial.leadingCoeff_add_of_degree_lt]
   E1: auto
+lower:
+  Polynomial.Monic.degree_mul: "the additivity of the degree with a monic factor, from the top coefficient Polynomial.coeff_mul_degree_add_degree"
+  Polynomial.cardPowDegree: "the absolute value q to the degree on a polynomial ring over a finite field, a tool for function fields"
+  Polynomial.cardPowDegree_isEuclidean: "the comparison of the absolute value Polynomial.cardPowDegree with the degree, a monotonicity of powers"
+  Polynomial.degree_mul: "the additivity of the degree without zero divisors, from the top coefficient Polynomial.coeff_mul_degree_add_degree"
+  Polynomial.leadingCoeff_add_of_degree_eq: "the leading coefficient of a sum of two polynomials of the same degree, read off the top coefficient"
+  Polynomial.leadingCoeff_add_of_degree_lt: "the leading coefficient of a sum of two polynomials of different degrees, read off the top coefficient"
 families: []
 requires: [V06.C05]
 reads_with: []
@@ -34,6 +41,34 @@ reviewed_by: []
 The degree is the most used invariant of a polynomial, and the files under `Mathlib/Algebra/Polynomial/Degree` hold several hundred lemmas about it. This section explains the two degree functions, the leading coefficient and the next coefficient, the rules for sums and products, the special behaviour over a ring without zero divisors, and monic polynomials. It ends with the small files on units, polynomials of small degree, the absolute value $q^{\deg p}$ over a finite field and the predicate "monic of degree $n$".
 
 The lemmas follow a naming scheme that makes most of them easy to guess. A lemma about `degree` has a twin about `natDegree`, a lemma that needs no hypothesis on the ring has a primed twin that asks for a nonzero product of leading coefficients, and a lemma for a domain drops the prime and the hypothesis.
+
+### Definitions
+
+**Definition (The degree absolute value).** Let $\mathbb{F}_q$ be a finite field with $q$ elements. The degree absolute value on $\mathbb{F}_q[X]$ is $|p| = q^{\operatorname{natDeg} p}$ for $p \ne 0$ and $|0| = 0$, with values in $\mathbb{Z}$. It is an absolute value: $|fg| = |f| |g|$ because degrees add over a field, and $|f + g| \le \max(|f|, |g|) \le |f| + |g|$ because the degree of a sum is at most the larger degree. It is the analogue for $\mathbb{F}_q[X]$ of the usual absolute value on $\mathbb{Z}$: $|p|$ is the number of elements of $\mathbb{F}_q[X]/(p)$.
+
+For example, over $\mathbb{F}_2$ the polynomial $X^3 + X + 1$ has $|X^3 + X + 1| = 2^3 = 8$, and every nonzero constant has $|c| = 1$.
+
+### Theorems and proofs
+
+**Proposition (Degree of a product).** Let $p, q \in R[X]$.
+
+1. If $R$ has no zero divisors, then $\deg(pq) = \deg p + \deg q$, with $\deg 0 = -\infty$.
+2. Over any semiring, if $q$ is monic, then $\deg(pq) = \deg p + \deg q$.
+
+*Proof.* If $p = 0$ or $q = 0$ both sides are $-\infty$. Otherwise, by `Polynomial.coeff_mul_degree_add_degree`, the coefficient of $pq$ at $\operatorname{natDeg} p + \operatorname{natDeg} q$ is $\operatorname{lc}(p) \operatorname{lc}(q)$, and all higher coefficients vanish. In case 1 this is nonzero since $R$ has no zero divisors. In case 2 it is $\operatorname{lc}(p) \cdot 1 = \operatorname{lc}(p) \ne 0$. $\square$
+
+**Proposition (Leading coefficient of a sum).** Let $p, q \in R[X]$.
+
+1. If $\deg p < \deg q$, then $\operatorname{lc}(p + q) = \operatorname{lc}(q)$.
+2. If $\deg p = \deg q$ and $\operatorname{lc}(p) + \operatorname{lc}(q) \ne 0$, then $\operatorname{lc}(p + q) = \operatorname{lc}(p) + \operatorname{lc}(q)$.
+
+*Proof.* Let $d = \deg q$, so $q \ne 0$. All coefficients of $p + q$ above $d$ vanish. In case 1 its coefficient at $d$ is $p_d + q_d = 0 + \operatorname{lc}(q) \ne 0$, so $\deg(p + q) = d$ and the leading coefficient is $\operatorname{lc}(q)$. In case 2 the coefficient at $d$ is $\operatorname{lc}(p) + \operatorname{lc}(q)$, nonzero by hypothesis, and the same argument applies. $\square$
+
+For instance $(X^2 + 1) + (-X^2 + X)$ has the leading coefficients $1 + (-1) = 0$, so case 2 does not apply, and the sum $X + 1$ has smaller degree.
+
+**Proposition (The degree absolute value is Euclidean).** For $f, g \in \mathbb{F}_q[X]$, $|f| < |g|$ if and only if $\deg f < \deg g$.
+
+*Proof.* If $f = 0$ both sides say $g \ne 0$. If $f \ne 0$ and $g = 0$ both sides are false. If both are nonzero, $|f| = q^{\operatorname{natDeg} f}$ and $|g| = q^{\operatorname{natDeg} g}$, and $n \mapsto q^n$ is strictly increasing since $q \geq 2$. $\square$
 
 ### The library around it
 
@@ -89,6 +124,15 @@ The lemma `Polynomial.Monic.as_sum` writes a monic $p$ of natural degree $n$ as 
 The file `Mathlib.Algebra.Polynomial.Degree.Units` describes the units over a ring without zero divisors: `Polynomial.isUnit_iff` says that they are the constants $C(r)$ with $r$ a unit, and `Polynomial.natDegree_eq_zero_of_isUnit` gives the degree. The file `Mathlib.Algebra.Polynomial.Degree.CardPowDegree` defines over a finite field $\mathbb{F}_q$ the absolute value `Polynomial.cardPowDegree`, with $|p| = q^{\operatorname{natDeg} p}$ and $|0| = 0$ (`Polynomial.cardPowDegree_apply`). The lemma `Polynomial.cardPowDegree_isEuclidean` says that it is compatible with the Euclidean division of Section 5: a smaller absolute value means a smaller degree. It is used for the finiteness of class groups of function fields.
 
 The file `Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree` defines the predicate `Polynomial.IsMonicOfDegree` $p$ $n$: $p$ is monic and $\operatorname{natDeg} p = n$. It is closed under products, `Polynomial.IsMonicOfDegree.mul`, with degree $m + n$. Proof: the product is monic by `Polynomial.Monic.mul`, and its degree is $m + n$ by `Polynomial.Monic.natDegree_mul`. Over a nontrivial ring, `Polynomial.isMonicOfDegree_iff` reduces the predicate to a bound on the degree and the coefficient at $n$. The file `Mathlib.Algebra.Polynomial.SpecificDegree` treats degrees $2$ and $3$ over a field: such a polynomial is irreducible exactly when it has no root (`Polynomial.irreducible_iff_roots_eq_zero_of_degree_le_three`), because a nontrivial factorization has a factor of degree $1$.
+
+#### The statements of this section in Mathlib
+
+- `Polynomial.degree_mul`: `(p * q).degree = p.degree + q.degree` over `[NoZeroDivisors R]`.
+- `Polynomial.Monic.degree_mul`: `q.Monic → (p * q).degree = p.degree + q.degree`.
+- `Polynomial.leadingCoeff_add_of_degree_lt`: `p.degree < q.degree → (p + q).leadingCoeff = q.leadingCoeff`.
+- `Polynomial.leadingCoeff_add_of_degree_eq`: `p.degree = q.degree → p.leadingCoeff + q.leadingCoeff ≠ 0 → (p + q).leadingCoeff = p.leadingCoeff + q.leadingCoeff`.
+- `Polynomial.cardPowDegree`: the `AbsoluteValue Fq[X] ℤ` of a finite field `Fq`, computed by `Polynomial.cardPowDegree_apply`.
+- `Polynomial.cardPowDegree_isEuclidean`: `cardPowDegree.IsEuclidean`.
 
 #### Common errors
 

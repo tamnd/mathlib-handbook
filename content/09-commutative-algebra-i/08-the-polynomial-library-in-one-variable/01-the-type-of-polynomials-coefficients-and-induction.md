@@ -15,8 +15,16 @@ modules:
   - Mathlib.Algebra.Polynomial.Identities
   - Mathlib.Algebra.Polynomial.Sequence
 explains:
-  E2: [Polynomial.sum_C_mul_X_pow_eq, Polynomial.ringHom_ext, Polynomial.coeff_X_pow_mul, Polynomial.card_support_le_one_iff_monomial, Polynomial.X_mul_divX_add, Polynomial.degree_pos_induction_on, Polynomial.prod_X_sub_C_nextCoeff, Polynomial.ofCoeffList_coeffList, Polynomial.toFn_comp_ofFn_eq_id, Polynomial.Sequence.span_degreeLE]
+  E2: [Polynomial.sum_C_mul_X_pow_eq, Polynomial.ringHom_ext, Polynomial.coeff_X_pow_mul, Polynomial.card_support_le_one_iff_monomial, Polynomial.X_mul_divX_add, Polynomial.degree_pos_induction_on, Polynomial.prod_X_sub_C_nextCoeff, Polynomial.ofCoeffList_coeffList, Polynomial.toFn_comp_ofFn_eq_id, Polynomial.Sequence.span_degreeLE, Polynomial.Sequence.basis, Polynomial.leadingCoeff_prod, Polynomial.natDegree_prod, Polynomial.natDegree_prod_of_monic, Polynomial.prod_X_sub_C_coeff_card_pred, Polynomial.sum_add, Polynomial.sum_add_index]
   E1: auto
+lower:
+  Polynomial.Sequence.basis: "the basis of R[X] given by a polynomial sequence with unit leading coefficients; the content is Polynomial.Sequence.span_degreeLE"
+  Polynomial.leadingCoeff_prod: "the leading coefficient of a finite product, by induction from the case of two factors"
+  Polynomial.natDegree_prod: "the degree of a finite product without zero divisors, by induction from the case of two factors"
+  Polynomial.natDegree_prod_of_monic: "the form of Polynomial.natDegree_prod for monic factors over any semiring"
+  Polynomial.prod_X_sub_C_coeff_card_pred: "the coefficient form of Polynomial.prod_X_sub_C_nextCoeff, the first relation between roots and coefficients"
+  Polynomial.sum_add: "the additivity of Polynomial.sum in the function, a rule of finite sums"
+  Polynomial.sum_add_index: "the additivity of Polynomial.sum in the polynomial, for a function additive in the coefficient"
 families: []
 requires: [V06.C05]
 reads_with: []
@@ -34,6 +42,33 @@ reviewed_by: []
 This section describes the base of the library: the type `Polynomial R`, its three constructors, the coefficients and the support, finite sums over the support, and the induction principles. It also covers the smaller files that give other views of a polynomial: a basis, a list of coefficients, a vector of coefficients, and a sequence of polynomials of each degree. The degree appears here only where an induction needs it; Section 2 treats it in full.
 
 In this Mathlib, `Polynomial R` is an abbreviation for `AddMonoidAlgebra R ℕ`, the monoid algebra of Chapter 6, Section 8, over the additive monoid $\mathbb{N}$. So a polynomial is a finitely supported function $\mathbb{N} \to R$ with the convolution product, and the general results on monoid algebras apply to it directly. Inside the namespace `Polynomial`, the notation `R[X]` stands for `Polynomial R`. The notation is scoped, so a file must open the namespace or write `open Polynomial` to use it.
+
+### Definitions
+
+**Definition (Basis of a polynomial sequence).** Let $R$ be a domain and let $S_0, S_1, \dots$ be a sequence of polynomials with $\deg S_i = i$ whose leading coefficients are units. Then $(S_i)_{i \in \mathbb{N}}$ is a basis of $R[X]$ over $R$, the basis of the sequence. The monomials $X^i$ give the standard basis; the binomial polynomials $\binom{X}{i}$ over $\mathbb{Q}$ give another.
+
+### Theorems and proofs
+
+**Proposition (Sums are additive).** Let $p, q \in R[X]$ and let $f, g : \mathbb{N} \times R \to S$ with values in a commutative monoid.
+
+1. $\sum_n (f(n, p_n) + g(n, p_n)) = \sum_n f(n, p_n) + \sum_n g(n, p_n)$, the sums being over the support of $p$.
+2. If $f(n, 0) = 0$ and $f(n, a + b) = f(n, a) + f(n, b)$ for all $n, a, b$, then the sum of $f$ over $p + q$ is the sum over $p$ plus the sum over $q$.
+
+*Proof.* Part 1 is the additivity of a finite sum over the fixed set $\operatorname{supp} p$. For part 2, let $T = \operatorname{supp} p \cup \operatorname{supp} q$, which contains $\operatorname{supp}(p + q)$. Since $f(n, 0) = 0$, each of the three sums can be taken over $T$. Over $T$, the term $f(n, p_n + q_n)$ splits as $f(n, p_n) + f(n, q_n)$. $\square$
+
+**Proposition (Degree and leading coefficient of a product).** Let $R$ be a commutative ring without zero divisors and let $f_1, \dots, f_k \in R[X]$.
+
+1. $\operatorname{lc}(\prod_i f_i) = \prod_i \operatorname{lc}(f_i)$.
+2. If no $f_i$ is $0$, then $\deg \prod_i f_i = \sum_i \deg f_i$.
+3. Over any commutative semiring, if every $f_i$ is monic, then $\deg \prod_i f_i = \sum_i \deg f_i$.
+
+*Proof.* By induction on $k$, from the case of two factors. For $f g$, the coefficient at $\deg f + \deg g$ is $\operatorname{lc}(f) \operatorname{lc}(g)$ and all higher coefficients are $0$. Without zero divisors this coefficient is nonzero when $f, g \ne 0$, which gives 1 and 2; when $f$ or $g$ is $0$, both sides of 1 are $0$. For monic factors the coefficient is $1 \cdot 1 = 1$, nonzero in any nontrivial semiring, and in the zero ring all degrees are $0$. $\square$
+
+For instance $(2X + 1)(3X^2 + X)$ over $\mathbb{Z}$ has degree $1 + 2 = 3$ and leading coefficient $2 \cdot 3 = 6$. Over $\mathbb{Z}/6$ the same product has the coefficient $0$ at $X^3$, so part 2 needs the hypothesis on zero divisors.
+
+**Proposition (The coefficient below the top).** Let $R$ be a commutative ring and let $c_1, \dots, c_n \in R$ with $n \geq 1$. Then the coefficient of $X^{n-1}$ in $\prod_{i=1}^{n} (X - c_i)$ is $-\sum_{i} c_i$.
+
+*Proof.* The product is monic of degree $n$. Its coefficient at $X^{n-1}$ is its next coefficient, which is $-\sum_i c_i$ by `Polynomial.prod_X_sub_C_nextCoeff`. $\square$
 
 ### The library around it
 
@@ -97,6 +132,16 @@ Several small files give other descriptions of the same data.
 The list `Polynomial.coeffList` $p$ has length $\deg p + 1$ for $p \ne 0$ and length $0$ for $p = 0$ (`Polynomial.length_coeffList_eq_ite`), and it starts with the leading coefficient (`Polynomial.coeffList_eq_cons_leadingCoeff`). The map `Polynomial.ofCoeffList` reads a list from the constant term upward. So the two do not undo each other: `Polynomial.ofCoeffList_coeffList` says that the composite gives the reverse of $p$, which Section 3 defines. The vector maps are linear. `Polynomial.ofFn_coeff_eq_val_of_lt` says that the coefficient of `ofFn n v` at $i < n$ is $v_i$, so `Polynomial.toFn_comp_ofFn_eq_id` holds: reading the first $n$ coefficients gives $v$ back.
 
 A `Polynomial.Sequence` is a family of polynomials $S_0, S_1, \dots$ with $\deg S_i = i$ (`Polynomial.Sequence.degree_eq`). Over a domain it is linearly independent (`Polynomial.Sequence.linearIndependent`). When all leading coefficients are units, `Polynomial.Sequence.span_degreeLE` says that $S_0, \dots, S_m$ span the polynomials of degree at most $m$, and `Polynomial.Sequence.basis` is the resulting basis of `R[X]`. Proof of the span: by induction on $m$. A polynomial $p$ of degree at most $m$ differs from $(p_m / \operatorname{lc} S_m) S_m$ by a polynomial of degree less than $m$, which lies in the span of $S_0, \dots, S_{m-1}$. The binomial polynomials and the Chebyshev polynomials are examples.
+
+#### The statements of this section in Mathlib
+
+- `Polynomial.Sequence.basis`: for `S : Polynomial.Sequence R` over a domain with `∀ i, IsUnit (S i).leadingCoeff`, a `Module.Basis ℕ R R[X]`.
+- `Polynomial.leadingCoeff_prod`: `(∏ i ∈ s, f i).leadingCoeff = ∏ i ∈ s, (f i).leadingCoeff` over `[NoZeroDivisors R]`.
+- `Polynomial.natDegree_prod`: `(∏ i ∈ s, f i).natDegree = ∑ i ∈ s, (f i).natDegree` when no `f i` is `0`.
+- `Polynomial.natDegree_prod_of_monic`: the same equation when each `f i` is monic.
+- `Polynomial.prod_X_sub_C_coeff_card_pred`: `(∏ i ∈ s, (X - C (f i))).coeff (s.card - 1) = -∑ i ∈ s, f i` for `0 < s.card`.
+- `Polynomial.sum_add`: `(p.sum fun n x ↦ f n x + g n x) = p.sum f + p.sum g`.
+- `Polynomial.sum_add_index`: `(p + q).sum f = p.sum f + q.sum f` under the two hypotheses on `f`.
 
 #### Common errors
 

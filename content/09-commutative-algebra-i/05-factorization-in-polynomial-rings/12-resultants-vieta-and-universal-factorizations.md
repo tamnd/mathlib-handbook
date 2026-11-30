@@ -11,6 +11,9 @@ modules:
 explains:
   E2: [Polynomial.resultant, Polynomial.sylvester, Polynomial.exists_mul_add_mul_eq_C_resultant, Polynomial.resultant_eq_zero_iff, Polynomial.resultant_eq_prod_roots_sub, Polynomial.discr, Polynomial.coeff_eq_esymm_roots_of_splits, Polynomial.UniversalFactorizationRing]
   E1: auto
+lower:
+  Polynomial.resultant: "a construction of elimination theory, the determinant of Polynomial.sylvester; this chapter uses it only through Polynomial.exists_mul_add_mul_eq_C_resultant and Polynomial.resultant_eq_zero_iff"
+  Polynomial.discr: "a construction from the resultant of a polynomial and its derivative by Polynomial.resultant_deriv; its main use, the discriminant of a number field, is in Volume 10, Chapter 4"
 families: []
 requires: [V06.C05, V07.C04, V09.C01]
 reads_with: []
@@ -41,6 +44,10 @@ which is `Polynomial.exists_mul_add_mul_eq_C_resultant`. So the resultant lies i
 $$\operatorname{Res}(f, g) = 0 \iff (f \neq 0 \text{ or } g \neq 0) \text{ and } f, g \text{ are not coprime},$$
 which is `Polynomial.resultant_eq_zero_iff`. For a monic $f$ over any commutative ring, the resultant is a unit exactly when $f$ and $g$ are coprime, `Polynomial.isUnit_resultant_iff_isCoprime`.
 
+**Definition (Resultant).** Let $R$ be a commutative ring, $f, g \in R[X]$, and $m, n \in \mathbb{N}$. The resultant $\operatorname{Res}_{m, n}(f, g) \in R$ is the determinant of the Sylvester matrix of size $m + n$, the matrix of the map $(p, q) \mapsto f p + g q$ above. The default sizes are $m = \deg f$ and $n = \deg g$, and they give the usual resultant $\operatorname{Res}(f, g)$. The resultant is a single element of $R$ that detects a common factor of $f$ and $g$ without a computation of their roots.
+
+- `Polynomial.resultant`: `f.resultant g m n` is the determinant of `Polynomial.sylvester f g m n`, and `m` and `n` default to the natural degrees.
+
 **Computation rules.** The resultant changes by a sign under exchange of the arguments, `Polynomial.resultant_comm`, $\operatorname{Res}(f, g) = (-1)^{mn} \operatorname{Res}(g, f)$. It is multiplicative in each argument, `Polynomial.resultant_mul_left` and `Polynomial.resultant_mul_right`, with versions for powers and finite products. The resultant with a linear polynomial is an evaluation, `Polynomial.resultant_X_sub_C_right`: $\operatorname{Res}(f, X - r) = (-1)^m f(r)$. Adding a multiple of $f$ to $g$ does not change the resultant, `Polynomial.resultant_add_mul_left`, and this lets one compute resultants by a Euclidean algorithm. The resultant commutes with ring homomorphisms, `Polynomial.resultant_map_map`, and with the Taylor shift, `Polynomial.resultant_taylor`. When $f$ splits, the resultant is a product of values:
 $$\operatorname{Res}(f, g) = a^n \prod_{f(\alpha) = 0} g(\alpha),$$
 where $a$ is the leading coefficient of $f$, which is `Polynomial.resultant_eq_prod_eval`. When $f$ and $g$ are monic and split over a field, `Polynomial.resultant_eq_prod_roots_sub` gives $\prod_{i, j} (\alpha_i - \beta_j)$. The proofs of these formulas use `Polynomial.induction_of_Splits_of_injective_of_surjective`, which reduces a statement to the case of split polynomials.
@@ -48,6 +55,10 @@ where $a$ is the leading coefficient of $f$, which is `Polynomial.resultant_eq_p
 **The discriminant.** The discriminant `Polynomial.discr f` is defined from the Sylvester matrix of $f$ and $f'$. The relation with the resultant is
 $$\operatorname{Res}(f, f') = (-1)^{n(n-1)/2} \, a \, \operatorname{disc}(f),$$
 for $f$ of degree $n > 0$ with leading coefficient $a$, which is `Polynomial.resultant_deriv`. The small cases are explicit: `Polynomial.discr_of_degree_eq_one` gives $1$, `Polynomial.discr_of_degree_eq_two` gives $b^2 - 4ac$, and `Polynomial.discr_of_degree_eq_three` gives the formula for cubics.
+
+**Definition (Discriminant).** Let $f \in R[X]$ have degree $n > 0$ and leading coefficient $a$. The discriminant $\operatorname{disc}(f) \in R$ is a signed determinant built from the coefficients of $f$ and $f'$, and it satisfies the identity above. It is a polynomial expression in the coefficients of $f$ that tests for multiple roots: for $f = a X^2 + b X + c$ it is $b^2 - 4ac$. The sign is chosen so that a real polynomial with only real roots has $\operatorname{disc}(f) \ge 0$.
+
+- `Polynomial.discr`: `f.discr` is the discriminant, with `Polynomial.resultant_deriv` as its link to the resultant of `f` and its derivative.
 
 **Vieta's formulas.** The module `Mathlib.RingTheory.Polynomial.Vieta` expands products of linear factors. For a multiset $s$ of elements of $R$,
 $$\prod_{r \in s} (X + r) = \sum_{j=0}^{|s|} e_j(s) X^{|s| - j},$$

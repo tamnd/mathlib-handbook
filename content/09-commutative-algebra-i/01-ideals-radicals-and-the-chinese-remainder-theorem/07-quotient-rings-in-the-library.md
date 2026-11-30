@@ -12,8 +12,20 @@ modules:
   - Mathlib.RingTheory.Ideal.Cotangent
   - Mathlib.RingTheory.Ideal.CotangentBaseChange
 explains:
-  E2: [Ideal.Quotient.lift, Ideal.Quotient.eq, Ideal.Quotient.maximal_ideal_iff_isField_quotient, Ideal.Quotient.isDomain_iff_prime, DoubleQuot.quotQuotEquivQuotOfLE, IsNilpotent.isUnit_quotient_mk_iff, Ideal.quotEquivPowQuotPowSucc, Ideal.toCotangent_eq_zero]
+  E2: [Ideal.Quotient.lift, Ideal.Quotient.eq, Ideal.Quotient.maximal_ideal_iff_isField_quotient, Ideal.Quotient.isDomain_iff_prime, DoubleQuot.quotQuotEquivQuotOfLE, IsNilpotent.isUnit_quotient_mk_iff, Ideal.quotEquivPowQuotPowSucc, Ideal.toCotangent_eq_zero, Ideal.instHasQuotient, Ideal.Quotient.mk, Ideal.Quotient.commRing, Ideal.quotEquivOfEq, RingHom.quotientKerEquivRange, RingHom.quotientKerEquivRangeS, Ideal.Quotient.factorPow, Submodule.factorPow, Ideal.tensorCotangentHom, Ideal.tensorCotangentEquiv]
   E1: auto
+lower:
+  Ideal.Quotient.lift: "the universal property of the quotient ring, the step of the first isomorphism theorem RingHom.quotientKerEquivOfSurjective of Section 10"
+  Ideal.instHasQuotient: "the instance that gives the notation R / I for the quotient ring, whose E3 treatment is Ideal.Quotient.ring in Section 10"
+  Ideal.Quotient.mk: "the quotient map of the quotient ring, part of the E3 treatment of Ideal.Quotient.ring in Section 10"
+  Ideal.Quotient.commRing: "the commutative form of the E3 structure Ideal.Quotient.ring of Section 10"
+  Ideal.quotEquivOfEq: "a device of the library to replace one ideal by an equal one in a quotient type, empty on paper"
+  RingHom.quotientKerEquivRange: "the form of the first isomorphism theorem RingHom.quotientKerEquivOfSurjective with the range as target"
+  RingHom.quotientKerEquivRangeS: "the form of RingHom.quotientKerEquivRange for a semiring as target"
+  Ideal.Quotient.factorPow: "the case of the ideals I ^ m and I ^ n of the factor map Ideal.Quotient.factor"
+  Submodule.factorPow: "the form of Ideal.Quotient.factorPow for the quotients M / I ^ n M of a module"
+  Ideal.tensorCotangentHom: "the comparison map of a base change of the cotangent module Ideal.Cotangent"
+  Ideal.tensorCotangentEquiv: "the flat case of Ideal.tensorCotangentHom, a base change rule for the cotangent module"
 families: []
 requires: [V06.C02, V06.C03, V07.C01, V07.C02]
 reads_with: []
@@ -36,13 +48,29 @@ The last part of the section treats the cotangent module $I/I^2$. It is a module
 
 #### The quotient ring and its universal property
 
-The module `Mathlib.RingTheory.Ideal.Quotient.Defs` defines the ring `R ⧸ I` through the instance `Ideal.instHasQuotient`, with the ring structures `Ideal.Quotient.ring` and `Ideal.Quotient.commRing`. The quotient map is the ring homomorphism `Ideal.Quotient.mk I : R →+* R ⧸ I`, and `Ideal.Quotient.mk_surjective` says that it is onto. For a noncommutative ring the ideal must be two-sided, so many statements carry the hypothesis `[I.IsTwoSided]`. In a commutative ring an instance supplies it.
+**Definition (Quotient ring).** Let $I$ be a two-sided ideal of a ring $R$. The quotient ring $R/I$ is the set of cosets $x + I$, with $(x + I) + (y + I) = (x + y) + I$ and $(x + I)(y + I) = x y + I$.
+
+The quotient ring is the ring in which the elements of $I$ become $0$. The module `Mathlib.RingTheory.Ideal.Quotient.Defs` defines the type `R ⧸ I` through the instance `Ideal.instHasQuotient`, which gives the notation `⧸` for an ideal, with the ring structure `Ideal.Quotient.ring`.
+
+**Definition (Quotient map).** The quotient map $\pi : R \to R/I$ sends $x$ to $x + I$. It is a surjective ring homomorphism with kernel $I$.
+
+The quotient map moves each computation in $R$ to $R/I$. In Mathlib it is the ring homomorphism `Ideal.Quotient.mk I : R →+* R ⧸ I`, and `Ideal.Quotient.mk_surjective` says that it is onto.
+
+**Proposition.** If $R$ is commutative, then $R/I$ is commutative.
+
+*Proof.* For all $x, y$, $(x + I)(y + I) = x y + I = y x + I = (y + I)(x + I)$. $\square$
+
+This is the instance `Ideal.Quotient.commRing`. For a noncommutative ring the ideal must be two-sided, so many statements carry the hypothesis `[I.IsTwoSided]`. In a commutative ring an instance supplies it.
 
 **Theorem.** `Ideal.Quotient.eq`: $\bar x = \bar y$ in $R/I$ if and only if $x - y \in I$. `Ideal.Quotient.lift`: a ring homomorphism $f : R \to S$ with $f(I) = 0$ factors as $f = \bar f \circ \pi$ through a unique $\bar f : R/I \to S$.
 
 *Proof.* The quotient is the quotient of the additive group by the subgroup $I$, so the first statement is the definition of the cosets. For the second, put $\bar f(\bar x) = f(x)$. If $\bar x = \bar y$, then $x - y \in I$ and $f(x) - f(y) = f(x - y) = 0$, so $\bar f$ is well defined. It is a ring homomorphism since $f$ and $\pi$ are. It is unique because $\pi$ is onto. $\square$
 
-The computation rule is `Ideal.Quotient.lift_mk`, and the uniqueness is `Ideal.Quotient.ringHom_ext`: two maps out of `R ⧸ I` agree when they agree after `Ideal.Quotient.mk I`. A proof that two such maps are equal usually starts with `Ideal.Quotient.ringHom_ext`. When $I \le J$, the map `Ideal.Quotient.factor` sends $R/I$ onto $R/J$, with `Ideal.Quotient.factor_mk`. An equality of ideals $I = J$ gives the isomorphism `Ideal.quotEquivOfEq`. This avoids a rewrite inside the type `R ⧸ I`, which often fails.
+The computation rule is `Ideal.Quotient.lift_mk`, and the uniqueness is `Ideal.Quotient.ringHom_ext`: two maps out of `R ⧸ I` agree when they agree after `Ideal.Quotient.mk I`. A proof that two such maps are equal usually starts with `Ideal.Quotient.ringHom_ext`. When $I \le J$, the map `Ideal.Quotient.factor` sends $R/I$ onto $R/J$, with `Ideal.Quotient.factor_mk`. **Proposition.** If $I = J$, then the map $x + I \mapsto x + J$ is a ring isomorphism $R/I \cong R/J$.
+
+*Proof.* The quotient map $R \to R/J$ kills $I = J$, so it factors through $R/I$ by `Ideal.Quotient.lift`. In the same way $R/J \to R/I$ exists. Both composites are the identity on the classes $x + I$ and $x + J$. $\square$
+
+This is `Ideal.quotEquivOfEq`. On paper the statement is empty, but in Lean the types `R ⧸ I` and `R ⧸ J` are different types. The isomorphism avoids a rewrite inside the type `R ⧸ I`, which often fails.
 
 The module `Mathlib.RingTheory.Ideal.Quotient.Basic` gives the facts that link the quotient and the ideal.
 
@@ -78,6 +106,12 @@ Here $\bar J$ is the image `Ideal.map (Ideal.Quotient.mk I) J`. The ideals of $R
 
 *Proof.* The map $\bar f$ of `Ideal.Quotient.lift` is onto since $f$ is, and $\bar f(\bar x) = 0$ means $x \in \ker f$, so $\bar f$ is injective. For the second statement, apply the first to the factor map $R/I \to R/J$. It is onto, and its kernel is $J/I$, which is the image of $J$ (`Ideal.Quotient.factor_ker`). $\square$
 
+**Proposition.** For each ring homomorphism $f : R \to S$, $R/\ker f \cong f(R)$, where the image $f(R)$ is a subring of $S$. If $S$ is only a semiring, the same holds with $f(R)$ as a subsemiring.
+
+*Proof.* The map $f$ with the target restricted to $f(R)$ is a surjective ring homomorphism with the same kernel. Apply `RingHom.quotientKerEquivOfSurjective` to it. $\square$
+
+This is `RingHom.quotientKerEquivRange` for a ring $S$, with the subring `f.range`, and `RingHom.quotientKerEquivRangeS` for a semiring $S$, with the subsemiring `f.rangeS`.
+
 The algebra structure on `A ⧸ I` is the instance `Ideal.Quotient.algebra`, and `Ideal.Quotient.algebraMap_eq` says that the algebra map of `R ⧸ I` over $R$ is `Ideal.Quotient.mk I`. The quotient map as an algebra map is `Ideal.Quotient.mkₐ`, and the lift is `Ideal.Quotient.liftₐ`. The Chinese remainder maps `Ideal.quotientInfToPiQuotient` and `Ideal.quotientInfRingEquivPiQuotient` also live in this module, with their proofs in Section 3.
 
 #### Units and nilpotents in quotients
@@ -92,7 +126,11 @@ The lemma `Ideal.Quotient.isUnit_mk_pow_iff_isUnit_mk` gives the same for $R/I^n
 
 #### Quotients by powers
 
-For $n \le m$ the inclusion $I^m \le I^n$ gives the factor map `Ideal.Quotient.factorPow` from $R/I^m$ to $R/I^n$, and `Ideal.Quotient.factorPowSucc` is the step $R/I^{n+1} \to R/I^n$. The module `Mathlib.RingTheory.Ideal.Quotient.PowTransition` defines these maps, with the module forms `Submodule.factorPow` for $M/I^n M$. The inclusion `Submodule.powSMulQuotInclusion` embeds $I^a N / I^{a+b} N$ in $M / I^{a+b} N$, and `Submodule.powSMulQuotInclusion_injective` says that it is injective. These maps form the inverse system whose limit is the $I$-adic completion.
+**Proposition.** Let $I$ be a two-sided ideal and $n \le m$. Then $x + I^m \mapsto x + I^n$ is a well defined surjective ring homomorphism $R/I^m \to R/I^n$. For an $R$-module $M$ and $m \le n$, the same formula gives a surjective $R$-linear map $M/I^n M \to M/I^m M$.
+
+*Proof.* Since $I^m = I^n I^{m - n} \subseteq I^n$, the quotient map $R \to R/I^n$ kills $I^m$, and it factors through $R/I^m$ by `Ideal.Quotient.lift`. It is onto since the quotient map is onto. For modules, $I^n M \subseteq I^m M$ for $m \le n$, and the same argument applies to the quotient of modules. $\square$
+
+The ring map is `Ideal.Quotient.factorPow`, and `Ideal.Quotient.factorPowSucc` is the step $R/I^{n+1} \to R/I^n$. The module map is `Submodule.factorPow`, with the target `M ⧸ I ^ m • ⊤`. Both are in the module `Mathlib.RingTheory.Ideal.Quotient.PowTransition`. The inclusion `Submodule.powSMulQuotInclusion` embeds $I^a N / I^{a+b} N$ in $M / I^{a+b} N$, and `Submodule.powSMulQuotInclusion_injective` says that it is injective. These maps form the inverse system whose limit is the $I$-adic completion.
 
 The module `Mathlib.RingTheory.Ideal.IsPrincipalPowQuotient` treats a principal ideal $I = (\pi) \ne 0$ in a domain.
 
@@ -118,7 +156,13 @@ The instance `Ideal.instModuleQuotientCotangent` gives the $R/I$-module structur
 
 For a local ring $R$ with maximal ideal $\mathfrak{m}$ and residue field $k$, `IsLocalRing.CotangentSpace R` is the $k$-vector space $\mathfrak{m}/\mathfrak{m}^2$. When $R$ is Noetherian, `IsLocalRing.rank_cotangentSpace_eq_spanrank_maximalIdeal` says that its dimension is the least number of generators of $\mathfrak{m}$, and `IsLocalRing.finrank_cotangentSpace_le_one_iff` says that the dimension is at most $1$ if and only if $\mathfrak{m}$ is principal. The proofs use Nakayama's lemma: `IsLocalRing.CotangentSpace.span_image_eq_top_iff` says that elements of $\mathfrak{m}$ generate $\mathfrak{m}$ if and only if their classes span $\mathfrak{m}/\mathfrak{m}^2$. These facts lead to the definition of a regular local ring.
 
-The module `Mathlib.RingTheory.Ideal.CotangentBaseChange` treats a flat base change $R \to T$. The map `Ideal.tensorCotangentHom` goes from $T \otimes_R I/I^2$ to the cotangent module of the extended ideal of $T \otimes_R S$. It is onto (`Ideal.tensorCotangentHom_surjective`), and it is injective when $T$ is flat (`Ideal.tensorCotangentHom_injective_of_flat`). The isomorphism is `Ideal.tensorCotangentEquiv`.
+The module `Mathlib.RingTheory.Ideal.CotangentBaseChange` treats a base change. Let $S$ and $T$ be $R$-algebras, $I$ an ideal of $S$, and $J$ the ideal of $T \otimes_R S$ generated by the elements $1 \otimes x$ with $x \in I$.
+
+**Proposition.** The rule $t \otimes \bar x \mapsto \overline{t \otimes x}$ gives a surjective $T$-linear map $T \otimes_R I/I^2 \to J/J^2$. If $T$ is flat over $R$, it is an isomorphism.
+
+*Proof idea.* The map is well defined since $x \in I^2$ gives $t \otimes x \in J^2$. It is onto, since $J$ is generated over $T \otimes_R S$ by the $1 \otimes x$, and $J/J^2$ is killed by $J$, so the classes $\overline{t \otimes x}$ span $J/J^2$. If $T$ is flat, $T \otimes_R I \to T \otimes_R S$ is injective with image $J$, and $T \otimes_R I^2$ maps onto $J^2$. Then $T \otimes_R I/I^2 \cong (T \otimes_R I)/(T \otimes_R I^2) \cong J/J^2$ by the exactness of $T \otimes_R -$. $\square$
+
+The map is `Ideal.tensorCotangentHom`. It is onto by `Ideal.tensorCotangentHom_surjective`, and injective for a flat $T$ by `Ideal.tensorCotangentHom_injective_of_flat`. The isomorphism under `[Module.Flat R T]` is `Ideal.tensorCotangentEquiv`.
 
 #### Common errors
 

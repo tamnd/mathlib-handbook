@@ -11,8 +11,15 @@ modules:
   - Mathlib.RingTheory.Localization.FractionRing
 explains:
   E3: [IsLocalization, "IsLocalization.mk'", IsLocalization.lift, IsFractionRing]
-  E2: [IsLocalization.map_units, IsLocalization.surj, IsLocalization.exists_of_eq, "IsLocalization.mk'_spec", "IsLocalization.mk'_surjective", "IsLocalization.mk'_eq_iff_eq", IsLocalization.lift_eq, IsLocalization.lift_unique, IsLocalization.lift_comp, IsLocalization.map_eq_zero_iff, "IsLocalization.mk'_eq_zero_iff", IsLocalization.algEquiv, Localization.isLocalization, "Localization.mk_eq_mk'", Localization.add_mk, IsLocalization.Away, IsLocalization.Away.invSelf, IsLocalization.Away.mul_invSelf, IsLocalization.Away.algebraMap_isUnit, IsLocalization.Away.surj, IsLocalization.Away.lift, Localization.AtPrime, IsLocalization.AtPrime, Ideal.primeCompl, IsLocalization.injective, IsLocalization.uniqueOfZeroMem, IsLocalization.to_map_eq_zero_iff]
+  E2: [IsLocalization.map_units, IsLocalization.surj, IsLocalization.exists_of_eq, "IsLocalization.mk'_spec", "IsLocalization.mk'_surjective", "IsLocalization.mk'_eq_iff_eq", IsLocalization.lift_eq, IsLocalization.lift_unique, IsLocalization.lift_comp, IsLocalization.map_eq_zero_iff, "IsLocalization.mk'_eq_zero_iff", IsLocalization.algEquiv, Localization.isLocalization, "Localization.mk_eq_mk'", Localization.add_mk, IsLocalization.Away, IsLocalization.Away.invSelf, IsLocalization.Away.mul_invSelf, IsLocalization.Away.algebraMap_isUnit, IsLocalization.Away.surj, IsLocalization.Away.lift, Localization.AtPrime, IsLocalization.AtPrime, Ideal.primeCompl, IsLocalization.injective, IsLocalization.uniqueOfZeroMem, IsLocalization.to_map_eq_zero_iff, FractionRing, IsFractionRing.algEquiv, IsLocalization.ringEquivOfRingEquiv, Rat.isFractionRing]
   E1: auto
+lower:
+  FractionRing: "the standard model of the predicate IsFractionRing, which is the E3 definition of this section"
+  IsFractionRing.algEquiv: "a short consequence of IsFractionRing.self_iff_nonZeroDivisors_le_isUnit, used to show that taking fractions twice adds nothing"
+  IsLocalization.ringEquivOfRingEquiv: "a transport of structure through IsLocalization.lift in both directions"
+  Localization.AtPrime: "the standard model of the localization at a prime, a special case of Localization; the E3 result about it is Localization.AtPrime.isLocalRing in Section 2"
+  Rat.isFractionRing: "an instance for one example, the integers and the rationals, checked from the three conditions of IsLocalization"
+  IsLocalization.algEquiv: "the uniqueness of localizations up to isomorphism, a direct consequence of IsLocalization.lift and its uniqueness"
 families: []
 requires: [V09.C01, V06.C02, V06.C03]
 reads_with: ["MIL"]
@@ -138,6 +145,22 @@ By the uniqueness in the universal property, any two localizations at $S$ are is
 *Proof.* (1) No element of $R^{\circ}$ is a zero divisor, so $g$ is injective by the kernel theorem and the characteristic property. (2) For a domain, $R^{\circ} = R \setminus \{0\}$ does not contain $0$, so $K \ne 0$ by the kernel theorem. Let $z = g(a) g(s)^{-1}$ be nonzero. Then $a \ne 0$, so $a \in R^{\circ}$ and $g(a)$ is a unit. The inverse of $z$ is $g(s) g(a)^{-1}$. Also $K$ is commutative. So $K$ is a field. (3) If $g$ is an isomorphism, each $g(s)$ with $s \in R^{\circ}$ is a unit, so $s$ is a unit. Conversely, if each $s \in R^{\circ}$ is a unit, then the identity $R \to R$ satisfies the three conditions: (1) is the hypothesis, (2) holds with $s = 1$, and (3) holds with $u = 1$. By the characteristic property, $K \cong R$ over $R$, so $g$ is an isomorphism. $\square$
 
 The Lean form of (3) is `IsFractionRing.self_iff_nonZeroDivisors_le_isUnit`. Section 5 of this chapter gives more of the API.
+
+**Definition (The total ring of fractions).** The total ring of fractions of $R$ is the localization $(R^{\circ})^{-1} R$ of the construction above, at the set $R^{\circ}$ of non-zero-divisors.
+
+This is `FractionRing R`, an abbreviation for `Localization (nonZeroDivisors R)`, so it is one model among all the rings `K` with `IsFractionRing R K`.
+
+**Corollary.** Let $K$ be a total ring of fractions of $R$, and let $L$ be a total ring of fractions of $K$. Then the map $K \to L$ is an isomorphism.
+
+*Proof.* Let $x \in K$ be a non-zero-divisor, and write $x = g(a) g(s)^{-1}$. Then $g(a) = x g(s)$ is a non-zero-divisor of $K$, so $a$ is a non-zero-divisor of $R$, since $g$ is injective by (1). So $g(a)$ is a unit, and $x$ is a unit. Now part (3), applied to $K$, gives the claim. $\square$
+
+This is `IsFractionRing.algEquiv`, an isomorphism of $K$-algebras.
+
+**Proposition (Transport along an isomorphism).** Let $j : R \to P$ be a ring isomorphism with $j(M) = T$, let $S$ be a localization of $R$ at $M$, and let $Q$ be a localization of $P$ at $T$. Then $S \cong Q$ by an isomorphism that sends $a/m$ to $j(a)/j(m)$.
+
+*Proof.* The composite $R \to P \to Q$ sends $M$ to units, so the universal property gives $h : S \to Q$ with $h(a/m) = j(a)/j(m)$. The same argument with $j^{-1}$ gives a map $Q \to S$. Both composites are the identity on the elements $a/1$, so they are the identity by the uniqueness in the universal property. $\square$
+
+This is `IsLocalization.ringEquivOfRingEquiv`, where the hypothesis $j(M) = T$ is an equation of submonoids.
 
 ### Examples
 

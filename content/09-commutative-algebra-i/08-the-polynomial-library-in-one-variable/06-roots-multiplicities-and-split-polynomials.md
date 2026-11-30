@@ -7,8 +7,17 @@ modules:
   - Mathlib.Algebra.Polynomial.RuleOfSigns
   - Mathlib.Algebra.Polynomial.Sturm.Sequence
 explains:
-  E2: [Polynomial.roots_mul, Polynomial.count_roots, Polynomial.card_roots', Polynomial.C_leadingCoeff_mul_prod_multiset_X_sub_C, Polynomial.zero_of_eval_zero, Polynomial.splits_iff_card_roots, Polynomial.Splits.eval_eq_prod_roots, Polynomial.Splits.nextCoeff_eq_neg_sum_roots_of_monic, Polynomial.dvd_of_mem_sturmSeq]
+  E2: [Polynomial.roots_mul, Polynomial.count_roots, Polynomial.card_roots', Polynomial.C_leadingCoeff_mul_prod_multiset_X_sub_C, Polynomial.zero_of_eval_zero, Polynomial.splits_iff_card_roots, Polynomial.Splits.eval_eq_prod_roots, Polynomial.Splits.nextCoeff_eq_neg_sum_roots_of_monic, Polynomial.dvd_of_mem_sturmSeq, Polynomial.sturmSeq_cons, Polynomial.sturmSeq_eq_nil_iff, Polynomial.sturmSeq_mul_left, Polynomial.sturmSeq_zero_left, Polynomial.sturmSeq_zero_right, Polynomial.zero_notMem_sturmSeq]
   E1: auto
+lower:
+  Polynomial.C_leadingCoeff_mul_prod_multiset_X_sub_C: "the factorization of a polynomial with as many roots as its degree, a degree count"
+  Polynomial.dvd_of_mem_sturmSeq: "a common divisor of the first two terms divides the whole Sturm sequence, by induction on the recursion"
+  Polynomial.sturmSeq_cons: "the recursion step of Polynomial.sturmSeq, its defining equation"
+  Polynomial.sturmSeq_eq_nil_iff: "the Sturm sequence is empty exactly when the first polynomial is zero, read off the definition"
+  Polynomial.sturmSeq_mul_left: "a common nonzero factor passes through the Sturm sequence, by induction on the recursion"
+  Polynomial.sturmSeq_zero_left: "the base case of Polynomial.sturmSeq, its defining equation"
+  Polynomial.sturmSeq_zero_right: "the Sturm sequence with second term zero, one step of the recursion"
+  Polynomial.zero_notMem_sturmSeq: "no term of the Sturm sequence is zero, by induction on the recursion"
 families: []
 requires: [V06.C05]
 reads_with: []
@@ -26,6 +35,28 @@ reviewed_by: []
 Section 5 defined the multiplicity of a root through division by $X - a$. Over a commutative domain $R$, the roots of a nonzero polynomial $p$ with their multiplicities form a finite multiset of size at most $\deg p$. The library stores this multiset as `Polynomial.roots`. Most facts about roots are statements about this multiset: the roots of a product are the sum of the multisets, and a polynomial with $\deg p$ roots is the product of its leading coefficient and the factors $X - a$.
 
 A polynomial that is such a product is said to split. The file `Mathlib.Algebra.Polynomial.Splits` defines the predicate `Polynomial.Splits` for a polynomial over any semiring, and it gives the formulas for the value, the coefficients and the derivative of a split polynomial in terms of its roots. Two short files treat real roots: the rule of signs bounds the number of positive roots by the sign changes of the coefficients, and the Sturm sequence is a list of remainders that counts real roots.
+
+### Definitions
+
+**Definition (Sturm sequence).** Let $K$ be a field and $p, q \in K[X]$. The Sturm sequence of $(p, q)$ is the list defined by recursion on the degree: it is empty if $p = 0$, and otherwise it is $p$ followed by the Sturm sequence of $(q, -(p \bmod q))$. The recursion ends because $\deg(p \bmod q) < \deg q$ for $q \ne 0$, and the pair $(q, 0)$ gives the list $[q]$. With $q = p'$ it is the classical sequence of Sturm.
+
+For example, over $\mathbb{Q}$ with $p = X^2 - 2$ and $q = p' = 2X$, the remainder is $-(X^2 - 2) \bmod 2X = 2$, and $-(2X \bmod 2) = 0$. So the list is $[X^2 - 2, 2X, 2]$. At $x = -2$ its values $2, -4, 2$ change sign twice, at $x = 2$ the values $2, 4, 2$ do not change sign, and $2 - 0 = 2$ is the number of roots $\pm \sqrt{2}$ in $(-2, 2]$.
+
+### Theorems and proofs
+
+**Proposition (Factoring out all roots).** Let $R$ be a domain and $p \in R[X]$ with $\# \operatorname{roots}(p) = \operatorname{natDeg}(p)$. Then $p = \operatorname{lc}(p) \prod_{a \in \operatorname{roots}(p)} (X - a)$.
+
+*Proof.* The monic product $P = \prod_{a} (X - a)$ divides $p$ (`Polynomial.prod_multiset_X_sub_C_dvd`), so $p = P g$. Degrees add over a domain: $\operatorname{natDeg} g = \operatorname{natDeg} p - \# \operatorname{roots}(p) = 0$, so $g$ is a constant $C(c)$. Comparing leading coefficients gives $c = \operatorname{lc}(p)$. $\square$
+
+**Proposition (Basic rules of the Sturm sequence).** Let $K$ be a field and $p, q, r \in K[X]$.
+
+1. If $p \ne 0$, the sequence of $(p, q)$ is $p$ followed by the sequence of $(q, -(p \bmod q))$; the sequence of $(0, q)$ is empty, and it is empty only for $p = 0$.
+2. The sequence of $(p, 0)$ is $[p]$ for $p \ne 0$.
+3. No element of a Sturm sequence is $0$.
+4. A common divisor of $p$ and $q$ divides every element of the sequence of $(p, q)$.
+5. If $r \ne 0$, the sequence of $(rp, rq)$ is the sequence of $(p, q)$ with every element multiplied by $r$.
+
+*Proof.* Part 1 is the definition, and part 2 is part 1 followed by the empty sequence of $(0, -(p \bmod 0))$. Parts 3, 4 and 5 go by induction along the recursion. For 3, a new element $p$ is added only when $p \ne 0$. For 4, if $d \mid p$ and $d \mid q$, then $d$ divides $-(p \bmod q) = -(p - q\,(p / q))$, so the hypothesis passes to the next pair. For 5, $rp \ne 0$ when $p \ne 0$, and division with remainder by $rq$ gives $(rp) \bmod (rq) = r\,(p \bmod q)$, because $rp = (p / q)(rq) + r\,(p \bmod q)$ with $\deg(r\,(p \bmod q)) < \deg(rq)$. $\square$
 
 ### The library around it
 
@@ -101,6 +132,16 @@ For a polynomial $P$ over a linearly ordered ring, `Polynomial.signVariations` $
 The file `Mathlib.Algebra.Polynomial.Sturm.Sequence` defines `Polynomial.sturmSeq` $p$ $q$ over a field. It is the list of remainders of a Euclidean algorithm with a change of sign. `Polynomial.sturmSeq_cons` says that for $p \ne 0$ the list is $p$ followed by `sturmSeq q (-p % q)`, and `Polynomial.sturmSeq_zero_left` says that the list for $p = 0$ is empty. So the list starts with $p$ (`Polynomial.head?_sturmSeq`), and no element is zero (`Polynomial.ne_zero_of_mem_sturmSeq`).
 
 The lemma `Polynomial.dvd_of_mem_sturmSeq` says that a common divisor $d$ of $p$ and $q$ divides every element of the list. Proof: induction with `Polynomial.sturmSeq.induct`. If $d \mid p$ and $d \mid q$, then $d$ divides $-p \% q = -(p - q\,(p / q))$, so the hypothesis holds for the next pair. The lemma `Polynomial.sturmSeq_mul_left` says that multiplying $p$ and $q$ by $r \ne 0$ multiplies every element by $r$. With $q = p'$, the last element of the list is a greatest common divisor of $p$ and $p'$, and the sign changes of the list at two points count the distinct real roots between them.
+
+#### The statements of this section in Mathlib
+
+- `Polynomial.C_leadingCoeff_mul_prod_multiset_X_sub_C`: `p.roots.card = p.natDegree → C p.leadingCoeff * (p.roots.map fun a ↦ X - C a).prod = p`.
+- `Polynomial.sturmSeq_cons`: `p ≠ 0 → p.sturmSeq q = p :: q.sturmSeq (-p % q)`.
+- `Polynomial.sturmSeq_zero_left`: `sturmSeq 0 q = []`, and `Polynomial.sturmSeq_eq_nil_iff`: `p.sturmSeq q = [] ↔ p = 0`.
+- `Polynomial.sturmSeq_zero_right`: `p.sturmSeq 0 = if p = 0 then [] else [p]`.
+- `Polynomial.zero_notMem_sturmSeq`: `0 ∉ p.sturmSeq q`.
+- `Polynomial.dvd_of_mem_sturmSeq`: `d ∣ p → d ∣ q → s ∈ p.sturmSeq q → d ∣ s`.
+- `Polynomial.sturmSeq_mul_left`: `r ≠ 0 → (r * p).sturmSeq (r * q) = (p.sturmSeq q).map (r * ·)`.
 
 #### Common errors
 

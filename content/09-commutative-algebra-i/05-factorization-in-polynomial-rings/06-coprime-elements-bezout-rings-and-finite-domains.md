@@ -12,8 +12,12 @@ modules:
   - Mathlib.RingTheory.IntegralDomain
   - Mathlib.RingTheory.Fintype
 explains:
-  E2: [IsCoprime.mul_dvd, IsCoprime.dvd_of_dvd_mul_left, IsCoprime.pow, exists_sum_eq_one_iff_pairwise_coprime, IsBezout.iff_span_pair_isPrincipal, EuclideanDomain.span_gcd, Finite.isField_of_domain, sum_hom_units_eq_zero]
+  E2: [IsCoprime.mul_dvd, IsCoprime.dvd_of_dvd_mul_left, IsCoprime.pow, exists_sum_eq_one_iff_pairwise_coprime, IsBezout.iff_span_pair_isPrincipal, EuclideanDomain.span_gcd, Finite.isField_of_domain, sum_hom_units_eq_zero, Fintype.fieldOfDomain, DivisorChain.exists_chain_of_prime_pow]
   E1: auto
+lower:
+  DivisorChain.exists_chain_of_prime_pow: "a basic fact on the order of divisibility in Associates, used to compare the factorizations in two monoids through an order isomorphism of divisors"
+  Fintype.fieldOfDomain: "the data form of Finite.isField_of_domain: the Field structure that the proposition gives"
+  IsBezout.iff_span_pair_isPrincipal: "a reduction of the definition IsBezout to ideals with two generators, by induction on the number of generators"
 families: []
 requires: [V06.C03, V06.C06, V09.C01]
 reads_with: []
@@ -75,9 +79,15 @@ The module `Mathlib.RingTheory.Int.Basic` specializes to $\mathbb Z$. `Int.prime
 
 The module `Mathlib.RingTheory.ChainOfDivisors` works in the monoid `Associates M`, where divisibility is a partial order. `DivisorChain.exists_chain_of_prime_pow` says that the divisors of $p^n$ for a prime $p$ form a chain $1 < p < p^2 < \dots < p^n$, and `DivisorChain.isPrimePow_of_has_chain` is the converse in a unique factorization monoid: an element whose divisors form a chain of length $n$ is a prime power. `Associates.isAtom_iff` says that the atoms of this order are the irreducible elements. The definition `mkFactorOrderIsoOfFactorDvdEquiv` turns a bijection of divisors that keeps divisibility into an order isomorphism, and `emultiplicity_prime_eq_emultiplicity_image_by_factor_orderIso` says that such an isomorphism keeps multiplicities of prime factors. Dedekind domains use these results to compare the factorization of an ideal with the factorization of a polynomial.
 
+**Proposition (Divisors of a prime power).** Let $M$ be a cancellative commutative monoid with zero, $p$ a prime of $M$ and $n \ge 1$. Up to associates, the divisors of $p^n$ are exactly $1, p, p^2, \dots, p^n$, and each one properly divides the next.
+
+*Proof.* If $p^{i+1} \mid p^i$, cancel $p^i$ to get $p \mid 1$, so $p$ is a unit, which a prime is not. So $p^i$ properly divides $p^{i+1}$. Let $r t = p^n$. Use induction on $n$, with the case $n = 0$ clear since then $r$ is a unit. The prime $p$ divides $r$ or $t$. If $r = p s$, cancel $p$ to get $s t = p^{n-1}$, and by induction $s$ is associated to some $p^i$, so $r$ is associated to $p^{i+1}$. If $t = p s$, cancel $p$ to get $r s = p^{n-1}$, and induction gives the result for $r$ directly. $\square$
+
 #### Finite domains
 
-The module `Mathlib.RingTheory.IntegralDomain` proves `Finite.isField_of_domain`: a finite domain is a field. The proof is two lines. For $a \ne 0$, multiplication by $a$ is injective because $R$ is a domain, so it is bijective because $R$ is finite (`mul_right_bijective_of_finite₀`), and $1$ is in its image. The definitions `Fintype.fieldOfDomain` and `Fintype.divisionRingOfIsDomain` give the structure as data. The noncommutative form is Wedderburn's theorem, which is in another volume.
+The module `Mathlib.RingTheory.IntegralDomain` proves `Finite.isField_of_domain`: a finite domain is a field. The proof is two lines. For $a \ne 0$, multiplication by $a$ is injective because $R$ is a domain, so it is bijective because $R$ is finite (`mul_right_bijective_of_finite₀`), and $1$ is in its image. The definitions `Fintype.fieldOfDomain` and `Fintype.divisionRingOfIsDomain` give the structure as data.
+
+**Definition (The field structure of a finite domain).** Let $R$ be a finite commutative domain with decidable equality. The field structure on $R$ sends $a \ne 0$ to the unique $b$ with $a b = 1$, and it sends $0$ to $0$. The result `Finite.isField_of_domain` above says that this $b$ exists. In the library this is `Fintype.fieldOfDomain`. It is a definition and not an instance, so a proof must install it with `letI` before it can use field lemmas on $R$. The noncommutative form is Wedderburn's theorem, which is in another volume.
 
 The second main result is that each finite subgroup of the units of a domain is cyclic. The instances are `isCyclic_subgroup_units` and `instIsCyclicUnitsOfFinite`, and `isCyclic_of_injective_ringHom` gives the form for a group with an injective homomorphism to $R$. The proof counts roots: the polynomial $X^d - 1$ has at most $d$ roots in a domain, so the group has at most $d$ elements of order dividing $d$, which forces it to be cyclic. In particular the unit group of a finite field is cyclic. The lemma `sum_hom_units_eq_zero` says that for a nontrivial homomorphism $f : G \to R$ from a finite group, $\sum_{g} f(g) = 0$. Proof: take $h$ with $f(h) \ne 1$. Then $f(h) \sum_g f(g) = \sum_g f(h g) = \sum_g f(g)$, so $(f(h) - 1) \sum_g f(g) = 0$, and $f(h) - 1 \ne 0$. The lemma `exists_eq_pow_of_mul_eq_pow_of_coprime` says that if $a$ and $b$ are coprime and $a b = c^n$ in a gcd monoid with trivial units, then $a$ is an $n$-th power.
 

@@ -7,8 +7,12 @@ modules:
   - Mathlib.Algebra.Polynomial.FieldDivision
   - Mathlib.Algebra.Polynomial.PartialFractions
 explains:
-  E2: [Polynomial.modByMonic_add_div, Polynomial.div_modByMonic_unique, Polynomial.modByMonic_X_sub_C_eq_C_eval, Polynomial.modByMonic_eq_zero_iff_dvd, Polynomial.map_modByMonic, Polynomial.rootMultiplicity_mul, Polynomial.mod_def, Polynomial.irreducible_iff_degree_lt, Polynomial.div_eq_quo_add_rem_div_add_rem_div]
+  E2: [Polynomial.modByMonic_add_div, Polynomial.div_modByMonic_unique, Polynomial.modByMonic_X_sub_C_eq_C_eval, Polynomial.modByMonic_eq_zero_iff_dvd, Polynomial.map_modByMonic, Polynomial.rootMultiplicity_mul, Polynomial.mod_def, Polynomial.irreducible_iff_degree_lt, Polynomial.div_eq_quo_add_rem_div_add_rem_div, Polynomial.div_prod_eq_quo_add_sum_rem_div, Polynomial.mul_prod_pow_inverse_eq_quo_add_sum_rem_mul_pow_inverse]
   E1: auto
+lower:
+  Polynomial.div_eq_quo_add_rem_div_add_rem_div: "partial fractions for two coprime monic denominators, from a Bezout identity and two divisions with remainder"
+  Polynomial.div_prod_eq_quo_add_sum_rem_div: "partial fractions for a finite family, by induction from Polynomial.div_eq_quo_add_rem_div_add_rem_div"
+  Polynomial.mul_prod_pow_inverse_eq_quo_add_sum_rem_mul_pow_inverse: "partial fractions with powers, the family case followed by expansion in base g"
 families: []
 requires: [V06.C05]
 reads_with: []
@@ -26,6 +30,28 @@ reviewed_by: []
 Over any ring $R$, a polynomial $p$ can be divided by a monic polynomial $q$: there are unique $s$ and $r$ with $p = qs + r$ and $\deg r < \deg q$. Over a field the divisor only needs to be nonzero, because it can first be made monic. This makes $K[X]$ a Euclidean domain, and Chapter 5 uses this to prove that $K[X]$ is a principal ideal domain and a unique factorization domain.
 
 The library splits the topic into four files. `Mathlib.Algebra.Polynomial.Div` divides by a monic polynomial over a ring and defines the multiplicity of a root. `Mathlib.Algebra.Polynomial.RingDivision` adds the results that need a domain. `Mathlib.Algebra.Polynomial.FieldDivision` defines `/` and `%` over a field, the Euclidean domain instance and the normalization. `Mathlib.Algebra.Polynomial.PartialFractions` writes a quotient $f/g$ as a sum of simple fractions. Section 2 gives the facts about degrees and monic polynomials that this section uses.
+
+### Theorems and proofs
+
+In the statements below, $R$ is a commutative ring and $K$ is a field that contains $R[X]$, such as the field of fractions of a domain $R$.
+
+**Proposition (Partial fractions for two factors).** Let $g_1, g_2 \in R[X]$ be monic and coprime, and let $f \in R[X]$. There are $q, r_1, r_2 \in R[X]$ with $\deg r_i < \deg g_i$ and $f / (g_1 g_2) = q + r_1 / g_1 + r_2 / g_2$ in $K$.
+
+*Proof.* Coprimality gives $c_1 g_1 + c_2 g_2 = 1$, so $f / (g_1 g_2) = f c_2 / g_1 + f c_1 / g_2$. Divide $f c_2$ by the monic $g_1$ and $f c_1$ by the monic $g_2$: $f c_2 = q_1 g_1 + r_1$ and $f c_1 = q_2 g_2 + r_2$ with $\deg r_i < \deg g_i$. Then $q = q_1 + q_2$ works. $\square$
+
+**Proposition (Partial fractions for a finite family).** Let $g_1, \dots, g_n \in R[X]$ be monic and pairwise coprime, and let $f \in R[X]$. There are $q, r_1, \dots, r_n$ with $\deg r_i < \deg g_i$ and
+$$\frac{f}{g_1 \cdots g_n} = q + \sum_{i=1}^{n} \frac{r_i}{g_i}.$$
+
+*Proof.* By induction on $n$; for $n = 0$ take $q = f$. For the step, $G = g_1 \cdots g_{n-1}$ is monic and coprime to $g_n$, because a product of elements coprime to $g_n$ is coprime to $g_n$. The two-factor case gives $f / (G g_n) = q_0 + r / G + r_n / g_n$ with $\deg r_n < \deg g_n$. The induction hypothesis applied to $r / G$ gives $r / G = q' + \sum_{i < n} r_i / g_i$, and $q = q_0 + q'$ works. $\square$
+
+For example, over $\mathbb{Z}$ the polynomials $X$ and $X + 1$ are monic and coprime, since $(X + 1) - X = 1$, and $\frac{1}{X(X+1)} = \frac{1}{X} - \frac{1}{X + 1}$ with $q = 0$.
+
+**Proposition (Partial fractions with powers).** Let $K$ be a commutative ring that contains $R[X]$, with $R$ nontrivial. Let $g_1, \dots, g_n$ be monic and pairwise coprime, let $h_i \in K$ be an inverse of $g_i$, and let $m_1, \dots, m_n \in \mathbb{N}$. For $f \in R[X]$ there are $q$ and $r_{i,j}$ for $0 \le j < m_i$ with $\deg r_{i,j} < \deg g_i$ and
+$$f \prod_{i} h_i^{m_i} = q + \sum_{i} \sum_{j < m_i} r_{i,j}\, h_i^{j+1}.$$
+
+*Proof idea.* The powers $g_i^{m_i}$ are monic and pairwise coprime, and the argument of the finite family gives $f = q \prod_i g_i^{m_i} + \sum_i \rho_i \prod_{k \ne i} g_k^{m_k}$ with $\deg \rho_i < m_i \deg g_i$. Repeated division by the monic $g_i$ writes $\rho_i$ in base $g_i$ as $\sum_{j < m_i} s_{i,j}\, g_i^{j}$ with $\deg s_{i,j} < \deg g_i$. Multiplying by $\prod_i h_i^{m_i}$ turns $g_i^{j}$ into $h_i^{m_i - j}$, and a renumbering $j \mapsto m_i - 1 - j$ gives the stated form. $\square$
+
+For example, with $g = X$ and $m = 2$, $\frac{X + 1}{X^2} = \frac{1}{X} + \frac{1}{X^2}$, so $q = 0$ and $r_{0} = r_{1} = 1$.
 
 ### The library around it
 
@@ -85,6 +111,12 @@ The file also relates multiplicities to the derivative. `Polynomial.one_lt_rootM
 The file `Mathlib.Algebra.Polynomial.PartialFractions` works in a field $K$ that contains $R[X]$, such as the field of fractions of a domain. For monic coprime $g_1$ and $g_2$, `Polynomial.div_eq_quo_add_rem_div_add_rem_div` gives $q$, $r_1$ and $r_2$ with $\deg r_i < \deg g_i$ and
 $$\frac{f}{g_1 g_2} = q + \frac{r_1}{g_1} + \frac{r_2}{g_2}.$$
 Proof: coprimality gives $c_1 g_1 + c_2 g_2 = 1$. So $f / (g_1 g_2) = f c_2 / g_1 + f c_1 / g_2$. Divide $f c_2$ by the monic $g_1$ and $f c_1$ by the monic $g_2$, and collect the two quotients in $q$. The form for a finite family of pairwise coprime monic polynomials is `Polynomial.div_prod_eq_quo_add_sum_rem_div`. The decomposition is unique: `Polynomial.quo_add_rem_div_add_rem_div_unique`. For powers of one monic polynomial the uniqueness is `Polynomial.quo_mul_pow_add_sum_rem_mul_pow_unique`, and `Polynomial.mul_prod_pow_inverse_eq_quo_add_sum_rem_mul_pow_inverse` is the general form with powers.
+
+#### The statements of this section in Mathlib
+
+- `Polynomial.div_eq_quo_add_rem_div_add_rem_div`: for monic coprime `g₁ g₂`, there are `q r₁ r₂` with `degree rᵢ < degree gᵢ` and `f / (g₁ * g₂) = q + r₁ / g₁ + r₂ / g₂` in `K`.
+- `Polynomial.div_prod_eq_quo_add_sum_rem_div`: `f / ∏ i ∈ s, g i = q + ∑ i ∈ s, r i / g i` for monic pairwise coprime `g i`.
+- `Polynomial.mul_prod_pow_inverse_eq_quo_add_sum_rem_mul_pow_inverse`: `f * ∏ i ∈ s, gi i ^ n i = q + ∑ i ∈ s, ∑ j, r i j * gi i ^ (j + 1)`, where `gi i` inverts `g i` in `K`.
 
 #### Common errors
 

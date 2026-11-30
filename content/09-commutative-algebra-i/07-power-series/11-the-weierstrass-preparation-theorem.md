@@ -5,7 +5,7 @@ modules:
   - Mathlib.RingTheory.PowerSeries.WeierstrassPreparation
   - Mathlib.RingTheory.Polynomial.Eisenstein.Distinguished
 explains:
-  E3: [PowerSeries.exists_isWeierstrassFactorization]
+  E3: [PowerSeries.exists_isWeierstrassFactorization, PowerSeries.exists_isWeierstrassDivision]
   E1: auto
 families: []
 requires: [V06.C05, V09.C02, V09.C05, V09.C06]
@@ -48,6 +48,14 @@ $$\alpha(f) = \sum_{i < n} f_i X^i \in A[X], \qquad \beta(f) = \sum_{i \ge 0} f_
 Both are $A$-linear, and $f = \alpha(f) + X^n \beta(f)$. A series $f$ is a polynomial of degree less than $n$ exactly when $\beta(f) = 0$. For $N \ge 0$ let $M_N$ be the set of series whose coefficients all lie in $\mathfrak m^N$. It is an $A$-submodule of $A[[X]]$, $M_{N+1} \subseteq M_N$, and $\beta(M_N) \subseteq M_N$.
 
 **Lemma (Weierstrass division).** Let $A$ be a complete local ring, $g \in A[[X]]$ with $\bar g \ne 0$, and $n$ the order of $\bar g$. For every $f \in A[[X]]$ there are $q \in A[[X]]$ and $r \in A[X]$ with $\deg r < n$ and $f = g q + r$.
+
+::: mathlib
+`PowerSeries.exists_isWeierstrassDivision` · `Mathlib.RingTheory.PowerSeries.WeierstrassPreparation`
+
+The statement `∃ q r, f.IsWeierstrassDivision g q r` under `[IsLocalRing A] [IsAdicComplete (IsLocalRing.maximalIdeal A) A]` and the hypothesis `PowerSeries.map (IsLocalRing.residue A) g ≠ 0`. The predicate `PowerSeries.IsWeierstrassDivision f g q r` is `PowerSeries.IsWeierstrassDivisionAt` at the maximal ideal, with the fields `degree_lt` and `eq_mul_add`. Mathlib proves the existence at any ideal $I$ of an $I$-adically complete ring, `PowerSeries.IsWeierstrassDivisorAt.isWeierstrassDivisionAt_div_mod`, with the same limit of approximations as Step 3 below.
+
+<?decl PowerSeries.exists_isWeierstrassDivision?>
+:::
 
 The idea: the equation for $q$ is a fixed point equation $(1 + T) y = \beta(f)$ for an operator $T$ that makes the coefficients smaller in the $\mathfrak m$-adic sense, and the geometric series $\sum (-T)^j$ solves it.
 
@@ -105,6 +113,10 @@ The polynomial $f = X - a$ is distinguished, and $h = X - 1 + a$ has the constan
 
 **Example (A series that is not a polynomial).** Let $A = \mathbb{Z}_p$ and $g = p + X + X^2 + X^3 + \cdots = p + X (1 - X)^{-1}$. Then $\bar g = X + X^2 + \cdots$ has the order $1$. So $g = (X - c) h$ with $c \in p \mathbb{Z}_p$ and $h$ a unit. Here $c$ is the zero of $g$ in $p \mathbb{Z}_p$: the equation $p + c/(1 - c) = 0$ gives $c = -p/(1 - p)$. Indeed $g = \bigl( p (1 - X) + X \bigr)(1 - X)^{-1} = \bigl( (1 - p) X + p \bigr)(1 - X)^{-1}$, so $f = X + p/(1 - p)$ and $h = (1 - p)(1 - X)^{-1}$.
 
+**Example (A division over $\mathbb{Z}_p$).** Let $A = \mathbb{Z}_p$, $g = p + X$ and $f = X^2$. The reduction $\bar g = X$ has the order $n = 1$, so the remainder is a constant. The lemma gives $q$ and $r$, and here they can be found by hand: $(p + X)(X - p) = X^2 - p^2$, so
+$$X^2 = (p + X)(X - p) + p^2,$$
+with $q = X - p$ and $r = p^2$. Over the residue field $\mathbb{F}_p$ the same division is $X^2 = X \cdot X + 0$. Over $\mathbb{Z}_p$ the remainder is $p^2$, an element of $\mathfrak m^2$, and its reduction is the remainder $0$ over $\mathbb{F}_p$. In the same way $f = 1$ gives $q = 0$ and $r = 1$, since $\deg 1 = 0 < 1$.
+
 **Counterexample (The reduction must be nonzero).** Let $A = k[[t]]$ and $g = t$, a constant series. Then $\bar g = 0$. Suppose $t = f h$ with $f$ distinguished of degree $m$ and $h$ a unit. Reduce modulo $(t)$: $0 = X^m \bar h$. But $\bar h$ is a unit of $k[[X]]$, so $X^m \bar h \ne 0$. So $t$ has no factorization.
 
 **Counterexample (The ring must be complete).** Let $A = \mathbb{Z}_{(2)}$, with $\mathfrak m = (2)$, and $g = X^2 - X + 2$. Then $\bar g = X^2 - X$ has the order $1$. Suppose $g = (X - a) h$ with $a \in \mathfrak m$ and $h = \sum h_i X^i$ a unit. Compare the coefficients of $X^j$ for $j \ge 3$: $0 = h_{j-1} - a h_j$. So $h_2 = a^{j-2} h_j \in \mathfrak m^{j-2}$ for every $j$, and $h_2 = 0$ because every nonzero element of $\mathbb{Z}_{(2)}$ is $2^v u$ with $u$ a unit. In the same way $h_j = 0$ for all $j \ge 2$, so $h = h_0 + h_1 X$ and $g$ has the rational root $a$. But the discriminant $1 - 8 = -7$ of $g$ is not a square in $\mathbb{Q}$, so $g$ has no rational root. Over the completion $\mathbb{Z}_2$ the theorem applies, and indeed $-7$ is a square in $\mathbb{Z}_2$.
@@ -121,6 +133,7 @@ Section 10 of this chapter is the guide to the module: the division `PowerSeries
 4. (B) Prove the uniqueness of the Weierstrass division: if $g q + r = 0$ with $\deg r < n$, then $q = 0$ and $r = 0$. Hint: show by induction that the coefficients of $q$ lie in every $\mathfrak m^N$.
 5. (B) Let $A$ be a complete local ring and $f \in A[X]$ distinguished of degree $n$. Show that $A[[X]]/(f)$ is a free $A$-module with basis $1, X, \dots, X^{n-1}$.
 6. (C) Let $k$ be a field and $A = k[[t]]$. Use the preparation theorem and Chapter 5 to show that $k[[t, X]]$ is a unique factorization domain. Hint: reduce to a series $g$ with $\bar g \ne 0$ by a change of variables $t \mapsto t + X^m$.
+7. (A) Let $g = p + X$ over $\mathbb{Z}_p$. Find the Weierstrass division of $f = X^3$ by $g$, and check that the remainder is $-p^3$.
 
 ### Notes and history
 

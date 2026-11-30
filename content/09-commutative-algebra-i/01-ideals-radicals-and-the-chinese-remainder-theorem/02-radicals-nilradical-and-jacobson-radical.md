@@ -15,8 +15,16 @@ modules:
   - Mathlib.RingTheory.Nilpotent.GeometricallyReduced
 explains:
   E3: [Ideal.radical, nilradical, Ideal.jacobson]
-  E2: [Ideal.IsRadical, Ideal.mem_radical_iff, Ideal.radical_eq_sInf, nilradical_eq_sInf, mem_nilradical, Ideal.exists_le_prime_disjoint, Ideal.radical_idem, Ideal.IsPrime.isRadical, Ideal.radical_mul, Ideal.radical_inf, Ideal.radical_pow, Ideal.le_radical, Ideal.mem_jacobson_iff, Ring.mem_jacobson_iff, Ring.jacobson, Ideal.jacobson_bot, Ideal.radical_le_jacobson, Ideal.exists_minimalPrimes_le, Ideal.minimalPrimes, Ideal.sInf_minimalPrimes, nilradical_eq_bot_iff, Ideal.sInf_isPrime_of_isChain]
+  E2: [Ideal.IsRadical, Ideal.mem_radical_iff, Ideal.radical_eq_sInf, nilradical_eq_sInf, mem_nilradical, Ideal.exists_le_prime_disjoint, Ideal.radical_idem, Ideal.IsPrime.isRadical, Ideal.radical_mul, Ideal.radical_inf, Ideal.radical_pow, Ideal.le_radical, Ideal.mem_jacobson_iff, Ring.mem_jacobson_iff, Ring.jacobson, Ideal.jacobson_bot, Ideal.radical_le_jacobson, TwoSidedIdeal.mem_jacobson_iff, Ideal.isLocal_of_isMaximal_radical, Ideal.exists_minimalPrimes_le, Ideal.minimalPrimes, Ideal.sInf_minimalPrimes, nilradical_eq_bot_iff, Ideal.sInf_isPrime_of_isChain]
   E1: auto
+lower:
+  Ideal.mem_jacobson_iff: "the form of Ring.mem_jacobson_iff for the radical relative to a left ideal, with a one-sided inverse in place of a unit"
+  Ring.mem_jacobson_iff: "the unit criterion for the Jacobson radical, proved here as part of the E3 treatment of Ideal.jacobson"
+  TwoSidedIdeal.mem_jacobson_iff: "the form of Ideal.mem_jacobson_iff for the type TwoSidedIdeal"
+  Ideal.isLocal_of_isMaximal_radical: "a sufficient condition for the class Ideal.IsLocal, a short consequence of Ideal.radical_eq_sInf"
+  Ideal.exists_minimalPrimes_le: "the existence step by Zorn's lemma behind Ideal.sInf_minimalPrimes, a variant of the existence of maximal ideals"
+  Ideal.minimalPrimes: "the set of minimal primes over an ideal, a tool here for the formula Ideal.sInf_minimalPrimes for the E3 notion Ideal.radical"
+  Ideal.sInf_minimalPrimes: "a refinement of Ideal.radical_eq_sInf to the minimal primes, via Ideal.exists_minimalPrimes_le"
 families: []
 requires: [V06.C02, V06.C03, V04]
 reads_with: ["MIL"]
@@ -136,6 +144,26 @@ Each maximal ideal is prime, so the intersection of all primes lies in the inter
 `I.jacobson` is the infimum of the maximal ideals that contain `I`, for a possibly noncommutative `Ring`. `Ideal.jacobson_bot` links it with `Ring.jacobson R`, and `Ring.mem_jacobson_iff : x ∈ Ring.jacobson R ↔ ∀ y, IsUnit (x * y + 1)` is the theorem (replace `y` by `-y`). `Ideal.mem_jacobson_iff` is the form for `I.jacobson`, and `Ideal.radical_le_jacobson` gives $\sqrt{I} \subseteq J(I)$.
 
 <?decl Ideal.jacobson?>
+:::
+
+The library needs the theorem also for the radical $J(I)$ relative to an ideal, and for rings that are not commutative. In a ring $R$ with $1$, let $I$ be a left ideal, and let $J(I)$ be the intersection of the maximal left ideals that contain $I$.
+
+**Proposition.** Let $I$ be a left ideal of a ring $R$ and $x \in R$. Then $x \in J(I)$ if and only if for each $y \in R$ there is $z \in R$ with $z y x + z - 1 \in I$.
+
+*Proof.* Let $x \in J(I)$ and $y \in R$. If $I + R (y x + 1) \ne R$, this left ideal lies in a maximal left ideal $\mathfrak{m} \supseteq I$. Then $x \in \mathfrak{m}$ gives $y x \in \mathfrak{m}$ and $1 \in \mathfrak{m}$, a contradiction. So $1 = p + z (y x + 1)$ with $p \in I$, and $z y x + z - 1 = -p \in I$. Conversely, let $x \notin \mathfrak{m}$ for a maximal left ideal $\mathfrak{m} \supseteq I$. Then $\mathfrak{m} + R x = R$, so $u = 1 + y x \in \mathfrak{m}$ for some $y$. For each $z$, $z u \in \mathfrak{m}$, so $z y x + z - 1 = z u - 1 \notin \mathfrak{m}$, and it is not in $I$. $\square$
+
+For a commutative ring and $I = 0$, the condition says that $1 + y x$ has an inverse, and the proposition gives the theorem above again. The statement is `Ideal.mem_jacobson_iff`. The library also has a Jacobson radical `TwoSidedIdeal.jacobson` of a two-sided ideal, the two-sided ideal of the left radical, and `TwoSidedIdeal.mem_jacobson_iff` states the same criterion for it.
+
+**Proposition.** Let $R$ be commutative and $I$ an ideal with $\sqrt{I}$ maximal. Then $J(I) = \sqrt{I}$, so $J(I)$ is maximal: the ideal $I$ is local.
+
+*Proof.* Let $\mathfrak{m} \supseteq I$ be maximal. It is prime, so it contains $\sqrt{I}$. Since $\sqrt{I}$ is maximal, $\mathfrak{m} = \sqrt{I}$. So $\sqrt{I}$ is the only maximal ideal over $I$, and $J(I) = \sqrt{I}$. $\square$
+
+::: mathlib
+`Ideal.isLocal_of_isMaximal_radical` · `Mathlib.RingTheory.Jacobson.Ideal`
+
+The class `Ideal.IsLocal I` says that `I.jacobson` is maximal (`Ideal.isLocal_iff`). The theorem derives it from `I.radical.IsMaximal`. For $I = 0$ it says that a ring whose nilradical is maximal is local.
+
+<?decl Ideal.isLocal_of_isMaximal_radical?>
 :::
 
 ### Examples

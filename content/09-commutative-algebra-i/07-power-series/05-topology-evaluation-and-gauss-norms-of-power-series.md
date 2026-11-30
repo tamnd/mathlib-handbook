@@ -10,8 +10,13 @@ modules:
   - Mathlib.RingTheory.PowerSeries.GaussNorm
   - Mathlib.RingTheory.Polynomial.GaussNorm
 explains:
-  E2: [MvPowerSeries.WithPiTopology.tendsto_iff_coeff_tendsto, MvPowerSeries.WithPiTopology.as_tsum, MvPowerSeries.WithPiTopology.isTopologicallyNilpotent_iff_constantCoeff_isNilpotent, MvPowerSeries.HasEval, MvPowerSeries.eval₂, MvPowerSeries.aeval_unique, PowerSeries.aeval, MvPowerSeries.gaussNorm, Polynomial.gaussNorm_mul]
+  E2: [MvPowerSeries.WithPiTopology.tendsto_iff_coeff_tendsto, MvPowerSeries.WithPiTopology.as_tsum, MvPowerSeries.WithPiTopology.isTopologicallyNilpotent_iff_constantCoeff_isNilpotent, MvPowerSeries.HasEval, MvPowerSeries.eval₂, MvPowerSeries.aeval_unique, PowerSeries.aeval, MvPowerSeries.gaussNorm, Polynomial.gaussNorm_mul, MvPowerSeries.WithPiTopology.hasSum_of_monomials_self, MvPowerSeries.WithPiTopology.isTopologicallyNilpotent_of_constantCoeff_isNilpotent, MvPowerSeries.WithPiTopology.isTopologicallyNilpotent_of_constantCoeff_zero]
   E1: auto
+lower:
+  MvPowerSeries.WithPiTopology.hasSum_of_monomials_self: "the HasSum form of MvPowerSeries.WithPiTopology.as_tsum, with no Hausdorff hypothesis on the coefficients"
+  MvPowerSeries.WithPiTopology.isTopologicallyNilpotent_of_constantCoeff_isNilpotent: "one direction of MvPowerSeries.WithPiTopology.isTopologicallyNilpotent_iff_constantCoeff_isNilpotent, true with no discrete hypothesis"
+  MvPowerSeries.WithPiTopology.isTopologicallyNilpotent_of_constantCoeff_zero: "the case of MvPowerSeries.WithPiTopology.isTopologicallyNilpotent_of_constantCoeff_isNilpotent with constant coefficient 0, the hypothesis of the geometric series"
+  MvPowerSeries.WithPiTopology.isTopologicallyNilpotent_iff_constantCoeff_isNilpotent: "the criterion over a discrete ring for the condition of MvPowerSeries.HasEval on the values of the variables"
 families: []
 requires: [V06.C05, V09.C06]
 reads_with: []
@@ -43,6 +48,20 @@ $$f = \sum_d \operatorname{coeff}_d(f) \, X^d,$$
 which is `MvPowerSeries.WithPiTopology.as_tsum`, and the polynomials are dense, `MvPowerSeries.WithPiTopology.denseRange_toMvPowerSeries`. The truncations of $f$ tend to $f$, `MvPowerSeries.WithPiTopology.tendsto_trunc_atTop`. A family is summable when the orders of its members tend to infinity, `MvPowerSeries.WithPiTopology.summable_of_tendsto_order_atTop_nhds_top`, and a product $\prod_i (1 + f_i)$ is multipliable under the same condition, `MvPowerSeries.WithPiTopology.multipliable_one_add_of_tendsto_order_atTop_nhds_top`. The geometric series is an inverse: if the constant coefficient of $f$ is $0$, then
 $$(1 - f) \sum_{i \ge 0} f^i = 1,$$
 which is `MvPowerSeries.WithPiTopology.one_sub_mul_tsum_pow_of_constantCoeff_eq_zero`. For a discrete ring of coefficients, the powers of $f$ tend to $0$ exactly when the constant coefficient of $f$ is nilpotent, `MvPowerSeries.WithPiTopology.isTopologicallyNilpotent_iff_constantCoeff_isNilpotent`.
+
+**Proposition.** For each power series $f$ and each topology on $R$, the family $(\operatorname{coeff}_d(f) X^d)_d$ has the sum $f$ in the product topology.
+
+*Proof.* For a finite set $D$ of exponents, the partial sum $\sum_{d \in D} \operatorname{coeff}_d(f) X^d$ has the coefficient $\operatorname{coeff}_e(f)$ at $e \in D$ and $0$ at $e \notin D$. For a fixed $e$, each finite set $D$ that contains $e$ gives the coefficient $\operatorname{coeff}_e(f)$ at $e$, so the coefficient at $e$ is eventually constant. Convergence in the product topology is convergence of each coefficient, so the partial sums tend to $f$. $\square$
+
+The difference with the formula above is the form: a sum with a limit point $f$, and no claim that this limit is unique. So no Hausdorff hypothesis is necessary.
+
+**Proposition.** If the constant coefficient $c$ of $f$ is nilpotent, then $f^n \to 0$. In particular, $f^n \to 0$ when $c = 0$. Over a discrete ring $R$, the converse is true.
+
+*Proof.* Write $f = c + g$, where $g$ has the constant coefficient $0$, and let $c^m = 0$. By the binomial formula, $f^n = \sum_{k < m} \binom{n}{k} c^k g^{n - k}$, and each $g^{n - k}$ has only monomials of total degree at least $n - k > n - m$. So the coefficient of $f^n$ at $d$ is $0$ as soon as $n - m$ is at least the total degree of $d$, and each coefficient of $f^n$ tends to $0$. For the converse, the constant coefficient is continuous and multiplicative, so $c^n \to 0$ in $R$. In a discrete ring this means $c^n = 0$ for $n$ large. $\square$
+
+- `MvPowerSeries.WithPiTopology.hasSum_of_monomials_self`: `HasSum (fun d ↦ monomial d (coeff d f)) f`.
+- `MvPowerSeries.WithPiTopology.isTopologicallyNilpotent_of_constantCoeff_isNilpotent`: a nilpotent constant coefficient gives `IsTopologicallyNilpotent f`, over a commutative semiring.
+- `MvPowerSeries.WithPiTopology.isTopologicallyNilpotent_of_constantCoeff_zero`: the constant coefficient $0$ gives $f^n \to 0$.
 
 The module `Mathlib.RingTheory.PowerSeries.PiTopology` states the same results for one variable, in the namespace PowerSeries.WithPiTopology: `PowerSeries.WithPiTopology.tendsto_iff_coeff_tendsto`, `PowerSeries.as_tsum`, `PowerSeries.WithPiTopology.summable_of_tendsto_order_atTop_nhds_top` and the others. It adds the Euler product of the theory of partitions: the product $\prod_{n \ge 1} (1 - X^n)$ exists, `PowerSeries.WithPiTopology.multipliable_one_sub_X_pow`, and it is nonzero over a nontrivial Hausdorff ring, `PowerSeries.WithPiTopology.tprod_one_sub_X_pow_ne_zero`.
 

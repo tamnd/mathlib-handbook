@@ -9,8 +9,20 @@ modules:
   - Mathlib.RingTheory.LaurentSeries
 explains:
   E3: [MvPowerSeries, MvPowerSeries.isUnit_iff_constantCoeff, LaurentSeries, LaurentSeries.instIsFractionRingPowerSeries, PowerSeries.instIsNoetherianRing]
-  E2: [MvPowerSeries.coeff, MvPowerSeries.coeff_mul, MvPowerSeries.constantCoeff, MvPowerSeries.X, MvPowerSeries.invOfUnit, MvPowerSeries.mul_invOfUnit, MvPowerSeries.instNoZeroDivisors, MvPowerSeries.instIsLocalRing, MvPowerSeries.isNoetherianRing, PowerSeries.toMvPowerSeries, MvPolynomial.coeToMvPowerSeries, LaurentSeries.of_powerSeries_localization, LaurentSeries.powerSeriesPart, LaurentSeries.single_order_mul_powerSeriesPart, HahnSeries, HahnSeries.instField, PowerSeries.instUniqueFactorizationMonoidOfIsPrincipalIdealRingOfIsDomain]
+  E2: [MvPowerSeries.coeff, MvPowerSeries.coeff_mul, MvPowerSeries.constantCoeff, MvPowerSeries.X, MvPowerSeries.invOfUnit, MvPowerSeries.mul_invOfUnit, MvPowerSeries.instNoZeroDivisors, MvPowerSeries.instIsLocalRing, MvPowerSeries.isNoetherianRing, PowerSeries.toMvPowerSeries, MvPolynomial.coeToMvPowerSeries, LaurentSeries.of_powerSeries_localization, LaurentSeries.powerSeriesPart, LaurentSeries.single_order_mul_powerSeriesPart, HahnSeries, HahnSeries.instField, PowerSeries.instUniqueFactorizationMonoidOfIsPrincipalIdealRingOfIsDomain, LaurentSeries.hasseDeriv, LaurentSeries.uniformContinuous_coeff, PowerSeries.exist_eq_span_eq_ncard_of_X_notMem, PowerSeries.fg_iff_of_isPrime]
   E1: auto
+lower:
+  MvPowerSeries.coeff: "the coefficient map of the definition MvPowerSeries, as a linear map"
+  MvPowerSeries.coeff_mul: "the product formula of the definition MvPowerSeries, the multiplication rule of the ring"
+  MvPowerSeries.constantCoeff: "the coefficient MvPowerSeries.coeff at the exponent 0, bundled as a ring homomorphism"
+  MvPowerSeries.X: "the variables of MvPowerSeries, the monomials of degree one with coefficient one"
+  LaurentSeries.of_powerSeries_localization: "the form of LaurentSeries.instIsFractionRingPowerSeries for a general commutative ring, with the same proof"
+  LaurentSeries.powerSeriesPart: "a technical step of the proof of LaurentSeries.instIsFractionRingPowerSeries, the factor u in f = X^m u"
+  HahnSeries: "the general frame of LaurentSeries, which is HahnSeries over the integers; Section 3 is its guide"
+  LaurentSeries.hasseDeriv: "the form for LaurentSeries of Polynomial.hasseDeriv, with coefficients given by LaurentSeries.hasseDeriv_coeff"
+  LaurentSeries.uniformContinuous_coeff: "a technical step of the proof that the Laurent series over a field are complete for the X-adic valuation: a Cauchy filter has eventually constant coefficients"
+  PowerSeries.exist_eq_span_eq_ncard_of_X_notMem: "a technical step of PowerSeries.fg_iff_of_isPrime, the case of a prime ideal without X"
+  PowerSeries.fg_iff_of_isPrime: "a criterion for prime ideals that gives PowerSeries.instIsNoetherianRing through the theorem of Cohen"
 families: []
 requires: [V09.C02, V09.C03, V09.C06]
 reads_with: ["MIL"]
@@ -57,6 +69,14 @@ If $a_i = 0$ for $i < N$ and $b_j = 0$ for $j < M$, the inner sum runs over $N \
 <?decl LaurentSeries?>
 :::
 
+**Definition (Hahn series).** Let $\Gamma$ be an ordered abelian group. A Hahn series over $R$ with exponents in $\Gamma$ is a family $(a_\gamma)_{\gamma \in \Gamma}$ of elements of $R$ whose support $\{\gamma : a_\gamma \ne 0\}$ is well ordered. The Laurent series are the case $\Gamma = \mathbb{Z}$.
+
+**Definition (Power series part).** Let $f \in R((X))$ have order $m$, with $f = 0$ given the order $0$. The power series part of $f$ is $u = \sum_{n \ge 0} a_{n + m} X^n \in R[[X]]$. Then $f = X^m u$, and the constant coefficient of $u$ is the leading coefficient of $f$.
+
+**Definition (Hasse derivative of a Laurent series).** Let $V$ be a module over $R$ and $k \ge 0$. The $k$-th Hasse derivative of $f = \sum_n a_n X^n \in V((X))$ is
+$$D^{(k)} f = \sum_{n} \binom{n + k}{k} a_{n + k} X^{n},$$
+where $\binom{m}{k} = m(m-1)\cdots(m-k+1)/k!$ is an integer also for negative $m$. So $D^{(k)} X^m = \binom{m}{k} X^{m - k}$, and over $\mathbb{Q}$ it is $\frac{1}{k!}$ times the $k$-th derivative. In characteristic $p$ the $p$-th derivative is zero, but $D^{(p)}$ is not.
+
 ### Theorems and proofs
 
 **Theorem (Units in several variables).** A series $f \in R[[\sigma]]$ is a unit if and only if its constant coefficient $f_0$ is a unit of $R$.
@@ -93,7 +113,9 @@ Mathlib proves `NoZeroDivisors (MvPowerSeries σ R)` for every type `σ` of vari
 
 The inclusion $k[[X]] \to k((X))$ is injective, and each $f$ is $g / X^N$ with $g \in k[[X]]$ and $N \ge 0$. So $k((X))$ is generated as a field by $k[[X]]$, and by the universal property of the field of fractions (Volume 6, Chapter 3) the induced map from the field of fractions of $k[[X]]$ to $k((X))$ is an isomorphism. $\square$
 
-The proof shows more: for every commutative ring $R$, the ring $R((X))$ is the localization of $R[[X]]$ at the powers of $X$ (Chapter 2, Section 1), since $X$ is a unit of $R((X))$, each element is $g / X^N$, and $g / X^N = 0$ forces $g = 0$.
+**Proposition.** For every commutative ring $R$, the ring $R((X))$ is the localization of $R[[X]]$ at the powers of $X$.
+
+*Proof.* The element $X$ is a unit of $R((X))$, with inverse $X^{-1}$. Each $f \in R((X))$ is $g / X^N$ with $g \in R[[X]]$ and $N \ge 0$, by the power series part. If $g \in R[[X]]$ maps to $0$ in $R((X))$, then $g = 0$, since the inclusion is injective. These are the three conditions of the characteristic property of the localization (Chapter 2, Section 1). $\square$
 
 ::: mathlib
 `LaurentSeries.instIsFractionRingPowerSeries` · `Mathlib.RingTheory.LaurentSeries`
@@ -125,6 +147,14 @@ The instance `[IsNoetherianRing R] → IsNoetherianRing R⟦X⟧`, so instance s
 <?decl PowerSeries.instIsNoetherianRing?>
 :::
 
+**Proposition.** Let $P$ be a prime ideal of $R[[X]]$ and let $I = \{f_0 : f \in P\}$ be its image under the constant coefficient. Then $P$ is finitely generated if and only if $I$ is finitely generated. If $X \notin P$ and $I$ is generated by $r$ elements, then $P$ is generated by $r$ elements.
+
+*Proof idea.* The image of a finitely generated ideal is finitely generated. If $X \in P$, then $f - f_0 \in (X) \subseteq P$ for every $f$, so $P$ is generated by $X$ and the constants in $I$. If $X \notin P$, let $a_1, \dots, a_r$ generate $I$ and choose $f_j \in P$ with constant coefficient $a_j$. For $g \in P$ write $g_0 = \sum_j c_j a_j$. Then $g - \sum_j c_j f_j = X g'$ lies in $P$, and $g' \in P$ because $P$ is prime and $X \notin P$. Repeat with $g'$ and add up the corrections as in Step 2 of the proof above. $\square$
+
+**Proposition.** Let $K$ be a field with any uniform structure, and give $K((X))$ the uniform structure of the $X$-adic valuation. Then for each $d \in \mathbb{Z}$ the map $f \mapsto a_d(f)$ to the coefficient of $X^d$ is uniformly continuous.
+
+*Proof.* The entourage of the valuation of radius $d$ is the set of pairs $(f, g)$ with $f - g \in X^{d + 1} K[[X]]$. For such a pair $a_d(f) = a_d(g)$. So the image of this entourage lies in the diagonal of $K \times K$, which is contained in every entourage of $K$. $\square$
+
 ### Examples
 
 **Example (An inverse in $k((X))$).** Let $f = X^2 + X^3 = X^2 (1 + X)$. The order of $f$ is $2$, and $u = 1 + X$ has the inverse $\sum_{n \ge 0} (-1)^n X^n$. So
@@ -138,6 +168,14 @@ The product $f \cdot f^{-1}$ telescopes to $1$: the coefficient of $X^n$ for $n 
 ### The library around it
 
 The multivariate files are in `Mathlib/RingTheory/MvPowerSeries/`: `Basic` for the ring, `coeff`, `X`, `C` and `constantCoeff`, `Inverse` for units and the local ring instance, `NoZeroDivisors` for the domain property, and `Equiv` for the isomorphisms between series rings and the Noetherian instance. The one-variable ring is `MvPowerSeries Unit R`, so a lemma about `MvPowerSeries` applies to `PowerSeries` after unfolding, but `PowerSeries.X` and `MvPowerSeries.X ()` are different terms, equal by a lemma, and `simp` lemmas are stated for one form. The Weierstrass preparation theorem, which writes a series over a complete local ring as a distinguished polynomial times a unit, is `PowerSeries.exists_isWeierstrassFactorization`. The Laurent series are in `Mathlib.RingTheory.LaurentSeries`, built on the Hahn series of `Mathlib/RingTheory/HahnSeries/`. The order of a Laurent series is `HahnSeries.order`.
+
+- `HahnSeries`: the structure `HahnSeries Γ R` of the functions `Γ → R` with well-ordered support, for a partial order `Γ`.
+- `LaurentSeries.powerSeriesPart`: the power series part, with `LaurentSeries.single_order_mul_powerSeriesPart` for $f = X^m u$.
+- `LaurentSeries.hasseDeriv`: the `R`-linear map `hasseDeriv R k` on `LaurentSeries V`, with coefficients given by `LaurentSeries.hasseDeriv_coeff` through `Ring.choose`.
+- `LaurentSeries.of_powerSeries_localization`: the instance `IsLocalization (Submonoid.powers PowerSeries.X) (LaurentSeries R)`.
+- `PowerSeries.fg_iff_of_isPrime`: for a prime `P`, `P.FG ↔ (Ideal.map PowerSeries.constantCoeff P).FG`.
+- `PowerSeries.exist_eq_span_eq_ncard_of_X_notMem`: the second claim, with the number of generators as `Set.ncard`.
+- `LaurentSeries.uniformContinuous_coeff`: `UniformContinuous fun f ↦ f.coeff d` on `LaurentSeries K` for a field `K`.
 
 ### Exercises
 

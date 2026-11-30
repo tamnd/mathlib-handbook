@@ -14,8 +14,16 @@ modules:
   - Mathlib.Algebra.GCDMonoid.PUnit
   - Mathlib.Algebra.GCDMonoid.IntegrallyClosed
 explains:
-  E2: [EuclideanDomain.gcd_eq_gcd_ab, EuclideanDomain.GCD.induction, EuclideanDomain.gcd_mul_lcm, gcd_greatest, extract_gcd, exists_associated_pow_of_mul_eq_pow, Finset.associated_lcm_prod, IsLocalization.surj_of_gcd_domain]
+  E2: [EuclideanDomain.gcd_eq_gcd_ab, EuclideanDomain.GCD.induction, EuclideanDomain.gcd_mul_lcm, gcd_greatest, extract_gcd, exists_associated_pow_of_mul_eq_pow, Finset.associated_lcm_prod, IsLocalization.surj_of_gcd_domain, EuclideanDomain.quotient, EuclideanDomain.remainder, EuclideanDomain.xgcd, Multiset.gcd, Multiset.lcm, Finset.gcd, Finset.lcm]
   E1: auto
+lower:
+  EuclideanDomain.quotient: "a field of the class EuclideanDomain, which has E3 in Section 13, written a / b"
+  EuclideanDomain.remainder: "a field of the class EuclideanDomain, which has E3 in Section 13, written a % b"
+  EuclideanDomain.xgcd: "the extended Euclidean algorithm, which computes the Bezout coefficients of exists_gcd_eq_mul_add_mul of Section 13"
+  Multiset.gcd: "the gcd of a finite family as a fold of the binary gcd of the E3 class GCDMonoid of Section 17"
+  Multiset.lcm: "the lcm of a finite family as a fold of the binary lcm of the E3 class GCDMonoid of Section 17"
+  Finset.gcd: "the form of Multiset.gcd for a finite set and a function"
+  Finset.lcm: "the form of Multiset.lcm for a finite set and a function"
 families: []
 requires: [V06.C06, V09.C02]
 reads_with: []
@@ -45,6 +53,8 @@ The class `EuclideanDomain R` extends `CommRing R` and `Nontrivial R`. It holds 
 3. For $b \ne 0$ the remainder is smaller than $b$: `EuclideanDomain.remainder_lt`.
 4. For $b \ne 0$ the product $ab$ is never smaller than $a$: `EuclideanDomain.mul_left_not_lt`.
 
+**Definition (Quotient and remainder).** For $a, b \in R$ the quotient $q(a, b)$ is `EuclideanDomain.quotient a b`, written $a / b$, and the remainder $r(a, b) = a - b \, q(a, b)$ is `EuclideanDomain.remainder a b`, written $a \% b$. They are part of the data of the class, not a consequence of the axioms: in $\mathbb{Z}[i]$ several pairs $(q, r)$ satisfy axioms 1 and 3 (Section 13, Exercise 5), and the instance fixes one of them.
+
 The relation replaces the usual size function $R \to \mathbb{N}$. A function to $\mathbb{N}$ gives a well founded relation, but a relation can be well founded with values in any well ordered set. So the class covers the transfinite Euclidean domains as well as the classical ones. The library gives the instances `Div R` and `Mod R`, so that `a / b` and `a % b` are the quotient and the remainder. The basic identity is `EuclideanDomain.div_add_mod`: $b (a / b) + a \% b = a$. The conventions at zero are `EuclideanDomain.div_zero` ($a / 0 = 0$) and `EuclideanDomain.mod_zero` ($a \% 0 = a$). The class gives the instance `EuclideanDomain.instIsDomain`, so a Euclidean domain is a domain.
 
 The module `Mathlib.Algebra.EuclideanDomain.Basic` proves the arithmetic of exact division. Most of its lemmas have a hypothesis of divisibility, since $a / b$ is the true quotient only when $b \mid a$. Examples are `EuclideanDomain.mul_div_cancel'` ($b \ne 0$ and $b \mid a$ give $b (a / b) = a$), `EuclideanDomain.div_add_div_of_dvd` and `EuclideanDomain.div_pow`. The lemma `EuclideanDomain.mod_eq_zero` says $a \% b = 0 \iff b \mid a$. The definition `RingEquiv.euclideanDomain` moves the structure along a ring isomorphism.
@@ -53,9 +63,9 @@ The module `Mathlib.Algebra.EuclideanDomain.Basic` proves the arithmetic of exac
 
 The function `EuclideanDomain.gcd` follows the recursion $\gcd(0, b) = b$ and $\gcd(a, b) = \gcd(b \% a, a)$ for $a \ne 0$. The second equation is `EuclideanDomain.gcd_val`. The recursion terminates because $b \% a$ is smaller than $a$ for the well founded relation. Proofs about the function follow the same recursion with `EuclideanDomain.GCD.induction`: to prove $P(a, b)$ for all $a, b$, prove $P(0, x)$ for all $x$, and prove $P(a, b)$ from $P(b \% a, a)$ when $a \ne 0$.
 
-The extended algorithm `EuclideanDomain.xgcd` returns the pair (`EuclideanDomain.gcdA a b`, `EuclideanDomain.gcdB a b`) of Bezout coefficients. The main result is `EuclideanDomain.gcd_eq_gcd_ab`:
+**Proposition (Extended Euclidean algorithm).** The extended algorithm `EuclideanDomain.xgcd` returns a pair (`EuclideanDomain.gcdA a b`, `EuclideanDomain.gcdB a b`) of Bezout coefficients: by `EuclideanDomain.gcd_eq_gcd_ab`,
 $$\gcd(a, b) = a \cdot \operatorname{gcdA}(a, b) + b \cdot \operatorname{gcdB}(a, b).$$
-*Proof sketch.* The algorithm keeps triples $(r, s, t)$ with $r = as + bt$. It starts with $(a, 1, 0)$ and $(b, 0, 1)$. Each step replaces the pair of triples $(r, s, t)$, $(r', s', t')$ by $(r' \% r, s' - q s, t' - q t)$ and $(r, s, t)$, with $q = r' / r$. The identity $r' \% r = r' - q r$ keeps the invariant. When the first entry is $0$, the second triple holds the gcd. $\square$
+*Proof idea.* The algorithm keeps triples $(r, s, t)$ with $r = as + bt$. It starts with $(a, 1, 0)$ and $(b, 0, 1)$. Each step replaces the pair of triples $(r, s, t)$, $(r', s', t')$ by $(r' \% r, s' - q s, t' - q t)$ and $(r, s, t)$, with $q = r' / r$. The identity $r' \% r = r' - q r$ keeps the invariant. When the first entry is $0$, the second triple holds the gcd. $\square$ For example, in $\mathbb{Z}$ the algorithm gives $\operatorname{xgcd}(240, 46) = (-9, 47)$, and $240 \cdot (-9) + 46 \cdot 47 = 2 = \gcd(240, 46)$.
 
 The lcm is `EuclideanDomain.lcm a b`, equal to $ab / \gcd(a, b)$. The result `EuclideanDomain.gcd_mul_lcm` says $\gcd(a, b) \cdot \operatorname{lcm}(a, b) = ab$. *Proof.* The gcd divides $a$, so $ab / \gcd(a, b) = (a / \gcd(a, b)) \cdot b$ by `EuclideanDomain.mul_div_assoc`, and `EuclideanDomain.mul_div_cancel'` cancels the gcd. For $\gcd(a, b) = 0$ both sides are $0$, since then $a = b = 0$. $\square$ The usual lemmas `EuclideanDomain.gcd_dvd`, `EuclideanDomain.dvd_gcd`, `EuclideanDomain.dvd_lcm_left` and `EuclideanDomain.lcm_dvd` give the universal properties. The functions need `DecidableEq R`, since the recursion tests $a = 0$.
 
@@ -88,7 +98,7 @@ The result `gcd_greatest` characterizes the gcd. If $d \mid a$, $d \mid b$ and e
 
 Two results drive many proofs in number theory. The first is `extract_gcd`: for all $x, y$ there are $x', y'$ with $x = \gcd(x, y) x'$, $y = \gcd(x, y) y'$ and $\gcd(x', y')$ a unit. The second is `exists_associated_pow_of_mul_eq_pow`: if $\gcd(a, b)$ is a unit and $ab = c^k$, then $a$ is associated to a $k$th power $d^k$. *Proof sketch.* The element $c$ divides $ab$. In a gcd monoid this gives a factorization $c = d_1 d_2$ with $d_1 \mid a$ and $d_2 \mid b$. Then $d_1^k d_2^k = ab$. The coprimality of $a$ and $b$ gives $d_1^k \mid a$, by `pow_dvd_of_mul_eq_pow`, and in the same way $d_2^k \mid b$. The two divisibilities and $d_1^k d_2^k = ab$ force $d_1^k \sim a$ in the cancellative monoid. $\square$ The lemma `gcd_isUnit_iff_isRelPrime` links the unit condition to `IsRelPrime`, and `Irreducible.gcd_eq_one_iff` says $\gcd(x, y) = 1 \iff x \nmid y$ for an irreducible $x$.
 
-A gcd monoid can be built from less data. The constructors `gcdMonoidOfGCD` and `normalizedGCDMonoidOfGCD` take only a gcd function with its three properties and define the lcm. The constructors `gcdMonoidOfLCM` and `normalizedGCDMonoidOfLCM` do the same from an lcm. The constructors `gcdMonoidOfExistsGCD` and `gcdMonoidOfExistsLCM` take only a proof of existence and choose the function. The instance `Associates.instGCDMonoid` makes `Associates α` a gcd monoid.
+A gcd monoid can be built from less data. The constructors `gcdMonoidOfGCD` and `normalizedGCDMonoidOfGCD` take only a gcd function with its three properties and define the lcm. The constructors `gcdMonoidOfLCM` and `normalizedGCDMonoidOfLCM` do the same from an lcm. The constructors `gcdMonoidOfExistsGCD` and `gcdMonoidOfExistsLCM` take only a proof of existence and choose the function. Section 17 proves the properties of a normalization, the universal property of the lcm and these constructions. The instance `Associates.instGCDMonoid` makes `Associates α` a gcd monoid.
 
 #### Instances on the integers and on small types
 
@@ -97,6 +107,14 @@ The module `Mathlib.Algebra.GCDMonoid.Nat` holds `instStrongNormalizedGCDMonoidN
 #### Gcd and lcm of a finite family
 
 The module `Mathlib.Algebra.GCDMonoid.Multiset` defines `Multiset.gcd` and `Multiset.lcm` in a normalized gcd monoid, as folds of `gcd` and `lcm` with the start values $0$ and $1$. The module `Mathlib.Algebra.GCDMonoid.Finset` defines `Finset.gcd s f` and `Finset.lcm s f` for a function $f$ on a finite set $s$. The bridge is `Finset.gcd_def`: `s.gcd f` is the gcd of the multiset of values. The universal properties are `Multiset.dvd_gcd`, `Multiset.lcm_dvd`, `Finset.dvd_gcd_iff` and `Finset.lcm_dvd_iff`. The empty gcd is $0$ (`Finset.gcd_empty`) and the empty lcm is $1$ (`Finset.lcm_empty`), which are the top and the bottom of the divisibility order. The gcd of a single value is its normal form (`Finset.gcd_singleton`). The lemma `Finset.gcd_eq_zero_iff` says that the gcd is $0$ exactly when all the values are $0$, and `Finset.extract_gcd` writes each value as the gcd times a cofactor, with cofactors of gcd $1$. The lemma `Finset.gcd_eq_of_dvd_sub` says that $\gcd(a, \gcd_s f) = \gcd(a, \gcd_s g)$ when $a$ divides each $f(x) - g(x)$.
+
+**Definition (Gcd and lcm of a finite family).** Let $\alpha$ be a normalized gcd monoid. For a multiset $s$ of elements of $\alpha$, put $\gcd(\emptyset) = 0$, $\gcd(\{a\} + s) = \gcd(a, \gcd(s))$, $\operatorname{lcm}(\emptyset) = 1$ and $\operatorname{lcm}(\{a\} + s) = \operatorname{lcm}(a, \operatorname{lcm}(s))$. The result does not depend on the order of the elements, because in a normalized gcd monoid the binary gcd and lcm are commutative and associative as equalities. For a finite set $s$ and a function $f$, $\gcd_s f$ is the gcd of the multiset of the values $f(x)$, $x \in s$.
+
+**Proposition (Universal property).** $d \mid \gcd(s)$ if and only if $d \mid a$ for each $a \in s$, and $\operatorname{lcm}(s) \mid m$ if and only if $a \mid m$ for each $a \in s$.
+
+*Proof.* Induction on $s$. For $s = \emptyset$, each $d$ divides $0$ and $1$ divides each $m$, and the conditions on the right are empty. For $\{a\} + s$, $d \mid \gcd(a, \gcd(s))$ holds if and only if $d \mid a$ and $d \mid \gcd(s)$, by the axioms of a gcd monoid, and the induction hypothesis applies to $d \mid \gcd(s)$. The lcm is the same, with the universal property of the binary lcm (Section 17). $\square$
+
+For example, $\gcd(\{6, 10, 15\}) = \gcd(6, \gcd(10, \gcd(15, 0))) = \gcd(6, 5) = 1$ in $\mathbb{Z}$, although each pair has a gcd larger than $1$, and $\operatorname{lcm}(\{6, 10, 15\}) = 30$.
 
 The module `Mathlib.Algebra.GCDMonoid.FinsetLemmas` compares the lcm and the product. The lcm divides the product (`Finset.lcm_dvd_prod`). The result `Finset.associated_lcm_prod` says that the lcm is associated to the product when the values are pairwise relatively prime. *Proof.* Induction on $s$. For $s = \{b\} \cup t$, the value $f(b)$ is relatively prime to each $f(x)$ with $x \in t$, so it is relatively prime to their product, and by induction to $\operatorname{lcm}_t f$. For two relatively prime elements, the gcd is a unit, so `GCDMonoid.gcd_mul_lcm` makes the lcm associated to the product. $\square$ For $\mathbb{N}$ the equality form is `Finset.lcm_eq_prod`. The lemma `Finset.Rat.den_sum_dvd_lcm_den` says that the denominator of a finite sum of rationals divides the lcm of the denominators.
 

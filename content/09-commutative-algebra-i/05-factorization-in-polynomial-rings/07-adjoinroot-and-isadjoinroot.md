@@ -10,6 +10,8 @@ modules:
 explains:
   E2: [AdjoinRoot.mk_eq_mk, AdjoinRoot.isField_iff_irreducible, "AdjoinRoot.powerBasis'", AdjoinRoot.equiv, IsAdjoinRoot.map_eq_zero_iff, IsAdjoinRoot.algEquiv, IsAdjoinRootMonic.basis, Localization.awayEquivAdjoin, Polynomial.exists_monic_span]
   E1: auto
+lower:
+  IsAdjoinRoot.algEquiv: "the uniqueness up to isomorphism of a presentation IsAdjoinRoot, a consequence of IsAdjoinRoot.lift and IsAdjoinRoot.ext"
 families: []
 requires: [V06.C05, V06.C06, V07.C02, V09.C01, V09.C02]
 reads_with: []
@@ -64,13 +66,13 @@ Over a field the root has a known minimal polynomial. `AdjoinRoot.minpoly_root` 
 
 #### Presentations: IsAdjoinRoot
 
-A term `h : IsAdjoinRoot S f` has three fields: `h.map : R[X] →ₐ[R] S`, the proof `h.map_surjective`, and `h.ker_map : RingHom.ker h.map = Ideal.span {f}`. It is a structure, not a `Prop`, because the map is data. The root is `h.root`, the image of $X$, and `h.repr` picks a preimage in $R[X]$ of an element of $S$. The basic lemmas copy those of `AdjoinRoot`: `IsAdjoinRoot.map_eq_zero_iff` says $h.\operatorname{map}(p) = 0 \iff f \mid p$, and `IsAdjoinRoot.aeval_root_self` says $f(h.\operatorname{root}) = 0$. The first is the statement of `h.ker_map` read element by element.
+A term `h : IsAdjoinRoot S f` has three fields: `h.map : R[X] →ₐ[R] S`, the proof `h.map_surjective`, and `h.ker_map : RingHom.ker h.map = Ideal.span {f}`. It is a structure, not a `Prop`, because the map is data. The root is `h.root`, the image of $X$, and `h.repr` picks a preimage in $R[X]$ of an element of $S$. The basic lemmas copy those of `AdjoinRoot`: `IsAdjoinRoot.map_eq_zero_iff` says $h.\operatorname{map}(p) = 0 \iff f \mid p$, and `IsAdjoinRoot.aeval_root_self` says $f(h.\operatorname{root}) = 0$. The first is the statement of `h.ker_map` read element by element. Section 18 proves the universal property and the power basis of a monic presentation.
 
 The universal property is `IsAdjoinRoot.lift` (a ring map out of $S$ from a root $x$ of $f$ in $T$) with `IsAdjoinRoot.lift_root`, and `IsAdjoinRoot.liftHom` for algebra maps. Two presentations of the same polynomial give isomorphic rings: `IsAdjoinRoot.algEquiv` is an $R$-algebra isomorphism $S \cong T$, and `IsAdjoinRoot.algEquiv_root` says that it sends root to root. Proof sketch: lift each root to the other ring. The two compositions fix the root, and a map out of $S$ is determined by the image of the root (`IsAdjoinRoot.ext`). The special case `IsAdjoinRoot.adjoinRootAlgEquiv` is the isomorphism `AdjoinRoot f ≃ₐ[R] S`. In the other direction, `AdjoinRoot.isAdjoinRoot` presents the model itself, and `IsAdjoinRoot.ofAlgEquiv` moves a presentation along an isomorphism.
 
 The structure `IsAdjoinRootMonic S f` extends `IsAdjoinRoot S f` with the field `monic`. It gives the basis `IsAdjoinRootMonic.basis : Basis (Fin f.natDegree) R S`, with `IsAdjoinRootMonic.basis_apply` saying that the $i$-th vector is $h.\operatorname{root}^i$. The coordinates are `IsAdjoinRootMonic.coeff`, and `IsAdjoinRootMonic.coeff_root_pow` says that $\alpha^n$ has the coordinate vector `Pi.single n 1` for $n < \deg f$. Then `IsAdjoinRootMonic.powerBasis` and `IsAdjoinRootMonic.finrank` give $\operatorname{finrank}_R S = \deg f$ over a ring with the strong rank condition.
 
-Presentations also come from primitive elements. Let $R$ be an integrally closed domain and $S$ a domain that is torsion free over $R$. When $\alpha \in S$ is integral and $R[\alpha] = S$, `IsAdjoinRoot.mkOfAdjoinEqTop` gives `IsAdjoinRoot S (minpoly R α)`. Under the same hypotheses, `IsAdjoinRootMonic.minpoly_eq` says that the minimal polynomial of the root of an irreducible monic $f$ is $f$. These results use the theory of integral closure, and the text states them without proof.
+Presentations also come from primitive elements. Let $R$ be an integrally closed domain and $S$ a domain that is torsion free over $R$. When $\alpha \in S$ is integral and $R[\alpha] = S$, `IsAdjoinRoot.mkOfAdjoinEqTop` gives `IsAdjoinRoot S (minpoly R α)`. Under the same hypotheses, `IsAdjoinRootMonic.minpoly_eq` says that the minimal polynomial of the root of an irreducible monic $f$ is $f$. The first result uses the theory of integral closure, and the text states it without proof. Section 18 proves the second one.
 
 #### Power bases of K[x]
 

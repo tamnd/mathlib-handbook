@@ -11,8 +11,18 @@ modules:
   - Mathlib.RingTheory.HahnSeries.Valuation
   - Mathlib.RingTheory.HahnSeries.HahnEmbedding
 explains:
-  E2: [HahnSeries.coeff_mul, HahnSeries.single_mul_single, HahnSeries.min_orderTop_le_orderTop_add, HahnSeries.order_mul, HahnSeries.lt_iff, HahnSeries.toPowerSeries, HahnSeries.addVal, HahnSeries.cardSupp_mul_le]
+  E2: [HahnSeries.coeff_mul, HahnSeries.single_mul_single, HahnSeries.min_orderTop_le_orderTop_add, HahnSeries.order_mul, HahnSeries.lt_iff, HahnSeries.toPowerSeries, HahnSeries.addVal, HahnSeries.cardSupp_mul_le, HahnSeries.embDomain, HahnSeries.orderTop, HahnSeries.C, HahnSeries.embDomainRingHom, HahnModule, HahnModule.of, HahnSeries.orderTopSubOnePos, HahnSeries.ofPowerSeries]
   E1: auto
+lower:
+  HahnSeries.embDomain: "a constructor of HahnSeries that moves the index along an order embedding; HahnSeries.embDomainRingHom and HahnSeries.ofPowerSeries are built from it"
+  HahnSeries.orderTop: "the order function of HahnSeries with values in WithTop; HahnSeries.addVal is its valuation form and HahnSeries.order is its form for nonzero series"
+  HahnSeries.C: "the constant map of HahnSeries, equal to single 0 by HahnSeries.C_apply; HahnSeries.C_eq_algebraMap makes it the algebra map"
+  HahnSeries.embDomainRingHom: "the ring form of HahnSeries.embDomain for an additive map that reflects the order; HahnSeries.ofPowerSeries is its main use"
+  HahnModule: "a type synonym of HahnSeries over V that carries the action of the Hahn series over R; HahnModule.coeff_smul is its Cauchy formula"
+  HahnModule.of: "the identity equivalence of HahnSeries over V with the synonym HahnModule; it only changes the type"
+  HahnSeries.orderTopSubOnePos: "the subgroup of the units x with x minus 1 of positive order; HahnSeries.orderTop_self_sub_one_pos_iff describes its elements"
+  HahnSeries.toPowerSeries: "the identification of the Hahn series over the natural numbers with PowerSeries; HahnSeries.ofPowerSeries is its composite with HahnSeries.embDomainRingHom"
+  HahnSeries.ofPowerSeries: "the composite of the inverse of HahnSeries.toPowerSeries with HahnSeries.embDomainRingHom along the cast from the natural numbers"
 families: []
 requires: [V04, V06.C01, V06.C07]
 reads_with: []
@@ -41,9 +51,17 @@ The basic series are the monomials. `HahnSeries.single a` is a `ZeroHom` from $R
 
 Two maps change the index or the coefficients. `HahnSeries.embDomain f` moves a series along an order embedding $f : \Gamma \hookrightarrow \Gamma'$, with `HahnSeries.embDomain_coeff` for the coefficients. `HahnSeries.map` applies a zero-preserving map to each coefficient. Iterated series have a normal form: `HahnSeries.iterateEquiv` is the equivalence of `HahnSeries Γ (HahnSeries Γ' R)` with the series over the lexicographic product `Lex (Γ × Γ')`, with the two directions `HahnSeries.toIterate` and `HahnSeries.ofIterate`.
 
+**Definition (Change of index).** Let $f : \Gamma \hookrightarrow \Gamma'$ be an order embedding. For a series $x$ over $\Gamma$, the series $\operatorname{embDomain}_f(x)$ over $\Gamma'$ has the coefficient $x_g$ at $f(g)$ and the coefficient $0$ at each point outside the image of $f$. Its support is $f(\operatorname{supp}(x))$, and this set is partially well-ordered because $f$ is an order embedding. The map is how the library moves a series from $\mathbb{N}$ to $\mathbb{Z}$, or from $\mathbb{Z}$ to $\mathbb{Q}$.
+
+- `HahnSeries.embDomain`: for `f : Γ ↪o Γ'`, the map `HahnSeries Γ R → HahnSeries Γ' R`, with `HahnSeries.embDomain_coeff` for the coefficients at $f(a)$ and `HahnSeries.embDomain_of_notMem_range` for the zero coefficients.
+
 #### Order and leading coefficient
 
 There are two order functions. `HahnSeries.orderTop x` is in `WithTop Γ`. It is the least element of the support of $x$, and it is $\top$ for $x = 0$ (`HahnSeries.orderTop_zero`, `HahnSeries.orderTop_eq_top`). `HahnSeries.order x` is in $\Gamma$ and needs `[Zero Γ]`. It agrees with `HahnSeries.orderTop` for $x \ne 0$ (`HahnSeries.order_eq_orderTop_of_ne_zero`) and takes the value $0$ for $x = 0$. Use `HahnSeries.orderTop` in statements that must hold for all $x$, and use `HahnSeries.order` when $x \ne 0$ is a hypothesis anyway. `HahnSeries.leadingCoeff x` is the coefficient of $x$ at its order, and it is $0$ for $x = 0$ (`HahnSeries.leadingCoeff_eq_zero`).
+
+**Definition (Top order).** The top order of a series $x$ is $\operatorname{ord}(x) = \min \operatorname{supp}(x)$ in $\Gamma \cup \{\top\}$ for $x \ne 0$, and $\operatorname{ord}(0) = \top$. The minimum exists because the support is partially well-ordered. Over a partial order that is not linear, it is a minimal element of the support. The value $\top$ for $0$ makes the rules $\operatorname{ord}(xy) \ge \operatorname{ord}(x) + \operatorname{ord}(y)$ and $\operatorname{ord}(x + y) \ge \min(\operatorname{ord}(x), \operatorname{ord}(y))$ true with no case split, and so the order is a valuation.
+
+- `HahnSeries.orderTop`: the map `HahnSeries Γ R → WithTop Γ`. `HahnSeries.orderTop_eq_top` says that the value is $\top$ exactly for $x = 0$, `HahnSeries.coeff_orderTop_ne` says that the coefficient at the order is not zero, and `HahnSeries.orderTop_le_of_coeff_ne_zero` gives $\operatorname{ord}(x) \le g$ when $x_g \ne 0$ over a linear order.
 
 #### The additive structure
 
@@ -67,13 +85,29 @@ The support of $xy$ is in $\operatorname{supp}(x) + \operatorname{supp}(y)$, and
 
 Proof: the only pair in the supports is $(a, b)$, so the product has the coefficient $rs$ at $a + b$ and $0$ elsewhere. The constant series form the ring homomorphism `HahnSeries.C : R →+* HahnSeries Γ R`, with `HahnSeries.C_apply` saying that $C(r)$ is `single 0 r`. The instances are `HahnSeries.instCommRing` and `HahnSeries.instAlgebra`. `HahnSeries.embDomainRingHom` and `HahnSeries.embDomainAlgHom` make `HahnSeries.embDomain` a ring map for an injective additive map $\Gamma \to \Gamma'$ that reflects the order.
 
+**Definition (Constant series).** Write $H_\Gamma(R)$ for the ring of Hahn series over $\Gamma$ with coefficients in $R$. The map $C : R \to H_\Gamma(R)$ sends $r$ to the monomial $r t^0$. It is a ring homomorphism by `HahnSeries.single_mul_single` with $a = b = 0$, and it is injective. Through $C$, each Hahn series ring is an $R$-algebra.
+
+**Definition (Change of index as a ring map).** Let $f : \Gamma \to \Gamma'$ be an additive map that is injective and satisfies $f(g) \le f(g') \iff g \le g'$. Then $f$ is an order embedding, and $\operatorname{embDomain}_f$ is a ring homomorphism. The product goes to the product because $f$ maps the pairs $(a, b)$ with $a + b = g$ bijectively to the pairs in the image of $f$ with sum $f(g)$, and $f(0) = 0$ gives $1 \mapsto 1$.
+
+- `HahnSeries.C`: the ring homomorphism `R →+* HahnSeries Γ R`, with `HahnSeries.C_apply`, `HahnSeries.C_injective`, and `HahnSeries.C_eq_algebraMap` over a commutative semiring.
+- `HahnSeries.embDomainRingHom`: for `f : Γ →+ Γ'`, a proof of injectivity and a proof that $f$ reflects the order, the ring homomorphism `HahnSeries Γ R →+* HahnSeries Γ' R` whose map is `HahnSeries.embDomain`. `HahnSeries.embDomainRingHom_C` says that it fixes the constants.
+
 Over a linear order, the leading terms multiply. The coefficient of $xy$ at $\operatorname{ord}(x) + \operatorname{ord}(y)$ is $x_{\operatorname{ord}(x)} y_{\operatorname{ord}(y)}$ (`HahnSeries.coeff_mul_order_add_order`), because the only pair of the supports that sums to this exponent is the pair of the two orders. If $R$ has no zero divisors, this coefficient is not zero, and the order is additive.
 
 > `HahnSeries.order_mul`: if $x \ne 0$ and $y \ne 0$, then $\operatorname{ord}(xy) = \operatorname{ord}(x) + \operatorname{ord}(y)$.
 
 The forms for the top order and for the leading coefficient are `HahnSeries.orderTop_mul` and `HahnSeries.leadingCoeff_mul`. The form for powers is `HahnSeries.order_pow`, with $\operatorname{ord}(x^n) = n \cdot \operatorname{ord}(x)$. The instances `HahnSeries.instNoZeroDivisors` and `HahnSeries.instIsDomainOfIsCancelAdd` follow: Hahn series over a domain form a domain. The subgroup `HahnSeries.orderTopSubOnePos` of the units holds the series $x$ with $\operatorname{ord}(x - 1) > 0$, that is, the series of the form $1 + (\text{higher terms})$. The next section raises these units to powers.
 
+**Definition (Units close to 1).** Let $\Gamma$ be a linearly ordered cancellative monoid and $R$ a commutative ring. The units close to $1$ are the units $x$ of $H_\Gamma(R)$ with $\operatorname{ord}(x - 1) > 0$. For $R \ne 0$, these are the units with $\operatorname{ord}(x) = 0$ and leading coefficient $1$ (`HahnSeries.orderTop_self_sub_one_pos_iff`). They form a subgroup of the units. For the product, $(1 + y)(1 + z) = 1 + y + z + yz$, and each of $y$, $z$, $yz$ has positive order.
+
+- `HahnSeries.orderTopSubOnePos`: the subgroup `Subgroup (HahnSeries Γ R)ˣ` of the units $x$ with `0 < (x.val - 1).orderTop`.
+
 The type `HahnModule Γ R V` is a copy of `HahnSeries Γ V` with a scalar action of Hahn series over $R$. The map `HahnModule.of` identifies the two types, and `HahnModule.coeff_smul` gives the same Cauchy formula, with `Finset.VAddAntidiagonal` in place of the antidiagonal.
+
+**Definition (Hahn module).** Let $V$ be a type with an action of $R$. The Hahn module $H_\Gamma(V)$ is the set of Hahn series over $\Gamma$ with coefficients in $V$, with the action of $H_\Gamma(R)$ by the Cauchy product $(x \cdot y)_g = \sum_{a + b = g} x_a \cdot y_b$. The library uses a new name for the same type. With $V = R$, a second action of the series on themselves would conflict with the product, and the new name keeps the two apart.
+
+- `HahnModule`: the type `HahnModule Γ R V`, by definition `HahnSeries Γ V`.
+- `HahnModule.of`: the equivalence `HahnSeries Γ V ≃ HahnModule Γ R V`, which is the identity map. `HahnModule.of_symm_smul` gives the scalar action of $R$ through it.
 
 #### The lexicographic order
 
@@ -98,6 +132,11 @@ Proof: by `HahnSeries.coeff_mul`, the support of $xy$ is in the image of $\opera
 #### Power series and the valuation
 
 For $\Gamma = \mathbb{N}$, the well-ordered condition is empty, and `HahnSeries.toPowerSeries` is a ring isomorphism of `HahnSeries ℕ R` with `PowerSeries R`. Its proof is a match of the two Cauchy products: in $\mathbb{N}$, the pairs with $a + b = n$ are the antidiagonal. `HahnSeries.toPowerSeriesAlg` is the algebra form. For a finite type $\sigma$, `HahnSeries.toMvPowerSeries` identifies the series over `σ →₀ ℕ` with `MvPowerSeries σ R`. For an ordered semiring $\Gamma$, the composite of the inverse with `HahnSeries.embDomain` along $\mathbb{N} \to \Gamma$ is the ring homomorphism `HahnSeries.ofPowerSeries Γ R`, which sends $X$ to $t^1$ (`HahnSeries.ofPowerSeries_X`). `Polynomial.algebraMap_hahnSeries_injective` says that polynomials embed.
+
+**Definition (Power series as Hahn series).** For a strictly ordered semiring $\Gamma$, the map $\mathbb{N} \to \Gamma$, $n \mapsto n \cdot 1$, is additive, injective and reflects the order. The map $R[[X]] \to H_\Gamma(R)$ is the inverse of the identification of $R[[X]]$ with the series over $\mathbb{N}$, followed by the change of index along $\mathbb{N} \to \Gamma$. It is an injective ring homomorphism, as a composite of two such maps.
+
+- `HahnSeries.toPowerSeries`: the ring isomorphism `HahnSeries ℕ R ≃+* PowerSeries R`, with `HahnSeries.coeff_toPowerSeries` for the coefficients.
+- `HahnSeries.ofPowerSeries`: the ring homomorphism `PowerSeries R →+* HahnSeries Γ R`, with `HahnSeries.ofPowerSeries_apply`, `HahnSeries.ofPowerSeries_injective` and `HahnSeries.ofPowerSeries_X_pow`.
 
 Over a domain $R$, `HahnSeries.addVal Γ R` is an additive valuation with values in `WithTop Γ`, and `HahnSeries.addVal_apply` says that it is `HahnSeries.orderTop`. The three axioms of an additive valuation are the facts of the earlier parts: $\operatorname{ord}(0) = \top$, the additivity `HahnSeries.orderTop_mul`, and the ultrametric inequality `HahnSeries.min_orderTop_le_orderTop_add`.
 

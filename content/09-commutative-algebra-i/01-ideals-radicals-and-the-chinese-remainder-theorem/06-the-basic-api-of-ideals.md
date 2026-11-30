@@ -17,8 +17,11 @@ modules:
   - Mathlib.RingTheory.Ideal.Finsupp
   - Mathlib.RingTheory.Ideal.NatInt
 explains:
-  E2: [Ideal.span_le, Ideal.mem_span_singleton, Ideal.exists_le_maximal, Ideal.IsMaximal.isPrime, Ideal.isPrime_of_maximally_disjoint, Ideal.ideal_prod_prime, Ideal.isPrime_int_iff, Ideal.add_pow_add_pred_mem_of_pow_mem]
+  E2: [Ideal.span_le, Ideal.mem_span_singleton, Ideal.exists_le_maximal, Ideal.IsMaximal.isPrime, Ideal.isPrime_of_maximally_disjoint, Ideal.ideal_prod_prime, Ideal.isPrime_int_iff, Ideal.add_pow_add_pred_mem_of_pow_mem, Ideal.isPrime_nat_iff]
   E1: auto
+lower:
+  Ideal.isPrime_int_iff: "the case of the ring of integers of the description of the prime ideals of a principal ideal domain, Ideal.isPrime_iff_of_isPrincipalIdealRing"
+  Ideal.isPrime_nat_iff: "a computation of the prime ideals of one semiring, the analogue for the natural numbers of Ideal.isPrime_int_iff"
 families: []
 requires: [V06.C02, V06.C03, V04]
 reads_with: []
@@ -122,7 +125,13 @@ The module `Mathlib.RingTheory.Ideal.NatInt` lists the prime ideals of $\mathbb{
 
 *Proof.* The ring $\mathbb{Z}$ is a principal ideal domain, so a nonzero prime ideal is $(n)$ for a prime element $n$ by `Ideal.isPrime_iff_of_isPrincipalIdealRing`, and $n = \pm p$ with $p$ a prime number. $\square$
 
-The case of $\mathbb{N}$ is a surprise. The set $\{n : n \ne 1\}$ is an ideal of $\mathbb{N}$, since it is closed under addition and under multiplication by any $n$. So $\mathbb{N}$ is a local semiring (`instIsLocalRingNat`), its maximal ideal is $(2, 3)$ (`Nat.maximalIdeal_eq_span_two_three`), and `Ideal.isPrime_nat_iff` says that the primes are $0$, the maximal ideal and the ideals $(p)$. The chain $0 < (2) < (2, 3)$ gives `ringKrullDim_nat`: $\mathbb{N}$ has dimension $2$.
+The case of $\mathbb{N}$ is a surprise. The set $\{n : n \ne 1\}$ is an ideal of $\mathbb{N}$, since it is closed under addition and under multiplication by any $n$. So $\mathbb{N}$ is a local semiring (`instIsLocalRingNat`), and its maximal ideal is $(2, 3)$ (`Nat.maximalIdeal_eq_span_two_three`).
+
+**Proposition.** The prime ideals of the semiring $\mathbb{N}$ are $0$, the maximal ideal $\{n : n \ne 1\}$, and the ideals $(p)$ for the prime numbers $p$.
+
+*Proof.* Each of these ideals is prime: $\mathbb{N}$ has no zero divisors, $a b \ne 1$ implies $a \ne 1$ or $b \ne 1$, and $p \mid a b$ implies $p \mid a$ or $p \mid b$. Conversely, let $P \ne 0$ be prime. A nonzero element of $P$ is not $1$, and one of its prime factors lies in $P$. If $p$ is the only prime number in $P$, each nonzero $m \in P$ has a prime factor in $P$, so $p \mid m$, and $P = (p)$. If $P$ contains two primes $p \ne q$, the numbers $0, p, \dots, (q - 1) p$ have distinct residues modulo $q$, so each $n \ge (q - 1) p$ is $k p + b q$ with $k, b \ge 0$ and lies in $P$. For $n \ge 2$ a power of $n$ is that large, so $n \in P$, and $P$ is the maximal ideal. $\square$
+
+This is `Ideal.isPrime_nat_iff`, with the maximal ideal written `IsLocalRing.maximalIdeal ℕ`. The chain $0 < (2) < (2, 3)$ gives `ringKrullDim_nat`: $\mathbb{N}$ has dimension $2$.
 
 #### Common errors
 
