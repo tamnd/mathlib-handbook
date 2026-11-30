@@ -9,6 +9,12 @@ modules:
 explains:
   E2: [SupClosed, supClosure, latticeClosure, latticeClosure_sup_inf_induction, Sublattice, Sublattice.gc_map_comap, Set.Icc.isCompl_iff, LatticeCon, "LatticeCon.mk'"]
   E1: auto
+lower:
+  SupClosed: "the unbundled predicate behind Sublattice, studied with its closure supClosure in Section 14 of this chapter"
+  supClosure: "the closure operator of the predicate SupClosed, described by finite suprema in Section 14 of this chapter"
+  latticeClosure: "the closure operator of the predicate IsSublattice, the set form of the closure into the bundled Sublattice"
+  LatticeCon: "the lattice form of Setoid, whose compatibility fields LatticeCon.inf and LatticeCon.sup Section 14 of this chapter studies"
+  "LatticeCon.mk'": "a constructor of LatticeCon from conditions on comparable pairs, a variant of the default constructor"
 families: []
 requires: [V04.C01, V04.C02]
 reads_with: []
@@ -54,7 +60,7 @@ A sup-closed set has one more use. `SemilatticeSup.toCompleteSemilatticeSup` bui
 
 #### The closures
 
-The definition `supClosure` is a `ClosureOperator (Set α)`: `supClosure s` is the smallest sup-closed set that contains $s$. Its elements are the suprema of the nonempty finite subsets of $s$. The basic lemmas are `subset_supClosure`, `supClosed_supClosure` and `supClosure_min` (if $s \subseteq t$ and $t$ is sup-closed, then `supClosure s ⊆ t`), and `supClosure_eq_self` says that a sup-closed set is its own closure. The closure keeps the order data: `upperBounds_supClosure` says that $s$ and its closure have the same upper bounds, and so `isLUB_supClosure` says that they have the same least upper bound. `Set.Finite.supClosure` says that the closure of a finite set is finite. The dual `infClosure` has the dual lemmas.
+The definition `supClosure` is a `ClosureOperator (Set α)`: `supClosure s` is the smallest sup-closed set that contains $s$. Its elements are the suprema of the nonempty finite subsets of $s$. Section 14 of this chapter proves this description. The basic lemmas are `subset_supClosure`, `supClosed_supClosure` and `supClosure_min` (if $s \subseteq t$ and $t$ is sup-closed, then `supClosure s ⊆ t`), and `supClosure_eq_self` says that a sup-closed set is its own closure. The closure keeps the order data: `upperBounds_supClosure` says that $s$ and its closure have the same upper bounds, and so `isLUB_supClosure` says that they have the same least upper bound. `Set.Finite.supClosure` says that the closure of a finite set is finite. The dual `infClosure` has the dual lemmas.
 
 The definition `latticeClosure` is the smallest sublattice that contains $s$. Its description is harder, because $\sqcup$ and $\sqcap$ alternate, and an element can need a long term. The induction principle `latticeClosure_sup_inf_induction` is the main tool. To prove a property $p$ of each element of `latticeClosure s`, it is enough to prove $p$ for the elements of $s$ and to show that $p$ goes from $a$ and $b$ to $a \sqcup b$ and to $a \sqcap b$. `latticeClosure_min` is the minimality.
 

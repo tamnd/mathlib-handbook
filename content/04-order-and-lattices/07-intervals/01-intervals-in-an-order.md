@@ -5,10 +5,17 @@ modules:
   - Mathlib.Order.Interval.Set.Defs
   - Mathlib.Order.Interval.Set.Basic
   - Mathlib.Order.Interval.Set.LinearOrder
+  - Mathlib.Order.Interval.Basic
 explains:
   E3: [Set.Icc]
-  E2: [Set.mem_Icc, Set.Icc_subset_Icc, Set.nonempty_Icc, Set.Icc_eq_empty, Set.Ico, Set.Ioo, Set.Icc_subset_Icc_iff, Set.Icc_inter_Icc, Set.Ico_union_Ico_eq_Ico, Set.Icc_union_Icc_eq_Icc, Set.nonempty_Ioo]
-  E1: [Set.Ici, Set.Iic, Set.Ioi, Set.Iio, Set.Ioc, Set.mem_Ioo, Set.mem_Ico, Set.mem_Ioc, Set.mem_Ici, Set.Icc_self, Set.Ico_self, Set.Ioo_self, Set.Ioo_subset_Icc_self, Set.left_mem_Icc, Set.right_mem_Icc, Set.Icc_eq_empty_iff, Set.Ioo_eq_empty, Set.Ico_eq_empty, Set.nonempty_Ico, Set.Ici_inter_Iic, Set.Icc_union_Ioc_eq_Icc, Set.Ico_subset_Ico_iff]
+  E2: [Set.mem_Icc, Set.Icc_subset_Icc, Set.nonempty_Icc, Set.Icc_eq_empty, Set.Ico, Set.Ioo, Set.Icc_subset_Icc_iff, Set.Icc_inter_Icc, Set.Ico_union_Ico_eq_Ico, Set.Icc_union_Icc_eq_Icc, Set.nonempty_Ioo, Set.Ioc, NonemptyInterval, Interval]
+  E1: [Set.Ici, Set.Iic, Set.Ioi, Set.Iio, Set.mem_Ioo, Set.mem_Ico, Set.mem_Ioc, Set.mem_Ici, Set.Icc_self, Set.Ico_self, Set.Ioo_self, Set.Ioo_subset_Icc_self, Set.left_mem_Icc, Set.right_mem_Icc, Set.Icc_eq_empty_iff, Set.Ioo_eq_empty, Set.Ico_eq_empty, Set.nonempty_Ico, Set.Ici_inter_Iic, Set.Icc_union_Ioc_eq_Icc, Set.Ico_subset_Ico_iff]
+lower:
+  Set.Ico: "a variant of Set.Icc with an open right end"
+  Set.Ioc: "a variant of Set.Icc with an open left end"
+  Set.Ioo: "a variant of Set.Icc with two open ends"
+  NonemptyInterval: "the type of the intervals Set.Icc a b with a at most b, given by their ends; the coercion NonemptyInterval.coe_def gives the set Set.Icc"
+  Interval: "NonemptyInterval with a bottom element for the empty interval, as WithBot (NonemptyInterval)"
 families: []
 requires: [V04.C01, V01.C02]
 reads_with: ["MIL"]
@@ -64,11 +71,37 @@ The half-open interval `Set.Ico a b` is `{x | a ≤ x ∧ x < b}`. The library p
 :::
 
 ::: mathlib
+`Set.Ioc` · `Mathlib.Order.Interval.Set.Defs`
+
+The half-open interval `{x | a < x ∧ x ≤ b}`. Its lemmas follow the pattern of `Set.Ico`, such as `Set.mem_Ioc`.
+
+<?decl Set.Ioc?>
+:::
+
+::: mathlib
 `Set.Ioo` · `Mathlib.Order.Interval.Set.Defs`
 
 The open interval `{x | a < x ∧ x < b}`. The open intervals are the basic open sets of the order topology.
 
 <?decl Set.Ioo?>
+:::
+
+**Definition (The type of closed intervals).** Let $\alpha$ be a partial order. A *nonempty closed interval* is a pair $(a, b)$ of elements of $\alpha$ with $a \le b$. It is ordered by $(a, b) \le (c, d)$ if $c \le a$ and $b \le d$. An *interval* is either a nonempty closed interval or the empty interval $\bot$. These types make the closed intervals into objects with their own order, as in interval arithmetic: the map $(a, b) \mapsto [a, b]$ is injective, and $(a, b) \le (c, d)$ holds exactly when $[a, b] \subseteq [c, d]$.
+
+::: mathlib
+`NonemptyInterval` · `Mathlib.Order.Interval.Basic`
+
+The structure extends `α × α` with the field `fst_le_snd`, and `NonemptyInterval.le_def` gives the order. The coercion to `Set α` is the order embedding `NonemptyInterval.coeHom`, and `NonemptyInterval.coe_def` says that its value is `Set.Icc`. So `NonemptyInterval.coe_subset_coe` turns inclusion into the order. Section 6 describes the lattice operations.
+
+<?decl NonemptyInterval?>
+:::
+
+::: mathlib
+`Interval` · `Mathlib.Order.Interval.Basic`
+
+The definition is `WithBot (NonemptyInterval α)`, so the empty interval is `⊥`. The lemma `Interval.coe_subset_coe` is the form of `NonemptyInterval.coe_subset_coe` for this type.
+
+<?decl Interval?>
 :::
 
 ### Theorems and proofs
@@ -249,7 +282,7 @@ Most goals on intervals of numbers go in two steps: `simp only [Set.mem_Icc, Set
 
 The notations for half-open intervals differ between books, for example $[a, b[$ in French texts and $[a, b)$ in English texts. Bourbaki, in the *Théorie des ensembles*, defines the intervals in an arbitrary ordered set, as this section does.
 
-In Mathlib, Johannes Hölzl wrote the first version of `data.set.intervals.basic` in Lean 3 in 2017, and Mario Carneiro, Patrick Massot, Yury Kudryashov and Rémy Degenne extended it. The port to Lean 4 split it into the files of this section.
+In Mathlib, the intervals of sets are in several files, which are the modules of this section.
 
 ### Reference
 

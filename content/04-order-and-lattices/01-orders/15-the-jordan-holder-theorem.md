@@ -5,8 +5,14 @@ modules:
   - Mathlib.Order.JordanHolder
 explains:
   E3: [CompositionSeries.jordan_holder]
-  E2: [JordanHolderLattice, CompositionSeries, CompositionSeries.Equivalent, JordanHolderLattice.second_iso, CompositionSeries.exists_last_eq_snoc_equivalent, CompositionSeries.Equivalent.snoc_snoc_swap]
+  E2: [JordanHolderLattice, CompositionSeries, CompositionSeries.Equivalent, JordanHolderLattice.IsMaximal, JordanHolderLattice.Iso, JordanHolderLattice.second_iso, CompositionSeries.exists_last_eq_snoc_equivalent, CompositionSeries.Equivalent.snoc_snoc_swap]
   E1: auto
+lower:
+  JordanHolderLattice: "the structure on which CompositionSeries.jordan_holder is proved; its axioms are stated in the Definitions part and the theorem is the E3 result"
+  CompositionSeries: "a RelSeries for JordanHolderLattice.IsMaximal, the object of CompositionSeries.jordan_holder, which carries the E3 treatment"
+  CompositionSeries.Equivalent: "the relation in the conclusion of CompositionSeries.jordan_holder; Lemma 1 proves that it is an equivalence relation"
+  JordanHolderLattice.IsMaximal: "the field of JordanHolderLattice that gives the relation maximal below; for a modular lattice it is CovBy"
+  JordanHolderLattice.Iso: "the equivalence relation on steps that JordanHolderLattice.second_iso generates; it appears only in the statement of CompositionSeries.Equivalent"
 families: []
 requires: [V01]
 reads_with: []
@@ -105,7 +111,7 @@ The orders of the subgroups are $1, 2, 6, 12$, then $1, 3, 6, 12$, then $1, 2, 4
 
 ### The library around it
 
-Each lattice with `IsWeakLowerModularLattice`, and so each modular lattice, is a `JordanHolderLattice` with the covering relation `CovBy` as the maximal step. The lattice of submodules of a module is modular, and `JordanHolderLattice.Iso.linearEquiv` turns the relation of isomorphic steps into a linear isomorphism of the quotient modules. The lemma `CompositionSeries.Equivalent.length_eq` gives the equality of lengths, and `CompositionSeries.Equivalent.snoc` is Lemma 2. The entries of a series form a chain (`CompositionSeries.total`) and increase strictly (`CompositionSeries.strictMono`). Section 8 of this chapter describes the type `RelSeries` of finite series and the Krull dimension.
+Each lattice with `IsWeakLowerModularLattice`, and so each modular lattice, is a `JordanHolderLattice` with the covering relation `CovBy` as the maximal step. The relation $x \prec y$ of the text is `JordanHolderLattice.IsMaximal x y`, a field of the class, so each instance chooses it; the three axioms are the fields `JordanHolderLattice.lt_of_isMaximal`, `JordanHolderLattice.sup_eq_of_isMaximal` and `JordanHolderLattice.isMaximal_inf_left_of_isMaximal_sup`. The relation $\sim$ on steps is `JordanHolderLattice.Iso`, a relation on pairs `X × X` that Mathlib defines as the equivalence relation that the second isomorphism relation generates, with `JordanHolderLattice.iso_symm` and `JordanHolderLattice.iso_trans`. The lattice of submodules of a module is modular, and `JordanHolderLattice.Iso.linearEquiv` turns the relation of isomorphic steps into a linear isomorphism of the quotient modules. The lemma `CompositionSeries.Equivalent.length_eq` gives the equality of lengths, and `CompositionSeries.Equivalent.snoc` is Lemma 2. The entries of a series form a chain (`CompositionSeries.total`) and increase strictly (`CompositionSeries.strictMono`). Section 8 of this chapter describes the type `RelSeries` of finite series and the Krull dimension.
 
 ### Exercises
 

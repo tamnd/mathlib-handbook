@@ -12,6 +12,9 @@ explains:
   E3: [DistribLattice, BooleanAlgebra, IsCompl]
   E2: [DistribLattice.ofInfSupLe, inf_sup_left, sup_inf_left, le_sup_inf, instDistribLatticeOfLinearOrder, Disjoint, disjoint_iff, Codisjoint, codisjoint_iff, IsCompl.right_unique, isCompl_compl, compl_compl, compl_inf, sdiff_eq, himp_eq, Set.instBooleanAlgebra]
   E1: auto
+lower:
+  Disjoint: "one half of IsCompl, the condition that the only common lower bound is the bottom"
+  Set.instBooleanAlgebra: "the instance of BooleanAlgebra for Set, the first example of a Boolean algebra"
 families: []
 requires: [V04.C01]
 reads_with: ["MIL"]
@@ -47,7 +50,7 @@ The class extends `Lattice` with one field, `le_sup_inf : ∀ x y z, (x ⊔ y) �
 <?decl DistribLattice?>
 :::
 
-Let $L$ be a bounded lattice. Two elements $a$ and $b$ are *disjoint* if $a \sqcap b = \bot$, and *codisjoint* if $a \sqcup b = \top$.
+**Definition (Disjoint elements).** Let $L$ be a bounded lattice. Two elements $a$ and $b$ are *disjoint* if $a \sqcap b = \bot$, and *codisjoint* if $a \sqcup b = \top$.
 
 **Definition (Complement).** In a bounded lattice, $b$ is a complement of $a$ if $a \sqcap b = \bot$ and $a \sqcup b = \top$, that is, if $a$ and $b$ are disjoint and codisjoint. A lattice is complemented if each element has a complement.
 
@@ -159,6 +162,12 @@ This is part 1 of the laws, a `simp` lemma. De Morgan is `compl_sup` and `compl_
 
 <?decl compl_compl?>
 :::
+
+**Proposition (The sets of a type).** Let $X$ be a set. The subsets of $X$, with union, intersection, the complement $s^c = X \setminus s$, the bottom $\emptyset$ and the top $X$, form a Boolean algebra.
+
+*Proof idea.* An element $x \in X$ is in $s \cup t$, $s \cap t$ or $s^c$ exactly when "$x \in s$ or $x \in t$", "$x \in s$ and $x \in t$" or "not $x \in s$" holds. So each law of a Boolean algebra for sets is the same law for propositions at each point $x$, and the propositions form a Boolean algebra. The example below checks the laws one by one. $\square$
+
+In Mathlib this is the instance `Set.instBooleanAlgebra`, so each lemma of this section applies to `Set α` with `ᶜ` the complement of sets.
 
 ### Examples
 

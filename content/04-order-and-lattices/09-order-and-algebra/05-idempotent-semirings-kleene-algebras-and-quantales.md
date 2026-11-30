@@ -7,6 +7,11 @@ modules:
 explains:
   E2: [IdemSemiring, KleeneAlgebra, add_eq_sup, kstar_le_of_mul_le_left, kstar_mul_kstar, kstar_eq_one, IsQuantale, Quantale.leftMulResiduation, Quantale.leftMulResiduation_le_iff_mul_le, Quantale.mul_iSup_distrib]
   E1: auto
+lower:
+  IdemSemiring: "the class of a semiring whose sum is the supremum of a join semilattice, the base of KleeneAlgebra, with add_eq_sup as its main lemma"
+  KleeneAlgebra: "the class that adds the star to IdemSemiring, with the axioms of Kozen as fields and kstar_mul_kstar as a consequence"
+  IsQuantale: "the class of a semigroup and complete lattice in which the product distributes over each supremum, the hypothesis of Quantale.leftMulResiduation_le_iff_mul_le"
+  Quantale.leftMulResiduation: "the upper adjoint of the right multiplication by an element, characterised by Quantale.leftMulResiduation_le_iff_mul_le"
 families: []
 requires: [V04.C03, V04.C04, V04.C06, V04.C08, V01.C04]
 reads_with: []

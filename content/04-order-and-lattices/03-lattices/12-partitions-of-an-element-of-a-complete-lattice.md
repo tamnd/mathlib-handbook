@@ -3,10 +3,17 @@ title: Partitions of an element of a complete lattice
 kind: theory
 modules:
   - Mathlib.Order.Partition.Basic
+  - Mathlib.Order.Partition.Equipartition
 explains:
   E3: [Partition]
-  E2: [Partition.existsUnique_of_mem_le, Partition.partOf, Partition.mem_iff_exists, sSupIndep_iff_pairwiseDisjoint]
+  E2: [Partition.existsUnique_of_mem_le, Partition.partOf, Partition.mem_iff_exists, sSupIndep_iff_pairwiseDisjoint, Partition.removeBot, Partition.instOrderTop, Partition.instSemilatticeInf, Partition.IsRepFun, Finpartition.IsEquipartition.exists_partPreservingEquiv]
   E1: auto
+lower:
+  Partition.removeBot: "a constructor of Partition from an independent set, used to build Partition.instOrderTop and Partition.instSemilatticeInf"
+  Partition.instOrderTop: "the greatest element for the refinement order on Partition, the set with the one part s"
+  Partition.instSemilatticeInf: "the meet of two partitions for the refinement order on Partition, in a frame"
+  Partition.IsRepFun: "a tool to select one element in each class of Partition.Rel, which is at E2 in Section 10"
+  Finpartition.IsEquipartition.exists_partPreservingEquiv: "a consequence of Finpartition.isEquipartition_iff_card_parts_eq_average for the definition Finpartition.IsEquipartition"
 families: []
 requires: [V01, V04.C01]
 reads_with: []
@@ -23,7 +30,7 @@ reviewed_by: []
 
 A partition of a set $u$ is a family of nonempty, pairwise disjoint subsets whose union is $u$. Mathlib states this notion once, for an element $s$ of an arbitrary complete lattice: a partition of $s$ is a set of nonzero, independent elements whose supremum is $s$. In the lattice of the subsets of a type, it is a partition of a set in the usual sense. In other lattices it gives decompositions of a number into coprime factors and of a vector space into a direct sum.
 
-This section defines the structure `Partition s`, proves that independence of sets is pairwise disjointness, proves that each point of $u$ lies in exactly one part of a partition of $u$, and proves that refinement is a partial order. Section 10 of this chapter describes the other forms of partitions in the library. The section uses independence from Section 9.
+This section defines the structure `Partition s`, proves that independence of sets is pairwise disjointness, proves that each point of $u$ lies in exactly one part of a partition of $u$, and proves that refinement is a partial order. It then gives the greatest partition, the meet of two partitions in a frame, representative functions, and a numbering of the points of an equipartition. Section 10 of this chapter describes the other forms of partitions in the library. The section uses independence from Section 9.
 
 A *complete lattice* is a partial order in which each set $S$ has a supremum $\bigsqcup S$ and an infimum. Chapter 4 studies them. This section uses only the definition and two examples: the subsets of a type, with the union as supremum, and each finite lattice. Two elements $x$ and $y$ are *disjoint* if $x \sqcap y = \bot$.
 
@@ -93,6 +100,34 @@ So $\sim_P$ is an equivalence relation on $u$, and its classes are the parts. It
 
 In the lattice of the subsets of $\{1, 2, 3\}$, the partition into singletons is the least partition, and the partition $\{\{1, 2, 3\}\}$ is the greatest. In a lattice of sets, $P \le Q$ if and only if $\sim_P$ implies $\sim_Q$.
 
+**Proposition (Removing the bottom element).** Let $\alpha$ be a complete lattice, let $s \in \alpha$, and let $P \subseteq \alpha$ be an independent set with $\bigsqcup P = s$. Then $P \setminus \{\bot\}$ is a partition of $s$.
+
+*Proof.* A subset $Q$ of an independent set $P$ is independent: for $x \in Q$, $\bigsqcup (Q \setminus \{x\}) \le \bigsqcup (P \setminus \{x\})$, so $x$ is disjoint from it. The set $P \setminus \{\bot\}$ does not contain $\bot$. Its supremum is $\bigsqcup P = s$, because $\bot$ does not change a supremum. $\square$
+
+**Corollary (The greatest partition).** For each $s$ in a complete lattice, the set $\{s\} \setminus \{\bot\}$ is the greatest partition of $s$. It is $\{s\}$ if $s \ne \bot$, and it is $\emptyset$ if $s = \bot$.
+
+*Proof.* The set $\{s\}$ is independent with supremum $s$, so the proposition gives a partition. If $s \ne \bot$, it is the greatest partition by part 3 of the theorem. If $s = \bot$, the empty set is the only partition of $\bot$, by the first example below, so it is the greatest. $\square$
+
+**Proposition (The meet of two partitions in a frame).** Let $\alpha$ be a frame, that is a complete lattice with $x \sqcap \bigsqcup S = \bigsqcup_{y \in S} (x \sqcap y)$ for all $x$ and $S$. Let $P$ and $Q$ be partitions of $s$. Then
+$$P \sqcap Q = \{p \sqcap q \mid p \in P,\ q \in Q,\ p \sqcap q \ne \bot\}$$
+is a partition of $s$, and it is the greatest lower bound of $P$ and $Q$ for refinement.
+
+*Proof.* Let $R$ be the set of all $p \sqcap q$ with $p \in P$ and $q \in Q$. Two distinct elements $p \sqcap q$ and $p' \sqcap q'$ of $R$ have $p \ne p'$ or $q \ne q'$, so they are disjoint, because distinct parts of a partition are disjoint. In a frame, a pairwise disjoint set is independent, by the remark after the theorem on independence in a lattice of sets. So $R$ is independent. The law of the frame, used two times, gives $\bigsqcup R = (\bigsqcup P) \sqcap (\bigsqcup Q) = s \sqcap s = s$. So $P \sqcap Q = R \setminus \{\bot\}$ is a partition, by the proposition on removing the bottom element. Each of its parts is below a part of $P$ and below a part of $Q$, so $P \sqcap Q \le P$ and $P \sqcap Q \le Q$. Let $T \le P$ and $T \le Q$, and let $x \in T$. Then $x \le p$ and $x \le q$ for some parts $p \in P$ and $q \in Q$. So $x \le p \sqcap q$, and $p \sqcap q \ne \bot$ because $x \ne \bot$. So $T \le P \sqcap Q$. $\square$
+
+The lattice of the subsets of a type is a frame. So two partitions of a set have a meet, the partition into the nonempty intersections of their parts. A family of infinitely many partitions need not have a meet in a frame. The documentation of the module gives the frame of the open subsets of the Cantor space as an example.
+
+**Definition (Representative function).** Let $P$ be a partition of a set $u \subseteq \beta$. A function $f : \beta \to \beta$ is a *representative function* for $P$ if $f(a) = a$ for $a \notin u$, $a \sim_P f(a)$ for $a \in u$, and $a \sim_P b$ gives $f(a) = f(b)$.
+
+A representative function selects one element of each part. It makes the choice explicit, so that a construction that uses representatives can state its hypotheses on them.
+
+**Proposition (Representative functions).** Let $P$ be a partition of a set $u \subseteq \beta$. A representative function $f$ for $P$ exists. For each such $f$ and $a \in u$, $f(a) = f(b)$ holds if and only if $a \sim_P b$, and $f(f(a)) = f(a)$ for each $a \in \beta$.
+
+*Proof.* For existence, choose an element $r_t$ in each part $t$, by the axiom of choice. Put $f(a) = r_t$ for $a \in t$ and $f(a) = a$ for $a \notin u$. This is well defined because each $a \in u$ lies in exactly one part, and it satisfies the three conditions because the parts are the classes of $\sim_P$. Now let $f$ be a representative function and $a \in u$. If $a \sim_P b$, then $f(a) = f(b)$. Conversely, let $f(a) = f(b)$. Then $a \sim_P f(a)$. If $b \notin u$, then $f(b) = b$, so $a \sim_P b$. If $b \in u$, then $b \sim_P f(b) = f(a)$, and $a \sim_P b$ by symmetry and transitivity. Last, for $a \in u$ the relation $a \sim_P f(a)$ gives $f(a) = f(f(a))$, and for $a \notin u$ both sides are $a$. $\square$
+
+**Proposition (Dealing an equipartition).** Let $s$ be a finite set with $n$ elements, and let $P$ be a finite partition of $s$ into $k$ parts such that the sizes of two parts differ by at most $1$. Then there is a bijection $f$ from $s$ to $\{0, 1, \dots, n - 1\}$ such that $a$ and $b$ lie in the same part if and only if $f(a) \bmod k = f(b) \bmod k$.
+
+*Proof.* Write $n = qk + r$ with $0 \le r < k$. By Section 10, each part has $q$ or $q + 1$ elements, and since the sizes add up to $n$, exactly $r$ parts have $q + 1$ elements. Number the parts $t_0, \dots, t_{k-1}$ with the large parts first, and the elements of $t_i$ as $a_{i, 0}, a_{i, 1}, \dots$. Put $f(a_{i, j}) = jk + i$, as a dealer gives cards to $k$ players in turn. The values with $j < q$ are $0, \dots, qk - 1$, and the values with $j = q$ come from the $r$ large parts and are $qk, \dots, n - 1$. So $f$ is a bijection, and $f(a) \bmod k$ is the index of the part of $a$. $\square$
+
 ### Examples
 
 **Example (The partition of the bottom element).** The element $\bot$ has exactly one partition, the empty set. Indeed, each part $x$ of a partition of $\bot$ satisfies $\bot < x \le \bot$, which is false, so there are no parts. The empty set is independent, does not contain $\bot$ and has supremum $\bot$. For $s \ne \bot$ the empty set is not a partition of $s$.
@@ -105,6 +140,12 @@ In the lattice of the subsets of $\{1, 2, 3\}$, the partition into singletons is
 
 The module `Mathlib.Order.Partition.Basic` has the API: `Partition.disjoint` and `Partition.pairwiseDisjoint` for the parts, `Partition.le_def` and `Partition.existsUnique_of_mem_le` for refinement, `Partition.parts_top` for the greatest partition, and `Partition.removeBot`, which removes $\bot$ from an independent set. For partitions of a set, `Partition.sUnion_eq`, `Partition.mem_iff_exists`, `Partition.Rel`, `Partition.rel_rfl_iff`, `Partition.partOf`, `Partition.partOf_mem` and `Partition.rel_le_iff_le` are the statements of the theorems above. The theorem on independence of sets is `sSupIndep_iff_pairwiseDisjoint`, for an `Order.Frame`. Section 10 of this chapter compares `Partition` with `Setoid.IsPartition` and with `Finpartition`.
 
+- `Partition.removeBot`: the partition `P \ {⊥}` of `s` built from a set `P` with `sSupIndep P` and `sSup P = s`, with the lemma `Partition.mem_removeBot`.
+- `Partition.instOrderTop`: the greatest partition is `removeBot {s}`, by `Partition.top_def`, and `Partition.mem_top_iff` describes its parts.
+- `Partition.instSemilatticeInf`: for an `Order.Frame`, the partitions of `s` form a meet-semilattice, and `Partition.mem_inf_iff` says that the parts of `P ⊓ Q` are the nonzero `p ⊓ q`.
+- `Partition.IsRepFun`: the structure with the fields `Partition.IsRepFun.apply_of_notMem`, `Partition.IsRepFun.rel_apply` and `Partition.IsRepFun.apply_eq_apply`; the lemmas `Partition.IsRepFun.nonempty`, `Partition.IsRepFun.apply_eq_apply_iff_rel` and `Partition.IsRepFun.idem` are the proposition on representative functions.
+- `Finpartition.IsEquipartition.exists_partPreservingEquiv`: for an equipartition `P` of a finset `s`, there is an equivalence `f` from `s` to `Fin` of the size of `s` such that `P.part a = P.part b` if and only if `f a` and `f b` have the same remainder modulo the number of parts.
+
 ### Exercises
 
 1. (A) Show that the set $\{1, 2, 3, 4\}$ has $15$ partitions.
@@ -112,7 +153,9 @@ The module `Mathlib.Order.Partition.Basic` has the API: `Partition.disjoint` and
 3. (B) Let $P$ and $Q$ be partitions of a set $u$. Show that $P \le Q$ if and only if $a \sim_P b$ implies $a \sim_Q b$ for all $a, b$.
 4. (B) Find a partition of $\mathbb{R}^2$ in the lattice of its subspaces with two parts, and show that a partition of $\mathbb{R}^2$ has at most two parts.
 5. (B) Let $\alpha$ be a finite distributive lattice. Show that a set of elements of $\alpha$ is independent if and only if its elements are pairwise disjoint.
-6. (C) Let $V$ be a finite-dimensional vector space and let $P$ be a finite set of nonzero subspaces. Show that $P$ is a partition of $V$ if and only if each $v \in V$ is a sum $\sum_{W \in P} w_W$ with $w_W \in W$ in exactly one way.
+6. (B) In the lattice of the subsets of $\{1, 2, 3, 4\}$, compute the meet of the partitions $\{\{1, 2\}, \{3, 4\}\}$ and $\{\{1, 3\}, \{2, 4\}\}$, and of $\{\{1, 2, 3\}, \{4\}\}$ and $\{\{1, 2\}, \{3, 4\}\}$.
+7. (A) Find the bijection of the proposition on dealing an equipartition for the partition $\{\{1, 2, 3\}, \{4, 5\}, \{6, 7\}\}$ of $\{1, \dots, 7\}$.
+8. (C) Let $V$ be a finite-dimensional vector space and let $P$ be a finite set of nonzero subspaces. Show that $P$ is a partition of $V$ if and only if each $v \in V$ is a sum $\sum_{W \in P} w_W$ with $w_W \in W$ in exactly one way.
 
 ### Notes and history
 

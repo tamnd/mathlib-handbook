@@ -13,6 +13,9 @@ explains:
   E3: [Lattice, Lattice.mk']
   E2: [SemilatticeSup, SemilatticeInf, sup_le_iff, le_inf_iff, BoundedOrder, le_top, bot_le, sup_assoc, sup_idem, sup_inf_self, sup_eq_right]
   E1: [sup_le, le_sup_left, le_sup_right, inf_le_left, inf_le_right, le_inf, sup_comm, inf_comm, inf_assoc, inf_idem, inf_sup_self, inf_eq_left, sup_le_sup, inf_le_inf, OrderTop, OrderBot, LinearOrder.toLattice, SemilatticeSup.mk']
+lower:
+  SemilatticeSup: "the half of Lattice for the join alone, which Lattice extends"
+  SemilatticeInf: "the order dual of SemilatticeSup, the half of Lattice for the meet alone"
 families: []
 requires: [V04.C01]
 reads_with: ["MIL"]

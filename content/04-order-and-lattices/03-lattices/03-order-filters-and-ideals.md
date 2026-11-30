@@ -8,8 +8,11 @@ modules:
   - Mathlib.Order.PrimeSeparator
 explains:
   E3: [Order.Ideal, Order.PFilter, Order.Ideal.IsPrime]
-  E2: [Order.IsIdeal, Order.IsPFilter, Order.Ideal.principal, Order.PFilter.principal, Order.Ideal.mem_principal, Order.PFilter.mem_principal, Order.Ideal.IsProper, Order.Ideal.IsMaximal, Order.Ideal.IsProper.exists_le_maximal, Order.PFilter.IsPrime, Order.Ideal.isPrime_iff_mem_or_mem, Order.Ideal.IsMaximal.isPrime, Order.Ideal.sup_mem, Order.PFilter.inf_mem]
+  E2: [Order.IsIdeal, Order.IsPFilter, Order.Ideal.principal, Order.PFilter.principal, Order.Ideal.mem_principal, Order.PFilter.mem_principal, Order.Ideal.IsProper, Order.Ideal.IsMaximal, Order.Ideal.IsProper.exists_le_maximal, Order.PFilter.IsPrime, Order.Ideal.PrimePair, Order.Ideal.isPrime_iff_mem_or_mem, Order.Ideal.IsMaximal.isPrime, Order.Ideal.sup_mem, Order.PFilter.inf_mem]
   E1: auto
+lower:
+  Order.PFilter.IsPrime: "the order dual of Order.Ideal.IsPrime, a filter whose complement is an ideal"
+  Order.Ideal.PrimePair: "a bundling of a prime ideal of Order.Ideal.IsPrime with its complement, a prime filter"
 families: []
 requires: [V04.C01]
 reads_with: ["MIL"]
@@ -66,6 +69,10 @@ The class has the fields of `IsProper` and `compl_filter : IsPFilter (I : Set P)
 
 <?decl Order.Ideal.IsPrime?>
 :::
+
+**Definition (Prime pair).** Let $P$ be a preorder. A *prime pair* of $P$ is a pair $(I, F)$ of an ideal $I$ and a filter $F$ of $P$ that are complementary sets: $I \cap F = \emptyset$ and $I \cup F = P$.
+
+A prime pair records a prime ideal together with its complement. The ideal $I$ is proper, because the filter $F$ is not empty, and its complement $F$ is a filter. So $I$ is prime in the sense of the box above, and dually $F$ is a prime filter. For a lattice, the first theorem below shows that this is the same as the definition with $\sqcap$ and $\sqcup$.
 
 ### Theorems and proofs
 
@@ -164,6 +171,9 @@ The structure `Filter α` has the field `sets : Set (Set α)` and the three axio
 ### The library around it
 
 The API of `Order.Ideal` has `Order.Ideal.principal`, `Order.Ideal.mem_principal` and `Order.Ideal.sup_mem`; `Order.Ideal.IsProper` and `Order.Ideal.IsMaximal` are classes. The API of `Order.PFilter` is the dual one, with `Order.PFilter.inf_mem`. The lemma `Order.Ideal.IsMaximal.isPrime` states that a maximal ideal of a distributive lattice is prime.
+
+- `Order.PFilter.IsPrime`: the class of the prime filters of a preorder, with the one field `Order.PFilter.IsPrime.compl_ideal`, which says that the complement of the filter is an ideal; `Order.PFilter.IsPrime.toPrimePair` turns a prime filter into a prime pair.
+- `Order.Ideal.PrimePair`: the structure of an ideal `I`, a filter `F` and the field `Order.Ideal.PrimePair.isCompl_I_F`, which says that the two sets are complements; the lemmas `Order.Ideal.PrimePair.I_isPrime`, `Order.Ideal.PrimePair.F_isPrime` and `Order.Ideal.PrimePair.compl_I_eq_F` give the prime ideal, the prime filter and the equation $I^c = F$.
 
 ### Exercises
 

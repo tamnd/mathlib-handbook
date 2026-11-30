@@ -7,8 +7,11 @@ modules:
   - Mathlib.Order.Irreducible
   - Mathlib.Order.Radical
 explains:
-  E2: [IsModularLattice, IsUpperModularLattice, infIccOrderIsoIccSup, Finset.SupIndep, iSupIndep, Finset.supIndep_iff_pairwiseDisjoint, Finset.SupIndep.sup_inter, SupPrime, exists_supIrred_decomposition, Order.radical]
+  E2: [IsModularLattice, IsUpperModularLattice, Finset.SupIndep, iSupIndep, Finset.supIndep_iff_pairwiseDisjoint, Finset.SupIndep.sup_inter, SupPrime, exists_supIrred_decomposition, Order.radical]
   E1: auto
+lower:
+  Finset.supIndep_iff_pairwiseDisjoint: "the converse of Finset.SupIndep.pairwiseDisjoint, which holds in a distributive lattice"
+  exists_supIrred_decomposition: "the order dual of exists_infIrred_decomposition, which Section 16 of this chapter proves"
 families: []
 requires: [V04.C01, V04.C02]
 reads_with: []
@@ -39,7 +42,7 @@ A modular lattice has a cancellation property. If $x \le y$, $x \sqcap z = y \sq
 
 #### The diamond isomorphism
 
-In a modular lattice, `infIccOrderIsoIccSup a b` is an order isomorphism between the intervals $[a \sqcap b, a]$ and $[b, a \sqcup b]$. It sends $x$ to $x \sqcup b$, and its inverse sends $y$ to $a \sqcap y$. To see that the two maps are inverse, let $a \sqcap b \le x \le a$. The dual modular law with $x \le a$ gives $a \sqcap (x \sqcup b) = x \sqcup (a \sqcap b) = x$. The other composition is the same argument in the order dual. For submodules, this is the lattice form of the second isomorphism theorem.
+In a modular lattice, `infIccOrderIsoIccSup a b` is an order isomorphism between the intervals $[a \sqcap b, a]$ and $[b, a \sqcup b]$. It sends $x$ to $x \sqcup b$, and its inverse sends $y$ to $a \sqcap y$. To see that the two maps are inverse, let $a \sqcap b \le x \le a$. The dual modular law with $x \le a$ gives $a \sqcap (x \sqcup b) = x \sqcup (a \sqcap b) = x$. The other composition is the same argument in the order dual. For submodules, this is the lattice form of the second isomorphism theorem. Section 16 of this chapter proves it in full.
 
 | Lean name | Statement |
 |---|---|
@@ -60,7 +63,7 @@ A weaker condition uses the covering relation $a \lessdot b$ of Chapter 1. The c
 
 For a finite set $s$ of indices and $f : \iota \to \alpha$, with $\alpha$ a lattice with a bottom element, `Finset.SupIndep s f` says that $f(i)$ is disjoint from $\sup_{j \in t} f(j)$ for each $t \subseteq s$ and each $i \in s \setminus t$. The form without a subset is `Finset.supIndep_iff_disjoint_erase`: each $f(i)$ is disjoint from the supremum over $s \setminus \{i\}$. For a complete lattice and an arbitrary index type, `iSupIndep f` says that $f(i)$ is disjoint from $\bigsqcup_{j \ne i} f(j)$ for each $i$. The set form is `sSupIndep`.
 
-Independence is stronger than pairwise disjointness. The lemma `Finset.SupIndep.pairwiseDisjoint` gives the implication, and `Finset.supIndep_iff_pairwiseDisjoint` gives the converse in a distributive lattice. In the lattice of subspaces of $\mathbb{R}^2$, three distinct lines are pairwise disjoint, but each line is below the supremum of the other two. So the family is not independent. The frame form of the converse is `iSupIndep_iff_pairwiseDisjoint`.
+Independence is stronger than pairwise disjointness. The lemma `Finset.SupIndep.pairwiseDisjoint` gives the implication, and `Finset.supIndep_iff_pairwiseDisjoint` gives the converse in a distributive lattice. *Proof idea.* Let the family be pairwise disjoint, let $t \subseteq s$ and $i \in s \setminus t$. By distributivity, $f(i) \sqcap \sup_{j \in t} f(j) = \sup_{j \in t} (f(i) \sqcap f(j)) = \bot$, since $j \ne i$ for each $j \in t$. $\square$ In the lattice of subspaces of $\mathbb{R}^2$, three distinct lines are pairwise disjoint, but each line is below the supremum of the other two. So the family is not independent. The frame form of the converse is `iSupIndep_iff_pairwiseDisjoint`.
 
 | Lean name | Statement |
 |---|---|

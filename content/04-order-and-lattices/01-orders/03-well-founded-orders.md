@@ -5,10 +5,21 @@ modules:
   - Mathlib.Order.WellFounded
   - Mathlib.Logic.Hydra
   - Mathlib.Order.GameAdd
+  - Mathlib.Order.WellFoundedSet
+  - Mathlib.Order.OrderIsoNat
 explains:
   E3: [WellFounded.has_min, WellFoundedLT]
-  E2: [WellFoundedLT.induction, IsWellOrder, WellFounded.min, WellFounded.not_rel_apply_succ, RelEmbedding.wellFounded_iff_isEmpty]
+  E2: [WellFoundedLT.induction, IsWellOrder, WellFounded.min, WellFounded.not_rel_apply_succ, RelEmbedding.wellFounded_iff_isEmpty, Set.wellFoundedOn_iff, Set.IsWF.mono, Set.IsWF.union, Finset.isWF, RelEmbedding.natLT, RelEmbedding.natGT, monotonicSequenceLimit, monotonicSequenceLimitIndex]
   E1: auto
+lower:
+  Set.wellFoundedOn_iff: "a restatement of Set.WellFoundedOn as a relation on the whole type; the well-founded relation itself, with WellFounded.has_min, is the E3 subject"
+  Set.IsWF.mono: "the closure of Set.IsWF under subsets, a one-line consequence of the definition"
+  Set.IsWF.union: "a closure property of Set.IsWF that follows from Set.isWF_iff_no_descending_seq by the pigeonhole principle"
+  Finset.isWF: "the Finset form of Set.Finite.isWF; a finite set has no injective sequence"
+  RelEmbedding.natLT: "a packaging of a sequence with r (f n) (f (n + 1)) as a relation embedding, with the proof Nat.rel_of_forall_rel_succ_of_lt"
+  RelEmbedding.natGT: "the dual of RelEmbedding.natLT for decreasing sequences, the input of RelEmbedding.not_wellFounded"
+  monotonicSequenceLimit: "the final value of an increasing sequence, with meaning only under WellFoundedGT by le_monotonicSequenceLimit; a tool of the chain conditions"
+  monotonicSequenceLimitIndex: "the index part of monotonicSequenceLimit, an sInf with the junk value 0"
 families: []
 requires: [V01]
 reads_with: ["MIL", "TPIL"]
@@ -54,6 +65,22 @@ In Lean, `WellFounded r` is a definition of the core library, and it does not us
 <?decl WellFoundedLT?>
 :::
 
+**Definition (Well-founded on a subset).** Let $r$ be a relation on $\alpha$ and let $s \subseteq \alpha$. The relation $r$ is *well-founded on* $s$ if its restriction to $s$, a relation on the set $s$, is well-founded. For the strict order $<$ of a preorder, a set $s$ is *well-founded* if $<$ is well-founded on $s$.
+
+The relative form is necessary when the order of the whole type is not well-founded. The set $\mathbb{N} \subseteq \mathbb{Z}$ is well-founded, and $\mathbb{Z}$ is not. In Mathlib the two notions are `Set.WellFoundedOn s r` and `Set.IsWF s`, in `Mathlib.Order.WellFoundedSet`.
+
+**Definition (Limit of an increasing sequence).** Let $(a_n)$ be an increasing sequence in a preorder: $a_m \le a_n$ for $m \le n$. Its *limit index* is the least $n$ such that $a_n = a_m$ for each $m \ge n$, and its *limit* is $a_n$ for this index. If no such $n$ exists, the limit index is $0$ by convention.
+
+The convention makes the definition total, and it gives a value with no meaning when the sequence does not become constant. The proposition on chain conditions below shows that in an order with no infinite ascending sequence, the limit is an upper bound of the sequence.
+
+::: mathlib
+`monotonicSequenceLimit` · `Mathlib.Order.OrderIsoNat`
+
+The definitions take a bundled monotone sequence `a : ℕ →o α`. The index `monotonicSequenceLimitIndex a` is `sInf {n | ∀ m, n ≤ m → a n = a m}`, and the infimum of the empty set of natural numbers is $0$. The limit `monotonicSequenceLimit a` is `a (monotonicSequenceLimitIndex a)`.
+
+<?decl monotonicSequenceLimit?>
+:::
+
 
 ### Theorems and proofs
 
@@ -95,6 +122,35 @@ For a well-founded `r` and a sequence `f : ℕ → α`, this lemma gives an `n` 
 
 *Proof.* Let $S \subseteq \alpha \times \beta$ be nonempty. The set $A = \{a : (a, b) \in S \text{ for some } b\}$ is nonempty. Let $a_0$ be an $r$-minimal element of $A$. The set $B = \{b : (a_0, b) \in S\}$ is nonempty, because $a_0 \in A$. Let $b_0$ be an $s$-minimal element of $B$. Then $(a_0, b_0) \in S$. Suppose $(a, b) \in S$ and $(a, b) \prec (a_0, b_0)$. If $r(a, a_0)$, then $a \in A$ contradicts the minimality of $a_0$. If $a = a_0$ and $s(b, b_0)$, then $b \in B$ contradicts the minimality of $b_0$. So $(a_0, b_0)$ is $\prec$-minimal in $S$. $\square$
 
+The next four results give the first properties of well-founded subsets.
+
+**Proposition (Restriction to a subset).** Let $r$ be a relation on $\alpha$ and $s \subseteq \alpha$. Define $r_s(a, b)$ to mean $r(a, b)$, $a \in s$ and $b \in s$. Then $r$ is well-founded on $s$ if and only if $r_s$ is well-founded on all of $\alpha$.
+
+*Proof.* Assume that $r$ is well-founded on $s$, and let $T \subseteq \alpha$ be nonempty. If $T \cap s$ is empty, each $m \in T$ is $r_s$-minimal in $T$, since $r_s(x, m)$ needs $m \in s$. Otherwise let $m$ be an $r$-minimal element of $T \cap s$. If $x \in T$ and $r_s(x, m)$, then $x \in T \cap s$ and $r(x, m)$, which is impossible. Conversely, let $S \subseteq s$ be nonempty, and let $m$ be an $r_s$-minimal element of $S$. For $x \in S$, the two elements $x$ and $m$ are in $s$, so $r(x, m)$ would give $r_s(x, m)$. So $m$ is $r$-minimal in $S$. $\square$
+
+The proposition is `Set.wellFoundedOn_iff`.
+
+**Proposition (Subsets, unions and finite sets).** Let $\alpha$ be a preorder.
+
+1. A subset of a well-founded set is well-founded.
+2. The union of two well-founded sets is well-founded.
+3. A finite set is well-founded.
+
+*Proof.* 1. A nonempty subset of the smaller set is a nonempty subset of the larger set, and it has a minimal element there. 2. By the theorem on descending sequences, a set is well-founded if and only if it contains no sequence with $x_{n+1} < x_n$ for each $n$. A strictly decreasing sequence in $s \cup t$ has infinitely many terms in $s$ or infinitely many terms in $t$. These terms form a subsequence, and it is strictly decreasing by transitivity, which is impossible. 3. A strictly decreasing sequence is injective, since $x_m < x_n$ for $n < m$ and $<$ is irreflexive. A finite set has no injective sequence. $\square$
+
+In Mathlib, part 1 is `Set.IsWF.mono`, with the hypothesis `t.IsWF` first and the inclusion `s ⊆ t` second, and it needs only `LT α`. Part 2 is `Set.IsWF.union`. Part 3 is `Set.Finite.isWF` for a finite set and `Finset.isWF` for the coercion of a `Finset`.
+
+**Proposition (Sequences as embeddings).** Let $r$ be a strict order on $\alpha$, that is, an irreflexive and transitive relation. Let $f : \mathbb{N} \to \alpha$ satisfy $r(f(n), f(n+1))$ for each $n$. Then for all $m, n \in \mathbb{N}$, $m < n$ holds if and only if $r(f(m), f(n))$ holds. In particular $f$ is injective.
+
+*Proof.* If $m < n$, then $r(f(m), f(n))$ by induction on $n - m$ and transitivity. Conversely, assume $r(f(m), f(n))$ and $n \le m$. If $n = m$, this contradicts irreflexivity. If $n < m$, then $r(f(n), f(m))$, and transitivity gives $r(f(m), f(m))$, which is again impossible. For injectivity, $m \ne n$ gives $r(f(m), f(n))$ or $r(f(n), f(m))$, and so $f(m) \ne f(n)$ by irreflexivity. $\square$
+
+The map of the proposition is `RelEmbedding.natLT f H`, a relation embedding from $(\mathbb{N}, <)$ to $(\alpha, r)$ whose function is $f$. The dual form `RelEmbedding.natGT f H` takes $r(f(n+1), f(n))$ for each $n$ and gives an embedding from $(\mathbb{N}, >)$. With it, the theorem on descending sequences becomes `RelEmbedding.not_wellFounded`: a relation that receives such an embedding is not well-founded.
+
+**Proposition (Chain condition).** Let $\alpha$ be a partial order with no infinite strictly ascending sequence, and let $(a_n)$ be an increasing sequence in $\alpha$. Then the sequence becomes constant, and $a_m$ is below its limit for each $m$.
+
+*Proof.* The dual order is well-founded, so the nonempty set $\{a_n : n \in \mathbb{N}\}$ has a maximal element $a_k$. For $m \ge k$, $a_k \le a_m$, and maximality gives $a_m \le a_k$, so $a_m = a_k$. So the set of indices in the definition of the limit index is nonempty, and its least element $n_0$ satisfies $a_{n_0} = a_m$ for $m \ge n_0$. For $m \le n_0$, $a_m \le a_{n_0}$ by monotonicity. $\square$
+
+The first claim is `WellFoundedGT.monotone_chain_condition`, and the second is `le_monotonicSequenceLimit`.
 
 ### Examples
 

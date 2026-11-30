@@ -17,6 +17,9 @@ modules:
 explains:
   E2: [OrderMonoidHom, OrderMonoidWithZeroHom, OrderRingHom, OrderRingIso, monotone_iff_map_nonneg, SubadditiveHomClass, NonarchimedeanHomClass, AddGroupSeminormClass, map_sub_le_add, RingSeminormClass]
   E1: auto
+lower:
+  OrderRingHom: "the ring form of OrderMonoidHom: a RingHom that is monotone"
+  OrderRingIso: "the isomorphism form of OrderRingHom: a RingEquiv with OrderRingIso.map_le_map_iff'"
 families: []
 requires: [V04.C02, V04.C08, V01.C04]
 reads_with: []

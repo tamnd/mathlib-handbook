@@ -6,8 +6,13 @@ modules:
   - Mathlib.Order.Birkhoff
 explains:
   E3: [DistribLattice.prime_ideal_of_disjoint_filter_ideal, LatticeHom.birkhoffSet]
-  E2: [Lattice.mem_ideal_sup_principal, OrderEmbedding.birkhoffSet]
+  E2: [Lattice.mem_ideal_sup_principal, OrderEmbedding.birkhoffSet, OrderEmbedding.birkhoffFinset, LatticeHom.birkhoffFinset, OrderEmbedding.supIrredLowerSet]
   E1: auto
+lower:
+  OrderEmbedding.birkhoffSet: "the function of LatticeHom.birkhoffSet, which is at E3 in this section, as an order embedding"
+  OrderEmbedding.birkhoffFinset: "the form of OrderEmbedding.birkhoffSet with finite sets in place of sets"
+  LatticeHom.birkhoffFinset: "the form of LatticeHom.birkhoffSet with finite sets in place of sets"
+  OrderEmbedding.supIrredLowerSet: "the map to principal lower sets, a short step of the Birkhoff representation"
 families: []
 requires: [V04.C01]
 reads_with: []
@@ -103,6 +108,16 @@ The map is a `LatticeHom α (Set {a : α // SupIrred a})` for `[DistribLattice �
 <?decl LatticeHom.birkhoffSet?>
 :::
 
+**Corollary (Representation by finite sets).** Let $L$ be a finite distributive lattice. Then $\beta$, with each $\beta(a)$ read as a finite subset of $J(L)$, is an injective lattice homomorphism from $L$ to the finite subsets of $J(L)$, and $a \le b$ if and only if $\beta(a) \subseteq \beta(b)$.
+
+*Proof.* The set $J(L)$ is finite, so each subset of it is finite. The map that reads a subset as a finite subset is a bijection that keeps inclusion, union and intersection. Its composite with $\beta$ has the properties of the theorem. $\square$
+
+**Proposition (Principal lower sets).** Let $P$ be a partial order. For each $a \in P$, the lower set ${\downarrow} a = \{x \mid x \le a\}$ is sup-irreducible in the lattice of the lower sets of $P$, and $a \le b$ if and only if ${\downarrow} a \subseteq {\downarrow} b$. So $a \mapsto {\downarrow} a$ is an order embedding of $P$ into the sup-irreducible lower sets.
+
+*Proof.* The least lower set is $\emptyset$, and $a \in {\downarrow} a$, so ${\downarrow} a$ is not minimal. Let ${\downarrow} a = s \cup t$ with lower sets $s$ and $t$. Then $a \in s$ or $a \in t$, say $a \in s$. Since $s$ is a lower set, ${\downarrow} a \subseteq s \subseteq {\downarrow} a$, so $s = {\downarrow} a$. For the order, ${\downarrow} a \subseteq {\downarrow} b$ gives $a \in {\downarrow} b$, that is $a \le b$, and the converse is transitivity. Injectivity follows by antisymmetry. $\square$
+
+For a finite order each sup-irreducible lower set is principal, by `LowerSet.supIrred_iff_of_finite` of Section 6. So a finite order is the order of the sup-irreducible elements of its lattice of lower sets, and the theorem goes in the other direction, from the lattice to the order.
+
 ### Examples
 
 **Example (A prime ideal of the divisors of 12).** In the divisors of $12$, $4 \not\le 6$, since $4 \nmid 6$. The corollary gives a prime ideal that contains $6$ and not $4$. One such ideal is $P = \{1, 2, 3, 6\}$, the divisors $d$ with $4 \nmid d$. It is a lower set. It is closed under $\operatorname{lcm}$, because the least common multiple of two numbers that $4$ does not divide is not divisible by $4$. It is prime: if $4 \nmid \gcd(u, v)$, then $4 \nmid u$ or $4 \nmid v$. Its complement is the principal filter ${\uparrow} 4 = \{4, 12\}$ of the sup-irreducible element $4$.
@@ -114,6 +129,11 @@ The map is a `LatticeHom α (Set {a : α // SupIrred a})` for `[DistribLattice �
 ### The library around it
 
 The module `Mathlib.Order.PrimeSeparator` contains the separation theorem and `Lattice.mem_ideal_sup_principal`. The prime ideals and prime filters are in `Mathlib.Order.PrimeIdeal`, with `Order.Ideal.PrimePair`, a pair of a prime ideal and the prime filter that is its complement. The module `Mathlib.Order.Birkhoff` has the map in four forms: `OrderEmbedding.birkhoffSet` and `OrderEmbedding.birkhoffFinset`, and their bundled forms `LatticeHom.birkhoffSet` and `LatticeHom.birkhoffFinset`. The isomorphism with the lower sets is `OrderIso.lowerSetSupIrred`, and `exists_birkhoff_representation` states the theorem without the instances. Section 6 of this chapter describes these names.
+
+- `OrderEmbedding.birkhoffSet`: the map $\beta$ of the theorem as an order embedding into `Set {a : α // SupIrred a}`, the part on the order.
+- `OrderEmbedding.birkhoffFinset`: the order embedding of the corollary, into `Finset {a : α // SupIrred a}`.
+- `LatticeHom.birkhoffFinset`: the corollary as a bundled lattice homomorphism, with `LatticeHom.birkhoffFinset_injective` for injectivity.
+- `OrderEmbedding.supIrredLowerSet`: the order embedding of the proposition on principal lower sets, with `LowerSet.supIrred_Iic` for the first part.
 
 ### Exercises
 

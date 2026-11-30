@@ -8,7 +8,7 @@ modules:
   - Mathlib.Order.KonigLemma
   - Mathlib.Order.Northcott
 explains:
-  E2: [WellQuasiOrdered.wellFounded, IsAntichain.finite_of_wellQuasiOrdered, WellQuasiOrdered.prod, wellQuasiOrderedLE_iff, Set.IsWF.isPWO, wellFoundedGT_iff_monotone_chain_condition, Northcott.exists_min_image, exists_seq_covby_of_forall_covby_finite]
+  E2: [WellQuasiOrdered.wellFounded, IsAntichain.finite_of_wellQuasiOrdered, WellQuasiOrdered.prod, wellQuasiOrderedLE_iff, Set.IsWF.isPWO, wellFoundedGT_iff_monotone_chain_condition, Northcott.exists_min_image]
   E1: auto
 families: []
 requires: [V01]
@@ -74,7 +74,7 @@ The API follows the pattern of the well-founded sets. There are the lemmas `Set.
 
 The library proves the main closure results for partially well-ordered sets. The image under a monotone map is partially well-ordered (`Set.IsPWO.image_of_monotone`). The product of two partially well-ordered sets is partially well-ordered (`Set.IsPWO.prod`), and so is a finite product (`Set.IsPWO.pi`). A partially well-ordered set has a minimal element below each of its elements (`Set.IsPWO.exists_le_minimal`).
 
-Higman's lemma is `Set.PartiallyWellOrderedOn.partiallyWellOrderedOn_sublistForall₂`. It says: if $r$ is a preorder that is partially well-ordered on $s$, then the set of lists with entries in $s$ is partially well-ordered for the relation `List.SublistForall₂ r`. A list $l_1$ is in this relation with $l_2$ when $l_2$ has a sublist of the same length as $l_1$ whose entries dominate the entries of $l_1$ one by one. The proof is the minimal bad sequence argument. The library gives it in a general form: `Set.PartiallyWellOrderedOn.exists_min_bad_of_exists_bad` takes a rank function $\mathrm{rk} : \alpha \to \mathbb{N}$ and turns a bad sequence into a bad sequence that is minimal for the rank at each index, with the predicate `Set.PartiallyWellOrderedOn.IsMinBadSeq`.
+Higman's lemma is `Set.PartiallyWellOrderedOn.partiallyWellOrderedOn_sublistForall₂`. Section 18 of this chapter proves it. It says: if $r$ is a preorder that is partially well-ordered on $s$, then the set of lists with entries in $s$ is partially well-ordered for the relation `List.SublistForall₂ r`. A list $l_1$ is in this relation with $l_2$ when $l_2$ has a sublist of the same length as $l_1$ whose entries dominate the entries of $l_1$ one by one. The proof is the minimal bad sequence argument. The library gives it in a general form: `Set.PartiallyWellOrderedOn.exists_min_bad_of_exists_bad` takes a rank function $\mathrm{rk} : \alpha \to \mathbb{N}$ and turns a bad sequence into a bad sequence that is minimal for the rank at each index, with the predicate `Set.PartiallyWellOrderedOn.IsMinBadSeq`.
 
 Hahn series use these sets. The support of a Hahn series is partially well-ordered, and the product of two Hahn series is defined because each exponent has only finitely many ways to be a sum of two exponents from the supports.
 
@@ -94,9 +94,7 @@ The module has two finiteness results. The theorem `Infinite.exists_strictMono_o
 
 Kőnig's infinity lemma says that an infinite tree in which each vertex has finitely many children has an infinite branch. The module `Mathlib.Order.KonigLemma` states it for an order. A partial order is strongly atomic (`IsStronglyAtomic`) when for $a < b$ there is a $c$ with $a \lessdot c \le b$, where $a \lessdot c$ is the covering relation `CovBy`.
 
-**Theorem.** Let $\alpha$ be a strongly atomic partial order in which each element has finitely many covers, and let $b \in \alpha$ have infinitely many elements above it. Then there is a sequence $f$ with $f\,0 = b$ and $f\,i \lessdot f\,(i+1)$ for each $i$ (`exists_seq_covby_of_forall_covby_finite`).
-
-*Proof sketch.* Each $x > b$ lies above some cover $c$ of $b$, because the order is strongly atomic. So $\{x \mid b \le x\}$ is the union of $\{b\}$ and of the finitely many sets $\{x \mid c \le x\}$ for the covers $c$ of $b$. One of these sets is infinite. Choose such a cover as $f\,1$ and repeat the argument from $f\,1$. $\square$
+Kőnig's lemma in this form is `exists_seq_covby_of_forall_covby_finite`: in a strongly atomic partial order where each element has finitely many covers, an element with infinitely many elements above it is the start of an infinite sequence of covers $f\,0 \lessdot f\,1 \lessdot \cdots$. Section 18 of this chapter states it and proves it in full, with Higman's lemma and the definition of a well-quasi-order.
 
 The variant `exists_orderEmbedding_covby_of_forall_covby_finite` gives the sequence as an order embedding of `ℕ`. The form `exists_seq_forall_proj_of_forall_finite` is the version for an inverse system: if $(\alpha_i)_{i \in \mathbb{N}}$ is a family of nonempty finite sets with compatible maps $\alpha_j \to \alpha_i$ for $i \le j$, then there is a compatible choice of one element in each $\alpha_i$.
 

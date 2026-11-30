@@ -4,10 +4,15 @@ kind: theory
 modules:
   - Mathlib.Algebra.Order.Monoid.Defs
   - Mathlib.Algebra.Order.Group.Defs
+  - Mathlib.Algebra.Order.Monoid.Unbundled.Defs
+  - Mathlib.Algebra.Order.Monoid.Unbundled.MinMax
 explains:
   E3: [IsOrderedAddMonoid, IsOrderedCancelAddMonoid]
-  E2: [add_le_add, sub_nonneg, neg_le_neg, IsOrderedAddMonoid.toIsOrderedCancelAddMonoid, PartialOrder.ofAddSubmonoid, add_eq_zero_iff_of_nonneg]
+  E2: [add_le_add, sub_nonneg, neg_le_neg, IsOrderedAddMonoid.toIsOrderedCancelAddMonoid, PartialOrder.ofAddSubmonoid, add_eq_zero_iff_of_nonneg, MulRightMono, le_or_lt_of_add_le_add]
   E1: [IsOrderedMonoid, IsOrderedAddMonoid.add_le_add_left, IsOrderedAddMonoid.add_le_add_right, IsOrderedCancelAddMonoid.le_of_add_le_add_left, add_le_add_left, add_le_add_right, add_pos, add_nonneg, add_lt_add, sub_pos, sub_le_sub, neg_nonneg, le_sub_iff_add_le, sub_le_iff_le_add, PartialOrder.ofAddSubmonoid_le_iff]
+lower:
+  MulRightMono: "the right-side form of MulLeftMono, one of the unbundled covariant classes of CovariantClass"
+  le_or_lt_of_add_le_add: "the contrapositive of add_lt_add_of_lt_of_le for a linear order"
 families: []
 requires: [V04.C01, V01.C04]
 reads_with: ["MIL"]
@@ -59,6 +64,16 @@ The class takes `[AddCommMonoid α] [Preorder α]` as parameters and is a `Prop`
 The class extends `IsOrderedAddMonoid` with the field `le_of_add_le_add_left : a + b ≤ a + c → b ≤ c`. The instances for `ℕ` are `Nat.instIsOrderedAddMonoid` and `Nat.instIsOrderedCancelAddMonoid`. For a group, the instance `IsOrderedAddMonoid.toIsOrderedCancelAddMonoid` gives the cancellative class from the plain one, by the theorem on cancellation below.
 
 <?decl IsOrderedCancelAddMonoid?>
+:::
+
+**Definition (One-sided monotonicity).** Let $M$ be a set with a multiplication and a preorder. The multiplication is *monotone on the right side* if $b \le c$ implies $b a \le c a$ for all $a, b, c$, and *monotone on the left side* if $b \le c$ implies $a b \le a c$. In a commutative monoid the two conditions are the same. In a noncommutative monoid they can differ, so the lemmas of Section 3 ask for the side that their proof uses.
+
+::: mathlib
+`MulRightMono` · `Mathlib.Algebra.Order.Monoid.Unbundled.Defs`
+
+`MulRightMono M` is an abbreviation of `CovariantClass M M (swap (· * ·)) (· ≤ ·)`, for `[Mul M] [LE M]`. The left form is `MulLeftMono`, and the additive forms are `AddRightMono` and `AddLeftMono`. Section 3 of this chapter lists the whole family.
+
+<?decl MulRightMono?>
 :::
 
 ### Theorems and proofs
@@ -179,6 +194,18 @@ The lemma states `0 ≤ a → 0 ≤ b → (a + b = 0 ↔ a = 0 ∧ b = 0)`. It n
 This is the converse part of the theorem on the positive cone. The cone is an `AddSubmonoid G` with a proof of `M.IsPointed`, which states $P \cap (-P) = \{0\}$. The lemma `PartialOrder.ofAddSubmonoid_le_iff` states `a ≤ b ↔ b - a ∈ M`.
 
 <?decl PartialOrder.ofAddSubmonoid?>
+:::
+
+**Proposition.** Let $M$ be a linear order with an addition such that $b \le c$ implies $a + b \le a + c$, and $b < c$ implies $b + a < c + a$. If $a_1 + b_1 \le a_2 + b_2$, then $a_1 \le a_2$ or $b_1 < b_2$.
+
+*Proof.* Suppose that $a_2 < a_1$ and $b_2 \le b_1$. The first hypothesis gives $a_2 + b_2 \le a_2 + b_1$, and the second gives $a_2 + b_1 < a_1 + b_1$. So $a_2 + b_2 < a_1 + b_1$, which contradicts $a_1 + b_1 \le a_2 + b_2$. Since the order is linear, the negation of $a_2 < a_1$ is $a_1 \le a_2$, and the negation of $b_2 \le b_1$ is $b_1 < b_2$. $\square$
+
+::: mathlib
+`le_or_lt_of_add_le_add` · `Mathlib.Algebra.Order.Monoid.Unbundled.MinMax`
+
+The hypotheses are `[LinearOrder α] [Add α] [AddLeftMono α] [AddRightStrictMono α]`, as in the proof. The variant with the strict hypothesis on the other side is `lt_or_le_of_add_le_add`, and the multiplicative form is `le_or_lt_of_mul_le_mul`.
+
+<?decl le_or_lt_of_add_le_add?>
 :::
 
 ### Examples

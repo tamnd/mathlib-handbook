@@ -11,6 +11,9 @@ modules:
 explains:
   E2: [OmegaCompletePartialOrder, OmegaCompletePartialOrder.Chain, OmegaCompletePartialOrder.ωSup_le_iff, OmegaCompletePartialOrder.ContinuousHom, OmegaCompletePartialOrder.fixedPoints.ωSup_iterate_mem_fixedPoint, Part.mem_ωSup, ScottContinuous, scottContinuous_iff_map_sSup, LeftOrdContinuous, GaloisConnection.leftOrdContinuous]
   E1: auto
+lower:
+  OmegaCompletePartialOrder: "the setting of OmegaCompletePartialOrder.ContinuousHom and of the fixed point result OmegaCompletePartialOrder.fixedPoints.ωSup_iterate_mem_fixedPoint, a class with two axioms on ωSup"
+  scottContinuous_iff_map_sSup: "the form of the definition ScottContinuous in a complete lattice, with sSup in place of IsLUB"
 families: []
 requires: [V04.C01, V04.C02, V04.C03]
 reads_with: []
@@ -53,7 +56,7 @@ The predicate `OmegaCompletePartialOrder.ωScottContinuous f` says that $f$ keep
 
 The bundled type `α →𝒄 β` is `OmegaCompletePartialOrder.ContinuousHom`: a monotone map with a proof of continuity. The continuous maps between two $\omega$-complete partial orders form an $\omega$-complete partial order, with the pointwise supremum by `OmegaCompletePartialOrder.ContinuousHom.ωSup_apply`. The proof is a swap of two suprema: for a chain of continuous maps $f_n$ and a chain $c$ in $\alpha$,
 $$\sup_n f_n\Big(\sup_m c_m\Big) = \sup_n \sup_m f_n(c_m) = \sup_m \sup_n f_n(c_m).$$
-The combinators `OmegaCompletePartialOrder.ContinuousHom.bind` and `OmegaCompletePartialOrder.ContinuousHom.seq` build continuous maps into `Part β` from continuous parts.
+The combinators `OmegaCompletePartialOrder.ContinuousHom.bind` and `OmegaCompletePartialOrder.ContinuousHom.seq` build continuous maps into `Part β` from continuous parts. Section 10 of this chapter proves that bind keeps continuity.
 
 #### Fixed points
 
@@ -72,7 +75,11 @@ The module `Mathlib.Order.Part` gives the monotonicity rules for `Part α`, the 
 
 The module `Mathlib.Order.ScottContinuity` defines `ScottContinuous f` for maps between preorders: for each nonempty set $d$ that is directed for $\le$, and each least upper bound $a$ of $d$, the point $f(a)$ is a least upper bound of $f(d)$. The relative form `ScottContinuousOn D f` restricts $d$ to a family $D$ of sets, and `scottContinuousOn_univ` says that the form with all sets is `ScottContinuous f`. The lemma `ScottContinuous.monotone` gives the monotonicity: for $a \le b$, the set $\{a, b\}$ is directed with least upper bound $b$, so $f(b)$ is an upper bound of $f(a)$. A chain has a directed range, so `ScottContinuous.ωScottContinuous` turns a Scott continuous map into an $\omega$-continuous one.
 
-In complete lattices, `Mathlib.Order.ScottContinuity.Complete` has the form with `sSup`: `scottContinuous_iff_map_sSup` says that $f$ is Scott continuous if and only if $f(\sup d) = \sup f(d)$ for each nonempty directed set $d$, and `ScottContinuous.map_sSup` is the forward direction. The module `Mathlib.Order.ScottContinuity.Prod` treats products. `ScottContinuous.prod` says that `Prod.map f g` is Scott continuous when $f$ and $g$ are, and `ScottContinuous.fromProd` says that a map on $\alpha \times \beta$ that is Scott continuous in each variable is Scott continuous. Examples are `ScottContinuous.sup₂` for the binary supremum and `ScottContinuous.inf₂` for the binary infimum in a complete linear order, with the one-variable form `scottContinuous_inf_left`.
+In complete lattices, `Mathlib.Order.ScottContinuity.Complete` has the form with `sSup`: `scottContinuous_iff_map_sSup` says that $f$ is Scott continuous if and only if $f(\sup d) = \sup f(d)$ for each nonempty directed set $d$, and `ScottContinuous.map_sSup` is the forward direction.
+
+*Proof idea.* In a complete lattice, $c$ is a least upper bound of a set $t$ if and only if $c = \sup t$. Apply this to $d$ and to $f(d)$. A least upper bound $a$ of $d$ is then $\sup d$, and the condition of Scott continuity, that $f(a)$ is a least upper bound of $f(d)$, becomes the equation $f(\sup d) = \sup f(d)$. $\square$
+
+The module `Mathlib.Order.ScottContinuity.Prod` treats products. `ScottContinuous.prod` says that `Prod.map f g` is Scott continuous when $f$ and $g$ are, and `ScottContinuous.fromProd` says that a map on $\alpha \times \beta$ that is Scott continuous in each variable is Scott continuous. Examples are `ScottContinuous.sup₂` for the binary supremum and `ScottContinuous.inf₂` for the binary infimum in a complete linear order, with the one-variable form `scottContinuous_inf_left`.
 
 #### Order continuity
 

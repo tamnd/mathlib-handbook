@@ -3,13 +3,18 @@ title: Maximal elements, chain-complete orders and linear extensions
 kind: theory
 modules:
   - Mathlib.Order.Defs.Unbundled
+  - Mathlib.Order.Comparable
   - Mathlib.Order.Minimal
   - Mathlib.Order.BourbakiWitt
   - Mathlib.Order.Extension.Linear
 explains:
   E3: [Maximal, ChainCompletePartialOrder.nonempty_fixedPoints_of_inflationary, extend_partialOrder]
-  E2: [Maximal.mono, maximal_true, ChainCompletePartialOrder]
+  E2: [Maximal.mono, maximal_true, ChainCompletePartialOrder, IncompRel, symm]
   E1: auto
+lower:
+  ChainCompletePartialOrder: "the hypothesis of ChainCompletePartialOrder.nonempty_fixedPoints_of_inflationary, which is the E3 result of the section; the class only asks for a supremum of each nonempty chain"
+  IncompRel: "a two-line predicate, the negation of comparability; it is used by the first lemma of the proof of extend_partialOrder, the E3 result"
+  symm: "the elimination rule of a symmetric relation, a one-step lemma; its main use in the section is IncompRel.symm"
 families: []
 requires: [V01]
 reads_with: ["MIL"]
@@ -53,7 +58,23 @@ The empty chain is excluded. So a chain-complete order need not have a least ele
 
 **Definition (Linear extension).** Let $r$ be a partial order on a set $\alpha$, seen as a set of pairs. A *linear extension* of $r$ is a linear order $s$ on $\alpha$ with $r \subseteq s$: each pair $(x, y)$ with $x \mathrel{r} y$ also satisfies $x \mathrel{s} y$.
 
+**Definition (Incomparable elements).** Let $r$ be a relation on $\alpha$. Two elements $a, b \in \alpha$ are *incomparable for* $r$ if neither $a \mathrel{r} b$ nor $b \mathrel{r} a$ holds. A relation is linear exactly when no two elements are incomparable for it, so the proof of the theorem of Szpilrajn below works on the incomparable pairs.
+
+::: mathlib
+`IncompRel` · `Mathlib.Order.Comparable`
+
+The definition is `IncompRel r a b = ¬ r a b ∧ ¬ r b a`, for an arbitrary relation `r`. For the order of a preorder, `not_le_iff_lt_or_incompRel` says that $b \le a$ fails exactly when $a < b$ or the two elements are incomparable, and `lt_or_eq_or_gt_or_incompRel` gives the four cases of a partial order.
+
+<?decl IncompRel?>
+:::
+
 ### Theorems and proofs
+
+**Lemma (Symmetry).** Let $r$ be a symmetric relation on $\alpha$. If $a \mathrel{r} b$, then $b \mathrel{r} a$. Also, incomparability is symmetric for an arbitrary relation $s$: if $a$ and $b$ are incomparable for $s$, then $b$ and $a$ are incomparable for $s$.
+
+*Proof.* The first claim is the definition of a symmetric relation. For the second claim, the two conditions "not $a \mathrel{s} b$" and "not $b \mathrel{s} a$" are the same two conditions in the other order. $\square$
+
+The lemma `symm` takes the symmetry of `r` from a class instance and the relation `r` as an implicit argument, so `symm h` turns `h : r a b` into `r b a`; `symm_of r h` is the form with `r` explicit. The second claim is `IncompRel.symm`, and `incompRel_comm` is the equivalence.
 
 **Theorem (Bourbaki and Witt, chain-complete form).** Let $X$ be a nonempty chain-complete partial order and let $g : X \to X$ satisfy $x \le g(x)$ for each $x$. Then $g$ has a fixed point. More precisely, for each $a \in X$ there is a fixed point $s$ of $g$ with $a \le s$.
 

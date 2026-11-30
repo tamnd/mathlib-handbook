@@ -6,8 +6,11 @@ modules:
   - Mathlib.Order.SuccPred.LinearLocallyFinite
   - Mathlib.Order.SuccPred.Tree
 explains:
-  E2: [IsSuccArchimedean, IsSuccArchimedean.exists_succ_iterate_of_le, Succ.rec, WellFoundedGT.toIsSuccArchimedean, LinearLocallyFiniteOrder.succOrder, toZ, orderIsoIntOfLinearSuccPredArch, orderIsoNatOfLinearSuccPredArch, RootedTree, RootedTree.subtrees_disjoint]
+  E2: [IsSuccArchimedean, IsSuccArchimedean.exists_succ_iterate_of_le, Succ.rec, WellFoundedGT.toIsSuccArchimedean, LinearLocallyFiniteOrder.succOrder, toZ, orderIsoNatOfLinearSuccPredArch, RootedTree, RootedTree.subtrees_disjoint]
   E1: auto
+lower:
+  toZ: "the counting map used by orderIsoIntOfLinearSuccPredArch, with the API toZ_strictMono and toZ_iterate_succ"
+  orderIsoNatOfLinearSuccPredArch: "the form of orderIsoIntOfLinearSuccPredArch for an order with a bottom and no maximum, with the natural numbers in place of the integers"
 families: []
 requires: [V04.C01, V04.C02, V04.C03, V04.C07]
 reads_with: []
@@ -69,6 +72,8 @@ The image of `toZ` depends on the end points of $\iota$, and it gives three clas
 | `orderIsoRangeOfLinearSuccPredArch` | a bottom and a top | `ι ≃o` a `Finset.range` of `ℕ` |
 
 For the first one the proof shows that `toZ` is surjective. For $n \ge 0$ the point $\operatorname{succ}^{[n]} i_0$ maps to $n$. For $n < 0$ the point $\operatorname{pred}^{[-n]} i_0$ maps to $n$. Neither iteration gets stuck, because $\iota$ has no maximum and no minimum. A strictly monotone bijection between linear orders is an order isomorphism.
+
+Section 5 of this chapter proves the first result in full, together with the bounded case. For the second one, take the base point $i_0 = \bot$. Each $i$ satisfies $\bot \le i$, so $\operatorname{toZ}_{\bot}(i) \ge 0$, and the map $i \mapsto \operatorname{toZ}_{\bot}(i)$ into $\mathbb{N}$ is strictly monotone. Its inverse sends $n$ to $\operatorname{succ}^{[n]} \bot$, which has the value $n$ by `toZ_iterate_succ`, because $\iota$ has no maximum.
 
 #### Rooted trees
 

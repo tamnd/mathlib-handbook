@@ -5,10 +5,16 @@ modules:
   - Mathlib.Order.ConditionallyCompleteLattice.Defs
   - Mathlib.Order.ConditionallyCompleteLattice.Basic
   - Mathlib.Order.Lattice.Nat
+  - Mathlib.Order.Int.LeastGreatest
 explains:
   E3: [ConditionallyCompleteLattice, ConditionallyCompleteLinearOrder]
-  E2: [le_csSup, csSup_le, isLUB_csSup, exists_lt_of_lt_csSup, IsLUB.csSup_eq, csSup_eq_of_forall_le_of_forall_lt_exists_gt]
+  E2: [le_csSup, csSup_le, isLUB_csSup, exists_lt_of_lt_csSup, IsLUB.csSup_eq, csSup_eq_of_forall_le_of_forall_lt_exists_gt, Int.exists_greatest_of_bdd, Int.greatestOfBdd, Int.leastOfBdd, Int.coe_leastOfBdd_eq]
   E1: [IsLUB, BddAbove, BddBelow, upperBounds, csSup_le_iff, le_csSup_iff, csSup_le_csSup, csInf_le, le_csInf, isGLB_csInf, exists_lt_of_csInf_lt, csSup_singleton, csSup_Icc, bddAbove_Icc, csSup_pair, csSup_union, csSup_insert, csInf_le_csSup, csSup_of_not_bddAbove, Real.sSup_empty, Real.sSup_univ, Real.sSup_of_not_bddAbove, Real.sSup_def, Real.exists_isLUB, Real.add_neg_lt_sSup, Real.sSup_le, Real.sSup_nonneg, Real.instConditionallyCompleteLinearOrder, Nat.sSup_def, Nat.sSup_mem, Nat.sSup_of_not_bddAbove, Int.csSup_mem]
+lower:
+  Int.exists_greatest_of_bdd: "the form of the theorem Integers for a predicate in place of a set, used by Int.csSup_mem"
+  Int.greatestOfBdd: "the computable form of Int.exists_greatest_of_bdd, used to define sSup on the integers"
+  Int.leastOfBdd: "the dual of Int.greatestOfBdd for a lower bound"
+  Int.coe_leastOfBdd_eq: "the API of Int.leastOfBdd: the value does not depend on the bound"
 families: []
 requires: [V04.C04]
 reads_with: ["MIL"]
@@ -71,6 +77,24 @@ The linear class adds the axiom `csSup_of_not_bddAbove`: `sSup s = sSup ∅` for
 <?decl ConditionallyCompleteLinearOrder?>
 :::
 
+**Definition (The greatest and the least solution).** Let $P$ be a decidable property of integers that some integer has. If $b$ is an upper bound of the solutions, the *greatest solution* is the integer $m$ with $P(m)$ and $z \le m$ for each solution $z$. If $b$ is a lower bound of the solutions, the *least solution* is defined dually. These functions make the theorem "Integers" below into a computation, and the instance for $\mathbb{Z}$ uses the first one to define $\sup$.
+
+::: mathlib
+`Int.greatestOfBdd` · `Mathlib.Order.Int.LeastGreatest`
+
+`Int.greatestOfBdd b Hb Hinh` needs `[DecidablePred P]`, a proof `Hb` that `b` bounds the solutions above and a proof `Hinh` that a solution exists. It returns an element of the subtype `{ub // P ub ∧ ∀ z, P z → z ≤ ub}`, so the value and its two properties come together.
+
+<?decl Int.greatestOfBdd?>
+:::
+
+::: mathlib
+`Int.leastOfBdd` · `Mathlib.Order.Int.LeastGreatest`
+
+The dual function. It searches upward from the lower bound `b`, so it terminates. Its value as an integer is `↑(Int.leastOfBdd b Hb Hinh)`.
+
+<?decl Int.leastOfBdd?>
+:::
+
 ### Theorems and proofs
 
 Let $P$ be a conditionally complete lattice and $S \subseteq P$. The first two theorems are the axioms in the form that a proof uses, each with the hypothesis it needs and no other.
@@ -114,6 +138,30 @@ The next two theorems compare $\mathbb{Z}$ and $\mathbb{Q}$ with $\mathbb{R}$.
 **Theorem (Integers).** Let $S \subseteq \mathbb{Z}$ be nonempty and bounded above. Then $S$ has a greatest element. So $\mathbb{Z}$ is a conditionally complete linear order, and $\sup S \in S$.
 
 *Proof.* Let $b$ be an upper bound of $S$. The set $D = \{ b - s \mid s \in S \}$ consists of natural numbers, since $s \le b$, and it is nonempty. By the well ordering of $\mathbb{N}$, it has a least element $b - s_0$ with $s_0 \in S$. For each $s \in S$, $b - s_0 \le b - s$, so $s \le s_0$. Thus $s_0$ is the greatest element of $S$, and so it is the least upper bound. The same argument with $s - b$ for a lower bound $b$ gives the least element of a nonempty set that is bounded below. $\square$
+
+**Proposition.** Let $P$ be a property of integers. Suppose that the solutions of $P$ have an upper bound and that $P$ has a solution. Then $P$ has a greatest solution. The same holds with a lower bound and a least solution.
+
+*Proof idea.* Apply the theorem "Integers" to the set $S = \{z \mid P(z)\}$, and for the least solution apply its last sentence. $\square$
+
+::: mathlib
+`Int.exists_greatest_of_bdd` · `Mathlib.Order.Int.LeastGreatest`
+
+The hypotheses are `∃ b, ∀ z, P z → z ≤ b` and `∃ z, P z`. The proof uses classical logic, so `P` need not be decidable. The least form is `Int.exists_least_of_bdd`, described in Section 4.
+
+<?decl Int.exists_greatest_of_bdd?>
+:::
+
+**Proposition.** The least solution does not depend on the lower bound: if $b$ and $b'$ are lower bounds of the solutions of $P$, the least solutions computed from $b$ and from $b'$ are equal.
+
+*Proof.* Let $m$ and $m'$ be the two values. Both are solutions, and each is below each solution. So $m \le m'$ and $m' \le m$, and $m = m'$. $\square$
+
+::: mathlib
+`Int.coe_leastOfBdd_eq` · `Mathlib.Order.Int.LeastGreatest`
+
+The equality is between the coercions to `ℤ` of the two subtype elements. The dual is `Int.coe_greatestOfBdd_eq`.
+
+<?decl Int.coe_leastOfBdd_eq?>
+:::
 
 **Theorem (The rationals are not conditionally complete).** The set $S = \{ x \in \mathbb{Q} \mid x^2 < 2 \}$ is nonempty and bounded above in $\mathbb{Q}$, and it has no least upper bound in $\mathbb{Q}$.
 

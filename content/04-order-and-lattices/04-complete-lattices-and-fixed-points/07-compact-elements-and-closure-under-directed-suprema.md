@@ -11,6 +11,13 @@ modules:
 explains:
   E2: [IsCompactElement, isCompactElement_iff_exists_le_sSup_of_le_sSup, wellFoundedGT_characterisations, IsCompactlyGenerated, DirectedOn.inf_sSup_eq, complementedLattice_iff_isAtomistic, CompletePartialOrder, DirSupClosed, CountableSupClosed, IsCompactlyGenerated.BooleanGenerators.booleanAlgebraOfSSupEqTop]
   E1: auto
+lower:
+  IsCompactElement: "the definition behind IsCompactlyGenerated, used through isCompactElement_iff_exists_le_sSup_of_le_sSup"
+  IsCompactlyGenerated: "a class with one field, the setting of IsCompactlyGenerated.BooleanGenerators and of DirectedOn.inf_sSup_eq"
+  CompletePartialOrder: "a class weaker than CompleteLattice, a source of the instance CompletePartialOrder.toOmegaCompletePartialOrder"
+  DirSupClosed: "the dual of DirSupInacc under complement, by dirSupClosed_compl"
+  CountableSupClosed: "the countable form of SupClosed, with the closure operator countableSupClosure"
+  IsCompactlyGenerated.BooleanGenerators.booleanAlgebraOfSSupEqTop: "the combination of IsCompactlyGenerated.BooleanGenerators.distribLatticeOfSSupEqTop and IsCompactlyGenerated.BooleanGenerators.complementedLattice_of_sSup_eq_top"
 families: []
 requires: [V04.C01, V04.C03]
 reads_with: []
@@ -71,13 +78,15 @@ The file `Mathlib.Order.CompactlyGenerated.Intervals` passes these properties to
 
 **Sets closed under directed suprema.** The file `Mathlib.Order.DirSupClosed` defines `DirSupClosed s` for a set $s$ of a preorder: for each nonempty directed $d \subseteq s$, each least upper bound of $d$ is in $s$. The dual notion is `DirSupInacc s`: if a least upper bound of a nonempty directed set $d$ is in $s$, then $d$ meets $s$. The two notions are complements of each other, by `dirSupClosed_compl` and `dirSupInacc_compl`. An upper set is closed under directed suprema (`IsUpperSet.dirSupClosed`), and so is each interval $\operatorname{Iic} a$ (`DirSupClosed.Iic`). Closed sets are stable under intersections (`DirSupClosed.inter`, `DirSupClosed.sInter`) and under binary unions (`DirSupClosed.union`). In a complete lattice, `dirSupClosed_iff_forall_sSup` gives the form with `sSup`. The variants `DirSupClosedOn D s` and `DirSupInaccOn D s` use only the directed sets in a family $D$. A lower set that is closed under directed suprema is a closed set of the Scott topology, which Volume 13 treats.
 
-**Sets closed under countable suprema.** The file `Mathlib.Order.CountableSupClosed` defines `CountableSupClosed s`: each nonempty countable subset of $s$ with a least upper bound has this bound in $s$. Its dual is `CountableInfClosed`. Such a set is closed under $\sqcup$ (`CountableSupClosed.supClosed`) and so it is directed (`CountableSupClosed.directedOn`). The closure operator `countableSupClosure` gives the smallest such set that contains a given set, and in a complete lattice its elements are the suprema of sequences in the set, by `mem_countableSupClosure_iff_iSup`.
+**Sets closed under countable suprema.** The file `Mathlib.Order.CountableSupClosed` defines `CountableSupClosed s`: each nonempty countable subset of $s$ with a least upper bound has this bound in $s$. Its dual is `CountableInfClosed`. Such a set is closed under $\sqcup$ (`CountableSupClosed.supClosed`) and so it is directed (`CountableSupClosed.directedOn`). The closure operator `countableSupClosure` gives the smallest such set that contains a given set, and in a complete lattice its elements are the suprema of sequences in the set, by `mem_countableSupClosure_iff_iSup`. Section 9 of this chapter proves this description.
 
 **Boolean generators.** The file `Mathlib.Order.BooleanGenerators` has the structure `IsCompactlyGenerated.BooleanGenerators S` for a set $S$ of a compactly generated lattice. It asks that each element of $S$ is an atom, and that each compact element below the supremum of a finite subset $s \subseteq S$ is the supremum of a subset of $s$. If $\sup S = \top$, then the lattice is a Boolean algebra.
 
 $$\operatorname{BooleanGenerators} S \ \wedge\ \sup S = \top \implies \alpha \text{ is a Boolean algebra} \qquad (\texttt{IsCompactlyGenerated.BooleanGenerators.booleanAlgebraOfSSupEqTop}).$$
 
 The parts of this result are `IsCompactlyGenerated.BooleanGenerators.isAtomistic_of_sSup_eq_top`, `IsCompactlyGenerated.BooleanGenerators.distribLatticeOfSSupEqTop` and `IsCompactlyGenerated.BooleanGenerators.complementedLattice_of_sSup_eq_top`. The lemma `IsCompactlyGenerated.BooleanGenerators.sSup_le_sSup_iff_of_atoms` says that $\sup X \le \sup Y$ exactly when $X \subseteq Y$, for subsets $X, Y$ of $S$, so the lattice is isomorphic to the subsets of $S$.
+
+*Proof idea.* Each element below $\sup S$ is the supremum of a subset of $S$, because it is a supremum of compact elements and each compact element is a supremum of finitely many generators. Then $\sup (X \cap Y) = \sup X \sqcap \sup Y$ for $X, Y \subseteq S$ gives the distributive law, and $\sup (S \setminus X)$ is a complement of $\sup X$. Section 10 of this chapter proves these steps. $\square$
 
 #### Common errors
 

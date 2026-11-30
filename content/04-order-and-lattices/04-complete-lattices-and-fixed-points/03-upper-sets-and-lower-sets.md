@@ -14,6 +14,8 @@ modules:
 explains:
   E2: [upperClosure, mem_upperClosure, giUpperClosureCoe, UpperSet.coe_sup, UpperSet.Ici, UpperSet.completelyDistribLattice, upperSetIsoLowerSet, Relation.Fibration, IsRelUpperSet, UpperSet.prod]
   E1: auto
+lower:
+  upperClosure: "the closure operator onto UpperSet, the order dual of lowerClosure, with the membership lemma mem_upperClosure"
 families: []
 requires: [V04.C01, V04.C02, V04.C03]
 reads_with: []
@@ -50,7 +52,7 @@ The lemma `coe_upperClosure` writes the carrier as the union of the intervals $[
 
 The closure is a Galois insertion. The lemma `gc_upperClosure_coe` states the Galois connection between `upperClosure` and the coercion of an upper set to a set, and `giUpperClosureCoe` is the Galois insertion. The order on `UpperSet α` is reversed, so the connection goes from `Set α` to `(UpperSet α)ᵒᵈ`. The general results of Chapter 6 then give the rules for unions. The lemma `upperClosure_union` gives $\operatorname{upperClosure}(s \cup t) = \operatorname{upperClosure}(s) \sqcap \operatorname{upperClosure}(t)$, an infimum in `UpperSet α` whose carrier is the union of the two carriers. The lemma `upperClosure_iUnion` is the same rule for a family. The lemma `upperClosure_singleton` says that the closure of $\{a\}$ is `UpperSet.Ici a`. The lemma `upperClosure_min` says that each upper set that contains $s$ also contains its closure.
 
-The lower closure `lowerClosure` has the dual lemmas with `Iic` in place of `Ici`. The lemma `ordConnected_iff_upperClosure_inter_lowerClosure` says that a set is order connected exactly when it is the intersection of its upper closure and its lower closure. In an order where each interval $[a, \infty)$ is finite, `Set.Finite.upperClosure` in `Mathlib.Order.UpperLower.LocallyFinite` says that the upper closure of a finite set is finite.
+The lower closure `lowerClosure` has the dual lemmas with `Iic` in place of `Ici`. Section 9 of this chapter proves the main properties of both closures. The lemma `ordConnected_iff_upperClosure_inter_lowerClosure` says that a set is order connected exactly when it is the intersection of its upper closure and its lower closure. In an order where each interval $[a, \infty)$ is finite, `Set.Finite.upperClosure` in `Mathlib.Order.UpperLower.LocallyFinite` says that the upper closure of a finite set is finite.
 
 #### The lattice of upper sets
 

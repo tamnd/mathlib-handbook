@@ -14,7 +14,11 @@ modules:
 explains:
   E3: [Monotone, StrictMono]
   E2: [Antitone, StrictAnti, MonotoneOn, Monotone.comp, StrictMono.injective, StrictMono.lt_iff_lt, StrictMono.le_iff_le, monotone_nat_of_le_succ]
-  E1: [StrictMono.monotone, StrictMono.comp, monotone_id, monotone_const, Antitone.comp, Monotone.comp_antitone, AntitoneOn, StrictMonoOn, Monotone.reflect_lt, strictMono_nat_of_lt_succ, antitone_nat_of_succ_le, Monotone.iterate, Monotone.dual, StrictMonoOn.injOn, Monotone.strictMono_of_injective]
+  E1: [StrictMono.monotone, StrictMono.comp, monotone_id, monotone_const, Antitone.comp, Monotone.comp_antitone, AntitoneOn, StrictMonoOn, Monotone.reflect_lt, Monotone.iterate, Monotone.dual, StrictMonoOn.injOn, Monotone.strictMono_of_injective]
+lower:
+  Antitone: "the dual of Monotone, which is E3 in this section; an antitone map is a monotone map to OrderDual"
+  MonotoneOn: "the form of Monotone relative to a set, with the same proofs; Monotone carries the E3 treatment"
+  monotone_nat_of_le_succ: "an induction on the gap n - m that the section proves in full; it is a tool for Monotone, not a main result"
 families: []
 requires: [V04.C01]
 reads_with: ["MIL"]
@@ -221,7 +225,7 @@ The module `Mathlib.Order.BoundedOrder.Monotone` treats predicates as monotone f
 
 Monotone functions are as old as analysis. The theorem that a bounded monotone sequence of reals converges is in Bolzano and in Cauchy, and Lebesgue proved in 1904 that a monotone function on an interval is differentiable almost everywhere. Exercise 8 is a theorem of Froda (1929), although the argument is older. The word "monotone" for maps between general ordered sets became common with the lattice theory of Birkhoff, *Lattice Theory* (1940).
 
-In Mathlib the predicates came from the order library of Lean 3 and moved to Lean 4 with the port. In Lean 3 the names `Antitone` and `StrictAnti` replaced older names with the word "decreasing", so that each of the four predicates has a name with one meaning.
+In Mathlib each of the four predicates `Monotone`, `Antitone`, `StrictMono` and `StrictAnti` has a name with one meaning, and no name uses the word "decreasing".
 
 ### Reference
 

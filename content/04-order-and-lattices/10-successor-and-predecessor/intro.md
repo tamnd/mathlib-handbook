@@ -8,4 +8,6 @@ The third section treats the elements that are not successors: the limit element
 
 The fourth section treats the types where the successor of $x$ is $x + 1$, such as `ℕ`, `ℤ` and the ordinals. The classes `SuccAddOrder` and `PredSubOrder` let the lemmas about successors, monotone maps, limits and intervals be stated with $x + 1$ and $x - 1$. The section ends with the linearly ordered groups whose intervals are finite, which are trivial or isomorphic to `ℤ`. It uses the ordered groups of the chapter on ordered groups.
 
+The fifth section gives the full proofs of the two classifications: a nonempty Archimedean linear order with a successor and a predecessor and without end points is isomorphic to `ℤ`, and a nontrivial linearly ordered abelian group with finite intervals is isomorphic to `ℤ` as an ordered group. It also treats the bounded case, the multiplicative form and the form for groups with zero.
+
 The chapter needs the chapter on orders, for the covering relation $a \lessdot b$ and the maximal elements, and the chapter on monotone maps. The intervals come from the chapter on intervals, and the third section uses the suprema of the chapters on complete and conditionally complete lattices. The ordinals and the cardinals, the main examples of limit elements, are in the set theory volume.

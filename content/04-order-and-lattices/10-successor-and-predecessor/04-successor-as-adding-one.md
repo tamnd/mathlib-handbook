@@ -8,7 +8,7 @@ modules:
   - Mathlib.Algebra.Order.Interval.Finset.SuccPred
   - Mathlib.Algebra.Order.Monoid.LocallyFiniteOrder
 explains:
-  E2: [SuccAddOrder, PredSubOrder, Order.succ_eq_add_one, Order.add_one_le_iff, Order.lt_add_one_iff, monotone_of_le_add_one, Order.succ_iterate, Set.Ico_add_one_right_eq_Icc, Finset.insert_Icc_right_eq_Icc_add_one, LocallyFiniteOrder.orderAddMonoidEquiv]
+  E2: [SuccAddOrder, PredSubOrder, Order.succ_eq_add_one, Order.add_one_le_iff, Order.lt_add_one_iff, monotone_of_le_add_one, Order.succ_iterate, Set.Ico_add_one_right_eq_Icc, Finset.insert_Icc_right_eq_Icc_add_one]
   E1: auto
 families: []
 requires: [V04.C01, V04.C02, V04.C07, V04.C08]
@@ -62,7 +62,7 @@ The lemmas with insert are the step of an induction on an interval. The lemma `F
 
 The file `Mathlib.Algebra.Order.Monoid.LocallyFiniteOrder` treats the ordered groups with a locally finite order, in which each interval is finite. The lemma `Finset.card_Ico_add_right` states that a translation keeps the size of a finite interval, and `card_Ico_zero_add` states that $|[0, a + b)| = |[0, a)| + |[0, b)|$ for $a, b \ge 0$. For the proof, $[0, a + b)$ is the disjoint union of $[0, b)$ and $[b, a + b)$, and the second set is a translate of $[0, a)$.
 
-So the map $a \mapsto |[0, a)| - |[0, -a)|$ adds, and it is a map of groups from $G$ to $\mathbb{Z}$, the definition `LocallyFiniteOrder.addMonoidHom`. It is strictly monotone, by `LocallyFiniteOrder.orderAddMonoidHom_strictMono`, and bijective when $G$ is nontrivial, by `LocallyFiniteOrder.orderAddMonoidHom_bijective`. The result is `LocallyFiniteOrder.orderAddMonoidEquiv`, an isomorphism of ordered groups from $G$ to $\mathbb{Z}$. The multiplicative form is `LocallyFiniteOrder.orderMonoidEquiv`, with values in `Multiplicative ℤ`. The form `LocallyFiniteOrder.orderMonoidWithZeroEquiv` treats a linearly ordered group with zero whose units are locally finite, which is the form of the value group of a discrete valuation.
+So the map $a \mapsto |[0, a)| - |[0, -a)|$ adds, and it is a map of groups from $G$ to $\mathbb{Z}$, the definition `LocallyFiniteOrder.addMonoidHom`. It is strictly monotone, by `LocallyFiniteOrder.orderAddMonoidHom_strictMono`, and bijective when $G$ is nontrivial, by `LocallyFiniteOrder.orderAddMonoidHom_bijective`. The result is `LocallyFiniteOrder.orderAddMonoidEquiv`, an isomorphism of ordered groups from $G$ to $\mathbb{Z}$. Section 5 of this chapter proves this theorem in full, with the least positive element of $G$. The multiplicative form is `LocallyFiniteOrder.orderMonoidEquiv`, with values in `Multiplicative ℤ`. The form `LocallyFiniteOrder.orderMonoidWithZeroEquiv` treats a linearly ordered group with zero whose units are locally finite, which is the form of the value group of a discrete valuation.
 
 The file `Mathlib.Algebra.Order.SuccPred.TypeTags` gives `Multiplicative α` and `Additive α` the successor and predecessor orders of $\alpha$. The lemma `Order.succ_ofAdd` states that the successor commutes with the map into `Multiplicative α`.
 
