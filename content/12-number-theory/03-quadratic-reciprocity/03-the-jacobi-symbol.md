@@ -8,6 +8,17 @@ explains:
   E3: [jacobiSym, jacobiSym.quadratic_reciprocity, ZMod.nonsquare_of_jacobiSym_eq_neg_one, jacobiSym.mod_left]
   E2: [jacobiSym.legendreSym.to_jacobiSym, jacobiSym.mul_left, jacobiSym.mul_right, jacobiSym.trichotomy, jacobiSym.zero_right, jacobiSym.one_right, jacobiSym.sq_one, jacobiSym.ne_zero, jacobiSym.at_neg_one, jacobiSym.at_two, jacobiSym.at_neg_two, jacobiSym.neg, jacobiSym.even_odd, jacobiSym.quadratic_reciprocity_one_mod_four, jacobiSym.quadratic_reciprocity_three_mod_four, "jacobiSym.quadratic_reciprocity'", qrSign, qrSign.neg_one_pow, jacobiSym.mod_right, jacobiSym.value_at, ZMod.nonsquare_iff_jacobiSym_eq_neg_one, ZMod.isSquare_of_jacobiSym_eq_one, GaussianInt.prime_of_nat_prime_of_mod_four_eq_three, GaussianInt.mod_four_eq_three_of_nat_prime_of_prime]
   E1: auto
+lower:
+  jacobiSym.mul_left: "the multiplicativity in the numerator, from legendreSym.mul applied to each prime factor of the denominator"
+  jacobiSym.mul_right: "the multiplicativity in the denominator, which holds by the definition of jacobiSym as a product over the prime factors"
+  jacobiSym.at_neg_one: "the first supplement legendreSym.at_neg_one, extended to odd denominators by multiplicativity"
+  jacobiSym.at_two: "the second supplement legendreSym.at_two, extended to odd denominators by multiplicativity"
+  jacobiSym.at_neg_two: "the supplement legendreSym.at_neg_two, extended to odd denominators by multiplicativity"
+  jacobiSym.quadratic_reciprocity_one_mod_four: "the case a = 1 mod 4 of jacobiSym.quadratic_reciprocity"
+  jacobiSym.quadratic_reciprocity_three_mod_four: "the case a = b = 3 mod 4 of jacobiSym.quadratic_reciprocity"
+  jacobiSym.mod_right: "the reduction of the denominator modulo 4|a|, a consequence of jacobiSym.quadratic_reciprocity and the supplements"
+  ZMod.isSquare_of_jacobiSym_eq_one: "the meaning of legendreSym for a prime denominator, the converse of ZMod.nonsquare_of_jacobiSym_eq_neg_one"
+  ZMod.nonsquare_iff_jacobiSym_eq_neg_one: "ZMod.nonsquare_of_jacobiSym_eq_neg_one together with its converse, for a prime denominator"
 families: []
 requires: [V02.C06, V06.C06]
 reads_with: ["MIL"]
@@ -87,6 +98,14 @@ $$\left(\frac{m}{n}\right) = (-1)^{\varepsilon(m)\varepsilon(n)} \left(\frac{n}{
 $$\left(\frac{m}{n}\right) = \prod_{i, j} \left(\frac{p_i}{q_j}\right) = \prod_{i, j} (-1)^{\varepsilon(p_i)\varepsilon(q_j)} \left(\frac{q_j}{p_i}\right),$$
 by quadratic reciprocity for each pair. The product of the $(q_j/p_i)$ is $(n/m)$. The product of the signs is $(-1)^{\sum_i \varepsilon(p_i) \cdot \sum_j \varepsilon(q_j)}$, and by the lemma $\sum_i \varepsilon(p_i) \equiv \varepsilon(m)$ and $\sum_j \varepsilon(q_j) \equiv \varepsilon(n) \pmod 2$. $\square$
 
+**Corollary.** For odd positive $m$ and $n$: if $m \equiv 1 \pmod 4$, then $(m/n) = (n/m)$; if $m \equiv n \equiv 3 \pmod 4$, then $(m/n) = -(n/m)$.
+
+*Proof.* If $m \equiv 1 \pmod 4$, then $\varepsilon(m)$ is even, so the sign is $1$. If $m \equiv n \equiv 3 \pmod 4$, then $\varepsilon(m)$ and $\varepsilon(n)$ are odd, so the sign is $-1$. $\square$
+
+**Proposition (Reduction of the denominator).** Let $a \neq 0$ and let $n > 0$ be odd. Then $(a/n) = (a/n')$, where $n' = n \bmod 4|a|$.
+
+*Proof idea.* The number $n'$ is odd and $n' \equiv n \pmod{4|a|}$. Write $a = \pm 2^e b$ with $b > 0$ odd. By the supplements and property (1), $(a/n)$ is the product of $(b/n)$, of $\chi_4(n)$ when $a < 0$, and of $\chi_8(n)$ when $e$ is odd. Reciprocity gives $(b/n) = (-1)^{\varepsilon(b)\varepsilon(n)}(n/b)$, and $(n/b)$ depends only on $n \bmod b$ by property (2). Each factor depends only on $n$ modulo $4$, $8$ or $b$, and $4|a|$ is a multiple of each modulus that occurs. $\square$
+
 ::: mathlib
 `jacobiSym.quadratic_reciprocity` · `Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol`
 
@@ -98,6 +117,8 @@ For `a b : ℕ` with `Odd a` and `Odd b`, `jacobiSym a b = (-1) ^ (a / 2 * (b / 
 **Proposition (What the value tells).** If $(a/n) = -1$, then $a$ is not a square modulo $n$. If $n$ is prime, $(a/n) = 1$ implies that $a$ is a square modulo $n$.
 
 *Proof.* If $a \equiv x^2 \pmod n$ with $\gcd(a, n) = 1$, then $a \equiv x^2 \pmod{p_i}$ for each $i$, so each factor is $1$ and $(a/n) = 1$. If $\gcd(a, n) > 1$, then $(a/n) = 0$. In both cases $(a/n) \neq -1$. The second claim is the meaning of the Legendre symbol. $\square$
+
+For a prime $n = p$, the two claims combine: $(a/p) = -1$ if and only if $a$ is not a square modulo $p$, since $0$ is a square.
 
 ::: mathlib
 `ZMod.nonsquare_of_jacobiSym_eq_neg_one` · `Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol`
@@ -144,7 +165,7 @@ The file `Zsqrtd/QuadraticReciprocity.lean` applies the results of this chapter 
 <?decl GaussianInt.prime_of_nat_prime_of_mod_four_eq_three?>
 :::
 
-The reduction of the denominator modulo $4|a|$ is `jacobiSym.mod_right`.
+- `jacobiSym.mod_right`: for odd `b`, `jacobiSym a b = jacobiSym a (b % (4 * a.natAbs))`, the reduction of the denominator above.
 
 Common errors of a learner:
 

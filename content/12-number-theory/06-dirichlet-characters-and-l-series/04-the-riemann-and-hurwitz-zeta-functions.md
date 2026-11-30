@@ -15,8 +15,13 @@ modules:
   - Mathlib.NumberTheory.LSeries.ZMod
   - Mathlib.NumberTheory.LSeries.DirichletContinuation
 explains:
-  E2: [WeakFEPair, WeakFEPair.functional_equation, HurwitzZeta.hurwitzZeta, HurwitzZeta.hurwitzZeta_one_sub, completedRiemannZeta_one_sub, riemannZeta_one_sub, riemannZeta_two_mul_nat, ZMod.LFunction, DirichletCharacter.IsPrimitive.completedLFunction_one_sub, hardyZ]
+  E2: [WeakFEPair, WeakFEPair.functional_equation, HurwitzZeta.hurwitzZeta, HurwitzZeta.hurwitzZeta_one_sub, riemannZeta_one_sub, riemannZeta_two_mul_nat, ZMod.LFunction, DirichletCharacter.IsPrimitive.completedLFunction_one_sub, hardyZ]
   E1: auto
+lower:
+  riemannZeta_one_sub: "the asymmetric form of completedRiemannZeta_one_sub, derived with the duplication and reflection formulas of the Gamma function"
+  riemannZeta_two_mul_nat: "the form of hasSum_zeta_nat for the complex function riemannZeta, through zeta_nat_eq_tsum_of_gt_one"
+  DirichletCharacter.IsPrimitive.completedLFunction_one_sub: "derived from ZMod.completedLFunction_one_sub_even and ZMod.completedLFunction_one_sub_odd, since the discrete Fourier transform of a primitive character is a Gauss sum times the inverse character"
+  hardyZ: "a real function on the critical line built from completedRiemannZeta, a tool to find zeros of riemannZeta on the line by changes of sign"
 families: []
 requires: [V15, V18, V19]
 reads_with: []
@@ -87,9 +92,18 @@ These are `HurwitzZeta.differentiableAt_hurwitzZeta`, `HurwitzZeta.hurwitzZeta_r
 | `riemannZeta_neg_two_mul_nat_add_one` | the trivial zeros $\zeta(-2(n + 1)) = 0$ |
 | `logDeriv_riemannZeta_one_sub` | the functional equation of $\zeta'/\zeta$, with the digamma function |
 
+Section 11 of this chapter proves `completedRiemannZeta_one_sub` in full.
+
+**Proposition.** For $s \neq 1$ with $s \notin \{0, -1, -2, \dots\}$,
+$$\zeta(1 - s) = 2(2\pi)^{-s}\Gamma(s)\cos(\pi s/2)\,\zeta(s).$$
+
+*Proof idea.* Write $\Lambda(s) = \pi^{-s/2}\Gamma(s/2)\zeta(s)$ on both sides of $\Lambda(1 - s) = \Lambda(s)$ and solve for $\zeta(1 - s)$. This gives $\zeta(1 - s) = \pi^{1/2 - s}\,\Gamma(s/2)\Gamma((1 - s)/2)^{-1}\zeta(s)$. The duplication formula and the reflection formula of $\Gamma$ give $\Gamma(s/2)/\Gamma((1 - s)/2) = 2^{1 - s}\pi^{-1/2}\cos(\pi s/2)\Gamma(s)$, and the product is the formula. The hypotheses keep $s$ away from the poles of $\Gamma(s)$ and of $\zeta(s)$. $\square$
+
 The value at $s = 1$ is a junk value of the definition, not a pole. The statement of the Riemann hypothesis is the proposition `RiemannHypothesis`: each zero of $\zeta$ that is not a trivial zero and is not $1$ has real part $1/2$. The module `Mathlib.NumberTheory.LSeries.ZetaZeros` defines the set of zeros `riemannZetaZeros`. It is closed and discrete, by `isClosed_riemannZetaZeros` and `isDiscrete_riemannZetaZeros`, so each compact set contains only finitely many zeros, `IsCompact.inter_riemannZetaZeros_finite`.
 
-On the critical line, Hardy's function `hardyZ` is $Z(t) = \operatorname{Re}\Lambda(\frac12 + it)/\lvert\Gamma_{\mathbb{R}}(\frac12 + it)\rvert$. The functional equation makes $\Lambda(\frac12 + it)$ real, by `completedRiemannZeta_half_add_mul_I_im`. So $Z$ is a continuous real function with $\lvert Z(t)\rvert = \lvert\zeta(\frac12 + it)\rvert$, by `abs_hardyZ`, and its zeros are the zeros of $\zeta$ on the line, by `hardyZ_eq_zero_iff`. A change of sign of $Z$ thus proves a zero on the critical line.
+**Definition (Hardy's function).** For real $t$, Hardy's function is $Z(t) = \operatorname{Re}\Lambda(\frac12 + it)/\lvert\Gamma_{\mathbb{R}}(\frac12 + it)\rvert$, `hardyZ`. It turns the complex function $\zeta$ on the critical line into a real function of $t$, with the same zeros.
+
+The functional equation makes $\Lambda(\frac12 + it)$ real, by `completedRiemannZeta_half_add_mul_I_im`. So $Z$ is a continuous real function with $\lvert Z(t)\rvert = \lvert\zeta(\frac12 + it)\rvert$, by `abs_hardyZ`, and its zeros are the zeros of $\zeta$ on the line, by `hardyZ_eq_zero_iff`. A change of sign of $Z$ thus proves a zero on the critical line. Section 13 of this chapter proves these properties of $Z$ and of the zero set.
 
 #### Special values
 
@@ -98,13 +112,15 @@ The module `Mathlib.NumberTheory.LSeries.HurwitzZetaValues` computes the values 
 **Theorem (Euler).** For $k \geq 1$,
 $$\zeta(2k) = \frac{(-1)^{k+1}2^{2k-1}\pi^{2k}B_{2k}}{(2k)!}, \qquad \zeta(-k) = \frac{(-1)^k B_{k+1}}{k + 1}.$$
 
+*Proof idea.* Section 12 of this chapter proves the formula for $\zeta(2k)$ as a real series, `hasSum_zeta_nat`, with the Fourier series of the Bernoulli polynomials. The identity `zeta_nat_eq_tsum_of_gt_one` then gives the value of `riemannZeta`. Section 12 also derives the values at $-k$ from the functional equation of the Hurwitz zeta function. $\square$
+
 These are `riemannZeta_two_mul_nat` and `riemannZeta_neg_nat_eq_bernoulli`. The special cases `riemannZeta_two` and `riemannZeta_four` give $\pi^2/6$ and $\pi^4/90$. For the Hurwitz function, `HurwitzZeta.hurwitzZeta_neg_nat` gives $\zeta(-k, x) = -B_{k+1}(x)/(k + 1)$ for $x \in [0, 1]$, and `HurwitzZeta.cosZeta_two_mul_nat` and `HurwitzZeta.sinZeta_two_mul_nat_add_one` evaluate the Fourier series at positive integers.
 
 #### L-functions on ZMod N
 
 Let $\Phi :$ `ZMod N` $\to \mathbb{C}$. The module `Mathlib.NumberTheory.LSeries.ZMod` defines
 $$L(\Phi, s) = N^{-s}\sum_{j \in \mathbb{Z}/N} \Phi(j)\,\zeta(s, j/N),$$
-`ZMod.LFunction Φ s`. For $\operatorname{Re} s > 1$ it is the L-series of $n \mapsto \Phi(n)$, by `ZMod.LFunction_eq_LSeries`. It is differentiable away from $s = 1$, with residue $\frac1N\sum_j \Phi(j)$ there, by `ZMod.differentiableAt_LFunction` and `ZMod.LFunction_residue_one`. It is entire when $\sum_j \Phi(j) = 0$, by `ZMod.differentiable_LFunction_of_sum_zero`. The functional equation `ZMod.LFunction_one_sub` relates $L(\Phi, 1 - s)$ to the L-function of the discrete Fourier transform `ZMod.dft Φ`, and the completed versions are `ZMod.completedLFunction_one_sub_even` and `ZMod.completedLFunction_one_sub_odd` for even and odd $\Phi$.
+`ZMod.LFunction Φ s`. For $\operatorname{Re} s > 1$ it is the L-series of $n \mapsto \Phi(n)$, by `ZMod.LFunction_eq_LSeries`. It is differentiable away from $s = 1$, with residue $\frac1N\sum_j \Phi(j)$ there, by `ZMod.differentiableAt_LFunction` and `ZMod.LFunction_residue_one`. It is entire when $\sum_j \Phi(j) = 0$, by `ZMod.differentiable_LFunction_of_sum_zero`. The functional equation `ZMod.LFunction_one_sub` relates $L(\Phi, 1 - s)$ to the L-function of the discrete Fourier transform `ZMod.dft Φ`, and the completed versions are `ZMod.completedLFunction_one_sub_even` and `ZMod.completedLFunction_one_sub_odd` for even and odd $\Phi$. Section 14 of this chapter proves these results.
 
 #### Dirichlet L-functions
 
@@ -113,6 +129,8 @@ The module `Mathlib.NumberTheory.LSeries.DirichletContinuation` specializes this
 **Theorem.** Let $\chi$ be a primitive character modulo $N$. Then
 $$\Lambda(\chi, 1 - s) = N^{s - 1/2}\,w(\chi)\,\Lambda(\bar\chi, s)$$
 for all $s$, with $w(\chi)$ the root number.
+
+*Proof idea.* The completed L-function of $\chi$ is the completed L-function of $\chi$ as a function on `ZMod N`. The functional equations `ZMod.completedLFunction_one_sub_even` and `ZMod.completedLFunction_one_sub_odd` relate $\Lambda(\chi, 1 - s)$ to the completed L-function of the discrete Fourier transform of $\chi$, with a factor $N^{s - 1}$, and a factor $i$ for odd $\chi$. For primitive $\chi$ this transform is $g(\chi)\bar\chi(-k)$ at $k$, by `DirichletCharacter.IsPrimitive.fourierTransform_eq_inv_mul_gaussSum`. The factor $\chi(-1)$ and the powers of $N$ and $i$ then give $N^{s - 1/2}w(\chi)$. $\square$
 
 This is `DirichletCharacter.IsPrimitive.completedLFunction_one_sub`. The L-function is entire for $\chi \neq 1$, by `DirichletCharacter.differentiable_LFunction`. A change of level multiplies it by the Euler factors of the new primes, by `DirichletCharacter.LFunction_changeLevel`. For the trivial character modulo $N$, `DirichletCharacter.LFunctionTrivChar_eq_mul_riemannZeta` gives $\prod_{p \mid N}(1 - p^{-s})\zeta(s)$. The trivial zeros are `DirichletCharacter.Even.LFunction_neg_two_mul_nat` and `DirichletCharacter.Odd.LFunction_neg_two_mul_nat_sub_one`.
 

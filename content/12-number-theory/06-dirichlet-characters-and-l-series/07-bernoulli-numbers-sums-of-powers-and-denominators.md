@@ -3,10 +3,13 @@ title: Bernoulli numbers, sums of powers and denominators
 kind: theory
 modules:
   - Mathlib.NumberTheory.Bernoulli
+  - Mathlib.NumberTheory.BernoulliPolynomials
 explains:
   E3: [bernoulli, sum_range_pow, sum_Ico_pow, Bernoulli.vonStaudt_clausen]
-  E2: [sum_bernoulli]
+  E2: [sum_bernoulli, Polynomial.sum_bernoulli]
   E1: auto
+lower:
+  Polynomial.sum_bernoulli: "the form for the polynomials Polynomial.bernoulli of the recursion sum_bernoulli of the Bernoulli numbers"
 families: []
 requires: [V12.C01, V06.C04]
 reads_with: ["MIL"]
@@ -58,6 +61,25 @@ The sequence $B'_n = (-1)^nB_n$ is the other convention of Section 5. By propert
 **Example (the generating function).** The series $t/(e^t - 1) + t/2 = \frac{t}{2}\cdot\frac{e^t + 1}{e^t - 1}$ is even in $t$, which is property (3) in another form. Its expansion is $1 + \frac{t^2}{12} - \frac{t^4}{720} + \cdots$, and the coefficients $\frac{1}{12} = B_2/2!$ and $-\frac{1}{720} = B_4/4!$ agree with the first example.
 
 ### Theorems and proofs
+
+#### The recursion for the Bernoulli polynomials
+
+The Bernoulli polynomial of Section 5 is $B_n(X) = \sum_{i=0}^{n}\binom{n}{i}B_{n-i}X^i$. Property (1) of the numbers has a form for the polynomials.
+
+**Proposition.** For each $n \ge 0$,
+$$\sum_{k=0}^{n}\binom{n + 1}{k}B_k(X) = (n + 1)X^n.$$
+
+*Proof.* The coefficient of $X^i$ on the left is $\sum_{k=i}^{n}\binom{n + 1}{k}\binom{k}{i}B_{k-i}$. Use $\binom{n + 1}{k}\binom{k}{i} = \binom{n + 1}{i}\binom{n + 1 - i}{k - i}$ and put $j = k - i$ and $m = n + 1 - i \ge 1$. Then the coefficient is $\binom{n + 1}{i}\sum_{j < m}\binom{m}{j}B_j$. By property (1), the inner sum is $1$ for $m = 1$, that is $i = n$, and $0$ for $m \ge 2$. So only the coefficient of $X^n$ is nonzero, and it is $\binom{n + 1}{n} = n + 1$. $\square$
+
+For $n = 1$ the proposition is $B_0(X) + 2B_1(X) = 1 + 2(X - \frac12) = 2X$.
+
+::: mathlib
+`Polynomial.sum_bernoulli` · `Mathlib.NumberTheory.BernoulliPolynomials`
+
+Mathlib states the identity in `Polynomial ℚ`, with the right side as `monomial n (n + 1)`. The proof uses `Polynomial.bernoulli_def` and the same exchange of binomial coefficients.
+
+<?decl Polynomial.sum_bernoulli?>
+:::
 
 #### Faulhaber's formula
 

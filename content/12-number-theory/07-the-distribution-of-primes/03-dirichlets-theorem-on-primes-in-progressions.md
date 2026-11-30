@@ -9,8 +9,12 @@ modules:
   - Mathlib.NumberTheory.NumberField.DirichletDensity
 explains:
   E3: [ArithmeticFunction.vonMangoldt.residueClass, ArithmeticFunction.vonMangoldt.not_summable_residueClass_prime_div, Nat.infinite_setOfPred_prime_and_modEq, summable_indicator_mod_iff, Nat.infinite_setOfPred_prime_and_eq_mod]
-  E2: [ArithmeticFunction.vonMangoldt.residueClass_eq, ArithmeticFunction.vonMangoldt.residueClass_le, ArithmeticFunction.vonMangoldt.LSeries_residueClass_eq, ArithmeticFunction.vonMangoldt.LSeries_residueClass_lower_bound, ArithmeticFunction.vonMangoldt.LFunctionResidueClassAux, ArithmeticFunction.vonMangoldt.continuousOn_LFunctionResidueClassAux, ArithmeticFunction.vonMangoldt.summable_residueClass_non_primes_div, DirichletCharacter.LSeries_twist_vonMangoldt_eq, ArithmeticFunction.LSeries_vonMangoldt_eq_deriv_riemannZeta_div, Nat.forall_exists_prime_gt_and_modEq, Nat.frequently_atTop_prime_and_modEq, Nat.isEquivalent_card_prime_modEq, Chebyshev.tendsto_sum_log_prime_modEq_div_atTop, not_summable_of_antitone_of_neg, not_summable_indicator_mod_of_antitone_of_neg, summable_indicator_mod_iff_summable_indicator_mod, Finset.sum_indicator_mod]
+  E2: [ArithmeticFunction.vonMangoldt.residueClass_eq, ArithmeticFunction.vonMangoldt.residueClass_le, ArithmeticFunction.vonMangoldt.LSeries_residueClass_eq, ArithmeticFunction.vonMangoldt.LSeries_residueClass_lower_bound, ArithmeticFunction.vonMangoldt.LFunctionResidueClassAux, ArithmeticFunction.vonMangoldt.continuousOn_LFunctionResidueClassAux, ArithmeticFunction.vonMangoldt.summable_residueClass_non_primes_div, DirichletCharacter.LSeries_twist_vonMangoldt_eq, ArithmeticFunction.LSeries_vonMangoldt_eq_deriv_riemannZeta_div, Nat.forall_exists_prime_gt_and_modEq, Nat.frequently_atTop_prime_and_modEq, Nat.isEquivalent_card_prime_modEq, Chebyshev.tendsto_sum_log_prime_modEq_div_atTop, not_summable_of_antitone_of_neg, not_summable_indicator_mod_of_antitone_of_neg, summable_indicator_mod_iff_summable_indicator_mod, Finset.sum_indicator_mod, Nat.forall_exists_prime_gt_and_eq_mod, ArithmeticFunction.vonMangoldt.tendsto_sum_modEq_div_atTop]
   E1: auto
+lower:
+  Nat.isEquivalent_card_prime_modEq: "the form of Nat.isEquivalent_primeCounting for one residue class; its proof repeats the proof of Section 2 with Lambda_a in place of Lambda"
+  Nat.forall_exists_prime_gt_and_eq_mod: "the form of Nat.forall_exists_prime_gt_and_modEq with a unit of ZMod q in place of a coprime natural number"
+  ArithmeticFunction.vonMangoldt.tendsto_sum_modEq_div_atTop: "the first step of the proof of Nat.isEquivalent_card_prime_modEq, the von Mangoldt form of the theorem in progressions"
 families: [ArithmeticFunction.vonMangoldt.residueClass_*]
 requires: [V12.C02, V12.C06, V15.C01, V15.C05, V15.C07]
 reads_with: ["MIL"]
@@ -141,10 +145,22 @@ Suppose that $\sum_{p\equiv a}\log p/p = S$ converges. Then $\sum_n\Lambda_a(n)/
 <?decl Nat.infinite_setOfPred_prime_and_eq_mod?>
 :::
 
+**Corollary.** Let $q \ge 1$, let $a$ be a unit of $\mathbb{Z}/q$, and let $n \in \mathbb{N}$. Then there is a prime $p > n$ whose class in $\mathbb{Z}/q$ is $a$.
+
+*Proof.* The set of the corollary above is infinite, and only finitely many natural numbers are at most $n$. So the set has an element $p > n$. $\square$
+
+::: mathlib
+`Nat.forall_exists_prime_gt_and_eq_mod` · `Mathlib.NumberTheory.LSeries.PrimesInAP`
+
+`[NeZero q] → IsUnit a → ∀ n, ∃ p > n, p.Prime ∧ (p : ZMod q) = a`. It is the form in `ZMod q` of `Nat.forall_exists_prime_gt_and_modEq`.
+
+<?decl Nat.forall_exists_prime_gt_and_eq_mod?>
+:::
+
 **Theorem (Prime number theorem in progressions, by citation).** For $\gcd(a, q) = 1$,
 $$\#\{p \le x : p \equiv a \pmod q\} \sim \frac{1}{\varphi(q)}\,\frac{x}{\log x}.$$
 
-The proof applies the theorem of Wiener and Ikehara of Section 2 to $f = \Lambda_a$ with $A = 1/\varphi(q)$: the function $G$ is `LFunctionResidueClassAux a`, continuous on $\operatorname{Re}s \ge 1$ because no $L(\chi, s)$ vanishes there. This gives $\sum_{n \le x}\Lambda_a(n) \sim x/\varphi(q)$. The passage to the count of primes is the argument of Section 2 for $\theta$ and $\pi$, restricted to one class.
+The proof has two steps. The first step is the proposition below for $\Lambda_a$. The second step is the passage to the count of primes: it is the argument of Section 2 for $\theta$ and $\pi$, restricted to one class.
 
 ::: mathlib
 `Nat.isEquivalent_card_prime_modEq` · `Mathlib.NumberTheory.LSeries.WeakPNT`
@@ -152,6 +168,19 @@ The proof applies the theorem of Wiener and Ikehara of Section 2 to $f = \Lambda
 `a.Coprime q → IsEquivalent atTop (fun x ↦ #{p ∈ Ioc 0 ⌊x⌋₊ | p.Prime ∧ p ≡ a [MOD q]}) (fun x ↦ x / (q.totient * log x))`. The form for $\sum\log p$ is `Chebyshev.tendsto_sum_log_prime_modEq_div_atTop`.
 
 <?decl Nat.isEquivalent_card_prime_modEq?>
+:::
+
+**Proposition (Λ in a progression).** Let $q \ge 1$ and $\gcd(a, q) = 1$. Then
+$$\frac1x\sum_{n \le x,\ n \equiv a \bmod q}\Lambda(n) \to \frac{1}{\varphi(q)} \qquad (x \to \infty).$$
+
+*Proof idea.* Apply the theorem of Wiener and Ikehara of Section 2 to $f = \Lambda_a \ge 0$ with $A = 1/\varphi(q)$. The bound $\sum_{n < N}\Lambda_a(n) \le \psi(N) \le CN$ comes from the Chebyshev bound of Section 4. The function $G$ is `LFunctionResidueClassAux a`, the L-series of $\Lambda_a$ minus $\varphi(q)^{-1}/(s - 1)$. It is continuous on $\operatorname{Re}s \ge 1$ because no $L(\chi, s)$ vanishes there. For $q = 1$ this is the form $\psi(x) \sim x$ of the prime number theorem. $\square$
+
+::: mathlib
+`ArithmeticFunction.vonMangoldt.tendsto_sum_modEq_div_atTop` · `Mathlib.NumberTheory.LSeries.WeakPNT`
+
+`a.Coprime q → Tendsto (fun x ↦ (∑ n ∈ Icc 0 ⌊x⌋₊ with n ≡ a [MOD q], Λ n) / x) atTop (𝓝 (q.totient)⁻¹)`, with `[NeZero q]`. The form with `a : ZMod q` and the function `residueClass a` is `ArithmeticFunction.vonMangoldt.tendsto_sum_residueClass_div_atTop`.
+
+<?decl ArithmeticFunction.vonMangoldt.tendsto_sum_modEq_div_atTop?>
 :::
 
 ### Examples

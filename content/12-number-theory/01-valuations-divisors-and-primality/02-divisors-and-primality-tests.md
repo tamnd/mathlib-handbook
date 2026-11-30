@@ -13,9 +13,16 @@ modules:
   - Mathlib.NumberTheory.PowModTotient
   - Mathlib.NumberTheory.TsumDivisorsAntidiagonal
 explains:
-  E3: [Nat.divisors, Nat.Perfect, Nat.fermatNumber, Nat.FermatPsp, Nat.IsCarmichael, lucas_primality, lucas_lehmer_sufficiency, ZMod.wilsons_lemma]
-  E2: [Nat.properDivisors, Nat.mem_divisors, Nat.perfect_iff_sum_divisors_eq_two_mul, Nat.sum_divisors_prime_pow, Nat.prod_fermatNumber, Nat.coprime_fermatNumber_fermatNumber, Nat.pepin_primality, Nat.ProbablePrime, Nat.exists_infinite_pseudoprimes, Nat.isCarmichael_iff_korselt, Nat.isCarmichael_561, Nat.prime_of_pow_sub_one_prime, LucasLehmer.LucasLehmerTest, lucas_lehmer_necessity]
+  E3: [Nat.divisors, Nat.Perfect, Nat.fermatNumber, Nat.FermatPsp, Nat.IsCarmichael, lucas_primality, lucas_lehmer_sufficiency, ZMod.wilsons_lemma, Nat.isCarmichael_iff_korselt, Nat.pepin_primality]
+  E2: [Nat.properDivisors, Nat.mem_divisors, Nat.perfect_iff_sum_divisors_eq_two_mul, Nat.sum_divisors_prime_pow, Nat.prod_fermatNumber, Nat.coprime_fermatNumber_fermatNumber, Nat.ProbablePrime, Nat.exists_infinite_pseudoprimes, Nat.isCarmichael_561, Nat.fermat_primeFactors_one_lt, Nat.pow_totient_mod, Nat.prime_of_pow_sub_one_prime, LucasLehmer.LucasLehmerTest, lucas_lehmer_necessity]
   E1: auto
+lower:
+  Nat.coprime_fermatNumber_fermatNumber: "a corollary of Nat.prod_fermatNumber"
+  Nat.ProbablePrime: "an auxiliary predicate of the definition Nat.FermatPsp"
+  Nat.exists_infinite_pseudoprimes: "a supporting result for Nat.FermatPsp, by one explicit construction"
+  Nat.isCarmichael_561: "an instance of Nat.isCarmichael_iff_korselt for n = 561"
+  Nat.fermat_primeFactors_one_lt: "a refinement of the order argument of Nat.pepin_primality"
+  Nat.pow_totient_mod: "a form of Euler's theorem Nat.ModEq.pow_totient with % on natural numbers"
 families: []
 requires: [V02.C02, V02.C03, V02.C06, V05.C04, V06.C05]
 reads_with: ["MIL"]
@@ -118,7 +125,17 @@ The test, for `p : ℕ` and `a : ZMod p`. The converse is `reverse_lucas_primali
 
 The converse (for $n \geq 1$) follows from quadratic reciprocity and Euler's criterion in Chapter 3, since $F_n \equiv 2 \pmod 3$.
 
-In Mathlib this direction is `Nat.pepin_primality`, with `3 ^ 2 ^ (2 ^ n - 1) = -1` in `ZMod (fermatNumber n)`, and `Nat.fermat_primeFactors_one_lt` says that each prime factor of $F_n$ for $n > 1$ is $k \cdot 2^{n+2} + 1$.
+::: mathlib
+`Nat.pepin_primality` · `Mathlib.NumberTheory.Fermat`
+
+The hypothesis is `3 ^ 2 ^ (2 ^ n - 1) = -1` in `ZMod (fermatNumber n)`, since $(F_n - 1)/2 = 2^{2^n - 1}$. The form with `(fermatNumber n - 1) / 2` in the exponent is `Nat.pepin_primality'`.
+
+<?decl Nat.pepin_primality?>
+:::
+
+**Proposition (Prime factors of Fermat numbers).** For $n \geq 2$, each prime factor $q$ of $F_n$ has the form $q = k \cdot 2^{n+2} + 1$.
+
+*Proof.* In $\mathbb{Z}/q$, $2^{2^n} = -1$. By Exercise 7, $2^{n+1} \mid q - 1$, so $q \equiv 1 \pmod 8$. Then $2$ is a square modulo $q$ by the second supplement of Chapter 3, say $2 = c^2$. Now $c^{2^{n+1}} = 2^{2^n} = -1$, so $c$ has order $2^{n+2}$ in $(\mathbb{Z}/q)^\times$, and $2^{n+2} \mid q - 1$. $\square$
 
 **Theorem (Korselt's criterion).** A composite $n > 2$ is a Carmichael number if and only if $n$ is squarefree and $p - 1 \mid n - 1$ for each prime $p \mid n$.
 
@@ -168,6 +185,8 @@ The converse also holds: if $n > 1$ is composite, then $n$ has a divisor $d$ wit
 
 **Example (The fifth Fermat number).** Fermat's numbers $F_0, \dots, F_4 = 3, 5, 17, 257, 65537$ are prime. For $F_5$, a prime factor has the form $k \cdot 128 + 1$. The first primes of this form are $257 = F_3$, which is prime to $F_5$, and $641 = 5 \cdot 128 + 1$. Indeed $641 \mid F_5$: from $641 = 5 \cdot 2^7 + 1 = 5^4 + 2^4$, $5 \cdot 2^7 \equiv -1$, so $5^4 2^{28} \equiv 1$, and $5^4 \equiv -2^4$ gives $-2^{32} \equiv 1 \pmod{641}$.
 
+**Example (Pepin's test for $F_0$ and $F_1$).** For $F_1 = 5$, $(F_1 - 1)/2 = 2$ and $3^2 = 9 \equiv -1 \pmod 5$, so $5$ is prime by the test. For $F_0 = 3$ the hypothesis fails, since $3 \equiv 0 \pmod 3$. So the converse needs $n \geq 1$.
+
 **Example (Lucas-Lehmer for $p = 7$).** Modulo $M_7 = 127$: $s_0 = 4$, $s_1 = 14$, $s_2 = 194 \equiv 67$, $s_3 \equiv 67^2 - 2 = 4487 \equiv 42$, $s_4 \equiv 42^2 - 2 = 1762 \equiv 111$, $s_5 \equiv 111^2 - 2 = 12319 = 97 \cdot 127 \equiv 0$. So $127$ is prime.
 
 **Example (Wilson for $p = 7$ and $n = 8$).** The pairing modulo $7$ is $\{2, 4\}$ and $\{3, 5\}$, since $2 \cdot 4 = 8 \equiv 1$ and $3 \cdot 5 = 15 \equiv 1$. So $6! \equiv 1 \cdot 6 \cdot 1 \cdot 1 = 6 \equiv -1 \pmod 7$, and indeed $6! = 720 = 103 \cdot 7 - 1$. For the composite $n = 8$, $7! = 5040 = 630 \cdot 8$, so $7! \equiv 0 \not\equiv -1 \pmod 8$.
@@ -176,13 +195,27 @@ The converse also holds: if $n > 1$ is composite, then $n$ has a divisor $d$ wit
 
 ### The library around it
 
-`Mathlib.NumberTheory.Divisors` also has `Nat.divisorsAntidiagonal`, the pairs $(a, b)$ with $ab = n$, for Chapter 2. `Nat.exists_infinite_pseudoprimes` gives arbitrarily large pseudoprimes to each base $b \geq 1$.
+`Mathlib.NumberTheory.Divisors` also has `Nat.divisorsAntidiagonal`, the pairs $(a, b)$ with $ab = n$, for Chapter 2.
+
+**Proposition (Infinitely many pseudoprimes).** For each base $b \geq 1$ and each $m$, there is a pseudoprime $n \geq m$ to the base $b$.
+
+*Proof idea.* For $b = 1$, each composite $n$ works. For $b \geq 2$, take a prime $p > m$ with $p \nmid b(b^2 - 1)$ and put $n = \frac{b^p - 1}{b - 1} \cdot \frac{b^p + 1}{b + 1}$. Then $n > p$ is composite, and one shows $2p \mid n - 1$ and $n \mid b^{2p} - 1$, so $n \mid b^{n-1} - 1$. $\square$
+
+- `Nat.ProbablePrime`: the Fermat test `n ∣ b ^ (n - 1) - 1` alone.
+- `Nat.exists_infinite_pseudoprimes`: for `1 ≤ b` and each `m`, some `n ≥ m` satisfies `FermatPsp n b`.
+- `Nat.coprime_fermatNumber_fermatNumber`: `m ≠ n → (fermatNumber m).Coprime (fermatNumber n)`.
+- `Nat.fermat_primeFactors_one_lt`: for `1 < n`, a prime `p ∣ fermatNumber n` is `k * 2 ^ (n + 2) + 1`.
+- `Nat.isCarmichael_561`: `Nat.IsCarmichael 561`, as in the counterexample above.
 
 The small module `Mathlib.NumberTheory.Basic` has one lemma, `dvd_sub_pow_of_dvd_sub`: in a commutative ring, if $p \mid a - b$ then $p^{k+1} \mid a^{p^k} - b^{p^k}$ for each $k$.
 
 `Mathlib.NumberTheory.Wilson` gives Wilson's theorem and its converse. `ZMod.wilsons_lemma` says that $(p-1)! = -1$ in `ZMod p` for a prime $p$, and `ZMod.prod_Ico_one_prime` says the same with the product $\prod_{1 \leq x < p} x$. The converse `Nat.prime_of_fac_equiv_neg_one` gives a primality test, and `Nat.prime_iff_fac_equiv_neg_one` combines the two directions for $n \neq 1$. The test is exact but slow, because $(n-1)!$ has about $n \log n$ digits. For odd $p$, `ZMod.factorial_eq_neg_one_pow_mul_half_factorial_sq` writes $(p-1)!$ as $(-1)^{(p-1)/2}$ times the square of $((p-1)/2)!$, and `ZMod.half_factorial_sq_eq_neg_one` concludes that $((p-1)/2)!^2 = -1$ when $p \bmod 4 \neq 3$. This gives an explicit square root of $-1$ modulo such a prime, which is the first step of the two squares theorem of Section 4.2.
 
-`Mathlib.NumberTheory.PowModTotient` states Euler's theorem in the form that a computation needs, with `%` on natural numbers. `Nat.pow_totient_mod_eq_one` says that $x^{\varphi(n)} \bmod n = 1$ when $1 < n$ and $x$ is coprime to $n$. `Nat.pow_totient_mod` reduces the exponent: $x^k \bmod n = x^{k \bmod \varphi(n)} \bmod n$. `Nat.pow_add_totient_mod_eq` and `Nat.pow_add_mul_totient_mod_eq` add $\varphi(n)$ or a multiple of it to the exponent. All four lemmas need the coprimality hypothesis: for $x = 2$ and $n = 4$ the power $2^{\varphi(4)} = 4$ is $0$ modulo $4$.
+**Proposition (Reduction of the exponent).** If $n > 1$ and $\gcd(x, n) = 1$, then $x^k \bmod n = x^{k \bmod \varphi(n)} \bmod n$ for each $k$.
+
+*Proof.* Write $k = q\varphi(n) + r$ with $r = k \bmod \varphi(n)$. Euler's theorem `Nat.ModEq.pow_totient` gives $x^{\varphi(n)} \equiv 1 \pmod n$, so $x^k = (x^{\varphi(n)})^q x^r \equiv x^r \pmod n$. $\square$
+
+`Mathlib.NumberTheory.PowModTotient` states Euler's theorem in the form that a computation needs, with `%` on natural numbers. `Nat.pow_totient_mod_eq_one` says that $x^{\varphi(n)} \bmod n = 1$ when $1 < n$ and $x$ is coprime to $n$. `Nat.pow_totient_mod` is the proposition above. `Nat.pow_add_totient_mod_eq` and `Nat.pow_add_mul_totient_mod_eq` add $\varphi(n)$ or a multiple of it to the exponent. All four lemmas need the coprimality hypothesis: for $x = 2$ and $n = 4$ the power $2^{\varphi(4)} = 4$ is $0$ modulo $4$.
 
 `Mathlib.NumberTheory.TsumDivisorsAntidiagonal` connects divisor sums with power series, in the form that the $q$-expansions of Eisenstein series use. The equivalence `sigmaAntidiagonalEquivProd` identifies the pairs $(n, (a, b))$ with $ab = n$ with the pairs $(a, b)$ of positive integers, and `divisorsAntidiagonalFactors` turns a divisor pair of $n$ into a pair in `ℕ+ × ℕ+`. For $\|r\| < 1$ in a complete normed field, `tsum_prod_pow_eq_tsum_sigma` says that $\sum_{d \geq 1} \sum_{c \geq 1} c^k r^{dc} = \sum_{e \geq 1} \sigma_k(e) r^e$, and `tsum_pow_div_one_sub_eq_tsum_sigma` gives the Lambert series form $\sum_{n \geq 1} n^k r^n / (1 - r^n) = \sum_{e \geq 1} \sigma_k(e) r^e$. The summability lemmas `summable_prod_mul_pow` and `summable_norm_pow_mul_geometric_div_one_sub` justify the rearrangements, and `tendsto_zero_geometric_tsum_pnat` says that $\sum_{n \geq 1} r^{nm}$ tends to $0$ as $m \to \infty$.
 

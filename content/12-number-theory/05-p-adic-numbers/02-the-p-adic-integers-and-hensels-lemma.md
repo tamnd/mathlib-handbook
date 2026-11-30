@@ -5,10 +5,20 @@ modules:
   - Mathlib.NumberTheory.Padics.PadicIntegers
   - Mathlib.NumberTheory.Padics.Hensel
   - Mathlib.NumberTheory.Padics.RingHoms
+  - Mathlib.NumberTheory.Padics.ProperSpace
 explains:
-  E3: [PadicInt, PadicInt.isUnit_iff, PadicInt.toZModPow, hensels_lemma]
-  E2: [PadicInt.maximalIdeal_eq_span_p, PadicInt.ideal_eq_span_pow_p, PadicInt.instIsDiscreteValuationRing, PadicInt.norm_le_one, PadicInt.unitCoeff, PadicInt.unitCoeff_spec, PadicInt.exists_mem_range, PadicInt.toZMod, PadicInt.ker_toZMod, PadicInt.ker_toZModPow, PadicInt.zmod_cast_comp_toZModPow, PadicInt.lift, PadicInt.denseRange_natCast, PadicInt.residueField]
+  E3: [PadicInt, PadicInt.isUnit_iff, PadicInt.toZModPow, hensels_lemma, PadicInt.compactSpace]
+  E2: [PadicInt.maximalIdeal_eq_span_p, PadicInt.ideal_eq_span_pow_p, PadicInt.instIsDiscreteValuationRing, PadicInt.norm_le_one, PadicInt.unitCoeff, PadicInt.unitCoeff_spec, PadicInt.exists_mem_range, PadicInt.toZMod, PadicInt.ker_toZMod, PadicInt.ker_toZModPow, PadicInt.zmod_cast_comp_toZModPow, PadicInt.lift, PadicInt.denseRange_natCast, PadicInt.residueField, PadicInt.lift_spec, PadicInt.lift_unique, PadicInt.totallyBounded_univ]
   E1: auto
+lower:
+  PadicInt.toZMod: "the case n = 1 of the reduction PadicInt.toZModPow, kept apart because the general construction uses it"
+  PadicInt.ker_toZMod: "the case n = 1 of PadicInt.ker_toZModPow, with the maximal ideal in place of the span of p"
+  PadicInt.ker_toZModPow: "the kernel claim of the approximation theorem behind PadicInt.toZModPow"
+  PadicInt.lift: "the inverse limit form of the approximation theorem behind PadicInt.toZModPow, with a proof of a few lines"
+  PadicInt.lift_spec: "the existence half of the universal property PadicInt.lift"
+  PadicInt.lift_unique: "the uniqueness half of the universal property PadicInt.lift"
+  PadicInt.residueField: "a corollary of PadicInt.ker_toZMod and the first isomorphism theorem"
+  PadicInt.totallyBounded_univ: "the first step of the proof of PadicInt.compactSpace"
 families: [PadicInt.*]
 requires: [V12.C01, V13.C03, V06.C04]
 reads_with: ["MIL"]
@@ -97,6 +107,32 @@ The universal property of the inverse limit: a compatible family `f k : R →+* 
 <?decl PadicInt.lift?>
 :::
 
+**Proposition (Universal property of $\mathbb{Z}_p$).** Let $R$ be a ring and let $f_k : R \to \mathbb{Z}/p^k\mathbb{Z}$ be ring homomorphisms for $k \ge 0$, compatible in the sense that $f_{k_1}$ is $f_{k_2}$ followed by the reduction $\mathbb{Z}/p^{k_2}\mathbb{Z} \to \mathbb{Z}/p^{k_1}\mathbb{Z}$ for $k_1 \le k_2$. Then there is exactly one ring homomorphism $g : R \to \mathbb{Z}_p$ whose reduction modulo $p^n$ is $f_n$ for every $n$.
+
+*Proof.* For $r \in R$, let $a_k \in [0, p^k)$ be the integer that represents $f_k(r)$. Compatibility gives $a_{k+1} \equiv a_k \pmod{p^k}$, so $(a_k)$ is a Cauchy sequence in $\mathbb{Z}_p$. Put $g(r) = \lim_k a_k$. Then $|g(r) - a_n|_p \le p^{-n}$, so $g(r)$ reduces to $f_n(r)$ modulo $p^n$. An element of $\mathbb{Z}_p$ whose reductions are all $0$ lies in $\bigcap_n p^n\mathbb{Z}_p = \{0\}$. So $g$ is additive and multiplicative, because these identities hold after each reduction. The same fact gives uniqueness: for two such maps, $g(r) - g'(r)$ reduces to $0$ modulo every $p^n$. $\square$
+
+**Corollary (Residue field).** The reduction modulo $p$ induces a ring isomorphism $\mathbb{Z}_p/p\mathbb{Z}_p \cong \mathbb{Z}/p\mathbb{Z}$.
+
+*Proof.* By the approximation theorem with $n = 1$, the reduction $\mathbb{Z}_p \to \mathbb{Z}/p\mathbb{Z}$ is surjective with kernel $p\mathbb{Z}_p$, the maximal ideal. Apply the first isomorphism theorem. $\square$
+
+**Lemma (Total boundedness).** For each $n \ge 0$, the $p^n$ balls of radius $p^{-n}$ about the integers $0, 1, \dots, p^n - 1$ cover $\mathbb{Z}_p$. So $\mathbb{Z}_p$ is totally bounded.
+
+*Proof.* The approximation theorem gives for each $x \in \mathbb{Z}_p$ an integer $a \in [0, p^n)$ with $|x - a|_p \le p^{-n}$. For $\varepsilon > 0$, choose $n$ with $p^{-n} < \varepsilon$. $\square$
+
+**Theorem ($\mathbb{Z}_p$ is compact).** The ring $\mathbb{Z}_p$ is a compact metric space.
+
+*Proof.* A metric space is compact if and only if it is complete and totally bounded. This is a standard theorem of topology, outside the subject of this volume (Volume 13). The lemma gives total boundedness. For completeness, $\mathbb{Z}_p = \{x \in \mathbb{Q}_p : |x|_p \le 1\}$ is the preimage of the closed set $[0, 1]$ under the continuous norm, so it is closed in $\mathbb{Q}_p$. The field $\mathbb{Q}_p$ is complete by Section 1, and a closed subset of a complete metric space is complete. $\square$
+
+The theorem has a direct proof that shows the structure. Let $(x_m)$ be a sequence in $\mathbb{Z}_p$. Infinitely many terms have the same residue modulo $p$, then infinitely many of these have the same residue modulo $p^2$, and so on. A diagonal choice gives a subsequence whose terms agree modulo $p^n$ from the $n$-th term on, so it is a Cauchy sequence, and it converges.
+
+::: mathlib
+`PadicInt.compactSpace` · `Mathlib.NumberTheory.Padics.ProperSpace`
+
+The theorem is the instance `CompactSpace ℤ_[p]`, so `isCompact_univ` and the other results on compact spaces apply to `ℤ_[p]` without a hypothesis. Its proof combines `PadicInt.totallyBounded_univ` with `PadicInt.completeSpace`. The instance `Padic.instProperSpace` deduces that each closed ball of `ℚ_[p]` is compact, as Section 3 describes.
+
+<?decl PadicInt.compactSpace?>
+:::
+
 **Lemma (Taylor expansion).** Let $F \in \mathbb{Z}_p[X]$. There are polynomials $G, H \in \mathbb{Z}_p[X, Y]$ with
 $$F(x + h) = F(x) + F'(x)h + h^2G(x, h), \qquad F'(x + h) = F'(x) + hH(x, h).$$
 
@@ -139,11 +175,23 @@ The statement takes `F : R[X]` with `[Algebra R ℤ_[p]]`, evaluated with `Polyn
 
 **Counterexample (A root modulo $p$ that does not lift).** Take $F = X^2 - 3$ at $p = 3$ and $a = 0$: $F(0) = -3 \equiv 0 \pmod 3$, but $F'(0) = 0$. There is no root in $\mathbb{Z}_3$: a root $z$ has $2v_3(z) = v_3(3) = 1$, which is impossible. So the hypothesis on the derivative cannot be dropped.
 
+**Counterexample ($\mathbb{Q}_p$ is not compact).** The sequence $x_m = p^{-m}$ in $\mathbb{Q}_p$ has $|x_m|_p = p^m \to \infty$. No subsequence is bounded, so no subsequence converges, and $\mathbb{Q}_p$ is not compact. Each point of $\mathbb{Q}_p$ has the compact neighbourhood $x + \mathbb{Z}_p$, the image of $\mathbb{Z}_p$ under $y \mapsto x + y$. So $\mathbb{Q}_p$ is locally compact, and the compactness of $\mathbb{Z}_p$ is the property that replaces the compactness of $[0, 1]$ in real analysis.
+
+**Example (The units of $\mathbb{Z}_p$ are compact).** The unit group $\mathbb{Z}_p^\times = \{x : |x|_p = 1\}$ is the complement in $\mathbb{Z}_p$ of the open ball $\{x : |x|_p < 1\} = p\mathbb{Z}_p$. This ball is open, so its complement $\mathbb{Z}_p^\times$ is closed in $\mathbb{Z}_p$. A closed subset of a compact space is compact. So $\mathbb{Z}_p^\times$ is compact, and it is the disjoint union of the $p - 1$ compact sets $a + p\mathbb{Z}_p$ for $a = 1, \dots, p - 1$.
+
 **Counterexample ($\mathbb{Z}_p$ is not $\mathbb{Z}$).** $\frac12 \in \mathbb{Z}_3$ since $|2|_3 = 1$, and its digit expansion is $\frac12 = 2 + 1\cdot 3 + 1\cdot 3^2 + \cdots$, as $2 + 3 \cdot \frac{1}{1 - 3} = 2 - \frac32 = \frac12$. The ring $\mathbb{Z}_p$ is uncountable, since the digit sequences are arbitrary.
 
 ### The library around it
 
 The file `Mathlib.NumberTheory.Padics.RingHoms` gives the reductions, the approximations `PadicInt.appr` and `PadicInt.zmodRepr`, and `PadicInt.lift`. The file `Mathlib.NumberTheory.Padics.Hensel` proves `hensels_lemma` with Newton's method. Other files of the folder treat Mahler's theorem on continuous functions $\mathbb{Z}_p \to \mathbb{Q}_p$.
+
+- `PadicInt.toZMod`: the reduction `ℤ_[p] →+* ZMod p`, the case $n = 1$ of `PadicInt.toZModPow`, built first because the general case uses it.
+- `PadicInt.ker_toZModPow`: the kernel of `PadicInt.toZModPow n` is `Ideal.span {↑p ^ n}`, the last claim of the approximation theorem.
+- `PadicInt.ker_toZMod`: the kernel of `PadicInt.toZMod` is `IsLocalRing.maximalIdeal ℤ_[p]`.
+- `PadicInt.residueField`: the ring isomorphism `IsLocalRing.ResidueField ℤ_[p] ≃+* ZMod p` of the corollary on the residue field.
+- `PadicInt.lift_spec`: `(PadicInt.toZModPow n).comp (PadicInt.lift f_compat) = f n`, the existence half of the universal property.
+- `PadicInt.lift_unique`: each `g : R →+* ℤ_[p]` with `(PadicInt.toZModPow n).comp g = f n` for all `n` equals `PadicInt.lift f_compat`, the uniqueness half.
+- `PadicInt.totallyBounded_univ`: the lemma on total boundedness, as `TotallyBounded Set.univ` in `ℤ_[p]`.
 
 Common errors of a learner:
 
@@ -159,6 +207,7 @@ Common errors of a learner:
 5. (B) Let $p$ be odd and $u \in \mathbb{Z}_p$ a unit. Show that $u$ is a square in $\mathbb{Z}_p$ if and only if its reduction is a square in $\mathbb{Z}/p\mathbb{Z}$. Deduce that $\mathbb{Q}_p^\times/(\mathbb{Q}_p^\times)^2$ has $4$ elements.
 6. (B) Show that a unit $u \in \mathbb{Z}_2$ is a square if and only if $u \equiv 1 \pmod 8$.
 7. (C) Show that a polynomial $F \in \mathbb{Z}[X]$ has a root in $\mathbb{Z}_p$ if and only if the congruence $F(x) \equiv 0 \pmod{p^n}$ has a solution for every $n$. Hint: for the converse, use the compactness of $\mathbb{Z}_p$, or choose the solutions in a compatible way with König's lemma.
+8. (A) Show that $p^k\mathbb{Z}_p$ is open and compact in $\mathbb{Q}_p$ for each $k \in \mathbb{Z}$, and that $\mathbb{Z}_p$ is the disjoint union of the $p^k$ sets $a + p^k\mathbb{Z}_p$ with $0 \le a < p^k$.
 
 ### Notes and history
 

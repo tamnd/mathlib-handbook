@@ -6,9 +6,11 @@ modules:
   - Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic
   - Mathlib.NumberTheory.LegendreSymbol.ZModChar
 explains:
-  E3: [legendreSym, quadraticChar, ZMod.euler_criterion, ZMod.χ₄]
-  E2: [legendreSym.mul, legendreSym.mod, legendreSym.sq_one, legendreSym.card_sqrts, legendreSym.at_neg_one, legendreSym.at_neg, legendreSym.prime_dvd_of_eq_neg_one, ZMod.euler_criterion_units, ZMod.pow_div_two_eq_neg_one_or_one, quadraticChar_one_iff_isSquare, quadraticChar_neg_one_iff_not_isSquare, quadraticChar_eq_pow_of_char_ne_two, quadraticChar_sum_zero, quadraticChar_card_sqrts, quadraticChar_dichotomy, quadraticChar_neg_one, FiniteField.isSquare_neg_one_iff, ZMod.χ₄_nat_eq_if_mod_four]
+  E3: [legendreSym, quadraticChar, ZMod.euler_criterion, ZMod.χ₄, legendreSym.at_neg_one]
+  E2: [legendreSym.mul, legendreSym.mod, legendreSym.sq_one, legendreSym.card_sqrts, legendreSym.at_neg, legendreSym.prime_dvd_of_eq_neg_one, ZMod.euler_criterion_units, ZMod.pow_div_two_eq_neg_one_or_one, quadraticChar_one_iff_isSquare, quadraticChar_neg_one_iff_not_isSquare, quadraticChar_eq_pow_of_char_ne_two, quadraticChar_sum_zero, quadraticChar_card_sqrts, quadraticChar_dichotomy, quadraticChar_neg_one, FiniteField.isSquare_neg_one_iff, ZMod.χ₄_nat_eq_if_mod_four, ZMod.exists_sq_eq_neg_one_iff]
   E1: auto
+lower:
+  ZMod.exists_sq_eq_neg_one_iff: "the form of the first supplement legendreSym.at_neg_one as a criterion for IsSquare (-1) in ZMod p"
 families: []
 requires: [V02.C06, V05.C03, V06.C04, V06.C05]
 reads_with: ["MIL"]
@@ -141,7 +143,11 @@ The theorem, with `x y : ℤ` and the conclusion `↑p ∣ x ∧ ↑p ∣ y`. Ch
 
 ### The library around it
 
-`Mathlib.NumberTheory.LegendreSymbol.Basic` has `legendreSym` and its rules, the criteria of Euler, and the facts on $-1$ such as `ZMod.exists_sq_eq_neg_one_iff` (Volume 6, Chapter 6). `QuadraticChar.Basic` has the same theory for any finite field, with `quadraticChar_exists_neg_one` (a nonsquare exists in odd characteristic) and `quadraticChar_isQuadratic` (the values are $0$ and $\pm1$). The proofs in Mathlib go through the finite field, and the theorems on `legendreSym` are corollaries.
+`Mathlib.NumberTheory.LegendreSymbol.Basic` has `legendreSym` and its rules, the criteria of Euler, and the facts on $-1$ (Volume 6, Chapter 6).
+
+- `ZMod.exists_sq_eq_neg_one_iff`: for a prime `p`, `IsSquare (-1 : ZMod p) ↔ p % 4 ≠ 3`; it includes $p = 2$, where $-1 = 1$ is a square, and it is the second statement of the first supplement.
+
+`QuadraticChar.Basic` has the same theory for any finite field, with `quadraticChar_exists_neg_one` (a nonsquare exists in odd characteristic) and `quadraticChar_isQuadratic` (the values are $0$ and $\pm1$). The proofs in Mathlib go through the finite field, and the theorems on `legendreSym` are corollaries.
 
 Common errors of a learner:
 
@@ -157,7 +163,8 @@ Common errors of a learner:
 4. (B) Show that $\sum_{x=0}^{p-1} \left(\frac{x^2 + 1}{p}\right) = -1$. Hint: count the solutions of $y^2 - x^2 = 1$ with the factorization $(y - x)(y + x) = 1$.
 5. (B) Show that there are infinitely many primes $p \equiv 1 \pmod 3$. Hint: a prime factor $p > 3$ of $x^2 + x + 1$ has $(-3/p) = 1$; use $4(x^2 + x + 1) = (2x + 1)^2 + 3$ and the fact, proved in Section 2, that $(-3/p) = 1$ if and only if $p \equiv 1 \pmod 3$.
 6. (B) Let $p \equiv 3 \pmod 4$ and let $a$ be a residue. Show that $x = a^{(p+1)/4}$ is a square root of $a$ modulo $p$, and compute a square root of $5$ modulo $11$.
-7. (C) Let $F$ be a finite field of odd characteristic. Show that every element of $F$ is a sum of two squares. Hint: the sets $\{x^2\}$ and $\{a - y^2\}$ have $(|F|+1)/2$ elements each.
+7. (A) Use the first supplement to decide whether $-1$ is a square modulo $13$, $19$ and $29$. For each prime where it is, find a square root of $-1$.
+8. (C) Let $F$ be a finite field of odd characteristic. Show that every element of $F$ is a sum of two squares. Hint: the sets $\{x^2\}$ and $\{a - y^2\}$ have $(|F|+1)/2$ elements each.
 
 ### Notes and history
 

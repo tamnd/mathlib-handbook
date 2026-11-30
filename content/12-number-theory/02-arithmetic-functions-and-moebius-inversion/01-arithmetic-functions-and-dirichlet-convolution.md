@@ -7,8 +7,10 @@ modules:
   - Mathlib.NumberTheory.ArithmeticFunction.Misc
 explains:
   E3: [ArithmeticFunction, ArithmeticFunction.IsMultiplicative, ArithmeticFunction.zeta, ArithmeticFunction.sigma, ArithmeticFunction.dirichletInverse]
-  E2: [ArithmeticFunction.mul_apply, ArithmeticFunction.one_apply, ArithmeticFunction.IsMultiplicative.mul, ArithmeticFunction.IsMultiplicative.multiplicative_factorization, ArithmeticFunction.isUnit_iff_isUnit_apply_one, ArithmeticFunction.coe_zeta_mul_apply, ArithmeticFunction.isMultiplicative_sigma, ArithmeticFunction.zeta_mul_pow_eq_sigma, ArithmeticFunction.sigma_apply_prime_pow, ArithmeticFunction.sigma_zero_apply_prime_pow, Nat.card_divisors, ArithmeticFunction.cardFactors, ArithmeticFunction.cardDistinctFactors, ArithmeticFunction.self_mul_dirichletInverse]
+  E2: [ArithmeticFunction.mul_apply, ArithmeticFunction.one_apply, ArithmeticFunction.IsMultiplicative.mul, ArithmeticFunction.IsMultiplicative.multiplicative_factorization, ArithmeticFunction.isUnit_iff_isUnit_apply_one, ArithmeticFunction.coe_zeta_mul_apply, ArithmeticFunction.isMultiplicative_sigma, ArithmeticFunction.zeta_mul_pow_eq_sigma, ArithmeticFunction.sigma_apply_prime_pow, ArithmeticFunction.sigma_zero_apply_prime_pow, Nat.card_divisors, ArithmeticFunction.cardFactors, ArithmeticFunction.cardDistinctFactors, ArithmeticFunction.self_mul_dirichletInverse, ArithmeticFunction.id]
   E1: auto
+lower:
+  ArithmeticFunction.id: "a basic function of the module: the identity n to n, from which ArithmeticFunction.pow and ArithmeticFunction.sigma are built"
 families: []
 requires: [V12.C01, V02.C06, V03.C06]
 reads_with: ["MIL"]
@@ -159,6 +161,8 @@ So for $n = \prod p_i^{e_i}$, $\tau(n) = \prod (e_i + 1)$ and $\sigma(n) = \prod
 ### The library around it
 
 `Mathlib.NumberTheory.ArithmeticFunction.Defs` defines the type, the ring structure and `IsMultiplicative`. `Zeta.lean` has `ζ` and the pointwise operations `pmul` and `ppow`. `Misc.lean` has `σ`, `pow`, `id`, `ω`, `Ω`, and identities such as `ArithmeticFunction.cardFactors_mul` (additivity of $\Omega$) and `ArithmeticFunction.sum_Ioc_sigma0_eq_sum_div`, the identity $\sum_{n \leq N} \tau(n) = \sum_{n \leq N} \lfloor N/n \rfloor$.
+
+- `ArithmeticFunction.id`: the function $\mathrm{id}(n) = n$ in `ArithmeticFunction ℕ`, with `ArithmeticFunction.id_apply`; it is multiplicative by `ArithmeticFunction.isMultiplicative_id`, and `ArithmeticFunction.pow k` is its pointwise power.
 
 Common errors of a learner:
 

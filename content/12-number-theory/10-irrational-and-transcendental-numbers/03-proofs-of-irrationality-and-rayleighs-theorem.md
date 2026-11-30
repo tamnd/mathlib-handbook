@@ -9,6 +9,10 @@ explains:
   E3: [irrational_sqrt_two, niven, compl_beattySeq, Irrational.beattySeq_symmDiff_beattySeq_pos]
   E2: [beattySeq, beattySeq', beattySeq_symmDiff_beattySeq'_pos]
   E1: auto
+lower:
+  beattySeq: "the auxiliary definition of the statements compl_beattySeq and Irrational.beattySeq_symmDiff_beattySeq_pos, the floor of k times r"
+  "beattySeq'": "the variant of beattySeq with the ceiling minus one, needed only for rational multiples in compl_beattySeq"
+  "beattySeq_symmDiff_beattySeq'_pos": "the form of compl_beattySeq for positive indices, the first step of the proof of Irrational.beattySeq_symmDiff_beattySeq_pos"
 families: []
 requires: [V02.C04, V15.C06]
 reads_with: ["MIL"]
@@ -135,6 +139,10 @@ The statement is `{beattySeq r k | k}ᶜ = {beattySeq' s k | k}` under `r.Holder
 
 **Example.** For $r = \frac32$ and $s = 3$: $\lfloor 3k/2 \rfloor$ is $3i$ for $k = 2i$ and $3i + 1$ for $k = 2i + 1$, so $B_r$ is the set of integers $\equiv 0, 1 \pmod 3$. The second sequence is $B'_3(m) = 3m - 1$, the integers $\equiv 2 \pmod 3$. The theorem holds, with $r$ rational.
 
+**Corollary.** Let $r > 1$ and $\frac1r + \frac1s = 1$. Then each integer $j \ge 1$ is in exactly one of the sets $\{\lfloor kr \rfloor : k \ge 1\}$ and $\{\lceil ms \rceil - 1 : m \ge 1\}$. Here $r$ can be rational.
+
+*Proof.* For $k \le 0$ the term $\lfloor kr \rfloor$ is at most $0$, and for $m \le 0$ the term $\lceil ms \rceil - 1$ is at most $-1$. So a positive integer is a term with a positive index exactly when it is a term at all. The theorem on the complement now gives the claim. $\square$
+
 **Theorem (Rayleigh).** Let $r > 1$ be irrational and $\frac1r + \frac1s = 1$. Then each positive integer is in exactly one of the sets $\{\lfloor kr \rfloor : k \ge 1\}$ and $\{\lfloor ks \rfloor : k \ge 1\}$.
 
 *Proof.* First the positive form of the previous theorem: each $j \ge 1$ is in exactly one of $P = \{B_r(k) : k \ge 1\}$ and $P' = \{B'_s(m) : m \ge 1\}$. For $k \le 0$, $B_r(k) = \lfloor kr \rfloor \le 0$, and for $m \le 0$, $B'_s(m) = \lceil ms \rceil - 1 \le -1$. For $k \ge 1$, $B_r(k) \ge \lfloor r \rfloor \ge 1$, and for $m \ge 1$, $B'_s(m) \ge \lceil s \rceil - 1 \ge 1$, since $s > 1$. So a positive integer is a term of $B_r$ exactly when it is in $P$, and a term of $B'_s$ exactly when it is in $P'$. The previous theorem gives the positive form.
@@ -162,6 +170,10 @@ The statement is `{beattySeq r k | k > 0} ∆ {beattySeq s k | k > 0} = {n | 0 <
 ### The library around it
 
 Section 1 of this chapter lists the closure rules of `Irrational`, the criterion `irrational_nrt_of_notint_nrt` for roots of integers, and the forms `niven_sin`, `niven_angle_eq` and `irrational_cos_rat_mul_pi` of Niven's theorem. The module `Mathlib.NumberTheory.Niven` also proves that $\sin(\pi r)$ and $\tan(\pi r)$ are algebraic for rational $r$. The normalized Chebyshev polynomials `Polynomial.Chebyshev.C` are defined for every commutative ring and for $n \in \mathbb{Z}$, with $C_{-n} = C_n$. The Beatty module has the symmetric variant `beattySeq'_symmDiff_beattySeq_pos`.
+
+- `beattySeq`: the map $k \mapsto \lfloor k r \rfloor$ from $\mathbb{Z}$ to $\mathbb{Z}$, for a real number $r$.
+- `beattySeq'`: the map $k \mapsto \lceil k r \rceil - 1$ from $\mathbb{Z}$ to $\mathbb{Z}$, which agrees with `beattySeq` except at the $k$ with $kr \in \mathbb{Z}$.
+- `beattySeq_symmDiff_beattySeq'_pos`: under `r.HolderConjugate s`, the symmetric difference of the positive terms of `beattySeq r` and `beattySeq' s` is the set of positive integers. This is the corollary above.
 
 ### Exercises
 

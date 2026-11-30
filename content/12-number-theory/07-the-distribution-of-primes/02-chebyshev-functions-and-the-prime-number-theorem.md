@@ -7,9 +7,21 @@ modules:
   - Mathlib.NumberTheory.LSeries.WienerIkehara
   - Mathlib.NumberTheory.LSeries.WeakPNT
 explains:
-  E3: [Nat.primeCounting, Chebyshev.theta, Chebyshev.psi, Nat.isEquivalent_primeCounting, Chebyshev.isEquivalent_theta_id]
-  E2: [Nat.primeCounting', Nat.primesLE, Nat.tendsto_primeCounting, Nat.lcmUpto, Nat.factorization_lcmUpto, Chebyshev.psi_eq_log_lcmUpto, Chebyshev.theta_eq_log_primorial, Chebyshev.choose_dvd_lcmUpto, Chebyshev.two_pow_le_mul_lcmUpto, Chebyshev.theta_le_log4_mul_x, Chebyshev.psi_ge, Chebyshev.theta_le_psi, Chebyshev.psi_sub_theta_le, Chebyshev.psi_le_primeCounting_mul_log, Chebyshev.pi_ge, Chebyshev.pi_ge_of_four_le, Chebyshev.pi_le_log4_mul_div, Chebyshev.isLittleO_primeCounting_mul_log_sub_theta, Chebyshev.theta_eq_primeCounting_mul_log_sub_integral, WienerIkehara.tendsto_sum_div, Chebyshev.isEquivalent_psi_id, Nat.eventually_exists_prime_mem_Ioc, Nat.isEquivalent_nth_prime_succ]
+  E3: [Nat.primeCounting, Chebyshev.theta, Chebyshev.psi, Nat.isEquivalent_primeCounting, Chebyshev.isEquivalent_theta_id, Chebyshev.pi_ge, Chebyshev.pi_le_log4_mul_div]
+  E2: [Nat.primeCounting', Nat.primesLE, Nat.tendsto_primeCounting, Nat.lcmUpto, Nat.factorization_lcmUpto, Chebyshev.psi_eq_log_lcmUpto, Chebyshev.theta_eq_log_primorial, Chebyshev.choose_dvd_lcmUpto, Chebyshev.two_pow_le_mul_lcmUpto, Chebyshev.theta_le_log4_mul_x, Chebyshev.psi_ge, Chebyshev.theta_le_psi, Chebyshev.psi_sub_theta_le, Chebyshev.psi_le_primeCounting_mul_log, Chebyshev.pi_ge_of_four_le, Chebyshev.isLittleO_primeCounting_mul_log_sub_theta, Chebyshev.theta_eq_primeCounting_mul_log_sub_integral, WienerIkehara.tendsto_sum_div, Chebyshev.isEquivalent_psi_id, Nat.eventually_exists_prime_mem_Ioc, Nat.isEquivalent_nth_prime_succ]
   E1: auto
+lower:
+  Nat.primeCounting': "the variant of Nat.primeCounting that counts the primes p < n in place of p <= n"
+  Nat.primesLE: "the finite set of primes p <= n behind Nat.primeCounting, which is its card"
+  Chebyshev.psi_eq_log_lcmUpto: "a technical step of the proof of Chebyshev.psi_ge: it turns psi into the logarithm of Nat.lcmUpto"
+  Chebyshev.theta_eq_log_primorial: "a technical step of the proof of Chebyshev.theta_le_log4_mul_x: it turns theta into the logarithm of primorial"
+  Chebyshev.theta_le_log4_mul_x: "the bound for theta from which the upper bound Chebyshev.pi_le_log4_mul_div of the theorem of Chebyshev follows"
+  Chebyshev.psi_ge: "the bound for psi from which the lower bound Chebyshev.pi_ge of the theorem of Chebyshev follows"
+  Chebyshev.isLittleO_primeCounting_mul_log_sub_theta: "the step from theta(x) ~ x to pi(x) ~ x/log x in the proof of Nat.isEquivalent_primeCounting"
+  WienerIkehara.tendsto_sum_div: "the Tauberian input of the proof of Nat.isEquivalent_primeCounting; its proof by Fourier analysis is outside the subject of the volume, and Section 4 gives the idea"
+  Chebyshev.isEquivalent_psi_id: "the form of Nat.isEquivalent_primeCounting for psi, the first step of its proof"
+  Nat.eventually_exists_prime_mem_Ioc: "a corollary of Chebyshev.isEquivalent_theta_id on primes in short intervals"
+  Nat.isEquivalent_nth_prime_succ: "a corollary of Nat.eventually_exists_prime_mem_Ioc for consecutive primes"
 families: [Chebyshev.*, Nat.primesLE_*]
 requires: [V12.C01, V12.C02, V12.C06, V15.C05, V15.C07]
 reads_with: ["MIL"]
@@ -42,7 +54,7 @@ The von Mangoldt function $\Lambda$ of Chapter 2 is the link between the two par
 
 **Definition (Chebyshev functions).** For real $x$,
 $$\theta(x) = \sum_{p \le x}\log p, \qquad \psi(x) = \sum_{n \le x}\Lambda(n) = \sum_{p^k \le x,\ k \ge 1}\log p.$$
-So $\theta(x) = \log(\lfloor x\rfloor\#)$ is the logarithm of the primorial of Section 1, and $\psi$ counts each prime power $p^k \le x$ with the weight $\log p$.
+So $\theta(x) = \log(\lfloor x\rfloor\#)$ is the logarithm of the primorial of Section 1: the primorial is the product of the primes $p \le x$, and the logarithm of a product is the sum of the logarithms. The function $\psi$ counts each prime power $p^k \le x$ with the weight $\log p$.
 
 ::: mathlib
 `Chebyshev.theta`, `Chebyshev.psi` · `Mathlib.NumberTheory.Chebyshev`
@@ -92,7 +104,7 @@ The three bounds are `theta_le_log4_mul_x : 0 ≤ x → θ x ≤ log 4 * x`, `ps
 <?decl Chebyshev.psi_ge?>
 :::
 
-**Corollary (Chebyshev bounds for π).** For $n \ge 2$ and real $x > 1$,
+**Theorem (Chebyshev).** For $n \ge 2$ and real $x > 1$,
 $$\frac{n\log 2 - \log(n + 1)}{\log n} \le \pi(n), \qquad \pi(x) \le \frac{x\log 4}{\log\sqrt x} + \sqrt x.$$
 
 *Proof.* Each prime power $p^k \le n$ contributes $\log p$ to $\psi(n)$, and the number of such $k$ for a fixed $p$ is at most $\log n/\log p$. So $\psi(n) \le \pi(n)\log n$, and (2) gives $\pi(n)\log n \ge n\log 2 - \log(n + 1)$. For the upper bound, the primes $p \le \sqrt x$ are at most $\sqrt x$ in number, and each prime $p \in (\sqrt x, x]$ has $\log p > \log\sqrt x$, so their number is at most $\theta(x)/\log\sqrt x \le x\log 4/\log\sqrt x$ by (1). $\square$
@@ -100,8 +112,10 @@ $$\frac{n\log 2 - \log(n + 1)}{\log n} \le \pi(n), \qquad \pi(x) \le \frac{x\log
 ::: mathlib
 `Chebyshev.pi_ge_of_four_le`, `Chebyshev.pi_le_log4_mul_div` · `Mathlib.NumberTheory.Chebyshev`
 
-The weaker bound above is `Chebyshev.pi_ge`. Mathlib also has the sharper `pi_ge_of_four_le : 4 ≤ n → n * log 2 / log n ≤ π n`, and `pi_le_log4_mul_div : 1 < x → π ⌊x⌋₊ ≤ log 4 * x / log √x + √x`. The step $\psi(n) \le \pi(n)\log n$ is `Chebyshev.psi_le_primeCounting_mul_log`.
+The lower bound above is `Chebyshev.pi_ge`, stated for all `n : ℕ`: for $n \le 1$ the logarithm is $0$, and Lean divides by $0$ to get $0$. The upper bound is `pi_le_log4_mul_div : 1 < x → π ⌊x⌋₊ ≤ log 4 * x / log √x + √x`. Mathlib also has the sharper `pi_ge_of_four_le : 4 ≤ n → n * log 2 / log n ≤ π n`. Together the two bounds give $c_1 x/\log x \le \pi(x) \le c_2 x/\log x$ for large $x$, the form of the theorem in the textbooks. The step $\psi(n) \le \pi(n)\log n$ is `Chebyshev.psi_le_primeCounting_mul_log`.
 
+<?decl Chebyshev.pi_ge?>
+<?decl Chebyshev.pi_le_log4_mul_div?>
 <?decl Chebyshev.pi_ge_of_four_le?>
 :::
 
@@ -114,7 +128,7 @@ For (a) and (b), it is enough to show $\pi(x)\log x - \theta(x) = o(x)$. First $
 $$\theta(x) \ge (1 - \varepsilon)\log x\,\left(\pi(x) - x^{1-\varepsilon}\right),$$
 and
 $$0 \le \pi(x)\log x - \theta(x) \le \varepsilon\,\pi(x)\log x + x^{1-\varepsilon}\log x.$$
-By the corollary, $\pi(x)\log x \le 2x\log 4 + \sqrt x\log x \le 4x$ for large $x$, and $x^{1-\varepsilon}\log x = o(x)$. So $\limsup_x\left(\pi(x)\log x - \theta(x)\right)/x \le 4\varepsilon$ for each $\varepsilon$, and the limit is $0$. $\square$
+By the theorem of Chebyshev, $\pi(x)\log x \le 2x\log 4 + \sqrt x\log x \le 4x$ for large $x$, and $x^{1-\varepsilon}\log x = o(x)$. So $\limsup_x\left(\pi(x)\log x - \theta(x)\right)/x \le 4\varepsilon$ for each $\varepsilon$, and the limit is $0$. $\square$
 
 ::: mathlib
 `Chebyshev.isLittleO_primeCounting_mul_log_sub_theta` · `Mathlib.NumberTheory.Chebyshev`
@@ -128,7 +142,7 @@ and its inverse `Chebyshev.primeCounting_eq_theta_div_log_add_integral`.
 
 **Theorem (Wiener and Ikehara, cited).** Let $f : \mathbb{N} \to \mathbb{R}_{\ge0}$ with $\sum_{n < N}f(n) \le CN$ for all $N$. Suppose that there are $A \in \mathbb{R}$ and a function $G$, continuous on $\{\operatorname{Re}s \ge 1\}$, with $G(s) = \sum_n f(n)n^{-s} - A/(s - 1)$ for $\operatorname{Re}s > 1$. Then $\frac1x\sum_{n \le x}f(n) \to A$.
 
-The proof uses Fourier analysis and is not given here.
+The proof uses Fourier analysis and is not given here. Section 4 gives the idea of the proof and the smooth forms of the theorem.
 
 ::: mathlib
 `WienerIkehara.tendsto_sum_div` · `Mathlib.NumberTheory.LSeries.WienerIkehara`
@@ -182,6 +196,8 @@ Both terms on the right tend to $0$, the second because $\log x = o(\sqrt x)$. $
 
 **Example (Values at $x = 100$).** There are $25$ primes up to $100$. So $\pi(100) = 25$, while $100/\log 100 = 21.7$. The value $\theta(100) = \log(100\#) = 83.7$, and $\psi(100) = \log L(100) = 94.0$. The difference $\psi - \theta = 10.3$ comes from the prime powers $4, 8, 16, 32, 64, 9, 27, 81, 25, 49$, and it is below the bound $\sqrt{100}\log 100 = 46.1$.
 
+**Example (Chebyshev's bounds at $100$).** For $n = 100$ the lower bound is $(100\log 2 - \log 101)/\log 100 = (69.31 - 4.62)/4.61 = 14.0$. For $x = 100$ the upper bound is $100\log 4/\log 10 + 10 = 138.6/2.303 + 10 = 70.2$. The true value $\pi(100) = 25$ lies between them. Both bounds have the order $x/\log x = 21.7$, which is what the theorem of Chebyshev says.
+
 **Example (Lower bound by binomial coefficients).** For $n = 10$, $2^{10} = 1024 \le 11 \cdot L(10) = 11 \cdot 2520 = 27720$. Each $\binom{10}{k}$ divides $2520 = 2^3 \cdot 3^2 \cdot 5 \cdot 7$; for example $\binom{10}{5} = 252 = 2^2 \cdot 3^2 \cdot 7$.
 
 **Example (Slow convergence).** At $x = 10^6$, $\pi(x) = 78498$ and $x/\log x = 72382$, a ratio of $1.084$. The ratio tends to $1$ slowly, with an error of order $1/\log x$. The logarithmic integral $\operatorname{li}(x) = \int_2^x dt/\log t$ is a much better approximation, about $78627$ at $10^6$. The index of this edition has no declaration for $\operatorname{li}$ or for the equivalence $\pi(x) \sim \operatorname{li}(x)$ under that name.
@@ -203,7 +219,7 @@ Common errors of a learner:
 ### Exercises
 
 1. (A) Compute $\theta(30)$, $\psi(30)$ and $L(30)$, and check $\psi(30) = \log L(30)$.
-2. (A) Evaluate the lower bound of the corollary at $n = 100$ and $n = 1000$, and compare it with $\pi(100) = 25$ and $\pi(1000) = 168$.
+2. (A) Evaluate the lower bound of the theorem of Chebyshev at $n = 100$ and $n = 1000$, and compare it with $\pi(100) = 25$ and $\pi(1000) = 168$.
 3. (A) Show that $\pi(x) = o(x)$ using only the upper Chebyshev bound.
 4. (B) Show that $\psi(x) = \sum_{k \ge 1}\theta(x^{1/k})$, where the sum is finite.
 5. (B) Prove the formula $\theta(x) = \pi(x)\log x - \int_2^x\pi(t)/t\,dt$ for $x \ge 2$, by writing $\log p = \log x - \int_p^x dt/t$.

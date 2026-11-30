@@ -4,8 +4,10 @@ kind: api
 modules:
   - Mathlib.NumberTheory.Dioph
 explains:
-  E2: [Dioph, Dioph.DiophFn, Dioph.inter, Dioph.union, Dioph.ex_dioph, Dioph.dvd_dioph, Dioph.pow_dioph, Poly.sumsq_eq_zero]
+  E2: [Dioph.DiophFn, Dioph.inter, Dioph.union, Dioph.ex_dioph, Dioph.dvd_dioph, Poly.sumsq_eq_zero]
   E1: auto
+lower:
+  Dioph.DiophFn: "the form of Dioph for functions, through the graph as a set of functions on Option α"
 families: []
 requires: [V02.C02, V32]
 reads_with: []
@@ -47,6 +49,8 @@ The proof of the second line is the fact that a sum of nonnegative integers is $
 
 **Definition.** A set `S : Set (α → ℕ)` is Diophantine, `Dioph S`, if there are a type $\beta$ and a polynomial `p : Poly (α ⊕ β)` such that $v \in S$ if and only if $p(v, t) = 0$ for some $t : \beta \to \mathbb{N}$.
 
+Section 11 of this chapter treats this definition in full, with examples and the counterexample of a set that is not Diophantine.
+
 The variables in $\beta$ are the *dummy* variables. The pair $(v, t)$ is the function on the sum type $\alpha \oplus \beta$ that is $v$ on $\alpha$ and $t$ on $\beta$. The definition allows any type of dummies. The lemma `Dioph.inject_dummies` shows that the dummies may be moved into any type that contains $\beta$, so the proofs can always use a type such as $\alpha \oplus \mathbb{N}$. A set that needs no dummies is Diophantine by `Dioph.of_no_dummies`, and `Dioph.ext` transports the property along an equality of sets.
 
 **Theorem (Closure).** The Diophantine sets are closed under intersection, union and projection. If $S \subseteq \mathbb{N}^{\alpha \oplus \beta}$ is Diophantine, then so is $\{v \mid \exists x,\ (v, x) \in S\}$.
@@ -83,7 +87,7 @@ The proof of Matiyasevic's theorem uses the solutions $(x_n, y_n)$ of $x^2 - (a^
 2. `Dioph.xn_dioph`: the partial function $(a, n) \mapsto x_n(a)$, defined for $a > 1$, is Diophantine.
 3. `Dioph.pow_dioph`: if $f$ and $g$ are Diophantine functions, then so is $v \mapsto f(v)^{g(v)}$.
 
-The third result is the form of Matiyasevic's theorem in the library. Its proof expresses $c = a^b$ through $x_n$ and $y_n$ for a large auxiliary $a'$ and the congruence $x_b(a') - (a' - a)y_b(a') \equiv a^b$ modulo $2a'a - a^2 - 1$, with $c$ smaller than the modulus and with special care for $a = 0$ and $b = 0$. The module `Mathlib.NumberTheory.PellMatiyasevic` proves this equivalence. The two Pell facts above and the closure lemmas then give the Diophantine definition.
+The third result is the form of Matiyasevic's theorem in the library. Its proof expresses $c = a^b$ through $x_n$ and $y_n$ for a large auxiliary $a'$ and the congruence $x_b(a') - (a' - a)y_b(a') \equiv a^b$ modulo $2a'a - a^2 - 1$, with $c$ smaller than the modulus and with special care for $a = 0$ and $b = 0$. The module `Mathlib.NumberTheory.PellMatiyasevic` proves this equivalence. The two Pell facts above and the closure lemmas then give the Diophantine definition. Section 11 of this chapter proves the equivalence and `Dioph.pow_dioph` in full.
 
 #### Common errors
 

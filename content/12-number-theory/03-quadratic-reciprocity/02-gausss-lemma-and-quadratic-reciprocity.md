@@ -9,6 +9,13 @@ explains:
   E3: [ZMod.gauss_lemma, ZMod.eisenstein_lemma, legendreSym.quadratic_reciprocity, legendreSym.at_two]
   E2: [ZMod.sum_mul_div_add_sum_mul_div_eq_mul, "legendreSym.quadratic_reciprocity'", legendreSym.quadratic_reciprocity_one_mod_four, legendreSym.quadratic_reciprocity_three_mod_four, legendreSym.at_neg_two, ZMod.exists_sq_eq_two_iff, ZMod.exists_sq_eq_neg_two_iff, ZMod.exists_sq_eq_prime_iff_of_mod_four_eq_one, ZMod.exists_sq_eq_prime_iff_of_mod_four_eq_three, quadraticChar_two, quadraticChar_neg_two, quadraticChar_odd_prime, FiniteField.isSquare_two_iff, ZMod.χ₈_nat_eq_if_mod_eight]
   E1: auto
+lower:
+  "legendreSym.quadratic_reciprocity'": "the form of legendreSym.quadratic_reciprocity solved for (p/q), without the hypothesis p ≠ q"
+  legendreSym.at_neg_two: "the second supplement for -2, the product of legendreSym.at_neg_one and legendreSym.at_two"
+  ZMod.exists_sq_eq_two_iff: "the form of legendreSym.at_two as a criterion for IsSquare 2 in ZMod p"
+  ZMod.exists_sq_eq_neg_two_iff: "the form of legendreSym.at_neg_two as a criterion for IsSquare (-2) in ZMod p"
+  ZMod.exists_sq_eq_prime_iff_of_mod_four_eq_one: "the case p = 1 mod 4 of legendreSym.quadratic_reciprocity, stated with IsSquare"
+  ZMod.exists_sq_eq_prime_iff_of_mod_four_eq_three: "the case p = q = 3 mod 4 of legendreSym.quadratic_reciprocity, stated with IsSquare"
 families: []
 requires: [V02.C06, V05.C03, V06.C04]
 reads_with: ["MIL"]
@@ -71,6 +78,8 @@ For `p ≠ 2` and `(a : ZMod p) ≠ 0`, `legendreSym p a = (-1) ^ #{x ∈ Finset
 
 So $(2/p) = 1$ exactly for $p \equiv \pm 1 \pmod 8$. The exponent $(p^2 - 1)/8$ has the same parity in the four cases. Finally $(-2/p) = (-1/p)(2/p) = \chi_4(p)\chi_8(p) = \chi_8'(p)$. $\square$
 
+In words: $2$ is a square modulo $p$ if and only if $p \equiv \pm 1 \pmod 8$, and $-2$ is a square modulo $p$ if and only if $p \equiv 1$ or $3 \pmod 8$.
+
 ::: mathlib
 `legendreSym.at_two` · `Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity`
 
@@ -117,6 +126,10 @@ So $(p/q) = (q/p)$ if $p \equiv 1$ or $q \equiv 1 \pmod 4$, and $(p/q) = -(q/p)$
 
 *Proof.* $(-3/p) = (-1/p)(3/p) = (-1)^{h_p} \cdot (-1)^{h_p}(p/3) = (p/3)$, and $(p/3) = 1$ exactly for $p \equiv 1 \pmod 3$. $\square$
 
+**Corollary (Solved forms).** Let $p$ and $q$ be odd primes. Then $(p/q) = (-1)^{h_p h_q}(q/p)$. If $p \equiv 1 \pmod 4$, then $q$ is a square modulo $p$ if and only if $p$ is a square modulo $q$. If $p \equiv q \equiv 3 \pmod 4$ and $p \neq q$, then $q$ is a square modulo $p$ if and only if $p$ is not a square modulo $q$.
+
+*Proof.* For $p \neq q$, multiply the theorem by $(q/p)$ and use $(q/p)^2 = 1$. For $p = q$ both sides are $0$. For $p \neq q$, the residue of $q$ modulo $p$ is not $0$, so $q$ is a square modulo $p$ exactly when $(q/p) = 1$, and in the same way for $p$ modulo $q$. If $p \equiv 1 \pmod 4$, then $h_p$ is even and the two symbols are equal. If $p \equiv q \equiv 3 \pmod 4$, then $h_p h_q$ is odd and the symbols are opposite. In the first case $p = q$ is also allowed, since $0$ is a square. $\square$
+
 ::: mathlib
 `legendreSym.quadratic_reciprocity` · `Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity`
 
@@ -146,6 +159,13 @@ The route of Mathlib. For a finite field $F$ of odd characteristic $\neq p$, the
 ### The library around it
 
 `GaussEisensteinLemmas.lean` has the two lemmas and the lattice count, with the auxiliary bijection `ZMod.Ico_map_valMinAbs_natAbs_eq_Ico_map_id`, which is the step "the $\rho_x$ are $1, \dots, h_p$" of the proof. `QuadraticReciprocity.lean` has the law and the supplements for `legendreSym`. `QuadraticChar/GaussSum.lean` has the versions for any finite field: `quadraticChar_two`, `quadraticChar_neg_two`, `quadraticChar_odd_prime`, `FiniteField.isSquare_two_iff`, `FiniteField.isSquare_odd_prime_iff` and `quadraticChar_card_card`, the reciprocity between two finite fields.
+
+- `legendreSym.quadratic_reciprocity'`: for `p ≠ 2` and `q ≠ 2`, `legendreSym q p = (-1) ^ (p / 2 * (q / 2)) * legendreSym p q`, the first solved form.
+- `ZMod.exists_sq_eq_prime_iff_of_mod_four_eq_one`: for `p % 4 = 1` and `q ≠ 2`, `IsSquare (q : ZMod p) ↔ IsSquare (p : ZMod q)`.
+- `ZMod.exists_sq_eq_prime_iff_of_mod_four_eq_three`: for `p % 4 = 3`, `q % 4 = 3` and `p ≠ q`, `IsSquare (q : ZMod p) ↔ ¬IsSquare (p : ZMod q)`.
+- `ZMod.exists_sq_eq_two_iff`: for `p ≠ 2`, `IsSquare (2 : ZMod p) ↔ p % 8 = 1 ∨ p % 8 = 7`.
+- `legendreSym.at_neg_two`: for `p ≠ 2`, `legendreSym p (-2) = χ₈' p`.
+- `ZMod.exists_sq_eq_neg_two_iff`: for `p ≠ 2`, `IsSquare (-2 : ZMod p) ↔ p % 8 = 1 ∨ p % 8 = 3`.
 
 Common errors of a learner:
 

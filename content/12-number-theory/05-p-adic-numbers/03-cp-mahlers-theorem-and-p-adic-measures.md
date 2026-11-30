@@ -15,8 +15,11 @@ modules:
   - Mathlib.NumberTheory.Padics.Measure.Monoid
   - Mathlib.NumberTheory.Padics.Measure.AmiceTransform
 explains:
-  E2: [PadicInt.compactSpace, Padic.instProperSpace, PadicComplex.isAlgClosed, mahler_natCast_eq, PadicInt.ext_mahler, PadicInt.continuousAddCharEquiv, AbstractMeasure.dirac_mul_dirac, AbstractMeasure.coeff_amiceTransform]
+  E2: [Padic.instProperSpace, PadicComplex.isAlgClosed, mahler_natCast_eq, PadicInt.ext_mahler, PadicInt.continuousAddCharEquiv, AbstractMeasure.dirac_mul_dirac, AbstractMeasure.coeff_amiceTransform]
   E1: auto
+lower:
+  Padic.instProperSpace: "a corollary of PadicInt.compactSpace: each closed ball of Q_p is a translate of a scaled copy of Z_p"
+  AbstractMeasure.coeff_amiceTransform: "the formula for the coefficients of AbstractMeasure.amiceTransform, which is its definition"
 families: []
 requires: [V12.C01, V13.C03, V14.C08]
 reads_with: []
@@ -39,7 +42,7 @@ These are the first objects of $p$-adic analysis and of Iwasawa theory. The sect
 
 #### Compactness and local fields
 
-**Theorem.** $\mathbb{Z}_p$ is compact, and $\mathbb{Q}_p$ is a proper metric space: each closed ball is compact. In Lean these are the instances `PadicInt.compactSpace` and `Padic.instProperSpace`, with the lemma `PadicInt.totallyBounded_univ`.
+**Theorem.** $\mathbb{Z}_p$ is compact, and $\mathbb{Q}_p$ is a proper metric space: each closed ball is compact. In Lean these are the instances `PadicInt.compactSpace` and `Padic.instProperSpace`, with the lemma `PadicInt.totallyBounded_univ`. Section 2 of this chapter proves the compactness of $\mathbb{Z}_p$ in full, and the proof below adds the step to $\mathbb{Q}_p$.
 
 *Proof.* Let $n \ge 0$. Each $x \in \mathbb{Z}_p$ is congruent modulo $p^n$ to an integer $a \in \{0, \dots, p^n - 1\}$ (Section 2), so $\|x - a\| \le p^{-n}$. So finitely many balls of radius $p^{-n}$ cover $\mathbb{Z}_p$, and $\mathbb{Z}_p$ is totally bounded. It is closed in the complete space $\mathbb{Q}_p$, so it is complete, and a complete totally bounded metric space is compact. The closed ball of radius $p^k$ about $c$ in $\mathbb{Q}_p$ is $c + p^{-k}\mathbb{Z}_p$, the image of $\mathbb{Z}_p$ by a continuous map, so it is compact. The radii between two powers of $p$ give the same balls, because the norm takes only the values $p^k$ and $0$. $\square$
 
@@ -134,7 +137,7 @@ The Amice transform sends a measure $\mu$ on $\mathbb{Z}_p$ to the power series
 $$\mathcal{A}_\mu(X) = \sum_{n \ge 0}\mu\!\left(\binom{x}{n}\right)X^n,$$
 which is formally $\int (1 + X)^x\,d\mu(x)$. In Lean, `AbstractMeasure.amiceTransform` is the $R$-linear map from `AbstractMeasure ℤ_[p] R R` to `PowerSeries R`, and `AbstractMeasure.coeff_amiceTransform` says that its $n$-th coefficient is $\mu(\mathrm{mahler}_n)$.
 
-**Proposition.** The Amice transform is injective, and over $\mathbb{Z}_p$ it is a linear equivalence $D(\mathbb{Z}_p, \mathbb{Z}_p) \cong \mathbb{Z}_p[[X]]$. These are `AbstractMeasure.injective_amiceTransform` and `AbstractMeasure.amiceTransformEquiv`.
+**Proposition.** The Amice transform is injective, and over $\mathbb{Z}_p$ it is a linear equivalence $D(\mathbb{Z}_p, \mathbb{Z}_p) \cong \mathbb{Z}_p[[X]]$. These are `AbstractMeasure.injective_amiceTransform` and `AbstractMeasure.amiceTransformEquiv`. Section 4 of this chapter proves the theorem of Amice in full.
 
 *Proof.* If $\mathcal{A}_\mu = 0$, then $\mu(\mathrm{mahler}_n) = 0$ for all $n$, and $\mu = 0$ by `AbstractMeasure.ext_mahler`, the form of `PadicInt.ext_mahler` for measures. For surjectivity, let $F = \sum b_nX^n$ with $b_n \in \mathbb{Z}_p$. Put $\mu(f) = \sum_n a_n(f)b_n$, where $a_n(f) = \Delta^n f(0)$ are the Mahler coefficients of $f$. The series converges because $a_n(f) \to 0$ and $|b_n| \le 1$, and $|\mu(f)| \le \|f\|$ by the isometry of Mahler's theorem, so $\mu$ is continuous. On $f = \mathrm{mahler}_n$ the coefficients are $a_m = 1$ for $m = n$ and $0$ otherwise, so $\mu(\mathrm{mahler}_n) = b_n$. $\square$
 

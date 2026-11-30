@@ -4,8 +4,22 @@ kind: api
 modules:
   - Mathlib.NumberTheory.EllipticDivisibilitySequence
 explains:
-  E2: [IsEllipticNet, IsEllipticSequence, IsEllipticDvdSequence, IsEllipticNet.rel_eq, normEDS, IsEllipticDvdSequence.normEDS, normEDS_mul_complEDS, normEDS_two_three_two]
+  E2: [IsEllipticNet, IsEllipticSequence, IsEllipticDvdSequence, IsEllipticNet.rel_eq, IsEllipticDvdSequence.normEDS, normEDS_mul_complEDS, normEDS_two_three_two, IsEllipticNet.rel, IsEllipticNet.atom, IsEllipticNet.atomRel, IsEllipticNet.normEDS, IsEllipticSequence.normEDS, IsDvdSequence.normEDS, complEDS₂, complEDS', complEDS]
   E1: auto
+lower:
+  IsEllipticNet: "the vanishing of the relator IsEllipticNet.rel for all four arguments, a definition of a research subject whose main example is normEDS"
+  IsEllipticSequence: "the case s = 0 of IsEllipticNet, equivalent to it by IsEllipticSequence.isEllipticNet when W 1 and W 2 are not zero divisors"
+  IsEllipticDvdSequence: "the conjunction of IsEllipticSequence and IsDvdSequence"
+  IsEllipticDvdSequence.normEDS: "the conjunction of IsEllipticSequence.normEDS and IsDvdSequence.normEDS"
+  IsEllipticNet.rel: "the elliptic relator, the polynomial expression in the values of W that defines IsEllipticNet"
+  IsEllipticNet.atom: "a product of two values of W, the building block of the symmetric relator IsEllipticNet.atomRel"
+  IsEllipticNet.atomRel: "the symmetric form of IsEllipticNet.rel by IsEllipticNet.rel_eq, a tool to prove the symmetries of the relator"
+  IsEllipticNet.normEDS: "the elliptic relation for the particular sequence normEDS, from its even and odd relations by the criterion IsEllipticNet.of_even_odd"
+  IsEllipticSequence.normEDS: "the case s = 0 of IsEllipticNet.normEDS, by IsEllipticNet.isEllipticSequence"
+  IsDvdSequence.normEDS: "the divisibility of normEDS, a direct corollary of the identity normEDS_mul_complEDS"
+  complEDS₂: "the case n = 2 of the complement complEDS, the first step of its recursion"
+  complEDS': "the complement complEDS for a natural number n, defined by the recursion complEDSRec"
+  complEDS: "the explicit quotient W(nk) / W(k) for normEDS, a tool of the proof of IsDvdSequence.normEDS"
 families: []
 requires: [V06, V02.C02]
 reads_with: []
@@ -40,11 +54,21 @@ It is `IsEllipticNet.rel W p q r s`. The library defines three predicates.
 
 Here `IsDvdSequence W` means $k \mid l \Rightarrow W(k) \mid W(l)$. An elliptic net is an elliptic sequence, by `IsEllipticNet.isEllipticSequence`. The converse holds when $W(1)$ and $W(2)$ are not zero divisors, by `IsEllipticSequence.isEllipticNet`. The relator here differs from the elliptic net recurrence of Stange by the sign of the last term. With this sign, the definition covers both the elliptic nets and the elliptic sequences of Ward without the assumption that $W$ is odd.
 
+**Definition (Elliptic nets and sequences).** A function $W : \mathbb{Z} \to R$ is an *elliptic net* if $ER(p, q, r, s) = 0$ for all $p, q, r, s$. It is an *elliptic sequence* if $ER(p, q, r, 0) = 0$ for all $p, q, r$, and an *elliptic divisibility sequence* if it is an elliptic sequence and a divisibility sequence. The division polynomials of an elliptic curve satisfy the relation, so the predicates describe the sequences that behave as the multiples of a point on a curve.
+
+- `IsEllipticNet.rel`: the relator `rel W p q r s`, the expression $ER(p, q, r, s)$ above in the values of $W$.
+- `IsEllipticNet`: the predicate `∀ p q r s, IsEllipticNet.rel W p q r s = 0`.
+- `IsEllipticSequence`: the predicate `∀ p q r, IsEllipticNet.rel W p q r 0 = 0`.
+- `IsEllipticDvdSequence`: the predicate `IsEllipticSequence W ∧ IsDvdSequence W`.
+
 #### The symmetric form
 
 A change of variables makes the relator symmetric. The *elliptic atom* is $W_a(a, b) = W\big(\tfrac{a+b}{2}\big)W\big(\tfrac{a-b}{2}\big)$, `IsEllipticNet.atom W a b`, with integer division. The symmetric relator is
 $$ER_a(a, b, c, d) = W_a(a, b)W_a(c, d) - W_a(a, c)W_a(b, d) + W_a(a, d)W_a(b, c),$$
 `IsEllipticNet.atomRel W a b c d`.
+
+- `IsEllipticNet.atom`: the product `atom W a b` of the values of $W$ at $(a + b)/2$ and $(a - b)/2$, with the division of integers that rounds towards zero. For example, `IsEllipticNet.atom_same` says $W_a(a, a) = W(a)W(0)$.
+- `IsEllipticNet.atomRel`: the sum `atom W a b * atom W c d - atom W a c * atom W b d + atom W a d * atom W b c`. Its form makes the symmetries of the relator under permutations of the arguments easy to see.
 
 **Lemma.** `IsEllipticNet.rel_eq`: $ER(p, q, r, s) = ER_a(2p + s, 2q + s, 2r + s, s)$.
 
@@ -69,7 +93,7 @@ when $W(1) = 1$. The criterion `IsEllipticSequence.of_even_odd` needs `Function.
 
 #### The normalised sequence
 
-Let $b, c, d \in R$. The even and odd relations determine a sequence from its first values $W(0) = 0$, $W(1) = 1$, $W(2) = b$, $W(3) = c$, $W(4) = db$. The term $W(2m)$ comes from the even relation, which needs a division by $W(2) = b$. To avoid the division, the library first defines an auxiliary sequence `preNormEDS (b ^ 4) c d`, with the recurrences `preNormEDS_even` and `preNormEDS_odd`, in which the factor $b$ appears only in the odd step. Then `normEDS b c d n` is this auxiliary sequence at odd $n$ and $b$ times it at even $n$. The version on `ℕ` is `preNormEDS'`, and `normEDS` extends it to `ℤ` as an odd function.
+Let $b, c, d \in R$. The even and odd relations determine a sequence from its first values $W(0) = 0$, $W(1) = 1$, $W(2) = b$, $W(3) = c$, $W(4) = db$. The term $W(2m)$ comes from the even relation, which needs a division by $W(2) = b$. To avoid the division, the library first defines an auxiliary sequence `preNormEDS (b ^ 4) c d`, with the recurrences `preNormEDS_even` and `preNormEDS_odd`, in which the factor $b$ appears only in the odd step. Then `normEDS b c d n` is this auxiliary sequence at odd $n$ and $b$ times it at even $n$. The version on `ℕ` is `preNormEDS'`, and `normEDS` extends it to `ℤ` as an odd function. Section 10 of this chapter treats the definition of `normEDS` in full and proves its two recurrences.
 
 | Lean name | Statement |
 |---|---|
@@ -88,11 +112,26 @@ the sequence of the point $(0, 0)$ on the curve $y^2 + y = x^3 - x$. For instanc
 
 #### The main theorem
 
-**Theorem.** For all $b, c, d$, `normEDS b c d` is an elliptic net, and it is an elliptic divisibility sequence: `IsEllipticNet.normEDS`, `IsEllipticSequence.normEDS`, `IsDvdSequence.normEDS` and `IsEllipticDvdSequence.normEDS`.
+**Theorem.** For all $b, c, d \in R$, `normEDS b c d` is an elliptic net, an elliptic sequence, a divisibility sequence and an elliptic divisibility sequence.
 
-The proof of the elliptic relation is a long induction with `normEDSRec`. The proof of divisibility is constructive. The module defines a *complement sequence* `complEDS b c d k n` with
+*Proof idea.* First let $R'$ be the polynomial ring $R[X]$ and take $b = X$, which is not a zero divisor. The sequence is odd by `normEDS_neg`, $W(1) = 1$, and it satisfies the even and odd relations `normEDS_rel_even` and `normEDS_rel_odd` by its construction. The criterion `IsEllipticNet.of_even_odd` makes it an elliptic net. The evaluation at $b$ is a ring homomorphism $R[X] \to R$, and `IsEllipticNet.comp` with `map_normEDS` gives the result over $R$. An elliptic net is an elliptic sequence. The divisibility comes from the complement below. $\square$
+
+- `IsEllipticNet.normEDS`: `IsEllipticNet (normEDS b c d)`.
+- `IsEllipticSequence.normEDS`: `IsEllipticSequence (normEDS b c d)`, from the previous line by `IsEllipticNet.isEllipticSequence`.
+- `IsDvdSequence.normEDS`: `IsDvdSequence (normEDS b c d)`, from `normEDS_mul_complEDS`.
+- `IsEllipticDvdSequence.normEDS`: `IsEllipticDvdSequence (normEDS b c d)`, the pair of the two previous lines.
+
+The proof of divisibility is constructive. The proof of divisibility is constructive. The module defines a *complement sequence* `complEDS b c d k n` with
 $$W(k) \cdot W^c(k, n) = W(nk),$$
 which is `normEDS_mul_complEDS`. So $W(k) \mid W(nk)$ with an explicit quotient, and this gives `IsDvdSequence.normEDS`. The complement is built by its own recursion, `complEDSRec`, from the case $n = 2$, the *2-complement* `complEDS₂`, with $W(k)W^c_2(k) = W(2k)$ by `normEDS_mul_complEDS₂`. For the identity sequence the complement is $W^c(k, n) = n$, by `complEDS_two_three_two`. The divisibility $W(k) \mid W(2k)$ alone is `normEDS_dvd_normEDS_two_mul`.
+
+**Definition (Complement sequence).** Fix $k \in \mathbb{Z}$. The complement $W^c(k, n)$ for $n \in \mathbb{N}$ is defined by $W^c(k, 0) = 0$, $W^c(k, 1) = 1$, $W^c(k, 2m + 2) = W^c(k, m + 1)\,W^c_2((m + 1)k)$ and
+$$W^c(k, 2m + 3) = W^c(k, m + 1)^2\,W\big((m + 2)k + 1\big)W\big((m + 2)k - 1\big) - W^c(k, m + 2)^2\,W\big((m + 1)k + 1\big)W\big((m + 1)k - 1\big).$$
+For $n < 0$ it is $-W^c(k, -n)$. The recursion copies the even and odd relations of $W$ at the multiples of $k$, so that $W(k)W^c(k, n) = W(nk)$ follows by induction on $n$.
+
+- `complEDS₂`: the 2-complement `complEDS₂ b c d k`, a polynomial in four values of `preNormEDS (b ^ 4) c d` times $b$ at odd $k$. Its value at $k = 0$ is $2$, by `complEDS₂_zero`.
+- `complEDS'`: the complement `complEDS' b c d k n` for `n : ℕ`, with the recursion `complEDS'_even` and `complEDS'_odd` above.
+- `complEDS`: the complement `complEDS b c d k n` for `n : ℤ`, the sign of $n$ times `complEDS' b c d k n.natAbs`. On natural numbers it agrees with `complEDS'`, by `complEDS_ofNat`.
 
 #### Common errors
 

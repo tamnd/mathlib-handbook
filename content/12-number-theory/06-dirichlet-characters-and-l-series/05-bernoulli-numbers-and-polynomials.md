@@ -7,6 +7,8 @@ modules:
 explains:
   E2: ["bernoulli'", bernoulli'_eq_bernoulli, bernoulliPowerSeries_mul_exp_sub_one, bernoulli_eq_zero_of_odd, Polynomial.bernoulli, Polynomial.bernoulli_generating_function, Polynomial.sum_range_pow_eq_bernoulli_sub]
   E1: auto
+lower:
+  Polynomial.bernoulli_generating_function: "the form with a parameter t of the generating function bernoulliPowerSeries_mul_exp_sub_one of the Bernoulli numbers"
 families: []
 requires: [V06, V02.C02]
 reads_with: []
@@ -98,7 +100,7 @@ in `Polynomial ℚ`, by `Polynomial.bernoulli_def` and `Polynomial.coeff_bernoul
 
 The polynomial versions of the composition identities are `Polynomial.bernoulli_comp_one_add_X`, `Polynomial.bernoulli_comp_one_sub_X` and `Polynomial.bernoulli_comp_neg_X`. The generating function holds with a parameter: for $t$ in a commutative $\mathbb{Q}$-algebra $A$,
 $$\Big(\sum_n B_n(t)\frac{X^n}{n!}\Big)(e^X - 1) = Xe^{tX},$$
-which is `Polynomial.bernoulli_generating_function`. Faulhaber's formula in the form of `Polynomial.sum_range_pow_eq_bernoulli_sub` follows from the second line of the table by a telescoping sum.
+which is `Polynomial.bernoulli_generating_function`. *Proof.* Let $B(X) = \sum_n B_nX^n/n!$. The coefficient of $X^n$ in $B(X)e^{tX}$ is $\sum_{i \le n}\frac{B_{n-i}}{(n - i)!}\frac{t^i}{i!} = \frac{1}{n!}\sum_{i \le n}\binom{n}{i}B_{n-i}t^i = \frac{B_n(t)}{n!}$. So the left side is $B(X)(e^X - 1)e^{tX}$, and $B(X)(e^X - 1) = X$ by `bernoulliPowerSeries_mul_exp_sub_one`. $\square$ Faulhaber's formula in the form of `Polynomial.sum_range_pow_eq_bernoulli_sub` follows from the second line of the table by a telescoping sum.
 
 **Example.** $B_3(X) = X^3 - \frac32X^2 + \frac12X$, from the coefficients $B_0 = 1$, $3B_1 = -\frac32$ and $3B_2 = \frac12$. At $x = \frac14$ this gives $\frac{1}{64} - \frac{3}{32} + \frac18 = \frac{3}{64}$, which is `Polynomial.bernoulli_three_eval_one_quarter`. The symmetry $B_3(1 - x) = -B_3(x)$ gives $B_3(\frac34) = -\frac{3}{64}$ and $B_3(\frac12) = 0$. Values of this kind enter the special values of Dirichlet L-functions through the Hurwitz zeta function of Section 4.
 

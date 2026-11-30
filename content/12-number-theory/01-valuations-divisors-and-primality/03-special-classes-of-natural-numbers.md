@@ -8,8 +8,11 @@ modules:
   - Mathlib.NumberTheory.ADEInequality
   - Mathlib.NumberTheory.MaricaSchoenheim
 explains:
-  E2: [Nat.deficient_or_perfect_or_abundant, Nat.Prime.deficient_pow, Nat.Abundant.of_dvd, Nat.weird_seventy, Nat.IsAlmostPrime.mul, frobeniusNumber_pair, ADEInequality.classification, Nat.grahamConjecture_of_squarefree]
+  E2: [Nat.deficient_or_perfect_or_abundant, Nat.Prime.deficient_pow, Nat.Abundant.of_dvd, Nat.weird_seventy, Nat.IsAlmostPrime.mul, frobeniusNumber_pair, Nat.grahamConjecture_of_squarefree]
   E1: auto
+lower:
+  Nat.deficient_or_perfect_or_abundant: "the trichotomy of the order on the natural numbers, applied to the definitions Nat.Deficient, Nat.Perfect and Nat.Abundant"
+  Nat.Prime.deficient_pow: "a property of the definition Nat.Deficient, from the divisor sum of a prime power Nat.sum_divisors_prime_pow"
 families: []
 requires: [V02.C02, V03]
 reads_with: []
@@ -80,7 +83,7 @@ The module `Mathlib.NumberTheory.ADEInequality` finds all positive integers $p, 
 $$\frac1p + \frac1q + \frac1r > 1.$$
 The triples are unordered, so the library uses a multiset `Multiset ℕ+` and the sum `ADEInequality.sumInv`, with `ADEInequality.sumInv_pqr` for the sum of $\{p, q, r\}$. The solutions are the families `ADEInequality.A' q r` $= \{1, q, r\}$ and `ADEInequality.D' r` $= \{2, 2, r\}$, and the three triples `ADEInequality.E6` $= \{2, 3, 3\}$, `ADEInequality.E7` $= \{2, 3, 4\}$ and `ADEInequality.E8` $= \{2, 3, 5\}$. The names come from the Dynkin diagrams of types A, D and E, which this inequality classifies. The predicate `ADEInequality.Admissible` says that a multiset is one of these.
 
-**Theorem.** `ADEInequality.classification`: $\frac1p + \frac1q + \frac1r > 1$ if and only if $\{p, q, r\}$ is admissible.
+**Theorem.** `ADEInequality.classification`: $\frac1p + \frac1q + \frac1r > 1$ if and only if $\{p, q, r\}$ is admissible. Section 4 of this chapter proves it in full, with examples.
 
 *Proof.* Each admissible triple satisfies the inequality by a direct computation: `ADEInequality.Admissible.one_lt_sumInv`. For the converse, sort the triple, $p \leq q \leq r$. If $p \geq 3$, the sum is at most $1$, so $p \leq 2$ (`ADEInequality.lt_three`). If $p = 1$, the triple is $\{1, q, r\}$. If $p = 2$ and $q \geq 4$, the sum is at most $\frac12 + \frac14 + \frac14 = 1$, so $q \leq 3$ (`ADEInequality.lt_four`). If $q = 2$, the triple is $\{2, 2, r\}$. If $q = 3$, then $\frac1r > \frac16$, so $r < 6$ (`ADEInequality.lt_six`), and $r \in \{3, 4, 5\}$. $\square$
 

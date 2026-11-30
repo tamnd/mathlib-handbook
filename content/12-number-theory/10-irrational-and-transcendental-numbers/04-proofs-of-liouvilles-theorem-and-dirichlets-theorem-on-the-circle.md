@@ -5,8 +5,9 @@ modules:
   - Mathlib.NumberTheory.Transcendental.Liouville.Basic
   - Mathlib.NumberTheory.Transcendental.Liouville.LiouvilleNumber
   - Mathlib.NumberTheory.WellApproximable
+  - Mathlib.NumberTheory.SiegelsLemma
 explains:
-  E3: [Liouville.transcendental, transcendental_liouvilleNumber, AddCircle.exists_norm_nsmul_le]
+  E3: [Liouville.transcendental, transcendental_liouvilleNumber, AddCircle.exists_norm_nsmul_le, Int.Matrix.exists_ne_zero_int_vec_norm_le]
   E2: [Liouville.irrational, Liouville.exists_pos_real_of_irrational_root]
   E1: auto
 families: []
@@ -30,6 +31,8 @@ The first is Liouville's theorem: a Liouville number is transcendental. A Liouvi
 The second is that Liouville's constant $\sum_{i \ge 0}m^{-i!}$ is transcendental for each integer $m \ge 2$. The proof shows that its partial sums are Liouville approximations: the gaps between the exponents $i!$ grow so fast that the remainder of the series is much smaller than any fixed power of the denominator of the partial sum.
 
 The third is Dirichlet's approximation theorem on the circle $\mathbb{R}/T\mathbb{Z}$: among the multiples $\xi, 2\xi, \dots, n\xi$ of a point of the circle, one is at distance at most $T/(n + 1)$ from $0$. The proof is the pigeonhole principle on the circle. Section 4.7 proved the same statement for real numbers, and the form on the circle is the one that the module on well approximable numbers uses.
+
+The fourth is Siegel's lemma: a linear system with integer coefficients and more unknowns than equations has a nonzero integer solution with small entries, and the bound depends only on the size of the system and of the coefficients. The proof is again the pigeonhole principle, now on a box of integer vectors. Proofs of transcendence use the lemma to build an auxiliary polynomial with integer coefficients that vanishes to a high order at given points.
 
 ### Definitions
 
@@ -133,17 +136,48 @@ The statement is `∃ j ∈ Icc 1 n, ‖j • ξ‖ ≤ T / (n + 1)` for `ξ : A
 
 **Example.** The bound is sharp. For $T = 1$ and $\xi = \frac1{n+1} \bmod 1$, $\|j\xi\| = \min(j, n + 1 - j)/(n + 1) \ge 1/(n + 1)$ for $1 \le j \le n$, with equality for $j = 1$ and $j = n$.
 
+#### Siegel's lemma
+
+For a matrix $A = (a_{ij})$ with real entries, write $\|A\| = \max_{i,j}|a_{ij}|$, and for a vector $t$ write $\|t\| = \max_j |t_j|$. These are the sup norms.
+
+**Theorem (Siegel's lemma).** Let $0 < m < n$ and let $A$ be an $m \times n$ matrix with entries in $\mathbb{Z}$. Put $a = \max(1, \|A\|)$. Then there is $t \in \mathbb{Z}^n$ with $t \ne 0$, $A t = 0$ and
+$$\|t\| \le (n a)^{m/(n - m)}.$$
+
+*Proof.* Put $X = (n a)^{m/(n - m)}$ and $B = \lfloor X \rfloor$. Since $n a \ge 1$, $X \ge 1$ and $B \ge 1$. Also $X < B + 1$, so $(n a)^m = X^{n - m} < (B + 1)^{n - m}$.
+
+Let $V$ be the set of vectors $x \in \mathbb{Z}^n$ with $0 \le x_j \le B$ for each $j$. It has $(B + 1)^n$ elements. Fix a row $i$ of $A$. Let $P_i$ be the sum of the positive entries of the row and let $N_i$ be the sum of the absolute values of the negative entries. For $x \in V$, the coordinate $(A x)_i = \sum_j a_{ij} x_j$ is an integer in the interval $[-N_i B, P_i B]$. This interval contains $(P_i + N_i)B + 1$ integers, and $P_i + N_i = \sum_j |a_{ij}| \le n a$. So $(A x)_i$ takes at most $n a B + 1$ values, and the vector $A x$ takes at most $(n a B + 1)^m$ values as $x$ runs through $V$.
+
+Now $n a B + 1 \le n a B + n a = n a (B + 1)$. So
+$$(n a B + 1)^m \le (n a)^m (B + 1)^m < (B + 1)^{n - m}(B + 1)^m = (B + 1)^n.$$
+The set $V$ has more elements than the set of values of $x \mapsto A x$. By the pigeonhole principle there are $x \ne y$ in $V$ with $A x = A y$. Put $t = x - y$. Then $t \ne 0$ and $A t = 0$. Each entry of $t$ is a difference of two integers in $[0, B]$, so $|t_j| \le B \le X$. $\square$
+
+Each hypothesis has a role. The condition $m < n$ makes the exponent finite and gives the strict inequality of the count. The condition $m > 0$ excludes the empty system, for which every $t$ is a solution and the exponent $0$ gives the bound $1$. The maximum with $1$ makes the proof work for the zero matrix, where $n a B + 1 \le n a (B + 1)$ needs $n a \ge 1$.
+
+::: mathlib
+`Int.Matrix.exists_ne_zero_int_vec_norm_le` · `Mathlib.NumberTheory.SiegelsLemma`
+
+The matrix is `A : Matrix α β ℤ` with finite index types, and the hypotheses are `Fintype.card α < Fintype.card β` and `0 < Fintype.card α`. The conclusion gives `t : β → ℤ` with `t ≠ 0`, `A *ᵥ t = 0` and the bound on `‖t‖`, for the sup norm of the local instance `Matrix.seminormedAddCommGroup`. The variant `Int.Matrix.exists_ne_zero_int_vec_norm_le'` assumes $A \ne 0$ and drops the maximum with $1$.
+
+<?decl Int.Matrix.exists_ne_zero_int_vec_norm_le?>
+:::
+
+**Example.** Take the $2 \times 3$ matrix with rows $(1, 1, 1)$ and $(1, 2, 3)$. Here $m = 2$, $n = 3$, $a = 3$, and the bound is $(3 \cdot 3)^{2/1} = 81$. The solution $t = (1, -2, 1)$ has $\|t\| = 1$: indeed $1 - 2 + 1 = 0$ and $1 - 4 + 3 = 0$. The bound of the lemma is far from sharp here, but its form, a power of $n a$ with exponent $m/(n - m)$, is the one that a proof of transcendence needs.
+
 ### Examples
 
 **Example.** With $T = 1$ and $\xi = x \bmod 1$ for $x \in \mathbb{R}$, the theorem gives $j \in \{1, \dots, n\}$ and $a \in \mathbb{Z}$ with $|jx - a| \le 1/(n + 1)$. This is the theorem of Section 4.7. If $x$ is irrational, letting $n$ grow gives infinitely many fractions $a/j$ with $|x - a/j| < 1/j^2$.
 
 **Counterexample.** The exponent $d$ in Liouville's inequality cannot be lowered for $d = 2$. The fractions $\frac32, \frac75, \frac{17}{12}, \frac{41}{29}, \dots$ satisfy $|\sqrt2 - a/b| < 1/b^2$, so for an exponent $e < 2$ and a constant $A > 0$, the inequality $|\sqrt2 - a/b| \ge A/b^e$ fails for large $b$ along these fractions.
 
+**Counterexample.** Siegel's lemma needs $m < n$. The $2 \times 2$ identity matrix has the only solution $t = 0$ of $A t = 0$, so for $m = n$ no bound is possible.
+
+**Example.** The exponent $m/(n - m)$ falls as the number $n$ of unknowns grows. For one equation $a_1 t_1 + \dots + a_n t_n = 0$ with $|a_j| \le H$, the lemma gives a nonzero integer solution with $\|t\| \le (n H)^{1/(n - 1)}$. For $n = 3$ and $H = 100$ this is $\sqrt{300} < 18$, and for $n = 11$ it is $1100^{1/10} < 2.02$, so there is a solution with entries in $\{-2, \dots, 2\}$.
+
 **Counterexample.** The sum $\sum_{i \ge 0}m^{-2^i}$ has exponents that only double. Its partial sums $p/b$ with $b = m^{2^k}$ give $|x - p/b|$ of size about $b^{-2}$, so this proof does not show that it is a Liouville number.
 
 ### The library around it
 
-Section 2 of this chapter describes the predicate `LiouvilleWith p x` with a fixed exponent, the measure and the category of the set of Liouville numbers, and the module on well approximable points with Gallagher's theorem. The real form of Dirichlet's theorem, `Real.exists_int_int_abs_mul_sub_le`, is proved in Section 4.7. The general form `NormedAddCommGroup.exists_norm_nsmul_le` applies to a torus $\mathbb{R}^k/\mathbb{Z}^k$ with the sup norm, and gives simultaneous approximation.
+Section 2 of this chapter describes the predicate `LiouvilleWith p x` with a fixed exponent, the measure and the category of the set of Liouville numbers, and the module on well approximable points with Gallagher's theorem. The real form of Dirichlet's theorem, `Real.exists_int_int_abs_mul_sub_le`, is proved in Section 4.7. The general form `NormedAddCommGroup.exists_norm_nsmul_le` applies to a torus $\mathbb{R}^k/\mathbb{Z}^k$ with the sup norm, and gives simultaneous approximation. Section 2 of this chapter describes the form of Siegel's lemma over the ring of integers of a number field, `NumberField.house.exists_ne_zero_int_vec_house_le`, which bounds the house of the entries of the solution.
 
 ### Exercises
 
@@ -154,7 +188,9 @@ Section 2 of this chapter describes the predicate `LiouvilleWith p x` with a fix
 5. (B) Show that $\sum_{i \ge 0}\varepsilon_i 2^{-i!}$ is a Liouville number for each sequence $\varepsilon_i \in \{1, 2\}$, and deduce that there are uncountably many Liouville numbers.
 6. (B) For $T = 1$ and $\xi = \varphi \bmod 1$, find for $n = 1, \dots, 8$ the $j$ of Dirichlet's theorem.
 7. (B) For $T = 1$ and $\xi = x \bmod 1$ with $x$ irrational, show that the inequality of Dirichlet's theorem is strict.
-8. (C) Prove Dirichlet's theorem on the torus $(\mathbb{R}/\mathbb{Z})^2$: for $\xi_1, \xi_2$ and $N \ge 1$ there is $1 \le j \le N^2$ with $\|j\xi_1\|, \|j\xi_2\| \le 1/N$. Use $N^2 + 1$ points and $N^2$ squares.
+8. (A) Apply Siegel's lemma to the $1 \times 2$ matrix $(a, b)$ with integers $0 < a \le b$. Compare the bound $2b$ with the solution $(b, -a)/\gcd(a, b)$.
+9. (B) Show that Siegel's lemma with $m = 1$ and $n = 2$ and the bound $2 \max(1, \|A\|)$ cannot be improved to $\max(1, \|A\|)/2$: use the matrix $(1, b)$.
+10. (C) Prove Dirichlet's theorem on the torus $(\mathbb{R}/\mathbb{Z})^2$: for $\xi_1, \xi_2$ and $N \ge 1$ there is $1 \le j \le N^2$ with $\|j\xi_1\|, \|j\xi_2\| \le 1/N$. Use $N^2 + 1$ points and $N^2$ squares.
 
 ### Notes and history
 

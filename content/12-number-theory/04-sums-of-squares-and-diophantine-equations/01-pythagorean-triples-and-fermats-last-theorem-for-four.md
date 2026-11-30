@@ -10,7 +10,7 @@ modules:
   - Mathlib.NumberTheory.FLT.Polynomial
 explains:
   E3: [PythagoreanTriple, PythagoreanTriple.coprime_classification', not_fermat_42, fermatLastTheoremFour, PythagoreanTriple.classification]
-  E2: [PythagoreanTriple.coprime_classification, PythagoreanTriple.even_odd_of_coprime, Int.sq_ne_two_mod_four, circleEquivGen, FermatLastTheoremWith, FermatLastTheoremFor, FermatLastTheoremFor.mono, not_fermatLastTheoremFor_two, Fermat42, Fermat42.Minimal, Fermat42.exists_minimal, Fermat42.not_minimal, FermatLastTheorem.of_odd_primes, fermatLastTheoremThree]
+  E2: [PythagoreanTriple.coprime_classification, PythagoreanTriple.even_odd_of_coprime, Int.sq_ne_two_mod_four, circleEquivGen, FermatLastTheoremWith, FermatLastTheoremFor, FermatLastTheoremFor.mono, not_fermatLastTheoremFor_two, Fermat42, Fermat42.Minimal, Fermat42.exists_minimal, Fermat42.not_minimal, FermatLastTheorem.of_odd_primes]
   E1: auto
 families: [PythagoreanTriple.*, Fermat42.*, fermatLastTheoremFor_iff_*]
 requires: [V02.C02, V06.C06]
@@ -163,15 +163,9 @@ The corollary. With `FermatLastTheoremFor.mono` it gives every multiple of $4$.
 ::: mathlib
 `FermatLastTheorem.of_odd_primes` · `Mathlib.NumberTheory.FLT.Four`
 
-The reduction. The exponent $3$ is also in Mathlib as `fermatLastTheoremThree`, with a descent in $\mathbb{Z}[\zeta_3]$ that is too long for this section.
+The reduction. The exponent $3$ is also in Mathlib as `fermatLastTheoremThree`, with a descent in $\mathbb{Z}[\zeta_3]$. Section 12 of this chapter proves it in full.
 
 <?decl FermatLastTheorem.of_odd_primes?>
-:::
-
-::: mathlib
-`fermatLastTheoremThree` · `Mathlib.NumberTheory.FLT.Three`
-
-<?decl fermatLastTheoremThree?>
 :::
 
 ### Examples

@@ -14,6 +14,8 @@ modules:
 explains:
   E2: [LSeries_add, LSeries_deriv, LSeries_analyticOnNhd, LSeries_eq_iff_of_abscissaOfAbsConv_lt_top, LSeries.positive, LSeries_eq_mul_integral, sum_mul_eq_sub_integral_mul, EulerProduct.exp_tsum_primes_log_eq_tsum, ArithmeticFunction.ofPowerSeries, ArithmeticFunction.eulerProduct]
   E1: auto
+lower:
+  LSeries_eq_mul_integral: "the case of the weight t to the power -s of the Abel summation formula sum_mul_eq_sub_integral_mul, a tool for LSeries_tendsto_sub_mul_nhds_one_of_tendsto_sum_div"
 families: []
 requires: [V12.C02, V15, V19]
 reads_with: []
@@ -92,6 +94,8 @@ For L-series, take $f(t) = t^{-s}$. Then $f'(t) = -s t^{-s-1}$, and the boundary
 
 **Theorem.** Let $r \geq 0$ and $\operatorname{Re} s > r$. If the partial sums $\sum_{k=1}^n f(k)$ are $O(n^r)$ and $L(f, s)$ converges, then
 $$L(f, s) = s \int_1^\infty \Big(\sum_{k \leq t} f(k)\Big) t^{-s-1}\,dt.$$
+
+*Proof idea.* Apply `sum_mul_eq_sub_integral_mul` on $[1, N]$ to $c = f$ and the weight $t^{-s}$, whose derivative is $-s t^{-s-1}$. The boundary term $A(N)N^{-s}$ is $O(N^{r - \operatorname{Re}s})$, so it tends to $0$, and the integral converges absolutely because $\lvert A(t)t^{-s-1} \rvert = O(t^{r - \operatorname{Re}s - 1})$. Section 10 of this chapter uses the formula for the limit at $s = 1$. $\square$
 
 This is `LSeries_eq_mul_integral`. The version `LSeries_eq_mul_integral'` assumes the bound on $\sum \lvert f(k) \rvert$ instead, which also gives the convergence by `LSeriesSummable_of_sum_norm_bigO`. The integral form gives the behaviour at $s = 1$: if $\frac{1}{n}\sum_{k=1}^n f(k) \to l$, then $(s - 1)L(f, s) \to l$ as the real number $s$ tends to $1$ from above. This is `LSeries_tendsto_sub_mul_nhds_one_of_tendsto_sum_div`, with the version `LSeries_tendsto_sub_mul_nhds_one_of_tendsto_sum_div_and_nonneg` for nonnegative real $f$. For $f = 1$ it gives the residue of $\zeta$ at $1$.
 
