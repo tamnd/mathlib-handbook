@@ -4,6 +4,12 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+## v0.8.12 - 2026-11-30
+
+### Changed
+
+- `EDITION` pins mathlib at `fe0320e439`, mathlib-lean at `2c8388cf2a` and mathlib-agent at `ed61200c3c`, the commits of their release v0.8.12.
+
 ## v0.8.11 - 2026-11-30
 
 ### Changed
