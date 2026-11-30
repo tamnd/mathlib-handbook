@@ -7,8 +7,13 @@ modules:
   - Mathlib.Analysis.Normed.Module.Seminorm.Norm
   - Mathlib.Analysis.Seminorm
 explains:
-  E2: [AddGroupSeminorm, GroupSeminorm, NonarchAddGroupSeminorm, AddGroupNorm, Seminorm, Seminorm.ofSMulLE, Seminorm.ball_finset_sup_eq_iInter, Seminorm.continuous_iff, normSeminorm, rescale_to_shell]
+  E2: [AddGroupSeminorm, GroupSeminorm, NonarchAddGroupSeminorm, AddGroupNorm, Seminorm.ofSMulLE, Seminorm.ball_finset_sup_eq_iInter, Seminorm.continuous_iff, normSeminorm, rescale_to_shell]
   E1: auto
+lower:
+  AddGroupSeminorm: "a structure of axioms whose first consequences have proofs of one line"
+  GroupSeminorm: "the multiplicative form of AddGroupSeminorm, with the same one line consequences"
+  NonarchAddGroupSeminorm: "a group seminorm with the ultrametric inequality, whose first consequences have proofs of one line"
+  AddGroupNorm: "a group seminorm that vanishes only at zero, whose metric is checked in a few lines"
 families: []
 requires: [V05, V07, V13, V16.C01]
 reads_with: []
@@ -27,6 +32,16 @@ A seminorm on a vector space $E$ over a normed field $\mathbb{K}$ is a function 
 
 This section gives the bundled seminorms of Mathlib and their algebra. A seminorm on a group needs no scalars, so Mathlib defines it first for groups and then adds the condition on scalars. The seminorms on a vector space form a lattice, they have balls, and a seminorm is continuous if and only if one of its balls is a neighborhood of $0$.
 
+**Proposition (group seminorms and group norms).** Let $G$ be a group.
+1. An additive group seminorm $f$ on $G$ satisfies $f \ge 0$ and $|f(x) - f(y)| \le f(x - y)$.
+2. A group seminorm $f$ on a group $G$ with multiplication satisfies $f \ge 0$, and $d(x, y) = f(x y^{-1})$ is a pseudometric on $G$.
+3. A nonarchimedean additive group seminorm satisfies $f \ge 0$, so it is an additive group seminorm.
+4. For an additive group norm $f$, the function $d(x, y) = f(x - y)$ is a metric on $G$.
+
+*Proof idea.* In each case $0 = f(x - x) \le f(x) + f(-x) = 2 f(x)$, with the maximum in place of the sum in case 3, and $\max(a, b) \le a + b$ for $a, b \ge 0$. The inequality of case 1 follows from $f(x) \le f(x - y) + f(y)$ and the same with $x$ and $y$ exchanged. In cases 2 and 4, symmetry comes from $f(-x) = f(x)$ and the triangle inequality from $x - z = (x - y) + (y - z)$. In case 4, $d(x, y) = 0$ gives $x - y = 0$. Section 7 of this chapter proves the multiplicative form in full. $\square$
+
+Section 7 of this chapter defines seminorms on vector spaces, proves their first properties in full, and builds the topology of a family of seminorms.
+
 ### The library around it
 
 The module `Mathlib.Analysis.Normed.Group.Seminorm` has six structures. An `AddGroupSeminorm G` on an additive group is a function to $\mathbb{R}$ with $f(0) = 0$, $f(x + y) \le f(x) + f(y)$ and $f(-x) = f(x)$. A `GroupSeminorm G` is the multiplicative form, with $f(1) = 0$ and $f(x y) \le f(x) + f(y)$. A `NonarchAddGroupSeminorm G` satisfies the stronger inequality $f(x + y) \le \max(f(x), f(y))$, the condition of chapter 10. The structures `AddGroupNorm G`, `GroupNorm G` and `NonarchAddGroupNorm G` add the condition that only $0$ has norm $0$. Each structure has a class for maps of its kind, such as `AddGroupSeminormClass`, so that general lemmas such as `map_sub_le_add` and `abs_sub_map_le_sub` apply to all of them. The classes themselves are in the algebra of ordered groups, in `Mathlib.Algebra.Order.Hom.GroupNorm`.
@@ -44,6 +59,13 @@ A seminorm pulls back along a linear map. For a linear map $f : E \to F$ and a s
 The continuity of a seminorm depends only on a ball. The lemma `Seminorm.continuous_iff` states that, for $r > 0$, the seminorm $p$ is continuous if and only if `Seminorm.ball p 0 r` is a neighborhood of $0$. The lemma `Seminorm.continuous_of_le` states that a seminorm below a continuous seminorm is continuous. The lemma `Seminorm.uniformContinuous_of_continuousAt_zero` states that continuity at $0$ gives uniform continuity, because $|p(x) - p(y)| \le p(x - y)$.
 
 The module `Mathlib.Analysis.Normed.Module.Seminorm.Norm` also holds the lemmas of rescaling. Over a field with an element $c$ of norm greater than $1$, `rescale_to_shell` moves each nonzero vector into the shell $\varepsilon / \|c\| \le \|x\| < \varepsilon$ with a scalar, and gives a bound for that scalar. The same idea for seminorms is `Seminorm.bound_of_shell`: a bound $q(x) \le C p(x)$ on the shell gives the bound on the whole space. Chapter 2 uses the same idea for the operator norm. The old module `Mathlib.Analysis.Seminorm` is deprecated. It imports `Mathlib.Analysis.Normed.Module.Seminorm.Basic` and has no declarations, so import the new path.
+
+The four structures of the proposition above are:
+
+- `AddGroupSeminorm`: a function on an additive group with $f(0) = 0$, the triangle inequality and $f(-x) = f(x)$.
+- `GroupSeminorm`: a function on a group with $f(1) = 0$, $f(x y) \le f(x) + f(y)$ and $f(x^{-1}) = f(x)$.
+- `NonarchAddGroupSeminorm`: a function on an additive group with $f(0) = 0$, $f(x + y) \le \max(f(x), f(y))$ and $f(-x) = f(x)$.
+- `AddGroupNorm`: an additive group seminorm with $f(x) = 0$ only for $x = 0$.
 
 #### Common errors
 

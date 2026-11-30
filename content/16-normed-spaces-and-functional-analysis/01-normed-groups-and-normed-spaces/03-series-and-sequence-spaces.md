@@ -9,8 +9,14 @@ modules:
   - Mathlib.Analysis.Normed.Group.FunctionSeries
 explains:
   E3: [Summable.of_norm, NormedAddCommGroup.completeSpace_of_summable_imp_tendsto, Memℓp, lp, lp.completeSpace, continuous_tsum]
-  E2: [Summable.of_norm_bounded, norm_tsum_le_tsum_norm, NormedAddCommGroup.summable_imp_tendsto_iff_completeSpace, memℓp_infty_iff, memℓp_gen_iff, lp.norm_eq_tsum_rpow, lp.norm_eq_ciSup, lp.norm_apply_le_norm, lp.single]
+  E2: [Summable.of_norm_bounded, norm_tsum_le_tsum_norm, NormedAddCommGroup.summable_imp_tendsto_iff_completeSpace, memℓp_infty_iff, memℓp_gen_iff, lp.norm_eq_tsum_rpow, lp.norm_eq_ciSup, lp.norm_apply_le_norm, lp.single, PreLp, Memℓp.of_exponent_ge, lp.memℓp_of_tendsto, lp.norm_le_of_tendsto, lp.tsum_mul_le_mul_norm]
   E1: auto
+lower:
+  PreLp: "an implementation device: the ambient group in which Mathlib defines lp as an AddSubgroup"
+  Memℓp.of_exponent_ge: "the inclusion of the spaces lp for a growing exponent, restated by lp.monotone"
+  lp.memℓp_of_tendsto: "a technical step of the proof of lp.completeSpace: a bounded pointwise limit is in lp"
+  lp.norm_le_of_tendsto: "a technical step of the proof of lp.completeSpace: the norm bound of a pointwise limit"
+  lp.tsum_mul_le_mul_norm: "the basic form for sequences of the Hölder inequality of Volume 15; the general form is Memℓp.holder"
 families: []
 requires: [V02, V07, V13, V15]
 reads_with: ["MIL"]
@@ -63,6 +69,16 @@ and the supremum over $F$ gives $f + g \in \ell^p$ with $\|f + g\|_p \le \|f\|_p
 `lp E p` is the `AddSubgroup` of the functions with `Memℓp f p`, so an element is a subtype element `f : lp E p` with a coercion to a function. The norm is given by `lp.norm_eq_tsum_rpow` for `0 < p.toReal` and by `lp.norm_eq_ciSup` for `p = ∞`. The instance `lp.normedAddCommGroup` needs `[Fact (1 ≤ p)]`. The unit vectors are `lp.single p i a`, the function with value `a` at `i` and `0` elsewhere.
 
 <?decl lp?>
+:::
+
+**Definition (The ambient group of the spaces $\ell^p$).** Mathlib defines each $\ell^p$ as a subgroup of one group: the product $\prod_i E_i$ with no norm and no topology. So the inclusion $\ell^q \subseteq \ell^p$ for $q \le p$ is an inclusion of subgroups.
+
+::: mathlib
+`PreLp` · `Mathlib.Analysis.Normed.Lp.lpSpace`
+
+`PreLp E` is a type synonym for `(i : α) → E i` that keeps the additive group and drops the sup norm. The statement `lp.monotone`, `lp E q ≤ lp E p` for `q ≤ p`, compares subgroups of `PreLp E`.
+
+<?decl PreLp?>
 :::
 
 ### Theorems and proofs
@@ -122,6 +138,50 @@ The order of the limits in Step 2 matters. The limit $l \to \infty$ is taken in 
 The instance `CompleteSpace (lp E p)` under `[Fact (1 ≤ p)]` and `[∀ a, CompleteSpace (E a)]`. The values may be any complete normed groups. Mathlib proves it with the same pointwise limit, through the lemmas `lp.memℓp_of_tendsto` and `lp.norm_le_of_tendsto`, which say that a pointwise limit of a bounded sequence in `lp E p` is in `lp E p`, with the norm bound.
 
 <?decl lp.completeSpace?>
+:::
+
+**Proposition.** Let $0 \le q \le p \le \infty$. If $f \in \ell^q(I)$, then $f \in \ell^p(I)$.
+
+*Proof.* For $q = 0$ the support of $f$ is finite. For $q > 0$, the convergence of $\sum_i |f(i)|^q$ gives $|f(i)| \le 1$ outside a finite set $S$. So $f$ is bounded, and for $p < \infty$ and $i \notin S$, $|f(i)|^p \le |f(i)|^q$. The comparison test ends the proof. $\square$
+
+**Proposition.** Let $1 \le p \le \infty$, let $(F_k)$ be a family in $\ell^p(I)$ along a filter that is not trivial, with $\|F_k\|_p \le C$ for all $k$ far enough along the filter, and let $F_k(i) \to f(i)$ for each $i$. Then $f \in \ell^p(I)$ and $\|f\|_p \le C$.
+
+*Proof.* Let $p < \infty$ and $S \subseteq I$ finite. The sum $\sum_{i \in S} |F_k(i)|^p$ is at most $C^p$ for $k$ far along, and it tends to $\sum_{i \in S} |f(i)|^p$. So this sum is at most $C^p$, and the supremum over $S$ ends the proof. For $p = \infty$ use $|F_k(i)| \le C$. $\square$
+
+**Proposition (Inequality of Hölder for $\ell^p$).** Let $1 < p, q < \infty$ with $1/p + 1/q = 1$, $f \in \ell^p(I)$ and $g \in \ell^q(I)$. Then $\sum_i |f(i)|\,|g(i)|$ converges and is at most $\|f\|_p \|g\|_q$.
+
+*Proof.* For a finite set $S \subseteq I$ the inequality of Hölder for finite sums (Volume 15) gives $\sum_{i \in S} |f(i)|\,|g(i)| \le \bigl(\sum_{i \in S} |f(i)|^p\bigr)^{1/p} \bigl(\sum_{i \in S} |g(i)|^q\bigr)^{1/q} \le \|f\|_p \|g\|_q$. A series of nonnegative terms with bounded finite partial sums converges to their supremum. $\square$
+
+::: mathlib
+`Memℓp.of_exponent_ge` · `Mathlib.Analysis.Normed.Lp.lpSpace`
+
+`Memℓp f q → q ≤ p → Memℓp f p`, for exponents in `ℝ≥0∞`. The form for subgroups is `lp.monotone`.
+
+<?decl Memℓp.of_exponent_ge?>
+:::
+
+::: mathlib
+`lp.memℓp_of_tendsto` · `Mathlib.Analysis.Normed.Lp.lpSpace`
+
+The first half of the second proposition, with `[Fact (1 ≤ p)]` and `[l.NeBot]`: if the range of `F` is bounded, the pointwise limit satisfies `Memℓp f p`.
+
+<?decl lp.memℓp_of_tendsto?>
+:::
+
+::: mathlib
+`lp.norm_le_of_tendsto` · `Mathlib.Analysis.Normed.Lp.lpSpace`
+
+The second half: `∀ᶠ k in l, ‖F k‖ ≤ C` and pointwise convergence to `f : lp E p` give `‖f‖ ≤ C`.
+
+<?decl lp.norm_le_of_tendsto?>
+:::
+
+::: mathlib
+`lp.tsum_mul_le_mul_norm` · `Mathlib.Analysis.Normed.Lp.lpSpace`
+
+Under `p.toReal.HolderConjugate q.toReal` it gives the summability of `‖f i‖ * ‖g i‖` and the bound by `‖f‖ * ‖g‖`. The finite form is `Real.inner_le_Lp_mul_Lq`, and `Memℓp.holder` of Section 7 is the general form.
+
+<?decl lp.tsum_mul_le_mul_norm?>
 :::
 
 The criterion of absolute convergence also applies to series of functions, with the supremum norm. This gives the test of Weierstrass.

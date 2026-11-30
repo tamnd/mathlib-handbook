@@ -8,8 +8,12 @@ modules:
   - Mathlib.Analysis.LocallyConvex.AbsConvexOpen
   - Mathlib.Analysis.LocallyConvex.WithSeminorms
 explains:
-  E2: [Balanced, balanced_iff_smul_mem, balancedCore, balancedHull, nhds_basis_balanced, AbsConvex, absConvexHull_eq_convexHull_balancedHull, WithSeminorms, WithSeminorms.hasBasis_zero_ball, PolynormableSpace]
+  E2: [balanced_iff_smul_mem, balancedCore, balancedHull, nhds_basis_balanced, AbsConvex, WithSeminorms, WithSeminorms.hasBasis_zero_ball, PolynormableSpace]
   E1: auto
+lower:
+  balancedCore: "the largest balanced subset, a union of balanced sets, whose formulas Section 6 proves"
+  balancedHull: "the smallest balanced superset, a closure operator, whose formula Section 6 proves"
+  PolynormableSpace: "a class that records the existence of a family of seminorms, equivalent to local convexity over the real or complex numbers"
 families: []
 requires: [V07, V13, V14, V16.C01]
 reads_with: []
@@ -28,6 +32,18 @@ The balls of a seminorm at $0$ have three properties. They are convex. They are 
 
 This section gives the sets and the families. A set that is convex and balanced is absolutely convex. Each set has a largest balanced subset, its balanced core, and a smallest balanced superset, its balanced hull. A family of seminorms $(p_i)_{i \in I}$ defines a topology: a set $U$ is a neighborhood of $x$ when it contains a ball $\{y \mid \max_{i \in s} p_i(y - x) < r\}$ for a finite set $s$ and some $r > 0$. The predicate `WithSeminorms` states that the topology of a space is this topology. The spaces of continuous functions with uniform convergence on compact sets, the spaces of smooth functions and the weak topologies of section 4 are all of this kind, so one set of lemmas covers all of them.
 
+Section 6 of this chapter defines balanced sets in full and proves that the absolutely convex hull is the convex hull of the balanced hull.
+
+**Proposition (balanced core and balanced hull).** Let $s \subseteq E$.
+1. The balanced core of $s$, the union of all balanced subsets of $s$, is the largest balanced subset of $s$.
+2. The balanced hull of $s$, the intersection of all balanced sets that contain $s$, is the smallest balanced superset of $s$, and it is the union of the sets $a s$ with $|a| \le 1$.
+
+*Proof idea.* A union and an intersection of balanced sets are balanced, directly from the definition. The union of the sets $a s$ with $|a| \le 1$ contains $s$, is balanced since $|b a| \le 1$ when $|a|, |b| \le 1$, and is in each balanced set that contains $s$. Section 6 proves these formulas in full. $\square$
+
+**Proposition (polynormable spaces).** A topological vector space over $\mathbb{R}$ or $\mathbb{C}$ is polynormable, that is, its topology is given by a family of seminorms, if and only if it is locally convex.
+
+*Proof idea.* If a family of seminorms gives the topology, then the balls of the finite suprema are convex neighborhoods of $0$ that form a basis, as Section 7 proves. Conversely, in a locally convex space the absolutely convex open neighborhoods of $0$ form a basis, and the gauge of such a neighborhood is a continuous seminorm whose open unit ball is the neighborhood. So the family of the gauges gives the topology. $\square$
+
 ### The library around it
 
 The predicate `Balanced 𝕜 s` states that $a \cdot s \subseteq s$ for each scalar $a$ with $\|a\| \le 1$, and `balanced_iff_smul_mem` gives the form with elements. The predicates `Absorbs 𝕜 s t` and `Absorbent 𝕜 s` are in the theory of bornologies. The first states that $t \subseteq c \cdot s$ for all scalars $c$ of large norm, and `absorbs_iff_norm` gives this form. The second states that $s$ absorbs each point. Each neighborhood of $0$ in a topological vector space is absorbent, by `absorbent_nhds_zero`. Balanced sets are closed under unions, intersections, images and preimages by linear maps, closures, and convex hulls. The lemmas are `balanced_iUnion`, `balanced_iInter`, `Balanced.image`, `Balanced.closure` and `Balanced.convexHull`. A balanced set is symmetric, by `Balanced.neg_eq`. Over $\mathbb{R}$, `balanced_iff_neg_mem` states that a convex set is balanced if and only if it is symmetric.
@@ -45,6 +61,12 @@ The lemma `WithSeminorms.continuous_seminorm` states that each $p_i$ is continuo
 A linear map between spaces with seminorms is continuous when each seminorm of the target is bounded by a finite supremum of seminorms of the source. The predicate for this is `Seminorm.IsBounded`, and `WithSeminorms.continuous_of_isBounded` gives the continuity. For a normed space as source or target, `WithSeminorms.continuous_normedSpace_dom` and `WithSeminorms.continuous_normedSpace_rng` give simpler forms.
 
 Two classes record the existence of seminorms without a choice of family. The class `PolynormableSpace 𝕜 E` states that the topology comes from some family of seminorms, and `PolynormableSpace.withSeminorms` gives the family of all continuous seminorms. Over $\mathbb{R}$ or $\mathbb{C}$ it is the same as `LocallyConvexSpace`. The class `IsNormableSpace 𝕜 E` states that the topology comes from a single seminorm, and `IsNormableSpace.toNormedSpace` turns the space into a normed space with the same topology. Products, subspaces and finite products of such spaces have the instances `instPolynormableSpaceProd`, `instPolynormableSpaceSubtypeMemSubmodule` and `instIsNormableSpaceProd`.
+
+The names of the propositions above are:
+
+- `balancedCore`: the union of all balanced subsets of a set.
+- `balancedHull`: the closure operator of the predicate `Balanced 𝕜`, the smallest balanced superset of a set.
+- `PolynormableSpace`: the class which states that the continuous seminorms of `E` give its topology.
 
 #### Common errors
 

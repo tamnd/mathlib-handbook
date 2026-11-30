@@ -5,9 +5,11 @@ modules:
   - Mathlib.Analysis.Convex.Gauge
   - Mathlib.Analysis.LocallyConvex.Separation
 explains:
-  E3: [separate_convex_open_set, geometric_hahn_banach_open, geometric_hahn_banach_compact_closed]
-  E2: [gauge, gauge_add_le, gauge_lt_one_of_mem_of_isOpen, geometric_hahn_banach_open_open, geometric_hahn_banach_point_closed, geometric_hahn_banach_closed_point, RCLike.geometric_hahn_banach_closed_point, iInter_halfSpaces_eq]
+  E3: [gauge, separate_convex_open_set, geometric_hahn_banach_open, geometric_hahn_banach_compact_closed]
+  E2: [gaugeSeminorm, gauge_add_le, gauge_lt_one_of_mem_of_isOpen, geometric_hahn_banach_open_open, geometric_hahn_banach_point_closed, geometric_hahn_banach_closed_point, RCLike.geometric_hahn_banach_closed_point, iInter_halfSpaces_eq]
   E1: auto
+lower:
+  gaugeSeminorm: "the E3 definition gauge bundled as a Seminorm for a balanced convex absorbent set, with a three-line proof"
 families: []
 requires: [V07, V13, V16.C01, V16.C02]
 reads_with: ["MIL"]
@@ -42,6 +44,8 @@ with the convention that the infimum of the empty set is $0$, the convention of 
 <?decl gauge?>
 :::
 
+The gauge turns a set into a function. For the open ball $B(0, r)$ of a normed space, $p_C(x) = \|x\|/r$, so the gauge recovers the norm from its unit ball. For a convex open set $C$ with $0 \in C$ the lemma below shows that $p_C$ is sublinear and that $C$ is the set where $p_C < 1$, so the extension theorem of Section 1, which works with sublinear functionals, applies to convex sets. The first properties are immediate: $p_C \ge 0$, $p_C(0) = 0$, and $C \subseteq D$ gives $p_D \le p_C$, since $x \in tC$ gives $x \in tD$.
+
 **Definition (half-space).** A *closed half-space* of $E$ is a set $\{x : f(x) \le c\}$ with $f \in E^*$, $f \ne 0$ and $c \in \mathbb{R}$. Two sets $A$ and $B$ are *separated* by $f$ if there is $u$ with $f(a) \le u \le f(b)$ for $a \in A$ and $b \in B$, and *strictly separated* if there are $u < v$ with $f(a) < u$ and $v < f(b)$.
 
 ### Theorems and proofs
@@ -58,6 +62,18 @@ by convexity, so $p_C(x + y) \le a + b < p_C(x) + p_C(y) + 2\varepsilon$. If $x 
 `gauge_add_le hs ha x y : gauge s (x + y) ≤ gauge s x + gauge s y` with `hs : Convex ℝ s` and `ha : Absorbent ℝ s`. Homogeneity is `gauge_smul_of_nonneg`. The bound `gauge_lt_one_of_mem_of_isOpen` gives `gauge s x < 1` for `x` in an open `s`, in any real topological vector space. The equality `{x | gauge s x < 1} = s` is `setOfPred_gauge_lt_one_eq_self_of_isOpen`, the current name of the deprecated `gauge_lt_one_eq_self_of_isOpen`.
 
 <?decl gauge_add_le?>
+:::
+
+**Proposition (gauge seminorm).** Let $C$ be a convex subset of a vector space over $\mathbb{K}$ that is *absorbent*, each $x$ is in $tC$ for some $t > 0$, and *balanced*, $aC \subseteq C$ for $|a| \le 1$. Then $p_C$ is a seminorm.
+
+*Proof.* Since $C$ is absorbent, $p_C(x)$ is the infimum of a nonempty set. The proof of subadditivity in the lemma uses only the convexity of $C$ and $0 \in C$, so $p_C(x + y) \le p_C(x) + p_C(y)$. For $|u| = 1$ the balanced property gives $uC = C$, so $ux \in tC$ if and only if $x \in tC$, and $p_C(ux) = p_C(x)$. For $a \ne 0$ write $a = |a|u$ with $|u| = 1$. Then $p_C(ax) = |a|\,p_C(ux) = |a|\,p_C(x)$ by the homogeneity of the lemma. $\square$
+
+::: mathlib
+`gaugeSeminorm` · `Mathlib.Analysis.Convex.Gauge`
+
+`gaugeSeminorm hs₀ hs₁ hs₂ : Seminorm 𝕜 E` with `hs₀ : Balanced 𝕜 s`, `hs₁ : Convex ℝ s` and `hs₂ : Absorbent ℝ s`, for a field `𝕜` with `RCLike 𝕜`. Its function is `gauge s`. The lemma `gaugeSeminorm_lt_one_of_isOpen` gives the value below $1$ on an open set. Chapter 8 uses such seminorms to describe locally convex spaces.
+
+<?decl gaugeSeminorm?>
 :::
 
 **Theorem (separation of a point from a convex open set).** Let $E$ be a real normed space, $C$ a convex open set with $0 \in C$, and $x_0 \notin C$. There is $f \in E^*$ with $f(x_0) = 1$ and $f(x) < 1$ for each $x \in C$.
@@ -102,6 +118,10 @@ by convexity, so $p_C(x + y) \le a + b < p_C(x) + p_C(y) + 2\varepsilon$. If $x 
 
 ### Examples
 
+**Example (gauge of a ball).** Let $C = B(0, r)$ in a normed space. For $x \ne 0$ and $t > 0$, $x \in tC$ if and only if $\|x\| < tr$, that is $t > \|x\|/r$. The infimum of these $t$ is $\|x\|/r$, so $p_C(x) = \|x\|/r$, and $p_C(0) = 0$. For the closed ball $\bar B(0, r)$ the condition is $t \ge \|x\|/r$, with the same infimum. This is `gauge_ball`.
+
+**Example (gauge of an interval).** Let $C = (-1, 2)$ in $\mathbb{R}$. For $x > 0$, $x \in tC$ if and only if $x < 2t$, so $p_C(x) = x/2$. For $x < 0$, $x \in tC$ if and only if $-t < x$, so $p_C(x) = -x$. The gauge is sublinear, as the lemma says, and $C = \{p_C < 1\}$. It is not a seminorm, since $p_C(-1) = 1 \ne 1/2 = p_C(1)$: the set is convex and absorbent, and not balanced.
+
 **Example (separation in the plane).** Let $A = \{(a, b) : a^2 + b^2 < 1\}$ and $B = \{(a, b) : a \ge 1\}$. They are convex and disjoint, and $A$ is open. The functional $f(a, b) = a$ and $u = 1$ separate them: $f < 1$ on $A$ and $f \ge 1$ on $B$. No strict separation is possible, since $\sup_A f = 1 = \inf_B f$. This shows that the inequality $u \le f(b)$ in the open form can be an equality.
 
 **Counterexample (two closed convex sets).** In $\mathbb{R}^2$ let $B_1 = \{(a, b) : b \le 0\}$ and $B_2 = \{(a, b) : a > 0, b \ge 1/a\}$. Both are closed and convex, and they are disjoint. For a functional $f(a, b) = \alpha a + \beta b$ with $f \le u$ on $B_1$, the half-plane $B_1$ forces $\alpha = 0$ and $\beta \ge 0$, so $f(a, b) = \beta b$. Then $\inf_{B_2} f = 0 = \sup_{B_1} f$. The two sets are separated by the line $b = 0$ but not strictly, so the compactness hypothesis in strict separation cannot be dropped.
@@ -127,7 +147,7 @@ Common errors with these statements:
 
 ### Exercises
 
-1. (A) Compute the gauge of the open unit ball of a normed space, and of the open square $(-1, 1)^2$ in $\mathbb{R}^2$.
+1. (A) Compute the gauge of the open square $(-1, 1)^2$ in $\mathbb{R}^2$, and of the disc of radius $2$ with centre $(1, 0)$ at the point $(1, 0)$ and at the point $(0, 1)$.
 2. (A) In $\mathbb{R}^2$ with the Euclidean norm, find $f$ and $u$ with $f(a) < u \le f(x)$ for each $a$ in the open unit disc and $x = (2, 1)$.
 3. (B) Let $C$ be a convex open bounded set with $0 \in C$ and $C = -C$ in a real normed space. Show that $p_C$ is a norm equivalent to the given norm.
 4. (B) Show that the gauge of a convex set $C$ with $0 \in C$ need not be continuous if $C$ is not a neighbourhood of $0$. Hint: take $C = [0,1] \times \{0\}$ in $\mathbb{R}^2$.

@@ -4,10 +4,21 @@ kind: theory
 modules:
   - Mathlib.Analysis.Normed.Algebra.Exponential
   - Mathlib.Analysis.Normed.Algebra.MatrixExponential
+  - Mathlib.Analysis.Normed.Algebra.Logarithm
+  - Mathlib.Analysis.Normed.Algebra.QuaternionExponential
 explains:
   E3: [NormedSpace.exp]
-  E2: []
+  E2: [Quaternion.exp_of_re_eq_zero, Quaternion.norm_exp, NormedSpace.log_eq_tsum, NormedSpace.log_one, NormedSpace.log_op, NormedSpace.star_log, NormedSpace.log_mem, Commute.log]
   E1: auto
+lower:
+  Quaternion.exp_of_re_eq_zero: "a computation of NormedSpace.exp in the quaternions, the special case of Quaternion.exp_eq for a purely imaginary quaternion"
+  Quaternion.norm_exp: "a consequence of the formula Quaternion.exp_eq: the norm of the exponential of a quaternion"
+  NormedSpace.log_eq_tsum: "the formula of the definition NormedSpace.log as a sum over any field of characteristic 0"
+  NormedSpace.log_one: "an immediate property of the definition NormedSpace.log: the value at 1"
+  NormedSpace.log_op: "an immediate property of the definition NormedSpace.log: it commutes with the passage to the opposite ring"
+  NormedSpace.star_log: "an immediate property of the definition NormedSpace.log: it commutes with the star operation"
+  NormedSpace.log_mem: "an immediate property of the definition NormedSpace.log: a closed subring contains the logarithms of its elements"
+  Commute.log: "an immediate property of the definition NormedSpace.log, the analogue of Commute.exp"
 families: []
 requires: [V06, V07, V13, V16.C01, V16.C02]
 reads_with: []
@@ -22,7 +33,7 @@ reviewed_by: []
 
 ### Overview
 
-The exponential series $\sum_n x^n / n!$ makes sense in each algebra where the powers of $x$ have a norm. In a complete normed algebra over $\mathbb{R}$ or $\mathbb{C}$ it converges for each $x$, and it defines the exponential of a matrix, of a bounded operator and of a quaternion. Section 4 lists the library on this exponential. This section proves its first properties in full. The series converges absolutely, its sum is continuous, and $\exp(x + y) = \exp(x)\exp(y)$ when $x$ and $y$ commute. So $\exp(x)$ is always a unit, with inverse $\exp(-x)$. The rule for a sum fails for elements that do not commute, and the examples show a pair of $2 \times 2$ matrices for which it fails.
+The exponential series $\sum_n x^n / n!$ makes sense in each algebra where the powers of $x$ have a norm. In a complete normed algebra over $\mathbb{R}$ or $\mathbb{C}$ it converges for each $x$, and it defines the exponential of a matrix, of a bounded operator and of a quaternion. Section 4 lists the library on this exponential. This section proves its first properties in full. The series converges absolutely, its sum is continuous, and $\exp(x + y) = \exp(x)\exp(y)$ when $x$ and $y$ commute. So $\exp(x)$ is always a unit, with inverse $\exp(-x)$. The rule for a sum fails for elements that do not commute, and the examples show a pair of $2 \times 2$ matrices for which it fails. The section ends with the exponential of a quaternion, an analogue of the formula of Euler, and with the first properties of the logarithm series.
 
 The exponential of a matrix solves linear differential equations: $t \mapsto \exp(tA)v$ is the solution of $u' = Au$ with $u(0) = v$. Volume 17 proves this with the derivative of the exponential. Here only the algebra and the convergence are needed.
 
@@ -74,6 +85,43 @@ The binomial theorem is the only place where the proof uses $xy = yx$. Without i
 
 For a fixed invertible matrix $U$, the map $A \mapsto UAU^{-1}$ is such a homomorphism, so $\exp(UAU^{-1}) = U\exp(A)U^{-1}$.
 
+**The exponential of a quaternion.** The quaternions $\mathbb{H}$ form a complete normed algebra over $\mathbb{R}$, and $\|pq\| = \|p\|\,\|q\|$. A quaternion $q = a + v$ has a real part $a$ and an imaginary part $v = bi + cj + dk$. Then $v^2 = -(b^2 + c^2 + d^2) = -\|v\|^2$, a real number. This identity plays the role of $i^2 = -1$ in the formula of Euler.
+
+**Proposition.** Let $q \in \mathbb{H}$ have real part $0$. Then
+$$\exp(q) = \cos\|q\| + \frac{\sin\|q\|}{\|q\|}\,q,$$
+with the convention $\sin(0)/0 = 0$.
+
+*Proof.* If $q = 0$ both sides are $1$. Let $q \ne 0$ and $\theta = \|q\|$. Since $q^2 = -\theta^2$, the powers are $q^{2m} = (-1)^m\theta^{2m}$ and $q^{2m+1} = (-1)^m\theta^{2m}q$. Split the series into even and odd terms, which is allowed since it converges absolutely:
+$$\exp(q) = \sum_m \frac{(-1)^m\theta^{2m}}{(2m)!} + \Bigl(\sum_m \frac{(-1)^m\theta^{2m+1}}{(2m+1)!}\Bigr)\frac{q}{\theta} = \cos\theta + \frac{\sin\theta}{\theta}\,q. \quad \square$$
+
+**Corollary.** For each $q = a + v \in \mathbb{H}$, $\exp(q) = e^{a}\bigl(\cos\|v\| + \frac{\sin\|v\|}{\|v\|}v\bigr)$, and $\|\exp(q)\| = e^{a}$.
+
+*Proof.* The real number $a$ commutes with $v$, so $\exp(q) = \exp(a)\exp(v) = e^a\exp(v)$ by the theorem on sums. The proposition gives $\exp(v)$. Its real part $\cos\|v\|$ and its imaginary part $(\sin\|v\|/\|v\|)v$ are orthogonal, so $\|\exp(v)\|^2 = \cos^2\|v\| + \sin^2\|v\| = 1$. $\square$
+
+::: mathlib
+`Quaternion.exp_of_re_eq_zero` · `Mathlib.Analysis.Normed.Algebra.QuaternionExponential`
+
+`Quaternion.exp_of_re_eq_zero q : q.re = 0 → exp q = ↑(Real.cos ‖q‖) + (Real.sin ‖q‖ / ‖q‖) • q`. The general formula of the corollary is `Quaternion.exp_eq`, with `q.im` for the imaginary part, and `Quaternion.norm_exp : ‖exp q‖ = ‖exp q.re‖` is the norm. In Lean $\sin(0)/0 = 0$ holds since division by $0$ gives $0$.
+
+<?decl Quaternion.exp_of_re_eq_zero?>
+:::
+
+**The logarithm.** In the same way, the series of $\log(1 + y)$ defines a logarithm in a topological ring $A$ that is an algebra over $\mathbb{Q}$:
+$$\log(x) = \sum_{n \ge 1} \frac{(-1)^{n+1}}{n}(x - 1)^n,$$
+with the value $0$ when the series has no sum. In a complete normed algebra the series converges when $\|x - 1\| < 1$. The definition gives five properties at once. Let $A$ be Hausdorff, so that a sum is unique.
+
+**Proposition.** (1) $\log(1) = 0$. (2) For the opposite ring, $\log(x^{op}) = \log(x)^{op}$. (3) If $A$ has a continuous star operation, $\log(x)^* = \log(x^*)$. (4) A closed subring $S$ that is stable under the rational scalars contains $\log(x)$ for each $x \in S$. (5) If $xy = yx$, then $\log(x)\log(y) = \log(y)\log(x)$.
+
+*Proof.* (1) Each term has the factor $(1 - 1)^n = 0$. (2) and (3): the map $x \mapsto x^{op}$ is a continuous additive bijection with $(x - 1)^n \mapsto (x^{op} - 1)^n$, and so is $x \mapsto x^*$, since the rational coefficients are fixed by the star. Such a map with a continuous inverse sends a summable series to a summable series with the image sum, and a series with no sum to a series with no sum. (4) The partial sums lie in $S$, and $S$ is closed. The junk value $0$ also lies in $S$. (5) Polynomials in $x$ commute with polynomials in $y$. The set of elements that commute with a fixed element is closed in a Hausdorff topological ring. Take limits, first in the first factor, then in the second. $\square$
+
+::: mathlib
+`NormedSpace.log_eq_tsum` · `Mathlib.Analysis.Normed.Algebra.Logarithm`
+
+`NormedSpace.log_eq_tsum 𝕂 : log = fun x ↦ ∑' n, ((-1) ^ (n + 1) / n) • (x - 1) ^ n` for each field `𝕂` of characteristic $0$. The term $n = 0$ vanishes since $1/0 = 0$ in Lean. The five properties are `NormedSpace.log_one`, `NormedSpace.log_op`, `NormedSpace.star_log`, `NormedSpace.log_mem` and `Commute.log`, the analogues of `NormedSpace.exp_op`, `NormedSpace.star_exp`, `NormedSpace.exp_mem` and `Commute.exp`.
+
+<?decl NormedSpace.log_eq_tsum?>
+:::
+
 ### Examples
 
 **Example (a nilpotent matrix).** Let $N = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$. Then $N^2 = 0$, so $\exp(tN) = 1 + tN = \begin{pmatrix} 1 & t \\ 0 & 1 \end{pmatrix}$ for each $t$. The rule $\exp(sN)\exp(tN) = \exp((s + t)N)$ is the matrix identity $\begin{pmatrix} 1 & s \\ 0 & 1 \end{pmatrix}\begin{pmatrix} 1 & t \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & s + t \\ 0 & 1 \end{pmatrix}$.
@@ -83,6 +131,10 @@ $$\exp(A) = \begin{pmatrix} c & s \\ s & c \end{pmatrix},$$
 with $c = \tfrac12(e + e^{-1})$ and $s = \tfrac12(e - e^{-1})$.
 
 **Example (the complex numbers).** In $A = \mathbb{C}$ as an algebra over $\mathbb{R}$, the series is the complex exponential. For $x = i\theta$, the even terms give $\sum_k (-1)^k\theta^{2k}/(2k)! = \cos\theta$ and the odd terms give $i\sin\theta$. So $\exp(i\theta) = \cos\theta + i\sin\theta$, and $|\exp(i\theta)| = 1$.
+
+**Example (a quaternion).** Let $q = 1 + \tfrac{\pi}{2} i$. The imaginary part has norm $\pi/2$, so the corollary gives $\exp(q) = e\,(\cos\tfrac{\pi}{2} + i) = e\,i$, of norm $e = e^{\operatorname{Re} q}$.
+
+**Example (a logarithm of a matrix).** Let $N$ be the nilpotent matrix of the first example and $x = 1 + tN$. Then $(x - 1)^n = 0$ for $n \ge 2$, so $\log(x) = tN$, and $\exp(\log x) = 1 + tN = x$.
 
 **Counterexample (two matrices that do not commute).** Let $N$ be as in the first example and $N' = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}$. Then $N'^2 = 0$, so
 $$\exp(N)\exp(N') = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix} = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}.$$
@@ -106,7 +158,9 @@ Common errors:
 4. (B) Let $x \in A$ with $x^2 = x$. Show that $\exp(tx) = 1 + (e^t - 1)x$ for each real $t$.
 5. (B) Show that $\exp(x)$ commutes with each $y$ that commutes with $x$, and that $\exp(x)\exp(y) = \exp(y)\exp(x)$ for commuting $x$ and $y$.
 6. (B) Let $A$ be a real square matrix. Show that $\det \exp(A) > 0$. Hint: $\exp(A) = \exp(A/2)^2$.
-7. (C) Show that $\exp(sx)\exp(tx) = \exp((s + t)x)$ for all real $s, t$, so that $t \mapsto \exp(tx)$ is a homomorphism from $(\mathbb{R}, +)$ to the units of $A$, and that it is continuous.
+7. (A) Compute $\exp(\pi j)$ for the quaternion unit $j$ with the proposition on imaginary quaternions.
+8. (B) Show that $\log(1 + y) = y - y^2/2$ for each $y$ in a ring with $y^3 = 0$, and that $\exp(y - y^2/2) = 1 + y$.
+9. (C) Show that $\exp(sx)\exp(tx) = \exp((s + t)x)$ for all real $s, t$, so that $t \mapsto \exp(tx)$ is a homomorphism from $(\mathbb{R}, +)$ to the units of $A$, and that it is continuous.
 
 ### Notes and history
 

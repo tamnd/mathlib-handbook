@@ -6,8 +6,21 @@ modules:
   - Mathlib.Analysis.InnerProductSpace.Orthonormal
 explains:
   E3: [lp.instInnerProductSpace, HilbertBasis, HilbertBasis.hasSum_repr, exists_hilbertBasis]
-  E2: [lp.inner_eq_tsum, lp.hasSum_inner, lp.summable_inner, Orthonormal.inner_products_summable, exists_maximal_orthonormal, HilbertBasis.repr, HilbertBasis.repr_apply_apply, HilbertBasis.repr_self, HilbertBasis.orthonormal, HilbertBasis.dense_span, HilbertBasis.hasSum_repr_symm, HilbertBasis.tsum_inner_mul_inner, HilbertBasis.mk, HilbertBasis.mkOfOrthogonalEqBot, HilbertBasis.coe_mkOfOrthogonalEqBot, Orthonormal.exists_hilbertBasis_extension, OrthogonalFamily.linearIsometry]
+  E2: [lp.inner_eq_tsum, lp.hasSum_inner, lp.summable_inner, Orthonormal.inner_products_summable, exists_maximal_orthonormal, HilbertBasis.repr, HilbertBasis.repr_apply_apply, HilbertBasis.repr_self, HilbertBasis.orthonormal, HilbertBasis.dense_span, HilbertBasis.hasSum_repr_symm, HilbertBasis.tsum_inner_mul_inner, HilbertBasis.mk, HilbertBasis.mkOfOrthogonalEqBot, HilbertBasis.coe_mkOfOrthogonalEqBot, Orthonormal.exists_hilbertBasis_extension, OrthogonalFamily.linearIsometry, HilbertBasis.toSchauderBasis, HilbertBasis.toUnconditionalSchauderBasis, IsHilbertSum, IsHilbertSum.OrthogonalFamily, IsHilbertSum.linearIsometryEquiv, OrthogonalFamily.range_linearIsometry]
   E1: auto
+lower:
+  exists_maximal_orthonormal: "the Zorn step of the proof of exists_hilbertBasis"
+  HilbertBasis.mk: "a constructor of the structure HilbertBasis from an orthonormal family with dense span, the definition of the text"
+  HilbertBasis.mkOfOrthogonalEqBot: "a variant of HilbertBasis.mk with a trivial orthogonal complement in place of a dense span"
+  HilbertBasis.repr: "the field of the structure HilbertBasis, its coordinate isometry"
+  HilbertBasis.repr_apply_apply: "the API of HilbertBasis: it gives the coordinates as inner products, used in HilbertBasis.hasSum_repr"
+  HilbertBasis.toSchauderBasis: "the special case of HilbertBasis.toUnconditionalSchauderBasis for the index set of the natural numbers"
+  HilbertBasis.toUnconditionalSchauderBasis: "a conversion of a HilbertBasis to the general notion UnconditionalSchauderBasis, a consequence of HilbertBasis.hasSum_repr"
+  IsHilbertSum: "the generalization of HilbertBasis to a family of subspaces, with the same proofs"
+  IsHilbertSum.OrthogonalFamily: "the first field of the structure IsHilbertSum"
+  IsHilbertSum.linearIsometryEquiv: "the API of IsHilbertSum: the inverse of OrthogonalFamily.linearIsometry when it is onto"
+  OrthogonalFamily.linearIsometry: "the map of the Hilbert sum, the general form of the coordinate isometry of a HilbertBasis"
+  OrthogonalFamily.range_linearIsometry: "a technical step that gives the criterion IsHilbertSum.mk for a Hilbert sum"
 families: []
 requires: [V04, V07, V13, V16.C01, V16.C02]
 reads_with: ["MIL"]
@@ -52,6 +65,40 @@ The space is `lp G 2` from Chapter 1, Section 3, a subgroup of `∀ i, G i`, wri
 <?decl HilbertBasis?>
 :::
 
+The structure of a Hilbert basis as an isometry is convenient for proofs, but a student usually starts from a family of vectors. Two constructions pass from the family to the structure, and two more pass from a Hilbert basis to the Schauder bases of Chapter 4, Section 5.
+
+**Definition (the Hilbert basis of an orthonormal family).** Let $E$ be a Hilbert space and $(v_i)_{i \in \iota}$ an orthonormal family whose span is dense in $E$. The *Hilbert basis* of $(v_i)$ is the isometry $E \to \ell^2(\iota)$, $x \mapsto (\langle v_i, x \rangle)_i$, of the classification below, whose vectors are the $v_i$.
+
+**Definition (the Hilbert basis of a complete orthonormal family).** Let $(v_i)_{i \in \iota}$ be orthonormal in a Hilbert space $E$, with $\operatorname{span}\{v_i\}^\perp = \{0\}$. Then $(v_i)$ satisfies condition (2) of the characterization below, so it is a Hilbert basis, with the same isometry as above.
+
+**Definition (coordinates of a Hilbert basis).** For a Hilbert basis $b$ of $E$ indexed by $\iota$, the *coordinate map* is the linear isometry $b.\mathrm{repr} : E \to \ell^2(\iota)$ that the basis is made of. Its symbol in the text below is $U$.
+
+**Definition (a Hilbert basis as a Schauder basis).** Let $(e_i)_{i \in \iota}$ be a Hilbert basis of $E$. With the coordinate functionals $x \mapsto \langle e_i, x \rangle$, the family $(e_i)$ is an *unconditional Schauder basis* of $E$: each $x$ is the unconditional sum $\sum_i \langle e_i, x \rangle e_i$, with unique coefficients. If $\iota = \mathbb{N}$, the same data give a Schauder basis in the sense of Chapter 4, Section 5, with the series summed in the order of $\mathbb{N}$.
+
+These two definitions say that the abstract bases of Banach space theory contain the Hilbert bases. The coefficients are unique, since $\langle e_j, \sum_i c_i e_i \rangle = c_j$ by continuity of the inner product.
+
+::: mathlib
+`HilbertBasis.mk` · `Mathlib.Analysis.InnerProductSpace.l2Space`
+
+`HilbertBasis.mk (hsp : ⊤ ≤ (span 𝕜 (Set.range v)).topologicalClosure) : HilbertBasis ι 𝕜 E` for `hv : Orthonormal 𝕜 v`, and `HilbertBasis.mkOfOrthogonalEqBot` takes `(span 𝕜 (Set.range v))ᗮ = ⊥` in place of density. The coordinate map is `HilbertBasis.repr`, an abbreviation for the field of the structure. `HilbertBasis.toUnconditionalSchauderBasis` gives an `UnconditionalSchauderBasis ι 𝕜 E`, and `HilbertBasis.toSchauderBasis` gives a `SchauderBasis 𝕜 E` for a basis indexed by `ℕ`.
+
+<?decl HilbertBasis.mk?>
+:::
+
+**Definition (Hilbert sum).** Let $E$ be a Hilbert space, $(G_i)_{i \in \iota}$ a family of inner product spaces and $V_i : G_i \to E$ linear isometries with pairwise orthogonal images. Such a family is an *orthogonal family*. The map
+$$L : \ell^2((G_i)_i) \to E, \qquad (c_i)_i \mapsto \sum_i V_i(c_i)$$
+is a linear isometry from the Hilbert sum of the $G_i$. The space $E$ is the *Hilbert sum* of the $G_i$ by $(V_i)$ when $(V_i)$ is an orthogonal family and $L$ is onto. Then $L$ is an isometric isomorphism, and its inverse $E \to \ell^2((G_i)_i)$ is the *decomposition* of $E$.
+
+A Hilbert basis is the Hilbert sum with each $G_i = \mathbb{K}$ and $V_i(t) = t e_i$. The general form also covers the decomposition of a finite dimensional space into the eigenspaces of a self-adjoint operator, the spectral theorem of Chapter 7, Section 3.
+
+::: mathlib
+`IsHilbertSum` · `Mathlib.Analysis.InnerProductSpace.l2Space`
+
+`IsHilbertSum 𝕜 G V` for `V : ∀ i, G i →ₗᵢ[𝕜] E` is a structure with the fields `OrthogonalFamily`, the orthogonality, and `surjective_isometry`. The map $L$ is `OrthogonalFamily.linearIsometry : lp G 2 →ₗᵢ[𝕜] E`, and `IsHilbertSum.linearIsometryEquiv : E ≃ₗᵢ[𝕜] lp G 2` is the decomposition. The constructor `IsHilbertSum.mk` takes the orthogonality and the density of the span of the ranges, for complete `G i`.
+
+<?decl IsHilbertSum?>
+:::
+
 ### Theorems and proofs
 
 **Theorem ($\ell^2(\iota)$ is a Hilbert space).** The formula for $\langle c, d \rangle$ converges absolutely and defines an inner product on $\ell^2(\iota)$ whose norm is the $\ell^2$ norm. With it, $\ell^2(\iota)$ is a Hilbert space.
@@ -81,6 +128,12 @@ which tends to $0$ along the finite sets $F$ by (4). So $x$ is a limit of vector
 <?decl HilbertBasis.hasSum_repr?>
 :::
 
+**Lemma (maximal orthonormal sets).** Let $s$ be an orthonormal subset of an inner product space $E$. Then there is an orthonormal set $w \supseteq s$ that is maximal: no orthonormal set contains $w$ strictly.
+
+*Proof.* Order the orthonormal subsets of $E$ that contain $s$ by inclusion. The union of a chain is orthonormal, because two of its vectors lie in one member of the chain. Zorn's lemma gives a maximal element. $\square$
+
+In Mathlib this is `exists_maximal_orthonormal`. It needs no completeness. The counterexample in $c_{00}$ below shows that completeness is needed for the next step, from maximality to a dense span.
+
 **Theorem (existence of Hilbert bases).** Each orthonormal family in a Hilbert space $E$ extends to a Hilbert basis. In particular $E$ has a Hilbert basis.
 
 *Proof.* Let $s$ be an orthonormal subset of $E$. Order the orthonormal subsets of $E$ that contain $s$ by inclusion. The union of a chain is orthonormal, because two of its vectors lie in one member of the chain. By Zorn's lemma, from Volume 4, there is a maximal orthonormal set $w \supseteq s$. Condition (2) of the characterization holds for $w$: if $z \ne 0$ is orthogonal to each vector of $w$, then $w \cup \{z/\|z\|\}$ is orthonormal and larger than $w$. So $w$ is a Hilbert basis. For the last statement apply this to $s = \emptyset$. $\square$
@@ -98,6 +151,28 @@ which tends to $0$ along the finite sets $F$ by (4). So $x$ is a limit of vector
 *Proof.* $U$ is linear and takes values in $\ell^2(\iota)$ by the lemma, and it is an isometry by Parseval. For $c \in \ell^2(\iota)$, the lemma gives $x = \sum_i c_i e_i$, and continuity of each $\langle e_j, \cdot \rangle$ gives $\langle e_j, x \rangle = c_j$, so $U(x) = c$. An isometry between inner product spaces preserves inner products by the polarization identity of Section 1. $\square$
 
 The space $\ell^2(\iota)$ determines the cardinal of $\iota$ when $\iota$ is infinite, since it is the smallest cardinal of a dense subset of the space. So two Hilbert spaces are isometric if and only if their Hilbert bases have the same cardinal. A Hilbert space is separable if and only if it has a countable Hilbert basis, and then it is isometric to $\mathbb{K}^n$ or to $\ell^2 = \ell^2(\mathbb{N})$.
+
+**Proposition.** Let $b$ be a Hilbert basis of $E$ with vectors $(e_i)_{i \in \iota}$. For $x \in E$ and $i \in \iota$, the coordinate $b.\mathrm{repr}(x)_i$ is $\langle e_i, x \rangle$.
+
+*Proof.* The coordinate map $U = b.\mathrm{repr}$ preserves inner products, and $U(e_i) = \delta_i$. So $U(x)_i = \langle \delta_i, U(x) \rangle_{\ell^2} = \langle U(e_i), U(x) \rangle = \langle e_i, x \rangle$. $\square$
+
+This is `HilbertBasis.repr_apply_apply`, the link between the structure and the inner products of the text.
+
+**Proposition (range of the Hilbert sum map).** Let $(V_i : G_i \to E)_{i \in \iota}$ be an orthogonal family with each $G_i$ complete, and $E$ complete. The range of $L : \ell^2((G_i)_i) \to E$ is the closure of the span of the ranges of the $V_i$. In particular, $E$ is the Hilbert sum of the $G_i$ if and only if this span is dense.
+
+*Proof.* The space $\ell^2((G_i)_i)$ is complete, since each $G_i$ is complete, and $L$ is an isometry. So the range of $L$ is complete, hence closed in $E$. It contains each range $V_i(G_i)$, so it contains the closure of their span. Conversely, the finitely supported elements are dense in $\ell^2((G_i)_i)$, and $L$ sends them into the span of the ranges. By continuity of $L$, the range of $L$ is in the closure of this span. $\square$
+
+**Proposition.** If $E$ is the Hilbert sum of the $G_i$ by $(V_i)$, then $(V_i)$ is an orthogonal family.
+
+*Proof.* The orthogonality is a part of the definition of a Hilbert sum. $\square$
+
+::: mathlib
+`OrthogonalFamily.range_linearIsometry` · `Mathlib.Analysis.InnerProductSpace.l2Space`
+
+`hV.linearIsometry.range = (⨆ i, (V i).range).topologicalClosure` for `hV : OrthogonalFamily 𝕜 G V` and `[∀ i, CompleteSpace (G i)]`. The projection of a Hilbert sum to its orthogonality condition is `IsHilbertSum.OrthogonalFamily`, the first field of the structure.
+
+<?decl OrthogonalFamily.range_linearIsometry?>
+:::
 
 ### Examples
 

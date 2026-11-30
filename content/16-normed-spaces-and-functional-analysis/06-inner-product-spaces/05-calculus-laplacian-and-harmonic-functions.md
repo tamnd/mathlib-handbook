@@ -12,7 +12,7 @@ modules:
   - Mathlib.Analysis.FunctionalSpaces.BesselPotentialSpace
   - Mathlib.Analysis.FunctionalSpaces.SobolevInequality
 explains:
-  E2: [fderivInnerCLM_apply, fderiv_norm_sq_apply, fderiv_norm_rpow, InnerProductSpace.laplacian_eq_iteratedFDeriv_orthonormalBasis, InnerProductSpace.HarmonicAt, AnalyticAt.harmonicAt_re, BesselPotentialSpace.toLpₗᵢ, MeasureTheory.eLpNorm_le_eLpNorm_fderiv_of_eq]
+  E2: [fderivInnerCLM_apply, fderiv_norm_sq_apply, fderiv_norm_rpow, InnerProductSpace.laplacian_eq_iteratedFDeriv_orthonormalBasis, InnerProductSpace.HarmonicAt, AnalyticAt.harmonicAt_re, BesselPotentialSpace.toLpₗᵢ]
   E1: auto
 families: []
 requires: [V07, V13, V16.C01, V16.C02, V16.C03]
@@ -104,7 +104,7 @@ The module `Mathlib.Analysis.FunctionalSpaces.SobolevInequality` proves the ineq
 $$\lVert u \rVert_{L^{p'}} \le C\, \lVert Du \rVert_{L^p},$$
 the theorem `MeasureTheory.eLpNorm_le_eLpNorm_fderiv_of_eq`, with a constant $C$ that depends on $E$, $F$, the measure and $p$, not on $u$. The norms are the extended norms `MeasureTheory.eLpNorm` of Volume 18. The variants are `MeasureTheory.eLpNorm_le_eLpNorm_fderiv_one` for $p = 1$ and any Banach codomain, `MeasureTheory.eLpNorm_le_eLpNorm_fderiv_of_eq_inner` for a Hilbert codomain of any dimension, and `MeasureTheory.eLpNorm_le_eLpNorm_fderiv_of_le` and `MeasureTheory.eLpNorm_le_eLpNorm_fderiv` for a support in a bounded set, with a constant that depends on that set.
 
-The proof starts with $p = 1$. In coordinates, $|u(x)| \le \int |\partial_i u|$ along the line through $x$ in direction $i$, for each $i$. Multiply the $n$ bounds, take the power $\frac{1}{n - 1}$ and integrate. The grid lines lemma `MeasureTheory.lintegral_prod_lintegral_pow_le` bounds the result by $\big(\int |Du|\big)^{n/(n-1)}$. It is proved by induction over the coordinates with the inequality of Hölder, and `MeasureTheory.GridLines.T` is the integrand of the induction. The case $p > 1$ follows from the case $p = 1$ applied to $\lvert u \rvert^\gamma$ for a suitable $\gamma > 1$, with the derivative bound of the module on powers of the norm.
+The proof starts with $p = 1$. In coordinates, $|u(x)| \le \int |\partial_i u|$ along the line through $x$ in direction $i$, for each $i$. Multiply the $n$ bounds, take the power $\frac{1}{n - 1}$ and integrate. The grid lines lemma `MeasureTheory.lintegral_prod_lintegral_pow_le` bounds the result by $\big(\int |Du|\big)^{n/(n-1)}$. It is proved by induction over the coordinates with the inequality of Hölder, and `MeasureTheory.GridLines.T` is the integrand of the induction. The case $p > 1$ follows from the case $p = 1$ applied to $\lvert u \rvert^\gamma$ for a suitable $\gamma > 1$, with the derivative bound of the module on powers of the norm. Section 7 of this chapter proves the inequality in full.
 
 #### Common errors
 

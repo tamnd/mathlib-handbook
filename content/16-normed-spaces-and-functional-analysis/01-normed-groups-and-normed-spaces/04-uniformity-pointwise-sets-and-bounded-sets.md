@@ -101,7 +101,7 @@ A function $f : E \to F$ vanishes at infinity if $f(x) \to 0$ as $\|x\| \to \inf
 
 #### Radial functions
 
-The module `Mathlib.Analysis.Normed.Group.RadialFunction` defines `Function.IsRadial f`: the value $f(x)$ depends only on $\|x\|$. The lemma `Function.isRadial_def` states this as $\|x\| = \|y\| \Rightarrow f x = f y$. The function `Function.radialPart f : ℝ → F` is a choice of a profile, and `Function.IsRadial.radialPart_norm` states $f(x) = \operatorname{radialPart} f (\|x\|)$. The examples are the norm and its square, `Function.isRadial_norm` and `Function.isRadial_norm_sq`. A radial function is even, by `Function.IsRadial.even`, and it is invariant under each isometry that fixes $0$, by `Function.IsRadial.comp_isometry`.
+The module `Mathlib.Analysis.Normed.Group.RadialFunction` defines `Function.IsRadial f`: the value $f(x)$ depends only on $\|x\|$. The lemma `Function.isRadial_def` states this as $\|x\| = \|y\| \Rightarrow f x = f y$. The function `Function.radialPart f : ℝ → F` is a choice of a profile, and `Function.IsRadial.radialPart_norm` states $f(x) = \operatorname{radialPart} f (\|x\|)$. The examples are the norm and its square, `Function.isRadial_norm` and `Function.isRadial_norm_sq`. A radial function is even, by `Function.IsRadial.even`, and it is invariant under each isometry that fixes $0$, by `Function.IsRadial.comp_isometry`. Section 12 gives the definitions and the proofs.
 
 #### Common errors
 

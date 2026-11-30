@@ -6,10 +6,15 @@ modules:
   - Mathlib.Analysis.Normed.Group.Basic
   - Mathlib.Analysis.Normed.Group.Continuity
   - Mathlib.Analysis.Normed.Group.Constructions
+  - Mathlib.Analysis.Normed.Group.SeparationQuotient
 explains:
   E3: [SeminormedAddCommGroup, NormedAddCommGroup, norm_add_le, dist_eq_norm, abs_norm_sub_norm_le]
-  E2: [Norm, norm_nonneg, norm_neg, norm_sub_rev, norm_eq_zero, norm_sum_le, continuous_norm, tendsto_iff_norm_sub_tendsto_zero, pi_norm_le_iff_of_nonneg, Prod.norm_def, NormedAddCommGroup.ofSeparation]
+  E2: [Norm, norm_nonneg, norm_neg, norm_sub_rev, norm_eq_zero, norm_sum_le, continuous_norm, tendsto_iff_norm_sub_tendsto_zero, pi_norm_le_iff_of_nonneg, Prod.norm_def, NormedAddCommGroup.ofSeparation, SeparationQuotient.normedMk, SeparationQuotient.liftNormedAddGroupHom, SeparationQuotient.norm_liftNormedAddGroupHom_le]
   E1: auto
+lower:
+  SeparationQuotient.normedMk: "the quotient map of the separation quotient as a bounded homomorphism; its norm is SeparationQuotient.norm_normedMk_eq_one"
+  SeparationQuotient.liftNormedAddGroupHom: "the universal property of the separation quotient for bounded homomorphisms"
+  SeparationQuotient.norm_liftNormedAddGroupHom_le: "the norm bound of the lift SeparationQuotient.liftNormedAddGroupHom"
 families: []
 requires: [V02, V07, V13]
 reads_with: ["MIL"]
@@ -66,6 +71,26 @@ Why is the metric a field and not a definition? A type such as $\mathbb{R}$ has 
 The class `Norm E` only gives the notation `‖x‖` for a function `E → ℝ`, with no axiom. The notation `‖x‖₊` is the norm as a nonnegative real number, of type `ℝ≥0`, from the class `NNNorm`. It is useful for sums and suprema, where the order of `ℝ≥0` is a complete lattice up to the top element.
 
 <?decl Norm?>
+:::
+
+**Definition (The separation quotient).** Let $M$ be a seminormed group and $N = \{x : \|x\| = 0\}$, a subgroup by the triangle inequality. Put $\|[x]\| = \|x\|$ on $M/N$. This is well defined, since $\|x + n\| \le \|x\| + \|n\| = \|x\|$ and $\|x\| \le \|x + n\| + \|{-n}\| = \|x + n\|$ for $n \in N$. It is a norm, since $\|[x]\| = 0$ means $x \in N$, that is $[x] = 0$. The normed group $M/N$ is the *separation quotient* of $M$, and the quotient map $\pi : M \to M/N$ is a bounded homomorphism with $\|\pi(x)\| = \|x\|$. It turns a seminormed group into a normed group with the same distances between classes.
+
+::: mathlib
+`SeparationQuotient.normedMk` · `Mathlib.Analysis.Normed.Group.SeparationQuotient`
+
+The quotient map as a `NormedAddGroupHom M (SeparationQuotient M)`, the type of the bounded homomorphisms of Chapter 2, Section 3. Mathlib builds the quotient as the separation quotient of the topology, the quotient by the relation of inseparable points, and `SeparationQuotient.norm_mk` states `‖mk p‖ = ‖p‖`. The norm of the map is `SeparationQuotient.norm_normedMk_le`.
+
+<?decl SeparationQuotient.normedMk?>
+:::
+
+**Definition (The lift to the separation quotient).** Let $f : M \to F$ be a bounded homomorphism into a seminormed group with $f(x) = 0$ whenever $\|x\| = 0$. Then $\bar f([x]) = f(x)$ is well defined on $M/N$, and $f = \bar f \circ \pi$. This is the universal property of the quotient: each bounded map that kills $N$ passes to the normed group $M/N$.
+
+::: mathlib
+`SeparationQuotient.liftNormedAddGroupHom` · `Mathlib.Analysis.Normed.Group.SeparationQuotient`
+
+`liftNormedAddGroupHom f hf : NormedAddGroupHom (SeparationQuotient M) N` for `f : NormedAddGroupHom M N` and `hf : ∀ x, ‖x‖ = 0 → f x = 0`. Its values are given by `SeparationQuotient.liftNormedAddGroupHom_apply`.
+
+<?decl SeparationQuotient.liftNormedAddGroupHom?>
 :::
 
 ### Theorems and proofs
@@ -147,6 +172,18 @@ The maximum is a choice. The sum $\sum_i \|x_i\|$ is also a norm and gives the s
 For a finite family, `0 ≤ r → (‖x‖ ≤ r ↔ ∀ i, ‖x i‖ ≤ r)`. This is how to use the maximum norm of a function `x : (i : ι) → G i` with `[Fintype ι]`. The definition itself is `Pi.norm_def`, a supremum over `Finset.univ` of the `‖x i‖₊`. The single coordinate bound is `norm_le_pi_norm`.
 
 <?decl pi_norm_le_iff_of_nonneg?>
+:::
+
+**Proposition.** In the setting of the lift to the separation quotient, $\|\bar f\| \le \|f\|$.
+
+*Proof.* For each $x$, $\|\bar f([x])\| = \|f(x)\| \le \|f\|\,\|x\| = \|f\|\,\|[x]\|$. The norm of a bounded homomorphism is the least constant in such a bound (Chapter 2, Section 3). $\square$
+
+::: mathlib
+`SeparationQuotient.norm_liftNormedAddGroupHom_le` · `Mathlib.Analysis.Normed.Group.SeparationQuotient`
+
+`‖liftNormedAddGroupHom f hf‖ ≤ ‖f‖`. The equality also holds, since $\|f(x)\| = \|\bar f([x])\| \le \|\bar f\|\,\|x\|$, but the library states only the bound. The step from a pointwise bound to a bound of the norm is `NormedAddGroupHom.opNorm_le_bound`.
+
+<?decl SeparationQuotient.norm_liftNormedAddGroupHom_le?>
 :::
 
 ::: mathlib

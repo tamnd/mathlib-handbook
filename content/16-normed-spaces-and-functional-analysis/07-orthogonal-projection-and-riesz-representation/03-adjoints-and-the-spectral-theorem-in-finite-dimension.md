@@ -6,10 +6,13 @@ modules:
   - Mathlib.Analysis.InnerProductSpace.Symmetric
   - Mathlib.Analysis.InnerProductSpace.Spectrum
   - Mathlib.Analysis.InnerProductSpace.Rayleigh
+  - Mathlib.Analysis.InnerProductSpace.JointEigenspace
 explains:
   E3: [ContinuousLinearMap.adjoint, ContinuousLinearMap.norm_adjoint_comp_self, LinearMap.IsSymmetric, LinearMap.IsSymmetric.eigenvectorBasis, LinearMap.IsSymmetric.continuous, IsSelfAdjoint.hasEigenvector_of_isLocalExtrOn, LinearMap.IsSymmetric.eigenvectorBasis_apply_self_apply]
-  E2: [ContinuousLinearMap.adjoint_inner_left, ContinuousLinearMap.adjoint_inner_right, ContinuousLinearMap.adjoint_adjoint, ContinuousLinearMap.adjoint_comp, ContinuousLinearMap.apply_norm_sq_eq_inner_adjoint_left, ContinuousLinearMap.isSelfAdjoint_iff', ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric, LinearMap.adjoint, LinearMap.isSymmetric_iff_isSelfAdjoint, LinearMap.IsSymmetric.conj_eigenvalue_eq_self, LinearMap.IsSymmetric.orthogonalFamily_eigenspaces, LinearMap.IsSymmetric.direct_sum_isInternal, LinearMap.IsSymmetric.eigenvalues, LinearMap.IsSymmetric.apply_eigenvectorBasis, LinearMap.IsSymmetric.hasEigenvalue_iSup_of_finiteDimensional]
+  E2: [ContinuousLinearMap.adjoint_inner_left, ContinuousLinearMap.adjoint_inner_right, ContinuousLinearMap.adjoint_adjoint, ContinuousLinearMap.adjoint_comp, ContinuousLinearMap.apply_norm_sq_eq_inner_adjoint_left, ContinuousLinearMap.isSelfAdjoint_iff', ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric, LinearMap.adjoint, LinearMap.isSymmetric_iff_isSelfAdjoint, LinearMap.IsSymmetric.conj_eigenvalue_eq_self, LinearMap.IsSymmetric.orthogonalFamily_eigenspaces, LinearMap.IsSymmetric.direct_sum_isInternal, LinearMap.IsSymmetric.eigenvalues, LinearMap.IsSymmetric.apply_eigenvectorBasis, LinearMap.IsSymmetric.hasEigenvalue_iSup_of_finiteDimensional, LinearMap.IsSymmetric.directSum_isInternal_of_pairwise_commute]
   E1: auto
+lower:
+  LinearMap.IsSymmetric.directSum_isInternal_of_pairwise_commute: "the spectral theorem for a commuting family, by induction on the dimension"
 families: []
 requires: [V07, V13, V16.C01, V16.C02, V16.C03, V16.C06]
 reads_with: ["MIL"]
@@ -142,6 +145,18 @@ So in the coordinates of the eigenvector basis, $T$ multiplies the $i$-th coordi
 `((hT.eigenvectorBasis hn).repr (T v)).ofLp i = (hT.eigenvalues hn i : 𝕜) * ((hT.eigenvectorBasis hn).repr v).ofLp i`. The coordinate map `repr` lands in `EuclideanSpace 𝕜 (Fin n)`, and `ofLp` reads a coordinate.
 
 <?decl LinearMap.IsSymmetric.eigenvectorBasis_apply_self_apply?>
+:::
+
+**Theorem (simultaneous diagonalization).** Let $E$ be a finite dimensional inner product space and $(T_j)_{j \in J}$ a family of symmetric operators on $E$ with $T_i T_j = T_j T_i$ for all $i, j$. For a function $\alpha : J \to \mathbb{K}$, let $E_\alpha$ be the joint eigenspace, the set of $x$ with $T_j x = \alpha(j) x$ for all $j$. Then $E$ is the orthogonal direct sum of the spaces $E_\alpha$. So $E$ has an orthonormal basis of common eigenvectors of all $T_j$.
+
+*Proof.* The spaces $E_\alpha$ and $E_\beta$ for $\alpha \ne \beta$ are orthogonal: they differ at some $j$, and the eigenspaces of the symmetric map $T_j$ for different eigenvalues are orthogonal by the lemma on eigenvalues. It remains to prove that the spaces $E_\alpha$ span $E$, by strong induction on $\dim E$. If each $T_j$ is a multiple $c_j$ of the identity, then $E = E_\alpha$ with $\alpha(j) = c_j$. Otherwise, some $T_k$ has at least two eigenvalues, by the spectral theorem, so each eigenspace $V_\mu$ of $T_k$ has a dimension less than $\dim E$. Each $T_j$ maps $V_\mu$ into itself: if $T_k x = \mu x$, then $T_k T_j x = T_j T_k x = \mu T_j x$. The restrictions to $V_\mu$ are symmetric and commute, so by induction $V_\mu$ is spanned by joint eigenspaces of the restrictions, which are subspaces of the spaces $E_\alpha$. The spaces $V_\mu$ span $E$, by the spectral theorem for $T_k$. $\square$
+
+::: mathlib
+`LinearMap.IsSymmetric.directSum_isInternal_of_pairwise_commute` · `Mathlib.Analysis.InnerProductSpace.JointEigenspace`
+
+For `T : n → Module.End 𝕜 E` with `∀ i, (T i).IsSymmetric` and `Pairwise (Commute on T)`, the statement is `DirectSum.IsInternal (fun α : n → 𝕜 ↦ ⨅ j, eigenspace (T j) (α j))`. The orthogonality of the joint eigenspaces is `LinearMap.IsSymmetric.orthogonalFamily_iInf_eigenspaces`. The index type `n` need not be finite.
+
+<?decl LinearMap.IsSymmetric.directSum_isInternal_of_pairwise_commute?>
 :::
 
 ### Examples

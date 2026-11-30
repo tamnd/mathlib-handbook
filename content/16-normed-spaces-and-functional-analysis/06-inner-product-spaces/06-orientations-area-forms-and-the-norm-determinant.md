@@ -9,6 +9,11 @@ modules:
 explains:
   E2: [Orientation.volumeForm, Orientation.abs_volumeForm_apply_le, OrthonormalBasis.adjustToOrientation, Orientation.areaForm, Orientation.rightAngleRotation, Orientation.kahler_apply_apply, Orientation.inner_sq_add_areaForm_sq, LinearMap.normDet, LinearMap.normDet_sq, dist_sq_of_inner_eq_zero]
   E1: auto
+lower:
+  Orientation.areaForm: "the volume form of a two dimensional space seen as a bilinear map, Orientation.volumeForm in dimension 2"
+  Orientation.rightAngleRotation: "the rotation defined from Orientation.areaForm by the inner product, a construction for the oriented plane"
+  LinearMap.normDet: "a generalized absolute determinant whose content is LinearMap.normDet_sq and LinearMap.hausdorffMeasure_image"
+  LinearMap.normDet_sq: "the form of ContinuousLinearMap.normDet_sq for a finite dimensional codomain"
 families: []
 requires: [V07, V08, V13, V16.C01, V16.C02, V16.C03]
 reads_with: []
@@ -92,7 +97,7 @@ Let $f : U \to V$ be a linear map between inner product spaces over $\mathbb{K}$
 | `LinearIsometry.normDet_eq_one` | an isometry has norm determinant $1$ |
 | `LinearMap.normDet_eq_prod_singularValues` | $\mathrm{normDet}(f)$ is the product of the first $m$ singular values of $f$ |
 
-The proof of `LinearMap.normDet_sq` is a short computation. Let $A$ be the matrix of $f$ from an orthonormal basis of $U$ to an orthonormal basis of the range. Then $A$ is square, the matrix of $f^* f$ is $A^* A$, and $\det(A^* A) = \lvert \det A \rvert^2$. The Gram form follows, because the entries of $A^* A$ are the inner products $\langle f b_i, f b_j \rangle$. The singular values come from Chapter 7.
+The proof of `LinearMap.normDet_sq` is a short computation. Let $A$ be the matrix of $f$ from an orthonormal basis of $U$ to an orthonormal basis of the range. Then $A$ is square, the matrix of $f^* f$ is $A^* A$, and $\det(A^* A) = \lvert \det A \rvert^2$. The Gram form follows, because the entries of $A^* A$ are the inner products $\langle f b_i, f b_j \rangle$. The singular values come from Chapter 7. Section 8 of this chapter proves these formulas and the volume factor in full.
 
 The volume meaning is a theorem on Hausdorff measure. For a real linear map $f : U \to V$ and a set $s \subseteq U$, `LinearMap.euclideanHausdorffMeasure_image_eq_normDet_mul_volume` says that the $m$-dimensional Hausdorff measure of $f(s)$ is $\mathrm{normDet}(f)$ times the volume of $s$. The Hausdorff measure is the subject of Volume 18.
 

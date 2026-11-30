@@ -10,6 +10,8 @@ explains:
   E3: [exists_dual_vector, NormedSpace.inclusionInDoubleDualLi, NormedSpace.norm_le_dual_bound, WeakDual.isCompact_polar]
   E2: [exists_dual_vector', exists_dual_vector'', NormedSpace.double_dual_bound, NormedSpace.inclusionInDoubleDual, SeparatingDual, instSeparatingDual, SeparatingDual.exists_separating_of_ne, WeakDual.isCompact_closedBall]
   E1: auto
+lower:
+  NormedSpace.inclusionInDoubleDual: "the map J of the E3 isometry NormedSpace.inclusionInDoubleDualLi as a bounded linear map, over any nontrivially normed field"
 families: []
 requires: [V07, V13, V16.C01, V16.C02, V16.C04]
 reads_with: ["MIL"]
@@ -94,7 +96,7 @@ Also, if $M \ge 0$ and $|f(x)| \le M\|f\|$ for each $f \in E^*$, then $\|x\| \le
 <?decl NormedSpace.inclusionInDoubleDualLi?>
 :::
 
-Since $E^{**}$ is a Banach space, the closure of $J(E)$ in $E^{**}$ is a completion of $E$. This gives a second construction of the completion of Chapter 4, Section 1. A Banach space $E$ is *reflexive* if $J$ is onto.
+Since $E^{**}$ is a Banach space, the closure of $J(E)$ in $E^{**}$ is a completion of $E$. This gives a second construction of the completion of Chapter 4, Section 1. A Banach space $E$ is *reflexive* if $J$ is onto. Section 4 shows that $J$ is also an embedding for the weak topologies.
 
 **Theorem (distance to a closed subspace).** Let $M$ be a closed subspace of $E$ and $x_0 \notin M$, with $d = \inf_{m \in M} \|x_0 - m\| > 0$. There is $g \in E^*$ with $g|_M = 0$, $\|g\| = 1$ and $g(x_0) = d$.
 

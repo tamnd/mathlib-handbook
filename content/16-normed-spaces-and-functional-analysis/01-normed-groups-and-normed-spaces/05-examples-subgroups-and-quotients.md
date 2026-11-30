@@ -19,6 +19,8 @@ modules:
 explains:
   E2: [Real.norm_eq_abs, AddCircle.norm_eq, AddCircle.norm_le_half_period, mem_nullSubmodule_iff, isClosed_nullSubmodule, SeparationQuotient.norm_normedMk_eq_one, norm_abs_sub_abs, dist_inf_sup]
   E1: auto
+lower:
+  SeparationQuotient.norm_normedMk_eq_one: "the norm of the quotient map SeparationQuotient.normedMk, an isometry on classes, in the case of a point of nonzero norm"
 families: []
 requires: [V04, V07, V13, V15]
 reads_with: []
@@ -63,7 +65,7 @@ A subgroup of a normed group is a normed group with the restricted norm. The mod
 
 Let $M$ be a seminormed group. The *null subgroup* is the set $N = \{x : \|x\| = 0\}$. It is a subgroup by the triangle inequality, and it is closed, because it is the preimage of $\{0\}$ under the continuous function $\|\cdot\|$. The module `Mathlib.Analysis.Normed.Group.NullSubmodule` defines it as `nullAddSubgroup M` and, for a seminormed space over $𝕜$, as the submodule `nullSubmodule 𝕜 E`. The membership lemma `mem_nullSubmodule_iff` states $x \in N \iff \|x\| = 0$, and `isClosed_nullSubmodule` states that $N$ is closed.
 
-The null subgroup is the closure of $\{0\}$. So the quotient $M/N$ is the separation quotient `SeparationQuotient M` of the metric, and Section 4 shows that it is a normed group with $\|[x]\| = \|x\|$. The module `Mathlib.Analysis.Normed.Group.SeparationQuotient` gives the quotient map as a bounded group homomorphism, `SeparationQuotient.normedMk`, and the universal property for bounded homomorphisms.
+The null subgroup is the closure of $\{0\}$. So the quotient $M/N$ is the separation quotient `SeparationQuotient M` of the metric, and Section 4 shows that it is a normed group with $\|[x]\| = \|x\|$. The module `Mathlib.Analysis.Normed.Group.SeparationQuotient` gives the quotient map as a bounded group homomorphism, `SeparationQuotient.normedMk`, and the universal property for bounded homomorphisms. Section 1 states both. The quotient map $\pi$ has $\|\pi(x)\| = \|x\|$, so its norm is at most $1$. If some $x$ has $\|x\| > 0$, then $\|\pi(x)\| / \|x\| = 1$, and the norm of $\pi$ is exactly $1$. This is `SeparationQuotient.norm_normedMk_eq_one`, with the class `NontrivialTopology M` for the point of nonzero norm.
 
 | Lean name | Statement |
 |---|---|
