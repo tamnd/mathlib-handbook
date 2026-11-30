@@ -11,8 +11,28 @@ modules:
   - Mathlib.Topology.OpenPartialHomeomorph.Continuity
   - Mathlib.Topology.OpenPartialHomeomorph.IsImage
 explains:
-  E2: [OpenPartialHomeomorph, PartialHomeomorph, OpenPartialHomeomorph.trans_source, OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm, OpenPartialHomeomorph.map_nhds_eq, OpenPartialHomeomorph.IsImage.iff_preimage_eq, OpenPartialHomeomorph.ofSet_trans, OpenPartialHomeomorph.isOpen_inter_preimage]
+  E2: [OpenPartialHomeomorph, PartialHomeomorph, OpenPartialHomeomorph.trans_source, OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm, OpenPartialHomeomorph.map_nhds_eq, OpenPartialHomeomorph.IsImage.iff_preimage_eq, OpenPartialHomeomorph.ofSet_trans, OpenPartialHomeomorph.isOpen_inter_preimage, OpenPartialHomeomorph.symm, PartialHomeomorph.symm, OpenPartialHomeomorph.EqOnSource, OpenPartialHomeomorph.refl, PartialHomeomorph.refl, OpenPartialHomeomorph.ofSet, Homeomorph.toOpenPartialHomeomorph, Homeomorph.toPartialHomeomorph, Topology.IsOpenEmbedding.toOpenPartialHomeomorph, Topology.IsEmbedding.toPartialHomeomorph, OpenPartialHomeomorph.trans, OpenPartialHomeomorph.IsImage, OpenPartialHomeomorph.prod, OpenPartialHomeomorph.pi, OpenPartialHomeomorph.disjointUnion, OpenPartialHomeomorph.subtypeRestr, OpenPartialHomeomorph.lift_openEmbedding, OpenPartialHomeomorph.const]
   E1: auto
+lower:
+  OpenPartialHomeomorph: "a library device for the charts of manifolds, a homeomorphism between open subsets stored as two total maps; textbooks of general topology use Homeomorph between subspaces instead"
+  OpenPartialHomeomorph.symm: "the inverse of OpenPartialHomeomorph, part of its groupoid API"
+  PartialHomeomorph.symm: "the form of OpenPartialHomeomorph.symm without the openness conditions"
+  OpenPartialHomeomorph.EqOnSource: "the equivalence relation under which the groupoid identities of OpenPartialHomeomorph.trans hold, an API tool"
+  OpenPartialHomeomorph.refl: "the unit of OpenPartialHomeomorph.trans, a special case of Homeomorph.toOpenPartialHomeomorph"
+  PartialHomeomorph.refl: "the form of OpenPartialHomeomorph.refl without the openness conditions"
+  OpenPartialHomeomorph.ofSet: "the identity restricted to an open set, the form of OpenPartialHomeomorph.refl used to restrict by composition"
+  Homeomorph.toOpenPartialHomeomorph: "the coercion of a Homeomorph to OpenPartialHomeomorph with full source and target"
+  Homeomorph.toPartialHomeomorph: "the form of Homeomorph.toOpenPartialHomeomorph without the openness conditions"
+  Topology.IsOpenEmbedding.toOpenPartialHomeomorph: "the passage from Topology.IsOpenEmbedding to OpenPartialHomeomorph with a chosen inverse, an API construction"
+  Topology.IsEmbedding.toPartialHomeomorph: "the form of Topology.IsOpenEmbedding.toOpenPartialHomeomorph for an embedding without open range"
+  OpenPartialHomeomorph.trans: "the composition of OpenPartialHomeomorph, the groupoid operation of its API"
+  OpenPartialHomeomorph.IsImage: "an auxiliary predicate of the API of OpenPartialHomeomorph, the hypothesis of OpenPartialHomeomorph.piecewise"
+  OpenPartialHomeomorph.prod: "a construction of the API of OpenPartialHomeomorph for binary products"
+  OpenPartialHomeomorph.pi: "the form of OpenPartialHomeomorph.prod for a finite family of factors"
+  OpenPartialHomeomorph.disjointUnion: "a special case of OpenPartialHomeomorph.piecewise for disjoint sources and disjoint targets"
+  OpenPartialHomeomorph.subtypeRestr: "the restriction of OpenPartialHomeomorph to an open subspace, a composition with TopologicalSpace.Opens.openPartialHomeomorphSubtypeCoe"
+  OpenPartialHomeomorph.lift_openEmbedding: "a construction of the API of OpenPartialHomeomorph that transports a chart along an open embedding"
+  OpenPartialHomeomorph.const: "a degenerate example of OpenPartialHomeomorph between two isolated points"
 families: []
 requires: [V01]
 reads_with: []
@@ -37,6 +57,14 @@ The library has two structures. A `PartialHomeomorph X Y` is a pair of maps $e :
 
 The structure `PartialHomeomorph X Y` in `Mathlib.Topology.PartialHomeomorph.Defs` extends `PartialEquiv X Y`. A partial equivalence has the fields `PartialEquiv.toFun`, `PartialEquiv.invFun`, `PartialEquiv.source`, `PartialEquiv.target`, and the four fields that say that the maps send the source to the target and back and are inverse there. The partial homeomorphism adds `PartialHomeomorph.continuousOn_toFun` and `PartialHomeomorph.continuousOn_invFun`. The structure `OpenPartialHomeomorph X Y` in `Mathlib.Topology.OpenPartialHomeomorph.Defs` extends `PartialHomeomorph X Y` with the fields `OpenPartialHomeomorph.open_source` and `OpenPartialHomeomorph.open_target`. The projection `OpenPartialHomeomorph.toPartialHomeomorph` forgets the openness.
 
+**Definition (Partial homeomorphism).** Let $X$ and $Y$ be topological spaces. A partial homeomorphism from $X$ to $Y$ consists of maps $e : X \to Y$ and $e^{-1} : Y \to X$ and sets $S \subseteq X$ and $T \subseteq Y$ with these properties: $e(S) \subseteq T$ and $e^{-1}(T) \subseteq S$; $e^{-1}(e(x)) = x$ for $x \in S$ and $e(e^{-1}(y)) = y$ for $y \in T$; $e$ is continuous on $S$ and $e^{-1}$ is continuous on $T$. It is an open partial homeomorphism if $S$ and $T$ are open. Its inverse is the partial homeomorphism with the maps $e^{-1}$ and $e$, the source $T$ and the target $S$.
+
+The conditions say that $e$ restricts to a homeomorphism $S \to T$ with inverse the restriction of $e^{-1}$. The maps are total functions so that a proof can apply them to any point without a proof of membership. The inverse satisfies the same conditions, because the conditions are symmetric in $(e, S)$ and $(e^{-1}, T)$.
+
+- `OpenPartialHomeomorph`: the structure `OpenPartialHomeomorph X Y` of the definition, with open source and open target.
+- `OpenPartialHomeomorph.symm`: the inverse `e.symm`, with source `e.target` and target `e.source`.
+- `PartialHomeomorph.symm`: the inverse of a partial homeomorphism without the openness conditions.
+
 Both structures have a coercion to functions, so a proof writes `e x` and `e.symm y`. The lemmas `OpenPartialHomeomorph.toFun_eq_coe` and `OpenPartialHomeomorph.invFun_eq_coe` move from the fields to the coercion, and the simp normal form uses the coercion. The inverse `OpenPartialHomeomorph.symm` exchanges the source and the target, and `OpenPartialHomeomorph.symm_symm` says that it is an involution. The basic facts are fields or direct consequences.
 
 | Lean name | Statement |
@@ -53,6 +81,14 @@ Both structures have a coercion to functions, so a proof writes `e x` and `e.sym
 
 The extensionality lemma `OpenPartialHomeomorph.ext` asks for three things: the maps agree, the inverses agree, and the sources agree. Values of $e$ outside $S$ are part of the data, so two partial homeomorphisms that agree on $S$ need not be equal. The relation `OpenPartialHomeomorph.EqOnSource` identifies them: $e \approx e'$ if $S = S'$ and $e = e'$ on $S$. It is an equivalence relation, `OpenPartialHomeomorph.eqOnSourceSetoid`, and the notation $e \approx e'$ refers to it. Many identities of the library hold only up to this relation.
 
+**Definition (Equality on the source).** Two open partial homeomorphisms $e$ and $e'$ from $X$ to $Y$ are equal on the source, written $e \approx e'$, if they have the same source $S$ and $e(x) = e'(x)$ for each $x \in S$.
+
+**Proposition.** If $e \approx e'$, then $e$ and $e'$ have the same target $T$, and $e^{-1}(y) = (e')^{-1}(y)$ for each $y \in T$.
+
+*Proof.* The target of $e$ is $e(S)$, and $e(S) = e'(S)$ because the maps agree on $S$. Let $y \in T$. Then $y = e(x)$ for some $x \in S$, and $e^{-1}(y) = x$. Also $y = e'(x)$, so $(e')^{-1}(y) = x$. $\square$
+
+- `OpenPartialHomeomorph.EqOnSource`: the relation `e ≈ e'`, defined by `e.source = e'.source` and `EqOn e e' e.source`.
+
 #### Sources of partial homeomorphisms
 
 Several maps give partial homeomorphisms.
@@ -65,6 +101,24 @@ Several maps give partial homeomorphisms.
 
 For the version without openness, an embedding gives `Topology.IsEmbedding.toPartialHomeomorph`, and a set gives `Set.partialHomeomorphSubtypeCoe`. In the other direction, `OpenPartialHomeomorph.toHomeomorphSourceTarget` restricts $e$ to a homeomorphism of subspaces $S \simeq T$, and `OpenPartialHomeomorph.isOpenEmbedding_restrict` says that the restriction of $e$ to $S$ is an open embedding.
 
+**Definition (Identity and restriction to an open set).** The identity partial homeomorphism of $X$ has $e = e^{-1} = \mathrm{id}_X$ and $S = T = X$. For an open set $s \subseteq X$, the partial homeomorphism $\mathrm{ofSet}\ s$ has $e = e^{-1} = \mathrm{id}_X$ and $S = T = s$.
+
+These are the units of the composition below. The second one restricts a partial homeomorphism to an open set by composition, as in `OpenPartialHomeomorph.ofSet_trans`.
+
+**Proposition.** Let $h : X \to Y$ be a homeomorphism. Then $h$ and $h^{-1}$ with $S = X$ and $T = Y$ form an open partial homeomorphism. Let $f : X \to Y$ be an embedding with $X$ nonempty. Then $f$ is part of a partial homeomorphism with source $X$ and target $f(X)$, and this partial homeomorphism is open if $f$ is an open embedding.
+
+*Proof.* For $h$, the conditions are the properties of a homeomorphism, and $X$ and $Y$ are open. For $f$, fix a point $x_0 \in X$. Let $g(y)$ be the unique $x$ with $f(x) = y$ when $y \in f(X)$, and $g(y) = x_0$ otherwise. Then $g(f(x)) = x$ for each $x$, and $f(g(y)) = y$ for $y \in f(X)$. Since $f$ is an embedding, $f$ is a homeomorphism from $X$ onto the subspace $f(X)$, and $g$ restricted to $f(X)$ is its inverse, so $g$ is continuous on $f(X)$. If $f$ is an open embedding, then $f(X)$ is open, and so the partial homeomorphism is open. $\square$
+
+The point $x_0$ is the reason for the hypothesis that $X$ is nonempty: the map $g$ needs a value outside $f(X)$.
+
+- `OpenPartialHomeomorph.refl`: the identity of `X` as an open partial homeomorphism.
+- `PartialHomeomorph.refl`: the identity of `X` as a partial homeomorphism.
+- `OpenPartialHomeomorph.ofSet`: the identity on an open set `s`, from a proof of `IsOpen s`.
+- `Homeomorph.toOpenPartialHomeomorph`: a homeomorphism `X ≃ₜ Y` as an open partial homeomorphism with source and target `univ`.
+- `Homeomorph.toPartialHomeomorph`: the same as a partial homeomorphism.
+- `Topology.IsOpenEmbedding.toOpenPartialHomeomorph`: the open partial homeomorphism of an open embedding `f`, with the instance `[Nonempty X]`.
+- `Topology.IsEmbedding.toPartialHomeomorph`: the partial homeomorphism of an embedding `f`, with the instance `[Nonempty X]`.
+
 #### Composition
 
 The composition `e.trans e'` of $e : X \to Y$ and $e' : Y \to Z$ is defined on the set of points where both steps make sense. The lemma `OpenPartialHomeomorph.trans_source` gives
@@ -72,6 +126,12 @@ The composition `e.trans e'` of $e : X \to Y$ and $e' : Y \to Z$ is defined on t
 $$\mathrm{source}(e \circ e') = S \cap e^{-1}(S'),$$
 
 and `OpenPartialHomeomorph.trans_target` gives the target $T' \cap (e')^{-1}(T)$, where $(e')^{-1}$ is the inverse map. The source is open by `OpenPartialHomeomorph.isOpen_inter_preimage`: for an open $V \subseteq Y$, the set $S \cap e^{-1}(V)$ is open. The proof of this lemma is short. Since $e$ is continuous on the open set $S$, the preimage of $V$ under the restriction of $e$ to $S$ is open in $S$, so it is $S \cap W$ for an open $W$ of $X$. This set is open in $X$ because $S$ is open. The openness of $S$ is the reason the open version has a good composition.
+
+**Proposition (Composition).** Let $e : X \to Y$ and $e' : Y \to Z$ be open partial homeomorphisms with sources $S, S'$ and targets $T, T'$. Then the maps $e' \circ e$ and $e^{-1} \circ (e')^{-1}$, with the source $S \cap e^{-1}(S')$ and the target $T' \cap (e')^{-1}(T)$, form an open partial homeomorphism from $X$ to $Z$.
+
+*Proof.* The source is open by `OpenPartialHomeomorph.isOpen_inter_preimage`, and the target is open by the same lemma for $(e')^{-1}$. Let $x$ be in the source. Then $e(x) \in T \cap S'$, so $e'(e(x)) \in T'$ and $(e')^{-1}(e'(e(x))) = e(x) \in T$. So $e' \circ e$ maps the source into the target, and $e^{-1}((e')^{-1}(e'(e(x)))) = e^{-1}(e(x)) = x$. The two statements for the target follow in the same way. The map $e$ is continuous on the source and maps it into $S'$, where $e'$ is continuous, so $e' \circ e$ is continuous on the source. The same argument works for the inverse. $\square$
+
+- `OpenPartialHomeomorph.trans`: the composition `e.trans e'`, first `e` and then `e'`.
 
 The algebra of composition holds as in a groupoid, with some identities only up to $\approx$.
 
@@ -96,6 +156,12 @@ The restriction `e.restr s` has source $S \cap \mathrm{int}(s)$, by `OpenPartial
 
 The predicate `OpenPartialHomeomorph.IsImage`, written `e.IsImage s t`, says that $e$ maps $s$ to $t$ inside the source: for each $x \in S$, $e(x) \in t$ if and only if $x \in s$. The lemma `OpenPartialHomeomorph.IsImage.iff_preimage_eq` restates it as $S \cap e^{-1}(t) = S \cap s$. It is a predicate and not a computation of $e(s)$, so it behaves well under the set operations. The module `Mathlib.Topology.OpenPartialHomeomorph.IsImage` proves `OpenPartialHomeomorph.IsImage.symm`, `OpenPartialHomeomorph.IsImage.inter`, `OpenPartialHomeomorph.IsImage.union`, `OpenPartialHomeomorph.IsImage.compl` and the topological forms `OpenPartialHomeomorph.IsImage.closure`, `OpenPartialHomeomorph.IsImage.interior` and `OpenPartialHomeomorph.IsImage.frontier`. The topological forms follow from `OpenPartialHomeomorph.preimage_closure`: on the open set $S$, the preimage of the closure is the closure of the preimage, since $e$ restricted to $S$ is a homeomorphism onto the open set $T$. If $e$ maps $s$ to $t$ and $S \cap s$ is open, then `OpenPartialHomeomorph.IsImage.restr` gives the partial homeomorphism from $S \cap s$ to $T \cap t$. The basic instance is `OpenPartialHomeomorph.isImage_source_target`: $e$ maps $S$ to $T$.
 
+**Definition (Image inside the source).** Let $e$ be an open partial homeomorphism from $X$ to $Y$ with source $S$. The partial homeomorphism $e$ maps $s \subseteq X$ to $t \subseteq Y$ if, for each $x \in S$, $e(x) \in t$ holds if and only if $x \in s$.
+
+The condition gives $e(S \cap s) = T \cap t$, and it is the hypothesis of the gluing of two partial homeomorphisms below.
+
+- `OpenPartialHomeomorph.IsImage`: the predicate `e.IsImage s t` of the definition.
+
 #### Constructions
 
 The module `Mathlib.Topology.OpenPartialHomeomorph.Constructions` gives the standard constructions.
@@ -106,6 +172,24 @@ The module `Mathlib.Topology.OpenPartialHomeomorph.Constructions` gives the stan
 4. `OpenPartialHomeomorph.subtypeRestr` restricts $e$ to an open subspace $U$, as a partial homeomorphism from the type $U$ to $Y$.
 5. `OpenPartialHomeomorph.lift_openEmbedding` extends a partial homeomorphism along an open embedding of its domain.
 6. `OpenPartialHomeomorph.const` maps an isolated point to an isolated point.
+
+**Proposition (Constructions).** Let $e : X \to X'$ and $e' : Y \to Y'$ be open partial homeomorphisms with sources $S, S_Y$ and targets $T, T_Y$.
+
+1. The map $e \times e'$ with source $S \times S_Y$ and target $T \times T_Y$ is an open partial homeomorphism from $X \times Y$ to $X' \times Y'$.
+2. For a finite family $e_i : X_i \to Y_i$ with sources $S_i$, the map $(x_i) \mapsto (e_i(x_i))$ with source $\prod_i S_i$ is an open partial homeomorphism of the products.
+3. Let $e_1, e_2 : X \to Y$ have disjoint sources and disjoint targets. The map equal to $e_1$ on the source of $e_1$ and to $e_2$ elsewhere, with the union of the sources and the union of the targets, is an open partial homeomorphism.
+4. Let $U \subseteq X$ be open and nonempty. The restriction of $e$ to the subspace $U$, with source $U \cap S$, is an open partial homeomorphism from $U$ to $X'$.
+5. Let $f : X \to W$ be an open embedding, and let $X'$ be nonempty. The map $e \circ f^{-1}$ on $f(X)$, with source $f(S)$ and target $T$, extends to an open partial homeomorphism from $W$ to $X'$.
+6. If $\{a\}$ is open in $X$ and $\{b\}$ is open in $Y$, then the map with value $b$, with source $\{a\}$ and target $\{b\}$, is an open partial homeomorphism.
+
+*Proof idea.* In 1 and 2 a product of open sets is open, and a product of maps that are continuous on the factors is continuous on the product. Finiteness is needed in 2, because an infinite product of proper open subsets is not open in the product topology. In 3 the two sources are open and disjoint, so continuity on their union follows from continuity on each of them, and the same holds for the targets. Part 4 is the composition of the inclusion $U \to X$, an open partial homeomorphism by `TopologicalSpace.Opens.openPartialHomeomorphSubtypeCoe`, with $e$. In 5, $f$ is a homeomorphism from $X$ onto the open set $f(X)$, so $f(S)$ is open in $W$ and $e \circ f^{-1}$ is continuous on it. The point of $X'$ gives the values outside $f(X)$. In 6 the conditions are trivial, because a map on a one-point set is continuous. $\square$
+
+- `OpenPartialHomeomorph.prod`: part 1, `e.prod e'`.
+- `OpenPartialHomeomorph.pi`: part 2, with the instance `[Finite ι]`.
+- `OpenPartialHomeomorph.disjointUnion`: part 3, from proofs of `Disjoint e.source e'.source` and `Disjoint e.target e'.target`.
+- `OpenPartialHomeomorph.subtypeRestr`: part 4, for `s : TopologicalSpace.Opens X` and a proof of `Nonempty ↥s`.
+- `OpenPartialHomeomorph.lift_openEmbedding`: part 5, with the instance `[Nonempty Z]` for the target `Z` of `e`, and the source `f '' e.source`.
+- `OpenPartialHomeomorph.const`: part 6, from proofs of `IsOpen {a}` and `IsOpen {b}`.
 
 #### Continuity and neighbourhoods
 

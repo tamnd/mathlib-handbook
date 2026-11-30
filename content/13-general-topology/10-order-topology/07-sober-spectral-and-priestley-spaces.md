@@ -19,6 +19,13 @@ modules:
 explains:
   E2: [QuasiSober, IsGenericPoint, irreducibleSetEquivPoints, TopologicalSpace.NoetherianSpace, QuasiSeparatedSpace, SpectralSpace, IsSpectralMap, constructibleTopology, PriestleySpace, EsakiaHom]
   E1: auto
+lower:
+  QuasiSober: "a hypothesis class of algebraic geometry, used here only through the existence of generic points, with no theorem of its own in this section"
+  IsGenericPoint: "a definition by one equation, the closure of a point, whose first properties have one-line proofs"
+  QuasiSeparatedSpace: "a technical finiteness condition on compact open sets, needed only as one of the axioms of a spectral space"
+  SpectralSpace: "a bundle of five classes, whose main theorem, the theorem of Hochster, belongs to commutative algebra and lies outside this volume"
+  IsSpectralMap: "a condition on preimages of compact open sets, with only the closure under composition as a property"
+  PriestleySpace: "a separation axiom for ordered spaces, used in this volume only as a hypothesis with one consequence, total separation"
 families: []
 requires: [V04, V13.C01, V13.C04, V13.C05, V13.C06]
 reads_with: []
@@ -47,7 +54,7 @@ The type synonym `Specialization α` carries the specialization order of a space
 
 #### Sober spaces and generic points
 
-A point $x$ is a generic point of a set $S$ if $S$ is the closure of $x$. This is `IsGenericPoint x S`. A generic point lies in each open set that meets $S$ (`IsGenericPoint.mem_open_set_iff`), and it specializes to each point of $S$ (`IsGenericPoint.specializes`). A set with a generic point is closed and irreducible (`IsGenericPoint.isClosed`, `IsGenericPoint.isIrreducible`). In a T0 space a set has at most one generic point (`IsGenericPoint.eq`).
+A point $x$ is a generic point of a set $S$ if $S$ is the closure of $x$. This is `IsGenericPoint x S`. A generic point lies in each open set that meets $S$ (`IsGenericPoint.mem_open_set_iff`), and it specializes to each point of $S$ (`IsGenericPoint.specializes`). A set with a generic point is closed and irreducible (`IsGenericPoint.isClosed`, `IsGenericPoint.isIrreducible`). In a T0 space a set has at most one generic point (`IsGenericPoint.eq`). *Proof idea.* The closure of a point is closed, and it is irreducible because the point is irreducible and the closure of an irreducible set is irreducible. If $x$ and $y$ are generic points of $S$, then each lies in the closure of the other, so they have the same closures, and T0 gives $x = y$.
 
 The class `QuasiSober α` says that each irreducible closed set has a generic point. The choice is `IsIrreducible.genericPoint`, and `genericPoint α` is the generic point of an irreducible space. A sober space is a quasi-sober T0 space. In a sober space the points correspond to the irreducible closed sets:
 
@@ -63,13 +70,13 @@ $$\alpha \text{ Noetherian} \iff \text{each subset of } \alpha \text{ is compact
 
 This is `TopologicalSpace.noetherianSpace_iff_isCompact`, and `TopologicalSpace.noetherianSpace_tfae` adds more forms, such as compactness of each open set. *Proof sketch of one direction.* Let each open set be compact, and let $U_0 \subseteq U_1 \subseteq \dots$ be open sets. The union $U$ is open, so compact, and it is covered by finitely many $U_i$. So the chain is stationary, and the complements give the descending chain condition for closed sets. A Noetherian space has finitely many irreducible components (`TopologicalSpace.NoetherianSpace.finite_irreducibleComponents`), and each closed set is a finite union of irreducible closed sets (`TopologicalSpace.NoetherianSpace.exists_finite_set_isClosed_irreducible`). A Hausdorff Noetherian space is finite (`TopologicalSpace.NoetherianSpace.finite`). Subspaces, images and finite unions of Noetherian spaces are Noetherian.
 
-A space is quasi-separated if the intersection of two compact open sets is compact. This is `QuasiSeparatedSpace`, and `IsQuasiSeparated s` is the relative form for a set. A Hausdorff space is quasi-separated (`T2Space.to_quasiSeparatedSpace`), since there compact sets are closed. A Noetherian space is quasi-separated (`NoetherianSpace.to_quasiSeparatedSpace`), since there each set is compact. The property passes to open subspaces (`Topology.IsOpenEmbedding.quasiSeparatedSpace`).
+A space is quasi-separated if the intersection of two compact open sets is compact. This is `QuasiSeparatedSpace`, and `IsQuasiSeparated s` is the relative form for a set. A Hausdorff space is quasi-separated (`T2Space.to_quasiSeparatedSpace`), since there compact sets are closed. A Noetherian space is quasi-separated (`NoetherianSpace.to_quasiSeparatedSpace`), since there each set is compact. The property passes to open subspaces (`Topology.IsOpenEmbedding.quasiSeparatedSpace`). Section 12 of this chapter gives the proofs of these facts and of the criterion for Noetherian spaces.
 
 #### Spectral spaces and spectral maps
 
-A space is prespectral if its compact open sets form a basis. This is `PrespectralSpace`. In a prespectral space the open sets correspond to the ideals of the lattice of compact open sets (`PrespectralSpace.opensEquiv`), and each compact set inside an open set has a compact open set between them (`PrespectralSpace.exists_isCompact_and_isOpen_between`). The class `SpectralSpace` puts together the T0, compact, quasi-sober, quasi-separated and prespectral conditions. An open compact subspace of a spectral space is spectral (`Topology.IsOpenEmbedding.spectralSpace`).
+A space is prespectral if its compact open sets form a basis. This is `PrespectralSpace`. In a prespectral space the open sets correspond to the ideals of the lattice of compact open sets (`PrespectralSpace.opensEquiv`), and each compact set inside an open set has a compact open set between them (`PrespectralSpace.exists_isCompact_and_isOpen_between`). The class `SpectralSpace` puts together the T0, compact, quasi-sober, quasi-separated and prespectral conditions. An open compact subspace of a spectral space is spectral (`Topology.IsOpenEmbedding.spectralSpace`). *Proof idea.* The T0, quasi-sober, quasi-separated and prespectral conditions pass to open subspaces, and compactness is a hypothesis. Section 12 of this chapter gives the details.
 
-A map is spectral if it is continuous and the preimage of each compact open set is compact. This is `IsSpectralMap`, and the bundled maps are `SpectralMap α β`. Spectral maps compose (`IsSpectralMap.comp`), and a proper map is spectral (`IsProperMap.isSpectralMap`). The morphisms of schemes that are quasi-compact are spectral maps on the underlying spaces.
+A map is spectral if it is continuous and the preimage of each compact open set is compact. This is `IsSpectralMap`, and the bundled maps are `SpectralMap α β`. Spectral maps compose (`IsSpectralMap.comp`), since $(g \circ f)^{-1}(W) = f^{-1}(g^{-1}(W))$, and a proper map is spectral (`IsProperMap.isSpectralMap`). The morphisms of schemes that are quasi-compact are spectral maps on the underlying spaces.
 
 The module `Mathlib.Topology.Sets.CompactOpenCovered` defines when a set is a finite union of images of compact open sets under a family of maps (`IsCompactOpenCovered`). If the maps are open and continuous on prespectral spaces, each compact open set in the union of the ranges has this property (`IsCompactOpenCovered.of_isOpenMap`). The notion is used for the covers of the fpqc topology of schemes.
 
@@ -83,13 +90,13 @@ An ordered space is a Priestley space if two points with $x \not\le y$ are separ
 
 $$x \not\le y \implies \exists U \text{ clopen upper set},\ x \in U,\ y \notin U.$$
 
-This is `PriestleySpace`, with the consequences `exists_isClopen_upper_of_not_le` and `exists_isClopen_lower_of_not_le`. A Priestley space is totally separated (`PriestleySpace.toTotallySeparatedSpace`). In Priestley duality the compact Priestley spaces correspond to the bounded distributive lattices: the lattice of a space is the lattice of its clopen upper sets, the type `ClopenUpperSet` of Chapter 1.
+This is `PriestleySpace`, with the consequences `exists_isClopen_upper_of_not_le` and `exists_isClopen_lower_of_not_le`. A Priestley space is totally separated (`PriestleySpace.toTotallySeparatedSpace`). *Proof.* If $x \ne y$, then $x \not\le y$ or $y \not\le x$ by antisymmetry, and the clopen upper set of the definition contains one of the points and not the other. $\square$ In Priestley duality the compact Priestley spaces correspond to the bounded distributive lattices: the lattice of a space is the lattice of its clopen upper sets, the type `ClopenUpperSet` of Chapter 1.
 
 The morphisms of ordered spaces are `ContinuousOrderHom α β`, written `α →Co β`: monotone continuous maps. An Esakia morphism is a continuous order map with the back condition: if $f(a) \le b$, then $b = f(c)$ for some $c \ge a$. This is `EsakiaHom α β`. The order part alone is `PseudoEpimorphism α β`. These maps are the morphisms of Esakia duality between Esakia spaces and Heyting algebras.
 
 #### The hull-kernel topology and points of a frame
 
-Let $T$ be a set of elements of a complete lattice $\alpha$. The hull of $a$ is $\{p \in T : a \le p\}$ (`PrimitiveSpectrum.hull`), and the kernel of $S \subseteq T$ is its infimum (`PrimitiveSpectrum.kernel`). They form a Galois connection (`PrimitiveSpectrum.gc`). If each element of $T$ is inf-prime, the lower topology of Section 6 restricted to $T$ has as open sets the complements of the hulls (`PrimitiveSpectrum.isOpen_iff`). This is the hull-kernel topology. The prime spectrum of a ring and the primitive spectrum of a C*-algebra are examples.
+Let $T$ be a set of elements of a complete lattice $\alpha$. The hull of $a$ is $\{p \in T : a \le p\}$ (`PrimitiveSpectrum.hull`), and the kernel of $S \subseteq T$ is its infimum (`PrimitiveSpectrum.kernel`). They form a Galois connection (`PrimitiveSpectrum.gc`). If each element of $T$ is inf-prime, the lower topology of Section 6 restricted to $T$ has as open sets the complements of the hulls (`PrimitiveSpectrum.isOpen_iff`). This is the hull-kernel topology. The prime spectrum of a ring and the primitive spectrum of a C*-algebra are examples. Section 13 of this chapter proves these facts and the adjunction below.
 
 The module `Mathlib.Topology.Order.Category.FrameAdjunction` gives each complete lattice $L$ a space of points `Locale.PT L`: the frame homomorphisms from $L$ to the lattice of propositions. The open sets are the sets of points that send a fixed $u \in L$ to true (`Locale.PT.isOpen_iff`). The functor `Locale.pt` from locales to topological spaces is a right adjoint of the functor that takes the frame of open sets (`Locale.adjunctionTopToLocalePT`). The spaces for which the unit is a homeomorphism are the sober spaces.
 

@@ -6,11 +6,22 @@ modules:
   - Mathlib.Topology.CompactOpen
   - Mathlib.Topology.ContinuousMap.Bounded.Basic
   - Mathlib.Topology.ContinuousMap.Bounded.Normed
+  - Mathlib.Topology.ContinuousMap.Polynomial
+  - Mathlib.Topology.ContinuousMap.ZeroAtInftyUnitization
 explains:
   E3: [ContinuousMap, ContinuousMap.compactOpen, BoundedContinuousFunction.instCompleteSpace, BoundedContinuousFunction.instNormedSpace]
+  E2: [ContinuousMap.curry, ContinuousMap.uncurry, ContinuousMap.coev, ContinuousMap.prodHomeomorph, ContinuousMap.prodHomeomorph', Polynomial.toContinuousMapOnAlgHom, ZeroAtInftyContinuousMap.toOnePoint]
   E1: auto
+lower:
+  ContinuousMap.curry: "a construction of continuous maps from a map on a product, continuous by the tube lemma in a few lines"
+  ContinuousMap.uncurry: "the inverse construction of ContinuousMap.curry, continuous by the continuity of evaluation"
+  ContinuousMap.coev: "the unit of the currying adjunction, the curried form of the identity of a product"
+  ContinuousMap.prodHomeomorph: "the identification of maps into a product with pairs of maps, for R1 targets, a routine check on subbasic sets"
+  ContinuousMap.prodHomeomorph': "the same identification as ContinuousMap.prodHomeomorph with the R1 hypothesis on the domain"
+  Polynomial.toContinuousMapOnAlgHom: "the algebra map from polynomials to continuous functions on a set, a bundling of the continuity of polynomial functions"
+  ZeroAtInftyContinuousMap.toOnePoint: "the extension by zero of a function that vanishes at infinity, a short continuity check at the new point"
 families: []
-requires: [V04, V13.C01, V13.C02, V13.C03, V13.C05, V13.C07]
+requires: [V04, V05, V13.C01, V13.C02, V13.C03, V13.C05, V13.C07]
 reads_with: []
 lean: []
 mathlib: e54979a532247ae4eb9d5578a8fd40a1bc332101
@@ -27,7 +38,7 @@ Analysis often treats a function as one point of a space of functions. A differe
 
 This section gives the basic definitions and proofs. It defines the bundled continuous maps $C(X, Y)$ and the compact-open topology on them, and computes this topology in simple cases. It then proves that the bounded continuous functions with values in a normed space form a normed space with the supremum norm, and that this space is complete when the target is complete. A complete normed space is a Banach space, so for a complete target $E$ the bounded continuous functions form a Banach space.
 
-Sections 1 and 3 of this chapter describe the library around these objects. This section uses the facts about uniform limits of Chapter 7, Section 6.
+A last part builds continuous maps by currying, into products, from polynomials and by extension to the one-point compactification. Sections 1 and 3 of this chapter describe the library around these objects. This section uses the facts about uniform limits of Chapter 7, Section 6.
 
 ### Definitions
 
@@ -99,6 +110,47 @@ The instance `CompleteSpace (X →ᵇ β)` for a complete pseudometric space `β
 
 Completeness of $Y$ is needed: for $X$ a point, $X \to^b Y$ is a copy of $Y$. Boundedness is needed for the metric: on $\mathbb{R}$ the supremum of $|f(x) - g(x)|$ can be infinite for continuous $f$ and $g$.
 
+#### Currying, products and two constructions
+
+The compact-open topology makes $C(X, Y)$ a good target for maps. The next results build continuous maps into and out of spaces of maps.
+
+**Proposition (Currying).** Let $g \in C(X \times Y, Z)$. The map $\hat g : X \to C(Y, Z)$, $\hat g(x) = g(x, \cdot)$, is continuous.
+
+*Proof.* Let $\hat g(x_0) \in [K, U]$. Then $\{x_0\} \times K$ is in the open set $g^{-1}(U)$. Since $K$ is compact, the tube lemma of Chapter 5 gives an open $V \ni x_0$ with $V \times K \subseteq g^{-1}(U)$. So $\hat g(V) \subseteq [K, U]$, and the subbasic sets are enough. $\square$
+
+- `ContinuousMap.curry`: the map $g \mapsto \hat g$ from `C(X × Y, Z)` to `C(X, C(Y, Z))`, with `ContinuousMap.curry_apply`.
+
+**Proposition (Uncurrying).** Let $Y$ be locally compact and $h \in C(X, C(Y, Z))$. Then $(x, y) \mapsto h(x)(y)$ is continuous on $X \times Y$.
+
+*Proof.* The map is the evaluation $(f, y) \mapsto f(y)$ after $h \times \mathrm{id}_Y$. The evaluation is continuous: if $f(y) \in U$, choose a compact neighbourhood $K$ of $y$ with $f(K) \subseteq U$. Then $[K, U] \times K$ is a neighbourhood of $(f, y)$, and the evaluation maps it into $U$. $\square$
+
+- `ContinuousMap.uncurry`: the inverse construction, with the hypothesis `[LocallyCompactSpace Y]`. When $X$ is also locally compact, the two maps form the homeomorphism `Homeomorph.curry` of Section 1.
+
+**Corollary (Coevaluation).** For each $y \in Y$, the map $x \mapsto (y, x)$ is in $C(X, Y \times X)$, and $y \mapsto (x \mapsto (y, x))$ is continuous from $Y$ to $C(X, Y \times X)$.
+
+*Proof.* This map is $\hat g$ for the identity $g$ of $Y \times X$, so the proposition on currying applies. $\square$
+
+- `ContinuousMap.coev`: the map $y \mapsto (x \mapsto (y, x))$, with `ContinuousMap.continuous_coev`.
+
+**Proposition (Maps into a product).** Suppose that $X$ is an R1 space, or that $Y$ and $Z$ are R1 spaces. The map $f \mapsto (p_1 \circ f, p_2 \circ f)$ is a homeomorphism $C(X, Y \times Z) \cong C(X, Y) \times C(X, Z)$.
+
+*Proof idea.* The map is a bijection by the property of the product, and it is continuous, since $f \mapsto p_i \circ f$ sends $[K, U]$ back to $[K, p_i^{-1}(U)]$. For the inverse, let $f(K) \subseteq W$ with $W$ open in $Y \times Z$. Each point of $f(K)$ has an open box $U \times V$ inside $W$. The R1 hypothesis lets one split $K$ into finitely many compact pieces $K_j$ with $f(K_j)$ in a box $U_j \times V_j$. Then the sets $[K_j, U_j]$ and $[K_j, V_j]$ give a neighbourhood of $(p_1 \circ f, p_2 \circ f)$ whose image is in $[K, W]$.
+
+- `ContinuousMap.prodHomeomorph`: the homeomorphism for R1 targets $Y$ and $Z$.
+- `ContinuousMap.prodHomeomorph'`: the homeomorphism for an R1 domain $X$.
+
+**Proposition (Polynomials as continuous functions).** Let $R$ be a commutative topological semiring and $X \subseteq R$. The map that sends a polynomial $p$ to the function $x \mapsto p(x)$ on $X$ is an algebra homomorphism $R[x] \to C(X, R)$.
+
+*Proof.* A polynomial function is a finite sum of products of constants and the identity, so it is continuous. Evaluation at a point respects sums, products and constants, so the map respects them pointwise. $\square$
+
+- `Polynomial.toContinuousMapOnAlgHom`: the algebra homomorphism, built on `Polynomial.toContinuousMapOn`. Section 2 of this chapter uses its range in the theorem of Weierstrass.
+
+**Proposition (Extension by zero).** Let $X$ be an R1 space, and let $f : X \to R$ be continuous and vanish at infinity. The extension of $f$ by $0$ at the new point $\infty$ of the one-point compactification is continuous.
+
+*Proof.* The space $X$ is open in `OnePoint X`, so the extension is continuous at the points of $X$. Let $U$ be a neighbourhood of $0$. Since $f$ vanishes at infinity, there is a compact $K$ with $f(X \setminus K) \subseteq U$. In an R1 space the closure $\overline{K}$ is compact, so the complement of $\overline{K}$ is a neighbourhood of $\infty$, and the extension maps it into $U$. $\square$
+
+- `ZeroAtInftyContinuousMap.toOnePoint`: the extension as a term of `C(OnePoint X, R)`. Section 4 of this chapter uses it for the unitization of `C₀(X, R)`.
+
 ### Examples
 
 **Example (Bundled maps on the real line).** A polynomial $p(x) = \sum_k a_k x^k$ is continuous, so it gives a term of $C(\mathbb{R}, \mathbb{R})$. The composite of two terms is a term: $x \mapsto \sin(x^2)$ is $\sin \circ p$ with $p(x) = x^2$. The function $\mathrm{sign}$, equal to $-1$, $0$ and $1$ on $(-\infty, 0)$, $\{0\}$ and $(0, \infty)$, is not a term of $C(\mathbb{R}, \mathbb{R})$, since it is not continuous at $0$. It is a term of $C(\mathbb{Z}, \mathbb{R})$ after restriction to $\mathbb{Z}$, since each function on the discrete space $\mathbb{Z}$ is continuous.
@@ -131,7 +183,8 @@ The reference table at the end of the section lists the declarations of the modu
 4. (B) Let $X$ be compact and $Y$ a metric space. Show that the compact-open topology on $C(X, Y)$ is the topology of the metric $d(f, g) = \sup_x d(f(x), g(x))$.
 5. (B) Show that the closed subspace of $\ell^\infty$ of the convergent sequences is complete. Deduce that the space of sequences that tend to $0$ is a Banach space.
 6. (B) Let $Y$ be complete. Show that the set of $f \in X \to^b Y$ with values in a closed set $s \subseteq Y$ is closed, so it is complete.
-7. (C) Show that the series $\sum_n \frac{x^n}{n!}$ converges in $[-R, R] \to^b \mathbb{R}$ for each $R > 0$, and that it converges in $C(\mathbb{R}, \mathbb{R})$ with the compact-open topology. Explain why its partial sums are not in $\mathbb{R} \to^b \mathbb{R}$.
+7. (B) Let $X$ be discrete. Show that currying is a bijection $C(X \times Y, Z) \to C(X, C(Y, Z))$ for all spaces $Y$ and $Z$.
+8. (C) Show that the series $\sum_n \frac{x^n}{n!}$ converges in $[-R, R] \to^b \mathbb{R}$ for each $R > 0$, and that it converges in $C(\mathbb{R}, \mathbb{R})$ with the compact-open topology. Explain why its partial sums are not in $\mathbb{R} \to^b \mathbb{R}$.
 
 ### Notes and history
 

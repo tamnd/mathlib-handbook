@@ -9,6 +9,8 @@ explains:
   E3: [CompactIccSpace, isCompact_pi_infinite, ContinuousOn.image_Icc]
   E2: [CompactIccSpace.isCompact_Icc, ConditionallyCompleteLinearOrder.toCompactIccSpace, unitInterval, isCompact_iff_ultrafilter_le_nhds, Ultrafilter.le_nhds_lim, nhds_pi, isCompact_univ_pi, Pi.compactSpace, IsCompact.prod]
   E1: auto
+lower:
+  isCompact_univ_pi: "the form of the Tychonoff theorem for Set.univ.pi; the section proves it in full and gives E3 to the same statement isCompact_pi_infinite"
 families: []
 requires: [V04, V13.C01, V13.C02, V13.C04]
 reads_with: ["MIL"]

@@ -7,7 +7,7 @@ modules:
   - Mathlib.Topology.Order.IntermediateValue
 explains:
   E3: [IsPreconnected, IsConnected, connectedComponent, ConnectedSpace, intermediate_value_Icc, setOfPred_isPreconnected_eq_of_ordered]
-  E2: [PreconnectedSpace, IsClopen, isClopen_iff, preconnectedSpace_iff_clopen, isPreconnected_closed_iff, IsPreconnected.image, IsConnected.image, isPreconnected_Icc, isConnected_Icc, isPreconnected_iff_ordConnected, IsPreconnected.intermediate_value, IsPreconnected.closure, IsConnected.closure, IsPreconnected.union, isPreconnected_sUnion, IsPreconnected.subset_connectedComponent, isClosed_connectedComponent, isConnected_connectedComponent, TotallyDisconnectedSpace, IsPreconnected.prod]
+  E2: [PreconnectedSpace, IsClopen, isClopen_iff, preconnectedSpace_iff_clopen, isPreconnected_closed_iff, IsPreconnected.image, IsConnected.image, isPreconnected_Icc, isConnected_Icc, isPreconnected_iff_ordConnected, IsPreconnected.closure, IsConnected.closure, IsPreconnected.union, isPreconnected_sUnion, IsPreconnected.subset_connectedComponent, isClosed_connectedComponent, isConnected_connectedComponent, TotallyDisconnectedSpace, IsPreconnected.prod]
   E1: auto
 families: []
 requires: [V04, V13.C01, V13.C02]
@@ -150,7 +150,7 @@ The hypothesis $f(a) \le f(b)$ in the inclusion is only a choice of direction. I
 ::: mathlib
 `intermediate_value_Icc` · `Mathlib.Topology.Order.IntermediateValue`
 
-For `a ≤ b` and `f` continuous on `Icc a b`, the interval `Icc (f a) (f b)` lies in `f '' Icc a b`. The source is any densely ordered conditionally complete linear order, and the target is any linear order with an order closed topology. The form `intermediate_value_Icc'` has `Icc (f b) (f a)`, and `intermediate_value_uIcc` has the unordered interval `Set.uIcc`. The general form `IsPreconnected.intermediate_value` takes a preconnected set in any space.
+For `a ≤ b` and `f` continuous on `Icc a b`, the interval `Icc (f a) (f b)` lies in `f '' Icc a b`. The source is any densely ordered conditionally complete linear order, and the target is any linear order with an order closed topology. The form `intermediate_value_Icc'` has `Icc (f b) (f a)`, and `intermediate_value_uIcc` has the unordered interval `Set.uIcc`. The general form `IsPreconnected.intermediate_value` takes a preconnected set in any space, and Section 6 of this chapter proves it.
 
 <?decl intermediate_value_Icc?>
 :::

@@ -2,6 +2,8 @@
 title: The pseudometric API
 kind: api
 modules:
+  - Mathlib.Topology.MetricSpace.Pseudo.Defs
+  - Mathlib.Topology.MetricSpace.Defs
   - Mathlib.Topology.MetricSpace.Pseudo.Basic
   - Mathlib.Topology.MetricSpace.Pseudo.Lemmas
   - Mathlib.Topology.MetricSpace.Pseudo.Pi
@@ -15,8 +17,26 @@ modules:
   - Mathlib.Topology.MetricSpace.Completion
   - Mathlib.Topology.MetricSpace.BundledFun
 explains:
-  E2: [MetricSpace.ofT0PseudoMetricSpace, Metric.inseparable_iff, Metric.isClosed_of_pairwise_le_dist, dist_le_range_sum_dist, Metric.secondCountable_of_almost_dense_set, dist_pi_lt_iff, PseudoMetric.IsUltra.sup]
+  E2: [MetricSpace.ofT0PseudoMetricSpace, Metric.inseparable_iff, Metric.isClosed_of_pairwise_le_dist, dist_le_range_sum_dist, Metric.secondCountable_of_almost_dense_set, dist_pi_lt_iff, PseudoMetric.IsUltra.sup, Real.pseudoMetricSpace, PseudoMetricSpace.dist_triangle, nnDist_triangle, dist_pos, PseudoMetricSpace.ext, PseudoMetricSpace.ofDistTopology, MetricSpace.ofDistTopology, PseudoMetricSpace.replaceTopology, PseudoMetricSpace.replaceUniformity, PseudoMetricSpace.replaceBornology, MetricSpace.replaceTopology, MetricSpace.replaceUniformity, MetricSpace.replaceBornology, Metric.mk_uniformity_basis, Metric.mk_uniformity_basis_le, Metric.nhds_basis_closedBall, Metric.dense_iff]
   E1: auto
+lower:
+  Real.pseudoMetricSpace: "the instance of the absolute value distance on the real line; Real.metricSpace has E3 in Section 1"
+  PseudoMetricSpace.dist_triangle: "the field of the class; the root lemma dist_triangle is the form that the book uses"
+  nnDist_triangle: "the triangle inequality for the non-negative distance, a coercion of dist_triangle"
+  dist_pos: "a two line consequence of dist_nonneg and dist_eq_zero"
+  PseudoMetricSpace.ext: "an extensionality lemma for the class, used to compare instances"
+  PseudoMetricSpace.ofDistTopology: "a constructor of an instance for a given topology, a tool of the library"
+  MetricSpace.ofDistTopology: "the metric form of PseudoMetricSpace.ofDistTopology"
+  PseudoMetricSpace.replaceTopology: "a constructor that replaces a field by an equal one, a tool for definitional equality"
+  PseudoMetricSpace.replaceUniformity: "a constructor that replaces a field by an equal one, a tool for definitional equality"
+  PseudoMetricSpace.replaceBornology: "a constructor that replaces a field by an equal one, a tool for definitional equality"
+  MetricSpace.replaceTopology: "the metric form of PseudoMetricSpace.replaceTopology"
+  MetricSpace.replaceUniformity: "the metric form of PseudoMetricSpace.replaceUniformity"
+  MetricSpace.replaceBornology: "the metric form of PseudoMetricSpace.replaceBornology"
+  Metric.mk_uniformity_basis: "a criterion for a basis of the uniformity with a short proof"
+  Metric.mk_uniformity_basis_le: "the closed form of Metric.mk_uniformity_basis"
+  Metric.nhds_basis_closedBall: "the closed ball form of Metric.nhds_basis_ball, with a one line proof"
+  Metric.dense_iff: "a direct consequence of Metric.mem_closure_iff"
 families: []
 requires: [V02, V04, V13.C01, V13.C02]
 reads_with: []
@@ -66,6 +86,44 @@ The module `Mathlib.Topology.MetricSpace.Basic` gives the standard instances: `R
 | `Equiv.pseudometricSpace` | the same for a pseudometric |
 
 The last two rows come from `Mathlib.Topology.MetricSpace.TransferInstance`, with `Equiv.dist` for the distance alone. The "comap" forms exist because of the forgetful inheritance of Section 1: when $\gamma$ already has a topology, the induced metric must carry that topology as a field, or the type has two topologies that are equal only by a theorem.
+
+#### The axioms and the structure fields one by one
+
+The class `PseudoMetricSpace` of Section 1 has data fields besides `dist`. This part gives the statements that a user needs to build an instance by hand, or to compare two instances.
+
+**Definition (The distance of $\mathbb{R}$).** The pseudometric structure of $\mathbb{R}$ has $d(x, y) = |x - y|$. The axioms hold: $|x - x| = 0$, $|x - y| = |y - x|$, and $|x - z| \le |x - y| + |y - z|$ by the triangle inequality of the absolute value (`abs_sub_le`). This is the instance `Real.pseudoMetricSpace`, with the formula `Real.dist_eq`. The instance `Real.metricSpace` of Section 1 adds the separation axiom.
+
+**Proposition (The triangle inequality, three forms).** For all $x, y, z$, $d(x, z) \le d(x, y) + d(y, z)$, and the same holds for the non-negative distance.
+
+*Proof.* The first form is an axiom: the field `PseudoMetricSpace.dist_triangle` of the class, restated as the root lemma `dist_triangle` of Section 1. For the non-negative distance `NNDist.nnDist`, the coercion from `ℝ≥0` to `ℝ` preserves sums and the order, and it sends the two sides to the two sides of the first form. This gives `nnDist_triangle`. $\square$
+
+**Proposition (Positive distance).** In a metric space, $0 < d(x, y)$ if and only if $x \ne y$.
+
+*Proof.* By `dist_nonneg`, $d(x, y) \ge 0$, so $0 < d(x, y)$ if and only if $d(x, y) \ne 0$. By `dist_eq_zero`, this holds if and only if $x \ne y$. $\square$
+
+This is `dist_pos`. In a pseudometric space the direction from $x \ne y$ to $0 < d(x, y)$ fails.
+
+**Proposition (Equality of structures).** Two pseudometric structures on one type with the same distance function are equal.
+
+*Proof idea.* Each data field other than `dist` comes with a proof that it equals the structure defined by `dist`: the uniformity by `PseudoMetricSpace.uniformity_dist`, the extended distance and the bornology in the same way. So equal distances give equal fields, and the remaining fields are proofs. $\square$
+
+This is `PseudoMetricSpace.ext`. It is the tool to show that two routes to an instance give the same instance.
+
+**Definition (A structure for a given topology).** Let $\alpha$ have a topology $\tau$, and let $d$ satisfy the axioms of a pseudometric. Assume that a set $U$ is open for $\tau$ if and only if for each $x \in U$ there is $\varepsilon > 0$ with $B(x, \varepsilon) \subseteq U$. Then `PseudoMetricSpace.ofDistTopology` is the pseudometric structure with distance $d$ whose topology is $\tau$ by definition. With the axiom $d(x, y) = 0 \Rightarrow x = y$, `MetricSpace.ofDistTopology` gives a metric structure. The purpose is the case where the topology exists first, for example on a type with an order topology: an instance built from $d$ alone has a second topology that is only provably equal to $\tau$.
+
+**Definition (Replacement of a field).** Let $m$ be a pseudometric structure on a type that already has a topology $U$, and let $h$ be a proof that $U$ is the topology of $m$. Then `PseudoMetricSpace.replaceTopology m h` is a structure with the same distance as $m$ whose topology field is $U$. The forms `PseudoMetricSpace.replaceUniformity` and `PseudoMetricSpace.replaceBornology` replace the uniformity and the bornology in the same way, and `MetricSpace.replaceTopology`, `MetricSpace.replaceUniformity` and `MetricSpace.replaceBornology` are the metric forms. The result is equal to $m$ by `PseudoMetricSpace.ext`, but its fields are equal to the old fields by definition. This is the remedy of Section 1 for the problem of two topologies on one type.
+
+**Proposition (Bases of the uniformity).** Let $f : \beta \to \mathbb{R}$ and a predicate $p$ on $\beta$ satisfy: $f(i) > 0$ when $p(i)$, and for each $\varepsilon > 0$ there is $i$ with $p(i)$ and $f(i) \le \varepsilon$. Then the sets $\{(x, y) : d(x, y) < f(i)\}$ for $p(i)$ form a basis of the uniformity, and so do the sets $\{(x, y) : d(x, y) \le f(i)\}$.
+
+*Proof.* The sets $V_\varepsilon = \{d < \varepsilon\}$, $\varepsilon > 0$, form a basis (`Metric.uniformity_basis_dist`). Each set $\{d < f(i)\}$ is such a set. Each $V_\varepsilon$ contains $\{d < f(i)\}$ and $\{d \le f(i)\}$ for an $i$ with $f(i) \le \varepsilon / 2$. Each $\{d \le f(i)\}$ contains $V_{f(i)}$. $\square$
+
+These are `Metric.mk_uniformity_basis` and `Metric.mk_uniformity_basis_le`. With $f(n) = 1/(n+1)$ on $\mathbb{N}$, they give a countable basis of the uniformity.
+
+**Proposition (Closed balls and density).** The closed balls $\bar B(x, \varepsilon)$ with $\varepsilon > 0$ form a basis of $\mathcal{N}(x)$. A set $s$ is dense if and only if each ball $B(x, r)$ with $r > 0$ meets $s$.
+
+*Proof.* For the basis: $B(x, \varepsilon) \subseteq \bar B(x, \varepsilon)$, and $\bar B(x, \varepsilon / 2) \subseteq B(x, \varepsilon)$, so the two families give the same filter. For density: $s$ is dense if and only if each $x$ is in $\overline{s}$, and by `Metric.mem_closure_iff` this holds if and only if each ball around each $x$ meets $s$. $\square$
+
+These are `Metric.nhds_basis_closedBall` and `Metric.dense_iff`.
 
 A set whose points are uniformly far apart is closed. The lemma `Metric.isClosed_of_pairwise_le_dist` states: if $\varepsilon > 0$ and $d(x, y) \ge \varepsilon$ for all distinct $x, y \in s$, then $s$ is closed. Proof: let $x \in \bar s$. The ball $B(x, \varepsilon/2)$ contains at most one point of $s$, since two such points have distance less than $\varepsilon$. It contains at least one point $y$, since $x \in \bar s$. If $y \ne x$, then the ball of radius $\min(\varepsilon/2, d(x, y))$ around $x$ misses $s$, which contradicts $x \in \bar s$. So $x = y \in s$. The companions `Metric.isClosedEmbedding_of_pairwise_le_dist` and `Metric.isUniformEmbedding_bot_of_pairwise_le_dist` say that such a family is a closed embedding of a discrete space.
 

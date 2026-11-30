@@ -3,9 +3,13 @@ title: Inseparable points, specialization and the Kolmogorov quotient
 kind: api
 modules:
   - Mathlib.Topology.Inseparable
+  - Mathlib.Topology.Defs.Filter
 explains:
-  E2: [specializes_tfae, Specializes.antisymm, inseparable_iff_closure_eq, SeparationQuotient.mk_eq_mk, SeparationQuotient.lift, Continuous.specialization_monotone, IsClosedMap.specializingMap, stableUnderSpecialization_iff_Union_eq]
+  E2: [specializes_tfae, Specializes.antisymm, inseparable_iff_closure_eq, SeparationQuotient.mk_eq_mk, SeparationQuotient.lift, Continuous.specialization_monotone, IsClosedMap.specializingMap, stableUnderSpecialization_iff_Union_eq, Specializes, SeparationQuotient]
   E1: auto
+lower:
+  Specializes: "the preorder nhds x le nhds y on the points, trivial in a T1 space; specializes_tfae gives its usable forms"
+  SeparationQuotient: "the T0 quotient of a space, used to reduce a statement to T0Space; SeparationQuotient.mk_eq_mk and SeparationQuotient.lift carry its API"
 families: []
 requires: [V04, V13.C01, V13.C02]
 reads_with: []
@@ -23,6 +27,32 @@ reviewed_by: []
 Section 1 of this chapter defines the axiom $T_0$: two points with the same neighbourhoods are equal. Before a space satisfies $T_0$, two relations between its points carry information. The point $x$ *specializes* to $y$ when each neighbourhood of $y$ contains $x$, that is, when $\mathcal{N}(x) \le \mathcal{N}(y)$ as filters. The points are *inseparable* when $\mathcal{N}(x) = \mathcal{N}(y)$. In a $T_1$ space both relations are the equality, so a student of analysis never sees them. In algebraic geometry they are everywhere: in the spectrum of a ring, the generic point of an irreducible closed set specializes to each of its closed points.
 
 The module `Mathlib.Topology.Inseparable` holds the theory of the two relations. It gives many equivalent forms of each relation, the behaviour under continuous maps, products and subtypes, the sets that are stable under specialization, the maps that lift specializations, and the Kolmogorov quotient `SeparationQuotient X`, which identifies inseparable points. The definitions themselves are in `Mathlib.Topology.Defs.Filter`. The section needs the neighbourhood filters of Chapter 2 and the closure of Chapter 1.
+
+### Definitions
+
+**Definition (Specialization).** Let $X$ be a topological space and $x, y \in X$. The point $x$ specializes to $y$, written $x \rightsquigarrow y$, if $\mathcal{N}(x) \le \mathcal{N}(y)$, that is, if each neighbourhood of $y$ is a neighbourhood of $x$.
+
+The relation is a preorder on $X$. It says that $y$ is a limit of the constant sequence at $x$, and it is equivalent to $y \in \overline{\{x\}}$. In a $T_1$ space it is the equality.
+
+::: mathlib
+`Specializes` · `Mathlib.Topology.Defs.Filter`
+
+`Specializes x y` has the notation `x ⤳ y` and is defined as `𝓝 x ≤ 𝓝 y`. The closure form is `specializes_iff_mem_closure`.
+
+<?decl Specializes?>
+:::
+
+**Definition (Kolmogorov quotient).** Two points $x, y$ are inseparable if $\mathcal{N}(x) = \mathcal{N}(y)$. The Kolmogorov quotient of $X$ is the quotient of $X$ by this equivalence relation, with the quotient topology.
+
+The quotient is a $T_0$ space, and the open sets of $X$ are the preimages of the open sets of the quotient. So a statement about open sets of $X$ can be proved on the quotient with the axiom $T_0$.
+
+::: mathlib
+`SeparationQuotient` · `Mathlib.Topology.Defs.Filter`
+
+`SeparationQuotient X` is the quotient of `X` by the setoid `inseparableSetoid X` of the relation `Inseparable`. The projection `SeparationQuotient.mk` and its library are in `Mathlib.Topology.Inseparable`.
+
+<?decl SeparationQuotient?>
+:::
 
 ### The library around it
 

@@ -8,9 +8,14 @@ modules:
   - Mathlib.Topology.Connected.CardComponents
   - Mathlib.Topology.Clopen
   - Mathlib.Topology.ClopenBox
+  - Mathlib.Topology.Connected.Clopen
 explains:
-  E2: [locallyConnectedSpace_iff_connected_subsets, isOpen_connectedComponent, instDiscreteTopologyConnectedComponentsOfLocallyConnectedSpace, totallyDisconnectedSpace_iff_connectedComponent_singleton, Continuous.connectedComponentsLift, totallySeparatedSpace_iff_exists_isClopen, isClopen_iff_frontier_eq_empty, TopologicalSpace.Clopens.exists_finset_eq_sup_prod, IsOpenMap.finite_connectedComponents_of_finite_preimage_singleton]
+  E2: [locallyConnectedSpace_iff_connected_subsets, isOpen_connectedComponent, instDiscreteTopologyConnectedComponentsOfLocallyConnectedSpace, totallyDisconnectedSpace_iff_connectedComponent_singleton, Continuous.connectedComponentsLift, totallySeparatedSpace_iff_exists_isClopen, isClopen_iff_frontier_eq_empty, TopologicalSpace.Clopens.exists_finset_eq_sup_prod, IsOpenMap.finite_connectedComponents_of_finite_preimage_singleton, ConnectedComponents, IsClopen.biUnion_connectedComponent_eq]
   E1: auto
+lower:
+  ConnectedComponents: "the quotient of a space by the relation of the same component; the section defines it and states its universal property, and Section 1 has the theory of components"
+  IsClopen.biUnion_connectedComponent_eq: "a short consequence of the fact that a clopen set contains the component of each of its points, with its proof here"
+  IsOpenMap.finite_connectedComponents_of_finite_preimage_singleton: "a corollary of IsOpenMap.enatCard_connectedComponents_le_encard_preimage_singleton, applied on each component of the target"
 families: []
 requires: [V04, V13.C01, V13.C02, V13.C04, V13.C05]
 reads_with: []
@@ -80,6 +85,28 @@ Maps into a totally disconnected space are constant on components. The statement
 
 #### The space of components
 
+**Definition (Space of components).** Let $X$ be a topological space. Two points $x, y \in X$ are in the same component if $\operatorname{connectedComponent}(x) = \operatorname{connectedComponent}(y)$. This is an equivalence relation. The *space of components* of $X$ is the quotient of $X$ by this relation, with the quotient topology. Its points are the connected components of $X$.
+
+::: mathlib
+`ConnectedComponents` · `Mathlib.Topology.Connected.Clopen`
+
+`ConnectedComponents X` is the quotient type of the setoid `connectedComponentSetoid X`. The map from $X$ is `ConnectedComponents.mk`, which is also a coercion.
+
+<?decl ConnectedComponents?>
+:::
+
+**Proposition (A clopen set is a union of components).** Let $Z \subseteq X$ be clopen. Then $Z = \bigcup_{x \in Z} \operatorname{connectedComponent}(x)$.
+
+*Proof.* Let $x \in Z$ and let $C$ be the component of $x$. The sets $C \cap Z$ and $C \setminus Z$ are open in $C$, they are disjoint, and they cover $C$. The set $C$ is connected and $x \in C \cap Z$, so $C \setminus Z$ is empty, and $C \subseteq Z$. This is `IsClopen.connectedComponent_subset`. So the union is a subset of $Z$. Each $x \in Z$ is in its own component, so $Z$ is a subset of the union. $\square$
+
+::: mathlib
+`IsClopen.biUnion_connectedComponent_eq` · `Mathlib.Topology.Connected.Clopen`
+
+The proposition, as `⋃ x ∈ Z, connectedComponent x = Z`. So the image of a clopen set in `ConnectedComponents X` has the clopen set as its preimage.
+
+<?decl IsClopen.biUnion_connectedComponent_eq?>
+:::
+
 The quotient `ConnectedComponents X` uses the setoid `connectedComponentSetoid X`. The coercion from $X$ is continuous (`ConnectedComponents.continuous_coe`) and a quotient map (`ConnectedComponents.isQuotientMap_coe`). Two points have the same image if and only if they have the same component (`ConnectedComponents.coe_eq_coe`). The instance `ConnectedComponents.totallyDisconnectedSpace` makes the quotient totally disconnected. A compact space has a compact space of components by `instCompactSpaceConnectedComponents`, and `ConnectedComponents.discreteTopology_iff` says that the quotient is discrete if and only if each component is open.
 
 The universal property has two parts. A continuous map $f : X \to Y$ into a totally disconnected space factors through the quotient as `Continuous.connectedComponentsLift`, with `Continuous.connectedComponentsLift_comp_coe` and `Continuous.connectedComponentsLift_unique`. Each continuous map $X \to Y$ induces `Continuous.connectedComponentsMap` between the spaces of components.
@@ -88,7 +115,7 @@ The universal property has two parts. A continuous map $f : X \to Y$ into a tota
 
 *Proof sketch.* By `ConnectedComponents.discreteTopology_iff`, it is sufficient to show that each component is open. Let $y$ be a point of the component $C$ of $x$. Since $X$ is locally connected, $y$ has a connected open neighborhood $V$. Then $V \cup C$ is connected, so $V \subseteq C$. Thus $C$ is a neighborhood of each of its points.
 
-The module `Mathlib.Topology.Connected.CardComponents` counts components with open and closed maps. Let $f : X \to Y$ be open, closed and continuous, with $Y$ connected. Then each fiber meets each component of $X$, so `IsOpenMap.enatCard_connectedComponents_le_encard_preimage_singleton` bounds the number of components of $X$ by the size of any fiber. The form `IsOpenMap.finite_connectedComponents_of_finite_preimage_singleton` gives finitely many components of $X$ when $Y$ has finitely many components and the fibers are finite. Covering maps with finite fibers, which Volume 27 describes, are an application.
+The module `Mathlib.Topology.Connected.CardComponents` counts components with open and closed maps. Let $f : X \to Y$ be open, closed and continuous, with $Y$ connected. Then each fiber meets each component of $X$, so `IsOpenMap.enatCard_connectedComponents_le_encard_preimage_singleton` bounds the number of components of $X$ by the size of any fiber. The form `IsOpenMap.finite_connectedComponents_of_finite_preimage_singleton` gives finitely many components of $X$ when $Y$ has finitely many components and the fibers are finite. Covering maps with finite fibers, which Volume 27 describes, are an application. Section 6 of this chapter proves the bound.
 
 #### Common errors
 

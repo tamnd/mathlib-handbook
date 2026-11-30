@@ -7,8 +7,10 @@ modules:
   - Mathlib.Order.Filter.FilterProduct
   - Mathlib.Order.Filter.Ring
 explains:
-  E2: [Filter.Germ, Filter.Germ.coe_eq, Filter.Germ.const, Filter.Germ.map, Filter.Germ.compTendsto, Filter.Germ.coe_tendsto, Filter.Germ.liftRel_coe, Filter.Germ.coe_le, Filter.Germ.coe_lt, Filter.EventuallyLE.mul_le_mul]
+  E2: [Filter.Germ, Filter.Germ.coe_eq, Filter.Germ.const, Filter.Germ.map, Filter.Germ.compTendsto, Filter.Germ.coe_tendsto, Filter.Germ.liftRel_coe, Filter.Germ.coe_le, Filter.Germ.coe_lt, Filter.EventuallyLE.mul_le_mul, Filter.Product]
   E1: auto
+lower:
+  Filter.Product: "the dependent form of Filter.Germ: the quotient by the setoid Filter.productSetoid; the book uses the constant case"
 families: []
 requires: [V04, V05, V06, V13.C01]
 reads_with: []
@@ -78,7 +80,11 @@ The module `Mathlib.Order.Filter.FilterProduct` treats the germs along an ultraf
 
 This is `Filter.Germ.instField`, with `Filter.Germ.instDivisionRing`. In the same way, a linear order on $\beta$ gives a linear order on the germs (`Filter.Germ.instLinearOrder`): of the two sets $\{f \le g\}$ and $\{g < f\}$, one is in $\varphi$. The strict order is computed pointwise only for an ultrafilter: `Filter.Germ.coe_lt` says that $\uparrow f < \uparrow g$ if and only if eventually $f(x) < g(x)$. A linear ordered field such as $\mathbb{R}$ gives an ordered field of germs (`Filter.Germ.instIsStrictOrderedRing`), and the hyperreals are this field for the hyperfilter on $\mathbb{N}$.
 
-The type `Filter.Product l ε` is the dependent form: the quotient of $\prod_a \varepsilon(a)$ by eventual equality, through the setoid `Filter.productSetoid`.
+**Definition (Filter product).** Let $l$ be a filter on $\alpha$ and let $\varepsilon(a)$ be a type for each $a \in \alpha$. The filter product of the family $\varepsilon$ along $l$ is the quotient of $\prod_{a} \varepsilon(a)$ by the relation $f \sim g$ if and only if eventually $f(a) = g(a)$ along $l$.
+
+The relation is an equivalence relation for the same reason as for germs: the set where $f = g$ and the set where $g = h$ are both large, so their intersection is large, and on it $f = h$. When all the types $\varepsilon(a)$ are one type $\beta$, the filter product is the type of germs of functions $\alpha \to \beta$ along $l$. For an ultrafilter $l$, it is the ultraproduct of the family, a basic construction of model theory.
+
+The type `Filter.Product l ε` is this quotient, through the setoid `Filter.productSetoid`, and the germs `Filter.Germ` are its constant case.
 
 #### Common errors
 

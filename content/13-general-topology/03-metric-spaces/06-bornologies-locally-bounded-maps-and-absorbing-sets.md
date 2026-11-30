@@ -2,14 +2,20 @@
 title: Bornologies, locally bounded maps and absorbing sets
 kind: api
 modules:
+  - Mathlib.Topology.Bornology.Basic
   - Mathlib.Topology.Bornology.Constructions
   - Mathlib.Topology.Bornology.Hom
   - Mathlib.Topology.Bornology.Real
   - Mathlib.Topology.Bornology.Absorbs
   - Mathlib.Topology.Baire.Absorbent
 explains:
-  E2: [Bornology.isBounded_prod, Bornology.forall_isBounded_image_eval_iff, Bornology.cobounded_prod, Bornology.induced, LocallyBoundedMap, LocallyBoundedMap.ofMapBounded, Absorbs, Absorbent, absorbent_iff_forall_absorbs_singleton, Absorbent.interior_nonempty]
+  E2: [Bornology.isBounded_prod, Bornology.forall_isBounded_image_eval_iff, Bornology.cobounded_prod, Bornology.induced, LocallyBoundedMap, LocallyBoundedMap.ofMapBounded, Absorbs, Absorbent, absorbent_iff_forall_absorbs_singleton, Absorbent.interior_nonempty, Bornology.IsCobounded, Bornology.cofinite]
   E1: auto
+lower:
+  Absorbs: "a definition of the bornology library that serves topological vector spaces; Volume 16 uses it, and the section gives the definition with its basic rules"
+  Absorbent: "the pointwise form of Absorbs, a one line definition"
+  Bornology.IsCobounded: "the complement form of Bornology.IsBounded, a one line definition"
+  Bornology.cofinite: "the smallest bornology, a definition that is not an instance and that the book uses only as an example"
 families: []
 requires: [V04, V05, V13.C01, V13.C02]
 reads_with: []
@@ -33,6 +39,14 @@ The section uses filters from Chapter 2, the Baire spaces of Section 2, and grou
 ### The library around it
 
 #### Bornologies on constructions
+
+**Definition (Cobounded set).** Let $\alpha$ carry a bornology. A set $s \subseteq \alpha$ is *cobounded* if its complement $\alpha \setminus s$ is bounded.
+
+Mathlib stores a bornology by its cobounded sets, because they form a filter, `Bornology.cobounded α`. The statement that $s$ is cobounded is `Bornology.IsCobounded s`, and `Bornology.isCobounded_def` says that it means $s \in$ `cobounded α`. The complement rules are `Bornology.isBounded_compl_iff` and `Bornology.isCobounded_compl_iff`. With this filter, "$f(x) \to \infty$" in a metric space is the statement `Tendsto f l (cobounded β)`.
+
+**Definition (Cofinite bornology).** On a type $\alpha$, the *cofinite bornology* is the bornology whose bounded sets are the finite sets.
+
+The axioms of a bornology ask that each finite set is bounded, so the cofinite bornology is the smallest bornology on $\alpha$. Its cobounded filter is `Filter.cofinite`. It is the definition `Bornology.cofinite`, and it is not an instance, because a type such as `ℕ` also has the bornology of its metric, in which each set with an upper bound is bounded.
 
 The module `Mathlib.Topology.Bornology.Constructions` gives the instances `Prod.instBornology`, `Pi.instBornology` and `instBornologySubtype`, and the type synonyms `instBornologyOrderDual`, `instBornologyAdditive` and `instBornologyMultiplicative`. The cobounded filters are:
 
@@ -67,8 +81,10 @@ The name means locally bounded in the sense of bornologies. It does not mean a m
 
 The module `Mathlib.Topology.Bornology.Absorbs` takes a type $M$ with a bornology that acts on $\alpha$. The definitions are:
 
-- `Absorbs M s t`: for each $a$ in a cobounded set of $M$, $t \subseteq a \cdot s$. For a normed field, this means that $t \subseteq a \cdot s$ for each $a$ of sufficiently large norm. The unfolded form is `Absorbs.eventually`;
-- `Absorbent M s`: $s$ absorbs each point, `absorbent_iff_forall_absorbs_singleton`.
+**Definition (Absorbing set).** Let $M$ carry a bornology and act on $\alpha$, and let $s, t \subseteq \alpha$. The set $s$ *absorbs* $t$ if there is a cobounded set $A \subseteq M$ with $t \subseteq a \cdot s$ for each $a \in A$. The set $s$ is *absorbent* if it absorbs each one-point set $\{x\}$.
+
+For a normed field $M$, the cobounded sets contain the sets $\{a : \|a\| > R\}$, so $s$ absorbs $t$ when $t \subseteq a \cdot s$ for each $a$ of sufficiently large norm. The purpose of the definitions is the theory of topological vector spaces: each neighbourhood of $0$ is absorbent, and a set is bounded in the sense of von Neumann when each neighbourhood of $0$ absorbs it. The Lean names are `Absorbs M s t`, with the unfolded form `Absorbs.eventually`, and `Absorbent M s`, with `absorbent_iff_forall_absorbs_singleton`.
+
 
 For a group with zero, `absorbs_iff_eventually_cobounded_mapsTo` gives the form with $a^{-1} \cdot x$: eventually, $a^{-1}$ maps $t$ into $s$. The form `absorbent_iff_inv_smul` is the same for points. The filter `Filter.absorbing G₀ u` has as its sets the sets that absorb $u$, with `Filter.mem_absorbing`.
 

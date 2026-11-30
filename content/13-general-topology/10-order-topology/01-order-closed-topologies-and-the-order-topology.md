@@ -16,6 +16,8 @@ modules:
 explains:
   E2: [OrderClosedTopology, isClosed_le, le_of_tendsto_of_tendsto, nhds_eq_order, tendsto_order, Filter.Tendsto.squeeze, order_separated, OrderTopology.t5Space, isBounded_iff_bddBelow_bddAbove]
   E1: auto
+lower:
+  OrderClosedTopology: "a hypothesis class whose content is the closedness of one set in the product, and whose main use is in the statement of limit lemmas"
 families: []
 requires: [V04, V13.C01, V13.C02, V13.C04]
 reads_with: []

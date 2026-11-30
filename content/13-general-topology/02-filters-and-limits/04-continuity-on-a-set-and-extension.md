@@ -5,9 +5,12 @@ modules:
   - Mathlib.Topology.ContinuousOn
   - Mathlib.Topology.ExtendFrom
   - Mathlib.Topology.DenseEmbedding
+  - Mathlib.Topology.Defs.Filter
 explains:
-  E2: [continuousOn_iff_continuous_domRestrict, ContinuousOn.comp, continuous_of_cover_nhds, ContinuousOn.union_of_isClosed, IsDenseInducing, IsDenseInducing.extend_eq, IsDenseInducing.continuous_extend, isClosed_property, continuous_extendFrom]
+  E2: [continuousOn_iff_continuous_domRestrict, ContinuousOn.comp, continuous_of_cover_nhds, ContinuousOn.union_of_isClosed, IsDenseInducing, IsDenseInducing.extend_eq, IsDenseInducing.continuous_extend, isClosed_property, continuous_extendFrom, ContinuousOn]
   E1: auto
+lower:
+  ContinuousOn: "the conjunction of ContinuousWithinAt over the points of a set; continuousOn_iff_continuous_domRestrict reduces it to the E3 notion Continuous on the subspace"
 families: []
 requires: [V01, V04, V13.C01]
 reads_with: []
@@ -25,6 +28,20 @@ reviewed_by: []
 Analysis often meets a function that is continuous only on a part of its domain. The function $x \mapsto 1/x$ on $\mathbb{R}$ is continuous on $\mathbb{R} \setminus \{0\}$, and the function $\sqrt{x}$ is continuous on $[0, \infty)$. Mathlib keeps such a function on the whole type and adds a set to the predicate: `ContinuousOn f s` says that $f$ is continuous on $s$ for the subspace topology of $s$. Section 2 defined the pointwise form `ContinuousWithinAt f s x`, the limit `Tendsto f (𝓝[s] x) (𝓝 (f x))` along the filter `𝓝[s] x` of neighbourhoods of $x$ within $s$.
 
 This section describes the library around these two predicates in `Mathlib.Topology.ContinuousOn`. It then treats the converse problem: a function is given on a part of a space, and the task is to extend it continuously to the whole space. The module `Mathlib.Topology.DenseEmbedding` solves this problem along a dense inducing map, and the module `Mathlib.Topology.ExtendFrom` solves it from a dense subset. The completion of Chapter 7 uses these extensions.
+
+### Definitions
+
+**Definition (Continuity on a set).** Let $f : X \to Y$ and $s \subseteq X$. The map $f$ is continuous on $s$ if it is continuous within $s$ at each point $x \in s$: for each $x \in s$ and each neighbourhood $V$ of $f(x)$ there is a neighbourhood $U$ of $x$ with $f(U \cap s) \subseteq V$.
+
+The definition lets a function on the whole type be continuous on the part where it behaves well, as $x \mapsto 1/x$ on $\mathbb{R} \setminus \{0\}$. It is equivalent to the continuity of the restriction of $f$ to the subspace $s$, by the equivalence in the first part of the library below. A continuous map is continuous on each set, and continuity on $X$ is continuity.
+
+::: mathlib
+`ContinuousOn` · `Mathlib.Topology.Defs.Filter`
+
+`ContinuousOn f s` is `∀ x ∈ s, ContinuousWithinAt f s x`. The rules `Continuous.continuousOn`, `continuousOn_univ` and `ContinuousOn.mono` give the first properties, and `ContinuousOn.continuousAt` gives continuity at a point of $s$ when $s$ is a neighbourhood of the point.
+
+<?decl ContinuousOn?>
+:::
 
 ### The library around it
 

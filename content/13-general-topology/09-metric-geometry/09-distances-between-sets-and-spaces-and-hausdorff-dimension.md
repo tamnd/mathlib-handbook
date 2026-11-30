@@ -7,7 +7,10 @@ modules:
   - Mathlib.Topology.MetricSpace.HausdorffDimension
 explains:
   E3: [Metric.hausdorffEDist, GromovHausdorff.GHSpace, dimH]
+  E2: [IsometryEquiv]
   E1: auto
+lower:
+  IsometryEquiv: "a bijective isometry, a direct definition whose role here is the notion of sameness for the Gromov-Hausdorff space"
 families: []
 requires: [V13.C01, V13.C03, V13.C05]
 reads_with: []
@@ -45,6 +48,12 @@ The definition for a `PseudoEMetricSpace`, with values in `ℝ≥0∞`, as `(⨆
 
 <?decl Metric.hausdorffEDist?>
 :::
+
+**Definition (Isometric equivalence).** Let $X$ and $Y$ be metric spaces. An isometric equivalence $f : X \to Y$ is a bijection with $d(f(x), f(y)) = d(x, y)$ for all $x, y \in X$. The spaces $X$ and $Y$ are *isometric* if there is an isometric equivalence $X \to Y$.
+
+An isometric equivalence keeps all metric data, so isometric spaces are the same for metric geometry. The inverse of an isometric equivalence and the composition of two of them are again isometric equivalences, so to be isometric is an equivalence relation, and its classes are the isometry classes below.
+
+- `IsometryEquiv`: the structure of bijective isometries `X ≃ᵢ Y` between extended pseudometric spaces. It extends `Equiv` with the field `IsometryEquiv.isometry_toFun`, and `IsometryEquiv.symm` is the inverse. Section 1 of this chapter lists its library.
 
 **Definition (Gromov-Hausdorff distance and space).** Let $X$ and $Y$ be nonempty compact metric spaces. Their Gromov-Hausdorff distance is
 

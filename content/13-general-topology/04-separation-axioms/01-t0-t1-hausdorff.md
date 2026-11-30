@@ -14,8 +14,12 @@ modules:
   - Mathlib.Topology.SmallInductiveDimension
 explains:
   E3: [T0Space, T1Space, T2Space]
-  E2: [Inseparable, t0Space_iff_inseparable, T1Space.t1, isClosed_singleton, t1Space_iff_exists_open, T1Space.t0Space, instT1SpaceCofiniteTopology, t2_separation, t2Space_iff_disjoint_nhds, disjoint_nhds_nhds, T2Space.t1Space, tendsto_nhds_unique, Filter.Tendsto.limUnder_eq, t2_iff_isClosed_diagonal, isClosed_diagonal, T2Space.of_injective_continuous, instT2SpaceSubtype, Prod.t2Space, Pi.t2Space]
+  E2: [Inseparable, t0Space_iff_inseparable, T1Space.t1, isClosed_singleton, t1Space_iff_exists_open, T1Space.t0Space, instT1SpaceCofiniteTopology, t2_separation, t2Space_iff_disjoint_nhds, disjoint_nhds_nhds, T2Space.t1Space, tendsto_nhds_unique, Filter.Tendsto.limUnder_eq, t2_iff_isClosed_diagonal, isClosed_diagonal, T2Space.of_injective_continuous, instT2SpaceSubtype, Prod.t2Space, Pi.t2Space, R0Space, R1Space]
   E1: auto
+lower:
+  t1Space_iff_exists_open: "the definition of T1 in the text, stated as an equivalence with the class T1Space; the theorem on closed points proves it"
+  R0Space: "a weak axiom that Mathlib uses in place of T1: T1 is T0 together with R0 by t1Space_iff_t0Space_and_r0Space"
+  R1Space: "a weak axiom that Mathlib uses in place of T2: with T0 it gives T2 by instT2SpaceOfR1SpaceOfT0Space"
 families: []
 requires: [V01, V13.C01, V13.C02, V13.C03]
 reads_with: ["MIL"]
@@ -108,6 +112,16 @@ Two distinct points have disjoint open neighbourhoods.
 
 <?decl t2_separation?>
 :::
+
+The axioms $T_1$ and $T_2$ mix two demands: distinct points must be distinguishable, and distinguishable points must be separated. The axioms $R_0$ and $R_1$ keep only the second demand. Write $x \rightsquigarrow y$, "$x$ specializes to $y$", if $\mathcal{N}(x) \le \mathcal{N}(y)$: each open set that contains $y$ also contains $x$. Equivalently, $y \in \overline{\{x\}}$.
+
+**Definition ($R_0$ space).** A space $X$ is $R_0$ if $x \rightsquigarrow y$ implies $y \rightsquigarrow x$ for all $x, y \in X$.
+
+Equivalently, the closure of a point lies in each open set that contains the point. A $T_1$ space is $R_0$, since there $x \rightsquigarrow y$ only for $x = y$. Conversely, $T_1$ is exactly $T_0$ together with $R_0$ (`t1Space_iff_t0Space_and_r0Space`). Each pseudometric space is $R_0$, though it need not be $T_0$.
+
+**Definition ($R_1$ space).** A space $X$ is $R_1$ if for all $x, y \in X$, either $x \rightsquigarrow y$ or $\mathcal{N}(x)$ and $\mathcal{N}(y)$ are disjoint.
+
+So two points that some open set distinguishes have disjoint neighbourhoods. A Hausdorff space is $R_1$, and an $R_1$ space is $R_0$ by the instance `instR0Space`. With $T_0$, the axiom $R_1$ gives $T_2$ (`instT2SpaceOfR1SpaceOfT0Space`). Mathlib states many theorems with $R_1$ in place of $T_2$, because the axiom passes to spaces that are not $T_0$, such as a pseudometric space or a group with a topology that is not Hausdorff.
 
 ### Theorems and proofs
 

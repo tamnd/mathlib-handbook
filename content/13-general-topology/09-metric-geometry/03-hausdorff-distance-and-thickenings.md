@@ -10,6 +10,9 @@ modules:
 explains:
   E2: [Metric.infEDist_le_infEDist_add_edist, Metric.mem_closure_iff_infEDist_zero, Metric.hausdorffEDist_triangle, Metric.hausdorffEDist_zero_iff_closure_eq_closure, Metric.closure_eq_iInter_thickening, IsCompact.exists_thickening_subset_open, lipschitzWith_thickenedIndicator, TopologicalSpace.Closeds.isometry_singleton, Set.einfsep_pair]
   E1: auto
+lower:
+  Metric.hausdorffEDist_zero_iff_closure_eq_closure: "a direct corollary of the closure criterion by the distance to a set, with its proof in the text of this section"
+  Metric.mem_closure_iff_infEDist_zero: "the closure criterion by the distance to a set, an unfolding of the infimum with a two line proof"
 families: []
 requires: [V04, V13.C01, V13.C02, V13.C03, V13.C05, V13.C07]
 reads_with: []
@@ -38,7 +41,11 @@ The basic facts are lattice facts. The distance is antitone in the set (`Metric.
 $$\operatorname{infEDist}(x, s) \le \operatorname{infEDist}(y, s) + \operatorname{edist}(x, y).$$
 Proof: for each $z \in s$, $\operatorname{infEDist}(x, s) \le \operatorname{edist}(x, z) \le \operatorname{edist}(y, z) + \operatorname{edist}(x, y)$, and the infimum over $z$ gives the claim. So $x \mapsto \operatorname{infDist}(x, s)$ is $1$-Lipschitz (`Metric.lipschitz_infDist_pt`) and continuous (`Metric.continuous_infEDist`).
 
-The distance detects the closure: `Metric.mem_closure_iff_infEDist_zero` says $x \in \overline{s}$ if and only if $\operatorname{infEDist}(x, s) = 0$. Both sides say that each ball around $x$ meets $s$. For a closed set this gives `IsClosed.mem_iff_infDist_zero`, and outside the closure the distance is positive: `Metric.infDist_pos_iff_notMem_closure`. The infimum is attained on compact sets (`IsCompact.exists_infDist_eq_dist`), and on closed sets of a proper space (`IsClosed.exists_infDist_eq_dist`).
+**Proposition** (`Metric.mem_closure_iff_infEDist_zero`). The distance detects the closure: $x \in \overline{s}$ if and only if $\operatorname{infEDist}(x, s) = 0$.
+
+*Proof.* The infimum is $0$ if and only if for each $\varepsilon > 0$ some $z \in s$ has $\operatorname{edist}(x, z) < \varepsilon$. This says that each ball around $x$ meets $s$, which means $x \in \overline{s}$. $\square$
+
+For a closed set this gives `IsClosed.mem_iff_infDist_zero`, and outside the closure the distance is positive: `Metric.infDist_pos_iff_notMem_closure`. The infimum is attained on compact sets (`IsCompact.exists_infDist_eq_dist`), and on closed sets of a proper space (`IsClosed.exists_infDist_eq_dist`).
 
 One consequence is a classical fact of metric topology: each open set $U$ is an increasing union of closed sets, `IsOpen.exists_iUnion_isClosed`. The proof takes $F_n = \{x : \operatorname{infEDist}(x, U^c) \ge a^n\}$ for a number $0 < a < 1$. Each $F_n$ is closed by continuity, and each point of $U$ has a positive distance to the closed set $U^c$.
 

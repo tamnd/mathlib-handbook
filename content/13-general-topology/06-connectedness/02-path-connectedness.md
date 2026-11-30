@@ -12,6 +12,8 @@ explains:
   E3: [Path, IsPathConnected, PathConnectedSpace]
   E2: [Path.refl, Path.symm, Path.trans, Path.map, Joined, JoinedIn, pathComponent, IsPathConnected.isConnected, PathConnectedSpace.connectedSpace, IsPathConnected.image, IsPathConnected.union, isPathConnected_iff_pathConnectedSpace, IsOpen.isConnected_iff_isPathConnected, LocallyPathConnectedSpace]
   E1: auto
+lower:
+  Joined: "the relation behind the definition IsPathConnected: two points are joined when a Path connects them; the section uses it to define path components"
 families: []
 requires: [V13.C01, V13.C02, V13.C05]
 reads_with: ["MIL"]

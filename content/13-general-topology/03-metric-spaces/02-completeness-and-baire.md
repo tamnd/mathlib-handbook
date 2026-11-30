@@ -13,6 +13,8 @@ explains:
   E3: [BaireSpace, IsGδ, IsNowhereDense, IsMeagre, Metric.complete_of_cauchySeq_tendsto, BaireSpace.of_completelyPseudoMetrizable, BaireSpace.of_t2Space_locallyCompactSpace]
   E2: [Metric.cauchySeq_iff, Metric.cauchySeq_iff', Metric.complete_of_convergent_controlled_sequences, BaireSpace.baire_property, PseudoMetricSpace.toIsCompletelyPseudoMetrizableSpace, dense_iInter_of_isOpen_nat, dense_iInter_of_isOpen, dense_sInter_of_isOpen, nonempty_interior_of_iUnion_of_closed, dense_iUnion_interior_of_closed, Dense.inter_of_Gδ, isGδ_iff_eq_iInter_nat, residual]
   E1: auto
+lower:
+  residual: "the filter that Mathlib uses to define meagre sets; the section states the definition and its use, and Section 8 proves the link with nowhere dense sets"
 families: []
 requires: [V02, V03, V13.C01, V13.C02]
 reads_with: ["MIL"]
@@ -277,7 +279,7 @@ The class `BaireSpace` is in `Mathlib.Topology.Defs.Basic`. Its consequences are
 
 Mathlib states the Baire theorem for `IsCompletelyPseudoMetrizableSpace`, a property of a topology: it has some complete compatible pseudometric. This makes the theorem apply to open subsets of complete spaces, which are completely metrizable for another metric. The open interval $(0, 1)$ is not complete for the metric of $\mathbb{R}$, but it is homeomorphic to $\mathbb{R}$, so it is a Baire space.
 
-The module `Mathlib.Topology.Baire.BaireMeasurable` defines `BaireMeasurableSet s`: the set $s$ differs from an open set by a meagre set. The criterion is `BaireMeasurableSet.iff_residualEq_isOpen`: $s$ and some open set $u$ agree on a residual set. The relation has the scoped notation $s =^{b} u$. Open sets, meagre sets and Borel sets are Baire measurable (`IsOpen.baireMeasurableSet`, `IsMeagre.baireMeasurableSet`, `MeasurableSet.baireMeasurableSet`), and the Baire measurable sets are closed under complements and countable unions and intersections (`BaireMeasurableSet.compl`, `BaireMeasurableSet.iUnion`, `BaireMeasurableSet.iInter`). The preimage under a continuous open map keeps the property, by `BaireMeasurableSet.preimage`. The module `Mathlib.Topology.Baire.LocallyCompactRegular` also gives `IsGδ.baireSpace_of_t2Space_locallyCompactSpace`: a $G_\delta$ subset of a locally compact $R_1$ space is a Baire space.
+The module `Mathlib.Topology.Baire.BaireMeasurable` defines `BaireMeasurableSet s`: the set $s$ differs from an open set by a meagre set. Section 8 proves that these sets form a $\sigma$-algebra. The criterion is `BaireMeasurableSet.iff_residualEq_isOpen`: $s$ and some open set $u$ agree on a residual set. The relation has the scoped notation $s =^{b} u$. Open sets, meagre sets and Borel sets are Baire measurable (`IsOpen.baireMeasurableSet`, `IsMeagre.baireMeasurableSet`, `MeasurableSet.baireMeasurableSet`), and the Baire measurable sets are closed under complements and countable unions and intersections (`BaireMeasurableSet.compl`, `BaireMeasurableSet.iUnion`, `BaireMeasurableSet.iInter`). The preimage under a continuous open map keeps the property, by `BaireMeasurableSet.preimage`. The module `Mathlib.Topology.Baire.LocallyCompactRegular` also gives `IsGδ.baireSpace_of_t2Space_locallyCompactSpace`: a $G_\delta$ subset of a locally compact $R_1$ space is a Baire space.
 
 The reference table at the end of the section lists the declarations of the modules.
 

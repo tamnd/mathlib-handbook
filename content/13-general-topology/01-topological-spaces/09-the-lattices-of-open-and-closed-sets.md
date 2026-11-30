@@ -6,9 +6,14 @@ modules:
   - Mathlib.Topology.Sets.Closeds
   - Mathlib.Topology.Sets.Order
   - Mathlib.Topology.Sets.OpenCover
+  - Mathlib.Topology.Defs.Basic
 explains:
-  E2: [TopologicalSpace.Opens.instFrame, TopologicalSpace.Opens.coe_himp, TopologicalSpace.Opens.gi, TopologicalSpace.Closeds.coe_sSup, TopologicalSpace.Closeds.complOrderIso, TopologicalSpace.Clopens.instBooleanAlgebra, TopologicalSpace.Opens.isBasis_iff_nbhd]
+  E2: [TopologicalSpace.Opens.instFrame, TopologicalSpace.Opens.coe_himp, TopologicalSpace.Opens.gi, TopologicalSpace.Closeds.coe_sSup, TopologicalSpace.Closeds.complOrderIso, TopologicalSpace.Clopens.instBooleanAlgebra, TopologicalSpace.Opens.isBasis_iff_nbhd, TopologicalSpace.IsOpen, TopologicalSpace.isOpen_univ, TopologicalSpace.isOpen_sUnion]
   E1: auto
+lower:
+  TopologicalSpace.IsOpen: "the raw field of the structure TopologicalSpace; the user predicate IsOpen of Section 1 is the same predicate and carries the E3 treatment"
+  TopologicalSpace.isOpen_univ: "the raw field behind isOpen_univ; proofs use the user form of Section 1"
+  TopologicalSpace.isOpen_sUnion: "the raw field behind isOpen_sUnion; proofs use the user form of Section 1"
 families: []
 requires: [V01, V04]
 reads_with: []
@@ -25,9 +30,27 @@ reviewed_by: []
 
 Section 1 treats an open set as a set `s : Set X` together with a proof of `IsOpen s`. For many purposes it is better to have a type whose elements are the open sets. The type `TopologicalSpace.Opens X` is this type. Section 1 of this chapter defines it in full and proves that it is a complete lattice. Its elements carry their openness, so a function that takes an open set needs no separate hypothesis, and the order on the type is the order of the lattice of open sets. The same idea gives the types `TopologicalSpace.Closeds X` of closed sets, `TopologicalSpace.Clopens X` of clopen sets and `TopologicalSpace.IrreducibleCloseds X` of irreducible closed sets.
 
-These types matter in three places. Sheaf theory and algebraic geometry index presheaves by `Opens X`. The theory of locales, or pointless topology, studies the frame of open sets in place of the space. Stone duality studies the Boolean algebra of clopen sets. This section describes the four modules `Mathlib.Topology.Sets.Opens`, `Mathlib.Topology.Sets.Closeds`, `Mathlib.Topology.Sets.Order` and `Mathlib.Topology.Sets.OpenCover`. It uses the complete lattices of Volume 4.
+These types matter in three places. Sheaf theory and algebraic geometry index presheaves by `Opens X`. The theory of locales, or pointless topology, studies the frame of open sets in place of the space. Stone duality studies the Boolean algebra of clopen sets. This section describes the four modules `Mathlib.Topology.Sets.Opens`, `Mathlib.Topology.Sets.Closeds`, `Mathlib.Topology.Sets.Order` and `Mathlib.Topology.Sets.OpenCover`. It starts with the fields of the structure `TopologicalSpace` in `Mathlib.Topology.Defs.Basic`, which hold the open sets of a topology. It uses the complete lattices of Volume 4.
 
 ### The library around it
+
+#### The predicate of a topology and its fields
+
+The type `TopologicalSpace.Opens X` packs the open sets of one topology. The predicate that says which sets are open is itself a field of the structure `TopologicalSpace X`. This part describes that field and the axioms that come with it, because a proof that builds a topology or compares two topologies works with them directly.
+
+**Definition (The open-set predicate of a topology).** Let $\mathcal{T}$ be a topology on $X$. The open-set predicate of $\mathcal{T}$ is the map that sends a set $s \subseteq X$ to the statement $s \in \mathcal{T}$.
+
+In Lean a topology is the predicate and not the family $\mathcal{T}$. The two views give the same information, since $\mathcal{T}$ is the set of the $s$ for which the predicate holds. The predicate `IsOpen` of Section 1 is defined as this field for the instance on $X$. To name the predicate of a second topology `t`, a file writes `IsOpen[t] s`.
+
+**Proposition.** Let $\mathcal{T}$ be a topology on $X$. Then $X \in \mathcal{T}$, and $\bigcup \mathcal{S} \in \mathcal{T}$ for each family $\mathcal{S} \subseteq \mathcal{T}$.
+
+*Proof.* These are axioms 1 and 3 of a topology in Section 1. The constructor `TopologicalSpace.mk` takes them as arguments, so each term of the structure carries them as fields. $\square$
+
+- `TopologicalSpace.IsOpen`: the field of `TopologicalSpace X` that says which sets are open. Section 1 uses the root name `IsOpen`, which unfolds to this field.
+- `TopologicalSpace.isOpen_univ`: the field that says that the whole space is open. The root form `isOpen_univ` states it for `IsOpen`.
+- `TopologicalSpace.isOpen_sUnion`: the field that says that the union `⋃₀ S` of a set of open sets is open. The root form `isOpen_sUnion` states it for `IsOpen`.
+
+A file uses the fields directly only to build a topology from a predicate. Then it gives `TopologicalSpace.mk` the predicate and proofs of the three axioms. Two topologies are equal when their predicates agree on each set (`TopologicalSpace.ext_iff`), and the order on topologies compares the predicates (`TopologicalSpace.le_def`).
 
 #### The type of open sets
 

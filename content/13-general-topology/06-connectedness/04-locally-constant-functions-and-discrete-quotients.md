@@ -10,6 +10,8 @@ modules:
 explains:
   E2: [IsLocallyConstant.iff_isOpen_fiber, IsLocallyConstant.apply_eq_of_isPreconnected, IsLocallyConstant.range_finite, LocallyConstant.equivClopens, LocallyConstant.lift_comp_proj, DiscreteQuotient.instFiniteQuotientOfCompactSpace, DiscreteQuotient.exists_of_compat, CompactT2.projective_iff_extremallyDisconnected]
   E1: auto
+lower:
+  DiscreteQuotient.exists_of_compat: "a finite intersection argument that makes the map from a compact space to the limit of its discrete quotients surjective, a step toward the description of profinite spaces"
 families: []
 requires: [V01, V04, V13.C01, V13.C02, V13.C04, V13.C05]
 reads_with: []
@@ -81,7 +83,7 @@ The small module `Mathlib.Topology.FiberPartition` treats the fibres of a functi
 
 A space is *extremally disconnected* if the closure of each open set is open. The class is `ExtremallyDisconnected X`, with the field `ExtremallyDisconnected.open_closure`. An equivalent form is that disjoint open sets have disjoint closures (`ExtremallyDisconnected.disjoint_closure_of_disjoint_isOpen`). A Hausdorff extremally disconnected space is totally separated (`instTotallySeparatedSpaceOfExtremallyDisconnectedOfT2Space`), because the closure of an open set is a clopen set. A preirreducible space is extremally disconnected (`instExtremallyDisconnectedOfPreirreducibleSpace`), since there the closure of a nonempty open set is the whole space. The class passes along homeomorphisms (`extremallyDisconnected_of_homeo`) and to disjoint unions.
 
-A compact Hausdorff space $X$ is *projective* if each continuous map $X \to Z$ lifts along each continuous surjection $Y \to Z$ of compact Hausdorff spaces. The predicate is `CompactT2.Projective X`. The theorem `CompactT2.projective_iff_extremallyDisconnected`, says that a compact Hausdorff space is projective if and only if it is extremally disconnected. The two directions are `CompactT2.ExtremallyDisconnected.projective` and `CompactT2.Projective.extremallyDisconnected`. The proof of the hard direction uses `exists_compact_surjective_zorn_subset`: a continuous surjection from a compact space onto a $T_1$ space restricts to a compact subspace of the source that still maps onto the target and is minimal for this property. Over an extremally disconnected target such a minimal map is a homeomorphism (`ExtremallyDisconnected.homeoCompactToT2`). The Stone-Čech compactification of a discrete space is projective (`StoneCech.projective`).
+A compact Hausdorff space $X$ is *projective* if each continuous map $X \to Z$ lifts along each continuous surjection $Y \to Z$ of compact Hausdorff spaces. The predicate is `CompactT2.Projective X`. The theorem `CompactT2.projective_iff_extremallyDisconnected`, says that a compact Hausdorff space is projective if and only if it is extremally disconnected. The two directions are `CompactT2.ExtremallyDisconnected.projective` and `CompactT2.Projective.extremallyDisconnected`. The proof of the hard direction uses `exists_compact_surjective_zorn_subset`: a continuous surjection from a compact space onto a $T_1$ space restricts to a compact subspace of the source that still maps onto the target and is minimal for this property. Over an extremally disconnected target such a minimal map is a homeomorphism (`ExtremallyDisconnected.homeoCompactToT2`). The Stone-Čech compactification of a discrete space is projective (`StoneCech.projective`). Section 8 of this chapter proves both directions of the theorem.
 
 #### Common errors
 

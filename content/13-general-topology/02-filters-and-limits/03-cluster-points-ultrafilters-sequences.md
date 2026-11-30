@@ -14,6 +14,9 @@ explains:
   E3: [ClusterPt, Ultrafilter, FrechetUrysohnSpace, MapClusterPt, SequentialSpace]
   E2: [ClusterPt.neBot, clusterPt_principal_iff, mem_closure_iff_clusterPt, mem_closure_iff_nhds, isClosed_iff_clusterPt, Ultrafilter.mem_or_compl_mem, Ultrafilter.em, Ultrafilter.of, Ultrafilter.of_le, Filter.exists_ultrafilter_le, Ultrafilter.map, Ultrafilter.clusterPt_iff, mem_closure_iff_ultrafilter, FirstCountableTopology.frechetUrysohnSpace, mem_closure_iff_seq_limit, tendsto_nhds_iff_seq_tendsto, IsSeqClosed, isSeqClosed_iff_isClosed]
   E1: auto
+lower:
+  FirstCountableTopology.frechetUrysohnSpace: "the theorem on sequences in a first countable space, stated as an instance of FrechetUrysohnSpace"
+  tendsto_nhds_iff_seq_tendsto: "the sequential criterion for limits, the form of continuous_iff_seqContinuous at one point; Section 13 proves the converse FrechetUrysohnSpace.of_seq_tendsto_imp_tendsto"
 families: []
 requires: [V04, V13.C01]
 reads_with: ["MIL"]
@@ -281,6 +284,10 @@ The proof of the theorem, as an instance.
 
 <?decl FirstCountableTopology.frechetUrysohnSpace?>
 :::
+
+**Proposition.** Let $X$ be a Fréchet-Urysohn space, $f : X \to Y$, $a \in X$ and $b \in Y$. Then $f(x) \to b$ as $x \to a$ if and only if $f(u_n) \to b$ for each sequence $u_n \to a$.
+
+*Proof.* The direct part is the composition of limits. For the converse, assume that $f$ does not tend to $b$. Then some open $V \ni b$ has $a \in \overline{A}$ for $A = f^{-1}(Y \setminus V)$. A sequence $u_n \in A$ tends to $a$, and $f(u_n) \notin V$ for each $n$. $\square$
 
 ::: mathlib
 `tendsto_nhds_iff_seq_tendsto` · `Mathlib.Topology.Sequences`

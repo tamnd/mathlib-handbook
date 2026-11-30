@@ -18,6 +18,8 @@ explains:
   E3: [Continuous, Homeomorph, TopologicalSpace.induced, TopologicalSpace.coinduced, IsOpenMap, IsClosedMap, tendsto_pi_nhds]
   E2: [continuous_def, Continuous.comp, continuous_iff_isClosed, continuous_id, continuous_const, continuous_induced_rng, continuous_coinduced_dom, continuous_iff_le_induced, continuous_iff_coinduced_le, continuous_subtypeVal, Continuous.subtype_mk, instTopologicalSpaceProd, continuous_fst, continuous_snd, Continuous.prodMk, isOpen_prod_iff, Pi.topologicalSpace, continuous_pi, continuous_apply, continuous_quot_mk, continuous_quot_lift, Topology.IsEmbedding, Homeomorph.isOpen_preimage]
   E1: auto
+lower:
+  Topology.IsEmbedding: "the predicate form of the induced topology TopologicalSpace.induced for an injective map; TopologicalSpace.induced carries the E3 treatment here"
 families: []
 requires: [V01, V04]
 reads_with: ["MIL"]

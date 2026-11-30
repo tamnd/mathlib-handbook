@@ -12,6 +12,11 @@ explains:
   E3: [nhds, Filter.Tendsto, ContinuousAt, IsDenseInducing.extend]
   E2: [nhds_def, mem_nhds_iff, nhds_basis_opens, isOpen_iff_mem_nhds, tendsto_nhds, tendsto_const_nhds, Filter.tendsto_def, Filter.Tendsto.comp, Filter.tendsto_iff_comap, Filter.map_le_iff_le_comap, Filter.tendsto_id, Filter.Tendsto.mono_left, Filter.Tendsto.congr', Filter.Tendsto.eventually, Filter.HasBasis.tendsto_iff, Filter.tendsto_atTop, Filter.tendsto_atTop_atTop, continuousAt_def, continuous_iff_continuousAt, Continuous.tendsto, nhdsWithin, ContinuousWithinAt, Metric.tendsto_nhds_nhds]
   E1: auto
+lower:
+  nhdsWithin: "the infimum of nhds with a principal filter; the E3 filter nhds and the rule Filter.HasBasis.inf_principal give its basis"
+  ContinuousWithinAt: "the case of Filter.Tendsto for the filter nhdsWithin, the pointwise form of ContinuousOn"
+  Filter.HasBasis.tendsto_iff: "the combination of Filter.HasBasis.tendsto_left_iff and Filter.HasBasis.tendsto_right_iff for bases of both filters"
+  Metric.tendsto_nhds_nhds: "the epsilon delta form of a limit in a pseudometric space; the section proves it for the real line with the same proof by bases"
 families: []
 requires: [V02, V04, V13.C01]
 reads_with: ["MIL"]
@@ -112,7 +117,7 @@ The Galois connection between `map m` and `comap m`.
 <?decl Filter.map_le_iff_le_comap?>
 :::
 
-**Definition (Continuity at a point, filter of a punctured or one-sided neighbourhood).** A map $f : X \to Y$ is continuous at $a$ if $\mathrm{Tendsto}\ f\ \mathcal{N}(a)\ \mathcal{N}(f(a))$. For $s \subseteq X$, the filter $\mathcal{N}_s(a) = \mathcal{N}(a) \sqcap \mathcal{P}(s)$ is the filter of neighbourhoods of $a$ within $s$. Its members are the sets that contain $N \cap s$ for some neighbourhood $N$ of $a$.
+**Definition (Continuity at a point, filter of a punctured or one-sided neighbourhood).** A map $f : X \to Y$ is continuous at $a$ if $\mathrm{Tendsto}\ f\ \mathcal{N}(a)\ \mathcal{N}(f(a))$. For $s \subseteq X$, the filter $\mathcal{N}_s(a) = \mathcal{N}(a) \sqcap \mathcal{P}(s)$ is the filter of neighbourhoods of $a$ within $s$. Its members are the sets that contain $N \cap s$ for some neighbourhood $N$ of $a$. The map $f$ is continuous within $s$ at $a$ if $\mathrm{Tendsto}\ f\ \mathcal{N}_s(a)\ \mathcal{N}(f(a))$.
 
 ::: mathlib
 `ContinuousAt` · `Mathlib.Topology.Defs.Filter`
@@ -163,6 +168,10 @@ The theorem. More generally, `Filter.HasBasis.tendsto_iff` reduces each `Tendsto
 
 <?decl tendsto_nhds?>
 :::
+
+**Proposition.** Let $F$ on $A$ have the basis $(s_i)_{p(i)}$ and $G$ on $B$ the basis $(s'_j)_{p'(j)}$, and let $f : A \to B$. Then $\mathrm{Tendsto}\ f\ F\ G$ if and only if for each $j$ with $p'(j)$ there is $i$ with $p(i)$ and $f(s_i) \subseteq s'_j$.
+
+*Proof idea.* Section 12 of this chapter reads the limit through a basis of the target and through a basis of the source. The proposition applies the first rule, and then the second rule to each set $f^{-1}(s'_j)$. $\square$
 
 ::: mathlib
 `Filter.HasBasis.tendsto_iff` · `Mathlib.Order.Filter.Bases.Basic`
@@ -394,7 +403,7 @@ The reference table at the end of the section lists the declarations of the modu
 
 ### Notes and history
 
-The neighbourhood axioms of Exercise 8 are the original axioms of Hausdorff (1914). Cartan defined convergence of a filter to a point as $F \le \mathcal{N}(x)$ in 1937, and Bourbaki stated each limit as the image of a filter. The predicate `Tendsto` with three arguments, a map and two filters, is the form of Bourbaki, *Topologie générale* I, §7. In Mathlib, Patrick Massot and Johannes Hölzl built the large library of `Tendsto` lemmas that makes the classical theorems on limits short consequences of a few general ones.
+The neighbourhood axioms of Exercise 8 are the original axioms of Hausdorff (1914). Cartan defined convergence of a filter to a point as $F \le \mathcal{N}(x)$ in 1937, and Bourbaki stated each limit as the image of a filter. The predicate `Tendsto` with three arguments, a map and two filters, is the form of Bourbaki, *Topologie générale* I, §7. In Mathlib, a large library of `Tendsto` lemmas makes the classical theorems on limits short consequences of a few general ones.
 
 ### Reference
 

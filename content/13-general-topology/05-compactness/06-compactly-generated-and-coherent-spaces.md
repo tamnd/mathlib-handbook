@@ -7,8 +7,18 @@ modules:
   - Mathlib.Topology.Compactness.CompactlyGeneratedSpace
   - Mathlib.Topology.Compactness.DeltaGeneratedSpace
 explains:
-  E2: [Topology.IsCoherentWith.isOpen_iff, Topology.IsCoherentWith.continuous_iff, Topology.IsCoherentWith.of_seq, CompactlyCoherentSpace.isOpen_iff, CompactCoherentification.continuous_dom_iff, continuous_from_compactlyGeneratedSpace, CompactlyGeneratedSpace.isClosed_iff_of_t2, instCompactlyGeneratedSpaceOfWeaklyLocallyCompactSpace, compactlyGeneratedSpace_of_coinduced]
+  E2: [Topology.IsCoherentWith.isOpen_iff, Topology.IsCoherentWith.continuous_iff, Topology.IsCoherentWith.of_seq, CompactlyCoherentSpace.isOpen_iff, CompactCoherentification.continuous_dom_iff, continuous_from_compactlyGeneratedSpace, CompactlyGeneratedSpace.isClosed_iff_of_t2, instCompactlyGeneratedSpaceOfWeaklyLocallyCompactSpace, compactlyGeneratedSpace_of_coinduced, CompactlyCoherentSpace, CompactCoherentification, CompactCoherentification.isCompact_iff, CompactCoherentification.instCompactlyCoherentSpace, CompactCoherentification.continuous_map_of_continuousOn, CompactCoherentification.homeo, CompactlyCoherentSpace.of_sequentialSpace, CompactlyCoherentSpace.of_weaklyLocallyCompactSpace]
   E1: auto
+lower:
+  CompactlyCoherentSpace: "a class whose content is the test for continuity on compact sets; the volume uses the class through its instances"
+  CompactCoherentification: "a type synonym with a final topology, used as a tool in the library and not as an object of study in the book"
+  CompactCoherentification.continuous_map_of_continuousOn: "a three line proof from the universal property of the final topology"
+  CompactCoherentification.homeo: "a direct consequence of the definition of a compactly coherent space"
+  CompactCoherentification.instCompactlyCoherentSpace: "an instance with a short proof from the compact sets of the synonym"
+  CompactCoherentification.isCompact_iff: "a two line proof from the continuity of the identity and of the inclusions"
+  CompactlyCoherentSpace.of_sequentialSpace: "an instance that applies Topology.IsCoherentWith.of_seq"
+  CompactlyCoherentSpace.of_weaklyLocallyCompactSpace: "an instance that applies Topology.IsCoherentWith.of_nhds"
+  Topology.IsCoherentWith.of_seq: "a short proof by the sequence characterization of open sets"
 families: []
 requires: [V04, V13.C01, V13.C02, V13.C04]
 reads_with: []
@@ -64,6 +74,46 @@ Each space has a compactly coherent form. The type synonym `CompactCoherentifica
 - `CompactCoherentification.isCompact_iff`: the two topologies have the same compact sets;
 - `CompactCoherentification.continuous_dom_iff`: a map from `𝐤 X` is continuous if and only if it is continuous on each compact subset of $X$;
 - `CompactCoherentification.instCompactlyCoherentSpace` and `CompactCoherentification.t2space`.
+
+#### Definitions and short proofs
+
+**Definition (Compactly coherent space).** A topological space $X$ is *compactly coherent* if a set $U \subseteq X$ is open as soon as $U \cap K$ is open in $K$ for each compact $K \subseteq X$.
+
+The definition says that the compact subsets determine the topology. Its purpose is the test for continuity: on a compactly coherent space, a map is continuous as soon as its restriction to each compact set is continuous. The Lean name is `CompactlyCoherentSpace`.
+
+**Definition (Compactly coherent form of a space).** For a topological space $X$, the space $\mathbf{k}X$ is the set $X$ with the finest topology for which the inclusion of each compact $K \subseteq X$, with the subspace topology of $X$, is continuous.
+
+The definition gives a functorial way to make a space compactly coherent without a change of points. The Lean name is `CompactCoherentification`, and `CompactCoherentification.map f` is $f$ seen as a map from $\mathbf{k}X$ to $\mathbf{k}Y$.
+
+**Proposition (Compact sets of $\mathbf{k}X$).** A set is compact in $\mathbf{k}X$ if and only if it is compact in $X$.
+
+*Proof.* The identity from $\mathbf{k}X$ to $X$ is continuous, because the topology of $\mathbf{k}X$ is finer, so a compact set of $\mathbf{k}X$ is compact in $X$. Conversely, for $K$ compact in $X$, the inclusion of $K$ into $\mathbf{k}X$ is continuous by the definition, and the continuous image of a compact space is compact. $\square$
+
+This is `CompactCoherentification.isCompact_iff`.
+
+**Proposition.** The space $\mathbf{k}X$ is compactly coherent.
+
+*Proof.* Let $U \subseteq \mathbf{k}X$ have an open trace on each compact set of $\mathbf{k}X$. Let $K$ be compact in $X$. Then $K$ is compact in $\mathbf{k}X$, and the identity from $K$ with the topology of $X$ to $K$ with the topology of $\mathbf{k}X$ is continuous. So $U \cap K$ is open in $K$ for the topology of $X$. By the definition of $\mathbf{k}X$ as a final topology, $U$ is open. $\square$
+
+This is the instance `CompactCoherentification.instCompactlyCoherentSpace`.
+
+**Proposition (Maps of compactly coherent forms).** Let $f : X \to Y$ be continuous on each compact $K \subseteq X$. Then $f$ is continuous from $\mathbf{k}X$ to $\mathbf{k}Y$.
+
+*Proof.* By the final topology, it is sufficient that $f$ is continuous on each compact $K \subseteq X$ as a map into $\mathbf{k}Y$. The map $f|_K$ is continuous into $Y$, so $f(K)$ is compact in $Y$, and $f|_K$ is continuous into $f(K)$. The inclusion of $f(K)$ into $\mathbf{k}Y$ is continuous by the definition. $\square$
+
+This is `CompactCoherentification.continuous_map_of_continuousOn`.
+
+**Proposition.** If $X$ is compactly coherent, then the identity from $X$ to $\mathbf{k}X$ is a homeomorphism.
+
+*Proof.* The identity from $\mathbf{k}X$ to $X$ is always continuous. If $U$ is open in $\mathbf{k}X$, then $U \cap K$ is open in $K$ for each compact $K$ of $X$, so $U$ is open in $X$ by compact coherence. $\square$
+
+This is `CompactCoherentification.homeo`, a value of type `X ≃ₜ CompactCoherentification X`.
+
+**Proposition (Sequences give coherence).** Let $X$ be a sequential space and let $S$ be a family of sets that contains $\{x\} \cup \{u_n : n \in \mathbb{N}\}$ for each sequence $u_n \to x$. Then $S$ is coherent with the topology of $X$.
+
+*Proof.* Let $U$ have an open trace on each $s \in S$. In a sequential space it is sufficient to show that each sequence $u_n \to x$ with $x \in U$ is eventually in $U$. Put $s = \{x\} \cup \{u_n\}$. Then $U \cap s$ is a neighbourhood of $x$ in $s$, and $u_n \to x$ in $s$, so $u_n \in U$ for large $n$. $\square$
+
+This is `Topology.IsCoherentWith.of_seq`. A convergent sequence with its limit is compact, so the compact sets of a sequential space satisfy the hypothesis, and this gives the instance `CompactlyCoherentSpace.of_sequentialSpace`. In a weakly locally compact space each point has a compact neighbourhood, and `Topology.IsCoherentWith.of_nhds` gives the instance `CompactlyCoherentSpace.of_weaklyLocallyCompactSpace`.
 
 #### Compactly generated spaces
 

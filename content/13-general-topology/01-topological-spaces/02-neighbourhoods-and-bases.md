@@ -7,8 +7,10 @@ modules:
   - Mathlib.Data.Analysis.Topology
 explains:
   E3: [TopologicalSpace.IsTopologicalBasis, TopologicalSpace.generateFrom, SecondCountableTopology]
-  E2: [TopologicalSpace.IsTopologicalBasis.isOpen_iff, TopologicalSpace.isTopologicalBasis_of_isOpen_of_nhds, TopologicalSpace.IsTopologicalBasis.mem_nhds_iff, TopologicalSpace.GenerateOpen, TopologicalSpace.isOpen_generateFrom_of_mem, TopologicalSpace.isTopologicalBasis_of_subbasis, FirstCountableTopology, TopologicalSpace.SeparableSpace, TopologicalSpace.exists_countable_dense, TopologicalSpace.IsTopologicalBasis.secondCountableTopology, DiscreteTopology]
+  E2: [TopologicalSpace.IsTopologicalBasis.isOpen_iff, TopologicalSpace.isTopologicalBasis_of_isOpen_of_nhds, TopologicalSpace.IsTopologicalBasis.mem_nhds_iff, TopologicalSpace.GenerateOpen, TopologicalSpace.isOpen_generateFrom_of_mem, TopologicalSpace.isTopologicalBasis_of_subbasis, FirstCountableTopology, TopologicalSpace.SeparableSpace, TopologicalSpace.exists_countable_dense, TopologicalSpace.IsTopologicalBasis.secondCountableTopology, DiscreteTopology, MapClusterPt.tendsto_subseq]
   E1: auto
+lower:
+  MapClusterPt.tendsto_subseq: "a use of FirstCountableTopology; Chapter 2, Section 3 treats sequences and cluster points"
 families: []
 requires: [V01, V04]
 reads_with: ["MIL"]
@@ -198,6 +200,18 @@ A countable basis gives the class `SecondCountableTopology`.
 <?decl TopologicalSpace.IsTopologicalBasis.secondCountableTopology?>
 :::
 
+**Proposition.** Let $X$ be first countable, $(u_n)$ a sequence in $X$, and $x$ a point such that each neighbourhood of $x$ contains $u_n$ for infinitely many $n$. Then a subsequence of $(u_n)$ converges to $x$.
+
+*Proof.* Take neighbourhoods $N_1, N_2, \dots$ of $x$ as in the definition, and replace $N_k$ by $N_1 \cap \dots \cap N_k$, so that they decrease. Choose $\psi(1)$ with $u_{\psi(1)} \in N_1$, and then $\psi(k+1) > \psi(k)$ with $u_{\psi(k+1)} \in N_{k+1}$. If $N$ is a neighbourhood of $x$, then $N_k \subseteq N$ for some $k$, and $u_{\psi(j)} \in N_j \subseteq N$ for $j \ge k$. $\square$
+
+::: mathlib
+`MapClusterPt.tendsto_subseq` · `Mathlib.Topology.Bases`
+
+The hypothesis is `MapClusterPt x atTop u`, the cluster point of Chapter 2, Section 3. The result is a strictly monotone `ψ` with `Tendsto (u ∘ ψ) atTop (𝓝 x)`.
+
+<?decl MapClusterPt.tendsto_subseq?>
+:::
+
 ### Examples
 
 **Example (The topology of $\mathbb{R}$).** Let $\mathcal{B}$ be the family of the open intervals $(a, b)$ with $a < b$ rational. Condition 1 holds: $x \in (\lfloor x \rfloor - 1, \lfloor x \rfloor + 1)$. Condition 2 holds: $(a, b) \cap (c, d) = (\max(a, c), \min(b, d))$ is again such an interval when it is nonempty. So $\mathcal{B}$ is the basis of a topology. This topology is the usual one, in which $U$ is open when each $x \in U$ has an $\varepsilon$-interval in $U$. If $x \in (x - \varepsilon, x + \varepsilon) \subseteq U$, choose rationals $a \in (x - \varepsilon, x)$ and $b \in (x, x + \varepsilon)$, by the density of $\mathbb{Q}$; then $x \in (a, b) \subseteq U$. Conversely each $(a, b)$ is open in the $\varepsilon$ sense, with $\varepsilon = \min(x - a, b - x)$. The family $\mathcal{B}$ is in bijection with a subset of $\mathbb{Q} \times \mathbb{Q}$, so it is countable, and $\mathbb{R}$ is second countable. The open rays $(a, \infty)$ and $(-\infty, b)$ form a subbasis, since $(a, b) = (a, \infty) \cap (-\infty, b)$. So the usual topology is the order topology.
@@ -235,8 +249,6 @@ The reference table at the end of the section lists the declarations of the thre
 ### Notes and history
 
 Hausdorff (1914) took the neighbourhoods as the primitive notion and stated the axioms for a system of neighbourhoods. The countability axioms are also his. The Sorgenfrey line is from R. H. Sorgenfrey (1947), who used the square of Exercise 7 to show that a product of two normal spaces need not be normal. Standard references for the section are Munkres, *Topology*, §13 and §30, and Bourbaki, *Topologie générale* I, §1.
-
-In Mathlib, `generateFrom` and the lattice of topologies were written by Johannes Hölzl and Mario Carneiro in Lean 3, and `Mathlib/Topology/Bases.lean` by Johannes Hölzl and Mario Carneiro, with later work by Yury Kudryashov on the countability classes.
 
 ### Reference
 

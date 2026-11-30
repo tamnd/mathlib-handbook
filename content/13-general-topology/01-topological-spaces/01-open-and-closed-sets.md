@@ -12,6 +12,10 @@ explains:
   E3: [TopologicalSpace, IsOpen, IsClosed, closure, interior, Perfect, TopologicalSpace.Opens]
   E2: [isOpen_univ, IsOpen.inter, isOpen_sUnion, isOpen_iUnion, isClosed_compl_iff, isClosed_sInter, IsClosed.union, closure_compl, interior_compl, subset_closure, interior_subset, IsClosed.closure_subset_iff, closure_union, Dense, dense_iff_inter_open, frontier, CofiniteTopology, CofiniteTopology.isOpen_iff, CofiniteTopology.isClosed_iff, TopologicalSpace.le_def]
   E1: auto
+lower:
+  isOpen_univ: "axiom 1 of TopologicalSpace in user form, read from the field TopologicalSpace.isOpen_univ"
+  IsOpen.inter: "axiom 2 of TopologicalSpace in user form, read from the field TopologicalSpace.isOpen_inter"
+  isOpen_sUnion: "axiom 3 of TopologicalSpace in user form, read from the field TopologicalSpace.isOpen_sUnion"
 families: []
 requires: [V01, V04]
 reads_with: ["MIL"]
@@ -59,6 +63,10 @@ The predicate "the set `s` is open" for the topology of the instance. It is a fu
 
 <?decl IsOpen?>
 :::
+
+**Proposition.** In a topological space $X$, the set $X$ is open, the intersection $U \cap V$ of two open sets is open, and the union $\bigcup \mathcal{S}$ of each family $\mathcal{S}$ of open sets is open.
+
+*Proof.* The three statements are the axioms 1, 2 and 3 of the definition. Each lemma reads one field of the structure `TopologicalSpace` and states it for the predicate `IsOpen`. $\square$
 
 ::: mathlib
 `isOpen_univ` · `Mathlib.Topology.Defs.Basic`
@@ -399,7 +407,7 @@ The definitions of this section are in `Mathlib.Topology.Defs.Basic`, a file wit
 
 A clopen set is `IsClopen s`, defined as `IsClosed s ∧ IsOpen s`; note the order of the two parts. The discrete topology is the class `DiscreteTopology X`, which says that the instance is `⊥`; `isOpen_discrete` then makes every set open.
 
-The module `Mathlib.Topology.Perfect` treats sets with no isolated points. A set $C$ is preperfect if each point of $C$ is an accumulation point of $C$ (`Preperfect`, with the criterion `preperfect_iff_nhds`), and it is perfect if it is also closed (`Perfect`). A space is perfect if the whole space is preperfect (`PerfectSpace`). In a T1 space a set is preperfect if and only if its closure is perfect (`preperfect_iff_perfect_closure`). A nonempty perfect set in a T2.5 space splits into two disjoint nonempty perfect subsets (`Perfect.splitting`), which is the first step of the construction of a Cantor set inside it. In a second countable space each closed set is the union of a countable set and a perfect set (`exists_countable_union_perfect_of_isClosed`), so an uncountable closed set contains a nonempty perfect set (`exists_perfect_nonempty_of_isClosed_of_not_countable`). This is the Cantor-Bendixson theorem.
+The module `Mathlib.Topology.Perfect` treats sets with no isolated points. A set $C$ is preperfect if each point of $C$ is an accumulation point of $C$ (`Preperfect`, with the criterion `preperfect_iff_nhds`), and it is perfect if it is also closed (`Perfect`). A space is perfect if the whole space is preperfect (`PerfectSpace`). In a T1 space a set is preperfect if and only if its closure is perfect (`preperfect_iff_perfect_closure`). A nonempty perfect set in a T2.5 space splits into two disjoint nonempty perfect subsets (`Perfect.splitting`), which is the first step of the construction of a Cantor set inside it. In a second countable space each closed set is the union of a countable set and a perfect set (`exists_countable_union_perfect_of_isClosed`), so an uncountable closed set contains a nonempty perfect set (`exists_perfect_nonempty_of_isClosed_of_not_countable`). This is the Cantor-Bendixson theorem, and Section 11 of this chapter proves it.
 
 Common errors of a learner:
 
@@ -427,7 +435,7 @@ The reference table at the end of the section lists the declarations of the thre
 
 Hausdorff gave the first axioms of a topological space in his *Grundzüge der Mengenlehre* (1914), with neighbourhoods as the primitive notion and with the separation axiom $T_2$ built in. Kuratowski (1922) gave the axioms with a closure operator, and the 14-set theorem of Exercise 8 is from his thesis. The axioms with open sets, in the form of this section, became standard with Bourbaki, *Topologie générale* I (1940), and with the text of Kelley (1955).
 
-In Mathlib, the file `Mathlib/Topology/Basic.lean` goes back to the topology files of Lean 2 and Lean 3 by Johannes Hölzl and Mario Carneiro, with later work by Jeremy Avigad and Patrick Massot. The split of the definitions into the light file `Mathlib/Topology/Defs/Basic.lean` is a later refactor, done so that other parts of the library can state topological facts with few imports.
+In Mathlib, the definitions are in the light file `Mathlib/Topology/Defs/Basic.lean`, and the basic results are in `Mathlib/Topology/Basic.lean`. With this split, other parts of the library can state topological facts with few imports.
 
 ### Reference
 
