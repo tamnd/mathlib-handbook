@@ -9,8 +9,11 @@ modules:
   - Mathlib.GroupTheory.GroupAction.Quotient
 explains:
   E3: [Group.card_center_add_sum_card_noncenter_eq_card, IsPGroup.card_modEq_card_fixedPoints, ConjClasses, MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group]
-  E2: [ConjAct, ConjAct.smul_def, ConjAct.stabilizer_eq_centralizer, IsConj, IsPGroup, IsPGroup.center_nontrivial, IsPGroup.commGroupOfCardEqPrimeSq, MulAction.fixedPoints]
+  E2: [ConjAct, ConjAct.smul_def, ConjAct.stabilizer_eq_centralizer, IsConj, IsPGroup, IsPGroup.center_nontrivial, IsPGroup.commGroupOfCardEqPrimeSq, MulAction.fixedPoints, Group.nat_card_center_add_sum_card_noncenter_eq_card]
   E1: auto
+lower:
+  MulAction.fixedPoints: "the set of the points fixed by the whole group, the definition behind the E3 theorem IsPGroup.card_modEq_card_fixedPoints"
+  Group.nat_card_center_add_sum_card_noncenter_eq_card: "the form of the E3 class equation Group.card_center_add_sum_card_noncenter_eq_card with Nat.card and Finite in place of Fintype.card"
 families: []
 requires: [V05.C05]
 reads_with: ["MIL"]
@@ -119,7 +122,7 @@ and each index $[G : C(x_i)]$ is a divisor of $|G|$ greater than $1$.
 ::: mathlib
 `Group.card_center_add_sum_card_noncenter_eq_card` · `Mathlib.GroupTheory.ClassEquation`
 
-The class equation with `Fintype.card`: the order of the center plus the sum of the sizes of the classes in `ConjClasses.noncenter G` is the order of `G`. The form with `Nat.card` and `Finite` is `Group.nat_card_center_add_sum_card_noncenter_eq_card`.
+The class equation with `Fintype.card`: the order of the center plus the sum of the sizes of the classes in `ConjClasses.noncenter G` is the order of `G`. The form with `Nat.card` and `Finite` is `Group.nat_card_center_add_sum_card_noncenter_eq_card`: `Nat.card (center G)` plus the finite sum `∑ᶠ` of the sizes of the noncentral classes is `Nat.card G`. Its proof is the same count, with `Nat.card` in place of `Fintype.card`, so it needs no `Fintype` instance on the classes.
 
 <?decl Group.card_center_add_sum_card_noncenter_eq_card?>
 :::

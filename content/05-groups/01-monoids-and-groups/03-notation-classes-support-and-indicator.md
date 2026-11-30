@@ -15,8 +15,10 @@ modules:
   - Mathlib.Algebra.Group.Support
   - Mathlib.Algebra.Group.Indicator
 explains:
-  E2: [Set.indicator, Set.indicator_indicator, Set.support_indicator, Set.indicator_eq_self, Function.support, Function.support_binop_subset, Pi.single, Pi.single_apply, Pi.support_single]
+  E2: [Set.indicator, Set.indicator_indicator, Set.support_indicator, Set.indicator_eq_self, Function.support, Function.support_binop_subset, Pi.single, Pi.single_apply, Pi.support_single, Bracket]
   E1: auto
+lower:
+  Bracket: "a notation class with no axioms, the symbol that the commutator commutatorElement and the Lie bracket share"
 families: []
 requires: [V01]
 reads_with: []
@@ -52,6 +54,8 @@ The module `Mathlib.Algebra.Notation.Defs` defines the classes for the symbols t
 The fields are `VAdd.vadd`, `HVAdd.hVAdd`, `VSub.vsub`, `SDiv.sdiv` and `Star.star`. The symbols $+_v$ and $-_v$ serve the torsors of Chapter 6: a group acts on a set of points, and two points have a difference in the group. The lemmas `VAdd.ext` and `VSub.ext` say that two instances with the same operation are equal. The attribute `to_additive` links each multiplicative class to its additive class, so one proof gives two lemmas.
 
 The module `Mathlib.Algebra.Notation` gives the classes `PosPart`, `NegPart`, `OneLePart` and `LeOnePart`. They carry the positive part $a^+$ and the negative part $a^-$ of an element of an ordered group, and their multiplicative forms. The fields are `PosPart.posPart`, `NegPart.negPart`, `OneLePart.oneLePart` and `LeOnePart.leOnePart`. Volume 4 gives the laws: for an element $a$ of a lattice ordered group, $a^+ = a \vee 0$ and $a = a^+ - a^-$.
+
+**Definition (Bracket).** Let $L$ and $M$ be sets. A bracket is a map $L \times M \to M$, written $(x, y) \mapsto [x, y]$. The class fixes only the symbol. It has no axioms, so each instance gives its own meaning.
 
 The module `Mathlib.Algebra.Notation.Bracket` gives the class `Bracket` with the field `Bracket.bracket`. It is the symbol of a bracket $[x, y]$ with $x$ in $L$ and $y$ and the result in $M$. The commutator $[a, b] = a b a^{-1} b^{-1}$ of two elements of a group, the commutator of two subgroups and the Lie bracket all use this one symbol.
 

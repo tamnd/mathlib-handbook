@@ -18,6 +18,8 @@ modules:
 explains:
   E2: [IsLeftRegular, IsRegular, IsLeftRegular.mul, IsRegular.pow_iff, IsUnit.isRegular, isRegular_iff_ne_zero, IsSMulRegular, nonZeroDivisors, IsRegular.mem_nonZeroDivisors, nonZeroDivisorsEquivUnits]
   E1: auto
+lower:
+  IsRegular: "a conjunction of two injectivity conditions, a definition whose results are the lemmas listed here"
 families: []
 requires: [V05.C01, V05.C03, V05.C06]
 reads_with: []
@@ -49,6 +51,10 @@ The module `Mathlib.Algebra.Regular.Defs` defines the three predicates for a typ
 | `IsLeftRegular c` | the map $x \mapsto c x$ is injective |
 | `IsRightRegular c` | the map $x \mapsto x c$ is injective |
 | `IsRegular c` | a structure with fields `IsRegular.left` and `IsRegular.right` |
+
+**Definition (Regular element).** An element $c$ of a type with a product is regular when it is both left and right regular, so that $c x = c y$ and $x c = y c$ each imply $x = y$. This is the structure `IsRegular c`. A regular element can be cancelled on both sides, and in a ring it is an element that is not a zero divisor.
+
+- `IsRegular`: the predicate that an element is left regular and right regular.
 
 The first two are definitions in terms of `Function.Injective`, so a proof of `IsLeftRegular c` is a function that takes `c * x = c * y` to `x = y`. The lemma `isRegular_iff` splits a regular element into its two halves. The attribute `to_additive` gives the additive forms `IsAddLeftRegular`, `IsAddRightRegular` and `IsAddRegular`, and each result below has its additive copy.
 

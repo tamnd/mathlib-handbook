@@ -6,8 +6,24 @@ modules:
   - Mathlib.GroupTheory.Nilpotent
   - Mathlib.GroupTheory.Frattini
 explains:
-  E2: [Subgroup.ascending_central_series_le_upper, Subgroup.descending_central_series_ge_lower, Subgroup.lowerCentralSeries_eq_bot_iff_upperCentralSeries_eq_top, Subgroup.derivedSeries_le_lowerCentralSeries_top, Group.IsNilpotent.to_isSolvable, Group.isNilpotent_of_finite_tfae, frattini_le_coatom, frattini_nongenerating]
+  E2: [Subgroup.ascending_central_series_le_upper, Subgroup.descending_central_series_ge_lower, Subgroup.lowerCentralSeries_eq_bot_iff_upperCentralSeries_eq_top, Subgroup.derivedSeries_le_lowerCentralSeries_top, Group.IsNilpotent.to_isSolvable, Group.isNilpotent_of_finite_tfae, frattini_le_coatom, frattini_nongenerating, AddGroup.IsNilpotent, AddGroup.IsNilpotent.to_isSolvable, AddSubgroup.least_ascending_central_series_length_eq_nilpotencyClass, AddSubgroup.least_descending_central_series_length_eq_nilpotencyClass, AddSubgroup.lowerCentralSeries_length_eq_nilpotencyClass, AddSubgroup.nilpotent_iff_finite_ascending_central_series, AddSubgroup.nilpotent_iff_finite_descending_central_series, Group.IsNilpotent.commute_of_orderOf_coprime, Group.nilpotencyClass, Subgroup.least_ascending_central_series_length_eq_nilpotencyClass, Subgroup.least_descending_central_series_length_eq_nilpotencyClass, Subgroup.lowerCentralSeries_length_eq_nilpotencyClass, Subgroup.nilpotent_iff_finite_ascending_central_series, Subgroup.nilpotent_iff_finite_descending_central_series]
   E1: auto
+lower:
+  Group.IsNilpotent.to_isSolvable: "a consequence of the E3 definition Group.IsNilpotent of Section 4, from Subgroup.derivedSeries_le_lowerCentralSeries_top: the derived series lies below the lower central series"
+  Group.IsNilpotent.commute_of_orderOf_coprime: "a first consequence of the E3 definition Group.IsNilpotent of Section 4, proved by the induction Group.nilpotent_center_quotient_ind; for finite groups it also follows from the product decomposition into Sylow subgroups"
+  Group.nilpotencyClass: "the invariant attached to the E3 definition Group.IsNilpotent of Section 4, the least n with upperCentralSeries G n equal to the whole group"
+  Subgroup.nilpotent_iff_finite_ascending_central_series: "a form of the E3 definition Group.IsNilpotent with any ascending central series in place of the upper one, from Subgroup.ascending_central_series_le_upper"
+  Subgroup.nilpotent_iff_finite_descending_central_series: "a form of the E3 definition Group.IsNilpotent with a descending central series, from Subgroup.descending_central_series_ge_lower and Subgroup.lowerCentralSeries_eq_bot_iff_upperCentralSeries_eq_top"
+  Subgroup.least_ascending_central_series_length_eq_nilpotencyClass: "the API of Group.nilpotencyClass: the least length of an ascending central series, from Subgroup.ascending_central_series_le_upper"
+  Subgroup.least_descending_central_series_length_eq_nilpotencyClass: "the API of Group.nilpotencyClass: the least length of a descending central series, from Subgroup.descending_central_series_ge_lower"
+  Subgroup.lowerCentralSeries_length_eq_nilpotencyClass: "the API of Group.nilpotencyClass: the length of the lower central series, from Subgroup.lowerCentralSeries_eq_bot_iff_upperCentralSeries_eq_top"
+  AddGroup.IsNilpotent: "the additive form of Group.IsNilpotent, the E3 definition of Section 4, with the same theory"
+  AddGroup.IsNilpotent.to_isSolvable: "the additive form of Group.IsNilpotent.to_isSolvable"
+  AddSubgroup.nilpotent_iff_finite_ascending_central_series: "the additive form of Subgroup.nilpotent_iff_finite_ascending_central_series"
+  AddSubgroup.nilpotent_iff_finite_descending_central_series: "the additive form of Subgroup.nilpotent_iff_finite_descending_central_series"
+  AddSubgroup.least_ascending_central_series_length_eq_nilpotencyClass: "the additive form of Subgroup.least_ascending_central_series_length_eq_nilpotencyClass"
+  AddSubgroup.least_descending_central_series_length_eq_nilpotencyClass: "the additive form of Subgroup.least_descending_central_series_length_eq_nilpotencyClass"
+  AddSubgroup.lowerCentralSeries_length_eq_nilpotencyClass: "the additive form of Subgroup.lowerCentralSeries_length_eq_nilpotencyClass"
 families: []
 requires: [V05.C03, V05.C05, V05.C06, V05.C08]
 reads_with: []
@@ -60,7 +76,19 @@ A sequence $(H_n)$ is an ascending central series, `Subgroup.IsAscendingCentralS
 
 #### Nilpotent groups and the class
 
-The class `Group.IsNilpotent G` says that $Z_n = ⊤$ for some $n$, and `Group.isNilpotent_iff` states it. The library gives the other forms as equivalences.
+The class `Group.IsNilpotent G` says that $Z_n = ⊤$ for some $n$, and `Group.isNilpotent_iff` states it. Section 4 of this chapter treats this definition in full. The two propositions on the fastest series give the other forms of the definition: a group is nilpotent when some central series of either kind reaches its end.
+
+**Proposition** (`Subgroup.nilpotent_iff_finite_ascending_central_series`). $G$ is nilpotent if and only if some ascending central series $(H_n)$ has $H_n = ⊤$ for some $n$.
+
+*Proof.* If $G$ is nilpotent, the upper central series is an ascending central series that reaches $⊤$. Conversely, if $H_n = ⊤$, then $⊤ = H_n \le Z_n$ by `Subgroup.ascending_central_series_le_upper`, so $Z_n = ⊤$. $\square$
+
+**Proposition** (`Subgroup.lowerCentralSeries_eq_bot_iff_upperCentralSeries_eq_top`). For each $n$, $\gamma_n(G) = ⊥$ if and only if $Z_n = ⊤$.
+
+*Proof.* If $Z_n = ⊤$, the sequence $H_i = Z_{n-i}$ is a descending central series with $H_n = ⊥$ (`Subgroup.is_descending_rev_series_of_is_ascending`). So $\gamma_n(G) \le H_n = ⊥$. If $\gamma_n(G) = ⊥$, the sequence $H_i = \gamma_{n-i}(G)$ is an ascending central series with $H_n = ⊤$ (`Subgroup.is_ascending_rev_series_of_is_descending`), so $⊤ = H_n \le Z_n$. $\square$
+
+**Proposition** (`Subgroup.nilpotent_iff_finite_descending_central_series`). $G$ is nilpotent if and only if some descending central series $(H_n)$ has $H_n = ⊥$ for some $n$.
+
+*Proof.* If $Z_n = ⊤$, then $\gamma_n(G) = ⊥$ by the proposition before, and the lower central series is a descending central series. Conversely, if $H_n = ⊥$, then $\gamma_n(G) \le H_n = ⊥$ by `Subgroup.descending_central_series_ge_lower`, so $Z_n = ⊤$ by the proposition before. $\square$
 
 | Lean name | Statement |
 |---|---|
@@ -70,13 +98,36 @@ The class `Group.IsNilpotent G` says that $Z_n = ⊤$ for some $n$, and `Group.i
 | `Subgroup.lowerCentralSeries_eq_bot_iff_upperCentralSeries_eq_top` | $\gamma_n(G) = ⊥$ if and only if $Z_n = ⊤$ |
 | `Subgroup.isNilpotent_iff_lowerCentralSeries` | a subgroup $S$ is nilpotent if and only if $\gamma_n(S) = ⊥$ for some $n$ |
 
-**Proposition** (`Subgroup.lowerCentralSeries_eq_bot_iff_upperCentralSeries_eq_top`). For each $n$, $\gamma_n(G) = ⊥$ if and only if $Z_n = ⊤$.
+**Definition (Nilpotency class).** The nilpotency class of a nilpotent group $G$ is the least $n$ with $Z_n = G$.
 
-*Proof.* If $Z_n = ⊤$, the sequence $H_i = Z_{n-i}$ is a descending central series with $H_n = ⊥$ (`Subgroup.is_descending_rev_series_of_is_ascending`). So $\gamma_n(G) \le H_n = ⊥$. If $\gamma_n(G) = ⊥$, the sequence $H_i = \gamma_{n-i}(G)$ is an ascending central series with $H_n = ⊤$ (`Subgroup.is_ascending_rev_series_of_is_descending`), so $⊤ = H_n \le Z_n$. $\square$
+The class counts the steps that the group needs to become commutative: class $1$ means commutative and nontrivial. It is the main invariant of a nilpotent group, and induction on the class is the usual method of proof. The three equivalent forms of the definition give three numbers, and they are all equal to the class.
 
-The number `Group.nilpotencyClass G` is the least $n$ with $Z_n = ⊤$, and $0$ for a group that is not nilpotent (`Group.nilpotencyClass_of_not_nilpotent`). By the proposition, it is also the least $n$ with $\gamma_n(G) = ⊥$ (`Subgroup.lowerCentralSeries_length_eq_nilpotencyClass`). The class is $0$ exactly for the trivial group (`Group.nilpotencyClass_zero_iff_subsingleton`), and a class at most $1$ means commutative (`Group.IsNilpotent.nilpotencyClass_le_one_iff`). The definition `commGroupOfNilpotencyClass` builds the `CommGroup` structure from this bound. Passing to $G / Z(G)$ removes exactly one step: `Group.nilpotencyClass_quotient_center` gives the class of the quotient as $c - 1$, and `Group.nilpotencyClass_eq_quotient_center_add_one` gives $c$ as the class of the quotient plus $1$ for a nontrivial group.
+**Proposition** (`Subgroup.least_ascending_central_series_length_eq_nilpotencyClass`). For a nilpotent group $G$ of class $c$, the least $n$ such that some ascending central series has $H_n = ⊤$ is $c$.
+
+*Proof.* The upper central series has $Z_c = ⊤$, so the least $n$ is at most $c$. If an ascending central series has $H_n = ⊤$, then $Z_n = ⊤$ by `Subgroup.ascending_central_series_le_upper`, so $n \ge c$. $\square$
+
+**Proposition** (`Subgroup.least_descending_central_series_length_eq_nilpotencyClass`). For a nilpotent group $G$ of class $c$, the least $n$ such that some descending central series has $H_n = ⊥$ is $c$.
+
+*Proof.* The lower central series has $\gamma_c(G) = ⊥$, because $Z_c = ⊤$, so the least $n$ is at most $c$. If a descending central series has $H_n = ⊥$, then $\gamma_n(G) = ⊥$ by `Subgroup.descending_central_series_ge_lower`, so $Z_n = ⊤$ and $n \ge c$. $\square$
+
+**Proposition** (`Subgroup.lowerCentralSeries_length_eq_nilpotencyClass`). For a nilpotent group $G$ of class $c$, the least $n$ with $\gamma_n(G) = ⊥$ is $c$.
+
+*Proof.* By `Subgroup.lowerCentralSeries_eq_bot_iff_upperCentralSeries_eq_top`, the numbers $n$ with $\gamma_n(G) = ⊥$ are the numbers $n$ with $Z_n = ⊤$. So the two least numbers agree. $\square$
+
+- `Group.nilpotencyClass`: the number `Group.nilpotencyClass G : ℕ`, defined with `Nat.find` as the least $n$ with `upperCentralSeries G n = ⊤`. It is $0$ for a group that is not nilpotent (`Group.nilpotencyClass_of_not_nilpotent`).
+
+The three propositions state their numbers with `Nat.find`, so a rewrite with them turns a statement about the least length of a series into a statement about `Group.nilpotencyClass`. The class is $0$ exactly for the trivial group (`Group.nilpotencyClass_zero_iff_subsingleton`), and a class at most $1$ means commutative (`Group.IsNilpotent.nilpotencyClass_le_one_iff`). The definition `commGroupOfNilpotencyClass` builds the `CommGroup` structure from this bound. Passing to $G / Z(G)$ removes exactly one step: `Group.nilpotencyClass_quotient_center` gives the class of the quotient as $c - 1$, and `Group.nilpotencyClass_eq_quotient_center_add_one` gives $c$ as the class of the quotient plus $1$ for a nontrivial group.
 
 The induction principle `Group.nilpotent_center_quotient_ind` uses this fact: to prove a property of all nilpotent groups, prove it for trivial groups, and prove that it passes from $G/Z(G)$ to $G$. The converse direction is `Group.of_quotient_center_nilpotent`: if $G/Z(G)$ is nilpotent, so is $G$.
+
+The additive forms have the same statements and proofs. An additive group need not be commutative, so the additive theory is not empty.
+
+- `AddGroup.IsNilpotent`: the additive form of `Group.IsNilpotent`, for an additive group whose upper central series reaches $⊤$.
+- `AddSubgroup.nilpotent_iff_finite_ascending_central_series`: an additive group is nilpotent if and only if some ascending central series reaches $⊤$.
+- `AddSubgroup.nilpotent_iff_finite_descending_central_series`: an additive group is nilpotent if and only if some descending central series reaches $⊥$.
+- `AddSubgroup.least_ascending_central_series_length_eq_nilpotencyClass`: the least length of an ascending central series that reaches $⊤$ is `AddGroup.nilpotencyClass G`.
+- `AddSubgroup.least_descending_central_series_length_eq_nilpotencyClass`: the least length of a descending central series that reaches $⊥$ is `AddGroup.nilpotencyClass G`.
+- `AddSubgroup.lowerCentralSeries_length_eq_nilpotencyClass`: the least $n$ with a trivial $n$-th term of the lower central series is `AddGroup.nilpotencyClass G`.
 
 #### Stability and first consequences
 
@@ -86,7 +137,15 @@ Instances make subgroups (`Subgroup.isNilpotent`), quotients (`Group.nilpotent_q
 
 *Proof.* If $\gamma_n(G) = ⊥$, then $G^{(n)} \le \gamma_n(G) = ⊥$ by `Subgroup.derivedSeries_le_lowerCentralSeries_top`. $\square$
 
-The same name is also an instance. A nontrivial nilpotent group has a nontrivial center (`Group.IsNilpotent.center_ne_bot`), and more strongly each nontrivial normal subgroup meets the center (`Group.IsNilpotent.inf_center_ne_bot_of_normal`). A nilpotent group satisfies the normalizer condition: each proper subgroup is properly contained in its normalizer (`Group.normalizerCondition_of_isNilpotent`, with the predicate `NormalizerCondition`). In a nilpotent group, two elements of coprime orders commute (`Group.IsNilpotent.commute_of_orderOf_coprime`), and each maximal subgroup has prime index (`Subgroup.isCoatom_iff_index_prime`).
+The same name is also an instance. A nontrivial nilpotent group has a nontrivial center (`Group.IsNilpotent.center_ne_bot`), and more strongly each nontrivial normal subgroup meets the center (`Group.IsNilpotent.inf_center_ne_bot_of_normal`). A nilpotent group satisfies the normalizer condition: each proper subgroup is properly contained in its normalizer (`Group.normalizerCondition_of_isNilpotent`, with the predicate `NormalizerCondition`). In a nilpotent group, each maximal subgroup has prime index (`Subgroup.isCoatom_iff_index_prime`).
+
+- `AddGroup.IsNilpotent.to_isSolvable`: the additive form, a nilpotent additive group is solvable.
+
+**Proposition** (`Group.IsNilpotent.commute_of_orderOf_coprime`). In a nilpotent group $G$, let $x$ and $y$ have finite orders $m$ and $n$ with $\gcd(m, n) = 1$. Then $xy = yx$.
+
+*Proof.* Use induction with `Group.nilpotent_center_quotient_ind`. In a trivial group the claim holds. For the step, the images of $x$ and $y$ in $G / Z(G)$ have orders that divide $m$ and $n$, so they are coprime, and the images commute by the induction hypothesis. So the commutator $c = [x, y]$ is in $Z(G)$. Since $c$ is central, $[x, y]^k = [x^k, y]$ for each $k$, so $c^m = [x^m, y] = 1$. In the same way $c^n = [x, y^n] = 1$. The order of $c$ divides $\gcd(m, n) = 1$, so $c = 1$ and $xy = yx$. $\square$
+
+The proposition needs no finiteness of $G$, only of the two orders. For a finite group, Exercise 4 gives a second proof.
 
 #### Finite nilpotent groups
 

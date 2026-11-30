@@ -5,8 +5,13 @@ modules:
   - Mathlib.GroupTheory.Coprod.Basic
   - Mathlib.GroupTheory.CoprodI
 explains:
-  E2: [Monoid.Coprod.lift, Monoid.Coprod.hom_ext, Monoid.Coprod.inl_injective, Monoid.Coprod.toProd_surjective, Monoid.CoprodI.lift, Monoid.CoprodI.Word.equiv, Monoid.CoprodI.lift_injective_of_ping_pong]
+  E2: [Monoid.Coprod.lift, Monoid.Coprod.hom_ext, Monoid.Coprod.lift_unique, Monoid.Coprod.fst_comp_inl, Monoid.Coprod.inl_injective, Monoid.Coprod.toProd_surjective, Monoid.CoprodI.lift, Monoid.CoprodI.Word.equiv]
   E1: auto
+lower:
+  Monoid.Coprod.lift: "the existence half of the universal property of the free product of two monoids, proved here in a few lines"
+  Monoid.Coprod.hom_ext: "the uniqueness half of the universal property, an extensionality lemma"
+  Monoid.Coprod.lift_unique: "the uniqueness half of the universal property in the form with lift on one side"
+  Monoid.Coprod.fst_comp_inl: "a one line computation on the generators that gives the injectivity of inl"
 families: []
 requires: [V05.C01, V05.C02, V05.C06]
 reads_with: []
@@ -47,13 +52,24 @@ The library gives these maps.
 
 The simp lemmas compute each map on the two inclusions. Their names follow one pattern: `Monoid.Coprod.lift_apply_inl` says $\mathrm{lift}\,f\,g\,(\mathrm{inl}\,x) = f(x)$, and the lemmas `Monoid.Coprod.fst_apply_inr`, `Monoid.Coprod.swap_inl`, `Monoid.Coprod.map_apply_inr` and `Monoid.Coprod.toProd_apply_inl` do the same for the other maps. The forms with composition, such as `Monoid.Coprod.lift_comp_inl`, state the same facts as equalities of homomorphisms.
 
-**The universal property.** Let $P$ be a monoid, and let $f : M \to P$ and $g : N \to P$ be homomorphisms. Then `Monoid.Coprod.lift f g` is the unique homomorphism $h : M * N \to P$ with $h \circ \mathrm{inl} = f$ and $h \circ \mathrm{inr} = g$.
+**Proposition (The universal property).** Let $P$ be a monoid, and let $f : M \to P$ and $g : N \to P$ be homomorphisms. Then `Monoid.Coprod.lift f g` is the unique homomorphism $h : M * N \to P$ with $h \circ \mathrm{inl} = f$ and $h \circ \mathrm{inr} = g$.
 
 *Proof.* The function `Sum.elim f g` on letters extends to a homomorphism on the free monoid. This homomorphism sends $1_M$ and $1_N$ to $1$, and it sends a word $xy$ of two letters from one factor to $f(x)f(y) = f(xy)$. So it is constant on the classes of the congruence and it goes down to the quotient. For uniqueness, the images of $\mathrm{inl}$ and $\mathrm{inr}$ generate $M * N$ as a monoid (`Monoid.Coprod.mrange_inl_sup_mrange_inr`), and two homomorphisms that agree on a generating set are equal. $\square$
 
-The lemma `Monoid.Coprod.hom_ext` is this uniqueness: two homomorphisms out of `M ∗ N` are equal when they agree after composition with `Monoid.Coprod.inl` and with `Monoid.Coprod.inr`. It is an extensionality lemma, so the tactic *ext* reduces a goal `f = g` to two goals, one for each factor. The lemma `Monoid.Coprod.lift_unique` is the same fact with `Monoid.Coprod.lift` on one side. The equivalence `Monoid.Coprod.liftEquiv` packs the universal property as a bijection between pairs of homomorphisms and homomorphisms out of the free product. The definition `Monoid.Coprod.clift` builds a homomorphism out of `M ∗ N` from a homomorphism out of the free monoid, and lets the user choose the function that Lean computes with.
+The lemma `Monoid.Coprod.hom_ext` is this uniqueness: two homomorphisms out of `M ∗ N` are equal when they agree after composition with `Monoid.Coprod.inl` and with `Monoid.Coprod.inr`. It is an extensionality lemma, so the tactic *ext* reduces a goal `f = g` to two goals, one for each factor. The lemma `Monoid.Coprod.lift_unique` is the same fact with `Monoid.Coprod.lift` on one side.
 
-**The inclusions are injective.** The composite $\mathrm{fst} \circ \mathrm{inl}$ is the identity of $M$, by `Monoid.Coprod.fst_comp_inl`. A map with a left inverse is injective, so `Monoid.Coprod.inl_injective` holds, and `Monoid.Coprod.inr_injective` follows from `Monoid.Coprod.snd` in the same way. So $M$ and $N$ are submonoids of $M * N$. The map $\mathrm{toProd}$ is surjective (`Monoid.Coprod.toProd_surjective`), because $(m, n)$ is the image of $\mathrm{inl}(m)\,\mathrm{inr}(n)$. Its kernel is large: for groups $G$ and $H$, the element $\mathrm{inl}(g)\,\mathrm{inr}(h)\,\mathrm{inl}(g)^{-1}\,\mathrm{inr}(h)^{-1}$ maps to $1$, and it is not $1$ when $g \ne 1$ and $h \ne 1$.
+- `Monoid.Coprod.lift`: the homomorphism $M * N \to P$ that extends $f : M \to P$ and $g : N \to P$.
+- `Monoid.Coprod.hom_ext`: two homomorphisms out of $M * N$ that agree on both factors are equal.
+- `Monoid.Coprod.lift_unique`: a homomorphism that extends $f$ and $g$ is `Monoid.Coprod.lift f g`.
+- `Monoid.Coprod.fst_comp_inl`: the projection to $M$ after the inclusion of $M$ is the identity.
+
+The equivalence `Monoid.Coprod.liftEquiv` packs the universal property as a bijection between pairs of homomorphisms and homomorphisms out of the free product. The definition `Monoid.Coprod.clift` builds a homomorphism out of `M ∗ N` from a homomorphism out of the free monoid, and lets the user choose the function that Lean computes with.
+
+**Lemma.** The composite $\mathrm{fst} \circ \mathrm{inl}$ is the identity of $M$.
+
+*Proof.* The projection $\mathrm{fst}$ is the lift of the identity of $M$ and the trivial homomorphism of $N$. So $\mathrm{fst}(\mathrm{inl}(m)) = m$ for each $m \in M$ by the universal property. $\square$
+
+This is `Monoid.Coprod.fst_comp_inl`. A map with a left inverse is injective, so `Monoid.Coprod.inl_injective` holds, and `Monoid.Coprod.inr_injective` follows from `Monoid.Coprod.snd` in the same way. So $M$ and $N$ are submonoids of $M * N$. The map $\mathrm{toProd}$ is surjective (`Monoid.Coprod.toProd_surjective`), because $(m, n)$ is the image of $\mathrm{inl}(m)\,\mathrm{inr}(n)$. Its kernel is large: for groups $G$ and $H$, the element $\mathrm{inl}(g)\,\mathrm{inr}(h)\,\mathrm{inl}(g)^{-1}\,\mathrm{inr}(h)^{-1}$ maps to $1$, and it is not $1$ when $g \ne 1$ and $h \ne 1$.
 
 For the image of a homomorphism out of the free product, `Monoid.Coprod.mrange_lift` says that the range of $\mathrm{lift}\,f\,g$ is the submonoid generated by the ranges of $f$ and $g$. For groups, `Monoid.Coprod.range_lift` says the same for subgroups, and `Monoid.Coprod.closure_range_inl_union_inr` says that the two factors generate `G ∗ H` as a group.
 
@@ -91,7 +107,7 @@ For the ping-pong lemma the library needs words with a known first and last fact
 
 #### The ping-pong lemma
 
-Let $G$ be a group that acts on a set $\alpha$, and let $f_i : H_i \to G$ be homomorphisms from groups. Assume that there are nonempty pairwise disjoint subsets $X_i \subseteq \alpha$ such that $f_i(h) \cdot X_j \subseteq X_i$ for each $i \ne j$ and each $h \ne 1$ in $H_i$. Assume also that $\iota$ has at least three elements, or that some $H_i$ has at least three elements. Then the lift $\coprod_i H_i \to G$ is injective. This is `Monoid.CoprodI.lift_injective_of_ping_pong`. So the images of the $H_i$ generate a subgroup of $G$ that is isomorphic to their free product.
+Section 8 of this chapter proves the ping-pong lemma in full, with the words of known ends that its proof uses. Let $G$ be a group that acts on a set $\alpha$, and let $f_i : H_i \to G$ be homomorphisms from groups. Assume that there are nonempty pairwise disjoint subsets $X_i \subseteq \alpha$ such that $f_i(h) \cdot X_j \subseteq X_i$ for each $i \ne j$ and each $h \ne 1$ in $H_i$. Assume also that $\iota$ has at least three elements, or that some $H_i$ has at least three elements. Then the lift $\coprod_i H_i \to G$ is injective. This is `Monoid.CoprodI.lift_injective_of_ping_pong`. So the images of the $H_i$ generate a subgroup of $G$ that is isomorphic to their free product.
 
 *Proof sketch.* Take a nonempty reduced word $w = h_1 h_2 \cdots h_n$ with $h_1 \in H_i$ and $h_n \in H_j$. Choose an index $k \ne j$. The last letter moves $X_k$ into $X_j$, the letter before moves it into its own set, and so on, so the image of $w$ moves $X_k$ into $X_i$. This is `Monoid.CoprodI.lift_word_ping_pong`. When $k$ can be chosen with $k \ne i$ as well, $X_k$ and $X_i$ are disjoint and nonempty, so the image of $w$ is not $1$. In the remaining case, conjugate $w$ by a letter from a third factor, or by a well chosen element of a factor with three elements, to reach the first case. So no nonempty reduced word maps to $1$ (`Monoid.CoprodI.empty_of_word_prod_eq_one`), and the normal form gives injectivity. $\square$
 

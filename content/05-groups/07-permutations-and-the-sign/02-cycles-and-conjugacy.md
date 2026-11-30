@@ -8,9 +8,15 @@ modules:
   - Mathlib.GroupTheory.Perm.Cycle.PossibleTypes
   - Mathlib.GroupTheory.Perm.Cycle.Factors
 explains:
-  E3: [Equiv.Perm.isConj_iff_cycleType_eq, Equiv.Perm.truncCycleFactors]
-  E2: [Equiv.Perm.IsCycle, Equiv.Perm.support, Equiv.Perm.Disjoint, Equiv.Perm.Disjoint.commute, Equiv.Perm.cycleType, Equiv.Perm.cycleFactorsFinset, Equiv.Perm.lcm_cycleType, Equiv.Perm.IsCycle.sign, Equiv.Perm.cycleType_conj, Equiv.Perm.closure_three_cycles_eq_alternating]
+  E3: [Equiv.Perm.isConj_iff_cycleType_eq, Equiv.Perm.truncCycleFactors, Equiv.Perm.IsCycle, Equiv.Perm.lcm_cycleType, Equiv.Perm.closure_three_cycles_eq_alternating]
+  E2: [Equiv.Perm.support, Equiv.Perm.Disjoint, Equiv.Perm.Disjoint.commute, Equiv.Perm.cycleType, Equiv.Perm.cycleFactorsFinset, Equiv.Perm.IsCycle.sign, Equiv.Perm.cycleType_conj, Equiv.Perm.SameCycle, Equiv.Perm.IsCycleOn, Equiv.Perm.sum_cycleType]
   E1: auto
+lower:
+  Equiv.Perm.support: "an auxiliary notion for Equiv.Perm.IsCycle and Equiv.Perm.cycleType: the set of the moved points as a Finset"
+  Equiv.Perm.Disjoint: "the hypothesis of Equiv.Perm.Disjoint.commute and of the cycle decomposition Equiv.Perm.truncCycleFactors, a definition of one line"
+  Equiv.Perm.SameCycle: "an auxiliary relation for the definition Equiv.Perm.IsCycle: its classes are the orbits of the cyclic subgroup that the permutation generates"
+  Equiv.Perm.IsCycleOn: "a local form of Equiv.Perm.IsCycle on a given set, used for the cycle factors through Equiv.Perm.isCycleOn_support_cycleOf"
+  Equiv.Perm.sum_cycleType: "a counting consequence of the cycle decomposition Equiv.Perm.truncCycleFactors: the cycle lengths add up to the size of the support"
 families: []
 requires: [V05.C06]
 reads_with: ["MIL"]
@@ -61,6 +67,20 @@ The predicate `σ.IsCycle`: there is a point `x` with `σ x ≠ x`, and each poi
 
 <?decl Equiv.Perm.IsCycle?>
 :::
+
+The definition of a cycle in the library uses two auxiliary notions. They describe the orbits of the cyclic group $\langle \sigma \rangle$ without a reference to a group action.
+
+**Definition (Same cycle).** Let $\sigma \in \operatorname{Sym}(X)$. Two points $x, y \in X$ are in the same cycle of $\sigma$ if $\sigma^i(x) = y$ for some $i \in \mathbb{Z}$.
+
+This relation is an equivalence relation, and its classes are the orbits of $\langle \sigma \rangle$. The cycle of the decomposition through a moved point $x$ acts as $\sigma$ on the class of $x$ and fixes the other points. With this relation, $\sigma$ is a cycle exactly when it moves some $x$ and each moved point is in the same cycle as $x$.
+
+- `Equiv.Perm.SameCycle`: the relation $\exists i \in \mathbb{Z}, \sigma^i(x) = y$, with `Equiv.Perm.SameCycle.equivalence` and `Equiv.Perm.isCycle_iff_sameCycle`.
+
+**Definition (Cycle on a set).** Let $\sigma \in \operatorname{Sym}(X)$ and $s \subseteq X$. Then $\sigma$ is a cycle on $s$ if $\sigma$ maps $s$ bijectively onto $s$ and any two points of $s$ are in the same cycle of $\sigma$.
+
+This notion is local: it says nothing about $\sigma$ outside $s$. So a permutation with many cycles is a cycle on the support of each of its cycle factors, by `Equiv.Perm.isCycleOn_support_cycleOf`. A cycle is a cycle on its support, by `Equiv.Perm.IsCycle.isCycleOn`.
+
+- `Equiv.Perm.IsCycleOn`: the predicate `Set.BijOn σ s s` together with the condition on pairs of points of $s$.
 
 **Definition (Cycle type).** The cycle type of $\sigma$ is the multiset of the lengths of the cycles in its decomposition, by the theorem below. Points fixed by $\sigma$ are not listed.
 
@@ -134,6 +154,12 @@ The sign of a cycle: `sign σ = -(-1) ^ σ.support.card`. For a $k$-cycle the ri
 <?decl Equiv.Perm.IsCycle.sign?>
 :::
 
+**Proposition.** Let $X$ be finite and let $\sigma \in \operatorname{Sym}(X)$ have cycle type $(k_1, \ldots, k_m)$. Then $k_1 + \cdots + k_m$ is the number of points that $\sigma$ moves.
+
+*Proof.* The supports of the cycles in the decomposition are the orbits of $\langle \sigma \rangle$ with more than one point. They are disjoint, and their union is the support of $\sigma$. The support of a $k_j$-cycle has $k_j$ points. $\square$
+
+- `Equiv.Perm.sum_cycleType`: the equation `σ.cycleType.sum = σ.support.card`. So the number of fixed points is $|X| - (k_1 + \cdots + k_m)$.
+
 **Theorem (Conjugation of a cycle).** For $\tau \in \operatorname{Sym}(X)$,
 $$\tau (a_1\,a_2\,\cdots\,a_k) \tau^{-1} = (\tau(a_1)\,\tau(a_2)\,\cdots\,\tau(a_k)).$$
 
@@ -183,6 +209,10 @@ The theorem as `closure {σ | σ.IsThreeCycle} = alternatingGroup α`.
 
 **Example (Orders in $S_5$).** The cycle types of $S_5$ are the partitions of $5$ with parts at least $2$, plus fixed points. The possible orders are $1, 2, 3, 4, 5$ and $6 = \operatorname{lcm}(2, 3)$, from $(1\,2)(3\,4\,5)$. No element of $S_5$ has order $10$ or $15$, although these divide $120$.
 
+**Example (Cycles and non-cycles).** The permutation $\sigma = (1\,3\,5)$ of $S_5$ is a cycle. It moves $1$, and the moved points are $1 = \sigma^0(1)$, $3 = \sigma(1)$ and $5 = \sigma^2(1)$, all in the same cycle as $1$. The permutation $\tau = (1\,2)(3\,4)$ is not a cycle. It moves $1$ and $3$, but $\tau^i(1) \in \{1, 2\}$ for each $i$, so $3$ is not in the same cycle as $1$. Still $\tau$ is a cycle on the set $\{1, 2\}$ and on the set $\{3, 4\}$. The identity is not a cycle, since it moves no point.
+
+**Example (A product of two transpositions as $3$-cycles).** The proof of the last theorem writes $(1\,2)(3\,4) = (1\,2)(2\,3) \cdot (2\,3)(3\,4)$. Compose from the right. The product $(1\,2)(2\,3)$ sends $1 \mapsto 2$, $2 \mapsto 3$ and $3 \mapsto 1$, so it is $(1\,2\,3)$. The product $(2\,3)(3\,4)$ sends $2 \mapsto 3$, $3 \mapsto 4$ and $4 \mapsto 2$, so it is $(2\,3\,4)$. So $(1\,2)(3\,4) = (1\,2\,3)(2\,3\,4)$. Check at $4$: the right side sends $4 \mapsto 2 \mapsto 3$, and the left side sends $4 \mapsto 3$.
+
 ### The library around it
 
 The theory of cycles is spread over `Mathlib.GroupTheory.Perm.Cycle.Basic`, `.Factors`, `.Type` and `.Concrete`. The last one gives the notation `c[1, 2, 3]` for a cycle, and `decide` computes with it. The predicate `Equiv.Perm.IsThreeCycle` is the cycle type `{3}`. The theorem of Cauchy, `exists_prime_orderOf_dvd_card`, is in the same file as the cycle type, because its proof uses a permutation of tuples. The lemma `alternatingGroup.isConj_of` gives conditions for conjugacy in the alternating group.
@@ -204,6 +234,8 @@ Common errors of a learner:
 5. (B) Show that $V = \{e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3)\}$ is a union of conjugacy classes of $S_4$, and deduce again that it is normal.
 6. (B) Let $(c_1, \ldots, c_m)$ and $(d_1, \ldots, d_l)$ be two cycle factorizations of the same $\sigma$. Show that $m = l$ and that there is a permutation $\pi$ of $\{1, \ldots, m\}$ with $d_j = c_{\pi(j)}$ for each $j$.
 7. (C) Show that for $n \ge 5$ all the $3$-cycles are conjugate in $A_n$. Hint: if $\tau$ is odd, multiply it by a transposition disjoint from the cycle.
+8. (B) Let $\sigma$ be a $k$-cycle with $k \ge 2$. Show that $\sigma^2$ is a cycle if and only if $k$ is odd. What is the cycle type of $\sigma^2$ for even $k$?
+9. (B) Let $n \ge 3$. Show that $A_n$ is generated by the $3$-cycles $(1\,2\,k)$ for $3 \le k \le n$. Hint: write each $3$-cycle as a product of these, with the theorem that the $3$-cycles generate $A_n$.
 
 ### Notes and history
 

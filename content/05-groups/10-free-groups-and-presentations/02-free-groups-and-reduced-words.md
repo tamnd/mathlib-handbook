@@ -9,8 +9,18 @@ modules:
   - Mathlib.GroupTheory.FreeGroup.GeneratorEquiv
   - Mathlib.GroupTheory.FreeGroup.Orbit
 explains:
-  E2: [FreeGroup.lift, FreeGroup.Red.church_rosser, FreeGroup.reduce.min, FreeGroup.toWord_injective, FreeGroup.norm_mul_le, FreeGroup.centralizer_of, FreeGroup.isMulCommutative_iff_subsingleton, Equiv.ofFreeGroupEquiv]
+  E2: [FreeGroup.mk, FreeGroup.of, FreeGroup.lift, FreeGroup.Red.church_rosser, FreeGroup.freeGroupUnitEquivInt, FreeAddGroup, FreeAddGroup.mk, FreeAddGroup.of, FreeAddGroup.Red.church_rosser, FreeGroup.reduce.min, FreeGroup.toWord_injective, FreeGroup.norm_mul_le, FreeGroup.centralizer_of, FreeGroup.isMulCommutative_iff_subsingleton, Equiv.ofFreeGroupEquiv]
   E1: auto
+lower:
+  FreeGroup.mk: "the quotient map from words to FreeGroup, part of the construction of FreeGroup that Section 6 treats at E3"
+  FreeGroup.of: "the generator map of FreeGroup, part of the construction that Section 6 treats at E3"
+  FreeGroup.lift: "the universal property of FreeGroup bundled as an equivalence, proved as Theorem 1 of Section 6"
+  FreeGroup.Red.church_rosser: "the confluence of reduction, a technical step of the normal form theorem for FreeGroup in Section 6"
+  FreeGroup.freeGroupUnitEquivInt: "the special case of FreeGroup.mulEquivIntOfUnique for the one point type, as a bijection with the integers"
+  FreeAddGroup: "the additive twin of FreeGroup, made by to_additive with the same theory"
+  FreeAddGroup.mk: "the additive twin of FreeGroup.mk"
+  FreeAddGroup.of: "the additive twin of FreeGroup.of"
+  FreeAddGroup.Red.church_rosser: "the additive twin of FreeGroup.Red.church_rosser"
 families: []
 requires: [V01, V05.C01, V05.C02, V05.C03, V05.C06]
 reads_with: []
@@ -29,15 +39,36 @@ The free group on a type $\alpha$ is the group of words in the letters $a$ and $
 
 The six modules split the work as follows. `Mathlib.GroupTheory.FreeGroup.Basic` defines the free group as a quotient of lists by the reduction relation, proves the confluence of reduction, and gives the universal property. `Mathlib.GroupTheory.FreeGroup.Reduce` computes the reduced word of an element, so that equality in the free group becomes decidable, and defines the length of an element. `Mathlib.GroupTheory.FreeGroup.CyclicallyReduced` handles words whose first and last letters do not cancel, which is the tool for powers. `Mathlib.GroupTheory.FreeGroup.Center` computes centers and centralizers. `Mathlib.GroupTheory.FreeGroup.GeneratorEquiv` recovers the generating type from the group, and `Mathlib.GroupTheory.FreeGroup.Orbit` studies the sets of elements that start with a given letter, for ping-pong arguments with actions as in Chapter 6.
 
+### Definitions
+
+Section 6 of this chapter treats the free group `FreeGroup α` in full. This section names its two basic maps and its additive form.
+
+**Definition (Class of a word).** The map `FreeGroup.mk` sends a word $L$, a list in `List (α × Bool)`, to its class in `FreeGroup α`. Each element of the free group is the class of some word, so a statement about all elements reduces to a statement about words.
+
+**Definition (Generator).** The map `FreeGroup.of` sends $a \in \alpha$ to the class of the word $[(a, \mathrm{true})]$ of one letter. It is the map $\alpha \to F(\alpha)$ of the universal property, and its image generates the group.
+
+**Definition (Free additive group).** The type `FreeAddGroup α` is the free group on $\alpha$ written with $+$ in place of the product. Its class map is `FreeAddGroup.mk` and its generator map is `FreeAddGroup.of`. It is the free object for additive groups, used when the target of a lift is an additive group, as in `FreeAddGroup.lift`.
+
+### Theorems and proofs
+
+**Proposition.** The map $n \mapsto x^n$ is a bijection from $\mathbb{Z}$ to the free group on one generator $x$.
+
+*Proof.* Let $\varphi : F(\{x\}) \to \mathbb{Z}$ be the homomorphism of the universal property, with $\varphi(x) = 1$ in additive notation, and let $\psi(n) = x^n$. Then $\varphi(\psi(n)) = n$. The map $\psi \circ \varphi$ is a homomorphism that fixes $x$, so it is the identity by the uniqueness in the universal property. $\square$
+
+This is `FreeGroup.freeGroupUnitEquivInt`, an equivalence of types between `FreeGroup Unit` and `ℤ`. The form `FreeGroup.mulEquivIntOfUnique` is an isomorphism of groups with `Multiplicative ℤ` for each type with one element.
+
 ### The library around it
 
 #### Words and reduction
 
 A letter is a pair $(a, b)$ in `α × Bool`. The pair $(a, \mathrm{true})$ stands for $a$ and the pair $(a, \mathrm{false})$ stands for $a^{-1}$. A word is a list of letters. The one-step relation `FreeGroup.Red.Step L₁ L₂` says that $L_2$ comes from $L_1$ by the deletion of one adjacent pair $(a, b)(a, \lnot b)$. Its constructor `FreeGroup.Red.Step.not` states this for a pair in the middle of a word, and `FreeGroup.Red.Step.cons_not` for a pair at the front. The relation `FreeGroup.Red` is the reflexive transitive closure of the step relation, with `FreeGroup.Red.refl` and `FreeGroup.Red.trans`. A step removes two letters (`FreeGroup.Red.Step.length`), so a reduction makes a word shorter (`FreeGroup.Red.length_le`), and the result is a sublist of the start (`FreeGroup.Red.sublist`). Reduction is antisymmetric: `FreeGroup.Red.antisymm` says that $L_1 \to L_2$ and $L_2 \to L_1$ give $L_1 = L_2$.
 
-**Confluence.** If $L_1$ reduces to $L_2$ and to $L_3$, then $L_2$ and $L_3$ reduce to a common word. This is `FreeGroup.Red.church_rosser`, with the conclusion `Relation.Join FreeGroup.Red L₂ L₃`.
+**Proposition (Confluence).** If $L_1$ reduces to $L_2$ and to $L_3$, then $L_2$ and $L_3$ reduce to a common word. This is `FreeGroup.Red.church_rosser`, with the conclusion `Relation.Join FreeGroup.Red L₂ L₃`. The additive twin is `FreeAddGroup.Red.church_rosser`, for the relation `FreeAddGroup.Red`.
 
 *Proof sketch.* The key case is one step on each side. Two deletions in one word either remove the same pair, or remove disjoint pairs, or remove overlapping pairs $a a^{-1} a$. In the first case the results agree. In the second case each deletion can still be done after the other. In the third case the two results are equal, because deleting $a a^{-1}$ or $a^{-1} a$ from $a a^{-1} a$ leaves $a$ in both cases. This is the diamond lemma `FreeGroup.Red.Step.diamond`. An induction on the length of the two reductions then gives the full statement. $\square$
+
+- `FreeGroup.Red.church_rosser`: two reductions of one word reduce to a common word.
+- `FreeAddGroup.Red.church_rosser`: the same confluence for the words of the free additive group.
 
 The type `FreeGroup α` is the quotient of words by the step relation, and `FreeGroup.mk` is the quotient map. By confluence, `FreeGroup.Red.exact` says that $\mathrm{mk}\,L_1 = \mathrm{mk}\,L_2$ exactly when $L_1$ and $L_2$ reduce to a common word. The group laws come from words: `FreeGroup.mul_mk` says that the product is concatenation, `FreeGroup.one_eq_mk` says that $1$ is the empty word, and `FreeGroup.inv_mk` says that the inverse reverses the word and flips each boolean. The function on words is `FreeGroup.invRev`, an involution (`FreeGroup.invRev_involutive`) that reverses concatenation (`FreeGroup.invRev_append`).
 
@@ -47,7 +78,7 @@ A word is reduced when no step applies to it. The predicate is `FreeGroup.IsRedu
 
 The generator map is `FreeGroup.of`, with `FreeGroup.mk_eq_of` for its word $[(a, \mathrm{true})]$. It is injective (`FreeGroup.of_injective`).
 
-**Universal property.** For a group $G$, the equivalence `FreeGroup.lift` sends a map $f : \alpha \to G$ to the homomorphism $F(\alpha) \to G$ with $\mathrm{of}\,a \mapsto f(a)$. Its inverse sends a homomorphism $g$ to $g \circ \mathrm{of}$ (`FreeGroup.lift_symm_apply`).
+**Proposition (Universal property).** For a group $G$, the equivalence `FreeGroup.lift` sends a map $f : \alpha \to G$ to the homomorphism $F(\alpha) \to G$ with $\mathrm{of}\,a \mapsto f(a)$. Its inverse sends a homomorphism $g$ to $g \circ \mathrm{of}$ (`FreeGroup.lift_symm_apply`).
 
 *Proof sketch.* On words, send the letter $(a, \mathrm{true})$ to $f(a)$ and $(a, \mathrm{false})$ to $f(a)^{-1}$, and take the product. This is `FreeGroup.Lift.aux`. A step deletes $f(a)f(a)^{-1}$ or $f(a)^{-1}f(a)$, so the product does not change (`FreeGroup.Red.Step.lift`), and the map goes down to the quotient. It is a homomorphism because the product of a concatenation is the product of the products. Uniqueness holds because the elements $\mathrm{of}\,a$ generate the group (`FreeGroup.closure_range_of`). $\square$
 
@@ -55,7 +86,16 @@ The computation rule is `FreeGroup.lift_apply_of`, and `FreeGroup.lift_mk` gives
 
 The functor part is `FreeGroup.map`, with `FreeGroup.map.of` and `FreeGroup.map_eq_lift`. It keeps injectivity, surjectivity and bijectivity (`FreeGroup.map_injective`, `FreeGroup.map_surjective`, `FreeGroup.map_bijective`). An equivalence of types gives an isomorphism of free groups, `FreeGroup.freeGroupCongr`. The evaluation `FreeGroup.prod : FreeGroup G →* G` is the lift of the identity for a group $G$, and `FreeGroup.lift_eq_prod_map` factors each lift as $\mathrm{prod} \circ \mathrm{map}\,f$. The additive form is `FreeAddGroup`, and `FreeGroup.freeGroupEquivMultiplicative` connects the two.
 
+- `FreeGroup.mk`: the quotient map from words to the free group.
+- `FreeGroup.of`: the generator map $\alpha \to$ `FreeGroup α`.
+- `FreeGroup.lift`: the equivalence between maps $\alpha \to G$ and homomorphisms `FreeGroup α →* G`.
+- `FreeAddGroup`: the free additive group on a type, the additive form of `FreeGroup`.
+- `FreeAddGroup.mk`: the quotient map from words to the free additive group.
+- `FreeAddGroup.of`: the generator map $\alpha \to$ `FreeAddGroup α`.
+
 Small cases have names. The free group on an empty type is trivial (`FreeGroup.instUniqueOfIsEmpty`). The free group on one generator is $\mathbb{Z}$: `FreeGroup.mulEquivIntOfUnique` is the isomorphism with `Multiplicative ℤ`, and `FreeGroup.freeGroupUnitEquivInt` is the bijection with $\mathbb{Z}$ for the one-point type.
+
+- `FreeGroup.freeGroupUnitEquivInt`: the bijection between the free group on `Unit` and $\mathbb{Z}$.
 
 #### Reduced words and the length
 

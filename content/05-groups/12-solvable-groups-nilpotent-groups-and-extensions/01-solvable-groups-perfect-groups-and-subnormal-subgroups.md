@@ -6,8 +6,21 @@ modules:
   - Mathlib.GroupTheory.IsPerfect
   - Mathlib.GroupTheory.IsSubnormal
 explains:
-  E2: [Subgroup.map_derivedSeries_eq, Group.isSolvable_of_isSolvable_injective, Group.isSolvable_iff_subgroup_quotient, Group.isSolvable_of_comm, Equiv.Perm.not_isSolvable_fin_5, Group.IsPerfect.not_isSolvable, Group.subsingleton_abelianization_iff_isPerfect, Subgroup.IsSubnormal.trans, Subgroup.IsSubnormal.normal_of_isSimpleGroup]
+  E2: [Subgroup.map_derivedSeries_eq, Group.isSolvable_of_isSolvable_injective, Group.isSolvable_iff_subgroup_quotient, Group.isSolvable_of_comm, Equiv.Perm.not_isSolvable_fin_5, Group.IsPerfect.not_isSolvable, Group.subsingleton_abelianization_iff_isPerfect, Subgroup.IsSubnormal.trans, Subgroup.IsSubnormal.normal_of_isSimpleGroup, AddGroup.IsPerfect.map, AddGroup.IsPerfect.ofSurjective, AddGroup.subsingleton_abelianization_iff_isPerfect, AddSubgroup.IsSubnormal, AddSubgroup.IsSubnormal.isSubnormal_iff, AddSubgroup.IsSubnormal.trans, Group.IsPerfect.instQuotientSubgroup, Group.IsPerfect.map, Group.IsPerfect.ofSurjective, Subgroup.IsSubnormal.isSubnormal_iff]
   E1: auto
+lower:
+  AddGroup.IsPerfect.map: "the additive form of Group.IsPerfect.map"
+  AddGroup.IsPerfect.ofSurjective: "the additive form of Group.IsPerfect.ofSurjective"
+  AddGroup.subsingleton_abelianization_iff_isPerfect: "the additive form of Group.subsingleton_abelianization_iff_isPerfect"
+  AddSubgroup.IsSubnormal: "the additive form of the E3 definition Subgroup.IsSubnormal of Section 5"
+  AddSubgroup.IsSubnormal.isSubnormal_iff: "the additive form of Subgroup.IsSubnormal.isSubnormal_iff"
+  AddSubgroup.IsSubnormal.trans: "the additive form of Subgroup.IsSubnormal.trans"
+  Group.IsPerfect.instQuotientSubgroup: "the case of Group.IsPerfect.ofSurjective for the quotient map, an instance for type class search"
+  Group.IsPerfect.map: "the API of the E3 definition Group.IsPerfect of Section 5: the stability under images, proved with Subgroup.map_commutator"
+  Group.IsPerfect.ofSurjective: "the case of Group.IsPerfect.map for the whole group and a surjective homomorphism"
+  Group.subsingleton_abelianization_iff_isPerfect: "a restatement of the E3 definition Group.IsPerfect of Section 5 with the abelianization, a one line consequence of the definition of the quotient"
+  Subgroup.IsSubnormal.isSubnormal_iff: "the comparison of the inductive E3 definition Subgroup.IsSubnormal with the textbook definition by chains, a technical step for the library"
+  Subgroup.IsSubnormal.trans: "the API of the E3 definition Subgroup.IsSubnormal of Section 5: the transitivity, proved by joining two chains"
 families: []
 requires: [V05.C03, V05.C05, V05.C07]
 reads_with: []
@@ -79,13 +92,31 @@ The general form `Equiv.Perm.not_isSolvable` takes a type $X$ with `5 ≤ Cardin
 
 #### Perfect groups
 
-The class `Group.IsPerfect G` has the single field `Group.IsPerfect.commutator_eq_top`: `commutator G = ⊤`. The form `Group.isPerfect_def` is the same statement as an equivalence, and `Group.IsPerfect.mem_commutator` says that each element is in the commutator subgroup. For a subgroup $H$, `Subgroup.isPerfect_iff` turns the class on the coerced type into the equation $[H, H] = H$ in $G$.
+A group $G$ is *perfect* if $[G, G] = G$. The class is `Group.IsPerfect`, with the field `Group.IsPerfect.commutator_eq_top`. Section 5 of this chapter treats the definition in full: it proves that images of perfect groups are perfect and gives the examples. Perfect groups are the opposite of solvable groups, because their derived series does not move. The form `Group.isPerfect_def` is the definition as an equivalence, and `Subgroup.isPerfect_iff` turns the class on a subgroup into the equation $[H, H] = H$ in $G$.
 
 **Proposition** (`Group.subsingleton_abelianization_iff_isPerfect`). A group is perfect if and only if its abelianization is trivial.
 
 *Proof.* The abelianization is $G / [G, G]$. A quotient $G/N$ is trivial exactly when $N = G$. $\square$
 
-The class is stable under images: `Group.IsPerfect.ofSurjective` for a surjection, `Group.IsPerfect.range` for the range of any homomorphism and `Group.IsPerfect.map` for the image of a perfect subgroup. Each term of the derived series of a perfect group is the whole group (`Group.IsPerfect.derivedSeries_eq_top`), and so is each term of the lower central series of a perfect subgroup (`Group.IsPerfect.lowerCentralSeries_eq_top`). This gives the negative results in one line each.
+**Proposition** (`Group.IsPerfect.map`). Let $f : G \to G'$ be a homomorphism and let $H \le G$ be a perfect subgroup. Then $f(H)$ is perfect.
+
+*Proof.* The image of a commutator is the commutator of the images, so $f([H, H]) = [f(H), f(H)]$ (`Subgroup.map_commutator`). Since $[H, H] = H$, this gives $[f(H), f(H)] = f(H)$. $\square$
+
+**Proposition** (`Group.IsPerfect.ofSurjective`). If $G$ is perfect and $f : G \to G'$ is surjective, then $G'$ is perfect.
+
+*Proof.* Apply the proposition before to $H = G$. Its image is $f(G) = G'$. $\square$
+
+**Proposition** (`Group.IsPerfect.instQuotientSubgroup`). If $G$ is perfect and $N$ is a normal subgroup, then $G / N$ is perfect.
+
+*Proof.* The quotient map is surjective, so `Group.IsPerfect.ofSurjective` applies. $\square$
+
+The library has the image of the whole group as `Group.IsPerfect.range`. The additive forms have the same statements and proofs:
+
+- `AddGroup.subsingleton_abelianization_iff_isPerfect`: an additive group is perfect if and only if its additive abelianization is trivial.
+- `AddGroup.IsPerfect.map`: the image of a perfect additive subgroup under an additive homomorphism is perfect.
+- `AddGroup.IsPerfect.ofSurjective`: the image of a perfect additive group under a surjective additive homomorphism is perfect.
+
+Each term of the derived series of a perfect group is the whole group (`Group.IsPerfect.derivedSeries_eq_top`), and so is each term of the lower central series of a perfect subgroup (`Group.IsPerfect.lowerCentralSeries_eq_top`). This gives the negative results in one line each.
 
 **Proposition** (`Group.IsPerfect.not_isSolvable`). A nontrivial perfect group is not solvable.
 
@@ -95,11 +126,18 @@ In the same way, a nontrivial perfect group is not nilpotent (`Group.IsPerfect.n
 
 #### Subnormal subgroups
 
-The predicate `Subgroup.IsSubnormal H` is inductive, with two constructors. `Subgroup.IsSubnormal.top` says that $G$ is subnormal. `Subgroup.IsSubnormal.step` says: if $H \le K$, $K$ is subnormal and $H$ is normal in $K$, then $H$ is subnormal. Normality in $K$ is written `(H.subgroupOf K).Normal`, through the subgroup `Subgroup.subgroupOf` of the type $K$. So $H$ is subnormal exactly when a finite chain
-$$H = H_0 \le H_1 \le \dots \le H_n = G$$
-has each $H_i$ normal in $H_{i+1}$. The equivalence with chains is `Subgroup.IsSubnormal.isSubnormal_iff`, and `Subgroup.IsSubnormal.exists_chain` gives the chain from the predicate. A one step form is `Subgroup.IsSubnormal.iff_eq_top_or_exists`.
+A subgroup $H$ of $G$ is *subnormal* if a finite chain $H = H_0 \le H_1 \le \dots \le H_n = G$ joins it to $G$, with each $H_i$ normal in $H_{i+1}$. Section 5 of this chapter treats the definition in full, with the proof that it agrees with the inductive form of the library, the transitivity, and examples. The predicate `Subgroup.IsSubnormal H` is inductive, with the constructors `Subgroup.IsSubnormal.top` and `Subgroup.IsSubnormal.step`. Normality of $H$ in $K$ is written `(H.subgroupOf K).Normal`, through the subgroup `Subgroup.subgroupOf` of the type $K$.
 
-The first examples: a normal subgroup is subnormal (`Subgroup.Normal.isSubnormal`), and so is the trivial subgroup (`Subgroup.IsSubnormal.bot`) and each subsingleton subgroup (`Subgroup.IsSubnormal.of_subsingleton`). The predicate is closed under the usual operations.
+**Proposition** (`Subgroup.IsSubnormal.isSubnormal_iff`). A subgroup $H$ satisfies the inductive definition if and only if there is a monotone sequence $(H_i)_{i \in \mathbb{N}}$ of subgroups with $H_0 = H$, $H_n = G$ for some $n$, and each $H_i$ normal in $H_{i+1}$.
+
+*Proof idea.* Induction on the constructors gives the chain, and induction on the length of the chain gives the constructors. Section 5 of this chapter proves it in full. $\square$
+
+The sequence is constant after $n$, which is why it is indexed by all of `ℕ`. The direction from the predicate to the chain is `Subgroup.IsSubnormal.exists_chain`, and a one step form is `Subgroup.IsSubnormal.iff_eq_top_or_exists`. A normal subgroup is subnormal (`Subgroup.Normal.isSubnormal`), and so are the trivial subgroup (`Subgroup.IsSubnormal.bot`) and each subsingleton subgroup (`Subgroup.IsSubnormal.of_subsingleton`).
+
+- `AddSubgroup.IsSubnormal`: the additive form of the definition, an inductive predicate on `AddSubgroup G` with the same two constructors. An additive subgroup is subnormal if and only if a finite chain of additive subgroups, each normal in the next, joins it to the whole group.
+- `AddSubgroup.IsSubnormal.isSubnormal_iff`: the additive form of the same equivalence.
+
+The predicate is closed under the usual operations.
 
 | Lean name | Statement |
 |---|---|
@@ -112,7 +150,9 @@ The first examples: a normal subgroup is subnormal (`Subgroup.Normal.isSubnormal
 
 **Proposition** (`Subgroup.IsSubnormal.trans`). If $H \le K$, $H$ is subnormal in $K$ and $K$ is subnormal in $G$, then $H$ is subnormal in $G$.
 
-*Proof.* Join the two chains: a chain from $H$ to $K$ inside $K$, mapped into $G$, followed by the chain from $K$ to $G$. Each step stays normal, because normality of $A$ in $B$ only uses elements of $B$. $\square$
+*Proof.* Join the two chains: a chain from $H$ to $K$ inside $K$, mapped into $G$, followed by the chain from $K$ to $G$. Each step stays normal, because normality of $A$ in $B$ only uses elements of $B$. Section 5 of this chapter gives the details. $\square$
+
+- `AddSubgroup.IsSubnormal.trans`: the additive form of the transitivity, with `AddSubgroup.addSubgroupOf` in place of `Subgroup.subgroupOf`.
 
 The form `Subgroup.IsSubnormal.trans'` takes $H$ as a subgroup of the type $K$ and maps it into $G$ with the inclusion of $K$. A proper subnormal subgroup lies in a proper normal subgroup: `Subgroup.IsSubnormal.exists_normal_and_le_and_lt_top_of_ne`, the first step of the chain from the top. This gives the next result at once.
 
@@ -131,9 +171,8 @@ The form `Subgroup.IsSubnormal.trans'` takes $H$ as a subgroup of the type $K$ a
 1. (A) Compute the derived series of $S_3$ and of $S_4$, and show that both groups are solvable.
 2. (A) Show that the product of two solvable groups is solvable from `Group.isSolvable_of_ker_le_range`, with the inclusion of the first factor and the projection to the second.
 3. (B) Let $G$ be finite and solvable, and let $G \neq 1$. Show that $G$ has a normal subgroup $N$ with $G/N$ cyclic of prime order. Hint: use `Group.IsSolvable.commutator_lt_top_of_nontrivial`.
-4. (B) Show that the alternating group $A_5$ is perfect. Deduce from `Group.IsPerfect.not_isSolvable` a second proof that $S_5$ is not solvable.
-5. (B) In the dihedral group of order $8$, find a subgroup that is subnormal but not normal, and write a chain of length $2$ for it with `Subgroup.IsSubnormal.step`.
-6. (C) Show that a finite group is solvable if and only if it has a chain $1 = H_0 \le H_1 \le \dots \le H_n = G$ with each $H_i$ normal in $H_{i+1}$ and each $H_{i+1}/H_i$ cyclic of prime order.
+4. (B) Show that a product of two perfect groups is perfect. Deduce from `Group.IsPerfect.not_isSolvable` that $A_5 \times A_5$ is not solvable.
+5. (C) Show that a finite group is solvable if and only if it has a chain $1 = H_0 \le H_1 \le \dots \le H_n = G$ with each $H_i$ normal in $H_{i+1}$ and each $H_{i+1}/H_i$ cyclic of prime order.
 
 ### Reference
 

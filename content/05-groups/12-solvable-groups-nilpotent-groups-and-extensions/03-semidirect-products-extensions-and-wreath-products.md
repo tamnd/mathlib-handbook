@@ -10,8 +10,20 @@ modules:
   - Mathlib.GroupTheory.NoncommCoprod
   - Mathlib.GroupTheory.NoncommPiCoprod
 explains:
-  E2: [SemidirectProduct.lift, SemidirectProduct.card, SemidirectProduct.range_inl_eq_ker_rightHom, SemidirectProduct.mulEquivSubgroup, GroupExtension.Section.exists_eq_inl_mul, GroupExtension.Splitting.semidirectProductMulEquiv, RegularWreathProduct.card, Subgroup.goursat, MonoidHom.noncommCoprod_injective, Subgroup.independent_of_coprime_order]
+  E2: [SemidirectProduct.lift, SemidirectProduct.card, SemidirectProduct.range_inl_eq_ker_rightHom, SemidirectProduct.mulEquivSubgroup, GroupExtension.Section.exists_eq_inl_mul, GroupExtension.Splitting.semidirectProductMulEquiv, RegularWreathProduct.card, Subgroup.goursat, MonoidHom.noncommCoprod_injective, Subgroup.independent_of_coprime_order, MonoidHom.independent_range_of_coprime_order, MonoidHom.injective_noncommPiCoprod_of_iSupIndep, MonoidHom.noncommPiCoprod, MonoidHom.noncommPiCoprod_mrange, MonoidHom.noncommPiCoprod_range, RegularWreathProduct.inl, RegularWreathProduct.rightHom, RegularWreathProduct.toPerm, Subgroup.noncommPiCoprod, Subgroup.noncommPiCoprod_range]
   E1: auto
+lower:
+  MonoidHom.independent_range_of_coprime_order: "a step toward the decomposition of a finite nilpotent group as the product of its Sylow subgroups, with the input of MonoidHom.injective_noncommPiCoprod_of_iSupIndep"
+  MonoidHom.injective_noncommPiCoprod_of_iSupIndep: "the criterion for an internal direct product, a finite form of MonoidHom.noncommCoprod_injective"
+  MonoidHom.noncommPiCoprod: "the finite form of MonoidHom.noncommCoprod, a construction of the library for internal direct products"
+  MonoidHom.noncommPiCoprod_mrange: "the API of MonoidHom.noncommPiCoprod: its image is the join of the images"
+  MonoidHom.noncommPiCoprod_range: "the API of MonoidHom.noncommPiCoprod: the group form of MonoidHom.noncommPiCoprod_mrange"
+  RegularWreathProduct.inl: "the API of the regular wreath product: the inclusion of the acting group, a one line homomorphism check"
+  RegularWreathProduct.rightHom: "the API of the regular wreath product: the projection to the acting group, a one line homomorphism check"
+  RegularWreathProduct.toPerm: "the permutation representation of the wreath product, a step of the proof of the E3 theorem Sylow.mulEquivIteratedWreathProduct of Section 6"
+  Subgroup.independent_of_coprime_order: "the case of MonoidHom.independent_range_of_coprime_order for the inclusions of subgroups"
+  Subgroup.noncommPiCoprod: "the case of MonoidHom.noncommPiCoprod for the inclusions of commuting subgroups"
+  Subgroup.noncommPiCoprod_range: "the case of MonoidHom.noncommPiCoprod_range for the inclusions of subgroups"
 families: []
 requires: [V05.C02, V05.C04, V05.C05, V05.C06]
 reads_with: []
@@ -87,13 +99,26 @@ The stronger form `GroupExtension.Splitting.semidirectProductToGroupExtensionEqu
 
 For groups $D$ and $Q$, the regular wreath product `RegularWreathProduct D Q`, with notation `D ≀ᵣ Q`, has elements $(f, q)$ with $f : Q \to D$ and $q \in Q$. The projections are `RegularWreathProduct.left` and `RegularWreathProduct.right`, and the product is
 $$(f_1, q_1)(f_2, q_2) = (x \mapsto f_1(x)\, f_2(q_1^{-1} x),\ q_1 q_2),$$
-by `RegularWreathProduct.mul_left` and `RegularWreathProduct.mul_right`. So $Q$ acts on $D^Q$ by left translation of the argument. The homomorphism `RegularWreathProduct.rightHom` projects to $Q$, and `RegularWreathProduct.inl : Q →* D ≀ᵣ Q` is the inclusion of $Q$. Note the name: here `inl` is the inclusion of the acting group.
+by `RegularWreathProduct.mul_left` and `RegularWreathProduct.mul_right`. So $Q$ acts on $D^Q$ by left translation of the argument.
+
+**Definition (Projection and inclusion).** The projection $D \wr Q \to Q$ sends $(f, q)$ to $q$. The inclusion $Q \to D \wr Q$ sends $q$ to $(1, q)$, where $1$ is the constant function.
+
+**Proposition.** Both maps are homomorphisms, and the projection after the inclusion is the identity of $Q$.
+
+*Proof.* The second coordinate of a product is $q_1 q_2$, so the projection is a homomorphism. For the inclusion, $(1, q_1)(1, q_2) = (x \mapsto 1 \cdot 1, q_1 q_2) = (1, q_1 q_2)$. The projection of $(1, q)$ is $q$. $\square$
+
+- `RegularWreathProduct.rightHom`: the projection as a homomorphism `D ≀ᵣ Q →* Q`, equal to `RegularWreathProduct.right` as a function by `RegularWreathProduct.rightHom_eq_right`.
+- `RegularWreathProduct.inl`: the inclusion `Q →* D ≀ᵣ Q`, with `RegularWreathProduct.rightHom_comp_inl_eq_id`. Note the name: here `inl` is the inclusion of the acting group.
 
 **Proposition** (`RegularWreathProduct.card`). If $Q$ is finite, then $|D \wr Q| = |D|^{|Q|} \cdot |Q|$.
 
 *Proof.* `RegularWreathProduct.equivProd` is a bijection with $(Q \to D) \times Q$. $\square$
 
-An action of $D$ on a set $\Lambda$ gives an action of $D \wr Q$ on $\Lambda \times Q$: `RegularWreathProduct.smul_def` states $(f, q) \cdot (\lambda, x) = (f(qx) \cdot \lambda,\ qx)$. The homomorphism `RegularWreathProduct.toPerm` into the permutations of $\Lambda \times Q$ is injective when the action of $D$ is faithful and $\Lambda$ is nonempty (`RegularWreathProduct.toPermInj`). The iterated wreath product `IteratedWreathProduct G n` has `IteratedWreathProduct_zero` and `IteratedWreathProduct_succ` as its recursion, and its order is $|G|^{1 + |G| + \dots + |G|^{n-1}}$ by `IteratedWreathProduct.card`. The main application is `Sylow.mulEquivIteratedWreathProduct`: a Sylow $p$-subgroup of the symmetric group on $p^n$ points is the $n$-fold iterated wreath product of a cyclic group of order $p$.
+**Definition (Permutation representation).** If $D$ acts on a set $\Lambda$, then $D \wr Q$ acts on $\Lambda \times Q$ by $(f, q) \cdot (\lambda, x) = (f(qx) \cdot \lambda,\ qx)$. The permutation representation is the homomorphism from $D \wr Q$ to the permutations of $\Lambda \times Q$ that this action defines.
+
+- `RegularWreathProduct.toPerm`: the homomorphism `D ≀ᵣ Q →* Equiv.Perm (Λ × Q)`, with the action of `RegularWreathProduct.smul_def`. It is injective when the action of $D$ is faithful and $\Lambda$ is nonempty (`RegularWreathProduct.toPermInj`).
+
+The iterated wreath product `IteratedWreathProduct G n` has `IteratedWreathProduct_zero` and `IteratedWreathProduct_succ` as its recursion, and its order is $|G|^{1 + |G| + \dots + |G|^{n-1}}$ by `IteratedWreathProduct.card`. The main application is `Sylow.mulEquivIteratedWreathProduct`: a Sylow $p$-subgroup of the symmetric group on $p^n$ points is the $n$-fold iterated wreath product of a cyclic group of order $p$. Section 6 of this chapter proves it in full, with the faithfulness of the permutation representation.
 
 #### Products of commuting homomorphisms
 
@@ -103,11 +128,36 @@ Two homomorphisms $f : M \to P$ and $g : N \to P$ whose images commute elementwi
 
 *Proof.* If $f(m) g(n) = f(m') g(n')$, then $f(m'^{-1} m) = g(n' n^{-1})$, by commutativity of the images. This element is in both ranges. With disjoint ranges it is $1$, and injectivity of $f$ and $g$ gives $m = m'$ and $n = n'$. The converse is direct. $\square$
 
-The finite form `MonoidHom.noncommPiCoprod` takes a family $\phi_i : N_i \to M$ over a finite index type whose images commute pairwise, and multiplies: $(x_i) \mapsto \prod_i \phi_i(x_i)$. The product is well defined because the factors commute. It agrees with $\phi_i$ on `Pi.mulSingle` (`MonoidHom.noncommPiCoprod_mulSingle`), its range is the join of the ranges (`MonoidHom.noncommPiCoprod_range`), and `MonoidHom.noncommPiCoprodEquiv` is the bijection between commuting families and homomorphisms out of the product. It is injective when each $\phi_i$ is injective and the ranges are independent in the sense of `iSupIndep` (`MonoidHom.injective_noncommPiCoprod_of_iSupIndep`). For a family of subgroups $H_i$ of $G$, `Subgroup.noncommPiCoprod` is the multiplication map, with range $\bigsqcup_i H_i$ (`Subgroup.noncommPiCoprod_range`).
+**Definition (Product of a commuting family).** Let $\phi_i : N_i \to M$ for $i$ in a finite index set $I$ be monoid homomorphisms whose images commute pairwise: $\phi_i(x) \phi_j(y) = \phi_j(y) \phi_i(x)$ for $i \ne j$. The product of the family is the map $\prod_i N_i \to M$, $(x_i) \mapsto \prod_i \phi_i(x_i)$.
+
+The product does not depend on the order of the factors, because the factors commute. It is a homomorphism: in $\prod_i \phi_i(x_i y_i) = \prod_i \phi_i(x_i) \phi_i(y_i)$, each $\phi_i(y_i)$ moves to the right past the factors $\phi_j(x_j)$ with $j \ne i$. This is the form of a finite direct product decomposition inside a group that need not be commutative.
+
+- `MonoidHom.noncommPiCoprod`: the homomorphism `((i : ι) → N i) →* M` for a `Fintype ι`, with the commuting hypothesis as an explicit argument. It agrees with $\phi_i$ on `Pi.mulSingle` (`MonoidHom.noncommPiCoprod_mulSingle`), and `MonoidHom.noncommPiCoprodEquiv` is the bijection between commuting families and homomorphisms out of the product.
+
+**Proposition** (`MonoidHom.noncommPiCoprod_mrange`). The image of the product of a commuting family is the submonoid generated by the images of the $\phi_i$.
+
+*Proof.* Each value $\prod_i \phi_i(x_i)$ is a product of elements of the images, so the image lies in their join. Conversely, each image $\phi_i(N_i)$ lies in the image of the product, as the values on the families with $x_j = 1$ for $j \ne i$. The image is a submonoid, so it contains the join. $\square$
+
+**Proposition** (`MonoidHom.noncommPiCoprod_range`). For groups, the range of the product of a commuting family is the subgroup generated by the ranges of the $\phi_i$.
+
+*Proof.* The same argument works with subgroups in place of submonoids. $\square$
+
+**Proposition** (`MonoidHom.injective_noncommPiCoprod_of_iSupIndep`). Let $\phi_i : H_i \to G$ be injective group homomorphisms with pairwise commuting images, and let the ranges be independent: each range meets the join of the other ranges only in $1$. Then the product of the family is injective.
+
+*Proof.* Let $\prod_j \phi_j(x_j) = 1$. Fix $i$. The factors commute, so $\phi_i(x_i) = \bigl(\prod_{j \ne i} \phi_j(x_j)\bigr)^{-1}$. The left side is in the range of $\phi_i$, and the right side is in the join of the other ranges. By independence, $\phi_i(x_i) = 1$, so $x_i = 1$ by injectivity of $\phi_i$. So the kernel is trivial. $\square$
+
+**Definition (Multiplication of commuting subgroups).** For subgroups $H_i$ of $G$, $i \in I$ finite, that commute pairwise elementwise, the multiplication map $\prod_i H_i \to G$, $(h_i) \mapsto \prod_i h_i$, is the product of the family of inclusions.
+
+- `Subgroup.noncommPiCoprod`: the multiplication map `((i : ι) → H i) →* G`, the case of `MonoidHom.noncommPiCoprod` for the inclusions of the subgroups.
+- `Subgroup.noncommPiCoprod_range`: its range is the join $\bigsqcup_i H_i$ of the subgroups, the case of `MonoidHom.noncommPiCoprod_range`.
+
+**Proposition** (`MonoidHom.independent_range_of_coprime_order`). Let $\phi_i : H_i \to G$ be homomorphisms from finite groups with pairwise commuting images, and let the orders $|H_i|$ be pairwise coprime. Then the ranges of the $\phi_i$ are independent.
+
+*Proof.* Fix $i$. The join $J$ of the ranges of the $\phi_j$ with $j \ne i$ is the range of the product of these $\phi_j$, by the proposition on the range. So $J$ is a quotient of $\prod_{j \ne i} H_j$, and the order of each element of $J$ divides $m = \prod_{j \ne i} |H_j|$. An element of the range of $\phi_i$ has order dividing $|H_i|$. The numbers $|H_i|$ and $m$ are coprime, so an element of both subgroups has order $1$. $\square$
 
 **Proposition** (`Subgroup.independent_of_coprime_order`). Let $H_i$ be finite subgroups of $G$ that commute pairwise, with pairwise coprime orders. Then the family is independent: each $H_i$ meets the join of the others only in $1$.
 
-*Proof sketch.* The join $J$ of the $H_j$ with $j \ne i$ is the image of their product, so the order of each element of $J$ divides $\prod_{j \ne i} |H_j|$. An element of $H_i \cap J$ has order dividing $|H_i|$ and this product, which are coprime. So it is $1$. $\square$
+*Proof.* Apply the proposition before to the inclusions of the $H_i$. $\square$
 
 With `Subgroup.injective_noncommPiCoprod_of_iSupIndep`, this gives the direct product decomposition of a finite nilpotent group into its Sylow subgroups.
 

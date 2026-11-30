@@ -8,8 +8,12 @@ modules:
   - Mathlib.GroupTheory.SpecificGroups.ZGroup
   - Mathlib.GroupTheory.FixedPointFree
 explains:
-  E2: [MonoidHom.transfer, MonoidHom.transfer_eq_pow, MonoidHom.transferCenterPow_apply, MonoidHom.ker_transferSylow_isComplement', IsCyclic.normalizer_le_centralizer, Subgroup.exists_right_complement'_of_coprime, IsZGroup.of_squarefree, MonoidHom.FixedPointFree.commutatorMap_injective, MonoidHom.FixedPointFree.coe_eq_inv_of_involutive]
+  E2: [MonoidHom.transfer, MonoidHom.transfer_eq_pow, MonoidHom.transferCenterPow, MonoidHom.transferCenterPow_apply, IsCyclic.normalizer_le_centralizer, Subgroup.exists_right_complement'_of_coprime, IsZGroup.of_squarefree, MonoidHom.FixedPointFree.commutatorMap_injective, MonoidHom.FixedPointFree.coe_eq_inv_of_involutive]
   E1: auto
+lower:
+  MonoidHom.transferCenterPow: "the transfer of the identity of the center, the special case of MonoidHom.transfer for H = Z(G), a power map by MonoidHom.transfer_eq_pow"
+  MonoidHom.transferCenterPow_apply: "the formula of MonoidHom.transferCenterPow, the case H = Z(G) of MonoidHom.transfer_eq_pow"
+  Subgroup.exists_right_complement'_of_coprime: "a variant of Subgroup.exists_left_complement'_of_coprime with the factors of Subgroup.IsComplement' in the other order"
 families: []
 requires: [V05.C04, V05.C05, V05.C06]
 reads_with: []
@@ -44,7 +48,11 @@ To compute the transfer, the library chooses a transversal adapted to $g$. The c
 $$V(g) = \prod_{\text{orbits}} \varphi(g_0^{-1} g^{k} g_0),$$
 where $k$ is the length of the orbit and $g_0$ a representative. This is `MonoidHom.transfer_eq_prod_quotient_orbitRel_zpowers_quot`. The lengths add up to $n$. So if every conjugate $g_0^{-1} g^k g_0$ that lies in $H$ equals $g^k$, all factors are $\varphi(g^k)$ and $V(g) = \varphi(g^n)$. This is `MonoidHom.transfer_eq_pow`.
 
-A first application takes $H = Z(G)$ and $\varphi$ the identity. A conjugate of a central element is the element itself, so the hypothesis of `MonoidHom.transfer_eq_pow` holds and the transfer is $g \mapsto g^{[G : Z(G)]}$. So if the center has finite index $n$, the map $g \mapsto g^n$ is a homomorphism $G \to Z(G)$. This is `MonoidHom.transferCenterPow G`, with the formula `MonoidHom.transferCenterPow_apply`.
+**Proposition.** Let the center $Z(G)$ have finite index $n$ in $G$. Then $g \mapsto g^n$ is a homomorphism $G \to Z(G)$.
+
+*Proof.* Take $H = Z(G)$ and $\varphi$ the identity of $Z(G)$, a commutative group. Let $c = g_0^{-1} g^k g_0$ lie in $Z(G)$. Then $g^k = g_0 c g_0^{-1} = c$, since $c$ is central. So the hypothesis of `MonoidHom.transfer_eq_pow` holds for each $g$, and the transfer is $g \mapsto g^n$. The transfer is a homomorphism. $\square$
+
+The homomorphism is `MonoidHom.transferCenterPow G`, and `MonoidHom.transferCenterPow_apply` is the formula $V(g) = g^{[G : Z(G)]}$.
 
 #### The normal complement theorem of Burnside
 
@@ -52,7 +60,7 @@ Let $P$ be a Sylow $p$-subgroup of a finite group $G$ with $N_G(P) \le C_G(P)$. 
 
 **Theorem (Burnside).** If $N_G(P) \le C_G(P)$, then the kernel of the transfer is a normal complement of $P$.
 
-This is `MonoidHom.ker_transferSylow_isComplement'`, with `MonoidHom.not_dvd_card_ker_transferSylow` for the order of the kernel. The hypothesis holds in a common case.
+Section 5 of this chapter proves it in full. This is `MonoidHom.ker_transferSylow_isComplement'`, with `MonoidHom.not_dvd_card_ker_transferSylow` for the order of the kernel. The hypothesis holds in a common case.
 
 **Proposition.** Let $p$ be the smallest prime factor of $|G|$, and let a Sylow $p$-subgroup $P$ be cyclic. Then $N_G(P) \le C_G(P)$.
 

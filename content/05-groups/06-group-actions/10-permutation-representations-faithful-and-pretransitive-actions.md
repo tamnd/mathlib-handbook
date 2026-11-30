@@ -3,14 +3,17 @@ title: Permutation representations, faithful and pretransitive actions, and equi
 kind: api
 modules:
   - Mathlib.Algebra.Group.Action.Basic
+  - Mathlib.Algebra.Group.Action.Defs
   - Mathlib.Algebra.Group.Action.End
   - Mathlib.Algebra.Group.Action.Hom
   - Mathlib.Algebra.Group.Action.Faithful
   - Mathlib.Algebra.Group.Action.Pretransitive
   - Mathlib.Algebra.Group.Action.Equidecomp
 explains:
-  E2: [MulAction.toPerm, smul_left_cancel_iff, MulAction.toEndHom, MulAction.ofEndHom, MulAction.compHom, monoidHomEquivMulActionIsScalarTower, faithfulSMul_iff, faithfulSMul_iff_injective_smul_one, MulAction.IsPretransitive.of_orbit, Equidecomp.IsDecompOn.comp]
+  E2: [MulAction.toPerm, smul_left_cancel_iff, MulAction.toEndHom, MulAction.ofEndHom, MulAction.compHom, monoidHomEquivMulActionIsScalarTower, faithfulSMul_iff, faithfulSMul_iff_injective_smul_one, MulAction.IsPretransitive.of_orbit, Equidecomp.IsDecompOn.comp, MulDistribMulAction]
   E1: auto
+lower:
+  MulDistribMulAction: "A MulAction with two extra axioms; the content is the definition, and the section states it and gives the main examples."
 families: []
 requires: [V01, V05.C01, V05.C02]
 reads_with: []
@@ -39,7 +42,13 @@ Let $G$ be a group that acts on $\alpha$. The map $x \mapsto g \cdot x$ has the 
 
 Cancellation of a scalar follows. The lemma `smul_left_cancel_iff` states $g \cdot x = g \cdot y \iff x = y$, and `smul_eq_iff_eq_inv_smul` states $g \cdot x = y \iff x = g^{-1} \cdot y$. For a monoid, the same results hold for one element that has an inverse: `IsUnit.smul_left_cancel` and `IsUnit.smul_bijective` take a unit, and `smul_invOf_smul` and `invOf_smul_eq_iff` take an element with an `Invertible` instance.
 
-The module also treats an action on a monoid that respects the multiplication, a `MulDistribMulAction`. Then each element acts by a monoid endomorphism, `MulDistribMulAction.toMonoidHom`, and the map $M \to \operatorname{End}(A)$ is the homomorphism `MulDistribMulAction.toMonoidEnd`. The lemmas `smul_pow'`, `smul_inv'` and `smul_div'` say that the action commutes with powers, inverses and division. A group that acts on $A$ also acts on the functions $A \to B$ by $(g \cdot F)(a) = F(g^{-1} \cdot a)$. This is `arrowAction`, and `arrowAction_smul` computes it. The inverse is necessary: without it the formula reverses the order of a product.
+The module also treats an action on a monoid that respects the multiplication.
+
+**Definition (Multiplicative distributive action).** Let $M$ and $N$ be monoids. An action of $M$ on $N$ is multiplicative distributive if $m \cdot (x y) = (m \cdot x)(m \cdot y)$ and $m \cdot 1 = 1$ for all $m \in M$ and $x, y \in N$.
+
+- `MulDistribMulAction`: the class of such an action. It extends `MulAction M N` with the fields `smul_mul` and `smul_one`. The main examples are the action of a group on itself by conjugation and the action of a group of automorphisms of $N$ on $N$.
+
+Then each element acts by a monoid endomorphism, `MulDistribMulAction.toMonoidHom`, and the map $M \to \operatorname{End}(A)$ is the homomorphism `MulDistribMulAction.toMonoidEnd`. The lemmas `smul_pow'`, `smul_inv'` and `smul_div'` say that the action commutes with powers, inverses and division. A group that acts on $A$ also acts on the functions $A \to B$ by $(g \cdot F)(a) = F(g^{-1} \cdot a)$. This is `arrowAction`, and `arrowAction_smul` computes it. The inverse is necessary: without it the formula reverses the order of a product.
 
 #### Actions as homomorphisms
 

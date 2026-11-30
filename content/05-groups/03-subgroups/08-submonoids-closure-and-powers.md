@@ -10,8 +10,10 @@ modules:
   - Mathlib.Algebra.Group.Submonoid.Finsupp
   - Mathlib.Algebra.Group.Irreducible.Indecomposable
 explains:
-  E2: [Submonoid.closure_le, Submonoid.closure_induction, Submonoid.closure_eq_one_union, Submonoid.mem_closure_singleton, Submonoid.exists_list_of_mem_closure, Submonoid.mem_sup, Submonoid.coe_iSup_of_directed, MonoidHom.eqOn_closureM, Submonoid.mem_closure_finset, isMulIndecomposable_id_univ]
+  E2: [Submonoid.closure_le, Submonoid.closure_induction, Submonoid.closure_eq_one_union, Submonoid.mem_closure_singleton, Submonoid.exists_list_of_mem_closure, Submonoid.mem_sup, Submonoid.coe_iSup_of_directed, MonoidHom.eqOn_closureM, Submonoid.mem_closure_finset, isMulIndecomposable_id_univ, Submonoid]
   E1: auto
+lower:
+  Submonoid: "the monoid form of Subgroup, which Section 1 treats in full: the same closure axioms without inverses"
 families: []
 requires: [V01.C04, V03.C06, V04.C06, V05.C01, V05.C02]
 reads_with: []
@@ -33,6 +35,10 @@ The seven modules of this section build the second layer of the tower of substru
 ### The library around it
 
 #### The structure and the bottom element
+
+**Definition (Submonoid).** Let $M$ be a monoid. A submonoid of $M$ is a subset $S$ with $1 \in S$ and $a b \in S$ for all $a, b \in S$.
+
+A submonoid is a monoid under the product of $M$. The natural numbers form a submonoid of $(\mathbb{Z}, +)$ that is not a subgroup. Each subgroup of a group is a submonoid.
 
 The module `Mathlib.Algebra.Group.Submonoid.Defs` defines `Submonoid M` for a type with `MulOneClass M`. A submonoid extends a subsemigroup by the field `Submonoid.one_mem'`, and `Submonoid.toSubsemigroup` forgets this field. The lemmas `Submonoid.one_mem` and `Submonoid.mul_mem` are the two axioms in their usual form, and `Submonoid.pow_mem` follows by induction on the exponent. The class `SubmonoidClass S M` collects the set-like types whose members contain $1$ and are closed under products. The general lemma `pow_mem` holds for each such type, and `SubmonoidClass.coe_pow` says that the coercion respects powers.
 

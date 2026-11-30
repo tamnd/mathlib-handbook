@@ -3,6 +3,7 @@ title: Units, invertible elements and commuting elements
 kind: api
 modules:
   - Mathlib.Algebra.Group.Units.Basic
+  - Mathlib.Algebra.Group.Units.Defs
   - Mathlib.Algebra.Group.Units.Opposite
   - Mathlib.Algebra.Group.Invertible.Defs
   - Mathlib.Algebra.Group.Invertible.Basic
@@ -13,8 +14,11 @@ modules:
   - Mathlib.Algebra.Group.Semiconj.Basic
   - Mathlib.Algebra.Group.Semiconj.Units
 explains:
-  E2: [Commute.isUnit_mul_iff, isUnit_pow_iff, Units.ofPowEqOne, nonempty_invertible_iff_isUnit, invOf_mul, SemiconjBy.mul_right, Commute.inv_right]
+  E2: [Commute.isUnit_mul_iff, isUnit_pow_iff, Units.ofPowEqOne, nonempty_invertible_iff_isUnit, invOf_mul, SemiconjBy.mul_right, Commute.inv_right, AddUnits, IsAddUnit]
   E1: auto
+lower:
+  AddUnits: "the additive copy of Units, made by to_additive"
+  IsAddUnit: "the additive copy of IsUnit, made by to_additive"
 families: []
 requires: [V01.C04]
 reads_with: []
@@ -51,6 +55,13 @@ The module `Mathlib.Algebra.Group.Units.Basic` gives the identities that hold in
 The lemma `IsUnit.isUnit_iff_mulLeft_bijective` states that $a$ is a unit exactly when the left multiplication $x \mapsto a x$ is a bijection of $M$, and `IsUnit.isUnit_iff_mulRight_bijective` is the right form. The division by a unit `divp x u` has the notation `x /ₚ u` and is $x u^{-1}$; the lemmas `divp_eq_iff_mul_eq` and `divp_mul_divp` compute with it. In a monoid with only one unit and with `IsDedekindFiniteMonoid`, the lemma `mul_eq_one` states $a b = 1 \iff a = 1 \land b = 1$. The natural numbers are the main example. The instance `instCanLiftUnitsValIsUnit` lets the tactic `lift` turn an element `a` with `IsUnit a` into a unit.
 
 The module `Mathlib.Algebra.Group.Units.Opposite` relates units and the opposite monoid of the next sections. The equivalence `Units.opEquiv` is a group isomorphism $(M^{\mathrm{op}})^\times \cong (M^\times)^{\mathrm{op}}$, and `isUnit_op` states that $\mathrm{op}(m)$ is a unit exactly when $m$ is a unit.
+
+**Definition (Additive unit).** Let $M$ be an additive monoid. An element $a \in M$ is an *additive unit* if there is a $b \in M$ with $a + b = 0$ and $b + a = 0$.
+
+The additive units of $M$ form a group under $+$, the additive copy of the group of units $M^\times$. In $(\mathbb{N}, +)$ only $0$ is an additive unit, since $a + b = 0$ forces $a = b = 0$. In an additive group each element is an additive unit. The notion is used for the additive monoids that are not groups, such as $\mathbb{N}$ and the cardinals.
+
+- `AddUnits`: the additive copy of `Units`. An element of `AddUnits M` is a pair of elements with sum $0$ on both sides, and `AddUnits M` is an additive group.
+- `IsAddUnit`: the additive copy of `IsUnit`. The predicate `IsAddUnit a` states that $a$ is the value of an element of `AddUnits M`.
 
 #### Commuting elements and units
 

@@ -10,12 +10,18 @@ modules:
   - Mathlib.Algebra.Group.Hom.End
   - Mathlib.Algebra.Group.Hom.CompTypeclasses
   - Mathlib.Algebra.Group.Embedding
+  - Mathlib.Algebra.Group.Prod
   - Mathlib.Algebra.Group.Equiv.Basic
   - Mathlib.Algebra.Group.Equiv.Finite
   - Mathlib.Algebra.Group.Graph
 explains:
-  E2: [FunLike.coe_mul, MonoidHom.instCommGroup, injective_iff_map_eq_one, MonoidHom.ofMapDiv, powMonoidHom, MonoidHom.flip, MonoidHom.eval, MulEquiv.monoidHomCongrLeft, MonoidHom.mem_graph, Subgroup.exists_eq_graph]
+  E2: [FunLike.coe_mul, MonoidHom.instCommGroup, injective_iff_map_eq_one, MonoidHom.ofMapDiv, powMonoidHom, MonoidHom.flip, MonoidHom.eval, MulEquiv.monoidHomCongrLeft, MonoidHom.mem_graph, Subgroup.exists_eq_graph, zero_apply, mulMulHom, mulMonoidHom, divMonoidHom]
   E1: auto
+lower:
+  zero_apply: "the evaluation rule of the class IsZeroApply, the additive copy of one_apply"
+  mulMulHom: "the product of a commutative semigroup as a multiplicative map on the square, the case without unit of mulMonoidHom"
+  mulMonoidHom: "the API of the product of a commutative monoid: it bundles the identity (a c)(b d) = (a b)(c d) as a homomorphism"
+  divMonoidHom: "the form of mulMonoidHom for the division of a commutative division monoid"
 families: []
 requires: [V01.C03, V01.C04, V05.C01]
 reads_with: []
@@ -48,6 +54,12 @@ From the classes the module derives the lemmas on the coercion. The lemma `FunLi
 
 The module `Mathlib.Algebra.Group.FunLike` gives these structures as definitions: `FunLike.monoid`, `FunLike.commMonoid`, `FunLike.group`, `FunLike.commGroup`, the cancellative forms such as `FunLike.cancelCommMonoid`, and the division monoids. They are definitions and not instances, because a type of maps can have more than one natural product. The definition `FunLike.compMonoid` builds the monoid of endomorphisms in which the product is the composite. The bundled form of the coercion is `FunLike.coeMonoidHom`, a homomorphism from $F$ to the functions $\alpha \to \beta$, and `FunLike.coeMonoidHom_injective` states that it is injective.
 
+**Proposition (Evaluation of zero).** Let $F$ be a type of maps $\alpha \to \beta$ with a zero, and assume that the zero of $F$ is the zero map. Then $0(x) = 0$ for each $x \in \alpha$.
+
+*Proof.* The assumption is the class `IsZeroApply F`, and its one field is the equation. $\square$
+
+- `zero_apply`: the equation `(0 : F) x = 0` for each type `F` with `IsZeroApply F`. It is the additive copy of `one_apply`, and `simp` uses it.
+
 #### The pointwise operations on homomorphisms
 
 **Theorem (Homomorphisms into a commutative monoid).** Let $M$ be a monoid and $N$ a commutative monoid. For homomorphisms $f, g : M \to N$, the map $x \mapsto f(x) g(x)$ is a homomorphism. With this product, the homomorphisms $M \to N$ form a commutative monoid. If $N$ is a commutative group, they form a commutative group, with inverse $x \mapsto f(x)^{-1}$.
@@ -59,6 +71,16 @@ The instances are `MonoidHom.instCommMonoid` and `MonoidHom.instCommGroup`, in t
 Composition interacts with the pointwise product in a fixed way. On the right, composition is always additive: `MonoidHom.mul_comp` states $(g_1 g_2) \circ f = (g_1 \circ f)(g_2 \circ f)$. On the left it needs a homomorphism: `MonoidHom.comp_mul` states $g \circ (f_1 f_2) = (g \circ f_1)(g \circ f_2)$. The lemmas `MonoidHom.comp_inv`, `MonoidHom.inv_comp`, `MonoidHom.comp_div` and `MonoidHom.div_comp` complete the list. The additive forms give the abelian group `M →+ N`, which is the starting point of linear algebra over $\mathbb{Z}$.
 
 In a commutative monoid, the power map is a homomorphism, because $(xy)^n = x^n y^n$. The bundled form is `powMonoidHom n`, with `powMonoidHom_apply`. In a commutative division monoid, `invMonoidHom` is the inverse map and `zpowGroupHom n` is the integer power. The lemma `invMonoidHom_comp_invMonoidHom` states that the inverse map composed with itself is the identity.
+
+**Proposition (The product as a homomorphism).** Let $M$ be a commutative monoid. The map $\mu : M \times M \to M$, $\mu(a, b) = a b$, is a monoid homomorphism. If $M$ is a commutative group, the map $(a, b) \mapsto a b^{-1}$ is a homomorphism too.
+
+*Proof.* The product of pairs is $(a, b)(c, d) = (a c, b d)$. So $\mu$ of the product is $(a c)(b d)$, and $\mu(a, b) \mu(c, d) = (a b)(c d)$. The two agree by commutativity and associativity. Also $\mu(1, 1) = 1$. For the second map, $(a c)(b d)^{-1} = (a b^{-1})(c d^{-1})$ in a commutative group. $\square$
+
+The converse holds as well: if the product of a monoid is a homomorphism, the monoid is commutative. This is the theorem of Eckmann and Hilton of Chapter 1, Section 13.
+
+- `mulMulHom`: in a `CommSemigroup`, the product as a multiplicative map `α × α →ₙ* α`, with no unit.
+- `mulMonoidHom`: in a `CommMonoid`, the product as a monoid homomorphism `α × α →* α`. The additive form is the sum as an additive homomorphism.
+- `divMonoidHom`: in a `DivisionCommMonoid`, the division $(a, b) \mapsto a / b$ as a monoid homomorphism `α × α →* α`.
 
 #### Homomorphisms of two variables
 

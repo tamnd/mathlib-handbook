@@ -12,8 +12,8 @@ modules:
   - Mathlib.Algebra.Group.IsCommutative
   - Mathlib.Algebra.Group.Ext
 explains:
-  E3: [Group, CommMonoid]
-  E2: [Monoid, Semigroup, CommGroup, inv_mul_cancel, mul_inv_cancel, mul_inv_rev, mul_left_cancel, left_inv_eq_right_inv]
+  E3: [Group, CommMonoid, Monoid]
+  E2: [Semigroup, CommGroup, inv_mul_cancel, mul_inv_cancel, mul_inv_rev, mul_left_cancel, left_inv_eq_right_inv]
   E1: auto
 families: []
 requires: [V01.C04, V01.C06]

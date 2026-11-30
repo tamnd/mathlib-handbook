@@ -11,8 +11,16 @@ modules:
   - Mathlib.GroupTheory.Perm.Option
   - Mathlib.GroupTheory.Perm.ViaEmbedding
 explains:
-  E2: [Equiv.Perm.Disjoint.card_support_mul, Equiv.Perm.support_swap_mul_eq, List.formPerm_cons_cons, List.formPerm_eq_formPerm_iff, Equiv.Perm.formPerm_toList, Equiv.Perm.mem_cycleFactorsFinset_iff, Equiv.Perm.Disjoint.orderOf, Fin.sign_cycleRange, Equiv.Perm.decomposeFin.symm_sign]
+  E2: [Equiv.Perm.Disjoint.card_support_mul, Equiv.Perm.support_swap_mul_eq, List.formPerm_cons_cons, List.formPerm_eq_formPerm_iff, Equiv.Perm.formPerm_toList, Equiv.Perm.mem_cycleFactorsFinset_iff, Equiv.Perm.Disjoint.orderOf, Fin.sign_cycleRange, Equiv.Perm.decomposeFin.symm_sign, Cycle.formPerm, List.isCycle_formPerm, Equiv.Perm.toList, Equiv.Perm.IsCycle.existsUnique_cycle, Equiv.Perm.toCycle, Equiv.Perm.isoCycle, Equiv.Perm.isoCycle']
   E1: auto
+lower:
+  Cycle.formPerm: "the form of List.formPerm on lists up to rotation, a concrete notation for the cycles of Equiv.Perm.IsCycle"
+  List.isCycle_formPerm: "a check that the concrete notation gives a cycle in the sense of Equiv.Perm.IsCycle, a step towards Equiv.Perm.isoCycle"
+  Equiv.Perm.toList: "a computational tool: it lists the orbit of a point, the inverse direction of List.formPerm by Equiv.Perm.formPerm_toList"
+  Equiv.Perm.IsCycle.existsUnique_cycle: "the uniqueness of the cycle notation, a technical step of the bijection Equiv.Perm.isoCycle"
+  Equiv.Perm.toCycle: "the forward map of Equiv.Perm.isoCycle, built from Equiv.Perm.toList"
+  Equiv.Perm.isoCycle: "the formal link between the cycles of Equiv.Perm.IsCycle and the notation of cyclic lists, used for computation and printing"
+  Equiv.Perm.isoCycle': "a variant of Equiv.Perm.isoCycle with a forward map found by search over the finite type"
 families: []
 requires: [V05.C03, V05.C04]
 reads_with: []
@@ -77,11 +85,36 @@ The module `Mathlib.GroupTheory.Perm.List` defines `List.formPerm`. For a list $
 
 The permutation does not change under a rotation of the list (`List.formPerm_rotate`), and reversal gives the inverse (`List.formPerm_reverse`). For lists with no duplicates, `List.formPerm_eq_formPerm_iff` says that two lists give the same permutation if and only if one is a rotation of the other or both have length at most $1$. So the cycle depends only on the class of the list under rotation, and `Mathlib.GroupTheory.Perm.Cycle.Concrete` uses this to define `Cycle.formPerm` on the type `Cycle α` of lists up to rotation. For a list of length at least $2$ with no duplicates the result is a cycle, by `List.isCycle_formPerm` and `Cycle.isCycle_formPerm`.
 
+**Definition (Permutation of a cyclic list).** Let $s$ be a list $[x_1, \dots, x_n]$ of distinct points, taken up to rotation. Its permutation sends $x_i$ to $x_{i+1}$ for $i < n$, sends $x_n$ to $x_1$, and fixes the other points.
+
+This is the textbook notation $(x_1\ x_2\ \cdots\ x_n)$ made into a function. A rotation of the list gives the same permutation, so the notation is well defined on lists up to rotation.
+
+- `Cycle.formPerm`: the permutation of an element of `Cycle α` with no duplicates, with `Cycle.formPerm_coe` for a list and `Cycle.formPerm_apply_mem_eq_next` for the value at an entry.
+
+**Proposition.** Let $l = [x_1, \dots, x_n]$ be a list of distinct points with $n \ge 2$. Then $\mathrm{formPerm}(l)$ is a cycle.
+
+*Proof.* The permutation sends $x_i$ to the next entry and fixes the points outside $l$. Since $n \ge 2$ and the entries are distinct, each $x_i$ is moved. So the moved points are $x_1, \dots, x_n$, and $x_i = \sigma^{i-1}(x_1)$ for $\sigma = \mathrm{formPerm}(l)$. So all moved points are in the same cycle as $x_1$. $\square$
+
+- `List.isCycle_formPerm`: the statement `l.Nodup → 2 ≤ l.length → l.formPerm.IsCycle`.
+
 #### From a cycle to a list
 
 The other direction is `Equiv.Perm.toList`: for $p$ and $x$, it is the list $[x, p(x), p^2(x), \dots]$ of the points of the cycle of $x$, and it is empty if $p(x) = x$ (`Equiv.Perm.toList_eq_nil_iff`). Its length is the size of the support of $p.\mathrm{cycleOf}\ x$ (`Equiv.Perm.length_toList`), and its cycle is the cycle of $x$: `Equiv.Perm.formPerm_toList` states $\mathrm{formPerm}(p.\mathrm{toList}\ x) = p.\mathrm{cycleOf}\ x$. Proof: the entries of the list are distinct, and `List.formPerm_apply_mem_eq_next` shows that the cycle of the list sends $p^i(x)$ to $p^{i+1}(x)$, as $p$ does. Both permutations fix all other points.
 
 A cycle $f$ gives an element `Equiv.Perm.toCycle` of `Cycle α`, and `Equiv.Perm.isoCycle` is the bijection between the cycles of $\alpha$ and the nontrivial cycles of `Cycle α` with no duplicates. The uniqueness statement is `Equiv.Perm.IsCycle.existsUnique_cycle`. The module also defines the notation `c[1, 2, 3]` for the cycle of a list and a `Repr` instance, so `#eval` prints a permutation of a finite type as a product of cycles.
+
+**Definition (The list of a point).** Let $p$ be a permutation of a finite set and $x$ a point. The list of $p$ at $x$ is $[x, p(x), \dots, p^{k-1}(x)]$, where $k$ is the size of the support of the cycle of $p$ through $x$. It is empty when $p(x) = x$.
+
+- `Equiv.Perm.toList`: this list, with `Equiv.Perm.length_toList` for its length and `Equiv.Perm.formPerm_toList` for its permutation.
+
+**Proposition.** Let $f$ be a cycle of a finite set. Then there is exactly one cyclic list $s$ with no duplicates whose permutation is $f$.
+
+*Proof.* Existence: let $x$ be a point that $f$ moves, and let $s$ be the list of $f$ at $x$. Its permutation is the cycle of $f$ through $x$, by `Equiv.Perm.formPerm_toList`, and this is $f$ because $f$ is a cycle. Uniqueness: let $s'$ be a cyclic list with no duplicates and permutation $f$. Since $f \ne 1$, the list $s'$ has at least two entries, and its entries are the moved points of $f$. Rotate $s'$ so that it starts at $x$. Each entry goes to the next entry under $f$, so the rotated list is $[x, f(x), f^2(x), \dots]$, the list $s$. $\square$
+
+- `Equiv.Perm.IsCycle.existsUnique_cycle`: the statement $\exists!\, s$ of the proposition, for a finite type.
+- `Equiv.Perm.toCycle`: the cyclic list of a cycle $f$, computed as the list of $f$ at a moved point, with `Equiv.Perm.toCycle_eq_toList`.
+- `Equiv.Perm.isoCycle`: the bijection between the cycles of $\alpha$ and the nontrivial cyclic lists with no duplicates, with `Equiv.Perm.toCycle` as the forward map.
+- `Equiv.Perm.isoCycle'`: the same bijection, with the forward map chosen from the uniqueness of the proposition by a search over the finite type.
 
 #### Concrete permutations of `Fin n` and of `Option α`
 

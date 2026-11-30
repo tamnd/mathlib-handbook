@@ -15,8 +15,14 @@ modules:
   - Mathlib.Algebra.GroupWithZero.Torsion
   - Mathlib.Algebra.GroupWithZero.Invertible
 explains:
-  E2: [MonoidWithZero, GroupWithZero, NoZeroDivisors, mul_eq_zero, mul_left_cancel₀, inv_eq_zero, zero_pow_eq, zpow_add₀, IsIdempotentElem.iff_eq_zero_or_one]
+  E2: [MonoidWithZero, GroupWithZero, CommGroupWithZero, IsNilpotent, IsReduced, NoZeroDivisors, mul_eq_zero, mul_left_cancel₀, inv_eq_zero, zero_pow_eq, zpow_add₀, IsIdempotentElem.iff_eq_zero_or_one]
   E1: auto
+lower:
+  MonoidWithZero: "a structure class with one absorption axiom and no theorem of its own, its content is the lemmas on zero"
+  GroupWithZero: "a structure class whose results are the group lemmas with a nonzero hypothesis, given here as lemmas"
+  CommGroupWithZero: "the commutative form of GroupWithZero, with no new theorem"
+  IsNilpotent: "a one line predicate whose main results belong to ring theory"
+  IsReduced: "a one line class whose main source of instances is a short proposition given here"
 families: []
 requires: [V05.C01, V05.C02]
 reads_with: []
@@ -35,6 +41,20 @@ A field is not a group under multiplication, because $0$ has no inverse. But a f
 
 This section gives the classes of Mathlib for these structures and their first lemmas: the zero product property, cancellation of nonzero factors, powers of $0$, and the convention $0^{-1} = 0$. It also covers the class NeZero, which records that a given element is not zero, and the forms of the lemmas on commuting elements, centers and conjugates that hold in a group with zero. Chapter 1 gave the same lemmas for groups. The difference is a hypothesis $a \neq 0$ in each statement, and a subscript $0$ in many names. The next section treats the units of a monoid with zero and the division lemmas of a group with zero.
 
+### Definitions
+
+**Definition (Monoid with zero).** A monoid with zero is a monoid $M_0$ with an element $0$ such that $0 \cdot a = 0$ and $a \cdot 0 = 0$ for all $a \in M_0$. This is the class `MonoidWithZero`. It is the common frame of rings and of value monoids, so the lemmas on $0$ in a product are stated once for all of them.
+
+**Definition (Group with zero).** A group with zero is a monoid with zero $G_0$ with $0 \neq 1$, an inverse $a \mapsto a^{-1}$ with $0^{-1} = 0$, and $a a^{-1} = 1$ for each $a \neq 0$. This is the class `GroupWithZero`. Its nonzero elements form a group, so a field or a value monoid $\{0\} \cup \Gamma$ gets the lemmas of a group with one hypothesis $a \neq 0$. When the product is commutative, the structure is a commutative group with zero, the class `CommGroupWithZero`. Each field is a commutative group with zero under multiplication.
+
+**Definition (Nilpotent element, reduced monoid).** An element $x$ of a monoid with zero is nilpotent when $x^n = 0$ for some $n \in \mathbb{N}$. This is `IsNilpotent x`. A monoid with zero is reduced when its only nilpotent element is $0$. This is the class `IsReduced`. The nilpotent elements are the elements that a homomorphism to a field must send to $0$, and a reduced ring is a ring with no such elements other than $0$.
+
+**Proposition.** A monoid with zero with no zero divisors is reduced.
+
+*Proof.* Let $x^n = 0$ and take $n$ least. If $n = 0$, then $1 = 0$, so $x = x \cdot 1 = 0$. Otherwise $x^{n-1} \cdot x = 0$, and since there are no zero divisors, $x^{n-1} = 0$ or $x = 0$. The first case contradicts the choice of $n$, so $x = 0$. $\square$
+
+This is the instance `isReduced_of_noZeroDivisors`.
+
 ### The library around it
 
 #### The classes
@@ -50,6 +70,10 @@ The module `Mathlib.Algebra.GroupWithZero.Defs` gives the chain of classes. Each
 | `CommMonoidWithZero` | a commutative monoid with an absorbing $0$ |
 | `GroupWithZero` | a nontrivial monoid with zero, with $0^{-1} = 0$ and $a a^{-1} = 1$ for $a \neq 0$ |
 | `CommGroupWithZero` | a commutative group with zero |
+
+- `MonoidWithZero`: the class of a monoid with an absorbing $0$, the base of the rings and value monoids of this chapter.
+- `GroupWithZero`: the class of a nontrivial monoid with zero in which each nonzero element has an inverse and $0^{-1} = 0$.
+- `CommGroupWithZero`: the class of a group with zero with a commutative product, such as a field under multiplication.
 
 The two absorption laws are the fields `MulZeroClass.zero_mul` and `MulZeroClass.mul_zero`. Their short forms $0 \cdot a = 0$ and $a \cdot 0 = 0$ are simp lemmas of the core library. A `GroupWithZero` extends `DivInvMonoid`, so it has a division with $a / b = a b^{-1}$ and integer powers. It also extends `Nontrivial`, so $0 \neq 1$. The instance `GroupWithZero.toDivisionMonoid` makes each group with zero a `DivisionMonoid`, so the lemmas of Chapter 1 on inverses, such as `mul_inv_rev` and `inv_inv`, apply with no hypothesis.
 
@@ -90,6 +114,9 @@ The powers of $0$ follow from $0^0 = 1$ and $0^{n+1} = 0^n \cdot 0 = 0$.
 **Proposition (`zero_pow_eq`).** In a monoid with zero, $0^n = 1$ if $n = 0$ and $0^n = 0$ otherwise.
 
 The lemma `zero_pow` gives $0^n = 0$ for $n \neq 0$, and `zero_pow_eq_zero` gives $0^n = 0 \iff n \neq 0$ in a nontrivial monoid with zero. An element $x$ is nilpotent, `IsNilpotent x`, when $x^n = 0$ for some $n$. A monoid with zero is reduced, `IsReduced`, when its only nilpotent is $0$. A monoid with no zero divisors is reduced, by the instance `isReduced_of_noZeroDivisors`. In a reduced monoid, `pow_eq_zero_iff` gives $a^n = 0 \iff a = 0$ for $n \neq 0$, and `pow_ne_zero` gives $a^n \neq 0$ from $a \neq 0$. The lemmas `IsNilpotent.zero`, `isNilpotent_iff_eq_zero` and `not_isNilpotent_one` complete the family. The ring $\mathbb{Z}/4$ is not reduced: $2^2 = 0$.
+
+- `IsNilpotent`: the predicate $\exists n, x^n = 0$ on an element $x$.
+- `IsReduced`: the class of a structure whose only nilpotent element is $0$.
 
 A monoid with zero in which $0 = 1$ has one element, because $a = a \cdot 1 = a \cdot 0 = 0$. The lemma `subsingleton_iff_zero_eq_one` states this, and `uniqueOfZeroEqOne` gives the `Unique` structure.
 

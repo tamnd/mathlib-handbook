@@ -3,6 +3,7 @@ title: Actions on products, sums, functions and opposites
 kind: api
 modules:
   - Mathlib.Algebra.Group.Action.Pi
+  - Mathlib.Algebra.Group.Action.Defs
   - Mathlib.Algebra.Group.Action.Prod
   - Mathlib.Algebra.Group.Action.Sigma
   - Mathlib.Algebra.Group.Action.Sum
@@ -13,8 +14,12 @@ modules:
   - Mathlib.Algebra.Group.Action.TransferInstance
   - Mathlib.Algebra.Group.Action.FunLike
 explains:
-  E2: [Pi.faithfulSMul_at, Prod.faithfulSMulLeft, MulAction.prodEquiv, smulMulHom, Sigma.smul_mk, Sum.smul_inl, op_smul_mul, Units.instMulAction, Units.smul_inv, Equiv.mulAction]
+  E2: [Pi.faithfulSMul_at, Prod.faithfulSMulLeft, MulAction.prodEquiv, smulMulHom, Sigma.smul_mk, Sum.smul_inl, op_smul_mul, Units.instMulAction, Units.smul_inv, Equiv.mulAction, smulMonoidHom, AddAction]
   E1: auto
+lower:
+  smulMulHom: "A packed form of the rule smul_mul_smul_comm; the section states the rule and proves it in two lines."
+  smulMonoidHom: "The same map as smulMulHom with the unit added; one line of proof covers it."
+  AddAction: "The additive copy of MulAction, which is the E3 definition of this chapter; the section states the axioms and refers to MulAction."
 families: []
 requires: [V01, V05.C01, V05.C02]
 reads_with: []
@@ -55,7 +60,14 @@ The module `Mathlib.Algebra.Group.Action.Prod` gives `Prod.mulAction`, the actio
 
 An action of a product $M \times N$ is a different matter. Two actions of $M$ and of $N$ on the same $\alpha$ give an action of $M \times N$ by $(m, n) \cdot a = m \cdot (n \cdot a)$ when they commute, and this is `MulAction.prodOfSMulCommClass`. Conversely, an action of $M \times N$ restricts to $M \times 1$ and $1 \times N$, and the two restrictions commute because $(m, 1)$ and $(1, n)$ commute in $M \times N$. The equivalence `MulAction.prodEquiv` states this correspondence: the actions of $M \times N$ on $\alpha$ are the pairs of actions of $M$ and $N$ with an `SMulCommClass` instance.
 
-The action itself is a map on a product. If $M$ acts on a monoid $\beta$ with `IsScalarTower M β β` and `SMulCommClass M β β`, then $(m, b) \mapsto m \cdot b$ respects multiplication: $(m m') \cdot (b b') = (m \cdot b)(m' \cdot b')$ by `smul_mul_smul_comm`. The library packs this as `smulMulHom : M × β →ₙ* β` and, when $\beta$ has a unit, as the monoid homomorphism `smulMonoidHom`.
+The action itself is a map on a product.
+
+**Proposition (The action as a homomorphism).** Let a monoid $M$ act on $\beta$, where $\beta$ has a multiplication, and assume `IsScalarTower M β β` and `SMulCommClass M β β`. Then the map $M \times \beta \to \beta$, $(m, b) \mapsto m \cdot b$, respects multiplication. If $\beta$ also has a unit $1$, the map is a monoid homomorphism.
+
+*Proof.* The two classes let a scalar move past a factor of $\beta$ on each side, so $(m m') \cdot (b b') = (m \cdot b)(m' \cdot b')$. This is `smul_mul_smul_comm`, and it is the rule for products. For the unit, $(1, 1) \mapsto 1 \cdot 1 = 1$ by `one_smul`. $\square$
+
+- `smulMulHom`: the map as a multiplicative homomorphism `M × β →ₙ* β`, with no unit in $\beta$.
+- `smulMonoidHom`: the same map as a monoid homomorphism `M × β →* β`, when $\beta$ has a unit.
 
 #### Disjoint unions and an extra point
 
@@ -84,6 +96,10 @@ $$(g \cdot u)(g^{-1} \cdot u^{-1}) = (g g^{-1}) \cdot (u u^{-1}) = 1$$
 by `smul_mul_smul_comm`. The lemma is `Units.smul_inv`, and `Units.val_smul` computes the underlying element. The companion lemma `IsUnit.smul` states that $g \cdot m$ is a unit when $m$ is a unit. For an action that respects multiplication, `Units.mulDistribMulActionRight` acts on $N^\times$ and `Units.coe_smul` computes it.
 
 #### Type tags, transfer and function types
+
+**Definition (Additive action).** Let $G$ be an additive monoid and $P$ a type. An additive action of $G$ on $P$ is a map $G \times P \to P$, written $(g, p) \mapsto g +_v p$, such that $0 +_v p = p$ and $(g + h) +_v p = g +_v (h +_v p)$ for all $g, h \in G$ and $p \in P$.
+
+- `AddAction`: the class of an additive action, with the notation `g +ᵥ p`. It is the additive form of `MulAction`, and every lemma on `MulAction` in this chapter has an additive form for it. The main example is a group that acts on a space of points by translation.
 
 The module `Mathlib.Algebra.Group.Action.TypeTags` moves actions across the type tags of Chapter 1. A multiplicative action of $\alpha$ is an additive action of `Additive α`, by `Additive.addAction`, and an additive action of $\alpha$ is a multiplicative action of `Multiplicative α`, by `Multiplicative.mulAction`. The lemma `ofAdd_smul` states `Multiplicative.ofAdd a • b = a +ᵥ b`, and `toMul_smul` is the reverse direction.
 

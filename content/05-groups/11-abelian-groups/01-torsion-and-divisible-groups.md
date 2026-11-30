@@ -6,8 +6,26 @@ modules:
   - Mathlib.GroupTheory.Divisible
   - Mathlib.GroupTheory.DivisibleHull
 explains:
-  E2: [CommGroup.mem_torsion, IsMulTorsion.subgroup, IsMulTorsion.extension_closed, CommGroup.isMulTorsionFree_iff_torsion_eq_bot, DivisibleBy.surjective_smul, QuotientAddGroup.divisibleBy, DivisibleHull.mk_add_mk]
+  E2: [CommGroup.mem_torsion, IsMulTorsion.subgroup, IsMulTorsion.extension_closed, CommGroup.isMulTorsionFree_iff_torsion_eq_bot, DivisibleBy.surjective_smul, QuotientAddGroup.divisibleBy, DivisibleHull.mk_add_mk, AddCommGroup.divisibleByIntOfSMulTopEqTop, AddCommGroup.smul_top_eq_top_of_divisibleBy_int, AddGroup.divisibleByIntOfDivisibleByNat, AddGroup.divisibleByNatOfDivisibleByInt, Function.Surjective.divisibleBy, Function.Surjective.rootableBy, Group.rootableByIntOfRootableByNat, Group.rootableByNatOfRootableByInt, Pi.divisibleBy, Pi.rootableBy, Prod.divisibleBy, Prod.rootableBy, QuotientGroup.rootableBy, divisibleByIntOfCharZero, divisibleByOfSMulRightSurj, rootableByOfPowLeftSurj]
   E1: auto
+lower:
+  AddCommGroup.divisibleByIntOfSMulTopEqTop: "a criterion that builds the class DivisibleBy for Z from the condition n A = A, the form of divisibleByOfSMulRightSurj for subgroups"
+  AddCommGroup.smul_top_eq_top_of_divisibleBy_int: "the converse of AddCommGroup.divisibleByIntOfSMulTopEqTop, a restatement of DivisibleBy.surjective_smul with the subgroup n A"
+  AddGroup.divisibleByIntOfDivisibleByNat: "a change of the scalars of the class DivisibleBy from N to Z, with a one line proof by negation"
+  AddGroup.divisibleByNatOfDivisibleByInt: "a change of the scalars of the class DivisibleBy from Z to N, the converse of AddGroup.divisibleByIntOfDivisibleByNat"
+  Function.Surjective.divisibleBy: "a closure property of the class DivisibleBy under surjections, the general form of QuotientAddGroup.divisibleBy"
+  Function.Surjective.rootableBy: "the multiplicative form of Function.Surjective.divisibleBy"
+  Group.rootableByIntOfRootableByNat: "the multiplicative form of AddGroup.divisibleByIntOfDivisibleByNat"
+  Group.rootableByNatOfRootableByInt: "the multiplicative form of AddGroup.divisibleByNatOfDivisibleByInt"
+  Pi.divisibleBy: "a closure property of the class DivisibleBy under products of families, proved componentwise"
+  Pi.rootableBy: "the multiplicative form of Pi.divisibleBy"
+  Prod.divisibleBy: "a closure property of the class DivisibleBy under binary products, the case of Pi.divisibleBy for two factors"
+  Prod.rootableBy: "the multiplicative form of Prod.divisibleBy"
+  QuotientAddGroup.divisibleBy: "a closure property of the class DivisibleBy under quotients, the case of Function.Surjective.divisibleBy for the quotient map"
+  QuotientGroup.rootableBy: "the multiplicative form of QuotientAddGroup.divisibleBy"
+  divisibleByIntOfCharZero: "an instance that gives the example of a field of characteristic zero for the class DivisibleBy"
+  divisibleByOfSMulRightSurj: "the construction of the class DivisibleBy from the surjectivity of n times, the converse of DivisibleBy.surjective_smul"
+  rootableByOfPowLeftSurj: "the multiplicative form of divisibleByOfSMulRightSurj"
 families: []
 requires: [V05.C04, V05.C05]
 reads_with: []
@@ -66,19 +84,73 @@ The module also connects torsion with modules over a ring. If $R$ is a torsion a
 
 The library defines divisibility as data. The class `DivisibleBy A α` holds a function `DivisibleBy.div : A → α → A` with two laws: `DivisibleBy.div_zero` says that the division by $0$ gives $0$, and `DivisibleBy.div_cancel` says that $n \cdot \operatorname{div}(a, n) = a$ for $n \ne 0$. The usual case is $\alpha = \mathbb{N}$ or $\alpha = \mathbb{Z}$, with the scalar multiplication of an additive group. The multiplicative form is `RootableBy A α` with the function `RootableBy.root` and the law `RootableBy.root_cancel`: $\operatorname{root}(a, n)^n = a$. The class holds a choice of the $n$-th part, and the choice is not unique in general: in $\mathbb{Q}/\mathbb{Z}$, both $0$ and $1/2$ are halves of $0$.
 
-The class and surjectivity are equivalent. `DivisibleBy.surjective_smul` says that $a \mapsto n \cdot a$ is surjective for $n \ne 0$. Proof: $\operatorname{div}(a, n)$ is a preimage of $a$. In the other direction, `divisibleByOfSMulRightSurj` builds the class from surjectivity with the axiom of choice, and `rootableByOfPowLeftSurj` is the multiplicative form. For a commutative group the condition $n A = A$ is enough, by `AddCommGroup.divisibleByIntOfSMulTopEqTop`.
+The class and surjectivity are equivalent. `DivisibleBy.surjective_smul` says that $a \mapsto n \cdot a$ is surjective for $n \ne 0$. Proof: $\operatorname{div}(a, n)$ is a preimage of $a$. The other results of the module build the class in new cases. Each of them is a definition or an instance, because the class holds data, but each one has a statement of the form "if these groups are divisible, then that group is divisible". The statements and short proofs follow, first for the additive form.
+
+**Proposition (`divisibleByOfSMulRightSurj`).** Let $A$ be an additive monoid with a scalar multiplication by $\alpha$. If $a \mapsto n \cdot a$ is surjective for each $n \ne 0$, then $A$ is divisible by $\alpha$.
+
+*Proof.* For $n \ne 0$, choose a preimage of $a$ under $x \mapsto n \cdot x$ as $\operatorname{div}(a, n)$, and put $\operatorname{div}(a, 0) = 0$. The two laws of the class hold by the choice. $\square$
+
+**Proposition (`rootableByOfPowLeftSurj`).** Let $A$ be a monoid with a power by $\alpha$. If $a \mapsto a^n$ is surjective for each $n \ne 0$, then $A$ is rootable by $\alpha$.
+
+*Proof.* This is the multiplicative form of `divisibleByOfSMulRightSurj`: choose an $n$-th root of $a$ for $n \ne 0$, and put $\operatorname{root}(a, 0) = 1$. $\square$
+
+**Proposition (`AddCommGroup.divisibleByIntOfSMulTopEqTop` and `AddCommGroup.smul_top_eq_top_of_divisibleBy_int`).** A commutative additive group $A$ is divisible by $\mathbb{Z}$ if and only if $n A = A$ for each integer $n \ne 0$.
+
+*Proof.* The set $n A$ is the image of $a \mapsto n \cdot a$. So $n A = A$ says that this map is surjective, and the two directions are `divisibleByOfSMulRightSurj` and `DivisibleBy.surjective_smul`. $\square$
+
+**Proposition (`AddGroup.divisibleByIntOfDivisibleByNat`).** An additive group that is divisible by $\mathbb{N}$ is divisible by $\mathbb{Z}$.
+
+*Proof.* For $n \ge 0$ take the $n$-th part from $\mathbb{N}$. For $n = -m$ with $m > 0$, put $\operatorname{div}(a, n) = -\operatorname{div}(a, m)$. Then $n \cdot (-\operatorname{div}(a, m)) = m \cdot \operatorname{div}(a, m) = a$. $\square$
+
+**Proposition (`AddGroup.divisibleByNatOfDivisibleByInt`).** An additive group that is divisible by $\mathbb{Z}$ is divisible by $\mathbb{N}$.
+
+*Proof.* For $n \in \mathbb{N}$, take the $n$-th part of $a$ for the integer $n$. The scalar multiplication by $n$ as a natural number and as an integer agree. $\square$
+
+**Proposition (`divisibleByIntOfCharZero`).** A division ring $K$ of characteristic zero is divisible by $\mathbb{Z}$.
+
+*Proof.* Put $\operatorname{div}(q, n) = q / n$. For $n \ne 0$, the element $n \cdot 1$ of $K$ is not $0$, because the characteristic is zero, so $n \cdot (q / n) = q$. Division by $0$ gives $0$ in a division ring. $\square$
+
+**Proposition (`Prod.divisibleBy` and `Pi.divisibleBy`).** A product $B \times B'$ of two divisible additive monoids is divisible. A product $\prod_i B_i$ of a family of divisible additive monoids is divisible.
+
+*Proof.* Divide each component: $\operatorname{div}((b, b'), n) = (\operatorname{div}(b, n), \operatorname{div}(b', n))$, and $\operatorname{div}(f, n)(i) = \operatorname{div}(f(i), n)$. The scalar multiplication of a product acts on each component, so the two laws hold in each component. $\square$
+
+**Proposition (`Function.Surjective.divisibleBy`).** Let $f : A \to B$ be surjective with $f(n \cdot a) = n \cdot f(a)$ for all $a$ and $n$. If $A$ is divisible, then $B$ is divisible.
+
+*Proof.* Let $b \in B$ and $n \ne 0$. Choose $a$ with $f(a) = b$. Then $n \cdot f(\operatorname{div}(a, n)) = f(n \cdot \operatorname{div}(a, n)) = f(a) = b$. So the map $x \mapsto n \cdot x$ on $B$ is surjective, and `divisibleByOfSMulRightSurj` applies. $\square$
+
+**Proposition (`QuotientAddGroup.divisibleBy`).** Let $A$ be a commutative additive group that is divisible by $\mathbb{N}$, and let $B$ be a subgroup. Then $A / B$ is divisible by $\mathbb{N}$.
+
+*Proof.* For $[a] \in A / B$ and $n \ne 0$, the class $[\operatorname{div}(a, n)]$ is an $n$-th part of $[a]$, because the quotient map respects the scalar multiplication. This is `Function.Surjective.divisibleBy` for the quotient map. $\square$
+
+So $\mathbb{Q}/\mathbb{Z}$ is divisible because $\mathbb{Q}$ is divisible. Each statement has a multiplicative form for rootable monoids, with the power $a^n$ in place of $n \cdot a$ and the same proof:
+
+**Proposition (`Group.rootableByIntOfRootableByNat` and `Group.rootableByNatOfRootableByInt`).** A group is rootable by $\mathbb{N}$ if and only if it is rootable by $\mathbb{Z}$.
+
+*Proof.* For $-m$ with $m > 0$, the element $\operatorname{root}(a, m)^{-1}$ is a root, since $(\operatorname{root}(a, m)^{-1})^{-m} = \operatorname{root}(a, m)^{m} = a$. For $n \in \mathbb{N}$, the power by $n$ as a natural number and as an integer agree. $\square$
+
+**Proposition (`Prod.rootableBy`, `Pi.rootableBy`, `Function.Surjective.rootableBy` and `QuotientGroup.rootableBy`).** A product of two rootable monoids and a product of a family of rootable monoids are rootable. The image of a rootable monoid under a surjective map that respects powers is rootable. A quotient $A / B$ of a commutative group $A$ that is rootable by $\mathbb{N}$ is rootable by $\mathbb{N}$.
+
+*Proof.* Take roots in each component, or take the image of a root of a preimage, as in the additive proofs. $\square$
 
 | Lean name | Statement |
 |---|---|
+| `divisibleByOfSMulRightSurj` | the class from the surjectivity of $a \mapsto n \cdot a$ for $n \ne 0$ |
+| `rootableByOfPowLeftSurj` | the class from the surjectivity of $a \mapsto a^n$ for $n \ne 0$ |
+| `AddCommGroup.divisibleByIntOfSMulTopEqTop` | the class from $n A = A$ for all integers $n \ne 0$ |
+| `AddCommGroup.smul_top_eq_top_of_divisibleBy_int` | a group divisible by $\mathbb{Z}$ has $n A = A$ for $n \ne 0$ |
 | `AddGroup.divisibleByIntOfDivisibleByNat` | divisible by $\mathbb{N}$ gives divisible by $\mathbb{Z}$ |
 | `AddGroup.divisibleByNatOfDivisibleByInt` | divisible by $\mathbb{Z}$ gives divisible by $\mathbb{N}$ |
+| `Group.rootableByIntOfRootableByNat` | rootable by $\mathbb{N}$ gives rootable by $\mathbb{Z}$ |
+| `Group.rootableByNatOfRootableByInt` | rootable by $\mathbb{Z}$ gives rootable by $\mathbb{N}$ |
 | `divisibleByIntOfCharZero` | a division ring of characteristic zero is divisible by $\mathbb{Z}$ |
-| `Prod.divisibleBy` | a product of two divisible groups is divisible |
-| `Pi.divisibleBy` | a product of a family of divisible groups is divisible |
-| `Function.Surjective.divisibleBy` | the image of a divisible group under a surjection that respects scalars is divisible |
-| `QuotientAddGroup.divisibleBy` | a quotient of a divisible group is divisible |
-
-The passage from $\mathbb{N}$ to $\mathbb{Z}$ uses $\operatorname{div}(a, -n) = -\operatorname{div}(a, n)$. The quotient case follows from the surjection case. For $[a] \in A / B$ and $n \ne 0$, the class $[\operatorname{div}(a, n)]$ is an $n$-th part of $[a]$, because the quotient map respects the scalar multiplication. So $\mathbb{Q}/\mathbb{Z}$ is divisible because $\mathbb{Q}$ is divisible. The multiplicative forms are `Group.rootableByIntOfRootableByNat`, `Prod.rootableBy`, `Pi.rootableBy`, `Function.Surjective.rootableBy` and `QuotientGroup.rootableBy`.
+| `Prod.divisibleBy` | a product of two divisible monoids is divisible |
+| `Prod.rootableBy` | a product of two rootable monoids is rootable |
+| `Pi.divisibleBy` | a product of a family of divisible monoids is divisible |
+| `Pi.rootableBy` | a product of a family of rootable monoids is rootable |
+| `Function.Surjective.divisibleBy` | the image of a divisible monoid under a surjection that respects scalars is divisible |
+| `Function.Surjective.rootableBy` | the image of a rootable monoid under a surjection that respects powers is rootable |
+| `QuotientAddGroup.divisibleBy` | a quotient of a divisible commutative group is divisible |
+| `QuotientGroup.rootableBy` | a quotient of a rootable commutative group is rootable |
 
 #### The divisible hull
 

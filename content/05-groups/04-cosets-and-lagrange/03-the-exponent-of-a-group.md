@@ -6,8 +6,19 @@ modules:
   - Mathlib.GroupTheory.Order.Min
   - Mathlib.GroupTheory.QuotientGroup.UnitsModPow
 explains:
-  E2: [Monoid.exponent, Monoid.pow_exponent_eq_one, Monoid.exponent_dvd_of_forall_pow_eq_one, Monoid.order_dvd_exponent, Group.exponent_dvd_card, Monoid.exists_orderOf_eq_exponent, mul_comm_of_exponent_two, Monoid.exponent_prod, Monoid.minOrder, Units.ModPow]
+  E3: [Monoid.exponent]
+  E2: [Monoid.pow_exponent_eq_one, Monoid.exponent_dvd_of_forall_pow_eq_one, Monoid.order_dvd_exponent, Group.exponent_dvd_card, Monoid.exists_orderOf_eq_exponent, mul_comm_of_exponent_two, Monoid.exponent_prod, Monoid.minOrder, Units.ModPow, Monoid.ExponentExists, AddMonoid.exponent, AddMonoid.ExponentExists, Monoid.exponent_pi, MonoidHom.exponent_dvd, Monoid.minOrder_eq_top, ZMod.minOrder]
   E1: auto
+lower:
+  Monoid.ExponentExists: "the hypothesis behind Monoid.exponent that some positive power kills every element, equivalent to a nonzero exponent by Monoid.exponent_ne_zero"
+  AddMonoid.exponent: "the additive copy of Monoid.exponent, the least n with n times a equal to 0 for all a"
+  AddMonoid.ExponentExists: "the additive copy of Monoid.ExponentExists"
+  Monoid.exponent_pi: "the form of Monoid.exponent_prod for a finite family of monoids, with the same proof"
+  Monoid.exponent_prod: "a computation of the exponent of a product, a direct corollary of Monoid.exponent_dvd_iff_forall_pow_eq_one"
+  MonoidHom.exponent_dvd: "a closure property of Monoid.exponent under surjections, one line from Monoid.exponent_dvd_of_forall_pow_eq_one"
+  Monoid.minOrder: "a side definition of the module, a lower bound for the orders of nontrivial elements that pairs with the upper bound Monoid.exponent"
+  Monoid.minOrder_eq_top: "the value of Monoid.minOrder for a torsion-free group, an infimum over the empty set"
+  ZMod.minOrder: "the computation of AddMonoid.minOrder for ZMod n, the smallest prime factor of n, an example of Monoid.minOrder"
 families: []
 requires: [V02, V05.C03]
 reads_with: []
@@ -32,7 +43,21 @@ The section uses the order of an element and the theorem of Lagrange from the tw
 
 #### The definition
 
-The definition is in two steps. The proposition `Monoid.ExponentExists G` says that some $n > 0$ satisfies $g^n = 1$ for all $g$. The number `Monoid.exponent G : ℕ` is the least such $n$ if one exists, and $0$ otherwise. So the exponent follows the same convention as `orderOf`: the value $0$ means "infinite". The lemma `Monoid.exponent_eq_sInf` states the definition as an infimum of a set of natural numbers, and `Monoid.exponent_eq_zero_iff` and `Monoid.exponent_ne_zero` relate the value $0$ to `Monoid.ExponentExists G`. A finite cancellative monoid has a nonzero exponent, by `Monoid.exponent_ne_zero_of_finite`, and the instance form `Monoid.neZero_exponent_of_finite` lets instance search find this fact. The additive version is `AddMonoid.exponent`, and `Monoid.exponent_multiplicative` passes between the two.
+**Definition (Exponent).** Let $G$ be a monoid. If some $n > 0$ satisfies $g^n = 1$ for all $g \in G$, the exponent $\exp G$ is the least such $n$. If no such $n$ exists, $\exp G = 0$.
+
+The order of an element is a property of one element. The exponent is the same notion for all elements at once: it is the least power that kills the whole group. This uniform bound is the reason for the definition. It turns a statement about each element into one equation, $g^{\exp G} = 1$, that holds for all $g$. In a finite commutative group it tells whether the group is cyclic. In the theory of finite abelian groups the exponent is the largest invariant factor. In Kummer theory, over a field that contains the $n$-th roots of unity, the abelian extensions whose Galois group has exponent dividing $n$ are the extensions by $n$-th roots.
+
+**Definition (Existence of the exponent).** The monoid $G$ has an exponent if some $n > 0$ satisfies $g^n = 1$ for all $g \in G$. This holds if and only if $\exp G \ne 0$.
+
+::: mathlib
+`Monoid.exponent` · `Mathlib.GroupTheory.Exponent`
+
+The exponent as a natural number, `Monoid.exponent G : ℕ`. The definition tests `Monoid.ExponentExists G` and takes `Nat.find` of the witness when it exists, and `0` otherwise. The two basic rules are `Monoid.pow_exponent_eq_one` and `Monoid.exponent_dvd_iff_forall_pow_eq_one`. The additive version `AddMonoid.exponent` is the least $n > 0$ with $n \cdot g = 0$ for all $g$.
+
+<?decl Monoid.exponent?>
+:::
+
+The definition is in two steps. The proposition `Monoid.ExponentExists G` says that some $n > 0$ satisfies $g^n = 1$ for all $g$. The number `Monoid.exponent G : ℕ` is the least such $n$ if one exists, and $0$ otherwise. So the exponent follows the same convention as `orderOf`: the value $0$ means "infinite". The lemma `Monoid.exponent_eq_sInf` states the definition as an infimum of a set of natural numbers, and `Monoid.exponent_eq_zero_iff` and `Monoid.exponent_ne_zero` relate the value $0$ to `Monoid.ExponentExists G`. A finite cancellative monoid has a nonzero exponent, by `Monoid.exponent_ne_zero_of_finite`, and the instance form `Monoid.neZero_exponent_of_finite` lets instance search find this fact. The additive version is `AddMonoid.exponent`, and `Monoid.exponent_multiplicative` passes between the two. In the same way `AddMonoid.ExponentExists A` says that some $n > 0$ has $n \cdot a = 0$ for all $a \in A$, and it is the additive form of `Monoid.ExponentExists`.
 
 The first two facts are the defining properties. Each element satisfies $g^{\exp G} = 1$: this is `Monoid.pow_exponent_eq_one`. It holds also when the exponent is $0$, because $g^0 = 1$. And the exponent is minimal: for $0 < m < \exp G$ some element has $g^m \ne 1$, by `Monoid.exponent_min`.
 
@@ -43,6 +68,19 @@ The first two facts are the defining properties. Each element satisfies $g^{\exp
 This is `Monoid.exponent_dvd_of_forall_pow_eq_one`, and `Monoid.exponent_dvd_iff_forall_pow_eq_one` is the equivalence. In a group, `Group.exponent_dvd_iff_forall_zpow_eq_one` states the same for integer powers. Applied to $n = \exp G$ and to one element at a time, the same argument gives $\operatorname{ord}(g) \mid \exp G$, which is `Monoid.order_dvd_exponent`. The equivalence `Monoid.exponent_dvd` reads: $\exp G \mid n$ if and only if $\operatorname{ord}(g) \mid n$ for all $g$. So the exponent is the least common multiple of the orders. For a finite monoid, `Monoid.lcm_orderOf_eq_exponent` states $\operatorname{lcm}_{g \in G} \operatorname{ord}(g) = \exp G$ with `Finset.lcm`.
 
 A power can be reduced modulo the exponent: `Monoid.pow_eq_mod_exponent` states $g^n = g^{n \bmod \exp G}$.
+
+**Theorem (The exponent is the least common multiple of the orders).** Let $G$ be a finite monoid. Then
+$$\exp G = \operatorname{lcm}_{g \in G} \operatorname{ord}(g).$$
+
+*Proof.* Write $L$ for the least common multiple on the right. First, $\operatorname{ord}(g) \mid \exp G$ for each $g$. Indeed $g^{\exp G} = 1$, and the order of $g$ divides each $m$ with $g^m = 1$. So $\exp G$ is a common multiple of the orders, and $L \mid \exp G$. Second, $\operatorname{ord}(g) \mid L$ for each $g$, so $g^L = 1$ for each $g$. By the proposition above, $\exp G \mid L$. Two natural numbers that divide each other are equal, so $\exp G = L$. The proof uses the convention $\operatorname{ord}(g) = 0$ for an element of infinite order without change: if some order is $0$, then $L = 0$, and $\exp G = 0$ too. $\square$
+
+The theorem gives a way to compute the exponent from a list of the orders. It also shows that the exponent of a finite group is positive, because each element of a finite group has finite order.
+
+**Example (Small groups).** In the Klein group $V_4 = \{1, a, b, ab\}$ the orders are $1, 2, 2, 2$, so $\exp V_4 = 2$, while $|V_4| = 4$. In $S_3$ the orders are $1$, $2$ and $3$, so $\exp S_3 = 6 = |S_3|$, but $S_3$ is not cyclic. In $A_4$ the orders are $1$, $2$ and $3$, so $\exp A_4 = 6$, half of $|A_4| = 12$. In $\mathbb{Z}/10$ the generator $1$ has order $10$, so the additive exponent is $10$.
+
+**Example (Infinite groups).** The group $(\mathbb{Z}, +)$ has additive exponent $0$, because $1$ has infinite order. The group $\mathbb{Q}/\mathbb{Z}$ has only elements of finite order, but the class of $1/m$ has order $m$ for each $m$, so no single $n$ kills every element, and its exponent is $0$ too. On the other side, the group of all sequences in $\mathbb{Z}/2$ is infinite and has exponent $2$. So a finite exponent does not make a group finite.
+
+**Example (A monoid with an idempotent).** In the multiplicative monoid $\{0, 1\}$ the element $0$ satisfies $0^n = 0 \ne 1$ for each $n > 0$. So its order is $0$, no exponent exists, and $\exp = 0$. The theorem above holds: the least common multiple of $1$ and $0$ is $0$.
 
 #### The exponent and the order
 
@@ -77,7 +115,17 @@ The exponent behaves well under the usual constructions.
 | `Monoid.exponent_pi` | the exponent of a finite product is the lcm of the exponents |
 | `MulOpposite.exponent` | $\exp G^{\mathrm{op}} = \exp G$ |
 
+**Proposition (Products).** For two monoids, $\exp(G_1 \times G_2) = \operatorname{lcm}(\exp G_1, \exp G_2)$.
+
 The proof of `Monoid.exponent_prod` is short. A pair $(g_1, g_2)$ satisfies $(g_1, g_2)^n = 1$ if and only if $g_1^n = 1$ and $g_2^n = 1$. So $\exp(G_1 \times G_2) \mid n$ if and only if $\exp G_1 \mid n$ and $\exp G_2 \mid n$, that is, if and only if $\operatorname{lcm}(\exp G_1, \exp G_2) \mid n$. Two natural numbers with the same multiples are equal.
+
+The same proof works for a finite family $(G_i)_{i \in I}$ of monoids: $\exp \prod_i G_i = \operatorname{lcm}_{i \in I} \exp G_i$. A family $(g_i)$ satisfies $(g_i)^n = 1$ if and only if $g_i^n = 1$ for each $i$, so the exponent of the product divides $n$ if and only if each $\exp G_i$ divides $n$. This is `Monoid.exponent_pi`, with the least common multiple `Finset.univ.lcm` over the finite index type.
+
+**Proposition (Images).** Let $\varphi : G \to H$ be a surjective homomorphism of monoids. Then $\exp H \mid \exp G$.
+
+*Proof.* Each element of $H$ is $\varphi(g)$ for some $g$, and $\varphi(g)^{\exp G} = \varphi(g^{\exp G}) = \varphi(1) = 1$. By the first proposition of this section, $\exp H \mid \exp G$. $\square$
+
+This is `MonoidHom.exponent_dvd`, for each `f` of a class of monoid homomorphisms with `Function.Surjective f`. With the quotient map it gives `Group.exponent_quotient_dvd` at once.
 
 The characteristic of a ring is the additive exponent of the ring, by `ringChar_eq_addMonoidExponent`. The additive exponent of $\mathbb{Z}/n$ is $n$, by `ZMod.exponent`.
 
@@ -89,9 +137,21 @@ For a prime $p$ and a nontrivial monoid, `Monoid.exponent_eq_prime_iff` says tha
 
 #### The minimum order
 
-The module `Mathlib.GroupTheory.Order.Min` defines `Monoid.minOrder α : ℕ∞`, the infimum of the orders of the nontrivial elements of finite order. If there is no such element, the value is $\top$. So a torsion-free group has minimum order $\top$, by `Monoid.minOrder_eq_top`, and for a commutative group the converse holds, by `Monoid.minOrder_eq_top_iff` with the class `IsMulTorsionFree`. The basic bound is `Monoid.minOrder_le_orderOf`: each nontrivial element of finite order has order at least the minimum.
+**Definition (Minimum order).** Let $M$ be a monoid. The minimum order of $M$ is the infimum of the orders $\operatorname{ord}(a)$ over the elements $a \ne 1$ of finite order, in $\mathbb{N} \cup \{\infty\}$. It is $\infty$ when $M$ has no such element.
 
-In a group, the minimum order also bounds subgroups. A nontrivial finite subgroup $H$ contains a nontrivial element $h$, and $\langle h \rangle \le H$, so $|H| \ge \operatorname{ord}(h) \ge \operatorname{minOrder}(G)$. This is `Monoid.minOrder_le_natCard`, and `Monoid.le_minOrder_iff_forall_subgroup` states that the minimum order is the infimum of the orders of the nontrivial finite subgroups. For the integers modulo $n$ with $n \ge 2$, `ZMod.minOrder` computes the minimum order as the smallest prime factor `Nat.minFac n`, and `ZMod.minOrder_of_prime` gives $p$ for a prime $p$.
+The exponent is an upper bound for the orders, and the minimum order is a lower bound for the orders of the nontrivial elements. The minimum order also bounds the order of each nontrivial finite subgroup from below, as the next paragraph shows. The module `Mathlib.GroupTheory.Order.Min` defines `Monoid.minOrder α : ℕ∞`, the infimum of the orders of the nontrivial elements of finite order. If there is no such element, the value is $\top$. So a torsion-free group has minimum order $\top$, by `Monoid.minOrder_eq_top`, and for a commutative group the converse holds, by `Monoid.minOrder_eq_top_iff` with the class `IsMulTorsionFree`. The basic bound is `Monoid.minOrder_le_orderOf`: each nontrivial element of finite order has order at least the minimum.
+
+In a group, the minimum order also bounds subgroups. A nontrivial finite subgroup $H$ contains a nontrivial element $h$, and $\langle h \rangle \le H$, so $|H| \ge \operatorname{ord}(h) \ge \operatorname{minOrder}(G)$. This is `Monoid.minOrder_le_natCard`, and `Monoid.le_minOrder_iff_forall_subgroup` states that the minimum order is the infimum of the orders of the nontrivial finite subgroups. **Proposition.** A group $G$ in which each element $g \ne 1$ has infinite order has minimum order $\infty$.
+
+*Proof.* No element $g \ne 1$ has finite order, so the infimum is over the empty set. The infimum of the empty set in $\mathbb{N} \cup \{\infty\}$ is $\infty$. $\square$
+
+This is `Monoid.minOrder_eq_top`, with the hypothesis `IsMulTorsionFree G`.
+
+**Proposition.** Let $n \ge 2$ and let $p$ be the smallest prime factor of $n$. Then the minimum order of the additive group $\mathbb{Z}/n$ is $p$.
+
+*Proof.* Let $a \ne 0$ in $\mathbb{Z}/n$. Its order $d$ divides $n$, by Lagrange, and $d > 1$. So $d$ has a prime factor, which divides $n$, and $d \ge p$. The class of $n/p$ has order exactly $p$, so the bound is attained. $\square$
+
+This is `ZMod.minOrder`, stated with `AddMonoid.minOrder (ZMod n)` and the smallest prime factor `Nat.minFac n`, under the hypotheses $n \ne 0$ and $n \ne 1$. The case of a prime $p$ is `ZMod.minOrder_of_prime`. For example, the minimum order of $\mathbb{Z}/15$ is $3$, and the minimum order of $\mathbb{Z}/49$ is $7$.
 
 #### Units modulo powers
 
@@ -112,7 +172,9 @@ The construction is functorial. A monoid homomorphism $\varphi : \alpha \to \bet
 3. (A) Show that $\exp(G/N)$ divides $\exp G$ for each normal subgroup $N$.
 4. (B) Let $G$ be a finite commutative group with $\exp G = |G|$. Show that $G$ is cyclic, using `Monoid.exists_orderOf_eq_exponent`.
 5. (B) Show that `Monoid.minOrder` of $\mathbb{Z}/12$ is $2$ and that every nontrivial subgroup of $\mathbb{Z}/35$ has at least $5$ elements.
-6. (C) Show that $(\mathbb{Z}/8)^\times$ has exponent $2$ and that $\mathbb{Q}^\times / (\mathbb{Q}^\times)^2$ is infinite. Hint: the classes of the primes are distinct.
+6. (A) Show that the dihedral group $D_n$ of order $2n$ has exponent $\operatorname{lcm}(2, n)$.
+7. (B) Let $G$ be a finite group and $p$ a prime that divides $|G|$. Show that $p$ divides $\exp G$. Hint: use the theorem of Cauchy and the theorem on the least common multiple of the orders.
+8. (C) Show that $(\mathbb{Z}/8)^\times$ has exponent $2$ and that $\mathbb{Q}^\times / (\mathbb{Q}^\times)^2$ is infinite. Hint: the classes of the primes are distinct.
 
 ### Reference
 

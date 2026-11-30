@@ -5,8 +5,15 @@ modules:
   - Mathlib.Algebra.Group.Pointwise.Finset.Scalar
   - Mathlib.Algebra.Group.Action.Pointwise.Finset
 explains:
-  E2: [Finset.biUnion_smul_finset, Finset.card_smul_finset, Finset.smul_finset_inter, Finset.inv_smul_mem_iff, Finset.singleton_mul, Finset.mul_singleton, Finset.smul_univ, Finset.card_dvd_card_smul_right]
+  E2: [Finset.biUnion_smul_finset, Finset.card_smul_finset, Finset.smul_finset_inter, Finset.inv_smul_mem_iff, Finset.singleton_mul, Finset.mul_singleton, Finset.smul_univ, Finset.card_dvd_card_smul_right, Finset.smul, Finset.smulFinset, Finset.vadd, Finset.vaddFinset, Finset.vsub, Finset.sdiv]
   E1: auto
+lower:
+  Finset.smul: "the finset form of Set.smul, defined as the image of s ×ˢ t under the action, by Finset.smul_def"
+  Finset.smulFinset: "the finset form of Set.smulSet, defined as the image of t under x ↦ a • x, by Finset.smul_finset_def"
+  Finset.vadd: "the additive form of Finset.smul, by Finset.vadd_def"
+  Finset.vaddFinset: "the additive form of Finset.smulFinset, by Finset.vadd_finset_def"
+  Finset.vsub: "the finset form of Set.vsub, the image of s and t under the difference of a torsor, by Finset.vsub_def"
+  Finset.sdiv: "the multiplicative form of Finset.vsub, an instance that the library rarely uses"
 families: []
 requires: [V01, V05.C01, V05.C04, V05.C06]
 reads_with: []
@@ -29,7 +36,13 @@ The module `Mathlib.Algebra.Group.Pointwise.Finset.Scalar` defines the operation
 
 #### The operations
 
-The instances are scoped, as in Section 3. They exist only after `open Pointwise`. The module defines four binary operations and one translation:
+The instances are scoped, as in Section 3. They exist only after `open Pointwise`.
+
+**Definition (Pointwise actions on finsets).** Let $\alpha$ act on $\beta$. For a finset $s$ of $\alpha$, a finset $t$ of $\beta$ and $a \in \alpha$, the product is $s \cdot t = \{b \cdot x : b \in s, x \in t\}$ and the translate is $a \cdot t = \{a \cdot x : x \in t\}$. If instead $\beta$ has a difference $x -_v y$ with values in $\alpha$, then for finsets $s$ and $t$ of $\beta$ the difference is the finset $s -_v t = \{x -_v y : x \in s, y \in t\}$ of $\alpha$.
+
+These finsets are finite as images of $s \times t$ or of $t$. Their first properties are the membership lemmas and the coercion lemmas below, which reduce them to the operations of Section 2. The translate is the product with a singleton: $\{a\} \cdot t = a \cdot t$.
+
+The module defines four binary operations and one translation:
 
 | Lean name | Operation |
 | --- | --- |
@@ -39,7 +52,14 @@ The instances are scoped, as in Section 3. They exist only after `open Pointwise
 | `Finset.vsub` | $s -_v t = \{x -_v y : x \in s, y \in t\}$, a finset of $\alpha$ |
 | `Finset.sdiv` | $s /_s t$, the multiplicative version of `Finset.vsub` |
 
-The translate `Finset.vaddFinset` is the additive version of `Finset.smulFinset`. Each operation is an image, as the definition lemmas `Finset.smul_def` and `Finset.smul_finset_def` show. So the target needs a decidable equality. The operations $-_v$ and $/_s$ go from two finsets of $\beta$ to a finset of $\alpha$, and so the decidable equality is on $\alpha$. They serve the torsors of Chapter 6, where the difference of two points is an element of the group.
+- `Finset.smul`: the instance of the product $s \cdot t$, the image of $s \times t$ under $(a, x) \mapsto a \cdot x$.
+- `Finset.smulFinset`: the instance of the translate $a \cdot t$, the image of $t$ under $x \mapsto a \cdot x$.
+- `Finset.vadd`: the additive form of `Finset.smul`, written $s +_v t$.
+- `Finset.vaddFinset`: the additive form of `Finset.smulFinset`, the translate $a +_v t$.
+- `Finset.vsub`: the instance of the difference $s -_v t$, a finset of the group $\alpha$.
+- `Finset.sdiv`: the multiplicative form of `Finset.vsub`, written $s /_s t$.
+
+Each operation is an image, as the definition lemmas `Finset.smul_def` and `Finset.smul_finset_def` show. So the target needs a decidable equality. The operations $-_v$ and $/_s$ go from two finsets of $\beta$ to a finset of $\alpha$, and so the decidable equality is on $\alpha$. They serve the torsors of Chapter 6, where the difference of two points is an element of the group.
 
 #### The elementary lemmas
 

@@ -6,8 +6,12 @@ modules:
   - Mathlib.Algebra.Group.Units.Hom
   - Mathlib.Algebra.Group.Units.Equiv
 explains:
-  E2: [Equiv.Perm.mul_apply, Equiv.Perm.equivUnitsEnd, Equiv.permCongr_eq_mul, Equiv.swap_mul_swap_mul_swap, Units.map, IsUnit.map, isUnit_map_iff, MonoidHom.toHomUnits, Equiv.mulLeft, toUnits]
+  E2: [Equiv.Perm.mul_apply, Equiv.Perm.equivUnitsEnd, Equiv.permCongr_eq_mul, Equiv.swap_mul_swap_mul_swap, Units.map, IsUnit.map, isUnit_map_iff, MonoidHom.toHomUnits, Equiv.mulLeft, toUnits, IsLocalHom]
   E1: auto
+lower:
+  Units.map: "the functor of units on homomorphisms, the bundled form of IsUnit.map"
+  MonoidHom.toHomUnits: "the form of Units.map for a source that is a group, composed with the isomorphism toUnits"
+  IsLocalHom: "a property of homomorphisms that commutative algebra needs for local rings, the converse of IsUnit.map as in isUnit_map_iff"
 families: []
 requires: [V01.C03, V05.C01]
 reads_with: []
@@ -90,6 +94,10 @@ In a group, left multiplication by $a$ is a bijection, by `Group.mulLeft_bijecti
 *Proof.* If $x y = y x = 1$, then $f(x) f(y) = f(x y) = f(1) = 1$ and $f(y) f(x) = 1$. $\square$
 
 The lemma is `IsUnit.map`, and the homomorphism of units is `Units.map f`, with `Units.coe_map`. The construction is a functor: `Units.map_id` and `Units.map_comp` respect identities and composites. An injective $f$ gives an injective `Units.map f`, by `Units.map_injective`, and a bijective $f$ a bijective one, by `Units.map_bijective`. For an isomorphism, `Units.mapEquiv h` is the isomorphism of the groups of units. The coercion $M^\times \to M$ is the injective homomorphism `Units.coeHom M`. For a homomorphism into a division monoid, `map_units_inv` states $f(u^{-1}) = f(u)^{-1}$.
+
+**Proposition (Homomorphisms out of a group).** Let $G$ be a group, $M$ a monoid and $f : G \to M$ a homomorphism. Then $f$ takes its values in $M^\times$, and $x \mapsto f(x)$ is a homomorphism $G \to M^\times$.
+
+*Proof.* Each $x \in G$ is a unit of $G$, with inverse $x^{-1}$. By the theorem above, $f(x)$ is a unit with inverse $f(x^{-1})$. The product of units is the product of $M$, so the map respects products. $\square$
 
 A homomorphism out of a group sends every element to a unit, because every element of a group is a unit. The construction `MonoidHom.toHomUnits` turns $f : G \to M$ into a homomorphism $G \to M^\times$. When $M$ is commutative, `MonoidHom.toHomUnitsMulEquiv` makes this an isomorphism of the groups of homomorphisms. More generally, `IsUnit.liftRight` lifts a homomorphism whose values are all units, and `Units.liftRight` does the same with the units given explicitly. The isomorphism `toUnits` identifies a group $G$ with its group of units $G^\times$.
 

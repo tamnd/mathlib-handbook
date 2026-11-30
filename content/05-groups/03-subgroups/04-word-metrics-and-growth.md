@@ -7,8 +7,13 @@ modules:
   - Mathlib.Geometry.Group.Growth.LinearLowerBound
   - Mathlib.Geometry.Group.Growth.QuotientInter
 explains:
-  E2: [Group.Generators.wordProd, Group.Generators.wordLength, Group.Generators.wordLength_le_iff, Group.Generators.wordLength_mul_le, Group.Generators.normedGroup, Finset.add_one_le_card_pow, Finset.card_pow_quotient_mul_pow_inter_subgroup_le]
+  E2: [Group.Generators.wordProd, Group.Generators.wordLength, Group.Generators.wordLength_le_iff, Group.Generators.wordLength_mul_le, Group.Generators.normedGroup, Finset.add_one_le_card_pow, Finset.card_pow_quotient_mul_pow_inter_subgroup_le, Group.Generators.IsGeodesic, Group.Generators.exists_isGeodesic]
   E1: auto
+lower:
+  Group.Generators.wordLength: "the API of the definition Group.Generators: the least length of a word for an element, a tool of geometric group theory beyond the core course"
+  Group.Generators.normedGroup: "the metric form of Group.Generators.wordLength, packed from Group.Generators.groupNorm"
+  Group.Generators.IsGeodesic: "a predicate on words that the proof of Group.Generators.wordLength_le_iff uses"
+  Group.Generators.exists_isGeodesic: "the statement that the infimum in Group.Generators.wordLength is attained, a step of Group.Generators.wordLength_le_iff"
 families: []
 requires: [V05.C01, V05.C02]
 reads_with: []
@@ -48,6 +53,12 @@ The reversed word with inverted letters is `FreeGroup.invRev`. The surjectivity 
 
 #### Word length
 
+**Definition (Word length, geodesic word).** Let $S$ be a generating family of $G$. The word length $|g|$ of $g \in G$ is the least length of a word in the letters $s$ and $s^{-1}$, $s \in S$, whose product is $g$. A word is geodesic if its length is the word length of its product.
+
+**Proposition (Geodesic words).** Each $g \in G$ is the product of a geodesic word.
+
+*Proof.* The set of lengths of words with product $g$ is a nonempty set of natural numbers, since $S$ generates $G$. A least element exists, and a word of that length is geodesic. $\square$
+
 The word length `Group.Generators.wordLength` of $g$ is the infimum of the lengths of the words that evaluate to $g$. The set of these lengths is not empty, by the surjectivity above, so the infimum is a minimum. A word is geodesic, `Group.Generators.IsGeodesic`, when its length is the word length of its evaluation. Each element has a geodesic word, by `Group.Generators.exists_isGeodesic`.
 
 The definition uses an infimum and has no useful computation. Use the characterisation `Group.Generators.wordLength_le_iff` instead:
@@ -65,6 +76,8 @@ The word length has the three properties of a norm on a group.
 The additive forms have their own names: for an additive group, `AddGroup.Generators.wordSum` evaluates a word and `AddGroup.Generators.wordLength` is its length.
 
 #### The word metric
+
+**Definition (Word metric).** The word metric is $d(g, h) = |g^{-1} h|$.
 
 The three properties above say that the word length is a group norm. The definition `Group.Generators.groupNorm` packs it as a `GroupNorm G`, and `Group.Generators.normedGroup` turns this norm into a `NormedGroup G` structure. The distance of this structure is
 

@@ -7,8 +7,14 @@ modules:
   - Mathlib.Algebra.Group.ConjFinite
   - Mathlib.Algebra.Group.Commutator
 explains:
-  E2: [Set.center, Semigroup.mem_center_iff, Set.mul_mem_center, Set.centralizer_univ, Set.center_prod, isConj_iff, IsConj.trans, isConj_iff_eq, ConjClasses.mk_eq_mk_iff_isConj, commutatorElement_def]
+  E2: [Set.center, Semigroup.mem_center_iff, Set.mul_mem_center, Set.centralizer_univ, Set.center_prod, isConj_iff, IsConj.trans, isConj_iff_eq, ConjClasses.mk_eq_mk_iff_isConj, commutatorElement_def, Set.centralizer, Set.addCenter, Set.addCentralizer, commutatorElement]
   E1: auto
+lower:
+  Set.center: "the set form of Subgroup.center, with the extra associativity conditions of IsMulCentral for a magma"
+  Set.centralizer: "the set form of Subgroup.centralizer"
+  Set.addCenter: "the additive copy of Set.center"
+  Set.addCentralizer: "the additive copy of Set.centralizer"
+  commutatorElement: "the bracket instance of the commutator, whose formula is commutatorElement_def, a notation that Chapter 5 uses for the commutator subgroup"
 families: []
 requires: [V01.C04, V05.C01, V05.C02]
 reads_with: []
@@ -31,6 +37,8 @@ The four modules of this section hold these notions at the level of sets and ele
 
 #### The center of a magma
 
+**Definition (Center of a magma).** Let $M$ be a set with a product. An element $z$ is central if $z g = g z$ for each $g$, and each product of three elements with $z$ as one factor is associative. The center $Z(M)$ is the set of central elements.
+
 The module `Mathlib.Algebra.Group.Center` defines `Set.center M` for any type with a multiplication. The definition does not assume associativity, so it asks for more than commutation. An element $z$ is in the center when `IsMulCentral z` holds, by `Set.mem_center_iff`. The structure `IsMulCentral` has four fields: `IsMulCentral.comm` says that $z$ commutes with each element, and `IsMulCentral.left_assoc`, `IsMulCentral.mid_assoc` and `IsMulCentral.right_assoc` say that each product of three elements with $z$ in one position is associative. In a magma that is not associative, commutation alone does not make the set closed under products. These conditions make it closed.
 
 In a semigroup the three associativity conditions hold for every element. Then `Semigroup.mem_center_iff` gives the usual definition:
@@ -46,6 +54,8 @@ In a commutative semigroup the center is everything, by `Set.center_eq_univ`.
 The center behaves well with products and isomorphisms. The center of $M \times N$ is the product of the centers, by `Set.center_prod`, and the center of a product of a family is the product of the centers, by `Set.center_pi`. Proof sketch for two factors: $(a, b)$ commutes with every $(x, y)$ if and only if $a$ commutes with every $x$ and $b$ commutes with every $y$, because the operations are componentwise. An isomorphism maps the center onto the center, by `Set.image_center_eq`. A surjective homomorphism maps central elements to central elements, by `IsMulCentral.map`.
 
 #### Centralizers as sets
+
+**Definition (Centralizer of a set).** Let $S \subseteq M$. The centralizer of $S$ is $C(S) = \{c \in M : c s = s c \text{ for all } s \in S\}$.
 
 The centralizer `Set.centralizer S` of a set $S$ is the set of elements that commute with every element of $S$, by `Set.mem_centralizer_iff`. The centralizer of all of $M$ is the center, by `Set.centralizer_univ`, in a semigroup. Proof: the definitions agree after `Semigroup.mem_center_iff`. A larger set has a smaller centralizer, so the centralizer of a union is the intersection, by `Set.centralizer_union`. The centralizer of the empty set is everything, by `Set.centralizer_empty`. The centralizer is closed under products in a semigroup, by `Set.mul_mem_centralizer`, and under inverses in a group, by `Set.inv_mem_centralizer`.
 
@@ -75,11 +85,23 @@ The module `Mathlib.Algebra.Group.ConjFinite` holds only instances. A finite mon
 
 #### The commutator of two elements
 
+**Definition (Commutator).** In a group, the commutator of $g_1$ and $g_2$ is $[g_1, g_2] = g_1 g_2 g_1^{-1} g_2^{-1}$.
+
+**Proposition.** $[g_1, g_2] = 1$ if and only if $g_1 g_2 = g_2 g_1$.
+
+*Proof.* Multiply $g_1 g_2 g_1^{-1} g_2^{-1} = 1$ on the right by $g_2 g_1$. This gives $g_1 g_2 = g_2 g_1$, and the steps reverse. $\square$
+
 The module `Mathlib.Algebra.Group.Commutator` gives a group the bracket notation `⁅g₁, g₂⁆` through the instance `commutatorElement`. The definition is `commutatorElement_def`:
 
 $$[g_1, g_2] = g_1 g_2 g_1^{-1} g_2^{-1}.$$
 
 This is the convention of the library: the inverse factors come second. With this convention $[g_1, g_2] = 1$ if and only if $g_1 g_2 = g_2 g_1$. The lemmas about commutator elements and the commutator subgroup are in the section on commutators and the abelianization in Chapter 5.
+
+The definitions of this part:
+
+- `Set.centralizer`: the centralizer of a set, for a type with a product.
+- `Set.addCenter` and `Set.addCentralizer`: the additive copies, with $z + g = g + z$ in place of $z g = g z$.
+- `commutatorElement`: the instance `Bracket G G` with `⁅g₁, g₂⁆ = g₁ * g₂ * g₁⁻¹ * g₂⁻¹`.
 
 #### Common errors
 

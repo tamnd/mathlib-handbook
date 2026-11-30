@@ -11,8 +11,14 @@ modules:
   - Mathlib.GroupTheory.Subgroup.Centralizer
   - Mathlib.GroupTheory.Submonoid.Inverses
 explains:
-  E2: [Subgroup.centralizer, Subgroup.mem_centralizer_iff, Subgroup.centralizer_le, Subgroup.centralizer_closure, Subgroup.le_centralizer_iff, Subgroup.centralizer_univ, Submonoid.centralizer_centralizer_centralizer, Subgroup.normalizerMonoidHom_ker, Submonoid.leftInv, Submonoid.leftInv_leftInv_eq]
+  E2: [Subgroup.centralizer, Subgroup.mem_centralizer_iff, Subgroup.centralizer_le, Subgroup.centralizer_closure, Subgroup.le_centralizer_iff, Subgroup.centralizer_univ, Submonoid.centralizer_centralizer_centralizer, Subgroup.normalizerMonoidHom_ker, Submonoid.leftInv, Submonoid.leftInv_leftInv_eq, Subsemigroup.center, Submonoid.center, AddSubsemigroup.center, AddSubmonoid.center, AddSubgroup.center]
   E1: auto
+lower:
+  Subsemigroup.center: "the semigroup layer of Subgroup.center, with carrier Set.center"
+  Submonoid.center: "the monoid layer of Subgroup.center, with carrier Set.center"
+  AddSubsemigroup.center: "the additive copy of Subsemigroup.center"
+  AddSubmonoid.center: "the additive copy of Submonoid.center"
+  AddSubgroup.center: "the additive copy of Subgroup.center"
 families: []
 requires: [V01, V05.C01, V05.C02]
 reads_with: []
@@ -38,6 +44,17 @@ The section uses the subgroups, the closure and the lattice `Subgroup G` of Sect
 #### The three layers
 
 The definitions are in the modules `Mathlib.GroupTheory.Subsemigroup.Center`, `Mathlib.GroupTheory.Submonoid.Center` and `Mathlib.GroupTheory.Subgroup.Center`. For a type with a multiplication, `Subsemigroup.center M` is the subsemigroup with carrier `Set.center M`. For a monoid, `Submonoid.center M` adds the unit, and for a group, `Subgroup.center G` adds the inverses. The membership lemmas have the same form in the three layers.
+
+**Definition (Center).** Let $M$ be a semigroup. The center of $M$ is $Z(M) = \{z \in M : z g = g z \text{ for all } g \in M\}$.
+
+**Proposition (The center is a substructure).** The center of a semigroup is closed under products. The center of a monoid also contains $1$. The center of a group is also closed under inverses, so it is a subgroup.
+
+*Proof.* If $z$ and $w$ are central, then $(z w) g = z g w = g (z w)$. The unit commutes with each $g$. If $z g = g z$, multiply by $z^{-1}$ on both sides to get $g z^{-1} = z^{-1} g$. $\square$
+
+- `Subsemigroup.center`: the center as a `Subsemigroup M`, for a type with a product.
+- `Submonoid.center`: the center as a `Submonoid M`, for a monoid.
+- `AddSubsemigroup.center` and `AddSubmonoid.center`: the additive copies, the elements $z$ with $z + g = g + z$.
+- `AddSubgroup.center`: the additive copy of `Subgroup.center`. In an additive commutative group it is the whole group.
 
 | Lean name | Statement |
 |---|---|

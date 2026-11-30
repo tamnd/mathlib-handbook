@@ -10,6 +10,9 @@ modules:
 explains:
   E2: [Units.mk0, isUnit_iff_ne_zero, Ring.inverse, Ring.inverse_mul_cancel, div_eq_iff, div_eq_div_iff, unitsEquivNeZero, Fintype.card_units, map_inv₀, groupWithZeroOfIsUnitOrEqZero]
   E1: auto
+lower:
+  Ring.inverse: "a total extension of the unit inverse by zero, a definition by cases with no theorem of its own"
+  Fintype.card_units: "a count that follows in one step from the bijection of units with nonzero elements"
 families: []
 requires: [V05.C01, V05.C02]
 reads_with: []
@@ -77,9 +80,13 @@ This is the rule for equal fractions. Without commutativity, `Commute.div_eq_div
 
 #### The ring inverse
 
-A ring that is not a field has no total inverse with good properties. Mathlib defines one anyway, for each monoid with zero $M_0$:
+A ring that is not a field has no total inverse with good properties. Mathlib defines one anyway.
+
+**Definition (Ring inverse).** For a monoid with zero $M_0$, the ring inverse is the map
 $$\mathrm{inverse}(x) = \begin{cases} x^{-1} & \text{if } x \text{ is a unit,} \\ 0 & \text{otherwise.} \end{cases}$$
-This is `Ring.inverse`. The name says ring, but the definition needs only `MonoidWithZero`. It is noncomputable, because it decides with classical logic whether $x$ is a unit. Its lemmas split by this case.
+This is `Ring.inverse`. It gives one total map for the inverse of units, so that a formula such as the inverse of a matrix needs no case split. The name says ring, but the definition needs only `MonoidWithZero`. It is noncomputable, because it decides with classical logic whether $x$ is a unit. Its lemmas split by this case.
+
+- `Ring.inverse`: the inverse of a unit, extended by $0$ to the non-units of a monoid with zero.
 
 | Lean name | Statement |
 |---|---|
@@ -123,6 +130,8 @@ The module `Mathlib.Algebra.GroupWithZero.Units.Fintype` counts units.
 **Proposition (`Fintype.card_units`).** For a finite group with zero $G_0$, $|G_0^\times| = |G_0| - 1$.
 
 *Proof.* The bijection `unitsEquivNeZero` identifies $G_0^\times$ with the nonzero elements, and there are $|G_0| - 1$ of them. $\square$
+
+- `Fintype.card_units`: the number of units of a finite group with zero is one less than the number of elements.
 
 The form with addition is `Fintype.card_eq_card_units_add_one`, $|G_0| = |G_0^\times| + 1$, and it avoids the truncated subtraction of $\mathbb{N}$. The forms `Nat.card_units` and `Nat.card_eq_card_units_add_one` use `Nat.card`. For a prime $p$, the field $\mathbb{Z}/p$ gives $|(\mathbb{Z}/p)^\times| = p - 1$, and the theorem of Lagrange then gives the theorem of Fermat, $a^{p-1} = 1$ for $a \neq 0$. The module also proves `Fintype.card_units_int`, $|\mathbb{Z}^\times| = 2$, with `UnitsInt.univ` listing the units $1$ and $-1$.
 

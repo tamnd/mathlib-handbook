@@ -15,6 +15,11 @@ explains:
   E3: [Subgroup.card_subgroup_dvd_card, Subgroup.index, Subgroup.closure_mul_image_eq]
   E2: [Subgroup.card_mul_index, QuotientGroup.leftRel, QuotientGroup.leftRel_apply, Subgroup.leftCosetEquivSubgroup, Subgroup.card_eq_card_quotient_mul_card_subgroup, Subgroup.relIndex_mul_index, Subgroup.index_dvd_card]
   E1: auto
+lower:
+  Subgroup.card_mul_index: "the theorem of Lagrange with the index, a restatement of Subgroup.card_eq_card_quotient_mul_card_subgroup through Subgroup.index"
+  Subgroup.index_dvd_card: "a direct corollary of Subgroup.card_mul_index, the index divides the order"
+  Subgroup.leftCosetEquivSubgroup: "the bijection g H to H, a technical step of the proof of Subgroup.card_subgroup_dvd_card"
+  Subgroup.relIndex_mul_index: "the tower law for one inclusion, a corollary of Lagrange for finite groups, with the transversal proof in Section 4"
 families: []
 requires: [V05.C03]
 reads_with: ["MIL"]
