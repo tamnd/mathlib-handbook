@@ -10,8 +10,11 @@ modules:
   - Mathlib.RingTheory.GradedAlgebra.Noetherian
   - Mathlib.RingTheory.FilteredAlgebra.Basic
 explains:
-  E2: [GradedRing, GradedAlgebra, DirectSum.decomposeAlgEquiv, GradedRing.projZeroRingHom, GradedRing.GradeZero.isNoetherianRing, GradedAlgebra.exists_finset_adjoin_eq_top_and_homogeneous_ne_zero, GradedRingHom, DirectSum.decompose_map, GradedAlgebra.baseChange, IsRingFiltration]
+  E2: [GradedAlgebra, DirectSum.decomposeAlgEquiv, GradedRing.projZeroRingHom, GradedRing.GradeZero.isNoetherianRing, GradedAlgebra.exists_finset_adjoin_eq_top_and_homogeneous_ne_zero, GradedRingHom, DirectSum.decompose_map, GradedAlgebra.baseChange, IsRingFiltration]
   E1: auto
+lower:
+  GradedRingHom: "the bundled form of a ring map that preserves the grading, with the API of RingHom"
+  IsRingFiltration: "the ring form of IsFiltration, with the multiplicative condition of SetLike.GradedMonoid"
 families: []
 requires: [V06, V07, V08]
 reads_with: []
@@ -39,7 +42,7 @@ Let $\iota$ be an additive monoid with decidable equality and let $A$ be a semir
 1. The family is multiplicative: $1 \in A_0$ and $A_iA_j \subseteq A_{i+j}$. This is the class `SetLike.GradedMonoid 𝒜`.
 2. Every element is in a unique way a finite sum of elements $a_i \in A_i$. This is the class `DirectSum.Decomposition 𝒜`, with the map `DirectSum.decompose 𝒜 : A ≃ ⨁ i, 𝒜 i`.
 
-The class `GradedRing 𝒜` extends both. For a family of submodules of an $R$-algebra, `GradedAlgebra 𝒜` is the same class under another name. An element $a$ is homogeneous of degree $i$ when $a \in A_i$, and `SetLike.IsHomogeneousElem 𝒜 a` says that $a$ is homogeneous of some degree.
+The class `GradedRing 𝒜` extends both. Section 4 of this chapter treats `GradedRing` in full, with proofs and examples. For a family of submodules of an $R$-algebra, `GradedAlgebra 𝒜` is the same class under another name. An element $a$ is homogeneous of degree $i$ when $a \in A_i$, and `SetLike.IsHomogeneousElem 𝒜 a` says that $a$ is homogeneous of some degree.
 
 The decomposition respects the ring structure. The lemmas `DirectSum.decompose_one` and `DirectSum.decompose_mul` say that it sends $1$ to $1$ and a product to the product in the direct sum, and `DirectSum.decompose_algebraMap` does the same for scalars. The bundled forms are `DirectSum.decomposeRingEquiv 𝒜 : A ≃+* ⨁ i, 𝒜 i` and `DirectSum.decomposeAlgEquiv 𝒜 : A ≃ₐ[R] ⨁ i, 𝒜 i`. The component of degree $i$ is the projection `GradedRing.proj 𝒜 i : A →+ A`, and `GradedAlgebra.proj 𝒜 i` is its $R$-linear form. The simp lemma `GradedRing.proj_apply` unfolds the projection to the coercion of `DirectSum.decompose 𝒜 r i`, so the simp normal form of the $i$-th component of $r$ is `(decompose 𝒜 r i : A)`.
 
@@ -78,7 +81,13 @@ The two forms are `GradedAlgebra.exists_finset_adjoin_eq_top_and_homogeneous` an
 
 #### Graded ring homomorphisms
 
-A ring homomorphism $f : A \to B$ between graded rings is graded when $f(A_i) \subseteq B_i$ for every $i$. The structure `GradedRingHom 𝒜 ℬ`, with notation `𝒜 →+*ᵍ ℬ`, is a ring homomorphism with the field `map_mem`. The library does not define a separate class of graded homomorphisms. A lemma about an arbitrary graded map uses the three classes `[FunLike F A B] [GradedFunLike F 𝒜 ℬ] [RingHomClass F A B]`, where `GradedFunLike` records the condition $f(A_i) \subseteq B_i$. The structures `GradedRingHom` and `GradedAlgHom` are instances of these classes.
+**Definition (Graded ring homomorphism).** Let $A$ and $B$ be graded by the same $\iota$. A ring homomorphism $f : A \to B$ is graded when $f(A_i) \subseteq B_i$ for every $i \in \iota$.
+
+The definition gives the maps of the category of graded rings, and the maps between projective spectra come from them.
+
+- `GradedRingHom`: a ring homomorphism with the field `map_mem` for the condition $f(A_i) \subseteq B_i$.
+
+The structure `GradedRingHom 𝒜 ℬ`, with notation `𝒜 →+*ᵍ ℬ`, is a ring homomorphism with the field `map_mem`. The library does not define a separate class of graded homomorphisms. A lemma about an arbitrary graded map uses the three classes `[FunLike F A B] [GradedFunLike F 𝒜 ℬ] [RingHomClass F A B]`, where `GradedFunLike` records the condition $f(A_i) \subseteq B_i$. The structures `GradedRingHom` and `GradedAlgHom` are instances of these classes.
 
 A graded map commutes with the decomposition: $f(x)_i = f(x_i)$. Indeed, $f(x) = \sum_i f(x_i)$ with $f(x_i) \in B_i$, and the decomposition in $B$ is unique. This is `DirectSum.decompose_map`, which writes the decomposition of $f(x)$ as `DirectSum.map` of the restrictions of $f$ to the components, and `GradedRingHom.map_directSumDecompose`, which is the form for one component. The restriction to degree $i$ is `GradedRingHom.gradedAddHom f i : 𝒜 i →+ ℬ i`, and the restriction to degree $0$ is the ring map `GradedRingHom.gradedZeroRingHom f`.
 
@@ -95,6 +104,12 @@ The map $a \mapsto 1 \otimes a$ is graded, `GradedAlgHom.includeRight`. The equi
 #### Filtered rings
 
 A filtration is the increasing analogue of a grading. A family $(F_i)_{i \in \iota}$ of subobjects is a filtration when it is monotone, and the module `Mathlib.RingTheory.FilteredAlgebra.Basic` records it with a second family $F_{<j}$ that plays the role of $\bigcup_{i<j} F_i$. The class `IsFiltration F F_lt` asks that $F$ is monotone (`IsFiltration.mono`), that $F_i \le F_{<j}$ for $i < j$ (`IsFiltration.is_le`), and that $F_{<j}$ is the least upper bound of these $F_i$ (`IsFiltration.is_sup`). The lemma `IsFiltration.F_lt_le_F` gives $F_{<j} \le F_j$.
+
+**Definition (Ring filtration).** A filtration $(F_i)$ of a semiring $R$ is a ring filtration when $1 \in F_0$ and $F_iF_j \subseteq F_{i+j}$ for all $i, j$.
+
+The definition is the input of the associated graded ring of a filtered ring, and Section 4 of this chapter gives an example.
+
+- `IsRingFiltration`: a filtration with the multiplicative condition, as an instance of `SetLike.GradedMonoid`.
 
 The class `IsRingFiltration F F_lt` adds the condition $F_iF_j \subseteq F_{i+j}$ and $1 \in F_0$, as a `SetLike.GradedMonoid` instance. The class `IsModuleFiltration F F_lt FM FM_lt` is the form for a module $M$ over a filtered ring: $F_i \cdot FM_j \subseteq FM_{i + j}$. For the index $\mathbb{Z}$ the second family is $F_{<n} = F_{n-1}$, and the constructors `IsFiltration.mk_int`, `IsRingFiltration.mk_int` and `IsModuleFiltration.mk_int` need only monotonicity and the multiplicative condition. An example: for an ideal $I$ of $A$, put $F_n = I^{-n}$ for $n \le 0$ and $F_n = A$ for $n \ge 0$. This is an increasing ring filtration indexed by $\mathbb{Z}$. The $I$-adic filtrations of Chapter 6 use the other convention, a decreasing sequence indexed by $\mathbb{N}$, with the structure `Ideal.Filtration`.
 

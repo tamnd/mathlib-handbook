@@ -4,10 +4,19 @@ kind: theory
 modules:
   - Mathlib.RingTheory.DiscreteValuationRing.Basic
   - Mathlib.RingTheory.DiscreteValuationRing.TFAE
+  - Mathlib.RingTheory.Valuation.Discrete.Basic
 explains:
   E3: [IsDiscreteValuationRing, IsDiscreteValuationRing.TFAE, IsDiscreteValuationRing.addVal, IsDiscreteValuationRing.iff_pid_with_one_nonzero_prime, exists_maximalIdeal_pow_eq_of_principal]
-  E2: [IsDiscreteValuationRing.irreducible_iff_uniformizer, IsDiscreteValuationRing.exists_irreducible, IsDiscreteValuationRing.associated_pow_irreducible, IsDiscreteValuationRing.ideal_eq_span_pow_irreducible, IsDiscreteValuationRing.of_ufd_of_unique_irreducible, IsDiscreteValuationRing.addVal_le_iff_dvd, IsDiscreteValuationRing.addVal_mul, IsDiscreteValuationRing.addVal_add, IsLocalRing.finrank_CotangentSpace_eq_one_iff]
+  E2: [IsDiscreteValuationRing.irreducible_iff_uniformizer, IsDiscreteValuationRing.exists_irreducible, IsDiscreteValuationRing.associated_pow_irreducible, IsDiscreteValuationRing.ideal_eq_span_pow_irreducible, IsDiscreteValuationRing.of_ufd_of_unique_irreducible, IsDiscreteValuationRing.addVal_le_iff_dvd, IsDiscreteValuationRing.addVal_mul, IsDiscreteValuationRing.addVal_add, IsLocalRing.finrank_CotangentSpace_eq_one_iff, Valuation.IsRankOneDiscrete.mk', Valuation.exists_isUniformizer_of_isCyclic_of_nontrivial, Valuation.associated_of_isUniformizer, Valuation.IsUniformizer.of_associated, Valuation.IsUniformizer.is_generator, Valuation.isUniformizer_of_maximalIdeal_eq_span, Valuation.Uniformizer]
   E1: auto
+lower:
+  Valuation.IsRankOneDiscrete.mk': "an instance that builds the class Valuation.IsRankOneDiscrete from a cyclic nontrivial value group, a short argument"
+  Valuation.exists_isUniformizer_of_isCyclic_of_nontrivial: "the existence of a uniformizer for a discrete valuation of a field, a direct consequence of the definition"
+  Valuation.associated_of_isUniformizer: "two uniformizers are associated, a one line computation with values"
+  Valuation.IsUniformizer.of_associated: "the converse of Valuation.associated_of_isUniformizer, a one line computation"
+  Valuation.IsUniformizer.is_generator: "the link between uniformizers of a valuation and of its valuation ring; the main theorem is the structure of a DVR in this section"
+  Valuation.isUniformizer_of_maximalIdeal_eq_span: "the converse of Valuation.IsUniformizer.is_generator"
+  Valuation.Uniformizer: "a bundled form of Valuation.IsUniformizer, a convenience structure"
 families: []
 requires: [V10.C01, V10.C02]
 reads_with: ["MIL"]
@@ -115,6 +124,54 @@ The equivalence with 3 uses the definition of Chapter 4: a Noetherian, integrall
 The seven conditions, in the order above, as a `List.TFAE` for `R` with `[IsNoetherianRing R] [IsLocalRing R] [IsDomain R]` and a hypothesis `¬IsField R`. Condition 6 is stated with `Module.finrank (ResidueField R) (CotangentSpace R) = 1`, and the equivalence with a DVR alone is `IsLocalRing.finrank_CotangentSpace_eq_one_iff`. Use `(IsDiscreteValuationRing.TFAE R h).out 0 4` for one implication.
 
 <?decl IsDiscreteValuationRing.TFAE?>
+:::
+
+**Discrete valuations of a field.** Section 4 calls a valuation $v$ discrete when some $\gamma < 1$ generates its value group, and calls $\pi$ a uniformizer when $v(\pi) = \gamma$. The next results link these notions with the uniformizers of a DVR. Let $v$ be a valuation on a field $K$ with ring of integers $\mathcal{O}$ and maximal ideal $\mathfrak m$.
+
+**Proposition (Cyclic value groups).** If the value group of $v$ is cyclic and not trivial, then $v$ is discrete, and a uniformizer $\pi \in \mathcal{O}$ exists.
+
+*Proof.* The value group is a nontrivial subgroup of an ordered group, so it has no torsion, and it is infinite cyclic. Its two generators are $\gamma$ and $\gamma^{-1}$, and exactly one of them is $< 1$. On a field, $v(a)/v(b) = v(a/b)$, so each element of the value group is a value $v(x)$. Take $x$ with $v(x) = \gamma$. Then $v(x) < 1$, so $x \in \mathcal{O}$ is a uniformizer. $\square$
+
+::: mathlib
+`Valuation.exists_isUniformizer_of_isCyclic_of_nontrivial` · `Mathlib.RingTheory.Valuation.Discrete.Basic`
+
+The existence of a uniformizer in `v.valuationSubring`, under the instances `IsCyclic` and `Nontrivial` on the value group. The instance `Valuation.IsRankOneDiscrete.mk'` gives the class `Valuation.IsRankOneDiscrete v` from the same two instances.
+
+<?decl Valuation.exists_isUniformizer_of_isCyclic_of_nontrivial?>
+:::
+
+**Proposition (Uniformizers and associates).** Let $v$ be discrete and $\pi_1 \in \mathcal{O}$ a uniformizer. An element $\pi_2 \in \mathcal{O}$ is a uniformizer if and only if $\pi_2$ is associated to $\pi_1$ in $\mathcal{O}$.
+
+*Proof.* If $\pi_2$ is a uniformizer, then $u = \pi_2/\pi_1$ has $v(u) = \gamma/\gamma = 1$. So $u$ and $u^{-1}$ lie in $\mathcal{O}$, and $\pi_2 = u \pi_1$ with $u$ a unit. Conversely, if $\pi_2 = u \pi_1$ with $u$ a unit of $\mathcal{O}$, then $v(u) = 1$ by the theorem on the ring of integers of Section 1, and $v(\pi_2) = \gamma$. $\square$
+
+::: mathlib
+`Valuation.associated_of_isUniformizer` · `Mathlib.RingTheory.Valuation.Discrete.Basic`
+
+Two uniformizers in `v.valuationSubring` are `Associated`. The converse direction is `Valuation.IsUniformizer.of_associated`: an associate of a uniformizer is a uniformizer.
+
+<?decl Valuation.associated_of_isUniformizer?>
+:::
+
+**Proposition (Uniformizers generate the maximal ideal).** Let $v$ be discrete and $r \in \mathcal{O}$. Then $r$ is a uniformizer if and only if $\mathfrak m = (r)$. So the uniformizers of $v$ are the uniformizers of the DVR $\mathcal{O}$.
+
+*Proof.* Let $r$ be a uniformizer and $x \in \mathfrak m$ nonzero. Then $v(x) = \gamma^n$ with $n \ge 1$, and $v(x/r) = \gamma^{n - 1} \le 1$, so $x \in (r)$. Conversely, let $\mathfrak m = (r)$ and let $\pi$ be a uniformizer, which exists since $\gamma$ is a value. Then $r \in \mathfrak m$ gives $v(r) = \gamma^n$ with $n \ge 1$. Also $\pi = a r$ with $a \in \mathcal{O}$, so $\gamma = v(a) v(r) \le \gamma^n \le \gamma$, and $v(r) = \gamma$. $\square$
+
+::: mathlib
+`Valuation.IsUniformizer.is_generator` · `Mathlib.RingTheory.Valuation.Discrete.Basic`
+
+For `π : v.valuationSubring` with `v.IsUniformizer π`, the maximal ideal is `Ideal.span {π}`. The converse is `Valuation.isUniformizer_of_maximalIdeal_eq_span`.
+
+<?decl Valuation.IsUniformizer.is_generator?>
+:::
+
+**Definition (Bundled uniformizer).** A bundled uniformizer of a discrete valuation $v$ is a pair of an element $\pi \in \mathcal{O}$ and a proof that $v(\pi) = \gamma$. It is a convenient way to fix one uniformizer, for example to write each nonzero $r \in \mathcal{O}$ as $u \pi^n$.
+
+::: mathlib
+`Valuation.Uniformizer` · `Mathlib.RingTheory.Valuation.Discrete.Basic`
+
+A structure with the fields `val`, an element of `v.integer`, and `valuation_gt_one`, the proof of `v.IsUniformizer val`. The name of the second field does not match its content: the value is the generator, which is less than `1`.
+
+<?decl Valuation.Uniformizer?>
 :::
 
 ### Examples

@@ -9,8 +9,12 @@ modules:
   - Mathlib.RingTheory.OrderOfVanishing.Noetherian
   - Mathlib.RingTheory.KrullDimension.Module
 explains:
-  E2: [Module.length, Module.length_eq_add_of_exact, Module.length_eq_one_iff, IsLocalRing.length_restrictScalars, Module.support, Module.mem_support_iff, Module.support_eq_zeroLocus, Module.supportDim, Ring.ord, Ring.ordFrac]
+  E2: [Module.length_eq_add_of_exact, Module.length_eq_one_iff, IsLocalRing.length_restrictScalars, Module.mem_support_iff, Module.support_eq_zeroLocus, Module.supportDim, Ring.ord, Ring.ordFrac]
   E1: auto
+lower:
+  Module.length_eq_add_of_exact: "the additivity of the definition Module.length on short exact sequences, by the argument of Module.length_compositionSeries"
+  IsLocalRing.length_restrictScalars: "a computation of Module.length under restriction of scalars along a local homomorphism, the companion of IsLocalRing.length_baseChange"
+  Module.support_eq_zeroLocus: "the description of the definition Module.support for a finite module, from LocalizedModule.exists_subsingleton_away"
 families: []
 requires: [V06, V10.C02]
 reads_with: []
@@ -33,7 +37,7 @@ This section describes the length as an element of $\mathbb{N}_\infty$, its addi
 
 #### Length
 
-The module `Mathlib.RingTheory.Length` defines `Module.length R M` in $\mathbb{N}_\infty$ as the Krull dimension of the lattice of submodules, `Module.coe_length`. So it is the supremum of the lengths of chains of submodules, and it is $\infty$ for a module that is not of finite length, `Module.length_ne_top_iff`. A composition series from $0$ to $M$ has exactly this length, `Module.length_compositionSeries`.
+Section 5 of this chapter defines the length and proves that all composition series have the same length. The module `Mathlib.RingTheory.Length` defines `Module.length R M` in $\mathbb{N}_\infty$ as the Krull dimension of the lattice of submodules, `Module.coe_length`. So it is the supremum of the lengths of chains of submodules, and it is $\infty$ for a module that is not of finite length, `Module.length_ne_top_iff`. A composition series from $0$ to $M$ has exactly this length, `Module.length_compositionSeries`.
 
 | Lean name | Statement |
 |---|---|
@@ -56,11 +60,21 @@ The module `Mathlib.RingTheory.Length` defines `Module.length R M` in $\mathbb{N
 
 The heights in the lattice of submodules give the lengths of submodules and quotients: `Module.length_submodule` says that $\ell(N)$ is the height of $N$, and `Module.length_quotient` says that $\ell(M/N)$ is its coheight. A change of rings along a surjection does not change length, `Module.length_eq_of_surjective`.
 
-The module `Mathlib.RingTheory.LocalRing.Length` treats a local map $A \to B$ of local rings. If $M$ is a $B$-module, then $\ell_A(M) = \ell_B(M) \cdot [k_B : k_A]$, by `IsLocalRing.length_restrictScalars`, since a simple $B$-module is $k_B$ and has $A$-length $[k_B : k_A]$. If $B$ is flat over $A$ and $M$ is an $A$-module, then $\ell_B(B \otimes_A M) = \ell_A(M) \cdot \ell_B(B/\mathfrak m_A B)$, by `IsLocalRing.length_baseChange`.
+The module `Mathlib.RingTheory.LocalRing.Length` treats a local map $A \to B$ of local rings.
+
+**Proposition.** Let $A \to B$ be a local homomorphism of local rings and $M$ a $B$-module. Then $\ell_A(M) = \ell_B(M) \cdot [k_B : k_A]$, where $k_A$ and $k_B$ are the residue fields.
+
+*Proof.* Both sides are additive on short exact sequences of $B$-modules. A composition series of $M$ over $B$ has quotients isomorphic to $k_B$, and $\mathfrak m_A$ acts on $k_B$ by $0$, because the map is local. So the $A$-submodules of $k_B$ are the $k_A$-subspaces, and $\ell_A(k_B) = [k_B : k_A]$. If $M$ has infinite length over $B$, a chain of $B$-submodules is also a chain of $A$-submodules, so both sides are $\infty$. $\square$
+
+This is `IsLocalRing.length_restrictScalars`. If $B$ is flat over $A$ and $M$ is an $A$-module, then $\ell_B(B \otimes_A M) = \ell_A(M) \cdot \ell_B(B/\mathfrak m_A B)$, by `IsLocalRing.length_baseChange`.
 
 #### Support
 
-The module `Mathlib.RingTheory.Support` defines `Module.support R M`, the set of primes $\mathfrak p$ with $M_{\mathfrak p} \ne 0$, `Module.mem_support_iff`.
+The module `Mathlib.RingTheory.Support` defines `Module.support R M`, the set of primes $\mathfrak p$ with $M_{\mathfrak p} \ne 0$, `Module.mem_support_iff`. Section 5 of this chapter gives the definition and its first properties with proofs.
+
+**Proposition.** If $M$ is a finite $R$-module, then $\operatorname{Supp} M = V(\operatorname{Ann} M)$. In particular, the support is closed.
+
+*Proof.* If $\operatorname{Ann} M \not\subseteq \mathfrak p$, an element of $\operatorname{Ann} M$ outside $\mathfrak p$ becomes a unit in $R_{\mathfrak p}$ and kills $M_{\mathfrak p}$, so $M_{\mathfrak p} = 0$. Conversely, if $M_{\mathfrak p} = 0$, the proposition on vanishing near a prime of Section 5 gives $f \notin \mathfrak p$ with $fM = 0$, so $\operatorname{Ann} M \not\subseteq \mathfrak p$. $\square$
 
 1. `Module.notMem_support_iff'`: $\mathfrak p$ is not in the support if and only if each $m$ is killed by some $r \notin \mathfrak p$.
 2. `Module.mem_support_mono`: the support is closed under specialization.

@@ -10,8 +10,14 @@ modules:
   - Mathlib.RingTheory.KrullDimension.NonZeroDivisors
 explains:
   E3: [ringKrullDim, Ring.KrullDimLE, ringKrullDim_le_of_surjective, Polynomial.ringKrullDim_of_isNoetherianRing, IsPrincipalIdealRing.ringKrullDim_eq_one]
-  E2: [ringKrullDim_quotient_le, ringKrullDim_eq_zero_of_isField, ringKrullDim_eq_zero_of_field, Ring.krullDimLE_iff, ringKrullDim_eq_of_ringEquiv, ringKrullDim_eq_bot_iff_subsingleton, ringKrullDim_nonneg_of_nontrivial, Polynomial.ringKrullDim_le, ringKrullDim_succ_le_ringKrullDim_polynomial, MvPolynomial.ringKrullDim_of_isNoetherianRing_of_finite, MvPolynomial.ringKrullDim_of_isNoetherianRing, IsPrincipalIdealRing.krullDimLE_one, Ring.krullDimLE_zero_iff, IsArtinianRing.instKrullDimLEOfNatNat, PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim]
+  E2: [ringKrullDim_quotient_le, ringKrullDim_eq_zero_of_isField, ringKrullDim_eq_zero_of_field, Ring.krullDimLE_iff, ringKrullDim_eq_of_ringEquiv, ringKrullDim_eq_bot_iff_subsingleton, ringKrullDim_nonneg_of_nontrivial, Polynomial.ringKrullDim_le, ringKrullDim_succ_le_ringKrullDim_polynomial, MvPolynomial.ringKrullDim_of_isNoetherianRing_of_finite, MvPolynomial.ringKrullDim_of_isNoetherianRing, IsPrincipalIdealRing.krullDimLE_one, Ring.krullDimLE_zero_iff, IsArtinianRing.instKrullDimLEOfNatNat, PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim, ringKrullDim_add_enatCard_le_ringKrullDim_mvPolynomial, ringKrullDim_quotient_succ_le_of_nonZeroDivisor]
   E1: auto
+lower:
+  MvPolynomial.ringKrullDim_of_isNoetherianRing: "the form of Polynomial.ringKrullDim_of_isNoetherianRing for several variables, by induction on the number of variables"
+  Polynomial.ringKrullDim_le: "the upper bound for a general ring that complements Polynomial.ringKrullDim_of_isNoetherianRing"
+  ringKrullDim_succ_le_ringKrullDim_polynomial: "the lower bound in Polynomial.ringKrullDim_of_isNoetherianRing, a case of ringKrullDim_quotient_succ_le_of_nonZeroDivisor"
+  ringKrullDim_add_enatCard_le_ringKrullDim_mvPolynomial: "the lower bound in MvPolynomial.ringKrullDim_of_isNoetherianRing, for every ring"
+  ringKrullDim_quotient_succ_le_of_nonZeroDivisor: "a technical step of the lower bound ringKrullDim_succ_le_ringKrullDim_polynomial"
 families: []
 requires: [V04, V10.C01, V10.C04]
 reads_with: ["MIL"]
@@ -106,6 +112,16 @@ The index of this edition has no declaration for the equality of dimensions in a
 <?decl Polynomial.ringKrullDim_of_isNoetherianRing?>
 :::
 
+**Proposition (Quotient by a nonzerodivisor).** Let $r \in R$ be a nonzerodivisor. Then $\dim R/(r) + 1 \le \dim R$.
+
+*Proof.* A chain of primes of $R/(r)$ is a chain $\mathfrak p_0 \subsetneq \cdots \subsetneq \mathfrak p_n$ of primes of $R$ that contain $r$. The prime $\mathfrak p_0$ contains a minimal prime $\mathfrak q$ of $R$. Every element $x$ of the minimal prime $\mathfrak q$ is a zero divisor. Indeed, $R_{\mathfrak q}$ has only one prime, so $x/1$ is nilpotent, and $sx^m = 0$ for some $s \notin \mathfrak q$ and a least $m \ge 1$. Then $x \cdot sx^{m-1} = 0$ with $sx^{m-1} \ne 0$. So $r \notin \mathfrak q$ and $\mathfrak q \ne \mathfrak p_0$. The chain $\mathfrak q \subsetneq \mathfrak p_0 \subsetneq \cdots \subsetneq \mathfrak p_n$ has length $n + 1$. $\square$
+
+The lower bound $\dim R + 1 \le \dim R[X]$ of the theorem is the case $r = X$ of the proposition, since $R[X]/(X) \cong R$.
+
+**Proposition (Several variables).** Let $\sigma$ be a set of variables, with $|\sigma| \in \mathbb{N} \cup \{\infty\}$. For every ring $R$, $\dim R + |\sigma| \le \dim R[\sigma]$. If $R$ is Noetherian, then $\dim R[\sigma] = \dim R + |\sigma|$.
+
+*Proof.* For finite $\sigma$, induct on $|\sigma|$ with $R[X_1, \dots, X_{n+1}] = R[X_1, \dots, X_n][X_{n+1}]$ and the one-variable lower bound. For infinite $\sigma$ and each $n$, the map $R[\sigma] \to R[X_1, \dots, X_n]$ that kills the other variables is surjective, so $\dim R[\sigma] \ge \dim R + n$ by the theorem on quotients. If $R$ is Noetherian, each $R[X_1, \dots, X_n]$ is Noetherian by the Hilbert basis theorem, and the equality for one variable gives the equality by the same induction. For infinite $\sigma$ the lower bound already gives $\infty$ when $R \ne 0$. $\square$
+
 ### Examples
 
 **Example (Small dimensions).** A field and every Artinian ring have dimension $0$; so does a product of finitely many fields, and $\mathbb{Z}/n$ for $n \ge 1$. The rings $\mathbb{Z}$, $k[X]$, $\mathbb{Z}_p$, every DVR and every Dedekind domain that is not a field have dimension $1$. The ring $\mathbb{Z}[X]$ has dimension $2$, with the maximal chain $0 \subsetneq (p) \subsetneq (p, X)$.
@@ -123,6 +139,9 @@ The index of this edition has no declaration for the equality of dimensions in a
 The folder `Mathlib/RingTheory/KrullDimension/` has the definition and the basic facts (`Basic.lean`), fields, PIDs, zero-dimensional rings (`Zero.lean`), local rings, polynomial rings, and the relation with nonzerodivisors and regular sequences used in Section 2. The heights of ideals and Krull's height theorem are in `Mathlib/RingTheory/Ideal/Height.lean` and `Mathlib/RingTheory/Ideal/KrullsHeightTheorem.lean`, in Volume 9. The order-theoretic dimension of a poset is in Volume 4.
 
 The module `Mathlib.RingTheory.KrullDimension.NonZeroDivisors` has the bounds that come from a nonzerodivisor. If $r$ is a nonzerodivisor, then $\dim R/(r) + 1 \le \dim R$, `ringKrullDim_quotient_succ_le_of_nonZeroDivisor`, because $r$ lies in no minimal prime, so a chain of primes that contain $r$ extends by a minimal prime below it. The form for a surjection $f$ that kills a nonzerodivisor is `ringKrullDim_succ_le_of_surjective`, and `ringKrullDim_quotient` gives $\dim R/I$ as the dimension of the zero locus of $I$. Since $X$ is a nonzerodivisor of $R[X]$ with quotient $R$, the module proves $\dim R + 1 \le \dim R[X]$, `ringKrullDim_succ_le_ringKrullDim_polynomial`, and the same bound for power series, `ringKrullDim_succ_le_ringKrullDim_powerseries`. For polynomials in a set $\sigma$ of variables, `ringKrullDim_add_natCard_le_ringKrullDim_mvPolynomial` gives $\dim R + |\sigma| \le \dim R[\sigma]$, and `ringKrullDim_mvPolynomial_of_infinite` says that the dimension is infinite for infinitely many variables over a nontrivial ring.
+
+- `ringKrullDim_quotient_succ_le_of_nonZeroDivisor`: for `r ∈ nonZeroDivisors R`, `ringKrullDim (R ⧸ Ideal.span {r}) + 1 ≤ ringKrullDim R`.
+- `ringKrullDim_add_enatCard_le_ringKrullDim_mvPolynomial`: `ringKrullDim R + ENat.card σ ≤ ringKrullDim (MvPolynomial σ R)` for every type `σ`.
 
 Common errors of a learner:
 

@@ -18,6 +18,13 @@ modules:
 explains:
   E2: [Algebra.IsStandardSmooth, Algebra.IsStandardSmoothOfRelativeDimension, Algebra.SubmersivePresentation.basisKaehler, Algebra.IsStandardSmooth.iff_exists_basis_kaehlerDifferential, Algebra.Smooth.exists_span_eq_top_isStandardSmooth, Algebra.smoothLocus, Algebra.smoothLocus_eq_compl_support_inter, retractionKerToTensorEquivSection, Algebra.Smooth.of_formallySmooth_fiber, TensorProduct.toIntegralClosure_bijective_of_smooth]
   E1: auto
+lower:
+  Algebra.IsStandardSmooth: "a local model of smooth algebras, not the main notion: by Algebra.Smooth.exists_span_eq_top_isStandardSmooth each Algebra.Smooth algebra is standard smooth locally"
+  Algebra.IsStandardSmooth.iff_exists_basis_kaehlerDifferential: "a criterion for the local model Algebra.IsStandardSmooth, a step toward Algebra.Smooth.exists_span_eq_top_isStandardSmooth"
+  Algebra.Smooth.of_formallySmooth_fiber: "the global form of the fiber criterion Algebra.FormallySmooth.of_formallySmooth_residueField_tensor"
+  Algebra.smoothLocus: "the smooth analogue of the locus definitions, described by Algebra.smoothLocus_eq_compl_support_inter"
+  TensorProduct.toIntegralClosure_bijective_of_smooth: "a special result on integral closure, proved from the cases TensorProduct.toIntegralClosure_bijective_of_isLocalizationAway and TensorProduct.toIntegralClosure_mvPolynomial_bijective"
+  retractionKerToTensorEquivSection: "a technical step for Algebra.FormallySmooth.iff_split_injection: sections of a square zero extension as retractions"
 families: []
 requires: [V10.C02, V10.C06]
 reads_with: []
@@ -88,7 +95,7 @@ The free locus of a module is in Chapter 12. The étale locus of Section 5 is th
 
 #### Sections, retractions and the local criterion
 
-Let $P \to S$ be surjective with kernel $I$ and $I^2 = 0$. The module `Mathlib.RingTheory.Smooth.Kaehler` relates algebra sections $S \to P$ to linear retractions of the map $I \to S \otimes_P \Omega_{P/R}$. The equivalence `retractionKerToTensorEquivSection` is this bijection, and `retractionKerCotangentToTensorEquivSection` is the form for $P \to P/I^2 \to S$ without the hypothesis $I^2 = 0$. The isomorphism `tensorKaehlerQuotKerSqEquiv` says that $S \otimes \Omega_{(P/I^2)/R} \cong S \otimes \Omega_{P/R}$. So a smooth $S$ is the same as a split injective naive cotangent complex, and this is the form of `Algebra.FormallySmooth.iff_split_injection`.
+Let $P \to S$ be surjective with kernel $I$ and $I^2 = 0$. The module `Mathlib.RingTheory.Smooth.Kaehler` relates algebra sections $S \to P$ to linear retractions of the map $I \to S \otimes_P \Omega_{P/R}$. The equivalence `retractionKerToTensorEquivSection` is this bijection. *Proof idea.* A section $s$ gives the derivation $p \mapsto p - s(\bar p)$ of $P$ into $I$, which induces the retraction $S \otimes_P \Omega_{P/R} \to I$. Conversely a retraction $r$ gives the section $\bar p \mapsto p - r(1 \otimes dp)$, as in Section 6. $\square$ The map `retractionKerCotangentToTensorEquivSection` is the form for $P \to P/I^2 \to S$ without the hypothesis $I^2 = 0$. The isomorphism `tensorKaehlerQuotKerSqEquiv` says that $S \otimes \Omega_{(P/I^2)/R} \cong S \otimes \Omega_{P/R}$. So a smooth $S$ is the same as a split injective naive cotangent complex, and this is the form of `Algebra.FormallySmooth.iff_split_injection`.
 
 Over a local ring the splitting can be tested on the residue field. Let $S$ be local with residue field $k$, and let $P \to S$ be a surjection from a formally smooth $R$-algebra with $\Omega_{P/R}$ free and finite and with finitely generated kernel. Then `Algebra.FormallySmooth.iff_injective_cotangentComplexBaseChange_residueField` in `Mathlib.RingTheory.Smooth.Local` says that $S$ is formally smooth if and only if the complex stays injective after $k \otimes_S -$. The proof is Nakayama's lemma of Chapter 2. The form for an extension is `Algebra.FormallySmooth.iff_injective_lTensor_residueField`.
 

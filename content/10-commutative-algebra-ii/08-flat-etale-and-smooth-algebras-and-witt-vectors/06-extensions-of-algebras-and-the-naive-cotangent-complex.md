@@ -9,9 +9,20 @@ modules:
   - Mathlib.RingTheory.Extension.Cotangent.Free
   - Mathlib.RingTheory.Extension.Cotangent.LocalizationAway
   - Mathlib.RingTheory.Extension.ExtendScalars
+  - Mathlib.RingTheory.Smooth.Basic
 explains:
-  E2: [Algebra.Extension, Algebra.Extension.Cotangent, Algebra.Extension.cotangentComplex, Algebra.Extension.H1Cotangent, Algebra.Extension.exact_cotangentComplex_toKaehler, Algebra.Extension.H1Cotangent.map_eq, Algebra.Extension.tensorCotangentSpace, Algebra.Generators.cotangentCompLocalizationAwayEquiv, Algebra.Extension.h1CotangentEquivCotangent]
+  E2: [Algebra.Extension, Algebra.Extension.Cotangent, Algebra.Extension.cotangentComplex, Algebra.Extension.H1Cotangent, Algebra.Extension.exact_cotangentComplex_toKaehler, Algebra.Extension.H1Cotangent.map_eq, Algebra.Extension.tensorCotangentSpace, Algebra.Generators.cotangentCompLocalizationAwayEquiv, Algebra.Extension.h1CotangentEquivCotangent, Algebra.FormallySmooth.iff_split_injection, Algebra.formallySmooth_iff, Algebra.Extension.equivH1CotangentOfFormallySmooth]
   E1: auto
+lower:
+  Algebra.FormallySmooth.iff_split_injection: "a criterion for Algebra.FormallySmooth by the conormal map, from Algebra.FormallySmooth.iff_split_surjection"
+  Algebra.formallySmooth_iff: "the unfolding of the definition of Algebra.FormallySmooth into the projectivity of the differentials and the vanishing of Algebra.H1Cotangent"
+  Algebra.Extension.equivH1CotangentOfFormallySmooth: "the independence of Algebra.H1Cotangent from the choice of a formally smooth extension"
+  Algebra.Extension: "a technical structure for the naive cotangent complex: it carries the data of a surjection onto the algebra, and the invariant notion is Algebra.H1Cotangent"
+  Algebra.Extension.Cotangent: "the API of Algebra.Extension: a copy of Ideal.Cotangent of the kernel with its module structure over the quotient"
+  Algebra.Extension.H1Cotangent: "the homology of one extension, a step toward the invariant Algebra.H1Cotangent through Algebra.Extension.H1Cotangent.equiv"
+  Algebra.Extension.exact_cotangentComplex_toKaehler: "the conormal sequence for an extension, a form of the second fundamental exact sequence KaehlerDifferential.exact_kerCotangentToTensor_mapBaseChange"
+  Algebra.Extension.tensorCotangentSpace: "the base change of Algebra.Extension.CotangentSpace, a direct consequence of the base change of differentials KaehlerDifferential.tensorKaehlerEquiv"
+  Algebra.Generators.cotangentCompLocalizationAwayEquiv: "a technical step for Algebra.Generators.comp_localizationAway_ker and the localization of presentations: it splits the conormal module of the composite presentation"
 families: []
 requires: [V08, V09, V10.C02]
 reads_with: []
@@ -75,6 +86,18 @@ A map of extensions $f : P \to P'$ induces maps on the three terms: `Algebra.Ext
 *Proof.* For $x \in P$, the element $f(x) - g(x)$ lies in $I'$, because $f$ and $g$ agree after the map to $S'$. The map $x \mapsto f(x) - g(x) \bmod I'^2$ is a derivation $P \to I'/I'^2$ over $R$. So it induces an $S$-linear map $h : S \otimes_P \Omega_{P/R} \to I'/I'^2$. On $I/I^2$, the maps satisfy $\mathrm{Cot}(f) - \mathrm{Cot}(g) = h \circ d$. On the kernel of $d$ the right side is $0$. $\square$
 
 The homotopy $h$ is `Algebra.Extension.Hom.sub`, and the identity is `Algebra.Extension.Cotangent.map_sub_map`. The proposition is `Algebra.Extension.H1Cotangent.map_eq`. As a consequence, two extensions with maps in both directions have isomorphic $H_1$, by `Algebra.Extension.H1Cotangent.equiv`. A polynomial extension has a map to every other extension, so $H_1$ does not depend on the choice of a polynomial ring. The library takes the extension $R[S] \to S$ with one variable for each element of $S$, and defines `Algebra.H1Cotangent R S` as its $H_1$. For any extension $P$, the map `Algebra.Extension.defaultHom R S P` from $R[S]$ to $P$ gives the comparison. The maps between algebras are `Algebra.H1Cotangent.map` and `Algebra.H1Cotangent.mapEquiv`. For generators $P$, the comparison is an isomorphism, `Algebra.Generators.equivH1Cotangent`.
+
+Section 2 of this chapter defines formal smoothness by lifting along square zero ideals, and shows that a quotient $A = P/J$ of a formally smooth $P$ is formally smooth exactly when $P/J^2 \to A$ has a section. The next two results connect this with $H_1$.
+
+**Proposition (Smoothness by the conormal sequence).** Let $P$ be a formally smooth $R$-algebra and $\pi : P \to A$ a surjective map of $R$-algebras with kernel $J$. Then $A$ is formally smooth if and only if the map $J/J^2 \to A \otimes_P \Omega_{P/R}$, $j \mapsto 1 \otimes dj$, has a left inverse.
+
+*Proof.* Let $r$ be a left inverse. Then $p \mapsto r(1 \otimes dp)$ is a derivation $P \to J/J^2$, so $\sigma(p) = \bar p - r(1 \otimes dp)$ is a ring map $P \to P/J^2$, by the proposition on lifts of Section 10. For $j \in J$, $\sigma(j) = \bar j - \bar j = 0$, so $\sigma$ induces a section $A \to P/J^2$. Conversely, a section $s$ gives the derivation $p \mapsto \bar p - s(\pi(p))$ of $P$ into $J/J^2$, and the universal property turns it into a map $A \otimes_P \Omega_{P/R} \to J/J^2$, which is the identity on $J/J^2$. The proposition on smoothness by sections of Section 2 finishes the proof. $\square$
+
+**Proposition (Smoothness by the cotangent complex).** $A$ is formally smooth over $R$ if and only if $\Omega_{A/R}$ is a projective $A$-module and $H_1(L_{A/R}) = 0$. For a formally smooth $P$ that maps onto $A$, the first homology of the extension $P \to A$ is $H_1(L_{A/R})$.
+
+*Proof idea.* For a polynomial ring $P$, the map $J/J^2 \to A \otimes_P \Omega_{P/R}$ is the naive cotangent complex of this section. Its target is free, its cokernel is $\Omega_{A/R}$ and its kernel is $H_1(L_{A/R})$. A map to a free module has a left inverse if and only if it is injective with a projective cokernel, so the last proposition gives the first claim. For the second, let $Q \to A$ be a polynomial extension with kernel $I$. There is a map of extensions $Q \to P$, since $Q$ is free, and a map $P \to Q/I^2$, by the formal smoothness of $P$. The complex of $Q/I^2 \to A$ is the complex of $Q$. So the proposition on maps of extensions above gives inverse isomorphisms on $H_1$. $\square$
+
+In Mathlib the first proposition is `Algebra.FormallySmooth.iff_split_injection`, for `algebraMap P A` surjective. The class `Algebra.FormallySmooth R A` is defined by the right side of the second, and `Algebra.formallySmooth_iff` unfolds it. The second claim is `Algebra.Extension.equivH1CotangentOfFormallySmooth`, an isomorphism `P.H1Cotangent ≃ₗ[A] Algebra.H1Cotangent R A` for an extension `P` whose ring is formally smooth.
 
 #### Base change
 

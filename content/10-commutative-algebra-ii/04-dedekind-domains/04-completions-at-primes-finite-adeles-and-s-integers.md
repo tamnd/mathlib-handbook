@@ -12,6 +12,11 @@ modules:
 explains:
   E2: [IsDedekindDomain.HeightOneSpectrum.adicCompletion, IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers, IsDedekindDomain.HeightOneSpectrum.valuation_liesOver, IsDedekindDomain.FiniteAdeleRing, IsDedekindDomain.FiniteAdeleRing.isUnit_iff, IsDedekindDomain.HeightOneSpectrum.Support.finite, Set.integer, Set.unitEquivUnitsInteger, IsDedekindDomain.selmerGroup, Polynomial.contentIdeal_eq_top_iff_forall_gaussNorm_eq_one]
   E1: auto
+lower:
+  IsDedekindDomain.FiniteAdeleRing: "the finite adeles, a construction for the number theory of Volume 12; the commutative algebra of the chapter is the factorization of ideals"
+  Set.integer: "the ring of S-integers, a subring cut out by valuations; Section 6 gives its main facts"
+  Set.unitEquivUnitsInteger: "the identification of S-units with the units of the S-integers, a short check"
+  IsDedekindDomain.selmerGroup: "the Selmer group, a subgroup defined by valuations modulo n, used in the arithmetic of elliptic curves outside this volume"
 families: []
 requires: [V10.C03, V14]
 reads_with: []
@@ -71,9 +76,13 @@ The Lean form is `IsDedekindDomain.HeightOneSpectrum.valuation_liesOver`, with t
 
 An element $k \in K$ is integral at almost every prime. The set of primes where it is not integral is `IsDedekindDomain.HeightOneSpectrum.Support R k`, the set $\{v \mid v(k) > 1\}$, and `IsDedekindDomain.HeightOneSpectrum.Support.finite` says that it is finite. Proof: write $k = a/b$ with $a, b \in R$ and $b \neq 0$. If $v(k) > 1$, then $v$ divides $b$. The ideal $bR$ has finitely many prime factors.
 
-This fact makes the diagonal map $K \to \prod_v K_v$ land in the restricted product
+**Definition (Finite adele ring).** The finite adele ring of $K$ is the restricted product of the completions $K_v$ with respect to the rings $\mathcal{O}_v$. The fact above makes the diagonal map $K \to \prod_v K_v$ land in the restricted product
 $$\mathbb{A}_{K,f} = \Big\{ (x_v) \in \prod_v K_v \ \Big|\ x_v \in \mathcal{O}_v \text{ for all but finitely many } v \Big\}.$$
 This is `IsDedekindDomain.FiniteAdeleRing R K`, with the notation `𝔸ᶠ[R, K]`. It is defined as the restricted product `Πʳ v, [v.adicCompletion K, v.adicCompletionIntegers K]` of Volume 14, and it inherits the commutative ring structure and the restricted product topology. The instances make it a topological ring, a $K$-algebra and an $R$-algebra. A finite adele is a function on primes, through a `DFunLike` instance, so `a v` is its component at `v`; `IsDedekindDomain.FiniteAdeleRing.ext` is the extensionality lemma.
+
+**Proposition.** The finite adeles form a subring of $\prod_v K_v$.
+
+*Proof.* The elements $0$ and $1$ lie in every $\mathcal{O}_v$. If $x_v \in \mathcal{O}_v$ outside a finite set $F$ and $y_v \in \mathcal{O}_v$ outside a finite set $G$, then $x_v - y_v$ and $x_v y_v$ lie in $\mathcal{O}_v$ outside the finite set $F \cup G$. $\square$
 
 | Lean name | Statement |
 |---|---|
@@ -89,22 +98,30 @@ The proof of `IsDedekindDomain.FiniteAdeleRing.isUnit_iff` is short. If $ab = 1$
 
 #### S-integers and S-units
 
-Let $S$ be a set of primes of $R$. An $S$-integer is an $x \in K$ with $v(x) \le 1$ for every $v \notin S$, and an $S$-unit is an $x \in K^\times$ with $v(x) = 1$ for every $v \notin S$. The definitions are in the namespace `Set`, so that dot notation works on `S`:
+**Definition (S-integers).** Let $S$ be a set of primes of $R$. An $S$-integer is an $x \in K$ with $v(x) \le 1$ for every $v \notin S$, and an $S$-unit is an $x \in K^\times$ with $v(x) = 1$ for every $v \notin S$. The definitions are in the namespace `Set`, so that dot notation works on `S`:
 
 1. `Set.integer` gives `S.integer K`, a subalgebra of $K$ over $R$. By `Set.integer_eq`, its underlying subring is the intersection of the valuation subrings of the $v \notin S$.
 2. `Set.unit` gives `S.unit K`, a subgroup of $K^\times$, with `Set.unit_eq` the same description by unit groups.
 3. `Set.unitEquivUnitsInteger` is the group isomorphism between the $S$-units and the units of the ring of $S$-integers.
 4. `IsDedekindDomain.integer_empty` says that the $\emptyset$-integers are the image of $R$. This is the statement $R = \bigcap_v R_v$ for a Dedekind domain. `IsDedekindDomain.integer_univ` says that the $S$-integers for all primes form $K$.
 
-When every class of the class group of Chapter 5 has finite order, the ring of $S$-integers is a localization of $R$. The submonoid is `Localization.submonoid S`, the nonzero elements of $R$ that lie in no prime outside $S$. The instance `IsDedekindDomain.isLocalizationSInteger` gives the localization, and `IsDedekindDomain.isDedekindDomainSInteger` shows that the $S$-integers form a Dedekind domain. Both need the hypothesis `[Fact (IsMulTorsion (ClassGroup R))]`, and an instance supplies it when the class group is finite. The idea of the proof: let $x$ be an $S$-integer. Its denominator ideal $\mathfrak{b}$ is a product of primes in $S$. Some power $\mathfrak{b}^h$ is principal, say $\mathfrak{b}^h = (s)$, and $s$ lies in no prime outside $S$. Then $x = a/s^m$ for some $a \in R$ and some $m$. This is `IsDedekindDomain.exists_mul_algebraMap_eq_algebraMap`.
+**Proposition.** The $S$-integers form a subring of $K$, and the $S$-units are its units.
+
+*Proof.* The set of $x$ with $v(x) \le 1$ is the valuation ring of $v$, a subring, and an intersection of subrings is a subring. An element $x$ is a unit of this ring when $x$ and $x^{-1}$ are $S$-integers, that is when $v(x) \le 1$ and $v(x)^{-1} \le 1$, so when $v(x) = 1$ for each $v \notin S$. $\square$
+
+Section 6 of this chapter proves the next facts. When every class of the class group of Chapter 5 has finite order, the ring of $S$-integers is a localization of $R$. The submonoid is `Localization.submonoid S`, the nonzero elements of $R$ that lie in no prime outside $S$. The instance `IsDedekindDomain.isLocalizationSInteger` gives the localization, and `IsDedekindDomain.isDedekindDomainSInteger` shows that the $S$-integers form a Dedekind domain. Both need the hypothesis `[Fact (IsMulTorsion (ClassGroup R))]`, and an instance supplies it when the class group is finite. The idea of the proof: let $x$ be an $S$-integer. Its denominator ideal $\mathfrak{b}$ is a product of primes in $S$. Some power $\mathfrak{b}^h$ is principal, say $\mathfrak{b}^h = (s)$, and $s$ lies in no prime outside $S$. Then $x = a/s^m$ for some $a \in R$ and some $m$. This is `IsDedekindDomain.exists_mul_algebraMap_eq_algebraMap`.
 
 #### The Selmer group
 
-For $n \ge 1$, the Selmer group is
+**Definition (Selmer group).** For $n \ge 1$, the Selmer group is
 $$K(S, n) = \{ x(K^\times)^n \in K^\times/(K^\times)^n \mid \mathrm{ord}_v(x) \equiv 0 \pmod n \text{ for all } v \notin S \}.$$
 The quotient $K^\times/(K^\times)^n$ is `Units.ModPow K n`, and `IsDedekindDomain.selmerGroup` is the subgroup, with notation `K⟮S, n⟯`. The condition uses `IsDedekindDomain.HeightOneSpectrum.valuationOfNeZero`, the valuation as a homomorphism $K^\times \to \mathrm{Multiplicative}\ \mathbb{Z}$, and its reduction `IsDedekindDomain.HeightOneSpectrum.valuationOfNeZeroMod` modulo $n$.
 
 The results are the first steps of the exact sequence $1 \to R^\times/(R^\times)^n \to K(\emptyset, n) \to \mathrm{Cl}(R)[n]$. The map `IsDedekindDomain.selmerGroup.fromUnit` sends a unit of $R$ to its class, `IsDedekindDomain.selmerGroup.fromUnit_ker` says that its kernel is the group of $n$-th powers, and `IsDedekindDomain.selmerGroup.fromUnitLift_injective` gives the injective map from $R^\times/(R^\times)^n$. The map `IsDedekindDomain.selmerGroup.valuation` records the valuations modulo $n$ at the primes of $S$, and `IsDedekindDomain.selmerGroup.valuation_ker_eq` says that its kernel is $K(\emptyset, n)$ inside $K(S, n)$. The docstring lists the map to the class group and the exactness of the full sequence as work to do, and the index of this edition has no declaration for them. `IsDedekindDomain.selmerGroup.monotone` says that $K(S, n)$ grows with $S$.
+
+**Proposition.** The set $K(S, n)$ is a well defined subgroup of $K^\times/(K^\times)^n$.
+
+*Proof.* For $y \in K^\times$, $\mathrm{ord}_v(x y^n) = \mathrm{ord}_v(x) + n \, \mathrm{ord}_v(y)$, so the condition depends only on the class of $x$. The map $\mathrm{ord}_v$ is a homomorphism, so the condition is closed under products and inverses, and it holds for $x = 1$. $\square$
 
 #### Gauss's lemma
 

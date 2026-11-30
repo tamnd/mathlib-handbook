@@ -7,6 +7,8 @@ modules:
 explains:
   E2: [Module.Invertible, CommRing.Pic, CommRing.Pic.mk, CommRing.Pic.mk_eq_one_iff_free, CommRing.Pic.mk_tensor, CommRing.Pic.mapAlgebra, Submodule.unitsToPic, ClassGroup.equivPic, Module.Invertible.exists_finset_free_localization, Module.Invertible.of_localized_maximal]
   E1: auto
+lower:
+  ClassGroup.equivPic: "the comparison of the class group with the Picard group, a corollary of the exact sequence of unit submodules; ClassGroup has E3 in Section 1"
 families: []
 requires: [V10.C02, V10.C04]
 reads_with: []
@@ -80,7 +82,11 @@ is exact. The first map sends $a$ to $Ra$. These are `Submodule.mulExact_unitsMa
 
 *Proof sketch.* A unit $I$ maps to $1$ if and only if $I \cong R$ as an $R$-module. An isomorphism $R \to I$ sends $1$ to some $a$ with $I = Ra$, and $a$ is a unit of $A$ because $I$ is invertible. For exactness at $\operatorname{Pic}(R)$, the module $A \otimes_R I$ is $AI = A$ for a unit $I$. Conversely, an isomorphism $A \otimes_R M \cong A$ embeds $M$ into $A$ as an invertible submodule. $\square$
 
-For a domain $R$ with fraction field $K$, the group $\operatorname{Pic}(K)$ is trivial and the units of submodules of $K$ are the invertible fractional ideals. So the sequence gives the isomorphism `ClassGroup.equivPic R` of the class group with the Picard group. In particular, `Module.Invertible.exists_linearEquiv_ideal` says that every invertible module over a domain is isomorphic to an ideal. For a Dedekind domain every nonzero fractional ideal is invertible, so $\operatorname{Pic}(R)$ is the group of nonzero fractional ideals modulo principal ones.
+**Theorem (Class group and Picard group).** For a domain $R$, the map that sends an invertible fractional ideal to its class as a module is an isomorphism $\operatorname{Cl}(R) \cong \operatorname{Pic}(R)$.
+
+*Proof.* Apply the exact sequence with $A = K$, the fraction field. The group $\operatorname{Pic}(K)$ is trivial, since an invertible module over a field is a vector space of dimension one. So the map from the units of submodules of $K$ to $\operatorname{Pic}(R)$ is onto. The units of submodules of $K$ are the invertible fractional ideals, and the kernel is the group of principal ones $Rx$, $x \in K^\times$. So the map induces an isomorphism from the quotient, which is $\operatorname{Cl}(R)$. $\square$
+
+This is the isomorphism `ClassGroup.equivPic R`. In particular, `Module.Invertible.exists_linearEquiv_ideal` says that every invertible module over a domain is isomorphic to an ideal. For a Dedekind domain every nonzero fractional ideal is invertible, so $\operatorname{Pic}(R)$ is the group of nonzero fractional ideals modulo principal ones.
 
 #### Common errors
 

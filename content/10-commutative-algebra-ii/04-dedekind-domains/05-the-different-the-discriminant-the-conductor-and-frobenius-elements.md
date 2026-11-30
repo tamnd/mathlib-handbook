@@ -12,8 +12,16 @@ modules:
   - Mathlib.RingTheory.DedekindDomain.Instances
   - Mathlib.RingTheory.Frobenius
 explains:
-  E2: [Algebra.discr, Algebra.discr_of_matrix_mulVec, Algebra.discr_powerBasis_eq_prod, Submodule.traceDual, FractionalIdeal.dual, differentIdeal, not_dvd_differentIdeal_iff, conductor_mul_differentIdeal, FractionalIdeal.extendedHom_injective, AlgHom.IsArithFrobAt]
+  E2: [Algebra.discr, Algebra.discr_of_matrix_mulVec, Algebra.discr_powerBasis_eq_prod, Submodule.traceDual, FractionalIdeal.dual, not_dvd_differentIdeal_iff, conductor_mul_differentIdeal, FractionalIdeal.extendedHom_injective, AlgHom.IsArithFrobAt]
   E1: auto
+lower:
+  Algebra.discr_of_matrix_mulVec: "the change of basis rule for the discriminant, a one line computation with the trace matrix"
+  Algebra.discr_powerBasis_eq_prod: "the Vandermonde formula for the discriminant of a power basis, a computation tool"
+  Submodule.traceDual: "the trace dual of a submodule, an auxiliary construction for the different ideal, which has E3 in Section 7"
+  FractionalIdeal.dual: "the trace dual as a fractional ideal, an auxiliary construction for the different ideal, which has E3 in Section 7"
+  not_dvd_differentIdeal_iff: "the criterion for ramified primes by the different, a property of the different ideal, which has E3 in Section 7"
+  conductor_mul_differentIdeal: "the link of the conductor and the different, a computation tool for the different of a monogenic ring"
+  AlgHom.IsArithFrobAt: "the Frobenius condition for a single algebra map, the base of IsArithFrobAt, which has E3 in Section 8"
 families: []
 requires: [V10.C01, V10.C03, V11]
 reads_with: []
@@ -48,6 +56,10 @@ This is `Algebra.discr_of_matrix_mulVec`, with the companion `Algebra.discr_of_m
 
 Over fields the discriminant detects bases. For $L/K$ finite and separable, `Algebra.discr_not_zero_of_basis` says that the discriminant of a basis is not zero, because the trace form is nondegenerate. If $b$ is not linearly independent, `Algebra.discr_zero_of_not_linearIndependent` says that the discriminant is zero. Let $E$ be an algebraically closed field over $K$, and let $\sigma_1, \dots, \sigma_n$ be the $K$-embeddings of $L$ into $E$. Then `Algebra.discr_eq_det_embeddingsMatrixReindex_pow_two` says $\mathrm{disc}(b) = \det(\sigma_j(b_i))^2$. For a power basis $1, \alpha, \dots, \alpha^{n-1}$, the matrix is a Vandermonde matrix, and:
 
+**Proposition (Discriminant of a power basis).** Let $L = K(\alpha)$ be finite and separable of degree $n$, and let $\sigma_1, \dots, \sigma_n$ be the $K$-embeddings of $L$ into $E$. Then $\mathrm{disc}(1, \alpha, \dots, \alpha^{n-1}) = \prod_{i<j} (\sigma_j\alpha - \sigma_i\alpha)^2$ in $E$.
+
+*Proof.* By the formula with embeddings, the discriminant is $\det(\sigma_i(\alpha^{j}))^2 = \det(\sigma_i(\alpha)^{j})^2$. This is the square of a Vandermonde determinant, and the Vandermonde determinant is $\prod_{i<j} (\sigma_j\alpha - \sigma_i\alpha)$. $\square$
+
 | Lean name | Statement |
 |---|---|
 | `Algebra.discr_powerBasis_eq_prod` | $\mathrm{disc} = \prod_{i<j} (\sigma_j\alpha - \sigma_i\alpha)^2$ |
@@ -61,11 +73,13 @@ The last line is the classical bound on the ring of integers: if $\alpha$ is int
 
 #### The trace dual and the different
 
-Let $I$ be a $B$-submodule of $L$. Its trace dual is
+**Definition (Trace dual).** Let $I$ be a $B$-submodule of $L$. Its trace dual is
 $$I^\vee = \{ x \in L \mid \mathrm{Tr}_{L/K}(xa) \in A \text{ for all } a \in I \}.$$
 This is `Submodule.traceDual A K I`, with membership lemma `Submodule.mem_traceDual`. The dual reverses inclusions, `Submodule.le_traceDual_comm`, and $I \subseteq I^{\vee\vee}$, `Submodule.le_traceDual_traceDual`. The key rule is `Submodule.le_traceDual`: $I \subseteq J^\vee$ if and only if $IJ \subseteq B^\vee$. If $I$ has an $A$-basis $b$, then $I^\vee$ has the dual basis for the trace form, `Submodule.traceDual_span_of_basis` with `Module.Basis.traceDual`.
 
-For a nonzero fractional ideal $I$ of the Dedekind domain $B$, the dual is again a fractional ideal, `FractionalIdeal.dual A K I`. The rule above gives $I^\vee = B^\vee I^{-1}$, which is `FractionalIdeal.dual_eq_mul_inv`. So the dual is determined by the inverse different $B^\vee$, and:
+**Definition (Dual fractional ideal).** For a nonzero fractional ideal $I$ of the Dedekind domain $B$, the dual $I^\vee$ is again a fractional ideal, `FractionalIdeal.dual A K I`. Indeed, choose $a \ne 0$ in $I \cap B$ and $c \ne 0$ in $A$ with $cI \subseteq B$. Then $c \in I^\vee$, since $\mathrm{Tr}(cI) \subseteq \mathrm{Tr}(B) \subseteq A$. Also $I^\vee \subseteq (aB)^\vee = a^{-1}B^\vee$, and $dB^\vee \subseteq B$ for the discriminant $d \ne 0$ of a basis of $L$ in $B$, by Section 7. So $adI^\vee \subseteq B$.
+
+The rule above gives $I^\vee = B^\vee I^{-1}$, which is `FractionalIdeal.dual_eq_mul_inv`. So the dual is determined by the inverse different $B^\vee$, and:
 
 | Lean name | Statement |
 |---|---|
@@ -79,11 +93,13 @@ For a nonzero fractional ideal $I$ of the Dedekind domain $B$, the dual is again
 
 The different ideal is the inverse of the trace dual of $B$:
 $$\mathfrak{D}_{B/A} = (B^\vee)^{-1}.$$
-Since $B \subseteq B^\vee$, it is an integral ideal of $B$. This is `differentIdeal A B`, and `coeIdeal_differentIdeal` states the defining identity in fractional ideals. It is nonzero, `differentIdeal_ne_bot`, when the extension of fraction fields is separable.
+Since $B \subseteq B^\vee$, it is an integral ideal of $B$. This is `differentIdeal A B`, and `coeIdeal_differentIdeal` states the defining identity in fractional ideals. It is nonzero, `differentIdeal_ne_bot`, when the extension of fraction fields is separable. Section 7 of this chapter treats it in full.
 
 **Theorem.** A prime $P$ of $B$ divides $\mathfrak{D}_{B/A}$ if and only if $P$ is ramified over $A$.
 
-The Lean form is `not_dvd_differentIdeal_iff`, with `Algebra.IsUnramifiedAt A P` for "unramified at $P$", and `dvd_differentIdeal_iff` is the negated form. The proof goes through local statements. If $P^e$ divides $\mathfrak{p}B$, then $P^{e-1}$ divides the different, `pow_sub_one_dvd_differentIdeal`. If the residue extension at $P$ is not separable, then $P$ divides the different, `dvd_differentIdeal_of_not_isSeparable`. If $\mathfrak{p}B = PQ$ and some $x \in Q$ has trace not in $\mathfrak{p}$, then $P$ does not divide the different, `not_dvd_differentIdeal_of_intTrace_notMem`. The different is multiplicative in towers $A \subseteq B \subseteq C$: $\mathfrak{D}_{C/A} = \mathfrak{D}_{C/B} \cdot \mathfrak{D}_{B/A}C$, which is `differentIdeal_eq_differentIdeal_mul_differentIdeal`.
+*Proof idea.* The proof goes through local statements. If $P^e$ divides $\mathfrak{p}B$, then $P^{e-1}$ divides the different, `pow_sub_one_dvd_differentIdeal`; with $e \ge 2$, a ramified $P$ divides the different. If the residue extension at $P$ is not separable, then $P$ divides the different, `dvd_differentIdeal_of_not_isSeparable`. If $\mathfrak{p}B = PQ$ and some $x \in Q$ has trace not in $\mathfrak{p}$, then $P$ does not divide the different, `not_dvd_differentIdeal_of_intTrace_notMem`. For an unramified $P$, the ideal $\mathfrak{p}B$ has this form with $Q$ prime to $P$, and the separability of the residue extension gives the element $x$. $\square$
+
+The Lean form is `not_dvd_differentIdeal_iff`, with `Algebra.IsUnramifiedAt A P` for "unramified at $P$", and `dvd_differentIdeal_iff` is the negated form. The different is multiplicative in towers $A \subseteq B \subseteq C$: $\mathfrak{D}_{C/A} = \mathfrak{D}_{C/B} \cdot \mathfrak{D}_{B/A}C$, which is `differentIdeal_eq_differentIdeal_mul_differentIdeal`.
 
 #### The conductor and the different of a generator
 
@@ -93,9 +109,12 @@ This is `conductor R x`, with `mem_conductor_iff` and `conductor_subset_adjoin`.
 
 The conductor is the hypothesis of the Kummer-Dedekind theorem. If $\mathfrak{f}(x) \cap R$ and the ideal $I$ of $R$ are coprime, and $R[x] \to S$ is injective, then `quotAdjoinEquivQuotMap` is a ring isomorphism $R[x]/IR[x] \cong S/IS$. So the factorization of $IS$ can be computed in $R[x] = R[X]/(f)$, that is, by factoring $f$ modulo $I$. The factorization itself is `KummerDedekind.normalizedFactorsMapEquivNormalizedFactorsMinPolyMk`, outside this section. The related lemma `comap_map_eq_map_adjoin_of_coprime_conductor` compares the extended ideals, and `Localization.localRingHom_bijective_of_not_conductor_le` says that $R[x]$ and $S$ have the same localization at a prime that does not contain the conductor.
 
-For $x \in B$ with $K(x) = L$ and minimal polynomial $f$ over $A$, the conductor and the different are linked:
+**Proposition (Conductor and different).** Let $x \in B$ with $K(x) = L$, and let $f$ be the minimal polynomial of $x$ over $A$. Then
 $$\mathfrak{f}(x) \cdot \mathfrak{D}_{B/A} = (f'(x)).$$
-This is `conductor_mul_differentIdeal`. In particular $f'(x) \in \mathfrak{D}_{B/A}$, `aeval_derivative_mem_differentIdeal`, and the different is $(f'(x))$ when $B = A[x]$. The base of the proof is Euler's lemma, `traceForm_dualSubmodule_adjoin`: the trace dual of $A[x]$ is $f'(x)^{-1}A[x]$.
+
+*Proof idea.* The base is Euler's lemma, `traceForm_dualSubmodule_adjoin`: the trace dual of $A[x]$ is $f'(x)^{-1}A[x]$. Since $A[x]$ is a free $A$-module, it is the trace dual of its trace dual. So for $y \in L$, $yB \subseteq A[x]$ holds if and only if $\mathrm{Tr}(yB \cdot f'(x)^{-1}A[x]) \subseteq A$, that is, $y f'(x)^{-1} \in B^\vee$, because $B \cdot A[x] = B$. So $\mathfrak{f}(x) = f'(x) B^\vee$, and the product with $\mathfrak{D}_{B/A} = (B^\vee)^{-1}$ gives the formula. $\square$
+
+This is `conductor_mul_differentIdeal`. In particular $f'(x) \in \mathfrak{D}_{B/A}$, `aeval_derivative_mem_differentIdeal`, and the different is $(f'(x))$ when $B = A[x]$. Section 7 of this chapter computes it for $\mathbb{Z}[i]$ and for the Eisenstein integers.
 
 The module `Mathlib.RingTheory.DedekindDomain.LinearDisjoint` treats a compositum. Let $A \subseteq R_1, R_2 \subseteq B$ with fraction fields $F_1$, $F_2$ that are linearly disjoint over $K$ and generate $L$. If the differents of $R_1/A$ and $R_2/A$ are coprime, then `IsDedekindDomain.differentIdeal_eq_differentIdeal_mul_differentIdeal_of_isCoprime` gives $\mathfrak{D}_{B/A} = \mathfrak{D}_{R_1/A}\mathfrak{D}_{R_2/A}$, the construction `Module.Basis.ofIsCoprimeDifferentIdeal` gives an $R_1$-basis of $B$ from an $A$-basis of $R_2$, and `IsDedekindDomain.range_sup_range_eq_top_of_isCoprime_differentIdeal` says that $R_1$ and $R_2$ generate $B$. This is the abstract form of the fact that the ring of integers of $\mathbb{Q}(\zeta_m, \zeta_n)$ is generated by $\zeta_m$ and $\zeta_n$ when $m$ and $n$ are coprime.
 
@@ -115,9 +134,9 @@ A proof about $A \subseteq B$ often localizes at a prime $\mathfrak{p}$ of $A$, 
 
 #### Frobenius elements
 
-Let $\varphi : S \to S$ be an $R$-algebra map and $Q$ a prime of $S$, with $\mathfrak{p} = Q \cap R$ and $R/\mathfrak{p}$ finite of order $q$. Then $\varphi$ is an arithmetic Frobenius at $Q$ if
+**Definition (Arithmetic Frobenius map).** Let $\varphi : S \to S$ be an $R$-algebra map and $Q$ a prime of $S$, with $\mathfrak{p} = Q \cap R$ and $R/\mathfrak{p}$ finite of order $q$. Then $\varphi$ is an arithmetic Frobenius at $Q$ if
 $$\varphi(x) \equiv x^q \pmod Q \quad \text{for all } x \in S.$$
-This is `AlgHom.IsArithFrobAt φ Q`, and `AlgHom.IsArithFrobAt.mk_apply` is the congruence. Such a $\varphi$ maps $Q$ into $Q$, `AlgHom.IsArithFrobAt.le_comap`, and it induces the $q$-power map on $S/Q$, `AlgHom.IsArithFrobAt.restrict_apply`. On a root of unity $\zeta$ of order $m$ prime to the residue characteristic, $\varphi(\zeta) = \zeta^q$, `AlgHom.IsArithFrobAt.apply_of_pow_eq_one`: the powers of $\zeta$ are distinct modulo $Q$, so the congruence fixes the root.
+This is `AlgHom.IsArithFrobAt φ Q`, and `AlgHom.IsArithFrobAt.mk_apply` is the congruence. Such a $\varphi$ maps $Q$ into $Q$, `AlgHom.IsArithFrobAt.le_comap`, and it induces the $q$-power map on $S/Q$, `AlgHom.IsArithFrobAt.restrict_apply`. On a root of unity $\zeta$ of order $m$ prime to the residue characteristic, $\varphi(\zeta) = \zeta^q$, `AlgHom.IsArithFrobAt.apply_of_pow_eq_one`: the powers of $\zeta$ are distinct modulo $Q$, so the congruence fixes the root. Section 8 of this chapter treats the Frobenius elements of a group action in full, with proofs.
 
 For a finite group $G$ acting on $S$ with fixed ring $R$, written `Algebra.IsInvariant R S G`, the predicate is `IsArithFrobAt R σ Q` for $\sigma \in G$. The main results:
 

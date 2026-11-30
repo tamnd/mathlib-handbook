@@ -12,6 +12,12 @@ modules:
 explains:
   E2: [PrimeSpectrum.zeroLocus, PrimeSpectrum.vanishingIdeal, PrimeSpectrum.vanishingIdeal_zeroLocus_eq_radical, PrimeSpectrum.basicOpen, PrimeSpectrum.isTopologicalBasis_basic_opens, PrimeSpectrum.isClosed_singleton_iff_isMaximal, PrimeSpectrum.isIrreducible_iff_vanishingIdeal_isPrime, PrimeSpectrum.isIdempotentElemEquivClopens, PrimeSpectrum.isJacobsonRing_iff_jacobsonSpace]
   E1: auto
+lower:
+  PrimeSpectrum.basicOpen: "the basic open set D(f), a definition of the API of the Zariski topology; Section 4 of this chapter treats the topology in full"
+  PrimeSpectrum.isTopologicalBasis_basic_opens: "a first property of PrimeSpectrum.basicOpen; Section 4 of this chapter proves it in full"
+  PrimeSpectrum.isClosed_singleton_iff_isMaximal: "a corollary of PrimeSpectrum.closure_singleton; Section 4 of this chapter proves it in full"
+  PrimeSpectrum.isIrreducible_iff_vanishingIdeal_isPrime: "the step of the proof of PrimeSpectrum.instSpectralSpace that gives sobriety; Section 5 of this chapter uses it"
+  PrimeSpectrum.isIdempotentElemEquivClopens: "the form of PrimeSpectrum.mulZeroAddOneEquivClopens with one idempotent in place of a pair; Section 5 of this chapter treats both"
 families: []
 requires: [V09, V10.C02]
 reads_with: []
@@ -50,6 +56,12 @@ The rules for $V$ are the usual ones: `PrimeSpectrum.zeroLocus_span` replaces a 
 
 The instance `PrimeSpectrum.zariskiTopology` in `Mathlib.RingTheory.Spectrum.Prime.Topology` makes the closed sets the zero loci, `PrimeSpectrum.isClosed_iff_zeroLocus`. The basic open set `PrimeSpectrum.basicOpen f` is the complement of $V(f)$, `PrimeSpectrum.basicOpen_eq_zeroLocus_compl`.
 
+**Definition (Basic open set).** For $f \in R$, the basic open set $D(f)$ is the set of primes $\mathfrak p$ with $f \notin \mathfrak p$. It is the complement of the closed set $V(f)$, so it is open. It is the set of points where $f$ does not vanish, and Mathlib gives it as an element of the lattice of open sets, `PrimeSpectrum.basicOpen`.
+
+**Proposition.** The sets $D(f)$ for $f \in R$ form a basis of the Zariski topology. This is `PrimeSpectrum.isTopologicalBasis_basic_opens`.
+
+*Proof.* An open set is the complement of a closed set $V(I)$. Since $V(I) = \bigcap_{f \in I} V(f)$, the complement is $\bigcup_{f \in I} D(f)$. So each open set is a union of basic open sets. $\square$
+
 | Lean name | Statement |
 |---|---|
 | `PrimeSpectrum.isTopologicalBasis_basic_opens` | the sets $D(f)$ form a basis |
@@ -69,7 +81,11 @@ The compactness of $D(f)$ is the algebraic fact that $1 \in (g_i)$ in $R_f$ uses
 
 *Proof.* The closure of a set is $V$ of its vanishing ideal, `PrimeSpectrum.zeroLocus_vanishingIdeal_eq_closure`. The vanishing ideal of $\{\mathfrak p\}$ is $\mathfrak p$. So the closure is $V(\mathfrak p)$, the primes that contain $\mathfrak p$. It is $\{\mathfrak p\}$ if and only if no prime is larger, that is, $\mathfrak p$ is maximal among primes, which is maximal. $\square$
 
-A closed set is irreducible if and only if its vanishing ideal is prime, `PrimeSpectrum.isIrreducible_iff_vanishingIdeal_isPrime`. So the points of the spectrum are the irreducible closed sets, by the order isomorphism `PrimeSpectrum.pointsEquivIrreducibleCloseds`, and the spectrum is sober, `PrimeSpectrum.quasiSober`. The irreducible components are the sets $V(\mathfrak p)$ for the minimal primes, `PrimeSpectrum.zeroLocus_minimalPrimes`. A Noetherian ring has finitely many minimal primes, `PrimeSpectrum.finite_setOfPred_isMin` in `Mathlib.RingTheory.Spectrum.Prime.Noetherian`. For a domain, the spectrum is $T_1$ only for a field, `PrimeSpectrum.t1Space_iff_isField`, and it is discrete if and only if it is finite and $R$ has dimension zero, `PrimeSpectrum.discreteTopology_iff_finite_and_krullDimLE_zero`. For a local ring, `IsLocalRing.closedPoint` is the maximal ideal.
+**Proposition.** A set $Z \subseteq \operatorname{Spec} R$ is irreducible if and only if its vanishing ideal $I(Z)$ is prime. This is `PrimeSpectrum.isIrreducible_iff_vanishingIdeal_isPrime`.
+
+*Proof.* A set is irreducible if and only if its closure is irreducible, and the closure of $Z$ is $V(I(Z))$, with the same vanishing ideal. Suppose that $Z$ is closed, so $Z = V(I(Z))$. If $ab \in I(Z)$, then $Z \subseteq V(a) \cup V(b)$, and irreducibility puts $Z$ in one of them, so $a$ or $b$ is in $I(Z)$. Conversely, if $Z \subseteq V(J) \cup V(K) = V(JK)$ with $Z \not\subseteq V(J)$, pick $a \in J \setminus I(Z)$. For each $b \in K$, $ab \in I(Z)$, so $b \in I(Z)$ because $I(Z)$ is prime, and $Z \subseteq V(K)$. $\square$
+
+So the points of the spectrum are the irreducible closed sets, by the order isomorphism `PrimeSpectrum.pointsEquivIrreducibleCloseds`, and the spectrum is sober, `PrimeSpectrum.quasiSober`. The irreducible components are the sets $V(\mathfrak p)$ for the minimal primes, `PrimeSpectrum.zeroLocus_minimalPrimes`. A Noetherian ring has finitely many minimal primes, `PrimeSpectrum.finite_setOfPred_isMin` in `Mathlib.RingTheory.Spectrum.Prime.Noetherian`. For a domain, the spectrum is $T_1$ only for a field, `PrimeSpectrum.t1Space_iff_isField`, and it is discrete if and only if it is finite and $R$ has dimension zero, `PrimeSpectrum.discreteTopology_iff_finite_and_krullDimLE_zero`. For a local ring, `IsLocalRing.closedPoint` is the maximal ideal.
 
 #### Clopen sets and idempotents
 

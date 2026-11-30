@@ -9,6 +9,13 @@ modules:
 explains:
   E2: [Algebra.Generators, Algebra.Generators.comp, Algebra.Generators.Hom, Algebra.Presentation, Algebra.Presentation.dimension, Algebra.Presentation.finitePresentation_of_isFinite, Algebra.PreSubmersivePresentation.jacobian, Algebra.PreSubmersivePresentation.comp_jacobian_eq_jacobian_smul_jacobian, Algebra.SubmersivePresentation, Algebra.Presentation.tensorModelOfHasCoeffsEquiv]
   E1: auto
+lower:
+  Algebra.Generators: "technical data for the naive cotangent complex and for presentations: a family of generators with a chosen section, whose invariant counterpart is Algebra.FiniteType"
+  Algebra.Generators.Hom: "the API of Algebra.Generators: maps of generators, which induce maps of extensions by Algebra.Generators.Hom.toExtensionHom"
+  Algebra.Presentation: "technical data behind Algebra.FinitePresentation: a choice of generators and relations, used to define submersive presentations"
+  Algebra.Presentation.dimension: "the API of Algebra.Presentation: the number of variables minus the number of relations, used for the relative dimension of Algebra.IsStandardSmoothOfRelativeDimension"
+  Algebra.PreSubmersivePresentation.jacobian: "the API of Algebra.PreSubmersivePresentation: the determinant of Algebra.PreSubmersivePresentation.jacobiMatrix in the algebra"
+  Algebra.SubmersivePresentation: "technical data behind Algebra.IsStandardSmooth, which says that such a presentation exists"
 families: []
 requires: [V07, V09]
 reads_with: []

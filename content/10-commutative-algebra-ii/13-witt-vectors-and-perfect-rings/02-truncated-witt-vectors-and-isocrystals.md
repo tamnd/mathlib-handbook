@@ -10,6 +10,12 @@ modules:
 explains:
   E2: [TruncatedWittVector, WittVector.truncate, WittVector.lift, WittVector.quotientPEquiv, WittVector.isAdicCompleteIdealSpanP, WittVector.verschiebung_nonzero, WittVector.frobeniusRotation, WittVector.exists_frobenius_solution_fractionRing, WittVector.Isocrystal, WittVector.isocrystal_classification]
   E1: auto
+lower:
+  TruncatedWittVector: "the finite level of WittVector: the type of the first n coordinates, with the ring structure that makes WittVector.truncate a ring map; the ring axioms are proved in Section 5 from the structure polynomials"
+  WittVector.truncate: "the projection from WittVector to TruncatedWittVector; its properties are surjectivity and a kernel description, each a few lines"
+  WittVector.lift: "the universal property of WittVector as the inverse limit of the TruncatedWittVector rings; it is a short consequence of TruncatedWittVector.iInf_ker_truncate"
+  WittVector.Isocrystal: "a structure class that carries the data of a Frobenius semilinear equivalence; the theorem about it is WittVector.isocrystal_classification"
+  WittVector.isocrystal_classification: "the dimension one case of the classification of isocrystals; given WittVector.exists_frobenius_solution_fractionRing it is a change of basis vector in four lines"
 families: []
 requires: [V10.C06, V10.C08]
 reads_with: []
@@ -34,11 +40,17 @@ The last part of this section treats a theorem of Dieudonné theory. Let $k$ be 
 
 #### Truncated Witt vectors
 
+**Definition (Truncated Witt vectors).** For $n \in \mathbb{N}$, the ring $W_n(R)$ of truncated Witt vectors of length $n$ is the set $R^n$ of lists $(x_0, \dots, x_{n-1})$. The sum and the product are given by the first $n$ structure polynomials of addition and multiplication.
+
+**Definition (Truncation).** The truncation $W(R) \to W_n(R)$ sends $x$ to $(x_0, \dots, x_{n-1})$.
+
 The type `TruncatedWittVector p n R` in `Mathlib.RingTheory.WittVector.Truncated` is the type of functions `Fin n → R`. The constructor is `TruncatedWittVector.mk`, and the coordinates are `TruncatedWittVector.coeff`. The ring map `WittVector.truncate n : 𝕎 R →+* TruncatedWittVector p n R` forgets all coordinates from position $n$ on. It is surjective, `WittVector.truncate_surjective`, and the ring structure on `TruncatedWittVector p n R` is the one that makes it a ring map. Its kernel is described by `WittVector.mem_ker_truncate`: $x$ maps to $0$ if and only if $x_i = 0$ for $i < n$.
 
 For $n \le m$, `TruncatedWittVector.truncate` gives the transition map $W_m(R) \to W_n(R)$, and `TruncatedWittVector.truncate_comp_wittVector_truncate` says that the maps are compatible. Over a finite ring, `TruncatedWittVector.card` gives $|W_n(R)| = |R|^n$.
 
-**Theorem.** $W(R)$ is the inverse limit of the rings $W_n(R)$. A compatible family of ring maps $f_n : S \to W_n(R)$ comes from a unique ring map $S \to W(R)$.
+**Proposition.** $W(R)$ is the inverse limit of the rings $W_n(R)$. A compatible family of ring maps $f_n : S \to W_n(R)$ comes from a unique ring map $S \to W(R)$.
+
+*Proof idea.* For $s \in S$, the compatibility says that the coordinates of $f_n(s)$ do not depend on $n$. So they define one Witt vector $f(s)$, and $f$ is a ring map because each coordinate of a sum or product depends only on finitely many coordinates. A ring map with these truncations is unique, since an element of $W(R)$ is determined by its truncations. $\square$
 
 The map is `WittVector.lift`, and the bijection between compatible families and ring maps is `WittVector.liftEquiv`. The equation `WittVector.truncate_lift` says that the truncations of the lift are the given maps. Injectivity comes from `TruncatedWittVector.iInf_ker_truncate`: the kernels of all truncations meet in $0$. For $R = \mathbb{Z}/p$, the ring isomorphism $\mathbb{Z}/p^n \cong W_n(\mathbb{Z}/p)$ is `TruncatedWittVector.zmodEquivTrunc`, and the lift of these maps gives the isomorphism with $\mathbb{Z}_p$ of Chapter 8.
 
@@ -64,6 +76,8 @@ The module `Mathlib.RingTheory.WittVector.Domain` proves that $W(R)$ is a domain
 
 *Proof sketch.* Each nonzero $x$ has the form $V^n(x')$ with $x'_0 \ne 0$, by `WittVector.verschiebung_nonzero`. Here $n$ is the number of leading zero coordinates, and $x'$ is the shift `WittVector.shift`. For $x = V^m(a)$ and $y = V^n(b)$, `WittVector.iterate_verschiebung_mul_coeff` gives the coordinate of $xy$ at $m + n$ as $a_0^{p^n}b_0^{p^m}$. This is nonzero in a domain, so $xy \ne 0$. $\square$
 
+Section 6 of this chapter gives this proof in full.
+
 Together with the DVR theorem of Chapter 8, this gives the standard picture: for a perfect field $k$, $W(k)$ is a complete DVR with uniformizer $p$ and residue field $k$.
 
 #### The Frobenius on the fraction field
@@ -80,9 +94,11 @@ To prove it, write $a = p^m u_1/u_2$ with $u_1, u_2$ of nonzero zeroth coordinat
 
 #### Isocrystals
 
+**Definition (Isocrystal).** Let $K$ be the fraction field of $W(k)$ and $\varphi$ its Frobenius. An isocrystal is a $K$-vector space $V$ with a bijection $\Phi : V \to V$ that is additive and satisfies $\Phi(cv) = \varphi(c)\Phi(v)$.
+
 The module `Mathlib.RingTheory.WittVector.Isocrystal` defines the class `WittVector.Isocrystal p k V`, for a vector space $V$ over $K$ with a $\varphi$-semilinear equivalence `WittVector.Isocrystal.frobenius`. Maps of isocrystals are `WittVector.IsocrystalHom` and `WittVector.IsocrystalEquiv`. They are linear maps that commute with $\Phi$, by `WittVector.IsocrystalHom.frob_equivariant`. The standard isocrystal of slope $m$ is `WittVector.StandardOneDimIsocrystal p k m`, the field $K$ with $\Phi(x) = p^m\varphi(x)$, `WittVector.StandardOneDimIsocrystal.frobenius_apply`.
 
-**Theorem.** Let $k$ be algebraically closed and let $V$ be an isocrystal of dimension $1$. Then $V$ is isomorphic to the standard isocrystal of slope $m$ for some $m \in \mathbb{Z}$.
+**Proposition.** Let $k$ be algebraically closed and let $V$ be an isocrystal of dimension $1$. Then $V$ is isomorphic to the standard isocrystal of slope $m$ for some $m \in \mathbb{Z}$.
 
 This is `WittVector.isocrystal_classification`.
 

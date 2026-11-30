@@ -7,6 +7,10 @@ modules:
 explains:
   E2: [ValuativeRel, ValuativeRel.ValueGroupWithZero, ValuativeRel.valuation, Valuation.Compatible, ValuativeRel.ofValuation, ValuativeRel.isEquiv, ValuativeRel.IsDiscrete, ValuativeRel.uniformizer, ValuativeExtension, ValuativeRel.trivialRel]
   E1: auto
+lower:
+  ValuativeRel: "the class of a valuation up to equivalence, a packaging of Valuation.IsEquiv used by the valued fields of Volume 14; the main notion stays Valuation"
+  Valuation.Compatible: "the class that links a valuation to a valuative relation, a one line definition"
+  ValuativeRel.ofValuation: "the valuative relation of a valuation, a construction with a short check of the axioms"
 families: []
 requires: [V10.C02]
 reads_with: []
@@ -28,6 +32,8 @@ The class lets a type carry "a valuation up to equivalence" as an instance. The 
 ### The library around it
 
 #### The class
+
+**Definition (Valuative relation).** A valuative relation on a commutative ring $R$ is a relation $x \le_v y$ with the axioms of the table below. It plays the part of $v(x) \le v(y)$ for a valuation $v$ that is fixed only up to equivalence.
 
 The class `ValuativeRel R` in `Mathlib.RingTheory.Valuation.ValuativeRel.Basic` has one field of data, the relation `ValuativeRel.vle`, written `x ≤ᵥ y`. Its axioms are the following.
 
@@ -52,13 +58,18 @@ The canonical valuation `ValuativeRel.valuation R` sends $x$ to the class of $(x
 
 #### Compatible valuations
 
-A valuation $v : R \to \Gamma$ is compatible with the relation when $x \le_v y$ is the same as $v(x) \le v(y)$. This is the class `Valuation.Compatible v`, and `Valuation.Compatible.vle_iff_le` is its field. The lemmas `Valuation.vle_iff_le`, `Valuation.vlt_iff_lt` and `Valuation.veq_iff_eq` translate each relation, and `Valuation.one_vle_iff` and `Valuation.vle_one_iff` are the cases with $1$.
+**Definition (Compatible valuation).** A valuation $v : R \to \Gamma$ is compatible with the relation when $x \le_v y$ is the same as $v(x) \le v(y)$. This is the class `Valuation.Compatible v`, and `Valuation.Compatible.vle_iff_le` is its field. The lemmas `Valuation.vle_iff_le`, `Valuation.vlt_iff_lt` and `Valuation.veq_iff_eq` translate each relation, and `Valuation.one_vle_iff` and `Valuation.vle_one_iff` are the cases with $1$.
 
 **Theorem.** Two valuations compatible with the same relation are equivalent. A valuation is compatible with the relation if and only if it is equivalent to the canonical valuation. These are `ValuativeRel.isEquiv` and `Valuation.compatible_iff_isEquiv`.
 
 *Proof.* If $v_1$ and $v_2$ are compatible, then $v_1(x) \le v_1(y)$ if and only if $x \le_v y$ if and only if $v_2(x) \le v_2(y)$. This is the definition of equivalence. The canonical valuation is compatible by the instance `ValuativeRel.instCompatibleValueGroupWithZeroValuation`, because the order on the classes of $(x, 1)$ and $(y, 1)$ is $x \le_v y$. $\square$
 
 Conversely, a valuation $v$ defines the relation `ValuativeRel.ofValuation v`, and $v$ is compatible with it by the instance `Valuation.Compatible.ofValuation`. The canonical valuation of this relation is equivalent to $v$, `ValuativeRel.isEquiv_ofValuation`. A valuation equivalent to a compatible one is compatible, `Valuation.IsEquiv.compatible`.
+
+**Proposition (The relation of a valuation).** Let $v$ be a valuation on $R$ with values in a linearly ordered commutative group with zero. Then $x \le_v y$ if and only if $v(x) \le v(y)$ defines a valuative relation on $R$, and $v$ is compatible with it.
+
+*Proof.* Totality and transitivity hold because the order on values is linear. The ultrametric inequality gives the rule for sums, and $v(xz) = v(x) v(z)$ gives the rule for products. If $v(z) \ne 0$, then $v(z)$ is invertible in the group with zero, so $v(x) v(z) \le v(y) v(z)$ gives $v(x) \le v(y)$. Finally $v(1) = 1 > 0 = v(0)$. Compatibility is the definition. $\square$
+
 
 For a compatible $v$ with values in a group, `ValuativeRel.ValueGroupWithZero.embed v` is the strictly monotone map from the value group of the relation to the value group of $v$. The isomorphism `ValuativeRel.ValueGroupWithZero.orderMonoidIso v` identifies the two as ordered monoids with zero. So the value group of the relation is the value group of $v$ up to unique isomorphism.
 

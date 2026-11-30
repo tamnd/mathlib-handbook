@@ -9,6 +9,12 @@ modules:
 explains:
   E2: [AdicCompletion.evalₐ, AdicCompletion.liftRingHom, AdicCompletion.kerProj, AdicCompletion.map, AdicCompletion.sumEquivOfFintype, surjective_of_mkQ_comp_surjective, IsAdicComplete.liftRingHom, IsAdicComplete.algHom_ext, IsAdic.isAdicComplete_iff]
   E1: auto
+lower:
+  AdicCompletion.evalₐ: "the API of AdicCompletion for M = R: the projection to the ring R/I^n, a form of AdicCompletion.eval"
+  AdicCompletion.liftRingHom: "the universal property of AdicCompletion as an inverse limit, for ring maps"
+  AdicCompletion.sumEquivOfFintype: "the API of AdicCompletion: completion commutes with finite direct sums, a step to AdicCompletion.ofTensorProductEquivOfFiniteNoetherian"
+  IsAdicComplete.liftRingHom: "the universal property of a complete ring, AdicCompletion.liftRingHom composed with the inverse of AdicCompletion.ofAlgEquiv"
+  IsAdic.isAdicComplete_iff: "the comparison of IsAdicComplete with the completeness of the uniform space, a link to Volume 14"
 families: []
 requires: [V09, V10.C02, V14]
 reads_with: []
@@ -48,9 +54,13 @@ There is a technical point. The module completion uses the quotients $R/(I^n \cd
 | `AdicCompletion.transitionMapₐ` | the algebra map $R/I^n \to R/I^m$ for $m \le n$ |
 | `AdicCompletion.ofAlgEquiv` | a complete ring $S$ is isomorphic to its completion as an $S$-algebra |
 
+**Definition (Evaluation at level $n$).** For an ideal $I$ of $R$ and $n \ge 0$, the evaluation $\mathrm{ev}_n : \hat R \to R/I^n$ sends a compatible family $(x_k)_k$ to its component $x_n$. It is a surjective homomorphism of $R$-algebras: the family $(r \bmod I^k)_k$ of an element $r \in R$ maps to $r \bmod I^n$. The maps $\mathrm{ev}_n$ are the coordinates of $\hat R$: an element is determined by its images under all of them.
+
 #### Lifting maps into a completion
 
 The completion is an inverse limit, and a map into an inverse limit is a compatible family of maps. Let $S$ be a ring and $A$ another ring. A family of ring maps $f_n : A \to S/I^n$ is compatible if $\pi_{m,n} \circ f_n = f_m$ for $m \le n$, where $\pi_{m,n} : S/I^n \to S/I^m$ is the projection `Ideal.Quotient.factorPow`. Then `AdicCompletion.liftRingHom I f hf : A →+* AdicCompletion I S` is the unique ring map with components $f_n$. The lemma `AdicCompletion.evalₐ_liftRingHom` says that $\mathrm{ev}_n \circ \mathrm{lift} = f_n$. The version for $R$-algebra maps is `AdicCompletion.liftAlgHom`, with the compatibility stated through `Ideal.Quotient.factorₐ`.
+
+**Definition (Lift into the completion).** Let $(f_n : A \to S/I^n)_n$ be a compatible family of ring maps. The lift is the ring map $f : A \to \hat S$, $f(a) = (f_n(a))_n$. The value is a compatible family because the $f_n$ are compatible, and $f$ is a ring map because the ring operations of $\hat S$ are componentwise. It is the only ring map with $\mathrm{ev}_n \circ f = f_n$ for all $n$, since the maps $\mathrm{ev}_n$ determine an element of $\hat S$.
 
 If $S$ is complete, then the map $S \to \hat S$ is an isomorphism, and the lift lands in $S$. The module `Mathlib.RingTheory.AdicCompletion.RingHom` gives this universal property of a complete ring.
 
@@ -81,6 +91,8 @@ Completion commutes with finite sums and products.
 | `AdicCompletion.piEquivOfFintype` | $(\prod_i M_i)^\wedge \cong \prod_i \hat M_i$ for a finite index type |
 | `AdicCompletion.piEquivFin` | $(R^n)^\wedge \cong \hat R^n$ |
 
+**Definition (Completion of a finite direct sum).** Let $M_1, \dots, M_k$ be $R$-modules. The map $\bigoplus_i \hat M_i \to (\bigoplus_i M_i)^\wedge$ is the sum of the completions of the inclusions $M_i \to \bigoplus_j M_j$. It is an isomorphism of $\hat R$-modules. Indeed, $I^n(\bigoplus_i M_i) = \bigoplus_i I^nM_i$, so at each level $n$ the map is the isomorphism $\bigoplus_i M_i/I^nM_i \cong (\bigoplus_i M_i)/I^n(\bigoplus_i M_i)$, and an inverse limit of a finite direct sum is the direct sum of the inverse limits.
+
 The equivalence `AdicCompletion.piEquivFin` is the first step of the proof, in the previous section, that $\hat R \otimes_R M \cong \hat M$ for a finite module over a Noetherian ring.
 
 #### Surjectivity modulo the ideal
@@ -109,6 +121,10 @@ Volume 14 gives a ring the $I$-adic topology, in which the powers $I^n$ form a b
 | `IsPrecomplete.congr_ringEquiv` | the same for precompleteness |
 
 The precomplete statements need a uniform structure that is compatible with the addition, `IsUniformAddGroup R`. The proof of `IsAdic.isHausdorff_iff` is direct: the closure of $\{0\}$ is $\bigcap_n I^n$, since the $I^n$ are a basis of neighbourhoods of $0$.
+
+**Proposition.** Let $R$ carry the $I$-adic topology, with a uniform structure compatible with the addition. Then $R$ is $I$-adically complete if and only if $R$ is complete and Hausdorff as a uniform space.
+
+*Proof.* The Hausdorff parts agree by `IsAdic.isHausdorff_iff`. For the precomplete parts, a sequence with $x_m \equiv x_n \pmod{I^m}$ for $m \le n$ is a Cauchy sequence of the uniform space, because the $I^m$ form a basis of neighbourhoods of $0$. Conversely, a Cauchy sequence of the uniform space has a subsequence $(y_m)$ with $y_m \equiv y_n \pmod{I^m}$ for $m \le n$. A Cauchy sequence converges if a subsequence does, and the two notions of limit agree. $\square$
 
 #### Common errors
 

@@ -14,8 +14,16 @@ modules:
   - Mathlib.RingTheory.Flat.LocallyFree
   - Mathlib.RingTheory.Flat.Rank
 explains:
-  E2: [Module.FaithfullyFlat.iff_flat_and_proper_ideal, Module.FaithfullyFlat.tensorProduct_mk_injective, Ideal.comap_map_eq_self_of_faithfullyFlat, PrimeSpectrum.comap_surjective_of_faithfullyFlat, Module.Flat.iff_forall_isTrivialRelation, Module.Flat.projective_of_finitePresentation, LinearMap.tensorKerEquiv, PrimeSpectrum.comap_surjective_iff_injective_of_finite]
+  E2: [Module.FaithfullyFlat.iff_flat_and_proper_ideal, Module.FaithfullyFlat.tensorProduct_mk_injective, Ideal.comap_map_eq_self_of_faithfullyFlat, PrimeSpectrum.comap_surjective_of_faithfullyFlat, Module.Flat.iff_forall_isTrivialRelation, Module.Flat.projective_of_finitePresentation, LinearMap.tensorKerEquiv, PrimeSpectrum.comap_surjective_iff_injective_of_finite, Module.Flat.tfae_algebraMap_surjective, Module.algebraMap_bijective_iff_rankAtStalk]
   E1: auto
+lower:
+  Module.FaithfullyFlat.iff_flat_and_proper_ideal: "a variant of the definition Module.FaithfullyFlat with all proper ideals in place of the maximal ideals"
+  Module.FaithfullyFlat.tensorProduct_mk_injective: "a technical step of the proof of Ideal.comap_map_eq_self_of_faithfullyFlat and of descent along faithfully flat maps"
+  Ideal.comap_map_eq_self_of_faithfullyFlat: "a consequence of Module.FaithfullyFlat.tensorProduct_mk_injective for the module A/I"
+  PrimeSpectrum.comap_surjective_of_faithfullyFlat: "the geometric form of the faithful flatness of Module.FaithfullyFlat; the converse for flat algebras is Module.FaithfullyFlat.of_comap_surjective"
+  PrimeSpectrum.comap_surjective_iff_injective_of_finite: "a consequence of Module.FaithfullyFlat.of_comap_surjective and the lying over theorem for finite flat algebras"
+  Module.Flat.tfae_algebraMap_surjective: "the API of Module.rankAtStalk: it reads surjectivity of the algebra map from the rank"
+  Module.algebraMap_bijective_iff_rankAtStalk: "a corollary of Module.Flat.tfae_algebraMap_surjective and PrimeSpectrum.comap_surjective_iff_injective_of_finite"
 families: []
 requires: [V08, V10.C02]
 reads_with: []
@@ -50,7 +58,13 @@ The class `Module.FaithfullyFlat R M` extends `Module.Flat R M` with one field, 
 | `Module.FaithfullyFlat.iff_zero_iff_rTensor_zero` | a map $f$ is $0$ if and only if $f \otimes M$ is $0$ |
 | `Module.FaithfullyFlat.iff_exact_iff_rTensor_exact` | a sequence is exact if and only if it is exact after $- \otimes_R M$ |
 
-The step from $\mathfrak m M \ne M$ to $IM \ne M$ for a proper ideal $I$ is short: $I$ lies in a maximal ideal $\mathfrak m$, and $IM \subseteq \mathfrak m M \ne M$. The step to the tensor condition uses a cyclic module. If $N \ne 0$, pick $x \ne 0$ in $N$. Then $Rx \cong R/I$ with $I = \operatorname{ann}(x)$ proper, and $R/I \otimes_R M \cong M/IM \ne 0$. Flatness makes $Rx \otimes_R M \to N \otimes_R M$ injective, so $N \otimes_R M \ne 0$.
+Section 11 gives the definition with its main theorem, the equivalence of the forms with ideals, with tensor products and with exact sequences. Two rows of the table are also stated here.
+
+**Proposition.** A flat $R$-module $M$ is faithfully flat if and only if $IM \ne M$ for each proper ideal $I$ of $R$ (`Module.FaithfullyFlat.iff_flat_and_proper_ideal`).
+
+*Proof.* The condition for proper ideals contains the condition for maximal ideals. Conversely, a proper ideal $I$ lies in a maximal ideal $\mathfrak m$, and $IM \subseteq \mathfrak m M \ne M$. $\square$
+
+The step to the tensor condition uses a cyclic module. If $N \ne 0$, pick $x \ne 0$ in $N$. Then $Rx \cong R/I$ with $I = \operatorname{ann}(x)$ proper, and $R/I \otimes_R M \cong M/IM \ne 0$. Flatness makes $Rx \otimes_R M \to N \otimes_R M$ injective, so $N \otimes_R M \ne 0$.
 
 The consequences for maps come in left and right forms. With $M$ faithfully flat, `Module.FaithfullyFlat.lTensor_injective_iff_injective`, `Module.FaithfullyFlat.lTensor_surjective_iff_surjective` and `Module.FaithfullyFlat.lTensor_bijective_iff_bijective` say that $M \otimes f$ has the property if and only if $f$ has it. The lemmas `Module.FaithfullyFlat.lTensor_reflects_exact` and `Module.FaithfullyFlat.rTensor_reflects_exact` reflect exactness. For an algebra $A$ that is faithfully flat over $R$, the same facts are stated for base change: `LinearMap.baseChange_injective_iff`, `LinearMap.baseChange_surjective_iff`, `LinearMap.baseChange_bijective_iff` and `LinearMap.isUnit_baseChange_iff`. Submodules embed: `Submodule.baseChangeOrderEmbedding` is an order embedding of the submodules of $M$ into those of $A \otimes_R M$, with `Submodule.baseChange_le_iff` and `Submodule.baseChange_inj`. So `Submodule.IsNoetherian.of_isNoetherian_tensorProduct_of_faithfullyFlat` and `Submodule.IsArtinian.of_isArtinian_tensorProduct_of_faithfullyFlat` bring the chain conditions back from $A \otimes_R M$ to $M$, and `Module.Flat.of_flat_tensorProduct` does the same for flatness.
 
@@ -60,11 +74,23 @@ The instances give the first examples. A nontrivial free module is faithfully fl
 
 Let $B$ be an $A$-algebra that is faithfully flat as an $A$-module. The module `Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra` proves the following.
 
-**The unit map is injective.** For each $A$-module $M$, the map $M \to B \otimes_A M$, $m \mapsto 1 \otimes m$, is injective. This is `Module.FaithfullyFlat.tensorProduct_mk_injective`. Proof sketch: by faithful flatness, it suffices to show that the map stays injective after $B \otimes_A -$. The new map is $B \otimes_A M \to B \otimes_A B \otimes_A M$, $b \otimes m \mapsto b \otimes 1 \otimes m$. The multiplication $B \otimes_A B \to B$ gives a left inverse, so the map is injective. The lemma `Module.FaithfullyFlat.one_tmul_eq_zero_iff` is the same fact for one element.
+**Proposition.** Let $B$ be a faithfully flat $A$-algebra. For each $A$-module $M$, the map $M \to B \otimes_A M$, $m \mapsto 1 \otimes m$, is injective (`Module.FaithfullyFlat.tensorProduct_mk_injective`).
 
-**Contraction of an extended ideal.** For each ideal $I$ of $A$, $(IB) \cap A = I$, `Ideal.comap_map_eq_self_of_faithfullyFlat`. Apply the previous fact to $M = A/I$: the map $A/I \to B \otimes_A A/I \cong B/IB$ is injective, and its kernel is $(IB \cap A)/I$. So `Ideal.map_injective_of_faithfullyFlat` holds, and `Ideal.comap_surjective_of_faithfullyFlat` says that each ideal of $A$ is a contraction.
+*Proof.* By faithful flatness, it suffices to show that the map stays injective after $B \otimes_A -$. The new map is $B \otimes_A M \to B \otimes_A B \otimes_A M$, $b \otimes m \mapsto b \otimes 1 \otimes m$. The multiplication $B \otimes_A B \to B$ gives a left inverse, so the map is injective. $\square$
 
-**Surjectivity on spectra.** The map $\operatorname{Spec} B \to \operatorname{Spec} A$ is surjective, `PrimeSpectrum.comap_surjective_of_faithfullyFlat`. Proof: let $\mathfrak p$ be a prime of $A$ and $\kappa(\mathfrak p)$ its residue field. The ring $B \otimes_A \kappa(\mathfrak p)$ is nonzero by faithful flatness, so it has a prime ideal. Its contraction to $B$ is a prime $\mathfrak q$, and $\mathfrak q \cap A = \mathfrak p$ because the map factors through $\kappa(\mathfrak p)$. The form with `Ideal.LiesOver` is `Ideal.exists_isPrime_liesOver_of_faithfullyFlat`. The converse holds for flat maps: `Module.FaithfullyFlat.of_comap_surjective` says that a flat algebra with a surjective map on spectra is faithfully flat.
+The lemma `Module.FaithfullyFlat.one_tmul_eq_zero_iff` is the same fact for one element.
+
+**Proposition.** Let $B$ be a faithfully flat $A$-algebra. For each ideal $I$ of $A$, $(IB) \cap A = I$ (`Ideal.comap_map_eq_self_of_faithfullyFlat`).
+
+*Proof.* Apply the previous proposition to $M = A/I$. The map $A/I \to B \otimes_A A/I \cong B/IB$ is injective, and its kernel is $(IB \cap A)/I$. So $IB \cap A = I$. $\square$
+
+So `Ideal.map_injective_of_faithfullyFlat` holds, and `Ideal.comap_surjective_of_faithfullyFlat` says that each ideal of $A$ is a contraction.
+
+**Proposition.** Let $B$ be a faithfully flat $A$-algebra. Then the map $\operatorname{Spec} B \to \operatorname{Spec} A$ is surjective (`PrimeSpectrum.comap_surjective_of_faithfullyFlat`).
+
+*Proof.* Let $\mathfrak p$ be a prime of $A$ and $\kappa(\mathfrak p)$ its residue field. The ring $B \otimes_A \kappa(\mathfrak p)$ is nonzero by faithful flatness, so it has a prime ideal. Its contraction to $B$ is a prime $\mathfrak q$, and $\mathfrak q \cap A = \mathfrak p$ because the map factors through $\kappa(\mathfrak p)$. $\square$
+
+The form with `Ideal.LiesOver` is `Ideal.exists_isPrime_liesOver_of_faithfullyFlat`. The converse holds for flat maps: `Module.FaithfullyFlat.of_comap_surjective` says that a flat algebra with a surjective map on spectra is faithfully flat.
 
 For local rings, `Module.FaithfullyFlat.of_flat_of_isLocalHom` says that a flat local homomorphism of local rings is faithfully flat, and `Module.FaithfullyFlat.isLocalHom` says that the algebra map of a faithfully flat algebra is a local homomorphism. The lemma `Module.FaithfullyFlat.of_isIntegral_of_isDomain` covers a flat integral extension of a domain.
 
@@ -108,6 +134,20 @@ Let $S$ be a finite flat $R$-algebra. For a prime $\mathfrak p$ of $R$, the numb
 | `RingHom.finrank` | the rank function of a finite flat ring map |
 
 The first line is the key one. The fiber $S \otimes_R \kappa(\mathfrak p)$ is a vector space over $\kappa(\mathfrak p)$ of the same dimension as the rank, because $S_{\mathfrak p}$ is free over $R_{\mathfrak p}$, and the fiber is nonzero if and only if some prime of $S$ lies over $\mathfrak p$. The module `Mathlib.RingTheory.Flat.LocallyFree` adds two results: `Module.bijective_of_surjective_of_rankAtStalk_eq` says that a surjection of finite flat modules with the same rank at each maximal ideal is bijective, and `Module.Free.away_of_finite_of_flat_of_rankAtStalk_constant` gives a free localization $M_a$ near a prime when the rank is constant.
+
+The next three statements follow from the first line. In each of them, $S$ is a finite flat $R$-algebra.
+
+**Proposition.** The map $\operatorname{Spec} S \to \operatorname{Spec} R$ is surjective if and only if $R \to S$ is injective (`PrimeSpectrum.comap_surjective_iff_injective_of_finite`).
+
+*Proof.* If the map on spectra is surjective, then $S$ is faithfully flat over $R$ by `Module.FaithfullyFlat.of_comap_surjective`, and $R \to R \otimes_R S = S$ is injective by `Module.FaithfullyFlat.tensorProduct_mk_injective`. Conversely, if $R \to S$ is injective, then $S$ is a finite, hence integral, extension of $R$. The lying over theorem of Volume 9 gives a prime of $S$ over each prime of $R$. $\square$
+
+**Proposition.** The following are equivalent: $R \to S$ is surjective; the multiplication $S \otimes_R S \to S$ is bijective; $\operatorname{rank}_{\mathfrak p} S \le 1$ for each prime $\mathfrak p$ of $R$ (`Module.Flat.tfae_algebraMap_surjective`).
+
+*Proof.* If $S = R/I$, then $S \otimes_R S \cong S/IS = S$, and the multiplication is this isomorphism. If the multiplication is bijective, base change to $\kappa(\mathfrak p)$ gives a $\kappa(\mathfrak p)$-algebra $V$ of dimension $n = \operatorname{rank}_{\mathfrak p} S$ with $V \otimes V \cong V$, so $n^2 = n$ and $n \le 1$. If the rank is at most $1$ at $\mathfrak p$, then $S_{\mathfrak p}$ is $0$ or free of rank $1$ over $R_{\mathfrak p}$. In the second case, $\kappa(\mathfrak p) \to S \otimes_R \kappa(\mathfrak p)$ is a nonzero map of $1$-dimensional spaces, so Nakayama's lemma makes $R_{\mathfrak p} \to S_{\mathfrak p}$ surjective. Surjectivity is local, so $R \to S$ is surjective. $\square$
+
+**Corollary.** The rank of $S$ is $1$ at each prime if and only if $R \to S$ is bijective (`Module.algebraMap_bijective_iff_rankAtStalk`).
+
+*Proof.* The rank is $1$ at each prime if and only if it is at most $1$ and positive at each prime. By the previous proposition, the first condition says that $R \to S$ is surjective. By `PrimeSpectrum.rankAtStalk_pos_iff_mem_range_comap` and the proposition before it, the second condition says that $R \to S$ is injective. $\square$
 
 #### Common errors
 

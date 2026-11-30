@@ -10,6 +10,9 @@ modules:
 explains:
   E2: [Algebra.IsInvariant, Algebra.IsInvariant.isIntegral, Algebra.IsInvariant.exists_smul_of_under_eq, Algebra.IsInvariant.orbit_eq_primesOver, Ideal.Quotient.stabilizerHom_surjective, Algebra.isInvariant_of_isGalois, galRestrict, Algebra.intNorm, Algebra.algebraMap_intNorm_of_isGalois]
   E1: auto
+lower:
+  galRestrict: "the restriction of Galois automorphisms to the integral closure, a tool for Algebra.isInvariant_of_isGalois and the Galois action on primes"
+  Algebra.intNorm: "the restriction of Algebra.norm to the integral closure; its defining property is Algebra.algebraMap_intNorm"
 families: []
 requires: [V06, V07, V09]
 reads_with: []
@@ -94,6 +97,12 @@ The module `Mathlib.RingTheory.IntegralClosure.IntegralRestrict` works in the AK
 | `galLift_galRestrict'` | the two maps are inverse |
 | `algebraMap_galRestrict_apply` | $\sigma|_B(x) = \sigma(x)$ inside $L$ |
 | `prod_galRestrict_eq_norm` | $\prod_\sigma \sigma|_B(x)$ is the norm of $x$ |
+
+**Proposition.** In the AKLB setup, each $\sigma \in \operatorname{Gal}(L/K)$ maps $B$ onto $B$, and restriction is an isomorphism of $\operatorname{Gal}(L/K)$ onto the group of $A$-algebra automorphisms of $B$. The norm $N_{L/K}$ maps $B$ into $A$.
+
+*Proof.* Let $x \in B$ be a root of a monic $f \in A[X]$. Then $\sigma(x)$ is a root of $\sigma(f) = f$, so $\sigma(x) \in B$, and $\sigma^{-1}$ gives the inverse map. An automorphism of $B$ over $A$ extends to the fraction field $L$ of $B$, so restriction is bijective. For the norm, $N_{L/K}(x)$ is a power of the product of the roots of the minimal polynomial of $x$ over $K$. These roots are integral over $A$, so $N_{L/K}(x)$ is integral over $A$ and lies in $K$, hence in $A$. $\square$
+
+This proposition is the reason for `galRestrict` and `Algebra.intNorm`. The trace has the same proof, given in Section 2 of this chapter.
 
 The trace and the norm of $L/K$ map $B$ to $A$, so they restrict. `Algebra.intTrace A B` is the $A$-linear map $B \to A$, and `Algebra.intNorm A B` is the multiplicative map $B \to A$. The lemmas `Algebra.algebraMap_intTrace` and `Algebra.algebraMap_intNorm` say that they agree with `Algebra.trace` and `Algebra.norm` after the map to $K$. For a free extension they are the usual trace and norm, by `Algebra.intTrace_eq_trace` and `Algebra.intNorm_eq_norm`. The norm has the expected properties: `Algebra.intNorm_eq_zero` says that $N(x) = 0$ if and only if $x = 0$, `Algebra.intNorm_intNorm` is transitivity in a tower, and `Algebra.dvd_algebraMap_intNorm_self` says that $x$ divides $N(x)$ in $B$. In the Galois case `Algebra.algebraMap_intNorm_of_isGalois` gives $N(x) = \prod_{\sigma} \sigma(x)$. The lemmas `Algebra.intTrace_eq_of_isLocalization` and `Algebra.intNorm_eq_of_isLocalization` say that both maps commute with localization.
 

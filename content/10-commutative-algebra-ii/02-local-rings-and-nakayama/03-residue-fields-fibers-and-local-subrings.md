@@ -17,6 +17,12 @@ modules:
 explains:
   E2: [IsLocalRing.ResidueField.map, Ideal.ResidueField, Ideal.bijective_algebraMap_quotient_residueField, Ideal.Fiber, PrimeSpectrum.preimageHomeomorphFiber, IsLocalRing.finite_quotient_iff, LocalSubring, RingHom.isLocalRing_pullback, IsLocalRing.not_isLocalRing_tfae]
   E1: auto
+lower:
+  Ideal.Fiber: "the fiber of an algebra at a prime, a tool to describe primes over a prime; its main property is PrimeSpectrum.preimageHomeomorphFiber"
+  PrimeSpectrum.preimageHomeomorphFiber: "the description of the primes over a prime by the fiber, the form of the correspondence of primes of a quotient and of a localization"
+  LocalSubring: "a structure for the order of domination, the tool for LocalSubring.exists_le_valuationSubring of Chapter 3"
+  RingHom.isLocalRing_pullback: "a criterion for a constructed ring to be local, a consequence of the definition of IsLocalRing by units"
+  IsLocalRing.not_isLocalRing_tfae: "a reformulation of the definition IsLocalRing by the number of maximal ideals"
 families: []
 requires: [V06, V09]
 reads_with: []
@@ -70,7 +76,7 @@ A ring map $f : R \to S$ and a prime $\mathfrak q$ of $S$ with $\mathfrak p = f^
 
 #### Fibers
 
-Let $S$ be an $R$-algebra and $\mathfrak p$ a prime of $R$. The fiber `p.Fiber S` is the tensor product $\kappa(\mathfrak p) \otimes_R S$, an abbreviation in `Mathlib.RingTheory.LocalRing.ResidueField.Fiber`.
+Let $S$ be an $R$-algebra and $\mathfrak p$ a prime of $R$. The fiber `p.Fiber S` is the tensor product $\kappa(\mathfrak p) \otimes_R S$, an abbreviation in `Mathlib.RingTheory.LocalRing.ResidueField.Fiber`. It is the algebra that describes the primes of $S$ over $\mathfrak p$, by the next theorem.
 
 **Theorem.** The primes of $S$ over $\mathfrak p$ correspond to the primes of the fiber, and the correspondence is a homeomorphism for the Zariski topologies. This is `PrimeSpectrum.preimageHomeomorphFiber`.
 
@@ -102,7 +108,11 @@ The module `Mathlib.RingTheory.LocalRing.Subring` gives a criterion. Let $S$ be 
 
 For ring maps $f : R \to T$ and $g : S \to T$ the pullback `f.pullback g` is the subring $\{(r, s) \mid f(r) = g(s)\}$ of $R \times S$, with projections `RingHom.pullbackFst` and `RingHom.pullbackSnd` and the commuting square `RingHom.pullback_comm_sq`. An element is a unit if and only if both coordinates are units, `RingHom.isUnit_pullback_mk_iff`. Then `RingHom.isLocalRing_pullback` says that the pullback is local when $R$ is local and $g$ is a local homomorphism. The `AlgHom` versions are `AlgHom.pullback` and `AlgHom.isLocalRing_pullback`. A special case is `RingHom.isLocalRing_eqLocus`.
 
+*Proof that the pullback is local.* Let $(r, s)$ lie in the pullback with $r$ a unit of $R$. Then $g(s) = f(r)$ is a unit, so $s$ is a unit, because $g$ is local. So $(r, s)$ is a unit of the pullback exactly when $r$ is a unit. The non-units are the pairs with $r \in \mathfrak m_R$, the preimage of $\mathfrak m_R$ under the first projection, and this set is an ideal. $\square$ Section 4 of this chapter treats these constructions in full.
+
 The module `Mathlib.RingTheory.LocalRing.NonLocalRing` collects criteria for a ring not to be local. The lemma `IsLocalRing.not_isLocalRing_tfae` says that for a nontrivial ring the following are equivalent: $R$ is not local, its maximal spectrum has two points, and $R$ has two different maximal ideals. A product of two nontrivial rings is not local, `IsLocalRing.not_isLocalRing_of_prod_of_nontrivial`, since $(1, 0) + (0, 1) = 1$ is a sum of two non-units, as in `IsLocalRing.not_isLocalRing_def`. A non-local ring maps onto a product of two fields, by the Chinese remainder theorem for two maximal ideals: `IsLocalRing.exists_surjective_of_not_isLocalRing`.
+
+*Proof of the equivalence.* A nontrivial ring has a maximal ideal. It is local exactly when it has only one. So it is not local if and only if it has two different maximal ideals, that is, if and only if its maximal spectrum has at least two points. $\square$
 
 #### Common errors
 

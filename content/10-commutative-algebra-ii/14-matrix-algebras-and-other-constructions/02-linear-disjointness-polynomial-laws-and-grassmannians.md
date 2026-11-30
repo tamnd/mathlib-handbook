@@ -9,6 +9,9 @@ modules:
 explains:
   E2: [Subalgebra.LinearDisjoint, Subalgebra.linearDisjoint_iff_injective, Subalgebra.LinearDisjoint.finrank_sup_of_free, Subalgebra.LinearDisjoint.of_finrank_coprime_of_free, Subalgebra.LinearDisjoint.of_isField, Algebra.norm_quadraticAlgebra_apply, Algebra.discr_quadraticAlgebra, PolynomialLaw, PolynomialLaw.ground, Module.Grassmannian]
   E1: auto
+lower:
+  Subalgebra.LinearDisjoint: "a definition through Submodule.LinearDisjoint; its main results are the criteria Subalgebra.linearDisjoint_iff_injective and Subalgebra.LinearDisjoint.of_finrank_coprime_of_free, and the field case is treated at depth in Volume 11"
+  Module.Grassmannian: "a definition of the set of quotients that are projective of constant rank; Mathlib has its base change and functor but not yet its representability, which is the main theorem of the subject"
 families: []
 requires: [V08, V10.C08, V10.C12]
 reads_with: []
@@ -34,7 +37,9 @@ This section collects four constructions that use tensor products of algebras an
 
 #### Linearly disjoint subalgebras
 
-The module `Mathlib.RingTheory.LinearDisjoint` defines `Subalgebra.LinearDisjoint A B` for subalgebras $A$ and $B$ of $S$. The definition is linear disjointness of the underlying submodules, `Submodule.LinearDisjoint`, and `Subalgebra.linearDisjoint_iff_injective` gives the form with the multiplication map `Subalgebra.mulMap`. When $A$ and $B$ are linearly disjoint, `Subalgebra.LinearDisjoint.mulMap` is an isomorphism $A \otimes_R B \cong A \sqcup B$ onto the subalgebra that they generate.
+**Definition (Linearly disjoint subalgebras).** Let $S$ be an $R$-algebra. Two subalgebras $A, B \subseteq S$ are linearly disjoint if the multiplication map $A \otimes_R B \to S$, $a \otimes b \mapsto ab$, is injective.
+
+The module `Mathlib.RingTheory.LinearDisjoint` defines `Subalgebra.LinearDisjoint A B` for subalgebras $A$ and $B$ of $S$. The definition is linear disjointness of the underlying submodules, `Submodule.LinearDisjoint`, and `Subalgebra.linearDisjoint_iff_injective` gives the form with the multiplication map `Subalgebra.mulMap`. When $A$ and $B$ are linearly disjoint, `Subalgebra.LinearDisjoint.mulMap` is an isomorphism $A \otimes_R B \cong A \sqcup B$ onto the subalgebra that they generate. Section 4 of this chapter proves this.
 
 The main tool is the passage between bases and linear disjointness.
 
@@ -86,13 +91,15 @@ Polynomial laws form an $R$-module, the instance `PolynomialLaw.instModule`, and
 
 #### Grassmannians
 
+**Definition (Grassmannian).** Let $M$ be an $R$-module and $k \in \mathbb{N}$. The Grassmannian $G(k, M; R)$ is the set of submodules $N \subseteq M$ such that $M/N$ is finitely generated, projective, and of rank $k$ at each prime of $R$.
+
 The structure `Module.Grassmannian R M k` in `Mathlib.RingTheory.Grassmannian` is a submodule $N \subseteq M$ with three properties of $M/N$:
 
 1. $M/N$ is finitely generated, `Module.Grassmannian.finite_quotient`;
 2. $M/N$ is projective, `Module.Grassmannian.projective_quotient`;
 3. $M/N$ has rank $k$ at each prime, `Module.Grassmannian.rankAtStalk_eq`, with the rank function `Module.rankAtStalk` of Chapter 12.
 
-For an algebra map $A \to B$, the base change `Module.Grassmannian.map` sends $N \subseteq A \otimes_R M$ to the kernel of $B \otimes_R M \to B \otimes_A (A \otimes_R M)/N$. This is functorial, `Module.Grassmannian.map_id` and `Module.Grassmannian.map_comp`, so `Module.Grassmannian.functor k` is a functor from `CommAlgCat R` to types.
+For an algebra map $A \to B$, the base change `Module.Grassmannian.map` sends $N \subseteq A \otimes_R M$ to the kernel of $B \otimes_R M \to B \otimes_A (A \otimes_R M)/N$. This is functorial, `Module.Grassmannian.map_id` and `Module.Grassmannian.map_comp`, so `Module.Grassmannian.functor k` is a functor from `CommAlgCat R` to types. Section 4 of this chapter proves that the base change is well defined and functorial.
 
 The definition uses quotients, not subspaces, as in algebraic geometry. Over a field $F$ and a space $V$ of dimension $n$, the subspaces of dimension $k$ correspond to the quotients of dimension $n - k$. So the classical Grassmannian is $G(n - k, V; F)$.
 

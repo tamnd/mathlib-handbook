@@ -10,8 +10,16 @@ modules:
   - Mathlib.RingTheory.RamificationInertia.Inertia
 explains:
   E3: [Ideal.uniqueFactorizationMonoid, Ideal.dvd_iff_le, IsDedekindDomain.HeightOneSpectrum, IsDedekindDomain.HeightOneSpectrum.intValuation, Ideal.ramificationIdx]
-  E2: [Ideal.prod_normalizedFactors_eq_self, Ideal.isPrime_of_prime, Ideal.prime_of_isPrime, Ideal.finprod_heightOneSpectrum_factorization, IsDedekindDomain.HeightOneSpectrum.maxPowDividing, IsDedekindDomain.quotientEquivPiFactors, IsDedekindDomain.exists_eq_span_pair, IsDedekindDomain.HeightOneSpectrum.valuation, IsDedekindDomain.HeightOneSpectrum.intValuation_le_pow_iff_dvd, Ideal.inertiaDeg, Ideal.IsDedekindDomain.ramificationIdx_eq_normalizedFactors_count, Ideal.sum_ramification_inertia_eq_finrank]
+  E2: [Ideal.prod_normalizedFactors_eq_self, Ideal.isPrime_of_prime, Ideal.prime_of_isPrime, Ideal.finprod_heightOneSpectrum_factorization, IsDedekindDomain.HeightOneSpectrum.maxPowDividing, IsDedekindDomain.quotientEquivPiFactors, IsDedekindDomain.exists_eq_span_pair, IsDedekindDomain.HeightOneSpectrum.valuation, IsDedekindDomain.HeightOneSpectrum.intValuation_le_pow_iff_dvd, Ideal.inertiaDeg, Ideal.IsDedekindDomain.ramificationIdx_eq_normalizedFactors_count, Ideal.sum_ramification_inertia_eq_finrank, Ideal.ramificationIdx'_eq_ramificationIdx, Ideal.map_algebraMap_eq_finsetProd_pow, Ideal.ramificationIdx_tower, Ideal.inertiaDeg_tower]
   E1: auto
+lower:
+  Ideal.finprod_heightOneSpectrum_factorization: "the form of the unique factorization of ideals, Ideal.uniqueFactorizationMonoid, as a finite product over the height one spectrum"
+  IsDedekindDomain.HeightOneSpectrum.intValuation_le_pow_iff_dvd: "the translation between the adic valuation and divisibility, a direct consequence of unique factorization"
+  Ideal.inertiaDeg: "the residue degree, a degree of residue fields; the section gives E3 to the ramification index and treats the degree with it"
+  Ideal.ramificationIdx'_eq_ramificationIdx: "the comparison of two definitions of the ramification index for Dedekind domains"
+  Ideal.map_algebraMap_eq_finsetProd_pow: "the factorization of an extended maximal ideal, unique factorization with the exponents named"
+  Ideal.ramificationIdx_tower: "the multiplicativity of the ramification index in a tower, a property of Ideal.ramificationIdx"
+  Ideal.inertiaDeg_tower: "the multiplicativity of the residue degree in a tower, the tower law for the residue fields"
 families: []
 requires: [V10.C01, V10.C03]
 reads_with: ["MIL"]
@@ -107,6 +115,48 @@ The ring isomorphism `R ⧸ I ≃+* ((P : factors I) → R ⧸ P ^ count P (fact
 **Theorem (The $\mathfrak p$-adic valuation).** For each nonzero prime $\mathfrak p$, $v_{\mathfrak p}$ is a discrete valuation on $K$, and it is the valuation of the DVR $A_{\mathfrak p}$. Every $x \in K^\times$ has $v_{\mathfrak p}(x) = 0$ for all but finitely many $\mathfrak p$, and $x \in A$ if and only if $v_{\mathfrak p}(x) \ge 0$ for all $\mathfrak p$.
 
 *Proof.* $v_{\mathfrak p}(xy) = v_{\mathfrak p}(x) + v_{\mathfrak p}(y)$ by the corollary, since $(xy) = (x)(y)$. For sums, $(x + y) \subseteq (x) + (y)$ gives $v_{\mathfrak p}(x + y) \ge \min$. In $A_{\mathfrak p}$, the factorization of $(x)$ becomes $\mathfrak p^{v_{\mathfrak p}(x)} A_{\mathfrak p}$, since the other primes become the unit ideal, so $v_{\mathfrak p}$ is the valuation of the DVR $A_{\mathfrak p}$. Finiteness: $(x)$ has finitely many prime factors. Last claim: $x = a/b$ lies in $A$ iff $(b) \mid (a)$ iff the exponents of $(a)$ dominate those of $(b)$. $\square$
+
+**Proposition (Factorization over the height one spectrum).** Let $I \ne 0$ be an ideal of a Dedekind domain $A$. Only finitely many nonzero primes $\mathfrak p$ divide $I$, and $I = \prod_{\mathfrak p} \mathfrak p^{v_{\mathfrak p}(I)}$, a product over all nonzero primes in which all but finitely many factors are $A$.
+
+*Proof.* The primes that divide $I$ are the primes of its factorization, and there are finitely many. For the other primes $v_{\mathfrak p}(I) = 0$ and the factor is $A$. The product of the remaining factors is $I$ by unique factorization. In Mathlib this is `Ideal.finprod_heightOneSpectrum_factorization`, with the factor `v.maxPowDividing I`. $\square$
+
+**Ramification in an extension.** Let $A \subseteq B$ be domains, $B$ a Dedekind domain, $\mathfrak p \ne 0$ a prime of $A$ and $\mathfrak P$ a prime of $B$ over $\mathfrak p$. Mathlib defines the ramification index $e(\mathfrak P / \mathfrak p)$ as the length of the $B_{\mathfrak P}$-module $B_{\mathfrak P} / \mathfrak p B_{\mathfrak P}$, and the residue degree $f(\mathfrak P / \mathfrak p)$ as the degree $[\kappa(\mathfrak P) : \kappa(\mathfrak p)]$ of the residue fields, with the value $0$ for an infinite degree. These definitions make sense for all rings.
+
+**Proposition (Ramification index as an exponent).** In this setting, $e(\mathfrak P / \mathfrak p)$ is the exponent of $\mathfrak P$ in the factorization of $\mathfrak p B$. If also $\mathfrak p$ is maximal and $B$ is integral over $A$, then $\mathfrak p B = \prod_{\mathfrak P} \mathfrak P^{e(\mathfrak P / \mathfrak p)}$, a product over the primes $\mathfrak P$ of $B$ over $\mathfrak p$.
+
+*Proof.* The ideal $\mathfrak p B$ is not zero, since $B$ is a domain that contains $A$. Write $\mathfrak p B = \mathfrak P^n J$ with $\mathfrak P \nmid J$. In the DVR $B_{\mathfrak P}$ with uniformizer $\pi$, the factor $J$ becomes the unit ideal, so $\mathfrak p B_{\mathfrak P} = (\pi^n)$. The chain $(1) \supsetneq (\pi) \supsetneq \cdots \supsetneq (\pi^n)$ has simple quotients $B_{\mathfrak P}/(\pi)$, so the length of $B_{\mathfrak P}/(\pi^n)$ is $n$. For the product: a prime $\mathfrak P$ divides $\mathfrak p B$ if and only if $\mathfrak P \supseteq \mathfrak p B$, if and only if $\mathfrak P \cap A = \mathfrak p$, since $\mathfrak p$ is maximal and $\mathfrak P \cap A \ne A$. These primes are finite in number and nonzero, so unique factorization gives the product. $\square$
+
+::: mathlib
+`Ideal.ramificationIdx'_eq_ramificationIdx` · `Mathlib.RingTheory.RamificationInertia.Ramification`
+
+The older definition `p.ramificationIdx' q` is the largest `n` with `map p ≤ q ^ n`. This lemma says that it equals `q.ramificationIdx R` for a Dedekind domain `S` that is torsion free over a domain `R`, and `p ≠ ⊥`. The product formula is `Ideal.map_algebraMap_eq_finsetProd_pow`, a product over `p.primesOver`.
+
+<?decl Ideal.ramificationIdx'_eq_ramificationIdx?>
+:::
+
+**Proposition (Towers).** Let $R \to S \to T$ be ring maps, and let $\mathfrak r$ be a prime of $T$ over a prime $\mathfrak q$ of $S$. Then $f(\mathfrak r / R) = f(\mathfrak q / R) \, f(\mathfrak r / S)$. If $T$ is flat over $S$, then also $e(\mathfrak r / R) = e(\mathfrak q / R) \, e(\mathfrak r / S)$.
+
+*Proof.* Let $\mathfrak p$ be the prime of $R$ under $\mathfrak q$. The residue fields form a tower $\kappa(\mathfrak p) \subseteq \kappa(\mathfrak q) \subseteq \kappa(\mathfrak r)$, and degrees multiply in a tower of fields. For $e$, put $M = S_{\mathfrak q}/\mathfrak p S_{\mathfrak q}$, of length $e(\mathfrak q / R)$. Then $M \otimes T_{\mathfrak r} = T_{\mathfrak r}/\mathfrak p T_{\mathfrak r}$. Flatness keeps the exact sequences of a composition series of $M$, and each simple factor $\kappa(\mathfrak q)$ becomes $T_{\mathfrak r}/\mathfrak q T_{\mathfrak r}$, of length $e(\mathfrak r / S)$. Lengths add along the series. $\square$
+
+::: mathlib
+`Ideal.ramificationIdx_tower` · `Mathlib.RingTheory.RamificationInertia.Ramification`
+
+`r.ramificationIdx R = q.ramificationIdx R * r.ramificationIdx S` under `[r.LiesOver q]` and `[Module.Flat S T]`. The residue degree form is `Ideal.inertiaDeg_tower`, with no flatness hypothesis.
+
+<?decl Ideal.ramificationIdx_tower?>
+:::
+
+**Lemma (The adic valuation and divisibility).** Let $\mathfrak p$ be a nonzero prime of $A$, $r \in A$ and $n \ge 0$. In the multiplicative form, the value $\exp(-v_{\mathfrak p}(r))$ is at most $\exp(-n)$ if and only if $\mathfrak p^n \mid (r)$.
+
+*Proof.* For $r = 0$ both sides hold. For $r \ne 0$, the value is at most $\exp(-n)$ if and only if $v_{\mathfrak p}(r) \ge n$, if and only if $\mathfrak p^n \mid (r)$ by unique factorization. $\square$
+
+::: mathlib
+`IsDedekindDomain.HeightOneSpectrum.intValuation_le_pow_iff_dvd` · `Mathlib.RingTheory.DedekindDomain.AdicValuation.Valuation`
+
+`v.intValuation r ≤ WithZero.exp (-n) ↔ v.asIdeal ^ n ∣ Ideal.span {r}`. Section 6 of this chapter gives the companion lemmas.
+
+<?decl IsDedekindDomain.HeightOneSpectrum.intValuation_le_pow_iff_dvd?>
+:::
 
 ### Examples
 

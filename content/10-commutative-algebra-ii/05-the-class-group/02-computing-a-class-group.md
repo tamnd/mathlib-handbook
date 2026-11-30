@@ -7,6 +7,8 @@ explains:
   E3: [ClassGroup.mk0_eq_mk0_iff, ClassGroup.mk0_surjective, ClassGroup.induction]
   E2: [ClassGroup.mk0_eq_mk0_inv_iff, mem_principal_ideals_iff, ClassGroup.integralRep, ClassGroup.mk0_integralRep, ClassGroup.mk_mk0, ClassGroup.exists_mk0_eq_and_isCoprime]
   E1: auto
+lower:
+  ClassGroup.exists_mk0_eq_and_isCoprime: "a refinement of ClassGroup.mk0_surjective, which has E3 here, by the Chinese remainder theorem"
 families: []
 requires: [V10.C04]
 reads_with: ["MIL"]
@@ -99,6 +101,12 @@ To prove a statement for every element of `ClassGroup R`, it is enough to prove 
 <?decl ClassGroup.induction?>
 :::
 
+**Proposition (Classes avoid a given ideal).** Let $A$ be a Dedekind domain, $C \in \operatorname{Cl}(A)$ and $J$ a nonzero ideal. Then $C$ contains an ideal $I$ with $I + J = A$.
+
+*Proof.* Take a nonzero ideal $I_1$ with $[I_1] = C^{-1}$. By the Chinese remainder theorem, choose $a \in I_1$, $a \ne 0$, with $v_{\mathfrak p}(a) = v_{\mathfrak p}(I_1)$ for each prime $\mathfrak p \mid J$, as in the proof of `IsDedekindDomain.exists_sup_span_eq` in Chapter 4, Section 6. Since $(a) \subseteq I_1$, the ideal $I_1$ divides $(a)$, so $(a) = I_1 I$ for an ideal $I$. Then $[I] = [I_1]^{-1} = C$, and $v_{\mathfrak p}(I) = v_{\mathfrak p}(a) - v_{\mathfrak p}(I_1) = 0$ for each $\mathfrak p \mid J$. So no prime contains both $I$ and $J$, and $I + J = A$. $\square$
+
+In Mathlib this is `ClassGroup.exists_mk0_eq_and_isCoprime`, with `IsCoprime I J` for $I + J = A$. It is used to move a class away from finitely many bad primes, for example the primes that divide a conductor.
+
 ::: mathlib
 `NumberField.exists_ideal_in_class_of_norm_le` · `Mathlib.NumberTheory.NumberField.ClassNumber`
 
@@ -120,6 +128,8 @@ The general form of the lattice bound, in Volume 12: for a number field `K`, eve
 The steps of the computation correspond to library lemmas: `ClassGroup.mk0_surjective` for "every class contains an integral ideal", the containment-divides lemma `Ideal.dvd_iff_le` of Chapter 4 for $\alpha A = IJ$, and `ClassGroup.mk0_eq_one_iff` for the principal test. The norm of ideals is in Volume 9. The general Minkowski bound, the finiteness of the class group of a number field and the class number are in Volume 12.
 
 The index of this edition has no declaration for the class group of $\mathbb{Z}[\sqrt{-5}]$ itself. A formal version of this section would build $\mathbb{Z}[\sqrt{-5}]$ as the ring of integers of a quadratic field, compute the norms of the small primes, and run the case analysis on the norms of ideals.
+
+- `ClassGroup.exists_mk0_eq_and_isCoprime`: every class contains an ideal coprime to a given nonzero ideal.
 
 Common errors of a learner:
 
