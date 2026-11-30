@@ -10,6 +10,8 @@ modules:
 explains:
   E2: [LTSeries.length_lt_card, Order.krullDim_le_of_strictMono, Order.krullDim_orderDual, Order.height_add_one_le, Order.height_nat, Order.krullDim_le_one_iff, IsChain.pairwise_sUnion]
   E1: auto
+lower:
+  Order.krullDim_orderDual: "a symmetry of Order.krullDim that reverses each LTSeries; the Krull dimension itself is the subject of the section"
 families: []
 requires: [V01]
 reads_with: []

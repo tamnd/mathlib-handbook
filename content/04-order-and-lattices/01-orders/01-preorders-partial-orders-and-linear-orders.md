@@ -16,6 +16,8 @@ explains:
   E3: [PartialOrder, LinearOrder]
   E2: [Preorder, le_antisymm, lt_iff_le_not_ge, le_total, not_lt, lt_trichotomy, Preorder.lift, PartialOrder.lift, Antisymmetrization, AntisymmRel, Prod.mk_le_mk, Prod.Lex.le_iff]
   E1: [le_refl, le_trans, lt_irrefl, lt_of_le_of_lt, lt_of_lt_of_le, le_antisymm_iff, min_le_left, le_max_left, lt_of_le_of_ne, not_le, le_rfl, toAntisymmetrization_le_toAntisymmetrization_iff]
+lower:
+  Preorder: "the axioms of PartialOrder without antisymmetry; the section gives the definition and treats PartialOrder and LinearOrder at E3"
 families: []
 requires: [V01]
 reads_with: ["MIL", "TPIL"]
@@ -236,7 +238,7 @@ The file `Mathlib.Order.Circular` treats the order of points on a circle, where 
 
 The axioms of a partial order go back to the work of Peirce and Schröder on the algebra of logic in the 1880s. Hausdorff studied ordered sets in his *Grundzüge der Mengenlehre* (1914). Birkhoff, *Lattice Theory* (1940, third edition 1967), Chapter I, gives the standard treatment. Davey and Priestley, *Introduction to Lattices and Order* (2002), Chapter 1, is a modern textbook at the level of this volume.
 
-In Mathlib, the classes were first in the core library of Lean 3, and they moved to Mathlib with the port to Lean 4. The use of type synonyms such as `Lex` and `OrderDual` for a second order on the same set is a design rule of the library.
+In Mathlib, the use of type synonyms such as `Lex` and `OrderDual` for a second order on the same set is a design rule of the library.
 
 ### Reference
 

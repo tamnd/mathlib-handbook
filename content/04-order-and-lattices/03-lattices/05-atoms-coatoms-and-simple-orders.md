@@ -7,6 +7,10 @@ modules:
 explains:
   E2: [bot_covBy_iff, Set.isAtom_iff, Pi.isAtom_iff, Finite.to_isAtomic, isSimpleOrder_iff_isAtom_top, IsCompl.isAtom_iff_isCoatom, CompleteAtomicBooleanAlgebra.toSetOfIsAtom]
   E1: auto
+lower:
+  Finite.to_isAtomic: "an instance on finite orders with a short proof by minimal elements"
+  isSimpleOrder_iff_isAtom_top: "a restatement of IsSimpleOrder through the atom top, with a proof of two lines"
+  IsCompl.isAtom_iff_isCoatom: "a step of isAtomic_iff_isCoatomic, a consequence of the diamond isomorphism of Section 16"
 families: []
 requires: [V04.C01, V04.C02]
 reads_with: []

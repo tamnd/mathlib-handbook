@@ -6,8 +6,10 @@ modules:
   - Mathlib.Order.Interval.Set.InitialSeg
   - Mathlib.Order.Extension.Well
 explains:
-  E2: [InitialSeg, PrincipalSeg, InitialSeg.eq, InitialSeg.antisymm, InitialSeg.total, PrincipalSeg.trichotomy, RelEmbedding.collapse, PrincipalSeg.orderIsoIio, WellFounded.exists_well_order_ge]
+  E2: [PrincipalSeg, InitialSeg.eq, InitialSeg.antisymm, InitialSeg.total, PrincipalSeg.trichotomy, RelEmbedding.collapse, PrincipalSeg.orderIsoIio, WellFounded.exists_well_order_ge]
   E1: auto
+lower:
+  PrincipalSeg: "the strict form of InitialSeg with a top element, used for the order of ordinals"
 families: []
 requires: [V04.C01]
 reads_with: []
@@ -27,6 +29,10 @@ An order embedding $f : \alpha \to \beta$ can put the copy of $\alpha$ anywhere 
 For well-orders these maps are rigid. Between two well-orders there is at most one initial segment, two well-orders are always comparable by an initial segment, and no well-order is a principal segment of itself. These three facts are the base of the theory of ordinals: in `Mathlib.SetTheory.Ordinal.Basic`, an ordinal is a class of isomorphic well-orders, and $o_1 \le o_2$ holds when there is an initial segment between the representatives. The module `Mathlib.Order.InitialSeg` has the two structures and these theorems, `Mathlib.Order.Interval.Set.InitialSeg` connects them with the intervals $(-\infty, j]$ and $(-\infty, j)$, and `Mathlib.Order.Extension.Well` extends a well-founded relation to a well-order.
 
 ### The library around it
+
+Section 6 defines the initial segments and proves in full that two initial segments into a well-order are equal.
+
+**Definition (Principal segment).** A *principal segment* from a relation $r$ on $\alpha$ to a relation $s$ on $\beta$ is a relation embedding $f$ together with an element $t \in \beta$, the *top*, such that $b \in \beta$ is in the range of $f$ if and only if $s(b, t)$. The ordinals use it for the strict order: $o_1 < o_2$ holds when there is a principal segment between the representatives.
 
 **The two structures.** Mathlib states the definitions for relations, so that they apply to a type with any well-founded relation, and then gives the notation for orders. `InitialSeg r s`, with the notation `r ≼i s`, extends a relation embedding `r ↪r s` with the field `InitialSeg.mem_range_of_rel'`, which the lemma `InitialSeg.mem_range_of_rel` restates: if `s b (f a)`, then $b$ is in the range of $f$. `PrincipalSeg r s`, with the notation `r ≺i s`, extends a relation embedding with an element `PrincipalSeg.top` and the field that `PrincipalSeg.mem_range_iff_rel` restates: $b$ is in the range if and only if `s b f.top`. For orders, `α ≤i β` is `InitialSeg` for the two relations `<`, and `α <i β` is `PrincipalSeg` for them. The relation is the strict order `<`, not `≤`, because a well-order in Mathlib is a strict relation (`IsWellOrder`).
 

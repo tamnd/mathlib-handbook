@@ -14,6 +14,10 @@ explains:
   E3: [OrderHom, OrderIso, OrderEmbedding]
   E2: [RelIso, RelEmbedding, OrderIso.le_iff_le, OrderIso.symm, OrderHom.comp, OrderEmbedding.ofStrictMono, OrderIso.map_sup, OrderIso.isMin_apply, StrictMono.orderIsoOfSurjective, Equiv.toOrderIso]
   E1: auto
+lower:
+  RelIso: "the general form of OrderIso for any relation"
+  RelEmbedding: "the general form of OrderEmbedding for any relation"
+  OrderHom.comp: "the composite of OrderHom maps, a routine check"
 families: []
 requires: [V04.C01]
 reads_with: ["MIL"]
@@ -84,7 +88,7 @@ Order maps are the case $r = {\le}$ and $s = {\le}$. The general form is used fo
 ::: mathlib
 `RelIso` · `Mathlib.Order.RelIso.Basic`
 
-The structure `RelIso r s` extends `α ≃ β` with `map_rel_iff' : s (f a) (f b) ↔ r a b`. The notation is `r ≃r s`. The structure `RelHom` (`r →r s`) is similar. Since `OrderIso` is an abbreviation and not a new structure, every lemma about `RelIso` applies to an order isomorphism.
+The structure `RelIso r s` extends `α ≃ β` with `map_rel_iff' : s (f a) (f b) ↔ r a b`. The notation is `r ≃r s`. Section 6 treats the structure `RelHom` (`r →r s`). Since `OrderIso` is an abbreviation and not a new structure, every lemma about `RelIso` applies to an order isomorphism.
 
 <?decl RelIso?>
 :::
@@ -204,7 +208,7 @@ So $f$ is strictly monotone on $[0, \infty)$. The function is odd, $f(-x) = -f(x
 
 Use the predicate `Monotone f` when the function is given by a formula and the proof is about this one function. Use the bundled form `α →o β` when the maps themselves are the objects, for example when they form an ordered set, as in the fixed point theorems.
 
-All bundled order maps share the classes `OrderHomClass` and `OrderIsoClass`. A lemma stated for any `F` with `[OrderIsoClass F α β]` applies to `OrderIso`, to the lattice isomorphisms and to the isomorphisms of ordered groups at the same time. The field is `OrderIsoClass.map_le_map_iff`. The map `OrderIso.toOrderEmbedding` forgets the surjectivity, and `OrderEmbedding.subtype` is the inclusion of a subset with the induced order.
+All bundled order maps share the classes `OrderHomClass` and `OrderIsoClass` of Section 5, and Section 5 also builds new order homomorphisms from old ones. The map `OrderIso.toOrderEmbedding` forgets the surjectivity, and `OrderEmbedding.subtype` is the inclusion of a subset with the induced order.
 
 The module `Mathlib.Order.RelIso.Set` connects relation maps with subsets. For a relation $r$ on $\alpha$ and a predicate $p$, `Subrel r p` is the restriction of $r$ to the subtype of $p$, and `Subrel.relEmbedding` embeds it back into $r$. `Subrel.inclusionEmbedding` is the embedding for an inclusion $s \subseteq t$, and `RelEmbedding.codRestrict` restricts the codomain of an embedding to a set that holds its range. For an isomorphism $e$, `RelIso.image_eq_preimage_symm` says $e(t) = (e^{-1})^{-1}(t)$, and `RelIso.range_eq` says that the range is the whole type. `RelHomClass.directed` says that a relation map sends a directed family to a directed family. The lemma `wellFounded_iff_wellFounded_subrel` says that a transitive relation is well founded if and only if its restriction to $\{x \mid r(x, b)\}$ is well founded for each $b$.
 
@@ -212,7 +216,7 @@ The module `Mathlib.Order.Hom.Order` puts a lattice structure on the type `α �
 
 The module `Mathlib.Order.Hom.Set` builds order isomorphisms from sets. A strictly monotone map $f$ on a linear order is an isomorphism onto its range by `StrictMono.orderIso`, and `StrictMono.orderIsoOfSurjective` is the form for a surjective map. `Set.orderIsoOfEq` and `Set.orderIsoOfEq` move along an equality of sets, and `OrderIso.Iic` and `OrderIso.Icc` restrict an isomorphism of lattices to intervals. In a Boolean algebra the complement is an antitone bijection, and `OrderIso.compl` packs it as an isomorphism from $\alpha$ to the order dual of $\alpha$. The lemma `OrderEmbedding.range_inj_of_wellFoundedLT` says that two order embeddings of a well-ordered type with the same range are equal. Initial segments in the next section give a stronger form of this rigidity.
 
-The module `Mathlib.Order.Hom.Lex` has the isomorphisms of lexicographic orders. `OrderIso.sumLexIioIci` cuts a linear order at a point $x$: it is the isomorphism from the lexicographic sum of $(-\infty, x)$ and $[x, \infty)$ to $\alpha$. `Prod.Lex.prodLexAssoc` is the associativity of the lexicographic product, and `Prod.Lex.sumLexProdLexDistrib` distributes a lexicographic product over a lexicographic sum. The module `Mathlib.Order.Hom.PowersetCard` treats the type of subsets of size $n$ of a linear order: `Set.powersetCard.orderIsoOfFin` lists the elements of such a subset $s$ in increasing order as an isomorphism from `Fin n` to $s$.
+Section 6 treats `Mathlib.Order.Hom.Lex`. The module `Mathlib.Order.Hom.PowersetCard` treats the type of subsets of size $n$ of a linear order: `Set.powersetCard.orderIsoOfFin` lists the elements of such a subset $s$ in increasing order as an isomorphism from `Fin n` to $s$.
 
 The module `Mathlib.Order.CountableDenseLinearOrder` proves the theorem of Cantor on countable dense orders by the back-and-forth method. `Order.iso_of_countable_dense` says that two countable, nonempty, dense linear orders without a least or a greatest element are isomorphic. The example is $\mathbb{Q}$: each such order is isomorphic to it. `Order.embedding_from_countable_to_dense` says that each countable linear order embeds into each nontrivial dense linear order. The proof works with finite partial isomorphisms, of type `Order.PartialIso α β`. The step lemma `Order.PartialIso.exists_across` extends a finite partial isomorphism to one more point $a$: the new image $b$ must lie in the same gap between the old images as $a$ lies between the old points, and density with no endpoints gives such a $b$. An enumeration of the two countable types alternates steps forward and backward, and the union of the finite partial maps is the isomorphism.
 
@@ -231,7 +235,7 @@ The module `Mathlib.Order.CountableDenseLinearOrder` proves the theorem of Canto
 
 The notion of order type, the class of an ordered set up to order isomorphism, is due to Cantor (1895). Cantor also proved that every countable dense linear order without a least and a greatest element is order isomorphic to $\mathbb{Q}$. Mathlib has this theorem as `Order.iso_of_countable_dense`.
 
-In Mathlib, the relation maps `RelHom`, `RelEmbedding` and `RelIso` come from the Lean 3 library, where they served the theory of ordinals. The bundled `OrderHom` had the name `preorder_hom` in Lean 3. The file `Mathlib/Order/Hom/Basic.lean` was started by Johan Commelin in 2020.
+In Mathlib, the relation maps `RelHom`, `RelEmbedding` and `RelIso` also serve the theory of ordinals.
 
 ### Reference
 

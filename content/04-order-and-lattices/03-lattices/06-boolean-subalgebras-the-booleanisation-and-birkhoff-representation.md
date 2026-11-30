@@ -8,6 +8,9 @@ modules:
 explains:
   E2: [BooleanSubalgebra.mem_bot, BooleanSubalgebra.mem_closure_iff_sup_sdiff, BooleanSubalgebra.gc_map_comap, Booleanisation.lift_le_comp, Booleanisation.liftLatticeHom_injective, LowerSet.supIrred_iff_of_finite, OrderIso.lowerSetSupIrred, exists_birkhoff_representation]
   E1: auto
+lower:
+  OrderIso.lowerSetSupIrred: "the form of LatticeHom.birkhoffSet, which is at E3 in Section 11, with lower sets as the image"
+  exists_birkhoff_representation: "the form of LatticeHom.birkhoffFinset without the decidability instances, a proof of one line"
 families: []
 requires: [V04.C01, V04.C02]
 reads_with: []

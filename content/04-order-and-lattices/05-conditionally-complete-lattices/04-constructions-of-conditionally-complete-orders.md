@@ -13,6 +13,8 @@ modules:
 explains:
   E2: [Int.csSup_mem, Int.exists_least_of_bdd, WithTop.sSup_eq_top_iff, WithTop.iSup_coe_eq_top, Set.OrdConnected.csSup_image_mem, Set.Nonempty.csSup_mem, Set.Finite.map_sSup_of_monotone, ciSup_add_ciSup_le, DirectedOn.isLUB_csSup]
   E1: auto
+lower:
+  Int.exists_least_of_bdd: "the dual of Int.exists_greatest_of_bdd for a lower bound"
 families: []
 requires: [V04.C03, V04.C04]
 reads_with: []
@@ -33,7 +35,7 @@ The section also treats finite sets, where the supremum is a maximum, the intera
 
 ### The library around it
 
-**The integers.** The file `Mathlib.Order.Int.LeastGreatest` proves the well-ordering principle for $\mathbb{Z}$ in two forms. The lemma `Int.exists_least_of_bdd` takes a predicate `P : ℤ → Prop`, a lower bound $b$ for the set of solutions and one solution, and it gives a least solution. It uses classical logic, so it needs no decidability. The function `Int.leastOfBdd` is the computable form: with `[DecidablePred P]` it returns a subtype element that is a solution and is below each solution. The lemma `Int.coe_leastOfBdd_eq` says that the value does not depend on the bound $b$, and `Int.isLeast_coe_leastOfBdd` states the result with `IsLeast`. The dual names are `Int.exists_greatest_of_bdd` and `Int.greatestOfBdd`.
+**The integers.** The file `Mathlib.Order.Int.LeastGreatest` proves the well-ordering principle for $\mathbb{Z}$ in two forms. The lemma `Int.exists_least_of_bdd` takes a predicate `P : ℤ → Prop`, a lower bound $b$ for the set of solutions and one solution, and it gives a least solution. It uses classical logic, so it needs no decidability. *Proof idea.* Apply the well ordering of $\mathbb{N}$ to the natural numbers $z - b$ for the solutions $z$, as in the proof of the theorem "Integers" in Section 1. The function `Int.leastOfBdd` is the computable form: with `[DecidablePred P]` it returns a subtype element that is a solution and is below each solution. The lemma `Int.coe_leastOfBdd_eq` says that the value does not depend on the bound $b$, and `Int.isLeast_coe_leastOfBdd` states the result with `IsLeast`. The dual names are `Int.exists_greatest_of_bdd` and `Int.greatestOfBdd`.
 
 The file `Mathlib.Order.Int.ConditionallyCompleteOrder` uses `Int.greatestOfBdd` to define `sSup` on `Set ℤ` and to give the instance `Int.instConditionallyCompleteLinearOrder`. The junk value is $0$: `Int.csSup_empty` and `Int.csSup_of_not_bddAbove`. When $s$ is decidable and bounded above by $b$, `Int.csSup_eq_greatestOfBdd` computes `sSup s` as the greatest element. The main fact about $\mathbb{Z}$ is that the supremum is attained.
 

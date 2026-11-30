@@ -8,6 +8,8 @@ modules:
 explains:
   E2: [inf_sSup_eq, iInf_iSup_eq, compl_iSup, Order.Frame.ofMinimalAxioms, CompleteSublattice.mk', CompleteLatticeHom.range, CompleteLatticeHom.setPreimage, map_iSup]
   E1: auto
+lower:
+  "CompleteSublattice.mk'": "a constructor of the structure CompleteSublattice that asks only for closure under sSup and sInf"
 families: []
 requires: [V04.C02, V04.C03]
 reads_with: []
@@ -63,7 +65,7 @@ The lemmas `compl_iInf`, `compl_sSup` and `compl_sInf` are the other forms, and 
 
 **Minimal axioms and transfer.** To prove that a complete lattice is a frame, it is enough to prove one inequality. The structure `Order.Frame.MinimalAxioms` has the single field $a \sqcap \sup s \le \bigsqcup_{b \in s} (a \sqcap b)$, and `Order.Frame.ofMinimalAxioms` builds the frame from it. It defines the missing operations by $a \Rightarrow b = \sup\{c : c \sqcap a \le b\}$ and $a^c = a \Rightarrow \bot$. The structures `Order.Coframe.MinimalAxioms`, `CompleteDistribLattice.MinimalAxioms` and `CompletelyDistribLattice.MinimalAxioms` play the same part for the other classes. The constructors `Function.Injective.frame`, `Function.Injective.completeBooleanAlgebra` and the others transfer a class along an injective map that preserves the operations, and the constructors in the `Equiv` namespace, such as `Equiv.frame`, transfer it along a bijection.
 
-**Complete sublattices.** The file `Mathlib.Order.CompleteSublattice` defines `CompleteSublattice α`: a sublattice of a complete lattice α that is closed under each supremum and each infimum. Closure under the binary operations follows from the infinite conditions, and `CompleteSublattice.mk'` asks only for these.
+**Complete sublattices.** The file `Mathlib.Order.CompleteSublattice` defines `CompleteSublattice α`: a sublattice of a complete lattice α that is closed under each supremum and each infimum. Closure under the binary operations follows from the infinite conditions, and `CompleteSublattice.mk'` asks only for these. Section 10 of this chapter gives the theory of complete sublattices.
 
 *Proof of the claim.* For $x, y$ in the set, $x \sqcup y = \sup\{x, y\}$, and $\{x, y\}$ is a subset of the set, so $x \sqcup y$ is in the set. The infimum is dual. $\square$
 

@@ -7,8 +7,11 @@ modules:
   - Mathlib.Algebra.Order.Group.PosPart
 explains:
   E3: [abs]
-  E2: [abs_nonneg, abs_add_le, abs_sub_comm, abs_le, abs_eq_max_neg, abs_sub_abs_le_abs_sub, abs_abs_sub_abs_le_abs_sub, posPart_sub_negPart, posPart_add_negPart, posPart_def, negPart_def]
+  E2: [abs_nonneg, abs_add_le, abs_sub_comm, abs_le, abs_eq_max_neg, abs_sub_abs_le_abs_sub, abs_abs_sub_abs_le_abs_sub, posPart_sub_negPart, posPart_add_negPart, posPart_def, negPart_def, posPart_inf_negPart_eq_zero]
   E1: auto
+lower:
+  posPart_sub_negPart: "part 2 of the theorem on the positive and negative parts, the decomposition that posPart_add_negPart completes"
+  posPart_inf_negPart_eq_zero: "part 4 of the theorem on the positive and negative parts, the disjointness of the positive and the negative part"
 families: []
 requires: [V04.C01, V01.C04]
 reads_with: ["MIL"]
@@ -144,6 +147,20 @@ Suppose $a \le 0$. Then $a^+ = 0$. Also $0 \le -a$, so $a^- = -a$. So $a^+ - a^-
 
 In each case parts 2, 3 and 4 hold. $\square$
 
+The proof uses the cases $0 \le a$ and $a \le 0$, so it needs a linear order. Parts 2 and 4 hold also in a lattice-ordered group, where the order need not be linear and the group need not be commutative.
+
+**Proposition.** Let $G$ be a group with a lattice order such that the translations on both sides are monotone. Then $a^+ - a^- = a$ and $a^+ \sqcap a^- = 0$ for each $a \in G$.
+
+*Proof.* A translation $x \mapsto c + x$ is monotone with a monotone inverse, so it keeps $\sqcup$ and $\sqcap$. Thus $a + a^- = (a + (-a)) \sqcup (a + 0) = 0 \sqcup a = a^+$, and $a^+ - a^- = a$. In the same way, the translation on the right by $-a^-$ gives $(a^+ \sqcap a^-) - a^- = (a^+ - a^-) \sqcap 0 = a \sqcap 0$. Negation reverses the order, so $-(a \sqcap 0) = (-a) \sqcup 0 = a^-$, and $a \sqcap 0 = -a^-$. So $(a^+ \sqcap a^-) - a^- = -a^-$, and $a^+ \sqcap a^- = 0$. $\square$
+
+::: mathlib
+`posPart_inf_negPart_eq_zero` · `Mathlib.Algebra.Order.Group.PosPart`
+
+The lemma states `a⁺ ⊓ a⁻ = 0` for `[Lattice α] [AddGroup α] [AddLeftMono α] [AddRightMono α]`. The step $a \sqcap 0 = -a^-$ of the proof is `negPart_eq_neg_inf_zero`, and the translation of $\sqcap$ is `inf_sub`.
+
+<?decl posPart_inf_negPart_eq_zero?>
+:::
+
 Parts 2 and 3 give $a^+ = \frac{1}{2}(|a| + a)$ and $a^- = \frac{1}{2}(|a| - a)$ in $\mathbb{R}$, where division by $2$ is available. Part 4 says that the two parts are *disjoint*: at most one of them is not zero. In a lattice-ordered group all four parts still hold, but the proof needs the distributive law of the lattice, because the two cases are not available.
 
 ::: mathlib
@@ -197,7 +214,7 @@ This is part 2 of the reverse triangle inequality, as `||a| - |b|| ≤ |a - b|`.
 ::: mathlib
 `posPart_sub_negPart` · `Mathlib.Algebra.Order.Group.PosPart`
 
-The lemma states `a⁺ - a⁻ = a`, for `[Lattice α] [AddGroup α] [AddLeftMono α]`. It holds in each lattice-ordered group. The disjointness of part 4 is `posPart_inf_negPart_eq_zero : a⁺ ⊓ a⁻ = 0`.
+The lemma states `a⁺ - a⁻ = a`, for `[Lattice α] [AddGroup α] [AddLeftMono α]`. It holds in each lattice-ordered group, by the proposition after the theorem. Its proof uses only the translations on the left, by `add_sup`.
 
 <?decl posPart_sub_negPart?>
 :::
@@ -262,7 +279,7 @@ On `ℝ`, the distance of the metric space is `dist a b = |a - b|`, by `Real.dis
 
 The notation $|x|$ is due to Weierstrass, around 1841, and the triangle inequality for real and complex numbers was standard in the analysis of the nineteenth century. The absolute value in a lattice-ordered group, with the decomposition $a = a^+ - a^-$, is in Birkhoff, *Lattice theory* (1940, 3rd edition 1967), and in the work of Riesz on vector lattices in the 1930s, where the positive and negative parts of a function or a measure come first. The Jordan decomposition of a measure of bounded variation is the same split.
 
-In Mathlib, the first lemmas on the absolute value come from the core library of Lean 3, by Jeremy Avigad, Leonardo de Moura, Mario Carneiro and Johannes Hölzl. The file on positive and negative parts is by Christopher Hoskin and Yaël Dillies.
+In Mathlib, the absolute value and the positive and negative parts are lattice operations on an ordered group.
 
 ### Reference
 

@@ -16,4 +16,10 @@ Section 6 describes the concepts of a relation between objects and attributes, w
 
 Section 7 describes compact elements and compactly generated lattices, the characterisations of the ascending chain condition, the theorem that a modular compactly generated lattice is complemented exactly when it is atomistic, the complete partial orders, and the sets closed under directed or countable suprema.
 
+Section 8 treats the sets that are inaccessible by directed suprema, the complements of the closed sets of Section 7, and proves their duality with closed sets, their tail form, their stability under unions and finite intersections, and their link with compact elements and the Scott topology.
+
+Section 9 proves the main properties of the lower and upper closures of a set and of the closures under countable suprema and countable infima, with the rule that in a frame the countable sup closure of an inf-closed set is inf-closed.
+
+Section 10 gives the theory of complete sublattices, proves that a compactly generated lattice with a set of Boolean generators is the Boolean algebra of the subsets of the generators, and proves that complete lattices are complete partial orders and that the bind operation on partial values is continuous.
+
 The chapter needs partial orders, monotone maps and lattices from Chapters 1 to 3. Chapter 5 removes the hypothesis that every set has a supremum, for the real numbers. The Galois connections of Chapter 6 use complete lattices as their main examples, and the filters of a type, in a later volume, form a complete lattice.

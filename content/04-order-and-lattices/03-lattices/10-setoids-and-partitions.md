@@ -11,6 +11,10 @@ modules:
 explains:
   E2: [Setoid.ker, Setoid.correspondence, Setoid.IsPartition, Setoid.isPartition_classes, Setoid.Partition.orderIso, Partition.Rel, Finpartition, Finpartition.sum_card_parts, Finpartition.IsEquipartition]
   E1: auto
+lower:
+  Partition.Rel: "the relation of being in a common part, the API of the definition Partition, whose classes Section 12 studies through Partition.partOf"
+  Finpartition: "the finite form of Partition, with a Finset of parts, used for the counting results such as Finpartition.sum_card_parts"
+  Finpartition.IsEquipartition: "a condition on a Finpartition, described through Finpartition.isEquipartition_iff_card_parts_eq_average"
 families: []
 requires: [V01, V04.C01, V04.C02]
 reads_with: []

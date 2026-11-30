@@ -7,6 +7,9 @@ modules:
 explains:
   E2: [NonemptyInterval.length, Interval.length, NonemptyInterval.length_add, NonemptyInterval.length_sub, Interval.length_add_le, NonemptyInterval.fst_sub, NonemptyInterval.mul_eq_one_iff, Set.Icc.instCommMonoidWithZero, Set.Icc.mul_le_left, Set.Ioc.instCancelCommMonoid]
   E1: auto
+lower:
+  Set.Icc.instCommMonoidWithZero: "the instance that makes the interval from 0 to 1 a commutative monoid with zero, by Set.Icc.mul_le_left and the closure of the interval under products"
+  Set.Ioc.instCancelCommMonoid: "the instance that makes the half-open interval above 0 and up to 1 a cancellative commutative monoid, with the cancellation of the ordered semiring"
 families: []
 requires: [V04.C07, V04.C08, V01.C04]
 reads_with: []
@@ -57,7 +60,7 @@ The file `Mathlib.Algebra.Order.Interval.Set.Instances` gives algebraic structur
 
 The interval $[0, 1]$ contains $0$ and $1$, and the product of two of its elements is again in it: if $0 \le x \le 1$ and $0 \le y \le 1$, then $0 \le x y \le x \cdot 1 = x \le 1$. So it is a monoid with zero, and the instance `Set.Icc.instCommMonoidWithZero` gives the commutative form. The coercion to $R$ keeps the operations, by `Set.Icc.coe_mul` and `Set.Icc.coe_pow`, and `Set.Icc.coeMonoidWithZeroHom` bundles it as a map of monoids with zero. The inequality in the argument above is `Set.Icc.mul_le_left`, which states $x y \le x$, and `Set.Icc.mul_le_right` states $x y \le y$. The instance `Set.Icc.instIsOrderedMonoid` gives an ordered monoid. In a ring, `Set.Icc.mem_iff_one_sub_mem` states that $t$ is in $[0, 1]$ if and only if $1 - t$ is, and `Set.Icc.one_sub_mem` is one direction. This symmetry is used for convex combinations $t x + (1 - t) y$.
 
-The interval $[0, 1)$ does not contain $1$, so it is only a semigroup with zero, by `Set.Ico.instSemigroupWithZero`, and `Set.Ico.coeMulHom` is the coercion as a map of semigroups. The interval $(0, 1]$ does not contain $0$ but contains $1$. In a strict ordered semiring it is a monoid, and with cancellation in $R$ it is a cancellative commutative monoid, by `Set.Ioc.instCancelCommMonoid`. The interval $(0, 1)$ is a commutative semigroup, by `Set.Ioo.instCommSemigroup`, and `Set.Ioo.one_sub_mem` states that $1 - t$ is in $(0, 1)$ when $t$ is. In the last two cases the multiplication is strictly monotone, by instances such as `Set.Ioc.instMulLeftStrictMono`, because the elements are positive.
+The interval $[0, 1)$ does not contain $1$, so it is only a semigroup with zero, by `Set.Ico.instSemigroupWithZero`, and `Set.Ico.coeMulHom` is the coercion as a map of semigroups. The interval $(0, 1]$ does not contain $0$ but contains $1$. In a strict ordered semiring it is a monoid, and with cancellation in $R$ it is a cancellative commutative monoid, by `Set.Ioc.instCancelCommMonoid`. The proof is short: if $0 < x \le 1$ and $0 < y \le 1$, then $0 < x y$ because a product of positive elements is positive, and $x y \le x \cdot 1 = x \le 1$. The products are the products of $R$, so the cancellation law $x y = x z \Rightarrow y = z$ for $x \ne 0$ comes from $R$, and $0$ is not in the interval. The interval $(0, 1)$ is a commutative semigroup, by `Set.Ioo.instCommSemigroup`, and `Set.Ioo.one_sub_mem` states that $1 - t$ is in $(0, 1)$ when $t$ is. In the last two cases the multiplication is strictly monotone, by instances such as `Set.Ioc.instMulLeftStrictMono`, because the elements are positive.
 
 #### Common errors
 

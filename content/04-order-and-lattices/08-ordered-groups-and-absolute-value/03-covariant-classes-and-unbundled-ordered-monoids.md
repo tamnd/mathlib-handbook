@@ -12,6 +12,8 @@ modules:
 explains:
   E2: [CovariantClass, ContravariantClass, MulLeftMono, MulLeftReflectLE, mul_le_mul', Group.covariant_iff_contravariant, covariant_le_iff_contravariant_lt, MulLECancellable, le_iff_exists_one_le_mul, min_add_max]
   E1: auto
+lower:
+  MulLeftMono: "the abbreviation of CovariantClass for the left multiplication, the unbundled half of IsOrderedMonoid"
 families: []
 requires: [V04.C01, V04.C02, V01.C04]
 reads_with: []

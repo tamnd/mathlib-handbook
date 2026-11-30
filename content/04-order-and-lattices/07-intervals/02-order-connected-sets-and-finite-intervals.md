@@ -10,6 +10,8 @@ explains:
   E3: [Set.OrdConnected, LocallyFiniteOrder]
   E2: [Set.ordConnected_iff, Set.OrdConnected.inter, Set.OrdConnected.preimage_mono, Set.uIcc, Set.mem_uIcc, Set.uIcc_comm, Set.ordConnected_iff_uIcc_subset, Finset.Icc, Finset.mem_Icc, Finset.coe_Icc, Nat.card_Icc, Nat.card_Ico]
   E1: auto
+lower:
+  Finset.Icc: "the finite set given by the field finsetIcc of LocallyFiniteOrder, the finset form of Set.Icc"
 families: []
 requires: [V04.C01, V01.C02]
 reads_with: ["MIL"]
@@ -203,7 +205,7 @@ The file `Mathlib.Order.Interval.Set.OrdConnected` has the instances for the int
 
 The term *convex subset* of an ordered set is in Birkhoff, *Lattice theory*. The intervals as the connected subsets of $\mathbb{R}$ are the base of the intermediate value theorem (Rudin, *Principles*, Theorems 2.47 and 4.23).
 
-In Mathlib, Yury Kudryashov wrote the file on order-connected sets in 2020, and Zhouhang Zhou the file of unordered intervals. Yaël Dillies introduced `LocallyFiniteOrder` and the finite intervals in 2021.
+In Mathlib, the class `LocallyFiniteOrder` gives the finite intervals as `Finset` values.
 
 ### Reference
 
