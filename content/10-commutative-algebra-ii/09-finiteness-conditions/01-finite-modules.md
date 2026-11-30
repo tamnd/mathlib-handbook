@@ -22,8 +22,11 @@ modules:
   - Mathlib.RingTheory.FiniteLength
   - Mathlib.RingTheory.AlgebraTower
 explains:
-  E2: [Module.Finite, Submodule.FG, Module.Finite.trans, Module.Finite.of_exact, Ideal.exists_pow_le_of_le_radical_of_fg, Submodule.CoFG, isFiniteLength_iff_isNoetherian_isArtinian, Module.Basis.smulTower, Module.not_finite_of_infinite_basis]
+  E2: [Submodule.FG, Module.Finite.trans, Module.Finite.of_exact, Ideal.exists_pow_le_of_le_radical_of_fg, Submodule.CoFG, isFiniteLength_iff_isNoetherian_isArtinian, Module.Basis.smulTower, Module.not_finite_of_infinite_basis]
   E1: auto
+lower:
+  Submodule.FG: "the submodule form of Module.Finite, linked to it by Module.Finite.iff_fg"
+  Submodule.CoFG: "an abbreviation for Module.Finite of the quotient module, linked to Submodule.FG by Submodule.range_fg_iff_ker_cofg"
 families: []
 requires: [V07, V09]
 reads_with: []
@@ -46,7 +49,13 @@ The modules of this section hold the definitions, the closure properties under s
 
 #### The two definitions
 
-The module `Mathlib.RingTheory.Finiteness.Defs` holds the definitions. For a submodule `N : Submodule R M`, the proposition `Submodule.FG N` says that there is a finite set $S$ with $N = \operatorname{span}_R S$. The lemma `Submodule.fg_def` states this with a `Set.Finite` set, and `Submodule.fg_iff_exists_fin_generating_family` with a family indexed by `Fin n`. For an ideal, `Ideal.FG` is the same notion. The class `Module.Finite R M` says that the top submodule of $M$ is finitely generated, and `Module.finite_def` is this equivalence. A user of the class usually takes a surjection from a free module: `Module.Finite.exists_fin` gives $n$ and $s : \mathrm{Fin}\ n \to M$ whose span is $M$.
+**Definition (Finitely generated submodule).** A submodule $N$ of an $R$-module $M$ is finitely generated, `Submodule.FG N`, if there is a finite set $S \subseteq M$ with $N = \operatorname{span}_R S$.
+
+This is the form of finiteness that a statement about a submodule uses, and `Module.Finite.iff_fg` moves it to the class `Module.Finite` of the subtype.
+
+- `Submodule.FG`: a submodule is finitely generated when it is the span of a finite set.
+
+The module `Mathlib.RingTheory.Finiteness.Defs` holds the definitions. For a submodule `N : Submodule R M`, the proposition `Submodule.FG N` says that there is a finite set $S$ with $N = \operatorname{span}_R S$. The lemma `Submodule.fg_def` states this with a `Set.Finite` set, and `Submodule.fg_iff_exists_fin_generating_family` with a family indexed by `Fin n`. For an ideal, `Ideal.FG` is the same notion. The class `Module.Finite R M` says that the top submodule of $M$ is finitely generated, and `Module.finite_def` is this equivalence. A user of the class usually takes a surjection from a free module: `Module.Finite.exists_fin` gives $n$ and $s : \mathrm{Fin}\ n \to M$ whose span is $M$. Section 3 of this chapter treats `Module.Finite` in full, with proofs and examples.
 
 The two notions are linked by `Module.Finite.iff_fg : Module.Finite R N ↔ N.FG` for a submodule $N$ seen as a module. So a lemma about `Submodule.FG` and a lemma about `Module.Finite` of a subtype say the same thing, and the library has both forms. Over $\mathbb{Z}$ and $\mathbb{N}$, `Module.Finite.iff_addGroup_fg` and `Module.Finite.iff_addMonoid_fg` connect the class to finitely generated groups and monoids.
 
@@ -102,6 +111,12 @@ The module `Mathlib.RingTheory.Finiteness.Cardinality` compares `Module.Finite` 
 The module `Mathlib.RingTheory.Finiteness.Small` has universe results. If $R$ is $u$-small, then each finitely generated submodule is $u$-small, `Submodule.FG.small`, a finite module is $u$-small, `Module.Finite.small`, and the span of a $u$-small set is $u$-small. These results let a proof move a finite module into a smaller universe.
 
 #### Cofinitely generated submodules
+
+**Definition (Cofinitely generated submodule).** A submodule $S$ of an $R$-module $M$ is cofinitely generated, `Submodule.CoFG S`, if the quotient module $M/S$ is a finite $R$-module.
+
+The definition gives a name to the finiteness of a quotient, so that a statement about kernels of linear maps can use it, as in `Submodule.range_fg_iff_ker_cofg`.
+
+- `Submodule.CoFG`: a submodule is cofinitely generated when its quotient module is finite.
 
 The module `Mathlib.RingTheory.Finiteness.Cofinite` defines `Submodule.CoFG`. A submodule $S \subseteq M$ is cofinitely generated when the quotient $M/S$ is a finite module. The definition is an abbreviation for `Module.Finite R (M ⧸ S)`. Every submodule of a finite module is cofinitely generated, `Submodule.CoFG.of_finite`. A submodule above a cofinitely generated one is again cofinitely generated, `Submodule.CoFG.of_le`. For a linear map $f$, the lemma `Submodule.range_fg_iff_ker_cofg` says that the image is finitely generated if and only if the kernel is cofinitely generated: this is the isomorphism $M/\ker f \cong \operatorname{im} f$. The intersection of two cofinitely generated submodules is cofinitely generated over a Noetherian ring, `Submodule.CoFG.inf`. A complement of a cofinitely generated submodule is finitely generated, `Submodule.CoFG.fg_of_isCompl`.
 

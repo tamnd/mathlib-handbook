@@ -13,6 +13,11 @@ explains:
   E3: [AdicCompletion, IsAdicComplete, AdicCompletion.isAdicComplete, HenselianLocalRing, IsAdicComplete.henselianRing]
   E2: [IsHausdorff, IsPrecomplete, AdicCompletion.of, AdicCompletion.of_injective_iff, AdicCompletion.ofLinearEquiv, AdicCompletion.AdicCauchySequence, IsAdicComplete.le_jacobson, IsHausdorff.of_le_jacobson, HenselianRing, HenselianLocalRing.TFAE, Field.henselian, PowerSeries.instIsAdicCompleteSpanSingletonSetX, AdicCompletion.ofTensorProductEquivOfFiniteNoetherian, AdicCompletion.flat_of_isNoetherian, AdicCompletion.map_exact, AdicCompletion.isLocalRing_of_fg]
   E1: auto
+lower:
+  AdicCompletion.isLocalRing_of_fg: "a first property of AdicCompletion for a local ring, the step to AdicCompletion.isAdicComplete_of_fg"
+  AdicCompletion.map_exact: "part 2 of the theorem on completion over a Noetherian ring, the step to AdicCompletion.flat_of_isNoetherian"
+  Field.henselian: "a trivial case of HenselianLocalRing: the maximal ideal of a field is 0"
+  HenselianRing: "the form of HenselianLocalRing for an ideal in the Jacobson radical; the local case is the main one"
 families: []
 requires: [V10.C02]
 reads_with: ["MIL"]
@@ -96,6 +101,18 @@ The instance `[IsAdicComplete I R] : HenselianRing R I`. The proof defines the N
 
 <?decl IsAdicComplete.henselianRing?>
 :::
+
+**Proposition (Fields are Henselian).** Every field $K$ is a Henselian local ring.
+
+*Proof.* The maximal ideal of $K$ is $0$. If $f(a_0) \in 0$, then $f(a_0) = 0$, and $a = a_0$ is the root. $\square$
+
+In Mathlib this is the instance `Field.henselian`.
+
+**Proposition (The completion of a local ring is local).** Let $(R, \mathfrak m)$ be a local ring with $\mathfrak m$ finitely generated. Then $\hat R = \varprojlim R/\mathfrak m^n$ is a local ring.
+
+*Proof.* Let $K$ be the kernel of the surjection $\hat R \to R/\mathfrak m$. It is a maximal ideal, since $R/\mathfrak m$ is a field. Let $x = (x_n) \notin K$. Each $R/\mathfrak m^n$ is a local ring with maximal ideal $\mathfrak m/\mathfrak m^n$, and $x_n$ is not in it, so $x_n$ is a unit. The inverses $x_n^{-1}$ are compatible, by uniqueness of inverses, and form an inverse of $x$. So every element outside $K$ is a unit, and $K$ is the only maximal ideal. $\square$
+
+In Mathlib this is `AdicCompletion.isLocalRing_of_fg`. Section 4 of this chapter identifies the maximal ideal as $\mathfrak m\hat R$.
 
 **Theorem (Completion over a Noetherian ring).** Let $R$ be Noetherian and $I$ an ideal. Then:
 

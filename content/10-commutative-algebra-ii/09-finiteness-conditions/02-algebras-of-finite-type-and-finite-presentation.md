@@ -9,8 +9,11 @@ modules:
   - Mathlib.RingTheory.Finiteness.FiniteTypeLocal
   - Mathlib.RingTheory.Finiteness.FinitePresentationLocal
 explains:
-  E2: [Algebra.FiniteType, Algebra.FinitePresentation, Algebra.FinitePresentation.of_finiteType, Algebra.FiniteType.isNoetherianRing, Algebra.FinitePresentation.ker_fG_of_surjective, Algebra.EssFiniteType, MonoidAlgebra.finiteType_iff_fg, Algebra.FiniteType.of_span_eq_top_target]
+  E2: [Algebra.FinitePresentation.of_finiteType, Algebra.FiniteType.isNoetherianRing, Algebra.FinitePresentation.ker_fG_of_surjective, Algebra.EssFiniteType, MonoidAlgebra.finiteType_iff_fg, Algebra.FiniteType.of_span_eq_top_target]
   E1: auto
+lower:
+  Algebra.EssFiniteType: "a localization form of Algebra.FiniteType, used for local rings of algebras of finite type"
+  Algebra.FiniteType.of_span_eq_top_target: "the local criterion on the target for Algebra.FiniteType, a companion of Algebra.FiniteType.of_span_eq_top_source"
 families: []
 requires: [V08, V09]
 reads_with: []
@@ -33,7 +36,7 @@ This section covers the definitions, the comparison with the finite modules of S
 
 #### Algebras of finite type
 
-The module `Mathlib.RingTheory.FiniteType` defines the class `Algebra.FiniteType R S`: the top subalgebra of $S$ is finitely generated, that is, $S = R[s_1, \dots, s_n]$ for some $s_i \in S$. The main characterization is `Algebra.FiniteType.iff_quotient_mvPolynomial''`: $S$ is of finite type if and only if there is $n$ and a surjective $R$-algebra map from `MvPolynomial (Fin n) R` onto $S$. The map sends $X_i$ to $s_i$. For noncommutative algebras, `Algebra.FiniteType.iff_quotient_freeAlgebra` uses the free algebra in place of the polynomial ring.
+The module `Mathlib.RingTheory.FiniteType` defines the class `Algebra.FiniteType R S`: the top subalgebra of $S$ is finitely generated, that is, $S = R[s_1, \dots, s_n]$ for some $s_i \in S$. The main characterization is `Algebra.FiniteType.iff_quotient_mvPolynomial''`: $S$ is of finite type if and only if there is $n$ and a surjective $R$-algebra map from `MvPolynomial (Fin n) R` onto $S$. The map sends $X_i$ to $s_i$. For noncommutative algebras, `Algebra.FiniteType.iff_quotient_freeAlgebra` uses the free algebra in place of the polynomial ring. Section 4 of this chapter treats `Algebra.FiniteType` and `Algebra.FinitePresentation` in full, with proofs and examples.
 
 A finite module is an algebra of finite type: module generators also generate the algebra. This is `Module.Finite.finiteType`. The converse fails, since $R[X]$ is of finite type but not a finite $R$-module.
 
@@ -59,7 +62,7 @@ The Hilbert basis theorem of Volume 9 gives `Algebra.FiniteType.isNoetherianRing
 
 For a monoid $M$, the lemma `MonoidAlgebra.finiteType_iff_fg` says that the monoid algebra $R[M]$ is of finite type if and only if $M$ is a finitely generated monoid, for a nontrivial ring $R$. The additive form is `AddMonoidAlgebra.finiteType_iff_fg`, and `MonoidAlgebra.finiteType_iff_group_fg` is the form for groups. One direction is clear: generators $m_1, \dots, m_k$ of $M$ give the algebra generators $m_1, \dots, m_k$ of $R[M]$. For the other direction, a finite set of algebra generators involves finitely many elements of $M$ in their supports, and these elements generate $M$.
 
-The same module has the instance `CommRing.orzechProperty`: every commutative ring has the Orzech property. For a finite module $M$ and a submodule $N$, a surjective linear map $N \to M$ is injective. In particular, a surjective endomorphism of a finite module is injective.
+The same module has the instance `CommRing.orzechProperty`: every commutative ring has the Orzech property. For a finite module $M$ and a submodule $N$, a surjective linear map $N \to M$ is injective. In particular, a surjective endomorphism of a finite module is injective. Section 4 of this chapter gives the proof idea.
 
 #### Finitely presented algebras
 
@@ -89,6 +92,12 @@ The module `Mathlib.RingTheory.FiniteStability` proves that the two properties a
 
 #### Essentially of finite type
 
+**Definition (Essentially of finite type).** An $R$-algebra $S$ is essentially of finite type, `Algebra.EssFiniteType R S`, if there is a finite set $\sigma \subseteq S$ such that $S$ is the localization of the subalgebra $R[\sigma]$ at the elements of $R[\sigma]$ that are units of $S$.
+
+The definition covers the local rings of algebras of finite type, and the results below move it along composition, localization, quotients and base change.
+
+- `Algebra.EssFiniteType`: the algebra is a localization of a finitely generated subalgebra.
+
 The module `Mathlib.RingTheory.EssentialFiniteness` defines `Algebra.EssFiniteType R S`: there is a finite set $\sigma \subseteq S$ such that $S$ is a localization of the subalgebra $R[\sigma]$ at the units of $S$ that lie in it. The unfolded statement is `Algebra.essFiniteType_iff`. A local ring of a variety at a point is the main example: it is a localization of an algebra of finite type, but it is not of finite type.
 
 | Lean name | Statement |
@@ -106,7 +115,9 @@ The last result is the reason for the definition in some proofs: an essentially 
 
 #### Local on the target
 
-The modules `Mathlib.RingTheory.Finiteness.FiniteTypeLocal` and `Mathlib.RingTheory.Finiteness.FinitePresentationLocal` prove that the two properties are local on the spectrum of the target. Let $s \subseteq S$ be a finite set that generates the unit ideal. Then `Algebra.FiniteType.of_span_eq_top_target` says that $S$ is of finite type over $R$ when each localization $S_x$ for $x \in s$ is of finite type over $R$. The finitely presented form is `Algebra.FinitePresentation.of_span_eq_top_target`.
+The modules `Mathlib.RingTheory.Finiteness.FiniteTypeLocal` and `Mathlib.RingTheory.Finiteness.FinitePresentationLocal` prove that the two properties are local on the spectrum of the target. Let $s \subseteq S$ be a finite set that generates the unit ideal. Then `Algebra.FiniteType.of_span_eq_top_target` says that $S$ is of finite type over $R$ when each localization $S_x$ for $x \in s$ is of finite type over $R$. The finitely presented form is `Algebra.FinitePresentation.of_span_eq_top_target`. Section 4 of this chapter proves it, together with the version for the source.
+
+**Proposition.** Let $S$ be an $R$-algebra and let $s \subseteq S$ be a set that generates the unit ideal of $S$. If $S_x$ is of finite type over $R$ for each $x \in s$, then $S$ is of finite type over $R$.
 
 **Proof sketch for finite type.** For each $x \in s$, choose finitely many generators of $S_x$ and write each as $y/x^k$ with $y \in S$. Let $B \subseteq S$ be the subalgebra generated by all these numerators, by the elements of $s$ and by coefficients $c_x$ with $\sum_x c_xx = 1$. For $t \in S$ and $x \in s$, the image of $t$ in $S_x$ is a polynomial in the generators, so $x^{N}t \in B$ for a large $N$. This is `IsLocalization.exists_smul_mem_of_mem_adjoin`. The $x^N$ for $x \in s$ also generate the unit ideal of $B$, so $t = \sum_x d_xx^Nt \in B$. Thus $S = B$. $\square$
 

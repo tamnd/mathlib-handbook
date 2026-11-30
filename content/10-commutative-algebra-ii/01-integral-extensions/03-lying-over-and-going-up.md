@@ -3,10 +3,15 @@ title: Lying over, going up and incomparability
 kind: theory
 modules:
   - Mathlib.RingTheory.IntegralClosure.GoingDown
+  - Mathlib.RingTheory.Invariant.Profinite
 explains:
   E3: [Algebra.IsIntegral.isField_iff_isField, instHasGoingDownOfIsDomainOfFaithfulSMulOfIsIntegralOfIsIntegrallyClosed]
-  E2: [isField_of_isIntegral_of_isField, Algebra.IsIntegral.quotient]
+  E2: [isField_of_isIntegral_of_isField, Algebra.IsIntegral.quotient, Algebra.IsInvariant.isIntegral_of_profinite, Algebra.IsInvariant.exists_smul_of_under_eq_of_profinite, Ideal.Quotient.stabilizerHom_surjective_of_profinite]
   E1: [Ideal.exists_ideal_over_prime_of_isIntegral, Ideal.isMaximal_comap_of_isIntegral_of_isMaximal, Ideal.IsIntegral.under_lt_under, Algebra.HasGoingUp, Algebra.HasGoingUp.of_isIntegral, Algebra.HasGoingDown, Ideal.LiesOver, Ideal.primesOver, Ideal.under]
+lower:
+  Algebra.IsInvariant.isIntegral_of_profinite: "the form of Algebra.IsInvariant.isIntegral for a profinite group that acts continuously; it reduces to the finite quotients"
+  Algebra.IsInvariant.exists_smul_of_under_eq_of_profinite: "the form of Algebra.IsInvariant.exists_smul_of_under_eq for a profinite group, proved from the finite case by compactness"
+  Ideal.Quotient.stabilizerHom_surjective_of_profinite: "the form of Ideal.Quotient.stabilizerHom_surjective for a profinite group, proved from the finite case by a limit of finite sets"
 families: []
 requires: [V06, V07]
 reads_with: ["MIL"]
@@ -108,6 +113,44 @@ The proof needs more than this chapter: one shows that $\mathfrak p_1 B_{\mathfr
 The theorem is an instance of `Algebra.HasGoingDown R S`, with the hypotheses `[IsDomain S] [FaithfulSMul R S] [Algebra.IsIntegral R S] [IsIntegrallyClosed R]`. The name is generated from the statement, as for every unnamed instance. `FaithfulSMul R S` says that `algebraMap R S` is injective.
 
 <?decl instHasGoingDownOfIsDomainOfFaithfulSMulOfIsIntegralOfIsIntegrallyClosed?>
+:::
+
+**Invariants of a profinite group.** Exercises 4 and 5 treat a finite group $G$ of automorphisms of $B$ with $A = B^G$, and Section 4 of this chapter gives the library form of these results. In Galois theory of infinite extensions, $G$ is a profinite group, such as the Galois group of $\overline{\mathbb{Q}}/\mathbb{Q}$. The next three results extend the finite case. In each of them, $G$ is a profinite group that acts on $B$ by ring automorphisms, $A \to B$ has image $B^G$, and the action is continuous for the discrete topology on $B$: the stabilizer of each $b \in B$ is open in $G$. For an open normal subgroup $N$, the finite group $G/N$ acts on $B^N$, with invariants the image of $A$, and $B$ is the union of the rings $B^N$.
+
+**Proposition (Integrality for a profinite group).** Under these hypotheses, $B$ is integral over $A$.
+
+*Proof.* Let $b \in B$. Its stabilizer is open and contains $1$, so it contains an open normal subgroup $N$, because the open normal subgroups of a profinite group form a basis of neighborhoods of $1$. Then $b \in B^N$. The finite group $G/N$ acts on $B^N$ with invariants $A$, so $b$ is integral over $A$ by the finite case (Exercise 4, with a proof in Section 4 of this chapter). $\square$
+
+::: mathlib
+`Algebra.IsInvariant.isIntegral_of_profinite` · `Mathlib.RingTheory.Invariant.Profinite`
+
+The group has `[CompactSpace G] [TotallyDisconnectedSpace G] [IsTopologicalGroup G]`, the ring has `[DiscreteTopology B]`, and continuity is `[ContinuousSMul G B]`. The class `Algebra.IsInvariant A B G` says that the invariants come from $A$.
+
+<?decl Algebra.IsInvariant.isIntegral_of_profinite?>
+:::
+
+**Proposition (Transitivity for a profinite group).** Under these hypotheses, let $\mathfrak q, \mathfrak q'$ be primes of $B$ with the same contraction to $A$. Then $\mathfrak q' = g\mathfrak q$ for some $g \in G$.
+
+*Proof.* For an open normal subgroup $N$, let $C_N$ be the set of $g \in G$ with $g\mathfrak q \cap B^N = \mathfrak q' \cap B^N$. The primes $\mathfrak q \cap B^N$ and $\mathfrak q' \cap B^N$ of $B^N$ have the same contraction to $A$, so the finite case (Exercise 5, with a proof in Section 4 of this chapter) for $G/N$ gives $C_N \ne \emptyset$. The set $C_N$ is a union of cosets of the open subgroup $N$, and so is its complement, so $C_N$ is closed. For $N' \subseteq N$ there is the inclusion $C_{N'} \subseteq C_N$, so the family of the sets $C_N$ has the finite intersection property. Since $G$ is compact, some $g$ lies in every $C_N$. Then $g\mathfrak q$ and $\mathfrak q'$ agree on each $B^N$, and so on their union $B$. $\square$
+
+::: mathlib
+`Algebra.IsInvariant.exists_smul_of_under_eq_of_profinite` · `Mathlib.RingTheory.Invariant.Profinite`
+
+The hypothesis on the contractions is `Ideal.under A P = Ideal.under A Q`, and the conclusion is `∃ g, Q = g • P`. The finite form is `Algebra.IsInvariant.exists_smul_of_under_eq`.
+
+<?decl Algebra.IsInvariant.exists_smul_of_under_eq_of_profinite?>
+:::
+
+**Proposition (Automorphisms of the residue field).** Under these hypotheses, let $\mathfrak q$ be a prime of $B$ over the prime $\mathfrak p$ of $A$. Then every automorphism of $B/\mathfrak q$ over $A/\mathfrak p$ comes from an element of the stabilizer of $\mathfrak q$ in $G$.
+
+*Proof idea.* For a finite group this is `Ideal.Quotient.stabilizerHom_surjective`, described in Section 4 of this chapter. For a profinite group, fix an automorphism $\sigma$. For each open normal subgroup $N$, the automorphism $\sigma$ maps the image of $B^N$ in $B/\mathfrak q$ onto itself, so it restricts to an automorphism of $B^N/(\mathfrak q \cap B^N)$. The finite case for $G/N$ acting on $B^N$ then gives a nonempty finite set of cosets $gN$ that induce $\sigma$ on the image of $B^N$ in $B/\mathfrak q$. These sets form an inverse system over the open normal subgroups. An inverse limit of nonempty finite sets is nonempty, and an element of the limit is an element of $G$ that induces $\sigma$ on all of $B/\mathfrak q$. $\square$
+
+::: mathlib
+`Ideal.Quotient.stabilizerHom_surjective_of_profinite` · `Mathlib.RingTheory.Invariant.Profinite`
+
+The statement is `Function.Surjective (Ideal.Quotient.stabilizerHom Q P G)`, where `Ideal.Quotient.stabilizerHom` is the map from the stabilizer of `Q` to `(B ⧸ Q) ≃ₐ[A ⧸ P] B ⧸ Q`. The proof builds a functor to finite sets and uses that a cofiltered limit of nonempty finite sets is nonempty.
+
+<?decl Ideal.Quotient.stabilizerHom_surjective_of_profinite?>
 :::
 
 ### Examples

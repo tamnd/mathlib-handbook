@@ -5,6 +5,7 @@ modules:
   - Mathlib.RingTheory.Flat.Basic
   - Mathlib.RingTheory.Flat.Tensor
   - Mathlib.RingTheory.Flat.Stability
+  - Mathlib.RingTheory.Flat.CategoryTheory
   - Mathlib.RingTheory.Flat.TorsionFree
   - Mathlib.RingTheory.LocalRing.Module
   - Mathlib.RingTheory.Kaehler.Basic
@@ -13,8 +14,29 @@ modules:
   - Mathlib.RingTheory.Kaehler.JacobiZariski
 explains:
   E3: [Module.Flat, Module.Flat.iff_rTensor_injective', Module.free_of_flat_of_isLocalRing, KaehlerDifferential, KaehlerDifferential.D]
-  E2: [Module.Flat.of_free, Module.Flat.self, Module.Flat.of_projective, Module.Flat.trans, Module.Flat.baseChange, IsLocalization.flat, Module.Flat.localizedModule, Module.Flat.instOfIsDedekindDomainOfIsTorsionFree, Module.Flat.torsion_eq_bot, Module.FaithfullyFlat, Derivation, Derivation.liftKaehlerDifferential, KaehlerDifferential.linearMapEquivDerivation, KaehlerDifferential.ideal, KaehlerDifferential.span_range_derivation, KaehlerDifferential.mvPolynomialBasis, KaehlerDifferential.exact_mapBaseChange_map, KaehlerDifferential.exact_kerCotangentToTensor_mapBaseChange]
+  E2: [Module.Flat.of_free, Module.Flat.self, Module.Flat.of_projective, Module.Flat.trans, Module.Flat.baseChange, IsLocalization.flat, Module.Flat.localizedModule, Module.Flat.instOfIsDedekindDomainOfIsTorsionFree, Module.Flat.torsion_eq_bot, Derivation.liftKaehlerDifferential, KaehlerDifferential.linearMapEquivDerivation, KaehlerDifferential.ideal, KaehlerDifferential.span_range_derivation, KaehlerDifferential.mvPolynomialBasis, Module.Flat.directSum, Module.Flat.iff_characterModule_injective, Module.Flat.iff_lTensor_exact, Module.Flat.iff_lTensor_injective, Module.Flat.iff_lTensor_injective', Module.Flat.iff_rTensor_injective, Module.Flat.iff_rTensor_preserves_injective_linearMap, Module.Flat.lTensor_exact, Module.Flat.of_isLocalizedModule, Module.Flat.of_linearEquiv, Module.Flat.of_retract, Module.Flat.iff_lTensor_preserves_shortComplex_exact, Module.Flat.iff_rTensor_preserves_shortComplex_exact]
   E1: auto
+lower:
+  KaehlerDifferential.linearMapEquivDerivation: "the universal property of KaehlerDifferential.D as an equivalence of modules"
+  KaehlerDifferential.span_range_derivation: "the API of KaehlerDifferential: the image of KaehlerDifferential.D generates it"
+  Module.Flat.of_free: "an instance of Module.Flat for free modules, a case of Module.Flat.directSum"
+  Module.Flat.of_projective: "an instance of Module.Flat for projective modules, from Module.Flat.of_free and Module.Flat.of_retract"
+  Module.Flat.trans: "a stability property of Module.Flat under composition of algebras"
+  Module.Flat.baseChange: "a stability property of Module.Flat under base change"
+  IsLocalization.flat: "a basic example of Module.Flat: a localization of R is flat over R"
+  Module.Flat.directSum: "a stability property of Module.Flat under direct sums"
+  Module.Flat.iff_characterModule_injective: "a criterion for Module.Flat by duality, the step from Baer's criterion to Module.Flat.iff_rTensor_injective'"
+  Module.Flat.iff_lTensor_exact: "a variant of the definition of Module.Flat with exact sequences in place of injective maps"
+  Module.Flat.iff_lTensor_injective: "a variant of Module.Flat.iff_rTensor_injective' with M on the left and only finitely generated ideals"
+  Module.Flat.iff_lTensor_injective': "the form of Module.Flat.iff_rTensor_injective' with M on the left of the tensor product"
+  Module.Flat.iff_rTensor_injective: "a variant of Module.Flat.iff_rTensor_injective' with only finitely generated ideals"
+  Module.Flat.iff_rTensor_preserves_injective_linearMap: "the textbook form of the definition Module.Flat, equivalent to the field of the class"
+  Module.Flat.lTensor_exact: "one direction of Module.Flat.iff_lTensor_exact"
+  Module.Flat.of_isLocalizedModule: "a stability property of Module.Flat under localization, a case of Module.Flat.baseChange"
+  Module.Flat.of_linearEquiv: "a special case of Module.Flat.of_retract for an isomorphism"
+  Module.Flat.of_retract: "a stability property of Module.Flat under direct summands"
+  Module.Flat.iff_lTensor_preserves_shortComplex_exact: "the form of Module.Flat.iff_lTensor_exact in the category ModuleCat R"
+  Module.Flat.iff_rTensor_preserves_shortComplex_exact: "the form of Module.Flat.iff_lTensor_exact in the category ModuleCat R, with M on the right"
 families: []
 requires: [V07, V08, V10.C02]
 reads_with: ["MIL"]
@@ -35,7 +57,7 @@ The second ingredient is the module of Kähler differentials $\Omega_{S/R}$, the
 
 ### Definitions
 
-**Definition (Flat module).** An $R$-module $M$ is flat if for every injective $R$-linear map $N' \to N$, the map $N' \otimes_R M \to N \otimes_R M$ is injective. It is faithfully flat if it is flat and $N \otimes_R M = 0$ implies $N = 0$.
+**Definition (Flat module).** An $R$-module $M$ is flat if for every injective $R$-linear map $N' \to N$, the map $N' \otimes_R M \to N \otimes_R M$ is injective. It is faithfully flat if it is flat and $N \otimes_R M = 0$ implies $N = 0$. Section 11 of this chapter treats faithfully flat modules in full, with the equivalent forms of the definition.
 
 ::: mathlib
 `Module.Flat` · `Mathlib.RingTheory.Flat.Basic`
@@ -46,6 +68,8 @@ The second ingredient is the module of Kähler differentials $\Omega_{S/R}$, the
 :::
 
 **Definition (Derivation).** Let $S$ be an $R$-algebra and $M$ an $S$-module. An $R$-derivation $D : S \to M$ is an $R$-linear map with $D(ab) = aD(b) + bD(a)$. Then $D(r) = 0$ for $r$ in the image of $R$, since $D(1) = D(1 \cdot 1) = 2D(1)$.
+
+Section 10 of this chapter treats derivations in full: their first properties, the Lie bracket, and their relation to lifts into square zero extensions.
 
 **Definition (Kähler differentials).** Let $I$ be the kernel of the multiplication $S \otimes_R S \to S$. The module of Kähler differentials is $\Omega_{S/R} = I/I^2$, an $S$-module, with $d : S \to \Omega_{S/R}$, $ds = 1 \otimes s - s \otimes 1 \bmod I^2$.
 
@@ -66,6 +90,12 @@ The second ingredient is the module of Kähler differentials $\Omega_{S/R}$, the
 :::
 
 ### Theorems and proofs
+
+**Proposition (Universal property).** For an $S$-module $M$, the map $\varphi \mapsto \varphi \circ d$ is an isomorphism of $S$-modules $\operatorname{Hom}_S(\Omega_{S/R}, M) \cong \operatorname{Der}_R(S, M)$. The elements $ds$ generate $\Omega_{S/R}$ as an $S$-module.
+
+*Proof idea.* For $s \otimes t \in S \otimes_R S$, $s \otimes t = st \otimes 1 + s(1 \otimes t - t \otimes 1)$, so $I$ is generated by the elements $1 \otimes t - t \otimes 1$, and $\Omega_{S/R}$ by the $dt$. So $\varphi$ is determined by $\varphi \circ d$. For a derivation $D$, the $S$-linear map $S \otimes_R S \to M$, $s \otimes t \mapsto sD(t)$, kills $I^2$ by the product rule and gives $\varphi$ with $\varphi \circ d = D$. See Matsumura, *Commutative Ring Theory*, Section 25. $\square$
+
+In Mathlib these are `KaehlerDifferential.linearMapEquivDerivation` and `KaehlerDifferential.span_range_derivation`.
 
 **Theorem (Ideal criterion).** $M$ is flat if and only if $I \otimes_R M \to M$ is injective for every ideal $I$, and it is enough to take finitely generated ideals.
 
@@ -91,6 +121,30 @@ The second ingredient is the module of Kähler differentials $\Omega_{S/R}$, the
 <?decl IsLocalization.flat?>
 :::
 
+The ideal criterion has four forms in Mathlib: with $M$ on the left or on the right of the tensor product, and with all ideals or only the finitely generated ones. The two sides agree because $I \otimes_R M \cong M \otimes_R I$, and the finitely generated ideals suffice by the last step of the proof.
+
+**Proposition (Flatness and exact sequences).** $M$ is flat if and only if for every exact sequence $N \xrightarrow{f} N' \xrightarrow{g} N''$, the sequence $M \otimes N \to M \otimes N' \to M \otimes N''$ is exact.
+
+*Proof.* If $M \otimes -$ preserves exact sequences, apply it to $0 \to N' \to N$ to get the definition. Conversely, let $K = f(N) = \ker g$. Right exactness of the tensor product makes $M \otimes K \to M \otimes N' \to M \otimes (N'/K) \to 0$ exact, and $M \otimes N \to M \otimes K$ surjective. As $N'/K \to N''$ is injective, flatness makes $M \otimes (N'/K) \to M \otimes N''$ injective. So the kernel of $M \otimes g$ is the image of $M \otimes K$, which is the image of $M \otimes f$. $\square$
+
+**Proposition (Character module criterion).** Let $M^\vee = \operatorname{Hom}_{\mathbb{Z}}(M, \mathbb{Q}/\mathbb{Z})$. Then $M$ is flat if and only if $M^\vee$ is an injective $R$-module.
+
+*Proof.* For an $R$-module $N$, adjunction gives $(N \otimes_R M)^\vee \cong \operatorname{Hom}_R(N, M^\vee)$, naturally in $N$. The group $\mathbb{Q}/\mathbb{Z}$ is injective and every nonzero group has a nonzero map to it, so a map of groups is injective if and only if its dual is surjective. Hence $N' \otimes M \to N \otimes M$ is injective if and only if $\operatorname{Hom}(N, M^\vee) \to \operatorname{Hom}(N', M^\vee)$ is surjective. The first condition for all injections $N' \to N$ is flatness, and the second is injectivity of $M^\vee$. $\square$
+
+This is the route of Mathlib to the ideal criterion: Baer's criterion tests injectivity of $M^\vee$ on ideals.
+
+**Proposition (Sums, summands and free modules).** A direct sum of flat modules is flat. A retract of a flat module is flat; in particular, a module isomorphic to a flat module is flat. Free modules and projective modules are flat.
+
+*Proof.* The tensor product commutes with direct sums, and a direct sum of injective maps is injective. If $i : N \to M$ and $r : M \to N$ satisfy $r \circ i = \operatorname{id}$, then for an injection $P' \to P$ the map $P' \otimes N \to P \otimes N$ is a retract of the injection $P' \otimes M \to P \otimes M$, so it is injective. The ring $R$ is flat since $P \otimes_R R \cong P$, so a free module, a direct sum of copies of $R$, is flat. A projective module is a direct summand of a free module. $\square$
+
+**Proposition (Base change and composition).** Let $S$ be an $R$-algebra. If $M$ is flat over $R$, then $S \otimes_R M$ is flat over $S$. If $S$ is flat over $R$ and $M$ is an $S$-module that is flat over $S$, then $M$ is flat over $R$.
+
+*Proof.* For an $S$-module $N$, $N \otimes_S (S \otimes_R M) \cong N \otimes_R M$, so an injection of $S$-modules stays injective. For the second claim, $N \otimes_R M \cong (N \otimes_R S) \otimes_S M$ for an $R$-module $N$, and the two steps preserve injections. $\square$
+
+**Proposition (Localization of flat modules).** Let $T \subseteq R$ be multiplicative. If $M$ is flat over $R$, then $T^{-1}M$ is flat over $T^{-1}R$.
+
+*Proof.* $T^{-1}M \cong T^{-1}R \otimes_R M$, so this is a case of base change. $\square$
+
 **Theorem (Flat over a local ring).** Let $(R, \mathfrak m, k)$ be a local ring and $M$ a finitely presented flat $R$-module. Then $M$ is free.
 
 *Proof.* Choose $x_1, \dots, x_n \in M$ whose images form a basis of $M/\mathfrak mM$. By Nakayama (Chapter 2, Section 2) they generate $M$, so there is an exact sequence $0 \to K \to R^n \to M \to 0$, and $K$ is finitely generated because $M$ is finitely presented. Since $M$ is flat, the sequence stays exact after tensoring with $k$: $0 \to K/\mathfrak mK \to k^n \to M/\mathfrak mM \to 0$. (This is the standard fact that $\operatorname{Tor}_1(k, M) = 0$ for flat $M$.) The map $k^n \to M/\mathfrak mM$ is an isomorphism by the choice of the $x_i$, so $K/\mathfrak mK = 0$, and $K = 0$ by Nakayama. So $M \cong R^n$. $\square$
@@ -115,20 +169,7 @@ The second ingredient is the module of Kähler differentials $\Omega_{S/R}$, the
 <?decl KaehlerDifferential.mvPolynomialBasis?>
 :::
 
-**Theorem (Exact sequences).** Let $R \to A \to B$ be ring maps.
-
-1. (First fundamental sequence.) $B \otimes_A \Omega_{A/R} \to \Omega_{B/R} \to \Omega_{B/A} \to 0$ is exact.
-2. (Conormal sequence.) If $B = A/J$, then $J/J^2 \to B \otimes_A \Omega_{A/R} \to \Omega_{B/R} \to 0$ is exact, with the first map $\bar f \mapsto 1 \otimes df$.
-
-*Proof sketch.* (1) $\Omega_{B/R} \to \Omega_{B/A}$ is surjective since both are spanned by the $db$, and its kernel is spanned by the $da$ with $a$ from $A$, which is the image of $B \otimes \Omega_{A/R}$. (2) $\Omega_{B/R}$ is spanned by the $d\bar a$, so the second map is surjective. A $B$-linear map from $\Omega_{B/R}$ to $N$ is a derivation $B \to N$, which is a derivation $A \to N$ that kills $J$; this identifies $\Omega_{B/R}$ with the quotient of $B \otimes \Omega_{A/R}$ by the image of $J$. $\square$
-
-::: mathlib
-`KaehlerDifferential.exact_mapBaseChange_map` · `Mathlib.RingTheory.Kaehler.Basic`
-
-The exactness of $B \otimes_A \Omega_{A/R} \to \Omega_{B/R} \to \Omega_{B/A}$ in the middle. The conormal sequence is `KaehlerDifferential.exact_kerCotangentToTensor_mapBaseChange`, for a surjective `A → B`.
-
-<?decl KaehlerDifferential.exact_mapBaseChange_map?>
-:::
+The two fundamental exact sequences, $B \otimes_A \Omega_{A/R} \to \Omega_{B/R} \to \Omega_{B/A} \to 0$ for a tower $R \to A \to B$ and the conormal sequence $J/J^2 \to B \otimes_A \Omega_{A/R} \to \Omega_{B/R} \to 0$ for $B = A/J$, compute the differentials of a quotient from those of a polynomial ring. Section 10 of this chapter proves them in full.
 
 ### Examples
 
@@ -149,6 +190,25 @@ The folder `Mathlib/RingTheory/Flat/` has the definition and the criteria (`Basi
 The module `Mathlib.RingTheory.Kaehler.TensorProduct` treats base change. For a pushout square of $R \to A$ and $R \to S$ with $B = S \otimes_R A$, the map $S \otimes_R \Omega_{A/R} \to \Omega_{B/S}$ is an isomorphism, `KaehlerDifferential.tensorKaehlerEquivBase`, and `KaehlerDifferential.tensorKaehlerEquiv` is the form $B \otimes_A \Omega_{A/R} \cong \Omega_{B/S}$. The lemma `KaehlerDifferential.isBaseChange` states the same in the language of base change, and the instance `KaehlerDifferential.isLocalizedModule` says that $\Omega_{S^{-1}A/S^{-1}R}$ is the localization of $\Omega_{A/R}$.
 
 The module `Mathlib.RingTheory.Kaehler.JacobiZariski` extends the first exact sequence to the left. For a tower $R \to S \to T$ the connecting map `Algebra.H1Cotangent.δ R S T` goes from $H_1(L_{T/S})$ to $T \otimes_S \Omega_{S/R}$, and the sequence $H_1(L_{T/R}) \to H_1(L_{T/S}) \to T \otimes_S \Omega_{S/R} \to \Omega_{T/R} \to \Omega_{T/S} \to 0$ is exact, by `Algebra.H1Cotangent.exact_map_δ` and `Algebra.H1Cotangent.exact_δ_mapBaseChange`. For a flat $T$ over $S$, `Algebra.H1Cotangent.exact_liftBaseChange_map_of_flat` adds the term $T \otimes_S H_1(L_{S/R})$ on the left. This is the Jacobi Zariski sequence of the naive cotangent complex of Section 6, and the forms for chosen generators are in the namespace of `Algebra.Generators.H1Cotangent.δ`.
+
+The criteria and stability results of this section, as Mathlib states them:
+
+- `Module.Flat.iff_lTensor_injective'`: $M$ is flat if and only if `lTensor M I.subtype` is injective for every ideal $I$.
+- `Module.Flat.iff_lTensor_injective`: the same with only finitely generated ideals.
+- `Module.Flat.iff_rTensor_injective`: the form of the last line with $M$ on the right.
+- `Module.Flat.iff_rTensor_preserves_injective_linearMap`: $M$ is flat if and only if `rTensor M f` is injective for every injective linear map `f`, the definition of the text.
+- `Module.Flat.lTensor_exact`: for flat $M$, `lTensor M` sends an exact pair `f`, `g` to an exact pair.
+- `Module.Flat.iff_lTensor_exact`: the converse, so flatness is equivalent to this property.
+- `Module.Flat.iff_lTensor_preserves_shortComplex_exact`: the form for `M : ModuleCat R`: the functor `tensorLeft M` preserves exact short complexes.
+- `Module.Flat.iff_rTensor_preserves_shortComplex_exact`: the same with `tensorRight M`.
+- `Module.Flat.iff_characterModule_injective`: flatness of $M$ is injectivity of `CharacterModule M`, under the hypothesis `Small.{v} R`.
+- `Module.Flat.directSum`: a direct sum of flat modules is flat.
+- `Module.Flat.of_retract`: if `r ∘ₗ i = LinearMap.id` and $M$ is flat, then $N$ is flat.
+- `Module.Flat.of_linearEquiv`: a module linearly equivalent to a flat module is flat.
+- `Module.Flat.of_free` and `Module.Flat.of_projective`: the instances for free and for projective modules.
+- `Module.Flat.baseChange`: the instance for `TensorProduct R S M` over `S`.
+- `Module.Flat.trans`: flatness of $S$ over $R$ and of $M$ over $S$ gives flatness of $M$ over $R$.
+- `Module.Flat.of_isLocalizedModule`: if `f : M →ₗ[R] Mp` is a localization of a flat module at `S`, then `Mp` is flat over the localized ring `Rp`.
 
 Common errors of a learner:
 

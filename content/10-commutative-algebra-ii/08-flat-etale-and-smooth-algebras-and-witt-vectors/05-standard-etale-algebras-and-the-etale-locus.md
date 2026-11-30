@@ -13,6 +13,14 @@ modules:
 explains:
   E2: [StandardEtalePair, StandardEtalePair.homEquiv, StandardEtalePair.existsUnique_hasMap_of_hasMap_quotient_of_sq_eq_bot, Algebra.etaleLocus_eq_unramifiedLocus_inter_smoothLocus, Algebra.isOpen_etaleLocus, KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale, Algebra.Etale.of_etale_tensorProduct_of_faithfullyFlat, Algebra.FormallyEtale.pi_iff, CommAlgCat.FiniteEtale.equivOfIsSepClosed]
   E1: auto
+lower:
+  StandardEtalePair: "the data behind the class Algebra.IsStandardEtale, a local model of étale algebras and not a main definition: the main notion is Algebra.Etale"
+  StandardEtalePair.homEquiv: "the universal property of the ring of a StandardEtalePair, a direct consequence of the universal properties of a quotient and a localization"
+  Algebra.isOpen_etaleLocus: "a consequence of Algebra.etaleLocus_eq_compl_support and the closedness of the support of a finitely generated module"
+  KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale: "a corollary of the exact sequence KaehlerDifferential.exact_mapBaseChange_map with the vanishing of Omega and H1 for a formally étale map"
+  Algebra.Etale.of_etale_tensorProduct_of_faithfullyFlat: "the combination of Algebra.Smooth.of_smooth_tensorProduct_of_faithfullyFlat and Algebra.Unramified.of_unramified_tensorProduct_of_faithfullyFlat"
+  Algebra.FormallyEtale.pi_iff: "the étale case of the product results Algebra.FormallySmooth.pi_iff and Algebra.FormallyUnramified.pi_iff"
+  CommAlgCat.FiniteEtale.equivOfIsSepClosed: "the base case of the Galois theory of finite étale algebras, over a separably closed field, where it follows from the structure of finite étale algebras over a field in Algebra.FormallyEtale.iff_isSeparable"
 families: []
 requires: [V10.C02, V11]
 reads_with: []
@@ -73,7 +81,7 @@ Let $R \to S \to T$ be a tower with $T$ formally étale over $S$. Then the diffe
 
 #### Descent and products
 
-Let $T$ be a faithfully flat $R$-algebra. The module `Mathlib.RingTheory.Etale.Descent` proves that smoothness, unramifiedness and étaleness of an $R$-algebra $S$ can be checked after base change to $T$. The statements are `Algebra.Smooth.of_smooth_tensorProduct_of_faithfullyFlat`, `Algebra.Unramified.of_unramified_tensorProduct_of_faithfullyFlat`, `Algebra.FormallyUnramified.of_formallyUnramified_tensorProduct_of_faithfullyFlat` and `Algebra.Etale.of_etale_tensorProduct_of_faithfullyFlat`. Each one asks for the property of $T \otimes_R S$ over $T$. The forms for the framework of ring map properties are `RingHom.Etale.codescendsAlong_faithfullyFlat`, `RingHom.Smooth.codescendsAlong_faithfullyFlat` and `RingHom.FormallyUnramified.codescendsAlong_faithfullyFlat`.
+Let $T$ be a faithfully flat $R$-algebra. The module `Mathlib.RingTheory.Etale.Descent` proves that smoothness, unramifiedness and étaleness of an $R$-algebra $S$ can be checked after base change to $T$. The statements are `Algebra.Smooth.of_smooth_tensorProduct_of_faithfullyFlat`, `Algebra.Unramified.of_unramified_tensorProduct_of_faithfullyFlat`, `Algebra.FormallyUnramified.of_formallyUnramified_tensorProduct_of_faithfullyFlat` and `Algebra.Etale.of_etale_tensorProduct_of_faithfullyFlat`. Each one asks for the property of $T \otimes_R S$ over $T$. *Proof idea* for étaleness: an étale algebra is the same as a smooth and unramified one. Section 13 proves the descent of smoothness, with the vanishing of $H_1(L_{S/R})$ and the projectivity of $\Omega_{S/R}$. For unramifiedness, finite type descends by Chapter 9, and $T \otimes_R \Omega_{S/R} \cong \Omega_{(T \otimes_R S)/T} = 0$ gives $\Omega_{S/R} = 0$, since $T$ is faithfully flat. $\square$ The forms for the framework of ring map properties are `RingHom.Etale.codescendsAlong_faithfullyFlat`, `RingHom.Smooth.codescendsAlong_faithfullyFlat` and `RingHom.FormallyUnramified.codescendsAlong_faithfullyFlat`.
 
 For a finite family of $R$-algebras $A_i$, `Algebra.FormallyEtale.pi_iff` says that $\prod_i A_i$ is formally étale if and only if each $A_i$ is. The instance `Algebra.FormallyEtale.instEtaleForallOfFinite` gives the étale version. The proof splits formal étaleness into formal unramifiedness and formal smoothness, and uses the product results for these two properties.
 
@@ -85,7 +93,7 @@ Let $S$ be an $R$-algebra of finite type, $\mathfrak q$ a prime of $S$ over a pr
 
 The category `CommAlgCat.FiniteEtale R` has as objects the $R$-algebras that are finite as modules and étale, with the property `CommAlgCat.finiteEtale` of `CommAlgCat R`. An object is made with `CommAlgCat.FiniteEtale.of`, and an isomorphism from an algebra isomorphism with `CommAlgCat.FiniteEtale.isoMk`. Base change along $R \to S$ is the functor `CommAlgCat.FiniteEtale.baseChange`.
 
-For an $R$-algebra $\Omega$ that is a separably closed field, the fiber functor `CommAlgCat.FiniteEtale.fiber R Ω` sends $S$ to the finite set of $R$-algebra maps $S \to \Omega$. This is the functor of the Galois theory of schemes.
+For a field $\Omega$ that is an $R$-algebra, the fiber functor `CommAlgCat.FiniteEtale.fiber R Ω` sends $S$ to the finite set of $R$-algebra maps $S \to \Omega$. This is the functor of the Galois theory of schemes.
 
 **Theorem.** For a separably closed field $\Omega$, the category of finite étale $\Omega$-algebras is anti-equivalent to the category of finite sets (`CommAlgCat.FiniteEtale.equivOfIsSepClosed`).
 

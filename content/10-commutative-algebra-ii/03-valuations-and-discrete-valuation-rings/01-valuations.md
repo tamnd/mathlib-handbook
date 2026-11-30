@@ -4,10 +4,18 @@ kind: theory
 modules:
   - Mathlib.RingTheory.Valuation.Basic
   - Mathlib.RingTheory.Valuation.Integers
+  - Mathlib.RingTheory.Valuation.Extension
 explains:
   E3: [Valuation, AddValuation, Valuation.map_add, Valuation.IsEquiv, Valuation.integer]
-  E2: [Valuation.map_mul, Valuation.map_neg, Valuation.map_inv, Valuation.map_add_of_distinct_val, Valuation.map_add_le, Valuation.isEquiv_iff_val_le_one, Valuation.supp, Valuation.Integers, Valuation.comap]
+  E2: [Valuation.map_mul, Valuation.map_neg, Valuation.map_inv, Valuation.map_add_of_distinct_val, Valuation.map_add_le, Valuation.isEquiv_iff_val_le_one, Valuation.supp, Valuation.Integers, Valuation.comap, Valuation.IsNontrivial, Valuation.IsEquiv.orderMonoidIso, Valuation.IsEquiv.orderMonoidIso₀, Valuation.HasExtension.mapValueGroup₀_strictMono, Valuation.HasExtension.mapValueGroup₀_uniq]
   E1: auto
+lower:
+  Valuation.supp: "the support of a valuation, a prime ideal; a basic notion with a short proof, not a main result"
+  Valuation.IsNontrivial: "a class that excludes the trivial valuation, a hypothesis for later results"
+  Valuation.IsEquiv.orderMonoidIso: "the comparison of value groups of equivalent valuations, a direct consequence of Valuation.IsEquiv"
+  Valuation.IsEquiv.orderMonoidIso₀: "the form of Valuation.IsEquiv.orderMonoidIso for the value groups with zero"
+  Valuation.HasExtension.mapValueGroup₀_strictMono: "a basic property of the map of value groups Valuation.HasExtension.mapValueGroup₀"
+  Valuation.HasExtension.mapValueGroup₀_uniq: "the uniqueness of the map of value groups Valuation.HasExtension.mapValueGroup₀, a short argument"
 families: []
 requires: [V06, V10.C02]
 reads_with: ["MIL"]
@@ -119,6 +127,46 @@ The ultrametric inequality `v (x + y) ≤ max (v x) (v y)`. The form `Valuation.
 For valuations on a division ring with values in groups with zero: `v.IsEquiv v' ↔ ∀ {x}, v x ≤ 1 ↔ v' x ≤ 1`.
 
 <?decl Valuation.isEquiv_iff_val_le_one?>
+:::
+
+**Value groups, support and nontrivial valuations.** The next results compare the value groups of two valuations, and name the valuations that are not trivial.
+
+**Proposition (Support).** Let $v$ be a valuation on a commutative ring $R$ with values in a nontrivial $\Gamma_0$. Then $\operatorname{supp} v$ is a prime ideal of $R$.
+
+*Proof.* The axioms give $v(0) = 0$, $v(x + y) \le \max(v(x), v(y)) = 0$ for $x, y \in \operatorname{supp} v$, and $v(rx) = v(r) v(x) = 0$. Since $v(1) = 1 \ne 0$, the ideal is proper. If $v(xy) = v(x) v(y) = 0$, then $v(x) = 0$ or $v(y) = 0$, because a linearly ordered monoid with zero has no zero divisors. $\square$
+
+**Definition (Nontrivial valuation).** A valuation $v$ on $R$ is nontrivial if some $x \in R$ has $v(x) \ne 0$ and $v(x) \ne 1$. On a field $K$, this holds if and only if some $x \ne 0$ has $v(x) < 1$, because $v(x^{-1}) = v(x)^{-1}$.
+
+::: mathlib
+`Valuation.IsNontrivial` · `Mathlib.RingTheory.Valuation.Basic`
+
+A class on a valuation, with the field `exists_val_nontrivial`. On a division ring, `Valuation.isNontrivial_iff_exists_lt_one` gives the form with $v(x) < 1$.
+
+<?decl Valuation.IsNontrivial?>
+:::
+
+**Proposition (Equivalent valuations have isomorphic value groups).** Let $v$ and $w$ be equivalent valuations on $R$, with values in linearly ordered commutative groups with zero. Then there is a unique isomorphism of ordered groups from the value group of $v$ to the value group of $w$ that sends $v(r)$ to $w(r)$ for each $r$ with $v(r) \ne 0$. It extends to the value groups with zero.
+
+*Proof.* First, $v(s) = 0$ if and only if $v(s) \le v(0)$, so if and only if $w(s) = 0$. Each element of the value group is a quotient $v(r)/v(s)$ with $v(r), v(s) \ne 0$. Put $\varphi(v(r)/v(s)) = w(r)/w(s)$. Then $v(r)/v(s) \le v(r')/v(s')$ if and only if $v(r s') \le v(r' s)$, if and only if $w(r s') \le w(r' s)$. So $\varphi$ is well defined, injective and preserves the order. It is multiplicative and onto by its form, and the same rule with $v$ and $w$ exchanged gives its inverse. Send $0$ to $0$ for the version with zero. $\square$
+
+::: mathlib
+`Valuation.IsEquiv.orderMonoidIso` · `Mathlib.RingTheory.Valuation.Basic`
+
+From `h : v.IsEquiv w`, the order isomorphism of monoids `h.orderMonoidIso` between the value groups. The form `h.orderMonoidIso₀` acts on the value groups with zero, and `Valuation.IsEquiv.orderMonoidIso₀_spec` says that it sends `v.restrict a` to `w.restrict a`.
+
+<?decl Valuation.IsEquiv.orderMonoidIso?>
+:::
+
+**Proposition (Value groups of an extension).** Let $A$ be an $R$-algebra with valuations $v_R$ on $R$ and $v_A$ on $A$, such that $v_A(x) \le v_A(y)$ if and only if $v_R(x) \le v_R(y)$ for $x, y \in R$. There is a unique map of monoids with zero $m$ from the value group with zero of $v_R$ to that of $v_A$ with $m(v_R(x)) = v_A(x)$ for $x \in R$, and $m$ is strictly increasing.
+
+*Proof.* The valuation $x \mapsto v_A(x)$ on $R$ is equivalent to $v_R$, so the previous proposition gives an order isomorphism onto its value group, which is a subgroup of the value group of $v_A$. This gives $m$, and it is strictly increasing. Each nonzero element is $v_R(r)/v_R(s)$, and a map of monoids with zero sends it to $v_A(r)/v_A(s)$, so $m$ is unique. $\square$
+
+::: mathlib
+`Valuation.HasExtension.mapValueGroup₀_strictMono` · `Mathlib.RingTheory.Valuation.Extension`
+
+The hypothesis is the class `Valuation.HasExtension vR vA` of Section 6. The map is `Valuation.HasExtension.mapValueGroup₀ vR vA`, and `Valuation.HasExtension.mapValueGroup₀_uniq` gives its uniqueness among maps `m` with `m (vR.restrict x) = vA.restrict (algebraMap R A x)`.
+
+<?decl Valuation.HasExtension.mapValueGroup₀_strictMono?>
 :::
 
 ### Examples

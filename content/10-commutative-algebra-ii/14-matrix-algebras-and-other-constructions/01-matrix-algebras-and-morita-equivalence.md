@@ -8,8 +8,12 @@ modules:
   - Mathlib.RingTheory.OrzechProperty
   - Mathlib.RingTheory.RingInvo
 explains:
-  E2: [matrixEquivTensor, Matrix.kroneckerAlgEquiv, Matrix.kroneckerTMulAlgEquiv, MoritaEquivalence, IsMoritaEquivalent, ModuleCat.matrixEquivalence, IsMoritaEquivalent.matrix, OrzechProperty, OrzechProperty.bijective_of_surjective_endomorphism, RingInvo]
+  E2: [matrixEquivTensor, Matrix.kroneckerAlgEquiv, Matrix.kroneckerTMulAlgEquiv, MoritaEquivalence, IsMoritaEquivalent, IsMoritaEquivalent.matrix, OrzechProperty, OrzechProperty.bijective_of_surjective_endomorphism, RingInvo]
   E1: auto
+lower:
+  MoritaEquivalence: "a structure that packages a linear equivalence of module categories; the theorem about it in Mathlib is the matrix case ModuleCat.matrixEquivalence of Section 3, and the theory of progenerators is not yet in the library"
+  IsMoritaEquivalent.matrix: "a corollary of ModuleCat.matrixEquivalence of Section 3 that records the linearity of that equivalence over the base ring"
+  OrzechProperty: "a class that names a property of rings; the results about it are the instances CommRing.orzechProperty and IsNoetherianRing.orzechProperty and the consequence OrzechProperty.bijective_of_surjective_endomorphism"
 families: []
 requires: [V08, V10.C11]
 reads_with: []
@@ -50,6 +54,8 @@ The Kronecker maps send $x \otimes y$ to the Kronecker product `Matrix.kronecker
 
 #### Morita equivalence
 
+**Definition (Morita equivalence).** Let $R$ be a commutative ring and $A$, $B$ two $R$-algebras. A Morita equivalence between $A$ and $B$ is an equivalence between the category of $A$-modules and the category of $B$-modules whose functor is $R$-linear on each set of maps.
+
 The module `Mathlib.RingTheory.Morita.Basic` defines `MoritaEquivalence R A B` for two $R$-algebras $A$ and $B$. It is a structure that holds an equivalence of categories `ModuleCat A ≌ ModuleCat B`, the field `MoritaEquivalence.eqv`, with the condition that the functor is $R$-linear. The predicate `IsMoritaEquivalent R A B` says that such an equivalence exists.
 
 Morita equivalence is an equivalence relation.
@@ -64,7 +70,13 @@ Isomorphic algebras are Morita equivalent, `IsMoritaEquivalent.of_algEquiv`, thr
 
 **Theorem.** Let $R$ be a ring, $\iota$ a nonempty finite type and $i \in \iota$. The functor $M \mapsto M^\iota$ is an equivalence from $R$-modules to $M_\iota(R)$-modules. Its inverse sends $N$ to $E_{ii}N$.
 
-The equivalence is `ModuleCat.matrixEquivalence R i` in `Mathlib.RingTheory.Morita.Matrix`. So $R$ and $M_\iota(R)$ are Morita equivalent over each commutative ring $R_0$ with an algebra map to $R$, `IsMoritaEquivalent.matrix`.
+The equivalence is `ModuleCat.matrixEquivalence R i` in `Mathlib.RingTheory.Morita.Matrix`. Section 3 of this chapter proves this theorem in full.
+
+**Corollary.** Let $R_0$ be a commutative ring with an algebra map to $R$, and let $\iota$ be nonempty and finite. Then $R$ and $M_\iota(R)$ are Morita equivalent over $R_0$.
+
+*Proof.* Choose $i \in \iota$ and take the equivalence of the theorem. Its functor sends an $R$-linear map $f$ to $f$ applied to each entry of a vector. So it commutes with multiplication by elements of $R_0$, and the equivalence is $R_0$-linear. $\square$
+
+This is `IsMoritaEquivalent.matrix`, with the bundled equivalence `moritaEquivalenceMatrix`.
 
 *Proof sketch.* The matrices act on $M^\iota$ by the product of a matrix and a column vector. This is the functor `ModuleCat.toMatrixModCat`. In the other direction, $E_{ii}N$ is a submodule `MatrixModCat.toModuleCatObj` over $R$, with the description `MatrixModCat.mem_toModuleCatObj`. For an $R$-module $M$, the map $x \mapsto E_{ii}(x)$, the vector with $x$ in position $i$, gives $M \cong E_{ii}M^\iota$. This is the unit `MatrixModCat.unitIso`. For an $M_\iota(R)$-module $N$, the map $y \mapsto (E_{ij}y)_j$ gives $N \cong (E_{ii}N)^\iota$, since $\sum_j E_{jj} = 1$. This is the counit `MatrixModCat.counitIso`. $\square$
 
@@ -73,6 +85,8 @@ The equivalence is `ModuleCat.matrixEquivalence R i` in `Mathlib.RingTheory.Mori
 Many properties of rings that are defined through modules are therefore invariant under passage to matrix rings: the property that all modules are projective, the Noetherian property, and simplicity. The library does not yet state these transfers.
 
 #### The Orzech property
+
+**Definition (Orzech property).** A ring $R$ has the Orzech property if for each finitely generated $R$-module $M$ and each submodule $N \subseteq M$, each surjective linear map $N \to M$ is injective.
 
 The class `OrzechProperty R` in `Mathlib.RingTheory.OrzechProperty` says the following: for each finitely generated module $M$ and each submodule $N \subseteq M$, each surjective linear map $N \to M$ is injective. The form for a submodule is `OrzechProperty.injective_of_surjective_of_submodule`, and `orzechProperty_iff` restates the definition.
 

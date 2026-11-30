@@ -7,8 +7,12 @@ modules:
   - Mathlib.RingTheory.DedekindDomain.IntegralClosure
 explains:
   E3: [IsDedekindDomain, Ring.DimensionLEOne, isDedekindDomain_iff_isDiscreteValuationRing_atPrime, integralClosure.isDedekindDomain]
-  E2: [IsDedekindRing, isDedekindDomain_iff, Ideal.IsPrime.isMaximal, IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain, IsLocalization.isDedekindDomain, Ring.DimensionLEOne.of_isIntegral, IsIntegralClosure.isDedekindDomain, integralClosure.isNoetherianRing, IsIntegralClosure.isNoetherianRing]
+  E2: [IsDedekindRing, isDedekindDomain_iff, Ideal.IsPrime.isMaximal, IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain, IsLocalization.isDedekindDomain, Ring.DimensionLEOne.of_isIntegral, IsIntegralClosure.isDedekindDomain, integralClosure.isNoetherianRing, IsIntegralClosure.isNoetherianRing, isDedekindRing_iff]
   E1: auto
+lower:
+  IsDedekindRing: "the form of IsDedekindDomain without the domain condition, used to state results for products; the textbook notion is IsDedekindDomain"
+  isDedekindRing_iff: "the definition of IsDedekindRing for any ring of fractions, a change of the fraction ring"
+  IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain: "one direction of isDedekindDomain_iff_isDiscreteValuationRing_atPrime, which has E3 in this section"
 families: []
 requires: [V10.C01, V10.C02, V10.C03]
 reads_with: ["MIL"]
@@ -51,6 +55,20 @@ A field is a Dedekind domain by this definition. Some books exclude fields. Ever
 `IsDedekindDomain A` is a class that extends `IsDomain A` and `IsDedekindRing A`, and `IsDedekindRing A` extends `IsNoetherianRing A`, `Ring.DimensionLEOne A` and `IsIntegralClosure A A (FractionRing A)`. The definition uses the fraction field `FractionRing A`. The lemma `isDedekindDomain_iff` states the definition for any fraction field `K`, so that the choice does not matter. Fields are Dedekind domains in Mathlib.
 
 <?decl IsDedekindDomain?>
+:::
+
+**Definition (Dedekind ring).** A commutative ring $A$ is a Dedekind ring if it is Noetherian, of dimension at most one, and integrally closed in its total ring of fractions. A Dedekind domain is a Dedekind ring that is a domain. The weaker notion allows finite products of Dedekind domains, such as $\mathbb{Z} \times \mathbb{Z}$.
+
+**Proposition (Choice of the ring of fractions).** Let $K$ be any total ring of fractions of $A$. Then $A$ is a Dedekind ring if and only if $A$ is Noetherian, of dimension at most one, and each $x \in K$ that is integral over $A$ lies in the image of $A$.
+
+*Proof.* Two total rings of fractions of $A$ are isomorphic by a unique isomorphism of $A$-algebras, by the universal property of localization. An isomorphism of $A$-algebras sends elements integral over $A$ to elements integral over $A$, and the image of $A$ to the image of $A$. So the third condition does not depend on the choice of $K$. $\square$
+
+::: mathlib
+`isDedekindRing_iff` · `Mathlib.RingTheory.DedekindDomain.Basic`
+
+The class `IsDedekindRing A` uses `FractionRing A`. The lemma `isDedekindRing_iff` states it for any `K` with `IsFractionRing A K`, with the third condition as `∀ {x : K}, IsIntegral A x → ∃ y, algebraMap A K y = x`.
+
+<?decl isDedekindRing_iff?>
 :::
 
 ### Theorems and proofs

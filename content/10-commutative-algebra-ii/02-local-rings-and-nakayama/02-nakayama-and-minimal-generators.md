@@ -6,8 +6,13 @@ modules:
   - Mathlib.RingTheory.LocalRing.Module
 explains:
   E3: [Submodule.exists_sub_one_mem_and_smul_eq_zero_of_fg_of_le_smul, IsLocalRing.map_mkQ_eq_top]
-  E2: [Submodule.exists_mem_and_smul_eq_self_of_fg_of_le_smul, IsLocalRing.map_mkQ_eq, IsLocalRing.span_eq_top_of_tmul_eq_basis, IsLocalRing.subsingleton_tensorProduct]
+  E2: [Submodule.exists_mem_and_smul_eq_self_of_fg_of_le_smul, IsLocalRing.map_mkQ_eq, IsLocalRing.span_eq_top_of_tmul_eq_basis, IsLocalRing.subsingleton_tensorProduct, IsLocalRing.split_injective_iff_lTensor_residueField_injective, Module.free_of_lTensor_residueField_injective, Module.free_of_maximalIdeal_rTensor_injective]
   E1: auto
+lower:
+  IsLocalRing.subsingleton_tensorProduct: "the Jacobson form of Nakayama's lemma restated with ResidueField R tensor M in place of M/mM"
+  IsLocalRing.split_injective_iff_lTensor_residueField_injective: "a consequence of the theorem on generators IsLocalRing.map_mkQ_eq_top, a step toward the freeness criteria of the same file"
+  Module.free_of_lTensor_residueField_injective: "a freeness criterion from a presentation, a consequence of IsLocalRing.map_mkQ_eq_top"
+  Module.free_of_maximalIdeal_rTensor_injective: "the technical criterion behind Module.free_of_flat_of_isLocalRing, which Chapter 8 treats in full"
 families: []
 requires: [V07, V10.C01]
 reads_with: ["MIL"]
@@ -116,6 +121,42 @@ The space $\mathfrak m/\mathfrak m^2$ is the cotangent space of $R$, and its dim
 For a Noetherian local ring: `Module.rank (ResidueField R) (CotangentSpace R) = (maximalIdeal R).spanRank`. The type `IsLocalRing.CotangentSpace R` is $\mathfrak m/\mathfrak m^2$ as a vector space over the residue field. Both are in a module of Volume 9, Commutative algebra I.
 
 <?decl IsLocalRing.rank_cotangentSpace_eq_spanrank_maximalIdeal?>
+:::
+
+**Freeness over a local ring.** The theorem on generators also decides when a finite module is free. In the library these results use the tensor product $k \otimes_R M$, which is isomorphic to $M/\mathfrak m M$. For a map $l : M \to N$, write $k \otimes l$ for the induced map $k \otimes_R M \to k \otimes_R N$.
+
+**Corollary.** Let $M$ be a finitely generated module over a local ring $(R, \mathfrak m, k)$. Then $k \otimes_R M = 0$ if and only if $M = 0$.
+
+*Proof.* The module $k \otimes_R M$ is isomorphic to $M/\mathfrak m M$. If it is zero, then $\mathfrak m M = M$, and the Jacobson form of Nakayama gives $M = 0$. The converse is clear. $\square$
+
+::: mathlib
+`IsLocalRing.subsingleton_tensorProduct` · `Mathlib.RingTheory.LocalRing.Module`
+
+The statement is `Subsingleton (ResidueField R ⊗[R] M) ↔ Subsingleton M` for `[Module.Finite R M]`. A module is zero exactly when it is a subsingleton.
+
+<?decl IsLocalRing.subsingleton_tensorProduct?>
+:::
+
+**Lemma (Split injections).** Let $(R, \mathfrak m, k)$ be local, let $M$ be finitely generated, let $N$ be finite free, and let $l : M \to N$ be linear. Then $l$ has a left inverse if and only if $k \otimes l$ is injective.
+
+*Proof.* A left inverse $l'$ gives the left inverse $k \otimes l'$ of $k \otimes l$. Conversely, lift a basis of $M/\mathfrak m M$ to $m_1, \ldots, m_r \in M$. By the theorem on generators they generate $M$. Their images $l(m_i)$ are independent in $N/\mathfrak m N$, so extend them by $e_{r+1}, \ldots, e_s \in N$ to elements whose images form a basis of $N/\mathfrak m N$, where $s$ is the rank of $N$. By the theorem these $s$ elements generate $N$, and $s$ generators of a free module of rank $s$ form a basis (Exercise 5). Define $l'$ by $l'(l(m_i)) = m_i$ and $l'(e_j) = 0$. Then $l' \circ l$ fixes each $m_i$, so it is the identity. $\square$
+
+**Lemma (Freeness from a presentation).** Let $(R, \mathfrak m, k)$ be local, and let $N \xrightarrow{f} M \xrightarrow{g} P \to 0$ be exact, with $N$ finitely generated and $M$ finite free. If $k \otimes f$ is injective, then $P$ is free.
+
+*Proof.* Lift a basis of $N/\mathfrak m N$ to generators $n_1, \ldots, n_r$ of $N$. As in the previous proof, the images $f(n_i)$ and suitable $e_{r+1}, \ldots, e_s$ form a basis of $M$. The image of $f$ is the span of the $f(n_i)$. So $P \cong M/f(N)$ is free with the basis of the images of the $e_j$. $\square$
+
+**Proposition (Flatness and freeness).** Let $M$ be a finitely presented module over a local ring $(R, \mathfrak m, k)$. If the map $\mathfrak m \otimes_R M \to M$ is injective, then $M$ is free.
+
+*Proof.* Lift a basis of $M/\mathfrak m M$ to $x_1, \ldots, x_n$, and let $\pi : R^n \to M$ send the basis vector $e_i$ to $x_i$. By the theorem on generators $\pi$ is surjective, and its kernel $K$ is finitely generated, because $M$ is finitely presented. The map $k^n \to M/\mathfrak m M$ is an isomorphism, so $K \subseteq \mathfrak m R^n$. Let $x = \sum a_i e_i \in K$ with $a_i \in \mathfrak m$. The element $\sum a_i \otimes x_i$ of $\mathfrak m \otimes M$ maps to $\pi(x) = 0$, so it is $0$ by the hypothesis. The sequence $\mathfrak m \otimes K \to \mathfrak m \otimes R^n \to \mathfrak m \otimes M \to 0$ is exact, so $(a_1, \ldots, a_n)$ is the image of an element of $\mathfrak m \otimes K$. This says $x \in \mathfrak m K$. So $K = \mathfrak m K$, and Nakayama gives $K = 0$. $\square$
+
+The hypothesis holds for a flat module, so a finitely presented flat module over a local ring is free. Chapter 8 states this result as `Module.free_of_flat_of_isLocalRing`.
+
+::: mathlib
+`Module.free_of_maximalIdeal_rTensor_injective` · `Mathlib.RingTheory.LocalRing.Module`
+
+The hypothesis is the injectivity of `(maximalIdeal R).subtype.rTensor M`, with `[Module.FinitePresentation R M]`. The lemmas `IsLocalRing.split_injective_iff_lTensor_residueField_injective` and `Module.free_of_lTensor_residueField_injective` are the two lemmas above, with `LinearMap.lTensor (ResidueField R)` for $k \otimes l$ and `Function.Exact` for exactness.
+
+<?decl Module.free_of_maximalIdeal_rTensor_injective?>
 :::
 
 ### Examples

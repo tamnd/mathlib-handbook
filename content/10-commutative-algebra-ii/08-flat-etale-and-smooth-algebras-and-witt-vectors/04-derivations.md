@@ -11,6 +11,8 @@ modules:
 explains:
   E2: [Derivation.leibniz_pow, Derivation.leibniz_inv, Derivation.eqOn_adjoin, Derivation.commutator_apply, Derivation.apply_eval_eq, derivationToSquareZeroEquivLift, DualNumber.ideal_trichotomy]
   E1: auto
+lower:
+  derivationToSquareZeroEquivLift: "the full form of derivationToSquareZeroOfLift: the bijection between derivations into a square zero ideal and lifts of algebra maps"
 families: []
 requires: [V07, V10.C02]
 reads_with: []
@@ -91,7 +93,11 @@ Let $B$ be an $R$-algebra and $I$ an ideal of $B$ with $I^2 = 0$. Let $A$ be an 
 $$f_1(ab) - f_2(ab) = f_1(a)\big(f_1(b) - f_2(b)\big) + f_2(b)\big(f_1(a) - f_2(a)\big),$$
 and since $I^2 = 0$, the products of $I$ with $f_1(a)$ and with $f_2(a)$ agree. So $I$ is an $A$-module through either lift, and the right side is $a\,(f_1 - f_2)(b) + b\,(f_1 - f_2)(a)$.
 
-When $A \to B$ is the algebra map of a tower $R \to A \to B$, `derivationToSquareZeroEquivLift` is the full correspondence: the $R$-derivations $A \to I$ are in bijection with the lifts $A \to B$ of the canonical map $A \to B/I$. The two directions are `derivationToSquareZeroOfLift` and `liftOfDerivationToSquareZero`. This bijection is the bridge from derivations to the infinitesimal lifting criteria of Section 2: a formally unramified algebra has at most one lift, so each derivation into a square zero ideal is $0$.
+**Proposition.** Let $R \to A \to B$ be a tower of commutative rings and $I$ an ideal of $B$ with $I^2 = 0$. Then the map $f \mapsto f - \iota$, where $\iota : A \to B$ is the algebra map, is a bijection from the $R$-algebra maps $f : A \to B$ that lift the canonical map $A \to B/I$ to the $R$-derivations $A \to I$ (`derivationToSquareZeroEquivLift`).
+
+*Proof.* The computation above, with $f_1 = f$ and $f_2 = \iota$, shows that $f - \iota$ is a derivation into $I$, and it vanishes on the image of $R$. Conversely, for a derivation $d : A \to I$, put $f = \iota + d$. Then $f(ab) = ab + a\,d(b) + b\,d(a)$, and $(a + d(a))(b + d(b)) = ab + a\,d(b) + b\,d(a) + d(a)d(b)$ with $d(a)d(b) \in I^2 = 0$. So $f$ is multiplicative, it is $R$-linear, and it lifts $A \to B/I$. The two maps are inverse. $\square$
+
+The two directions are `derivationToSquareZeroOfLift` and `liftOfDerivationToSquareZero`. This bijection is the bridge from derivations to the infinitesimal lifting criteria of Section 2: a formally unramified algebra has at most one lift, so each derivation into a square zero ideal is $0$.
 
 #### Dual numbers
 

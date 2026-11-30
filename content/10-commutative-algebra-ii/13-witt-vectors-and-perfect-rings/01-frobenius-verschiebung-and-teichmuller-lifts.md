@@ -13,8 +13,13 @@ modules:
   - Mathlib.RingTheory.WittVector.InitTail
   - Mathlib.RingTheory.WittVector.MulCoeff
 explains:
-  E2: [wittStructureInt, wittStructureInt_existsUnique, WittVector.IsPoly, WittVector.frobenius, WittVector.coeff_frobenius_charP, WittVector.verschiebung, WittVector.frobenius_verschiebung, WittVector.teichmuller, WittVector.init, WittVector.nth_mul_coeff]
+  E2: [wittStructureInt_existsUnique, WittVector.IsPoly, WittVector.frobenius, WittVector.coeff_frobenius_charP, WittVector.verschiebung, WittVector.frobenius_verschiebung, WittVector.teichmuller, WittVector.init, WittVector.nth_mul_coeff]
   E1: auto
+lower:
+  WittVector.IsPoly: "a tool class for the ghost argument; its main use is the extensionality lemma WittVector.IsPoly.ext of Section 5, and the class itself has no theorem of its own"
+  WittVector.frobenius_verschiebung: "an identity between two operations that follows in three lines from WittVector.IsPoly.ext and the ghost components of WittVector.frobenius and WittVector.verschiebung"
+  WittVector.teichmuller: "the multiplicative section of the zeroth coordinate; its properties are one-line ghost computations, and the main result about it is the expansion WittVector.dvd_sub_sum_teichmuller_iterateFrobeniusEquiv_coeff of Section 6"
+  WittVector.init: "a helper for proofs about coordinates: it truncates a Witt vector to its first n coordinates, as WittVector.truncate does in TruncatedWittVector"
 families: []
 requires: [V10.C08]
 reads_with: []
@@ -51,11 +56,15 @@ This is `wittStructureInt_existsUnique` in `Mathlib.RingTheory.WittVector.Struct
 
 *Proof sketch.* Over $\mathbb{Q}$, the polynomial $w_n$ has the form $p^nX_n + (\text{terms in } X_0, \dots, X_{n-1})$. So the equations can be solved for $\varphi_n$ by recursion, with a division by $p^n$. This gives `wittStructureRat`, with the recursion `wittStructureRat_rec`. The hard step is to show that the coefficients are integers. The key congruence is `C_p_pow_dvd_aeval_rename_wittPolynomial_sub_sum`: the difference between the right side and the known part of the left side is divisible by $p^n$ over $\mathbb{Z}$. Then `map_wittStructureInt` identifies the integer family with the rational one. $\square$
 
+Section 5 of this chapter defines `wittStructureInt` in full and proves that its coefficients are integers.
+
 For $\Phi = X_0 + X_1$ and $\Phi = X_0X_1$ this gives the addition and multiplication polynomials `WittVector.wittAdd` and `WittVector.wittMul` of Chapter 8. The lemma `wittStructureInt_vars` says that $\varphi_n$ uses only the variables $X_{i,k}$ with $k \le n$. So the first $n + 1$ coordinates of a sum or product depend only on the first $n + 1$ coordinates of the inputs.
 
 #### Polynomial functions and the ghost argument
 
-A function $f$ that is defined for each ring $R$, with $f : W(R) \to W(R)$, is polynomial if there are integer polynomials $\varphi_n$ with $f(x)_n = \varphi_n(x_0, x_1, \dots)$ for all $R$ and $x$. The class `WittVector.IsPoly p f` in `Mathlib.RingTheory.WittVector.IsPoly` states this, and `WittVector.IsPoly₂` is the form for two arguments. Instances are provided for $0$, $1$, negation, addition and multiplication, and for compositions, `WittVector.IsPoly.comp` and `WittVector.IsPoly₂.comp`.
+**Definition (Polynomial function).** A family of functions $f : W(R) \to W(R)$, one for each ring $R$, is polynomial if there are integer polynomials $\varphi_n$ with $f(x)_n = \varphi_n(x_0, x_1, \dots)$ for all $R$ and $x$.
+
+The class `WittVector.IsPoly p f` in `Mathlib.RingTheory.WittVector.IsPoly` states this, and `WittVector.IsPoly₂` is the form for two arguments. Instances are provided for $0$, $1$, negation, addition and multiplication, and for compositions, `WittVector.IsPoly.comp` and `WittVector.IsPoly₂.comp`.
 
 Two facts make the class useful.
 
@@ -89,17 +98,25 @@ The module `Mathlib.RingTheory.WittVector.Identities` proves the relations betwe
 | `WittVector.coeff_p` | $p = (0, 1, 0, 0, \dots)$ | characteristic $p$ |
 | `WittVector.mul_charP_coeff_succ` | $(px)_{i+1} = x_i^p$ | characteristic $p$ |
 
-The first identity follows from the ghost argument: $w_n(FVx) = w_{n+1}(Vx) = p\,w_n(x) = w_n(px)$. In characteristic $p$, the second and third give multiplication by $p$ as the shift with $p$-th powers: $px = (0, x_0^p, x_1^p, \dots)$. The lemma `WittVector.verschiebung_zmod` gives $V(x) = px$ over $\mathbb{Z}/p$.
+**Proposition.** For each ring $R$ and $x \in W(R)$, $F(V(x)) = px$.
+
+*Proof.* Both sides are polynomial functions of $x$. So by `WittVector.IsPoly.ext` it is enough to compare the ghost components. They are $w_n(FVx) = w_{n+1}(Vx) = p\,w_n(x) = w_n(px)$. $\square$
+
+In characteristic $p$, the second and third give multiplication by $p$ as the shift with $p$-th powers: $px = (0, x_0^p, x_1^p, \dots)$. The lemma `WittVector.verschiebung_zmod` gives $V(x) = px$ over $\mathbb{Z}/p$. Section 5 proves the second identity of the table with the ghost principle.
 
 #### Teichmüller lifts
 
-The module `Mathlib.RingTheory.WittVector.Teichmuller` defines `WittVector.teichmuller p : R →* 𝕎 R`. Its coordinates are $r, 0, 0, \dots$, by `WittVector.teichmuller_coeff_zero` and `WittVector.teichmuller_coeff_pos`, and its ghost components are $r^{p^n}$, `WittVector.ghostComponent_teichmuller`. The map is multiplicative, but not additive. It is a section of the zeroth coordinate `WittVector.constantCoeff`, which is a ring map onto $R$.
+**Definition (Teichmüller lift).** For $r \in R$, the Teichmüller lift $[r] \in W(R)$ is the Witt vector $(r, 0, 0, \dots)$.
+
+The module `Mathlib.RingTheory.WittVector.Teichmuller` defines `WittVector.teichmuller p : R →* 𝕎 R`. Its coordinates are $r, 0, 0, \dots$, by `WittVector.teichmuller_coeff_zero` and `WittVector.teichmuller_coeff_pos`, and its ghost components are $r^{p^n}$, `WittVector.ghostComponent_teichmuller`. The map is multiplicative, but not additive. The reason is that the ghost components $r^{p^n}$ are multiplicative in $r$, and the ghost argument turns this into $[rs] = [r][s]$. It is a section of the zeroth coordinate `WittVector.constantCoeff`, which is a ring map onto $R$.
 
 **Theorem.** Let $R$ be a perfect ring of characteristic $p$ and $x \in W(R)$. For each $n$, $x - \sum_{i \le n} [x_i^{p^{-i}}]p^i$ is divisible by $p^{n+1}$.
 
-This is `WittVector.dvd_sub_sum_teichmuller_iterateFrobeniusEquiv_coeff` in `Mathlib.RingTheory.WittVector.TeichmullerSeries`. The proof uses `WittVector.teichmuller_mul_pow_coeff`: the only nonzero coordinate of $[r]p^n$ is $r^{p^n}$ in position $n$. So $[x_i^{p^{-i}}]p^i$ has coordinate $x_i$ in position $i$, and a sum of Witt vectors with disjoint supports is computed coordinate by coordinate, `WittVector.sum_coeff_eq_coeff_sum`.
+This is `WittVector.dvd_sub_sum_teichmuller_iterateFrobeniusEquiv_coeff` in `Mathlib.RingTheory.WittVector.TeichmullerSeries`. The proof uses `WittVector.teichmuller_mul_pow_coeff`: the only nonzero coordinate of $[r]p^n$ is $r^{p^n}$ in position $n$. So $[x_i^{p^{-i}}]p^i$ has coordinate $x_i$ in position $i$, and a sum of Witt vectors with disjoint supports is computed coordinate by coordinate, `WittVector.sum_coeff_eq_coeff_sum`. Section 6 of this chapter gives the full proof.
 
 #### Initial segments and the product formula
+
+**Definition (Initial segment).** For $x \in W(R)$ and $n \in \mathbb{N}$, the initial segment $\operatorname{init}_n(x)$ is the Witt vector with coordinates $x_0, \dots, x_{n-1}, 0, 0, \dots$.
 
 The module `Mathlib.RingTheory.WittVector.InitTail` defines `WittVector.init n x`, which keeps the first $n$ coordinates and puts $0$ in the others, and `WittVector.tail n x`, which keeps the other coordinates. Their sum is $x$, `WittVector.init_add_tail`. The lemmas `WittVector.init_add` and `WittVector.init_mul` say that `init n` of a sum or product depends only on `init n` of the inputs. A tactic, init_ring, proves these statements.
 

@@ -9,6 +9,8 @@ modules:
 explains:
   E2: [FormalGroup, FormalGroup.Xzero_eq_X, FormalGroup.𝔾ₘ, FormalGroup.Point, IsAzumaya, IsAzumaya.matrix, IsAzumaya.id, Algebra.IsCentral.instIsAzumaya]
   E1: auto
+lower:
+  IsAzumaya.id: "the trivial example of IsAzumaya, the base ring over itself; it is the case of size one of IsAzumaya.matrix"
 families: []
 requires: [V08, V09, V10.C09]
 reads_with: []
@@ -73,6 +75,8 @@ Other characterizations exist in the literature: $A$ is Azumaya when it is centr
 | `Algebra.IsCentral.instIsAzumaya` | a free Azumaya algebra is central |
 
 The module `Mathlib.Algebra.Azumaya.Basic` has the first two results and the transport `IsAzumaya.of_AlgEquiv`, with the compatibility `IsAzumaya.mulLeftRight_comp_congr` of the map with an isomorphism. The module `Mathlib.Algebra.Azumaya.Matrix` has `IsAzumaya.matrix`. The inverse of the map for matrices is `AlgHom.mulLeftRightMatrix_inv`, and `AlgHom.mulLeftRightMatrix.inv_comp` and `AlgHom.mulLeftRightMatrix.comp_inv` say that it is a two sided inverse.
+
+**Proof of `IsAzumaya.id`.** The module $R$ is free of rank $1$, so it is finite, projective and faithful. The map $R \otimes_R R^{\mathrm{op}} \to \operatorname{End}_R(R)$ sends $r \otimes s$ to multiplication by $rs$. Under the isomorphisms $R \otimes_R R^{\mathrm{op}} \cong R$ and $\operatorname{End}_R(R) \cong R$, it is the identity of $R$, so it is bijective. $\square$
 
 **Proof sketch of `IsAzumaya.matrix`.** The algebra $M_n(R)$ is free of rank $n^2$, so it is finite, projective and faithful. Let $E_{ij}$ be the matrix units. The map sends $E_{ij} \otimes E_{kl}$ to the endomorphism $X \mapsto E_{ij}XE_{kl}$, which sends $E_{jk}$ to $E_{il}$ and the other matrix units to $0$. These $n^4$ endomorphisms are the elementary maps for the basis $(E_{ij})$ of $M_n(R)$. So the map sends a basis of $M_n(R) \otimes_R M_n(R)^{\mathrm{op}}$ to a basis of $\operatorname{End}_R(M_n(R))$, and it is bijective. $\square$
 

@@ -18,6 +18,9 @@ modules:
 explains:
   E2: [PrimeSpectrum.comap, PrimeSpectrum.preimage_comap_zeroLocus, Ideal.primeSpectrumQuotientOrderIsoZeroLocus, Polynomial.isOpenMap_comap_C, Module.freeLocus, Module.isOpen_freeLocus, Module.rankAtStalk, PrimeSpectrum.isConstructible_comap_image, PrimeSpectrum.isOpenMap_comap_of_hasGoingDown_of_finitePresentation, MaximalSpectrum]
   E1: auto
+lower:
+  PrimeSpectrum.comap: "the map of spectra of a ring map, the basic construction of the API; its topological properties are in Section 6 of this chapter"
+  Polynomial.isOpenMap_comap_C: "the case of one variable of MvPolynomial.isOpenMap_comap_C and a direct corollary of Polynomial.image_comap_C_basicOpen"
 families: []
 requires: [V09, V10.C01, V10.C07]
 reads_with: []
@@ -42,6 +45,8 @@ This section describes the map of spectra and its first properties, the images f
 
 The map `PrimeSpectrum.comap f` in `Mathlib.RingTheory.Spectrum.Prime.RingHom` sends $\mathfrak q$ to `Ideal.comap f q`, `PrimeSpectrum.comap_asIdeal`. It is functorial, `PrimeSpectrum.comap_id` and `PrimeSpectrum.comap_comp`, and a ring isomorphism gives the order isomorphism `PrimeSpectrum.comapEquiv`.
 
+**Definition (Map of spectra).** Let $f : R \to S$ be a ring map. The map $f^* : \operatorname{Spec} S \to \operatorname{Spec} R$ sends a prime $\mathfrak q$ of $S$ to the prime $f^{-1}(\mathfrak q)$ of $R$. It is the map `PrimeSpectrum.comap f`, and it turns a question about the primes of $S$ over a prime of $R$ into a question about a fiber.
+
 1. `PrimeSpectrum.preimage_comap_zeroLocus`: the preimage of $V(s)$ is $V(f(s))$. So the map is continuous, `PrimeSpectrum.continuous_comap`.
 2. `PrimeSpectrum.mem_range_comap_iff`: $\mathfrak p$ is in the image if and only if $f^{-1}(f(\mathfrak p)S) = \mathfrak p$.
 3. `Ideal.primeSpectrumQuotientOrderIsoZeroLocus`: the primes of $R/I$ are the primes of $V(I)$, and `PrimeSpectrum.isClosedEmbedding_comap_of_surjective` gives the closed embedding.
@@ -61,6 +66,10 @@ The module `Mathlib.RingTheory.Spectrum.Prime.Polynomial` treats $C : R \to R[x]
 2. `Polynomial.isOpenMap_comap_C`: so the map $\operatorname{Spec} R[x] \to \operatorname{Spec} R$ is open. The form for several variables is `MvPolynomial.isOpenMap_comap_C`.
 3. `Polynomial.isCompact_image_comap_of_monic`: for a monic $g$, the image of $V(g) \setminus V(f)$ is compact, and `Polynomial.isOpen_image_comap_of_monic` says that it is open.
 4. `PrimeSpectrum.exists_image_comap_of_finite_of_free`: for a finite free quotient, the image of $V(s) \setminus V(f)$ is open, by the characteristic polynomial criterion `isNilpotent_tensor_residueField_iff`.
+
+**Proposition.** The map $\operatorname{Spec} R[x] \to \operatorname{Spec} R$ given by $C : R \to R[x]$ is open. The image of $D(g)$ is the complement of $V$ of the set of coefficients of $g$. These are `Polynomial.isOpenMap_comap_C` and `Polynomial.image_comap_C_basicOpen`.
+
+*Proof.* The primes of $R[x]$ over $\mathfrak p$ correspond to the primes of the fiber $\kappa(\mathfrak p)[x]$. So $\mathfrak p$ is in the image of $D(g)$ if and only if the image $\bar g$ of $g$ in $\kappa(\mathfrak p)[x]$ is outside some prime, that is, $\bar g$ is not nilpotent. Since $\kappa(\mathfrak p)[x]$ is a domain, this holds if and only if $\bar g \neq 0$, that is, some coefficient of $g$ is not in $\mathfrak p$. So the image of each $D(g)$ is open. The sets $D(g)$ form a basis, and the image of a union is the union of the images, so the map is open. $\square$
 
 The module `Mathlib.RingTheory.Spectrum.Prime.IsOpenComapC` has an older proof of the openness, with the set `AlgebraicGeometry.Polynomial.imageOfDf`. The module `Mathlib.RingTheory.Spectrum.Prime.TensorProduct` defines `PrimeSpectrum.tensorProductTo`, the map $\operatorname{Spec}(S \otimes_R T) \to \operatorname{Spec} S \times \operatorname{Spec} T$. It is continuous, and it is an embedding when $R \to T$ is surjective on stalks, `PrimeSpectrum.isEmbedding_tensorProductTo_of_surjectiveOnStalks`.
 

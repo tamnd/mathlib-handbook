@@ -8,8 +8,10 @@ modules:
   - Mathlib.RingTheory.DedekindDomain.Ideal.Basic
 explains:
   E3: [FractionalIdeal, IsFractional, FractionalIdeal.mul_inv_cancel_iff, isDedekindDomain_iff_mul_inv_cancel, FractionalIdeal.semifield]
-  E2: [FractionalIdeal.coeIdeal, FractionalIdeal.spanSingleton, FractionalIdeal.inv_eq, FractionalIdeal.mem_inv_iff, FractionalIdeal.spanSingleton_inv, FractionalIdeal.spanSingleton_mul_inv, FractionalIdeal.fg_of_isUnit, FractionalIdeal.isFractional_of_fg, FractionalIdeal.exists_eq_spanSingleton_mul, FractionalIdeal.coeIdeal_mul_inv, FractionalIdeal.mul_inv_cancel_iff_isUnit, FractionalIdeal.not_inv_le_one_of_ne_bot]
+  E2: [FractionalIdeal.coeIdeal, FractionalIdeal.spanSingleton, FractionalIdeal.inv_eq, FractionalIdeal.mem_inv_iff, FractionalIdeal.spanSingleton_inv, FractionalIdeal.spanSingleton_mul_inv, FractionalIdeal.fg_of_isUnit, FractionalIdeal.isFractional_of_fg, FractionalIdeal.exists_eq_spanSingleton_mul, FractionalIdeal.coeIdeal_mul_inv, FractionalIdeal.mul_inv_cancel_iff_isUnit, FractionalIdeal.not_inv_le_one_of_ne_bot, FractionalIdeal.isNoetherian]
   E1: auto
+lower:
+  FractionalIdeal.isNoetherian: "a short lemma that fractional ideals over a Noetherian domain are Noetherian modules, a tool for the invertibility theorem"
 families: []
 requires: [V07, V10.C02, V10.C03]
 reads_with: ["MIL"]
@@ -82,6 +84,18 @@ The product has the denominator $dd'$, and $(x)(y) = (xy)$. The inverse is a fra
 An invertible fractional ideal, `IsUnit I`, has finitely generated underlying submodule. The lemma `FractionalIdeal.mul_inv_cancel_iff_isUnit` connects `IsUnit I` with `I * I⁻¹ = 1`.
 
 <?decl FractionalIdeal.fg_of_isUnit?>
+:::
+
+**Lemma (Fractional ideals over a Noetherian domain).** Let $A$ be a Noetherian domain. Then each fractional ideal $I$ of $A$ is a Noetherian $A$-module, and so it is finitely generated.
+
+*Proof.* Choose $d \ne 0$ in $A$ with $dI \subseteq A$. Multiplication by $d$ is an injective map of $A$-modules from $I$ to the ideal $dI$ of $A$, since $K$ is a field. A submodule of the Noetherian module $A$ is Noetherian, and a module isomorphic to a Noetherian module is Noetherian. $\square$
+
+::: mathlib
+`FractionalIdeal.isNoetherian` · `Mathlib.RingTheory.FractionalIdeal.Operations`
+
+For a Noetherian domain `R₁` with fraction field `K`, each `I : FractionalIdeal (nonZeroDivisors R₁) K` gives `IsNoetherian R₁ I`. The converse direction, from finitely generated to fractional, is `FractionalIdeal.isFractional_of_fg`.
+
+<?decl FractionalIdeal.isNoetherian?>
 :::
 
 **Lemma (Inverse and localization).** Let $I$ be a finitely generated fractional ideal and $S \subseteq A$ a multiplicative subset with $0 \notin S$. Then $S^{-1}(I^{-1}) = (S^{-1}I)^{-1}$ in $K$, the inverse on the right being over $S^{-1}A$.
