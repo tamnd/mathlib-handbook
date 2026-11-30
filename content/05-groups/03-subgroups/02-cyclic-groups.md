@@ -11,8 +11,19 @@ modules:
   - Mathlib.GroupTheory.SpecificGroups.Cyclic
 explains:
   E3: [IsCyclic]
-  E2: [Subgroup.zpowers, Subgroup.mem_zpowers_iff, Subgroup.zpowers_eq_closure, Subgroup.isCyclic, IsCyclic.exists_generator, IsCyclic.commGroup, Subgroup.map, Subgroup.comap, Subgroup.closure_induction]
+  E2: [Subgroup.zpowers, Subgroup.mem_zpowers_iff, Subgroup.zpowers_eq_closure, Subgroup.isCyclic, IsCyclic.exists_generator, IsCyclic.commGroup, Subgroup.map, Subgroup.comap, Subgroup.closure_induction, IsCyclic.exponent_eq_card, IsCyclic.exponent_eq_zero_of_infinite, IsCyclic.iff_exponent_eq_card, IsCyclic.card_orderOf_eq_totient, IsCyclic.card_mulAut, Group.isCyclic_prod_iff, IsSimpleGroup.isCyclic, IsSimpleGroup.prime_card, isSimpleGroup_of_prime_card, commGroupOfCyclicCenterQuotient]
   E1: auto
+lower:
+  IsCyclic.exponent_eq_card: "a corollary of the structure of cyclic groups: the exponent is the order of a generator"
+  IsCyclic.exponent_eq_zero_of_infinite: "the infinite case of IsCyclic.exponent_eq_card"
+  IsCyclic.iff_exponent_eq_card: "the converse of IsCyclic.exponent_eq_card for commutative groups, a step on the way to the cyclic unit group of a finite field"
+  IsCyclic.card_orderOf_eq_totient: "a corollary of the theorem on the subgroups of a cyclic group: the elements of order d generate the one subgroup of order d"
+  IsCyclic.card_mulAut: "a count that follows from the isomorphism IsCyclic.mulAutMulEquiv with the units of ZMod n"
+  Group.isCyclic_prod_iff: "the group form of the Chinese remainder theorem, a special case of the structure of finite abelian groups"
+  IsSimpleGroup.isCyclic: "a step of the proof of CommGroup.is_simple_iff_prime_card"
+  IsSimpleGroup.prime_card: "one direction of CommGroup.is_simple_iff_prime_card, which Chapter 5, Section 1 proves in full"
+  isSimpleGroup_of_prime_card: "the other direction of CommGroup.is_simple_iff_prime_card, for each group"
+  commGroupOfCyclicCenterQuotient: "the CommGroup structure that packages isMulCommutative_of_isCyclic_quotient_center_self"
 families: []
 requires: [V05.C02]
 reads_with: ["MIL"]
@@ -154,6 +165,34 @@ The induction principle above. In the current form the property depends on the e
 <?decl Subgroup.closure_induction?>
 :::
 
+**Corollary (Exponent of a cyclic group).** Let $G$ be cyclic. If $G$ has $n$ elements, its exponent is $n$. If $G$ is infinite, no $m \ge 1$ satisfies $x^m = 1$ for all $x$, so its exponent is $0$.
+
+*Proof.* Let $a$ be a generator. By the structure theorem above, $a$ has order $n$ in the finite case, so $a^m = 1$ forces $n \mid m$, and $x^n = 1$ for each $x = a^k$. In the infinite case the powers of $a$ are distinct, so $a^m \neq 1$ for $m \ge 1$. $\square$
+
+**Proposition (Exponent criterion).** A finite commutative group $G$ is cyclic if and only if its exponent equals $|G|$.
+
+*Proof idea.* One direction is the corollary. For the other, a finite commutative group has an element whose order equals the exponent (Chapter 4, Section 3). That element generates a subgroup with $|G|$ elements. $\square$
+
+**Corollary (Elements of each order).** Let $G$ be cyclic of order $n$ and let $d \mid n$. Then $G$ has exactly $\varphi(d)$ elements of order $d$.
+
+*Proof.* An element of order $d$ generates a subgroup of order $d$. It is the one subgroup $C$ of order $d$. So the elements of order $d$ are the generators of the cyclic group $C \cong \mathbb{Z}/d$, that is, the classes $k$ with $\gcd(k, d) = 1$. There are $\varphi(d)$ of them. $\square$
+
+**Proposition (Automorphisms).** A cyclic group of order $n$ has exactly $\varphi(n)$ automorphisms.
+
+*Proof idea.* An automorphism sends a generator $a$ to a generator $a^k$ with $\gcd(k, n) = 1$, and it is fixed by this image. Each such $k$ gives one. $\square$
+
+**Proposition (Products).** Let $M$ and $N$ be finite groups. Then $M \times N$ is cyclic if and only if $M$ and $N$ are cyclic and $\gcd(|M|, |N|) = 1$.
+
+*Proof idea.* Images of cyclic groups are cyclic. If $a$ and $b$ generate $M$ and $N$, the order of $(a, b)$ is $\operatorname{lcm}(|M|, |N|)$, and this equals $|M| |N|$ exactly when the orders are coprime. $\square$
+
+**Proposition (Simple commutative groups).** A commutative simple group $G$ is cyclic, and $|G|$ is a prime. Each group of prime order is simple.
+
+*Proof idea.* Take $a \neq 1$. The subgroup $\langle a \rangle$ is normal, since $G$ is commutative, and it is not trivial, so it is $G$. The rest is the theorem `CommGroup.is_simple_iff_prime_card`, which Chapter 5, Section 1 proves in full. $\square$
+
+**Proposition (Cyclic quotient by a central subgroup).** Let $f : G \to C$ be a homomorphism to a cyclic group with $\ker f \subseteq Z(G)$. Then $G$ is commutative.
+
+*Proof idea.* Pick $g$ with $f(g)$ a generator of the image, and write each element as $g^i z$ with $z \in \ker f$. Since $z$ is central, two such elements commute. $\square$
+
 ### Examples
 
 **Example (The subgroups of $\mathbb{Z}/12$).** The group $\mathbb{Z}/12$ is cyclic with generator $1$. Its divisors $1, 2, 3, 4, 6, 12$ give six subgroups: $\{0\}$, $\langle 6 \rangle = \{0, 6\}$, $\langle 4 \rangle = \{0, 4, 8\}$, $\langle 3 \rangle = \{0, 3, 6, 9\}$, $\langle 2 \rangle = \{0, 2, 4, 6, 8, 10\}$ and the whole group. The element $10$ generates $\langle 2 \rangle$, since $5 \cdot 10 = 50 = 2$. In general $\langle k \rangle = \langle \gcd(k, 12) \rangle$. The generators of $\mathbb{Z}/12$ are the $k$ with $\gcd(k, 12) = 1$: $1, 5, 7, 11$.
@@ -171,6 +210,16 @@ The finite cyclic groups have the lemmas `isCyclic_of_prime_card` and `orderOf_e
 In a linearly ordered commutative group, the cyclic subgroups have a description by the order. The module `Mathlib.GroupTheory.Archimedean` proves that a subgroup $H$ of an archimedean group, with a least element $a$ among its elements $> 1$, is $\langle a \rangle$: this is `Subgroup.zpowers_eq_of_isLeast_mem_and_one_lt`. The proof is the division algorithm. For $h \in H$, the archimedean property gives $k \in \mathbb{Z}$ with $a^k \le h < a^{k+1}$. Then $1 \le a^{-k} h < a$ and $a^{-k} h \in H$, so the minimality of $a$ gives $a^{-k} h = 1$. The lemma `Subgroup.exists_isLeast_one_lt` gives such a least element when $H \ne \bot$ and $H$ misses an interval $(1, a)$. The module `Mathlib.GroupTheory.ArchimedeanDensely` then proves a dichotomy: an archimedean linearly ordered commutative group is either isomorphic to $\mathbb{Z}$ as an ordered group or densely ordered. This is `LinearOrderedCommGroup.discrete_or_denselyOrdered`, with the additive form `LinearOrderedAddCommGroup.discrete_or_denselyOrdered`. For a nontrivial group, `LinearOrderedCommGroup.isCyclic_iff_not_denselyOrdered` says that the group is cyclic if and only if it is not densely ordered, and `Subgroup.isCyclic_of_disjoint_Ioo_one` says that a subgroup that misses an interval $(1, a)$ is cyclic. The same dichotomy holds for a linearly ordered group with zero, with `WithZero (Multiplicative ℤ)` in the place of $\mathbb{Z}$, by `LinearOrderedCommGroupWithZero.discrete_or_denselyOrdered`. The module also proves that $\mathbb{Z}$ has exactly two additive automorphisms, the identity and the negation, by `Int.addEquiv_eq_refl_or_neg`.
 
 The module `Mathlib.GroupTheory.SpecificGroups.Cyclic` holds the deeper results on cyclic groups, which use the order of an element and the index of Chapter 4. A cyclic group of order $n$ is isomorphic to $\mathbb{Z}/n$ by `zmodCyclicMulEquiv`, and an infinite one is isomorphic to $\mathbb{Z}$ by `intCyclicMulEquiv`; both use the multiplicative copies `Multiplicative (ZMod n)` and `Multiplicative ℤ`. Two cyclic groups of the same order are isomorphic by `mulEquivOfCyclicCardEq`, and two groups of the same prime order by `mulEquivOfPrimeCardEq`. The subgroups of a cyclic group are determined by their order or by their index: `IsCyclic.subgroup_eq_iff_card_eq`, `IsCyclic.subgroup_le_iff_card_dvd` and `IsCyclic.subgroup_le_iff_index_dvd`. For a generator $g$, the index of $\langle g^i \rangle$ is $\gcd(i, \operatorname{ord} g)$, by `Subgroup.index_zpowers_zpow`. A finite commutative group is cyclic if and only if its exponent equals its order (`IsCyclic.iff_exponent_eq_card`). A finite group with at most $n$ solutions of $x^n = 1$ for each $n$ is cyclic (`isCyclic_of_card_pow_eq_one_le`), the criterion that makes the unit group of a finite field cyclic. A product $M \times N$ is cyclic if and only if both factors are cyclic with coprime orders (`Group.isCyclic_prod_iff`). The automorphism group of a cyclic group of order $n$ is $(\mathbb{Z}/n)^\times$ by `IsCyclic.mulAutMulEquiv`, so it has $\varphi(n)$ elements (`IsCyclic.card_mulAut`). A commutative group is simple if and only if its order is prime (`CommGroup.is_simple_iff_prime_card`). Section 1 of Chapter 5 proves it in full. If $G/Z(G)$ is cyclic, then $G$ is commutative, by `isMulCommutative_of_isCyclic_quotient_center_self`. The proof: pick $g$ whose class generates $G/Z(G)$. Each element is $g^i z$ with $z$ central, and two such elements commute.
+
+The names of the results above:
+
+- `IsCyclic.exponent_eq_card` and `IsCyclic.exponent_eq_zero_of_infinite`: the exponent is `Nat.card G` for a finite cyclic group, and `0` for an infinite one.
+- `IsCyclic.iff_exponent_eq_card`: the exponent criterion for a finite `CommGroup`.
+- `IsCyclic.card_orderOf_eq_totient`: the number of elements of order `d` is `d.totient`.
+- `IsCyclic.card_mulAut`: `Nat.card (MulAut G) = (Nat.card G).totient`.
+- `Group.isCyclic_prod_iff`: the criterion for products, with `Nat.Coprime` on the cardinals.
+- `IsSimpleGroup.isCyclic`, `IsSimpleGroup.prime_card` and `isSimpleGroup_of_prime_card`: the three parts of the proposition on simple groups.
+- `commGroupOfCyclicCenterQuotient`: the `CommGroup` structure on `G` from `f : G →* G'` with `G'` cyclic and `f.ker ≤ Subgroup.center G`.
 
 Common errors of a learner:
 

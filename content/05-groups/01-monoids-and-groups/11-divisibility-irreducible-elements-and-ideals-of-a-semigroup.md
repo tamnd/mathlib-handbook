@@ -11,8 +11,10 @@ modules:
   - Mathlib.Algebra.Group.Irreducible.Lemmas
   - Mathlib.Algebra.Group.Ideal
 explains:
-  E2: [dvd_trans, mul_dvd_mul, isUnit_iff_dvd_one, IsRelPrime.dvd_of_dvd_mul_left_of_isPrimal, irreducible_mul_iff, not_irreducible_pow, Irreducible.not_isSquare, SemigroupIdeal.coe_closure']
+  E2: [dvd_trans, mul_dvd_mul, isUnit_iff_dvd_one, IsRelPrime.dvd_of_dvd_mul_left_of_isPrimal, irreducible_mul_iff, not_irreducible_pow, Irreducible.not_isSquare, SemigroupIdeal.coe_closure', semigroupDvd]
   E1: auto
+lower:
+  semigroupDvd: "the instance that gives the notation of the definition of divisibility, the relation that dvd_def unfolds"
 families: []
 requires: [V01.C04, V02.C02]
 reads_with: []

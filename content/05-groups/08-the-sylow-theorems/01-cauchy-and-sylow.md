@@ -7,6 +7,9 @@ explains:
   E3: [exists_prime_orderOf_dvd_card, Sylow.exists_subgroup_card_pow_prime, Sylow]
   E2: [Sylow.exists_subgroup_card_pow_succ, Sylow.card_quotient_normalizer_modEq_card_quotient, Sylow.card_eq_multiplicity, Sylow.ofCard, IsPGroup.exists_le_sylow, Subgroup.normalizer]
   E1: auto
+lower:
+  Sylow.card_eq_multiplicity: "the order of a Sylow subgroup, the case n = a of Sylow.exists_subgroup_card_pow_prime with the exponent a written as a factorization"
+  IsPGroup.exists_le_sylow: "the second half of Sylow.exists_subgroup_card_pow_prime: each p-subgroup lies in a Sylow subgroup, with Zorn for infinite groups"
 families: []
 requires: [V05.C06]
 reads_with: ["MIL"]

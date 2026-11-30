@@ -8,8 +8,14 @@ modules:
   - Mathlib.GroupTheory.GroupAction.SubMulAction.Pointwise
   - Mathlib.GroupTheory.GroupAction.Embedding
 explains:
-  E2: [MulActionHom, MulActionHom.inverse, FaithfulSMul.of_injective, MulActionHom.End.equivMulOpposite, SubMulAction, SubMulAction.instCompl, SubMulAction.stabilizer_of_subMul, SubMulAction.closure_le, Function.Embedding.smul_def]
+  E2: [MulActionHom, MulActionHom.inverse, FaithfulSMul.of_injective, MulActionHom.End.equivMulOpposite, SubMulAction, SubMulAction.instCompl, SubMulAction.stabilizer_of_subMul, SubMulAction.closure_le, Function.Embedding.smul_def, SubMulAction.mulAction, SubMulAction.inclusion, SubMulAction.mulAction', SubMulAction.isScalarTower]
   E1: auto
+lower:
+  SubMulAction: "the substructure of an action, the analogue of Subgroup for MulAction; its group-theoretic use is the orbits of Section 1, and the section treats it as API"
+  SubMulAction.mulAction: "the API of the definition SubMulAction: the restricted action on the subtype, a direct check of the axioms"
+  SubMulAction.inclusion: "the API of the definition SubMulAction: the inclusion as an equivariant map, the same map as SubMulAction.subtype under a Monoid action"
+  SubMulAction.mulAction': "a variant of SubMulAction.mulAction for a second monoid that acts through a scalar tower IsScalarTower"
+  SubMulAction.isScalarTower: "the API of the definition SubMulAction: the condition IsScalarTower passes from the whole set to the sub-action"
 families: []
 requires: [V01, V05.C02, V05.C03, V05.C05]
 reads_with: []
@@ -73,6 +79,24 @@ Three structures add an algebraic condition to equivariance. Each has a notation
 In these three structures $\varphi$ is a monoid homomorphism `M →* N`, and the composition uses the class `MonoidHom.CompTriple`. The forgetful maps have the expected names: `DistribMulActionHom.toMulActionHom`, `DistribMulActionHom.toAddMonoidHom`, `MulDistribMulActionHom.toMonoidHom`, `MulSemiringActionHom.toRingHom` and `MulSemiringActionHom.toDistribMulActionHom`. The class `DistribMulActionSemiHomClass` plays the role of `MulActionSemiHomClass`. The lemma `DistribMulActionHom.ext_ring` says that an equivariant additive map out of a semiring $R$, for the action of $R$ on itself, is fixed by its value at $1$, by the same computation as in the proposition above.
 
 #### Sub-actions
+
+**Definition (Sub-action).** Let a monoid $R$ act on a set $M$. A sub-action is a subset $p \subseteq M$ with $r \cdot x \in p$ for all $r \in R$ and $x \in p$.
+
+A sub-action is the substructure of an $R$-set, as a subgroup is the substructure of a group. Submodules are sub-actions with extra closure conditions.
+
+- `SubMulAction`: the structure of a sub-action, with the field `SubMulAction.smul_mem'` for the closure under the action.
+
+**Proposition.** Let a monoid $R$ act on $M$, and let $p$ be a sub-action. Then the following hold.
+
+1. The restriction $r \cdot x$ for $x \in p$ is an action of $R$ on $p$, and the inclusion $\iota : p \to M$ is an injective equivariant map.
+2. Let a monoid $S$ act on $M$, and let $S$ have a scalar multiplication $S \times R \to R$ with $(s \cdot r) \cdot x = s \cdot (r \cdot x)$. Then $p$ is closed under the action of $S$, so $S$ acts on $p$, and the same identity holds for $x \in p$.
+
+*Proof.* For (1), the axioms $1 \cdot x = x$ and $(r r') \cdot x = r \cdot (r' \cdot x)$ hold in $M$, so they hold in $p$. The inclusion satisfies $\iota(r \cdot x) = r \cdot \iota(x)$ by the definition of the action on $p$. For (2), let $s \in S$ and $x \in p$. Then $s \cdot x = s \cdot (1 \cdot x) = (s \cdot 1) \cdot x$, and $s \cdot 1 \in R$, so $s \cdot x \in p$. The action axioms and the identity hold in $p$ because they hold in $M$. $\square$
+
+- `SubMulAction.mulAction`: the instance of the action of $R$ on the subtype of $p$, part (1).
+- `SubMulAction.inclusion`: the inclusion of $p$ into $M$ as an equivariant map, with `SubMulAction.inclusion_injective`.
+- `SubMulAction.mulAction'`: the instance of the action of $S$ on $p$ under a scalar tower, part (2).
+- `SubMulAction.isScalarTower`: the instance that $p$ inherits the scalar tower condition `IsScalarTower`, the identity of part (2).
 
 The structure `SubMulAction R M` has a carrier set and the field that the set is closed under the action of $R$. It is a `SetLike` structure, so membership, the coercion to a set and the extensionality lemma `SubMulAction.ext` work as for subgroups. The class `SMulMemClass S R M` is the general version for a type `S` of subsets that are closed under the action, and `SMulMemClass.smul_mem` is its closure lemma. Submodules and ideals are instances, so lemmas that are stated for the class apply to all of them. The lemma `SMulMemClass.ofIsScalarTower` moves the class along a scalar tower.
 

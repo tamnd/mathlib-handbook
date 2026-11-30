@@ -7,8 +7,12 @@ modules:
   - Mathlib.GroupTheory.FiniteAbelian.Basic
   - Mathlib.GroupTheory.FiniteAbelian.Duality
 explains:
-  E2: [FreeAddCommGroup.lift_apply_of, FreeAddCommGroup.lift_ext, FreeAddCommGroup.uniqueEquiv, CommGroup.finite_of_fg_isMulTorsion, CommGroup.exists_apply_ne_one_of_hasEnoughRootsOfUnity, CommGroup.card_monoidHom_of_hasEnoughRootsOfUnity]
+  E2: [FreeAddCommGroup.lift_apply_of, FreeAddCommGroup.lift_ext, FreeAddCommGroup.uniqueEquiv, CommGroup.finite_of_fg_isMulTorsion, CommGroup.exists_apply_ne_one_of_hasEnoughRootsOfUnity, CommGroup.card_monoidHom_of_hasEnoughRootsOfUnity, FreeAddCommGroup.coeff, FreeAddCommGroup.support, FreeCommGroup]
   E1: auto
+lower:
+  FreeAddCommGroup.coeff: "the API of the E3 isomorphism FreeAddCommGroup.equivFinsupp of Section 3: the coordinate at one generator, the evaluation of the function of coefficients"
+  FreeAddCommGroup.support: "the API of the E3 isomorphism FreeAddCommGroup.equivFinsupp of Section 3: the support of the function of coefficients, transported to the free abelian group"
+  FreeCommGroup: "the multiplicative form of FreeAddCommGroup, the abelianization of FreeGroup, with the same universal property in product notation"
 families: []
 requires: [V05.C04, V05.C05, V05.C10]
 reads_with: []
@@ -33,6 +37,12 @@ The modules `Mathlib.GroupTheory.FiniteAbelian.Basic` and `Mathlib.GroupTheory.F
 
 The type `FreeAddCommGroup α` is the free additive commutative group on a type $\alpha$, and `FreeCommGroup α` is the multiplicative form. The library defines `FreeCommGroup α` as `Group.Abelianization (FreeGroup α)`, the abelianization of the free group, and the additive form through `Additive`. The two forms are related by `FreeCommGroup.freeCommGroupEquivMultiplicative` and `FreeAddCommGroup.freeAddCommGroupEquivAdditive`. The map of the generators is `FreeAddCommGroup.of : α → FreeAddCommGroup α`. It is injective (`FreeAddCommGroup.of_injective`), so the free group on a nonempty type is nontrivial (`FreeAddCommGroup.instNontrivialOfNonempty`), and the free group on the empty type is trivial (`FreeAddCommGroup.instUniqueOfIsEmpty`).
 
+**Definition (Free commutative group, multiplicative form).** For a type $\alpha$, the free commutative group on $\alpha$ in multiplicative notation is the abelianization $F(\alpha)^{\mathrm{ab}} = F(\alpha) / [F(\alpha), F(\alpha)]$ of the free group $F(\alpha)$ of Chapter 10.
+
+The multiplicative form serves when the free commutative group acts as a group of units or of characters, where the operation is a product. Its universal property is `FreeCommGroup.lift`, and it follows from the universal properties of the free group and of the abelianization: a map $\alpha \to A$ to a commutative group extends to $F(\alpha)$, and the extension factors through $F(\alpha)^{\mathrm{ab}}$ because $A$ is commutative.
+
+- `FreeCommGroup`: the type `FreeCommGroup α`, defined as `Group.Abelianization (FreeGroup α)`, with the generators `FreeCommGroup.of`. The additive form `FreeAddCommGroup` is the main form of the library.
+
 The universal property is an equivalence. `FreeAddCommGroup.lift` is the equivalence `(α → β) ≃ (FreeAddCommGroup α →+ β)` for each additive commutative group $\beta$. In words: a map $f : \alpha \to \beta$ extends to the homomorphism $\sum n_x\, x \mapsto \sum n_x f(x)$, and each homomorphism comes from its values on the generators.
 
 | Lean name | Statement |
@@ -50,9 +60,26 @@ The principle of induction is `FreeAddCommGroup.induction_on`. A property of all
 
 The construction is a functor. A map $f : \alpha \to \beta$ gives the homomorphism `FreeAddCommGroup.map f`, which sends $\operatorname{of} x$ to $\operatorname{of} f(x)$. It respects composition (`FreeAddCommGroup.map_comp`) and the identity (`FreeAddCommGroup.map_id`), and an equivalence of types gives an isomorphism of groups (`FreeAddCommGroup.equivOfEquiv`). The lemma `FreeAddCommGroup.lift_comp` says that $\operatorname{lift}(g \circ f) = \operatorname{lift}(g) \circ \operatorname{map}(f)$.
 
-The free abelian group on one generator is $\mathbb{Z}$: `FreeAddCommGroup.uniqueEquiv` is an isomorphism `FreeAddCommGroup T ≃+ ℤ` for a type $T$ with exactly one element. Proof: the map $\operatorname{lift}(x \mapsto 1)$ goes to $\mathbb{Z}$, the map $n \mapsto n \cdot \operatorname{of}(t)$ goes back, and both composites are the identity by `FreeAddCommGroup.lift_ext` and by the uniqueness of homomorphisms out of $\mathbb{Z}$. For a general type, another module gives the isomorphism `FreeAddCommGroup.equivFinsupp` with the finitely supported functions $\alpha \to_0 \mathbb{Z}$, the formal sums of the first paragraph.
+The free abelian group on one generator is $\mathbb{Z}$: `FreeAddCommGroup.uniqueEquiv` is an isomorphism `FreeAddCommGroup T ≃+ ℤ` for a type $T$ with exactly one element. Proof: the map $\operatorname{lift}(x \mapsto 1)$ goes to $\mathbb{Z}$, the map $n \mapsto n \cdot \operatorname{of}(t)$ goes back, and both composites are the identity by `FreeAddCommGroup.lift_ext` and by the uniqueness of homomorphisms out of $\mathbb{Z}$. For a general type, Section 3 of this chapter gives the isomorphism `FreeAddCommGroup.equivFinsupp` with the finitely supported functions $\alpha \to_0 \mathbb{Z}$, the formal sums of the first paragraph.
 
-The module `Mathlib.Algebra.FreeAbelianGroup.Finsupp` holds this isomorphism. The homomorphism `FreeAddCommGroup.toFinsupp` sends an element to its function of coefficients, with `FreeAddCommGroup.toFinsupp_of` for a generator, and `Finsupp.toFreeAddCommGroup` goes back, with `Finsupp.toFreeAddCommGroup_single`: the function with value $n$ at $x$ and $0$ elsewhere goes to $n \cdot \operatorname{of}(x)$. The two maps make the equivalence `FreeAddCommGroup.equivFinsupp`. The coefficient of $x$ is the homomorphism `FreeAddCommGroup.coeff x` to $\mathbb{Z}$, and `FreeAddCommGroup.coeff_of` gives $1$ at $\operatorname{of} x$ and $0$ at the other generators. The support `FreeAddCommGroup.support` is the finite set of generators with a nonzero coefficient, by `FreeAddCommGroup.mem_support_iff`. It is empty only for $0$, by `FreeAddCommGroup.support_eq_empty`, and a nonzero integer multiple has the same support, by `FreeAddCommGroup.support_zsmul`, because $\mathbb{Z}$ has no zero divisors.
+#### Free abelian groups as finitely supported functions
+
+The module `Mathlib.Algebra.FreeAbelianGroup.Finsupp` proves that the abstract free abelian group is the group of formal sums of the Overview. A formal sum $\sum_x n_x\, x$ is the same as its function of coefficients $x \mapsto n_x$, a function $X \to \mathbb{Z}$ that is $0$ outside a finite set. These functions form the group $X \to_0 \mathbb{Z}$ of finitely supported functions, with pointwise addition. For $x \in X$, write $\delta_x$ for the function with value $1$ at $x$ and $0$ elsewhere.
+
+Section 3 of this chapter proves that the free abelian group on $X$ is isomorphic to $X \to_0 \mathbb{Z}$, by an isomorphism $\varphi$ with $\varphi(\operatorname{of} x) = \delta_x$. Its inverse sends $f$ to $\sum_x f(x) \cdot \operatorname{of}(x)$. The library term is `FreeAddCommGroup.equivFinsupp`. The universal property defines maps out of the free abelian group, and the finitely supported functions compute in it: two elements are equal if and only if they have the same coefficients. The forward map is `FreeAddCommGroup.toFinsupp` and the inverse is `Finsupp.toFreeAddCommGroup`.
+
+The isomorphism transports two notions from functions to the free abelian group: the coefficient at a generator and the support.
+
+**Definition (Coefficient).** For $x \in X$, the coefficient of $x$ is the homomorphism $\operatorname{coeff}_x$ from the free abelian group on $X$ to $\mathbb{Z}$ that sends $a$ to $\varphi(a)(x)$, the integer $n_x$ of the formal sum $a = \sum_y n_y\, y$.
+
+**Definition (Support).** The support of an element $a$ of the free abelian group on $X$ is the finite set of the $x \in X$ with $\operatorname{coeff}_x(a) \ne 0$, the support of the function $\varphi(a)$.
+
+The coefficients are the coordinates of the free abelian group, and the support is the finite set of generators that the element uses. The coefficient is a homomorphism, so $\operatorname{coeff}_x(a + b) = \operatorname{coeff}_x(a) + \operatorname{coeff}_x(b)$.
+
+- `FreeAddCommGroup.coeff`: the homomorphism `FreeAddCommGroup.coeff x : FreeAddCommGroup X →+ ℤ`, the evaluation at $x$ after `FreeAddCommGroup.toFinsupp`. The lemma `FreeAddCommGroup.coeff_of` gives $1$ at $\operatorname{of} x$ and $0$ at the other generators.
+- `FreeAddCommGroup.support`: the finite set `a.support : Finset X`, the support of `FreeAddCommGroup.toFinsupp a`. By `FreeAddCommGroup.mem_support_iff`, $x$ is in it if and only if `FreeAddCommGroup.coeff x a ≠ 0`.
+
+The support is empty only for $0$, by `FreeAddCommGroup.support_eq_empty`, and a nonzero integer multiple has the same support, by `FreeAddCommGroup.support_zsmul`, because $\mathbb{Z}$ has no zero divisors. The support of a sum lies in the union of the supports, by `FreeAddCommGroup.support_add`.
 
 #### The structure of finitely generated commutative groups
 
@@ -104,7 +131,8 @@ The count has a short proof from the structure theorem. The characters of a prod
 3. (B) Prove that `FreeAddCommGroup (Fin 2)` is not isomorphic to $\mathbb{Z}$. Consider the quotient by twice the group.
 4. (B) List the commutative groups of order $72$ up to isomorphism with `AddCommGroup.equiv_directSum_zmod_of_finite`.
 5. (B) Let $G$ be a finite commutative group. Prove that the number of elements of order dividing $2$ in $G$ equals the number of characters $G \to \mathbb{C}^\times$ with values in $\{\pm 1\}$.
-6. (C) Let $H$ be a subgroup of a finite commutative group $G$. Prove with `CommGroup.subgroupOrderIsoSubgroupMonoidHom` that $G$ has a subgroup isomorphic to $G / H$.
+6. (A) Let $a, b, c$ be distinct. Compute the coefficients and the support of $2 \operatorname{of}(a) - \operatorname{of}(b) + \operatorname{of}(c)$, and find two elements $u, v$ with the support of $u + v$ strictly smaller than the union of the supports of $u$ and $v$.
+7. (C) Let $H$ be a subgroup of a finite commutative group $G$. Prove with `CommGroup.subgroupOrderIsoSubgroupMonoidHom` that $G$ has a subgroup isomorphic to $G / H$.
 
 ### Reference
 

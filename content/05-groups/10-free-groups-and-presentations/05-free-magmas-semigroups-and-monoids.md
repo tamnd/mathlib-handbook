@@ -54,7 +54,9 @@ The map `FreeMagma.toFreeSemigroup` forgets the bracketing. It preserves the len
 
 The module `Mathlib.Algebra.FreeMonoid.Basic` defines `FreeMonoid α` as a structure around a list. The constructor is `FreeMonoid.ofList`, and the field is `FreeMonoid.toList`. The equivalence `FreeMonoid.toListEquiv` identifies the two types. The identity is the empty list and the product is concatenation: `FreeMonoid.toList_one` and `FreeMonoid.toList_mul` say this. The letter $x$ is the word `FreeMonoid.of x`, with `FreeMonoid.toList_of`, and `FreeMonoid.of_injective` says that different letters give different words. The additive form is `FreeAddMonoid`, made by to_additive.
 
-The universal property is the equivalence `FreeMonoid.lift : (α → M) ≃ (FreeMonoid α →* M)` for a monoid $M$. Its value is a product.
+Section 9 of this chapter treats the universal property in full. A function $f : \alpha \to M$ to a monoid extends in exactly one way to a monoid homomorphism $\operatorname{lift}(f)$ with $\operatorname{lift}(f)(\operatorname{of}(x)) = f(x)$ for each letter $x$, where $\operatorname{of}(x)$ is the word of length $1$. The library terms are `FreeMonoid.lift`, an equivalence `(α → M) ≃ (FreeMonoid α →* M)`, and `FreeMonoid.of`. The additive forms are `FreeAddMonoid.lift` and `FreeAddMonoid.of`.
+
+The universal property also proves that two homomorphisms are equal. Its value on a word is a product.
 
 **Theorem (`FreeMonoid.lift_apply`).** For $f : \alpha \to M$ and a word $l$, $\operatorname{lift}(f)(l) = \prod_{x \in l} f(x)$, the product of the list `List.map f l.toList` in its order.
 
@@ -64,7 +66,9 @@ The universal property is the equivalence `FreeMonoid.lift : (α → M) ≃ (Fre
 
 *Proof.* Use induction on the word with `FreeMonoid.inductionOn'`. Both maps send $1$ to $1$. If they agree on $w$, then $f(\operatorname{of} x \cdot w) = f(\operatorname{of} x) f(w) = g(\operatorname{of} x) g(w) = g(\operatorname{of} x \cdot w)$.
 
-The recursors `FreeMonoid.mulRecOn` and `FreeMonoid.mulCasesOn` split a word into its first letter and the rest. The induction principle `FreeMonoid.inductionOn` uses $1$, the letters and products. The map `FreeMonoid.map` applies a function to each letter, with `FreeMonoid.map_comp` and `FreeMonoid.map_id`, and `FreeMonoid.freeMonoidCongr` turns an equivalence of letters into an isomorphism of free monoids. The lemma `FreeMonoid.map_surjective` says that `FreeMonoid.map f` is surjective if and only if $f$ is surjective. A function `α → β → β` gives an action of the free monoid on $\beta$, by `FreeMonoid.mkMulAction`, and `FreeMonoid.smul_def` computes it as a right fold.
+The recursors `FreeMonoid.mulRecOn` and `FreeMonoid.mulCasesOn` split a word into its first letter and the rest. The induction principle `FreeMonoid.inductionOn` uses $1$, the letters and products.
+
+The map `FreeMonoid.map` applies a function to each letter, as Section 9 of this chapter proves, with `FreeMonoid.map_comp` and `FreeMonoid.map_id`, and `FreeMonoid.freeMonoidCongr` turns an equivalence of letters into an isomorphism of free monoids. The lemma `FreeMonoid.map_surjective` says that `FreeMonoid.map f` is surjective if and only if $f$ is surjective. A function `α → β → β` gives an action of the free monoid on $\beta$, by `FreeMonoid.mkMulAction`, and `FreeMonoid.smul_def` computes it as a right fold.
 
 The length of a word $a$ is the length of its list, `a.toList.length`. The library measures the length through the list, so the lemmas about lists apply after a rewrite with `FreeMonoid.toList_mul`.
 

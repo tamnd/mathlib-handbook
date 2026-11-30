@@ -5,9 +5,15 @@ modules:
   - Mathlib.Algebra.Group.Hom.Defs
   - Mathlib.Algebra.Group.Equiv.Defs
 explains:
-  E3: [MonoidHom]
-  E2: [map_mul, map_one, map_inv, map_pow, map_zpow, MonoidHom.mk', MonoidHom.comp, MonoidHom.ext, MulEquiv, MulEquiv.ofBijective]
+  E3: [MonoidHom, MulEquiv]
+  E2: [map_mul, map_one, map_inv, map_pow, map_zpow, MonoidHom.mk', MonoidHom.comp, MonoidHom.ext, MulEquiv.ofBijective, AddMonoidHom, ZeroHom, AddEquiv, MulEquivClass, AddEquivClass]
   E1: auto
+lower:
+  AddMonoidHom: "the additive copy of MonoidHom, made by to_additive"
+  ZeroHom: "a building block of AddMonoidHom: a map that keeps zero, with no condition on sums"
+  AddEquiv: "the additive copy of MulEquiv, made by to_additive"
+  MulEquivClass: "the class form of MulEquiv, so that the lemmas such as map_mul apply to each type of isomorphisms"
+  AddEquivClass: "the additive copy of MulEquivClass, made by to_additive"
 families: []
 requires: [V05.C01]
 reads_with: ["MIL"]
@@ -64,6 +70,18 @@ The structure `MulEquiv G H`, with the notation `G ≃* H`, extends the equivale
 
 <?decl MulEquiv?>
 :::
+
+**Definition (Additive homomorphism).** Let $A$ and $B$ be additive monoids. An additive homomorphism $f : A \to B$ is a map with $f(0) = 0$ and $f(a + b) = f(a) + f(b)$ for all $a, b \in A$. An additive isomorphism is an additive homomorphism that is a bijection.
+
+These are the homomorphisms and isomorphisms above in additive notation. Reduction modulo $n$ and the map $a \mapsto 3 a$ on $\mathbb{Z}$ are additive homomorphisms.
+
+**Definition (Map that keeps zero).** Let $A$ and $B$ be sets, each with a chosen element $0$. A map $f : A \to B$ keeps zero if $f(0) = 0$.
+
+The notion has no condition on sums. It is one half of an additive homomorphism, and it is also the right notion for a map between groups with zero that need not respect any operation.
+
+**Definition (Class of isomorphisms).** Let $F$ be a type whose elements are bijections $A \to B$ between two sets with a product. The type $F$ is a class of multiplicative isomorphisms if each $f \in F$ satisfies $f(a b) = f(a) f(b)$.
+
+The class lets one lemma serve many types of maps. The lemma $f(a b) = f(a) f(b)$ is proved once for the class, and then holds for group isomorphisms, ring isomorphisms and the other bundled isomorphisms of Mathlib.
 
 ### Theorems and proofs
 
@@ -194,6 +212,12 @@ The isomorphism from a bijective homomorphism. The inverse map is chosen with th
 The general lemmas `map_mul`, `map_one`, `map_inv`, `map_div`, `map_pow` and `map_zpow` are stated for a class of maps, not for `MonoidHom`. This is the design of the class `FunLike` of Volume 1, with the classes `MulHomClass`, `OneHomClass` and `MonoidHomClass` on top. One lemma then works for `G →* H`, for `G ≃* H` and for a ring homomorphism. The lemmas that are special to `MonoidHom` have the prefix `MonoidHom.`: `MonoidHom.id_apply`, `MonoidHom.comp_apply`, `MonoidHom.comp_id`, `MonoidHom.id_comp` and `MonoidHom.comp_assoc`.
 
 The structure `MulEquiv` has the lemmas `MulEquiv.apply_symm_apply` and `MulEquiv.symm_apply_apply`, which cancel an isomorphism with its inverse, and `MulEquiv.trans` for the composite. The homomorphisms of a monoid to a commutative monoid are themselves a commutative monoid under the pointwise product, and Mathlib gives that instance too. The products of groups have the homomorphisms `MonoidHom.fst`, `MonoidHom.snd`, `MonoidHom.inl` and `MonoidHom.prod`, in `Mathlib.Algebra.Group.Prod`. For the additive side, change `Monoid` to `AddMonoid` and `mul` to `add`.
+
+- `AddMonoidHom`: the structure `A →+ B` of additive homomorphisms. It extends `ZeroHom` and `AddHom`, and the lemmas `map_zero` and `map_add` apply to it.
+- `ZeroHom`: the structure of maps with `f 0 = 0`, with the class `ZeroHomClass` for the types of such maps.
+- `AddEquiv`: the structure `A ≃+ B` of additive isomorphisms, an equivalence `A ≃ B` with the field `map_add'`.
+- `MulEquivClass`: a class on a type `F` with `[EquivLike F A B]` that extends `MulHomClass F A B`. Each `MulEquiv` type is an instance.
+- `AddEquivClass`: the additive copy of `MulEquivClass`, for types of bijections that respect sums.
 
 ### Exercises
 

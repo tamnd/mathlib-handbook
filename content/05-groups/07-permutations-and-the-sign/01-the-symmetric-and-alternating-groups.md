@@ -10,6 +10,9 @@ explains:
   E3: [Equiv.Perm.sign, Equiv.Perm.subgroupOfMulAction, Equiv.Perm.truncSwapFactors, alternatingGroup]
   E2: [Equiv.Perm.sign_swap, Equiv.Perm.sign_mul, Equiv.Perm.signAux, Equiv.Perm.swap_induction_on, Equiv.Perm.closure_isSwap, Equiv.Perm.sign_surjective, Equiv.Perm.mem_alternatingGroup, alternatingGroup.index_eq_two, two_mul_card_alternatingGroup]
   E1: auto
+lower:
+  alternatingGroup.index_eq_two: "a direct consequence of Equiv.Perm.sign_surjective and the first isomorphism theorem, proved in the theorem on the alternating group of this section"
+  two_mul_card_alternatingGroup: "the count form of alternatingGroup.index_eq_two by the theorem of Lagrange"
 families: []
 requires: [V05.C05]
 reads_with: ["MIL"]

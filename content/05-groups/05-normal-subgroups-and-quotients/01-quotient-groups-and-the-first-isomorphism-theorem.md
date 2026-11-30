@@ -16,6 +16,9 @@ explains:
   E3: [QuotientGroup.quotientKerEquivRange, Subgroup.Normal, QuotientGroup.Quotient.group, IsSimpleGroup, CommGroup.is_simple_iff_prime_card, Group.Abelianization]
   E2: [Subgroup.Normal.conj_mem, MonoidHom.normal_ker, Subgroup.normal_of_index_eq_two, Subgroup.center, QuotientGroup.mk, QuotientGroup.eq, QuotientGroup.lift, QuotientGroup.quotientKerEquivOfSurjective]
   E1: auto
+lower:
+  Subgroup.center: "the subgroup form of Set.center, used here as the first example of a normal subgroup"
+  QuotientGroup.mk: "the quotient map of the definition of the quotient group, the function form of QuotientGroup.mk'"
 families: []
 requires: [V05.C04]
 reads_with: ["MIL"]
@@ -57,7 +60,7 @@ The field: `n ∈ N → g * n * g⁻¹ ∈ N`. The form with $g^{-1} n g$ is `Su
 <?decl Subgroup.Normal.conj_mem?>
 :::
 
-**Definition (Center).** The center $Z(G)$ is the set of the $z \in G$ with $z g = g z$ for each $g$. It is a subgroup by an exercise of Chapter 3.
+**Definition (Center).** The center $Z(G)$ is the set of the $z \in G$ with $z g = g z$ for each $g$. It is a subgroup, by the proposition on centers in Chapter 3, Section 3.
 
 ::: mathlib
 `Subgroup.center` · `Mathlib.GroupTheory.Subgroup.Center`

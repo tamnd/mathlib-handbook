@@ -5,8 +5,15 @@ modules:
   - Mathlib.Algebra.Group.Submonoid.Saturation
   - Mathlib.Algebra.Group.Submonoid.Support
 explains:
-  E2: [Submonoid.MulSaturated.mul_mem_iff, Submonoid.mem_saturation_iff_exists_dvd, Submonoid.saturation_le_iff_le, SaturatedSubmonoid.mem_bot_iff, Subgroup.gc_toSubmonoid_mulSupport, isMulPointed_iff_mulSupport_eq_bot, Submonoid.IsMulSpanning.maximal_isMulPointed]
+  E2: [Submonoid.MulSaturated.mul_mem_iff, Submonoid.mem_saturation_iff_exists_dvd, Submonoid.saturation_le_iff_le, SaturatedSubmonoid.mem_bot_iff, Subgroup.gc_toSubmonoid_mulSupport, isMulPointed_iff_mulSupport_eq_bot, Submonoid.IsMulSpanning.maximal_isMulPointed, Submonoid.MulSaturated, SaturatedSubmonoid, Submonoid.saturation, AddSubmonoid.support, AddSubmonoid.IsPointed, AddSubmonoid.IsSpanning]
   E1: auto
+lower:
+  Submonoid.MulSaturated: "the predicate behind Submonoid.MulSaturated.mul_mem_iff, a tool for localization beyond the core of group theory"
+  SaturatedSubmonoid: "the bundled form of Submonoid.MulSaturated"
+  Submonoid.saturation: "the closure operator of SaturatedSubmonoid, described by Submonoid.saturation_le_iff_le and Submonoid.mem_saturation_iff_exists_dvd"
+  AddSubmonoid.support: "the additive copy of Submonoid.mulSupport, the largest subgroup inside a submonoid"
+  AddSubmonoid.IsPointed: "the additive copy of Submonoid.IsMulPointed, the positive cone of a partial order"
+  AddSubmonoid.IsSpanning: "the additive copy of Submonoid.IsMulSpanning, the positive cone of a total order"
 families: []
 requires: [V04, V05.C01, V05.C02]
 reads_with: []
@@ -29,6 +36,8 @@ The second module studies a submonoid $M$ of a group $G$ through its support, th
 
 #### Saturated submonoids
 
+**Definition (Saturated submonoid).** A submonoid $s$ of $M$ is saturated if $x y \in s$ implies $x \in s$ and $y \in s$.
+
 The predicate `Submonoid.MulSaturated` on a submonoid $s$ of a monoid $M$ (with only `MulOneClass M`) states that $x y \in s$ implies $x \in s$ and $y \in s$, for all $x, y$. The additive form is `AddSubmonoid.AddSaturated`, made by the attribute to_additive as for all names of this section. Saturation is stable under meets: `Submonoid.MulSaturated.inf`, `Submonoid.MulSaturated.sInf` and `Submonoid.MulSaturated.iInf`, and `Submonoid.MulSaturated.top` states that $M$ itself is saturated. In a commutative monoid, one half of the condition is enough, by `Submonoid.MulSaturated.of_left` and `Submonoid.MulSaturated.of_right`.
 
 **Theorem.** If $s$ is saturated, then $x y \in s$ if and only if $x \in s$ and $y \in s$.
@@ -40,6 +49,8 @@ This is `Submonoid.MulSaturated.mul_mem_iff`, the form that a proof uses most of
 The bundled form is the structure `SaturatedSubmonoid M`, with the field `SaturatedSubmonoid.toSubmonoid` and the proof `SaturatedSubmonoid.mulSaturated`. It has a `SetLike` instance and a `SubmonoidClass` instance, so an element of a saturated submonoid is a term of a subtype, as for a submonoid. Extensionality is `SaturatedSubmonoid.ext` (equal submonoids) and `SaturatedSubmonoid.ext'` (equal members), and `SaturatedSubmonoid.toSubmonoid_injective` states that the forgetful map is injective.
 
 #### The saturation of a submonoid
+
+**Definition (Saturation).** The saturation of a submonoid $s$ is the smallest saturated submonoid that contains $s$.
 
 The meet of saturated submonoids is saturated, so each submonoid $s$ has a smallest saturated submonoid that contains it. Mathlib calls it `Submonoid.saturation s`, of type `SaturatedSubmonoid M`. The inclusion is `Submonoid.le_toSubmonoid_saturation`, and the universal property is the following adjunction.
 
@@ -69,6 +80,8 @@ The Lean name is `SaturatedSubmonoid.mem_bot_iff`, with `IsUnit` on the right. S
 
 #### The support of a submonoid of a group
 
+**Definition (Support).** Let $M$ be a submonoid of a group $G$. Its support is $M \cap M^{-1} = \{x \in G : x \in M \text{ and } x^{-1} \in M\}$.
+
 The module `Mathlib.Algebra.Group.Submonoid.Support` works in a group $G$. For a submonoid $M$ of $G$, the support `Submonoid.mulSupport M` is the subgroup $M \cap M^{-1}$. The membership lemma `Submonoid.mem_mulSupport` states $x \in \mathrm{supp}(M)$ if and only if $x \in M$ and $x^{-1} \in M$. The carrier is `Submonoid.coe_mulSupport`, and `Submonoid.mulSupport_toSubmonoid` gives the submonoid $M \sqcap M^{-1}$. In the additive form, `AddSubmonoid.support M` is $M \cap (-M)$ with `AddSubmonoid.mem_support`. This is the lineality space of a cone: the largest additive subgroup inside it.
 
 **Theorem.** For a subgroup $H$ and a submonoid $M$ of $G$, $H \le M$ as submonoids if and only if $H \le \mathrm{supp}(M)$.
@@ -81,6 +94,8 @@ The support commutes with preimages, `Submonoid.mulSupport_comap`. For images th
 
 #### Pointed and spanning submonoids
 
+**Definition (Pointed and spanning submonoids).** A submonoid $M$ of a group $G$ is pointed if its support is $\{1\}$. It is spanning if $a \in M$ or $a^{-1} \in M$ for each $a \in G$.
+
 A submonoid $M$ of a group is pointed when $x \in M$ and $x^{-1} \in M$ imply $x = 1$. The Lean predicate is `Submonoid.IsMulPointed`, and `AddSubmonoid.IsPointed` is the additive form. By the definition of the support, $M$ is pointed exactly when its support is trivial. This is `isMulPointed_iff_mulSupport_eq_bot`, with the two directions `Submonoid.IsMulPointed.mulSupport_eq_bot` and `Submonoid.IsMulPointed.of_mulSupport_eq_bot`. Note that this name is in the root namespace, as is `isPointed_iff_support_eq_bot`.
 
 A submonoid $M$ is spanning when each $a \in G$ satisfies $a \in M$ or $a^{-1} \in M$. The Lean predicate is `Submonoid.IsMulSpanning`, with the accessor `Submonoid.IsMulSpanning.mem_or_inv_mem`. A spanning submonoid generates $G$ as a group, which explains the name. A larger submonoid is also spanning, `Submonoid.IsMulSpanning.of_le`. Spanning passes to preimages, `Submonoid.IsMulSpanning.comap`, and to images under a surjective homomorphism, `Submonoid.IsMulSpanning.map`.
@@ -92,6 +107,13 @@ For an ordered group, the set of elements $x \ge 1$ is pointed by antisymmetry. 
 *Proof.* Let $N \ge M$ be pointed, and let $x \in N$. If $x \in M$, the proof is done. If not, then $x^{-1} \in M \le N$ because $M$ is spanning. So $x$ and $x^{-1}$ are both in $N$, and $x = 1$ because $N$ is pointed. Then $x \in M$ also in this case. So $N \le M$. $\square$
 
 The Lean name is `Submonoid.IsMulSpanning.maximal_isMulPointed`, with the conclusion `Maximal Submonoid.IsMulPointed M`. The predicate `Maximal` comes from Volume 4.
+
+The additive names of this section:
+
+- `AddSubmonoid.support`: the support $M \cap (-M)$ of an additive submonoid, as an `AddSubgroup G`.
+- `AddSubmonoid.IsPointed`: $x \in M$ and $-x \in M$ imply $x = 0$.
+- `AddSubmonoid.IsSpanning`: $a \in M$ or $-a \in M$ for each $a \in G$.
+- `Submonoid.MulSaturated`, `SaturatedSubmonoid` and `Submonoid.saturation`: the predicate, the bundled structure and the closure operator of the first part.
 
 #### Common errors
 

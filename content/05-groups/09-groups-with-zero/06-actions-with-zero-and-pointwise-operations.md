@@ -24,6 +24,8 @@ modules:
 explains:
   E2: [SMulZeroClass, SMulWithZero, MulActionWithZero, DistribMulAction, DistribMulAction.toAddMonoidEnd, inv_smul_smul₀, MulAction.bijective₀, Set.mem_smul_set_iff_inv_smul_mem₀, Finset.card_smul_finset₀, Subgroup.pointwise_smul_le_pointwise_smul_iff₀]
   E1: auto
+lower:
+  DistribMulAction: "a structure class with two axioms, whose results are the lemmas and constructions listed here"
 families: []
 requires: [V03.C01, V03.C03, V05.C01, V05.C03, V05.C06]
 reads_with: []
@@ -58,6 +60,10 @@ The module `Mathlib.Algebra.GroupWithZero.Action.Defs` defines the classes. Each
 | `MulDistribMulAction M A` | a monoid action with $a \cdot (b c) = (a \cdot b)(a \cdot c)$ and $a \cdot 1 = 1$ |
 
 The general lemmas are `smul_zero`, `zero_smul` and `smul_add`. They have no namespace, so they apply to each instance of the classes, from a module to an action on a set of functions. A monoid with zero acts on itself by multiplication with zero laws: this is `MonoidWithZero.toMulActionWithZero`. The laws also give `smul_eq_zero_of_left`, `smul_eq_zero_of_right` and `left_ne_zero_of_smul`: if $a \cdot b \neq 0$, then $a \neq 0$. When the scalars form a group, the lemma `smul_eq_zero_iff_eq` says that $a \cdot x = 0$ if and only if $x = 0$. The identity `boole_smul` says that $(\text{if } p \text{ then } 1 \text{ else } 0) \cdot a = \text{if } p \text{ then } a \text{ else } 0$.
+
+**Definition (Distributive action).** A distributive action of a monoid $M$ on an additive monoid $A$ is an action of $M$ on $A$ such that $a \cdot 0 = 0$ and $a \cdot (b + c) = a \cdot b + a \cdot c$ for all $a \in M$ and $b, c \in A$. This is the class `DistribMulAction M A`. It is the action of the scalars of a module before the law $(a + a') \cdot b = a \cdot b + a' \cdot b$ is added, and the action of a group on an abelian group in representation theory and cohomology.
+
+- `DistribMulAction`: the class of a monoid action on an additive monoid by additive maps.
 
 A distributive action is the same as a homomorphism into the endomorphisms of the additive monoid. The map `DistribMulAction.toAddMonoidEnd M A` sends $a$ to the additive map $b \mapsto a \cdot b$, and it is a monoid homomorphism $M \to \mathrm{End}(A)$. In the other direction, the module `Mathlib.Algebra.GroupWithZero.Action.End` gives the action `AddMonoid.End.applyDistribMulAction` of $\mathrm{End}(A)$ on $A$, which is faithful (`AddMonoid.End.applyFaithfulSMul`). For a group $G$, the map `DistribMulAction.toAddAut` sends $g$ to an additive automorphism of $A$.
 

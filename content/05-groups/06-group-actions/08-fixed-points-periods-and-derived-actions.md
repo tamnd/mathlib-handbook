@@ -3,6 +3,7 @@ title: Fixed points, periods and derived actions
 kind: api
 modules:
   - Mathlib.GroupTheory.GroupAction.FixedPoints
+  - Mathlib.GroupTheory.GroupAction.Defs
   - Mathlib.GroupTheory.GroupAction.FixingSubgroup
   - Mathlib.GroupTheory.GroupAction.Period
   - Mathlib.GroupTheory.GroupAction.Pointwise
@@ -11,8 +12,16 @@ modules:
   - Mathlib.GroupTheory.GroupAction.DomAct.Basic
   - Mathlib.GroupTheory.GroupAction.DomAct.ActionHom
 explains:
-  E2: [MulAction.smul_fixedBy, MulAction.not_commute_of_disjoint_movedBy_preimage, fixingSubgroup, fixingSubgroup_fixedPoints_gc, MulAction.period_dvd_orderOf, image_smul_set, ConjAct.normal_of_characteristic_of_normal, IterateMulAct, DomMulAct, DomMulAct.smul_apply]
+  E2: [MulAction.smul_fixedBy, MulAction.not_commute_of_disjoint_movedBy_preimage, fixingSubgroup, fixingSubgroup_fixedPoints_gc, MulAction.period_dvd_orderOf, image_smul_set, ConjAct.normal_of_characteristic_of_normal, IterateMulAct, DomMulAct, DomMulAct.smul_apply, MulAction.fixedBy, MulAction.fixedBy_mul, MulAction.set_mem_fixedBy_iff, MulAction.set_mem_fixedBy_of_movedBy_subset, fixingSubmonoid]
   E1: auto
+lower:
+  MulAction.smul_fixedBy: "the conjugation rule for the fixed point sets of MulAction.fixedBy, a two line computation"
+  fixingSubgroup: "the subgroup side of the Galois connection fixingSubgroup_fixedPoints_gc, the intersection of the stabilizers of the points of a set"
+  fixingSubmonoid: "the monoid copy of fixingSubgroup, with fixingSubmonoid_fixedPoints_gc in place of fixingSubgroup_fixedPoints_gc"
+  MulAction.fixedBy: "the fixed point set of one element, the definition behind the lemma of Burnside MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group"
+  MulAction.fixedBy_mul: "a one line closure property of MulAction.fixedBy under products"
+  MulAction.set_mem_fixedBy_iff: "the unfolding of a stable set as a point of MulAction.fixedBy for the action on sets"
+  MulAction.set_mem_fixedBy_of_movedBy_subset: "a sufficient condition for a stable set, a short corollary of MulAction.set_mem_fixedBy_iff"
 families: []
 requires: [V01, V05.C02, V05.C03, V05.C04, V05.C05]
 reads_with: []
@@ -37,7 +46,11 @@ The fixed points and the stabilizers of the first section of this chapter, the c
 
 #### Fixed points of one element
 
-The set `MulAction.fixedBy α m` is the set of points of $\alpha$ that $m$ fixes, with the membership lemma `MulAction.mem_fixedBy`. The set `MulAction.fixedPoints M α` is the set of points that all of $M$ fixes. Both are defined in an earlier module of the action library. The module `Mathlib.GroupTheory.GroupAction.FixedPoints` gives the algebra of `fixedBy`. The basic facts are: $\operatorname{Fix}(1)$ is everything, `MulAction.fixedBy_one_eq_univ`; $\operatorname{Fix}(g^{-1}) = \operatorname{Fix}(g)$, `MulAction.fixedBy_inv`; $\operatorname{Fix}(m_1) \cap \operatorname{Fix}(m_2) \subseteq \operatorname{Fix}(m_1 m_2)$, `MulAction.fixedBy_mul`; and $\operatorname{Fix}(g) \subseteq \operatorname{Fix}(g^j)$ for each integer $j$, `MulAction.fixedBy_subset_fixedBy_zpow`. For a faithful action, $\operatorname{Fix}(m)$ is everything only for $m = 1$, `MulAction.fixedBy_eq_univ_iff_eq_one`. A point is fixed by $g$ exactly when its minimal period under the map $x \mapsto g \cdot x$ is $1$, `MulAction.minimalPeriod_eq_one_iff_fixedBy`.
+**Definition (Fixed points of one element).** Let a monoid $M$ act on $\alpha$ and let $m \in M$. The set of fixed points of $m$ is $\operatorname{Fix}(m) = \{x \in \alpha : m \cdot x = x\}$.
+
+The fixed points of the whole group are the intersection of the sets $\operatorname{Fix}(g)$. The sets of single elements carry more information. The lemma of Burnside of Section 2 counts the orbits with the sizes $|\operatorname{Fix}(g)|$, and the propositions below show how these sets move under conjugation.
+
+The set `MulAction.fixedBy α m` is the set of points of $\alpha$ that $m$ fixes, with the membership lemma `MulAction.mem_fixedBy`. The set `MulAction.fixedPoints M α` is the set of points that all of $M$ fixes. Both are defined in an earlier module of the action library. The module `Mathlib.GroupTheory.GroupAction.FixedPoints` gives the algebra of `fixedBy`. The basic facts are: $\operatorname{Fix}(1)$ is everything, `MulAction.fixedBy_one_eq_univ`; $\operatorname{Fix}(g^{-1}) = \operatorname{Fix}(g)$, `MulAction.fixedBy_inv`; $\operatorname{Fix}(m_1) \cap \operatorname{Fix}(m_2) \subseteq \operatorname{Fix}(m_1 m_2)$, `MulAction.fixedBy_mul`; and $\operatorname{Fix}(g) \subseteq \operatorname{Fix}(g^j)$ for each integer $j$, `MulAction.fixedBy_subset_fixedBy_zpow`. The inclusion for a product has a one line proof: if $m_1 \cdot x = x$ and $m_2 \cdot x = x$, then $(m_1 m_2) \cdot x = m_1 \cdot (m_2 \cdot x) = m_1 \cdot x = x$. For a faithful action, $\operatorname{Fix}(m)$ is everything only for $m = 1$, `MulAction.fixedBy_eq_univ_iff_eq_one`. A point is fixed by $g$ exactly when its minimal period under the map $x \mapsto g \cdot x$ is $1$, `MulAction.minimalPeriod_eq_one_iff_fixedBy`.
 
 **Proposition.** For $g, h \in G$, $h \cdot \operatorname{Fix}(g) = \operatorname{Fix}(h g h^{-1})$.
 
@@ -45,7 +58,19 @@ The set `MulAction.fixedBy α m` is the set of points of $\alpha$ that $m$ fixes
 
 The library form is `MulAction.smul_fixedBy`. So conjugate elements have fixed point sets of the same size, and the number of fixed points is a class function.
 
-The complement $\operatorname{Fix}(g)^c$ is the set of points that $g$ moves, the support of $g$. The library does not give it a name of its own: the statements write `(MulAction.fixedBy α g)ᶜ`. A set $s$ is stable under $g$ when $g \cdot s = s$. The library expresses this as `s ∈ MulAction.fixedBy (Set α) g`, with the action of $G$ on sets, and `MulAction.set_mem_fixedBy_iff` unfolds it to $\forall x, g \cdot x \in s \iff x \in s$. Each subset of $\operatorname{Fix}(g)$ and each superset of the support is stable, by `MulAction.set_mem_fixedBy_of_subset_fixedBy` and `MulAction.set_mem_fixedBy_of_movedBy_subset`.
+The complement $\operatorname{Fix}(g)^c$ is the set of points that $g$ moves, the support of $g$. The library does not give it a name of its own: the statements write `(MulAction.fixedBy α g)ᶜ`. A set $s$ is stable under $g$ when $g \cdot s = s$. The library expresses this as `s ∈ MulAction.fixedBy (Set α) g`, with the action of $G$ on sets, and `MulAction.set_mem_fixedBy_iff` unfolds it to $\forall x, g \cdot x \in s \iff x \in s$.
+
+**Proposition.** Let $g \in G$ and $s \subseteq \alpha$. Then $g \cdot s = s$ if and only if, for each $x$, $g \cdot x \in s \iff x \in s$.
+
+*Proof.* If $g \cdot s = s$, then $g \cdot x \in s$ if and only if $g \cdot x \in g \cdot s$, that is, $x \in s$. Conversely, assume the condition. A point $y$ is in $g \cdot s$ if and only if $g^{-1} \cdot y \in s$. The condition for $x = g^{-1} \cdot y$ says that this holds if and only if $y \in s$. $\square$
+
+This is `MulAction.set_mem_fixedBy_iff`.
+
+**Proposition.** If the support of $g$ is contained in $s$, then $g \cdot s = s$.
+
+*Proof.* Use the last proposition. If $g$ fixes $x$, then $g \cdot x = x$, and the condition is clear. If $g$ moves $x$, then $x \in s$. Also $g$ moves $g \cdot x$: if $g \cdot (g \cdot x) = g \cdot x$, then $g \cdot x = x$ after the cancellation of $g$. So $g \cdot x \in s$ too, and both sides of the condition are true. $\square$
+
+This is `MulAction.set_mem_fixedBy_of_movedBy_subset`. In the same way each subset of $\operatorname{Fix}(g)$ is stable, by `MulAction.set_mem_fixedBy_of_subset_fixedBy`. For a permutation $\sigma$ of a finite set, the proposition says that $\sigma$ maps its support to itself.
 
 If $g$ and $h$ commute, then $h$ maps $\operatorname{Fix}(g)$ to itself, by the proposition, because $h g h^{-1} = g$. This is `MulAction.fixedBy_mem_fixedBy_of_commute`, and `MulAction.movedBy_mem_fixedBy_of_commute` is the same for the support. The contrapositive gives a test for noncommuting elements.
 
@@ -56,6 +81,10 @@ If $g$ and $h$ commute, then $h$ maps $\operatorname{Fix}(g)$ to itself, by the 
 The library form is `MulAction.not_commute_of_disjoint_movedBy_preimage`. For the action of a monoid on itself by left multiplication, no element except $1$ has a fixed point when the monoid is right cancellative: `MulAction.fixedBy_mul_eq_empty_iff`. Equivariant maps preserve fixed points, `MulActionHom.map_mem_fixedBy` and `MulActionHom.map_mem_fixedPoints`.
 
 #### Fixing subgroups
+
+**Definition (Fixing subgroup).** Let a group $G$ act on $\alpha$ and let $s \subseteq \alpha$. The fixing subgroup of $s$ is the subgroup $\{g \in G : g \cdot y = y \text{ for each } y \in s\}$. For a monoid $M$ in place of $G$ the same set is a submonoid, the fixing submonoid of $s$.
+
+The fixing subgroup is a subgroup: it is the intersection of the stabilizers of the points of $s$. Galois theory uses it for the automorphisms of a field that fix a subfield.
 
 For a set $s \subseteq \alpha$, `fixingSubgroup M s` is the subgroup of the $m \in M$ with $m \cdot y = y$ for all $y \in s$, and `fixingSubmonoid M s` is the same for a monoid. The membership lemma is `mem_fixingSubgroup_iff`, and `mem_fixingSubgroup_iff_subset_fixedBy` states it as $s \subseteq \operatorname{Fix}(m)$. The fixing subgroup of one point is its stabilizer.
 

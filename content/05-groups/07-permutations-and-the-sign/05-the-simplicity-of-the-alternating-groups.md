@@ -3,9 +3,14 @@ title: The simplicity of the alternating groups
 kind: theory
 modules:
   - Mathlib.GroupTheory.SpecificGroups.Alternating.Simple
+  - Mathlib.GroupTheory.SpecificGroups.Alternating
 explains:
   E3: [alternatingGroup.isSimpleGroup]
+  E2: [Equiv.Perm.alternatingGroup_le_of_normal, Equiv.Perm.alternatingGroup_le_of_index_le_two]
   E1: auto
+lower:
+  Equiv.Perm.alternatingGroup_le_of_normal: "a corollary of alternatingGroup.isSimpleGroup for the normal subgroups of the symmetric group"
+  Equiv.Perm.alternatingGroup_le_of_index_le_two: "a consequence of Equiv.Perm.closure_three_cycles_eq_alternating: a subgroup of index 2 contains the squares, so it contains the 3-cycles"
 families: []
 requires: [V05.C03, V05.C05]
 reads_with: []
@@ -114,6 +119,14 @@ For `5 ≤ Nat.card α`, each normal subgroup `N` of `Perm α` with `Nontrivial 
 
 <?decl Equiv.Perm.alternatingGroup_le_of_normal?>
 :::
+
+A related fact holds for each $n$, with no hypothesis of normality: a subgroup of small index contains $A_n$.
+
+**Proposition (Subgroups of index at most $2$).** Let $H$ be a subgroup of $S_n$ with $[S_n : H] \le 2$. Then $A_n \le H$.
+
+*Proof.* If the index is $1$, then $H = S_n$. Let the index be $2$. Then $H$ is normal and $S_n / H$ has order $2$, so $g^2 \in H$ for each $g \in S_n$. Let $c$ be a $3$-cycle. Then $c^3 = e$, so $c = c^4 = (c^2)^2 \in H$. The $3$-cycles generate $A_n$, by the theorem on $3$-cycles in Section 2 of this chapter. So $A_n \le H$. $\square$
+
+- `Equiv.Perm.alternatingGroup_le_of_index_le_two`: the statement `G.index ≤ 2 → alternatingGroup α ≤ G` for a finite type `α`. So $A_n$ is the only subgroup of index $2$ in $S_n$.
 
 **Corollary ($A_n$ is perfect).** For $n \ge 5$, the commutator subgroup of $A_n$ is $A_n$.
 

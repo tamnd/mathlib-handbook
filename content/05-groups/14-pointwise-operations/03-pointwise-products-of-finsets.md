@@ -8,8 +8,17 @@ modules:
   - Mathlib.Algebra.Group.Pointwise.Finset.Interval
   - Mathlib.Algebra.Group.Pointwise.Finset.SelfInv
 explains:
-  E2: [Finset.card_mul_le, Finset.card_le_card_mul_left, Finset.one_mem_div_iff, Finset.mul_eq_one_iff, Finset.isUnit_iff_singleton, Finset.coe_mul, Finset.card_pow_mono, "Finset.Icc_mul_Icc_subset'"]
+  E2: [Finset.card_mul_le, Finset.card_le_card_mul_left, Finset.one_mem_div_iff, Finset.mul_eq_one_iff, Finset.isUnit_iff_singleton, Finset.coe_mul, Finset.card_pow_mono, "Finset.Icc_mul_Icc_subset'", Finset.mul, Finset.inv, Finset.div, Finset.one, Finset.add, Finset.neg, Finset.sub, Finset.zero]
   E1: auto
+lower:
+  Finset.mul: "the finset form of Set.mul, defined as the image of s ×ˢ t under multiplication, by Finset.mul_def"
+  Finset.inv: "the finset form of Set.inv, defined as the image of s under inversion, by Finset.inv_def"
+  Finset.div: "the finset form of Set.div, defined as the image of s ×ˢ t under division, by Finset.div_def"
+  Finset.one: "the finset form of Set.one, the singleton of 1, by Finset.singleton_one"
+  Finset.add: "the additive form of Finset.mul, by Finset.add_def"
+  Finset.neg: "the additive form of Finset.inv, by Finset.neg_def"
+  Finset.sub: "the additive form of Finset.div, by Finset.sub_def"
+  Finset.zero: "the additive form of Finset.one, by Finset.singleton_zero"
 families: []
 requires: [V01, V05.C01, V05.C02]
 reads_with: []
@@ -34,7 +43,20 @@ The modules follow one plan. `Mathlib.Algebra.Group.Pointwise.Finset.Basic` defi
 
 All the operations of this section are scoped instances. They exist only after the command `open Pointwise`, or `open scoped Pointwise`. Without this command, `s * t` for two finsets gives an error, because Lean finds no instance of Mul (Finset α). The scope keeps these instances out of the files that do not need them.
 
-The instances are `Finset.mul`, `Finset.inv`, `Finset.div`, `Finset.one`, `Finset.npow` and `Finset.zpow`, with their additive versions. Each operation is an image. The definition lemmas show this:
+**Definition (Pointwise operations on finsets).** Let $s$ and $t$ be finsets of a type $\alpha$. The product is $s t = \{ a b : a \in s, b \in t \}$, the inverse is $s^{-1} = \{ a^{-1} : a \in s \}$, the quotient is $s / t = \{ a / b : a \in s, b \in t \}$, and the unit is the singleton $1 = \{1\}$. In additive notation the same definitions give $s + t$, $-s$, $s - t$ and $0 = \{0\}$.
+
+Each of these finsets is finite, because it is the image of the finite set $s \times t$ or $s$ under a function. The first properties are the membership lemmas below and the equalities $\uparrow(s t) = \uparrow s \cdot \uparrow t$ with the operations of Section 1 on sets.
+
+- `Finset.mul`: the instance Mul (Finset α) of the product $s t$, for a type with a multiplication and a decidable equality.
+- `Finset.inv`: the instance of the inverse $s^{-1}$, the image of $s$ under $a \mapsto a^{-1}$.
+- `Finset.div`: the instance of the quotient $s / t$, the image of $s \times t$ under $(a, b) \mapsto a / b$.
+- `Finset.one`: the instance of the unit $1 = \{1\}$, which needs no decidable equality.
+- `Finset.add`: the additive form of `Finset.mul`, with $s + t = \{ a + b : a \in s, b \in t \}$.
+- `Finset.neg`: the additive form of `Finset.inv`, with $-s = \{ -a : a \in s \}$.
+- `Finset.sub`: the additive form of `Finset.div`, with $s - t = \{ a - b : a \in s, b \in t \}$.
+- `Finset.zero`: the additive form of `Finset.one`, the singleton $\{0\}$.
+
+The powers come from the instances `Finset.npow` and `Finset.zpow`. Each operation is an image. The definition lemmas show this:
 
 | Lean name | Statement |
 | --- | --- |

@@ -10,8 +10,12 @@ modules:
   - Mathlib.Algebra.IsPrimePow
   - Mathlib.Algebra.Squarefree.Basic
 explains:
-  E2: [Associated, Associates, dvd_dvd_iff_associated, Associates.mk_eq_mk_iff_associated, Prime.irreducible, Irreducible.prime, prime_mul_iff, Squarefree, squarefree_mul_iff]
+  E2: [Associated, Associates, dvd_dvd_iff_associated, Associates.mk_eq_mk_iff_associated, Prime.irreducible, Irreducible.prime, irreducible_iff_prime, prime_mul_iff, Squarefree, squarefree_mul_iff]
   E1: auto
+lower:
+  Associated: "an equivalence relation given by one formula, whose results are the lemmas listed here"
+  Squarefree: "a one line divisibility predicate whose main results are the lemmas listed here"
+  irreducible_iff_prime: "combines Prime.irreducible and Irreducible.prime into one equivalence"
 families: []
 requires: [V02.C02, V05.C01]
 reads_with: []
@@ -42,11 +46,13 @@ When the units of $M$ are trivial and $M$ is cancellative, divisibility is antis
 
 #### Associated elements
 
-The definition is `Associated x y`, which says that $x u = y$ for a unit $u$ of $M$. It is an equivalence relation: `Associated.refl`, `Associated.symm` and `Associated.trans`, bundled as the setoid `Associated.setoid`. Associated elements divide each other (`Associated.dvd_dvd`). The converse needs cancellation.
+**Definition (Associated elements).** Two elements $x$ and $y$ of a monoid $M$ are associated when $x u = y$ for a unit $u$ of $M$. This is `Associated x y`. Associated elements have the same divisors and multiples, so a factorization is unique only up to this relation. It is an equivalence relation: `Associated.refl`, `Associated.symm` and `Associated.trans`, bundled as the setoid `Associated.setoid`. Associated elements divide each other (`Associated.dvd_dvd`). The converse needs cancellation.
 
 **Theorem (`dvd_dvd_iff_associated`).** In a monoid with zero with left cancellation, $a \mid b$ and $b \mid a$ hold if and only if $a$ and $b$ are associated.
 
 *Proof sketch (commutative case).* Write $b = a c$ and $a = b d$. Then $a = a (c d)$. If $a = 0$, then $b = 0$ and the two are associated by $u = 1$. If $a \neq 0$, cancellation gives $c d = 1$, so $c$ is a unit and $b = a c$. $\square$
+
+- `Associated`: the relation $x u = y$ for some unit $u$, an equivalence relation on a monoid.
 
 The relation respects the structure. It is a congruence for the product (`Associated.mul_mul`, `Associated.pow_pow`), and a monoid homomorphism maps associated elements to associated elements (`Associated.map`). The lemmas that transfer a property along it have names such as `Associated.prime_iff`.
 
@@ -79,7 +85,13 @@ An irreducible element is a non-unit $p$ such that $p = a b$ forces $a$ or $b$ t
 
 *Proof.* Let $p = a b$. Then $p \mid a b$, so $p \mid a$ or $p \mid b$. Say $a = p c$. Then $p = p c b$, and $p \neq 0$, so cancellation gives $c b = 1$. Thus $b$ is a unit. The other case is the same. $\square$
 
-The converse fails in general: in $\mathbb{Z}[\sqrt{-5}]$ the element $2$ is irreducible, but it divides $(1 + \sqrt{-5})(1 - \sqrt{-5}) = 6$ and neither factor. The converse holds when the irreducible element is *primal*. An element $a$ is primal (`IsPrimal`) if $a \mid b c$ implies $a = b' c'$ with $b' \mid b$ and $c' \mid c$. The lemma `Irreducible.prime_of_isPrimal` gives the step: in $a = b' c'$ one factor is a unit, so $a$ divides $b$ or $c$. A `DecompositionMonoid` is a monoid in which each element is primal. In it `Irreducible.prime` holds, and `irreducible_iff_prime` states the equivalence. Each GCD monoid, and so each unique factorization domain, is a decomposition monoid.
+The converse fails in general: in $\mathbb{Z}[\sqrt{-5}]$ the element $2$ is irreducible, but it divides $(1 + \sqrt{-5})(1 - \sqrt{-5}) = 6$ and neither factor. The converse holds when the irreducible element is *primal*. An element $a$ is primal (`IsPrimal`) if $a \mid b c$ implies $a = b' c'$ with $b' \mid b$ and $c' \mid c$. The lemma `Irreducible.prime_of_isPrimal` gives the step: in $a = b' c'$ one factor is a unit, so $a$ divides $b$ or $c$. A `DecompositionMonoid` is a monoid in which each element is primal. In it `Irreducible.prime` holds. Each GCD monoid, and so each unique factorization domain, is a decomposition monoid.
+
+**Proposition.** In a cancellative commutative monoid with zero in which each element is primal, an element is irreducible if and only if it is prime.
+
+*Proof idea.* A prime is irreducible by `Prime.irreducible`, and an irreducible element is prime by `Irreducible.prime_of_isPrimal`, since it is primal. $\square$
+
+- `irreducible_iff_prime`: the two directions `Prime.irreducible` and `Irreducible.prime` as one equivalence in a decomposition monoid.
 
 The primal elements of a cancellative commutative monoid with zero form a submonoid, `Submonoid.isPrimal`. The proof is `IsPrimal.mul`, with `isPrimal_zero` and the fact that units are primal.
 
@@ -111,7 +123,11 @@ For the natural numbers, `isPrimePow_nat_iff` uses `Nat.Prime` in place of `Prim
 
 #### Squarefree elements
 
-The definition `Squarefree r` says that $x x \mid r$ implies that $x$ is a unit. So $1$ is squarefree (`squarefree_one`), each unit is squarefree (`IsUnit.squarefree`), and $0$ is not squarefree in a nontrivial monoid (`not_squarefree_zero`), because $x x \mid 0$ for each $x$, and some $x$ is not a unit. An irreducible element is squarefree (`Irreducible.squarefree`), and so is a prime of a cancellative monoid (`Prime.squarefree`). A divisor of a squarefree element is squarefree (`Squarefree.squarefree_of_dvd`), so both factors of a squarefree product are squarefree (`Squarefree.of_mul_left`, `Squarefree.of_mul_right`).
+**Definition (Squarefree element).** An element $r$ of a monoid is squarefree when $x x \mid r$ implies that $x$ is a unit. This is `Squarefree r`. It is the general form of a natural number with no repeated prime factor.
+
+- `Squarefree`: the predicate that no square of a non-unit divides the element.
+
+By the definition, $1$ is squarefree (`squarefree_one`), each unit is squarefree (`IsUnit.squarefree`), and $0$ is not squarefree in a nontrivial monoid (`not_squarefree_zero`), because $x x \mid 0$ for each $x$, and some $x$ is not a unit. An irreducible element is squarefree (`Irreducible.squarefree`), and so is a prime of a cancellative monoid (`Prime.squarefree`). A divisor of a squarefree element is squarefree (`Squarefree.squarefree_of_dvd`), so both factors of a squarefree product are squarefree (`Squarefree.of_mul_left`, `Squarefree.of_mul_right`).
 
 **Theorem (`squarefree_mul_iff`).** In a cancellative decomposition monoid, $x y$ is squarefree if and only if $x$ and $y$ are relatively prime and both are squarefree.
 

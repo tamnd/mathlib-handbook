@@ -3,8 +3,9 @@ title: The structure theorem for finitely generated abelian groups
 kind: theory
 modules:
   - Mathlib.GroupTheory.FiniteAbelian.Basic
+  - Mathlib.Algebra.FreeAbelianGroup.Finsupp
 explains:
-  E3: [AddCommGroup.equiv_free_prod_directSum_zmod]
+  E3: [AddCommGroup.equiv_free_prod_directSum_zmod, FreeAddCommGroup.equivFinsupp]
   E1: auto
 families: []
 requires: [V02.C02, V02.C03, V05.C04, V05.C05]
@@ -26,11 +27,17 @@ The idea of the proof is linear algebra over $\mathbb{Z}$. A group $G$ with $m$ 
 
 In this section groups are additive and commutative. For $x_1, \dots, x_k \in A$, the elements are a basis of $A$ if each $a \in A$ is $a = c_1 x_1 + \dots + c_k x_k$ for exactly one family $(c_i) \in \mathbb{Z}^k$. Then $c \mapsto \sum c_i x_i$ is an isomorphism $\mathbb{Z}^k \to A$. The standard basis of $\mathbb{Z}^m$ is $e_1, \dots, e_m$.
 
+The groups $\mathbb{Z}^m$ enter as free abelian groups. The last theorem of this section proves that the free abelian group on a set $X$ is the group of finitely supported functions $X \to \mathbb{Z}$, so the free abelian group on $m$ generators is $\mathbb{Z}^m$. This is why each commutative group with $m$ generators is a quotient of $\mathbb{Z}^m$.
+
 ### Definitions
 
 **Definition (Finitely generated group).** A group $G$ is finitely generated if there are $g_1, \dots, g_m \in G$ such that each element of $G$ is $c_1 g_1 + \dots + c_m g_m$ for some $c_i \in \mathbb{Z}$.
 
 The library form is the class `AddGroup.FG`, which says that the top subgroup is the closure of a finite set; Chapter 4, Section 5 treats it. For a commutative group, the closure of $\{g_1, \dots, g_m\}$ is the set of the sums $\sum c_i g_i$. The groups $\mathbb{Z}^n$, the finite groups and their products are finitely generated. The group $\mathbb{Q}$ is not, by the counterexample below.
+
+**Definition (Finitely supported functions).** For a set $X$, the group $X \to_0 \mathbb{Z}$ consists of the functions $f : X \to \mathbb{Z}$ that are $0$ outside a finite set, with pointwise addition. For $x \in X$, $\delta_x$ is the function with value $1$ at $x$ and $0$ elsewhere.
+
+A finitely supported function is the list of coefficients of a formal sum $\sum_x n_x\, x$. For a finite set $X$ with $m$ elements, each function $X \to \mathbb{Z}$ is finitely supported, and $X \to_0 \mathbb{Z}$ is $\mathbb{Z}^m$ with the standard basis $(\delta_x)$. The free abelian group on $X$ of Section 2 has the generators $\operatorname{of}(x)$ and the universal property: each map from $X$ to a commutative group $B$ extends to exactly one homomorphism to $B$. The library type is `X →₀ ℤ`, and $\delta_x$ is `Finsupp.single x 1`.
 
 ### Theorems and proofs
 
@@ -69,6 +76,28 @@ The last step splits each factor. If $a, b \ge 1$ are coprime, the map $\mathbb{
 
 The numbers in the theorem are unique: $n$ and the family of the $p_i^{e_i}$, up to order. The proof of uniqueness counts the elements $x$ with $p^k x = 0$; Exercise 6 asks for it. The library form of the theorem does not state the uniqueness.
 
+The last theorem identifies the free abelian group of Section 2 with the group of finitely supported functions. It gives two descriptions of the same group: the universal property defines maps out of it, and the coefficients compute in it.
+
+**Theorem (Free abelian groups are groups of finitely supported functions).** Let $X$ be a type. There is an isomorphism of additive groups $\varphi$ from the free abelian group on $X$ to $X \to_0 \mathbb{Z}$ with $\varphi(\operatorname{of} x) = \delta_x$ for each $x \in X$. Its inverse $\psi$ sends a finitely supported function $f$ to $\sum_{x} f(x) \cdot \operatorname{of}(x)$, a sum over the finite set where $f(x) \ne 0$.
+
+*Proof.* The group $X \to_0 \mathbb{Z}$ is commutative. The universal property of the free abelian group, from Section 2 of this chapter, applied to $x \mapsto \delta_x$ gives a homomorphism $\varphi$ with $\varphi(\operatorname{of} x) = \delta_x$.
+
+The map $\psi$ is a homomorphism. Let $f, g$ be finitely supported, and let $S$ be a finite set that contains the points where $f$ or $g$ is not $0$. Then $\psi(f) = \sum_{x \in S} f(x) \cdot \operatorname{of}(x)$, because the added terms are $0$, and the same holds for $g$ and $f + g$. So $\psi(f + g) = \sum_{x \in S} (f(x) + g(x)) \cdot \operatorname{of}(x) = \psi(f) + \psi(g)$.
+
+The composite $\psi \circ \varphi$ is a homomorphism from the free abelian group to itself. It sends $\operatorname{of} x$ to $\psi(\delta_x) = 1 \cdot \operatorname{of}(x) = \operatorname{of}(x)$. The identity also does this, so $\psi \circ \varphi$ is the identity by the uniqueness part of the universal property.
+
+The composite $\varphi \circ \psi$ is a homomorphism from $X \to_0 \mathbb{Z}$ to itself. For $n \in \mathbb{Z}$ and $x \in X$, it sends $n \delta_x$ to $\varphi(n \cdot \operatorname{of}(x)) = n \delta_x$. Each finitely supported function is a finite sum $f = \sum_{x \in S} f(x) \delta_x$ of such functions, so $\varphi \circ \psi$ fixes each $f$. Thus $\varphi$ and $\psi$ are inverse isomorphisms. $\square$
+
+The theorem gives the free abelian group two descriptions. The universal property is the easy way to define maps out of it. The finitely supported functions are the easy way to compute in it: two elements are equal if and only if they have the same coefficients.
+
+::: mathlib
+`FreeAddCommGroup.equivFinsupp` · `Mathlib.Algebra.FreeAbelianGroup.Finsupp`
+
+The additive equivalence `FreeAddCommGroup.equivFinsupp X : FreeAddCommGroup X ≃+ (X →₀ ℤ)`. Its forward map is `FreeAddCommGroup.toFinsupp`, by `FreeAddCommGroup.equivFinsupp_apply`, with `FreeAddCommGroup.toFinsupp_of` for a generator. Its inverse is `Finsupp.toFreeAddCommGroup`, by `FreeAddCommGroup.equivFinsupp_symm_apply`, with `Finsupp.toFreeAddCommGroup_single`: the function with value $n$ at $x$ and $0$ elsewhere goes to $n \cdot \operatorname{of}(x)$. The two composites are `Finsupp.toFreeAddCommGroup_toFinsupp` and `FreeAddCommGroup.toFinsupp_toFreeAddCommGroup`.
+
+<?decl FreeAddCommGroup.equivFinsupp?>
+:::
+
 ### Examples
 
 **Example (A quotient of $\mathbb{Z}^2$).** Let $K \le \mathbb{Z}^2$ be generated by $(2, 4)$ and $(4, 2)$, and let $G = \mathbb{Z}^2 / K$. Follow the proof of Lemma 3. The first coordinate $\varphi(x, y) = x$ has $\varphi(K) = 2 \mathbb{Z}$, and no homomorphism gives an image $\mathbb{Z}$ or $d \mathbb{Z}$ with $0 < d < 2$: each homomorphism $\psi(x, y) = \alpha x + \beta y$ sends both generators to even numbers. So $d = 2$, $k = (2, 4)$ and $f_1 = (1, 2)$. The kernel of $\varphi$ has the basis $f_2 = (0, 1)$. An element $u (2, 4) + v (4, 2)$ of $K$ lies in $\ker \varphi$ exactly when $u = -2 v$, and then it is $v (0, -6)$. So $K \cap \ker \varphi = 6 \mathbb{Z} f_2$ and $d_2 = 6$. The basis of $K$ is $2 f_1 = (2, 4)$ and $6 f_2 = (0, 6)$; indeed $(4, 2) = 2 (2, 4) - (0, 6)$. So $G \cong \mathbb{Z}/2 \times \mathbb{Z}/6 \cong \mathbb{Z}/2 \times \mathbb{Z}/2 \times \mathbb{Z}/3$, a group of order $12$. This is the absolute value of the determinant $2 \cdot 2 - 4 \cdot 4 = -12$ of the matrix of the generators.
@@ -77,11 +106,17 @@ The numbers in the theorem are unique: $n$ and the family of the $p_i^{e_i}$, up
 
 **Counterexample (Finite generation is needed).** The group $\mathbb{Q}$ is not finitely generated. If $a_1/b, \dots, a_m/b$ with a common denominator $b \ge 1$ generate it, then each element of $\mathbb{Q}$ is a fraction with the denominator $b$, but $1/(2b)$ is not. The group $\mathbb{Q}$ is also not of the form $\mathbb{Z}^n \times F$ with $F$ finite. It has no element of finite order except $0$, so $F = 0$. And $\mathbb{Q}$ is divisible, while $\mathbb{Z}^n$ with $n \ge 1$ is not: $e_1 \ne 2 x$ for each $x \in \mathbb{Z}^n$.
 
+**Example (Two generators).** Let $X = \{a, b\}$. The element $3 \operatorname{of}(a) - 2 \operatorname{of}(b)$ goes to the function with $a \mapsto 3$ and $b \mapsto -2$. So the free abelian group on two generators is $\mathbb{Z}^2$, and the generators go to the standard basis vectors $(1, 0)$ and $(0, 1)$.
+
+**Example (Distinct generators).** For $a \ne b$, the functions $\delta_a$ and $\delta_b$ differ at $a$. So $\operatorname{of}(a) \ne \operatorname{of}(b)$, and more generally $\operatorname{of}(a)$ is not an integer multiple of $\operatorname{of}(b)$. The universal property alone does not show this at once: a proof needs a target group where the images differ, and $X \to_0 \mathbb{Z}$ is such a target.
+
 ### The library around it
 
 Section 2 of this chapter lists the forms of the theorem. For a finite group the free part is $0$, and `AddCommGroup.equiv_directSum_zmod_of_finite` gives the form with prime powers only, while `AddCommGroup.equiv_directSum_zmod_of_finite'` gives cyclic factors of order more than $1$. The multiplicative form is `CommGroup.equiv_free_prod_prod_multiplicative_zmod`. A finitely generated torsion group is finite, by `AddCommGroup.finite_of_fg_isAddTorsion`.
 
 The proof in Mathlib goes through modules. A commutative group is a $\mathbb{Z}$-module, and `AddGroup.FG` makes it a finitely generated module. The theorem `Module.equiv_free_prod_directSum` is the structure theorem over a principal ideal domain. Lemma 2 and Lemma 3 are its main steps: `Submodule.basisOfPid` gives a basis of a submodule of a free module of finite rank, and `Submodule.smithNormalForm` gives the stacked bases. The isomorphism of the Chinese remainder theorem is `ZMod.chineseRemainder`.
+
+For the free abelian group, the forward map of `FreeAddCommGroup.equivFinsupp` is `FreeAddCommGroup.toFinsupp` and the inverse is `Finsupp.toFreeAddCommGroup`. Section 2 of this chapter gives the coefficient `FreeAddCommGroup.coeff` and the support `FreeAddCommGroup.support` that the isomorphism defines.
 
 ### Exercises
 
@@ -91,6 +126,7 @@ The proof in Mathlib goes through modules. A commutative group is a $\mathbb{Z}$
 4. (B) Show that a finitely generated commutative group with no element of finite order except $0$ is isomorphic to $\mathbb{Z}^n$ for some $n$.
 5. (B) Let $G \cong \mathbb{Z}^n \times F$ with $F$ finite. Show that $F$ is the subgroup of elements of finite order, and that $n$ is determined by $G$, with Lemma 1 applied to $G / F$.
 6. (C) Let $F = \mathbb{Z}/p_1^{e_1} \times \dots \times \mathbb{Z}/p_s^{e_s}$. For a prime $p$ and $k \ge 0$, count the elements $x$ with $p^k x = 0$. Deduce that $F$ determines the family of the $p_i^{e_i}$ up to order.
+7. (B) Let $X$ be a finite set with $n$ elements. Use `FreeAddCommGroup.equivFinsupp` to show that the free abelian group on $X$ is isomorphic to $\mathbb{Z}^n$, and compute the coefficients of $\operatorname{of}(x) - 3 \operatorname{of}(y)$ for $x \ne y$. Deduce with Lemma 1 that the free abelian groups on two finite sets are isomorphic only if the sets have the same number of elements.
 
 ### Notes and history
 

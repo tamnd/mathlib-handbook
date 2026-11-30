@@ -13,8 +13,11 @@ modules:
   - Mathlib.GroupTheory.OreLocalization.Basic
   - Mathlib.GroupTheory.OreLocalization.Cardinality
 explains:
-  E2: [Submonoid.LocalizationMap.map_isUnit_iff, Submonoid.LocalizationMap.subsingleton_iff, Submonoid.LocalizationMap.map_eq_zero_iff, Localization.mk_le_mk, Algebra.GrothendieckGroup.lift, Algebra.GrothendieckGroup.of_injective, OreLocalization.OreSet, OreLocalization.oreDiv_mul_oreDiv, OreLocalization.universalMulHom, OreLocalization.numeratorHom_surjective_of_finite]
+  E2: [Submonoid.LocalizationMap.map_isUnit_iff, Submonoid.LocalizationMap.subsingleton_iff, Submonoid.LocalizationMap.map_eq_zero_iff, Localization.mk_le_mk, Algebra.GrothendieckGroup.lift, Algebra.GrothendieckGroup.of_injective, OreLocalization.OreSet, OreLocalization.oreDiv_mul_oreDiv, OreLocalization.universalMulHom, OreLocalization.numeratorHom_surjective_of_finite, Localization.Away, UniqueFactorizationMonoid.of_isLocalization]
   E1: auto
+lower:
+  Localization.Away: "the special case of Localization at the submonoid Submonoid.powers x, with the universal property Submonoid.LocalizationMap.AwayMap.lift that needs one unit"
+  UniqueFactorizationMonoid.of_isLocalization: "the form for commutative semirings with IsLocalization of Submonoid.LocalizationMap.uniqueFactorizationMonoid"
 families: []
 requires: [V04, V05.C03, V05.C05, V05.C06, V05.C09]
 reads_with: []
@@ -37,7 +40,13 @@ The second half of the section is about a noncommutative monoid $R$. A submonoid
 
 #### Localization away from an element
 
-For $x \in M$, `Localization.Away x` is the localization at the submonoid `Submonoid.powers x`. A localization map at this submonoid has the type `Submonoid.LocalizationMap.AwayMap x N`. The universal property needs only one unit: if $g(x)$ is a unit of $P$, then `Submonoid.LocalizationMap.AwayMap.lift x F hg` is the homomorphism $N \to P$ with `Submonoid.LocalizationMap.AwayMap.lift_eq`. The inverse of the image of $x$ is `Submonoid.LocalizationMap.AwayMap.invSelf`, the fraction $1/x$, and for the concrete type it is `Localization.Away.invSelf`. The map `Submonoid.LocalizationMap.awayToAwayRight` goes from the localization away from $x$ to the localization away from $x y$. It exists because $x$ divides $x y$, so $x$ becomes a unit when $x y$ does. The isomorphism `Localization.Away.mulEquivOfQuotient` identifies the concrete type with the target of each localization map away from $x$.
+**Definition (Localization away from an element).** For $x \in M$, the localization of $M$ away from $x$ is $M[1/x] = S^{-1}M$ with $S = \{1, x, x^2, \dots\}$, the submonoid of the powers of $x$.
+
+Its elements are the fractions $m / x^n$. It is the smallest change of $M$ that makes $x$ a unit, and it is the monoid form of the rings $\mathbb{Z}[1/p]$ of number theory.
+
+- `Localization.Away`: the type `Localization.Away x`, an abbreviation for `Localization (Submonoid.powers x)`.
+
+A localization map at this submonoid has the type `Submonoid.LocalizationMap.AwayMap x N`. The universal property needs only one unit: if $g(x)$ is a unit of $P$, then `Submonoid.LocalizationMap.AwayMap.lift x F hg` is the homomorphism $N \to P$ with `Submonoid.LocalizationMap.AwayMap.lift_eq`. The inverse of the image of $x$ is `Submonoid.LocalizationMap.AwayMap.invSelf`, the fraction $1/x$, and for the concrete type it is `Localization.Away.invSelf`. The map `Submonoid.LocalizationMap.awayToAwayRight` goes from the localization away from $x$ to the localization away from $x y$. It exists because $x$ divides $x y$, so $x$ becomes a unit when $x y$ does. The isomorphism `Localization.Away.mulEquivOfQuotient` identifies the concrete type with the target of each localization map away from $x$.
 
 #### Units and divisibility
 
@@ -61,7 +70,11 @@ Let $M$ be a commutative monoid with zero. Then `Localization S` is a commutativ
 
 The lemmas `Submonoid.LocalizationMap.subsingleton` and `Submonoid.LocalizationMap.nontrivial` are the two directions. A localization map sends non-zero-divisors to non-zero-divisors (`Submonoid.LocalizationMap.map_nonZeroDivisors_le`), and the target has no zero divisors when $M$ has none (`Submonoid.LocalizationMap.noZeroDivisors`). The lift `Submonoid.LocalizationMap.lift₀` is the universal property for homomorphisms of monoids with zero.
 
-Unique factorization passes to localizations. A prime $m$ with $f(m) \neq 0$ and $f(m)$ not a unit has a prime image (`Submonoid.LocalizationMap.map_prime`). So the target of a localization map of a unique factorization monoid is again one (`Submonoid.LocalizationMap.uniqueFactorizationMonoid`). The instance `instUniqueFactorizationMonoidLocalization` and the lemma `UniqueFactorizationMonoid.of_isLocalization` are the forms for commutative semirings.
+Unique factorization passes to localizations. A prime $m$ with $f(m) \neq 0$ and $f(m)$ not a unit has a prime image (`Submonoid.LocalizationMap.map_prime`). So the target of a localization map of a unique factorization monoid is again one (`Submonoid.LocalizationMap.uniqueFactorizationMonoid`). The instance `instUniqueFactorizationMonoidLocalization` is the form for the concrete type of a commutative semiring.
+
+**Proposition** (`UniqueFactorizationMonoid.of_isLocalization`). Let $M$ be a commutative semiring with unique factorization, let $S$ be a submonoid, and let $N$ be a localization of $M$ at $S$ in the sense of rings. Then $N$ has unique factorization.
+
+*Proof idea.* The multiplicative part of the ring localization is a localization map of monoids with zero, so `Submonoid.LocalizationMap.uniqueFactorizationMonoid` applies. That theorem writes a nonzero element of $N$ as $f(m)$ times a unit, factors $m$ into primes, and uses `Submonoid.LocalizationMap.map_prime`: each prime factor goes to a prime or to a unit. $\square$
 
 #### Order
 
