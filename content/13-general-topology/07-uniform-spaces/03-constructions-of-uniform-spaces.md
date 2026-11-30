@@ -20,6 +20,8 @@ modules:
 explains:
   E2: [uniformContinuous_iff_le_comap, uniformity_comap, uniformity_prod, Pi.uniformity, cauchy_pi_iff, t0Space_iff_uniformity, lebesgue_number_lemma, unique_uniformity_of_compact, completelyRegularSpace_iff_exists_uniformSpace, UniformSpace.isClopen_ball_of_isSymm_of_isTrans_of_mem_uniformity]
   E1: auto
+lower:
+  completelyRegularSpace_iff_exists_uniformSpace: "the conjunction of UniformSpace.toCompletelyRegularSpace and CompletelyRegularSpace.exists_uniformSpace, whose proofs are in Section 7"
 families: []
 requires: [V04, V13.C02, V13.C04, V13.C05]
 reads_with: []
@@ -78,7 +80,7 @@ The module `Mathlib.Topology.UniformSpace.Equiv` defines `UniformEquiv X Y`, wit
 
 The module `Mathlib.Topology.UniformSpace.Compact` holds the uniform facts about compact sets. The Lebesgue number lemma `lebesgue_number_lemma` says: if a compact set $K$ is covered by open sets $U_i$, then there is an entourage $V$ such that each ball $V[x]$ with $x \in K$ lies in one $U_i$. On a compact space the uniformity is the neighbourhood filter of the diagonal, `nhdsSet_diagonal_eq_uniformity`. So a compact space has at most one uniformity that induces its topology, `unique_uniformity_of_compact`. The proof: two such uniformities both equal $\mathcal{N}(\Delta)$, which depends only on the topology. A disjoint compact set and closed set have disjoint uniform thickenings, `Disjoint.exists_uniform_thickening`.
 
-The existence half is in `Mathlib.Topology.UniformSpace.OfCompactT2`: a compact $R_1$ space has the uniformity `uniformSpaceOfCompactR1`. The module `Mathlib.Topology.UniformSpace.Uniformizable` gives the general answer. A topology comes from a uniformity if and only if the space is completely regular, `completelyRegularSpace_iff_exists_uniformSpace`. One direction is `UniformSpace.toCompletelyRegularSpace`. For the other, the continuous maps to $[0, 1]$ give pseudometrics, and their infimum is the uniformity.
+The existence half is in `Mathlib.Topology.UniformSpace.OfCompactT2`: a compact $R_1$ space has the uniformity `uniformSpaceOfCompactR1`. The module `Mathlib.Topology.UniformSpace.Uniformizable` gives the general answer. A topology comes from a uniformity if and only if the space is completely regular, `completelyRegularSpace_iff_exists_uniformSpace`. One direction is `UniformSpace.toCompletelyRegularSpace`. For the other, the space embeds in its Stone-Čech compactification, and the uniformity of this compact space pulls back. Section 7 proves both directions and the existence of the uniformity of a compact space.
 
 #### Uniformities from a distance function
 

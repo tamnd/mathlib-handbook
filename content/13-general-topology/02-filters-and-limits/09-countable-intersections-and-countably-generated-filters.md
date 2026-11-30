@@ -11,8 +11,14 @@ modules:
   - Mathlib.Order.Filter.CountablyGenerated
   - Mathlib.Order.Filter.Ker
 explains:
-  E2: [Filter.biInter_mem, Filter.mem_iInf, Filter.mem_generate_iff, CountableInterFilter, countable_sInter_mem, Filter.countableGenerate, Filter.mem_cocountable, Filter.cocardinal_aleph0_eq_cofinite, Filter.isCountablyGenerated_iff_exists_antitone_basis, Filter.ker]
+  E2: [Filter.biInter_mem, Filter.mem_iInf, Filter.mem_generate_iff, CountableInterFilter, countable_sInter_mem, Filter.countableGenerate, Filter.mem_cocountable, Filter.cocardinal_aleph0_eq_cofinite, Filter.isCountablyGenerated_iff_exists_antitone_basis, Filter.ker, Filter.cardinalInterFilter_aleph0, CardinalInterFilter.of_cardinalInterFilter_of_lt, CardinalInterFilter.toCountableInterFilter, CountableInterFilter.toCardinalInterFilter]
   E1: auto
+lower:
+  CountableInterFilter: "a hypothesis class of the filter API, used by countable_sInter_mem and eventually_countable_forall; it is the case of CardinalInterFilter at aleph 1 by cardinalInterFilter_aleph_one_iff"
+  Filter.cardinalInterFilter_aleph0: "the trivial case of CardinalInterFilter: it restates Filter.biInter_mem for finite families"
+  CardinalInterFilter.of_cardinalInterFilter_of_lt: "the strict form of CardinalInterFilter.of_cardinalInterFilter_of_le, a monotonicity rule of the class"
+  CardinalInterFilter.toCountableInterFilter: "one direction of the comparison of CardinalInterFilter with CountableInterFilter; a step towards cardinalInterFilter_aleph_one_iff"
+  CountableInterFilter.toCardinalInterFilter: "one direction of cardinalInterFilter_aleph_one_iff, stated as an instance"
 families: []
 requires: [V03, V04, V13.C01]
 reads_with: []
@@ -56,7 +62,35 @@ The class `CountableInterFilter l` says that $l$ is closed under countable inter
 
 The class has instances for the principal filters, for $\bot$ and $\top$, for `map` and `comap`, and for $f \sqcap g$ and $f \sqcup g$. The definition `Filter.ofCountableInter` builds a filter from a family of sets that is closed under countable intersections and under supersets. The filter `Filter.countableGenerate g` is the smallest filter with countable intersections that contains $g$: `Filter.countableGenerate_isGreatest` states this property, and `Filter.mem_countableGenerate_iff` says that $s$ is in it if and only if some countable $S \subseteq g$ has $\bigcap S \subseteq s$.
 
-The class `CardinalInterFilter l c` is the generalization to a cardinal $c$: each family of fewer than $c$ sets of $l$ has its intersection in $l$. Each filter satisfies it for $c = \aleph_0$ (`Filter.cardinalInterFilter_aleph0`), and the case $c = \aleph_1$ is the countable case (`cardinalInterFilter_aleph_one_iff`).
+**Definition (Filter with countable intersections).** A filter $l$ on $\alpha$ has countable intersections if $\bigcap S \in l$ for each countable family $S$ of sets of $l$.
+
+The definition is the hypothesis that lets an argument pass from "eventually $p_n$ for each $n$" to "eventually $p_n$ for all $n$". The filter of the sets of full measure and the filter `Filter.cocountable` have this property. The filters `atTop` and `Filter.cofinite` do not.
+
+The class `CardinalInterFilter l c` is the generalization to a cardinal $c$: each family $S$ of sets of $l$ with $|S| < c$ has its intersection in $l$ (`CardinalInterFilter.cardinal_sInter_mem`). Four facts relate the classes for different cardinals.
+
+**Proposition.** Each filter $l$ has the cardinal intersection property for $c = \aleph_0$: the intersection of fewer than $\aleph_0$ sets of $l$ is in $l$.
+
+*Proof.* A family with fewer than $\aleph_0$ members is finite. A filter contains each finite intersection of its sets, by `Filter.biInter_mem`. $\square$
+
+This is `Filter.cardinalInterFilter_aleph0`. So the class says nothing new for $c \le \aleph_0$.
+
+**Proposition.** Let $a < c$ be cardinals. If $l$ has the cardinal intersection property for $c$, then it has the property for $a$.
+
+*Proof.* A family with $|S| < a$ also has $|S| < c$. $\square$
+
+This is `CardinalInterFilter.of_cardinalInterFilter_of_lt`, and `CardinalInterFilter.of_cardinalInterFilter_of_le` is the form with $a \le c$.
+
+**Proposition.** If $l$ has the property for a cardinal $c > \aleph_0$, then $l$ has countable intersections.
+
+*Proof.* A countable family $S$ has $|S| \le \aleph_0 < c$, so its intersection is in $l$. $\square$
+
+This is `CardinalInterFilter.toCountableInterFilter`. It is a theorem and not an instance, because Lean cannot find the cardinal $c$ from the goal.
+
+**Proposition.** A filter with countable intersections has the property for $\aleph_1$.
+
+*Proof.* A family with $|S| < \aleph_1$ has $|S| \le \aleph_0$, so it is countable, and the countable rule applies. $\square$
+
+This is the instance `CountableInterFilter.toCardinalInterFilter`. Together with the last proposition it gives the equivalence `cardinalInterFilter_aleph_one_iff`: the case $c = \aleph_1$ is exactly the countable case.
 
 #### The cocountable and cocardinal filters
 

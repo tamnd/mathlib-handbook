@@ -7,7 +7,12 @@ modules:
   - Mathlib.Topology.UniformSpace.Dini
 explains:
   E3: [TendstoUniformly, continuous_of_uniform_approx_of_continuous, Monotone.tendstoLocallyUniformly_of_forall_tendsto]
+  E2: [TendstoUniformlyOn.continuousOn, TendstoUniformly.tendsto_comp, TendstoUniformlyOn.tendsto_comp]
   E1: auto
+lower:
+  TendstoUniformlyOn.continuousOn: "the form of TendstoUniformly.continuous on a set, proved by restriction to the subspace"
+  TendstoUniformly.tendsto_comp: "a short two entourage argument on the values of a uniformly convergent family at moving points"
+  TendstoUniformlyOn.tendsto_comp: "the form of TendstoUniformly.tendsto_comp on a set, with the same proof"
 families: []
 requires: [V13.C01, V13.C02, V13.C03, V13.C05]
 reads_with: []
@@ -91,6 +96,27 @@ The corollary. It asks only that `F n` is continuous for frequently many `n`, as
 
 <?decl TendstoUniformly.continuous?>
 :::
+
+**Corollary (Uniform limits on a set).** Let $s \subseteq X$, let $(F_i)$ converge uniformly to $f$ on $s$ along $p$, and let $F_i$ be continuous on $s$ for frequently many $i$. Then $f$ is continuous on $s$.
+
+*Proof.* Uniform convergence on $s$ is uniform convergence of the restrictions to the subspace $s$, and continuity on $s$ is continuity of the restriction. So the corollary above, applied to the restrictions, gives the claim. $\square$
+
+::: mathlib
+`TendstoUniformlyOn.continuousOn` · `Mathlib.Topology.UniformSpace.UniformApproximation`
+
+The form on a set, with the hypothesis `∃ᶠ n in p, ContinuousOn (F n) s`.
+
+<?decl TendstoUniformlyOn.continuousOn?>
+:::
+
+**Proposition (Values at moving points).** Let $(F_i)$ converge uniformly to $f$ along $p$, let $f$ be continuous at $x$, and let $g_i \to x$ along $p$. Then $F_i(g_i) \to f(x)$ along $p$.
+
+*Proof.* Let $V$ be an entourage, and $W$ an entourage with $W \circ W \subseteq V$. By uniform convergence, eventually $(f(g_i), F_i(g_i)) \in W$. By continuity of $f$ at $x$, eventually $(f(x), f(g_i)) \in W$. So eventually $(f(x), F_i(g_i)) \in W \circ W \subseteq V$. $\square$
+
+With $g_i = x$ for all $i$, the proposition gives pointwise convergence. With $g_n = x + 1/n$ on $\mathbb{R}$, it gives $F_n(x + 1/n) \to f(x)$ when $F_n \to f$ uniformly and $f$ is continuous.
+
+- `TendstoUniformly.tendsto_comp`: the proposition, with the conclusion `Tendsto (fun n ↦ F n (g n)) p (𝓝 (f x))`.
+- `TendstoUniformlyOn.tendsto_comp`: the form on a set $s$, with $f$ continuous within $s$ at $x$ and $g_i \to x$ inside $s$.
 
 The theorem of Dini is a converse in a special case. The idea of the proof: for an increasing sequence below its limit, the error $f - F_n$ decreases in $n$. So once the error is small at one index near a point, it stays small for all later indices, and continuity spreads the smallness to a neighbourhood.
 

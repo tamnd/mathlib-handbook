@@ -8,6 +8,8 @@ explains:
   E3: [TotallyBounded, IsSeqCompact, ProperSpace, isCompact_iff_isSeqCompact, Metric.isCompact_iff_isClosed_bounded, tendsto_subseq_of_bounded, tendsto_subseq_of_frequently_bounded]
   E2: [Metric.totallyBounded_iff, IsCompact.isSeqCompact, IsSeqCompact.isCompact, IsCompact.tendsto_subseq, IsSeqCompact.totallyBounded, IsSeqCompact.isComplete, IsCompact.totallyBounded, IsCompact.isComplete, isCompact_iff_totallyBounded_isComplete, Ultrafilter.union_mem_iff, Ultrafilter.finite_biUnion_mem_iff, IsCompact.isBounded, ProperSpace.isCompact_closedBall, proper_of_compact, Metric.isCompact_of_isClosed_isBounded, lebesgue_number_lemma_of_metric]
   E1: auto
+lower:
+  IsSeqCompact.isCompact: "the direction from 2 to 1 of the theorem on compact metric spaces, one half of isCompact_iff_isSeqCompact"
 families: []
 requires: [V13.C02, V13.C03, V13.C04]
 reads_with: ["MIL"]

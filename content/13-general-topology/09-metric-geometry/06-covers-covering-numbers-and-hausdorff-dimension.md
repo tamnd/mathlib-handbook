@@ -12,6 +12,10 @@ modules:
 explains:
   E2: [Metric.IsCover.image_lipschitz, Metric.AreSeparated.finite_iUnion_left_iff, Metric.coveringNumber_le_packingNumber, Metric.packingNumber_two_mul_le_externalCoveringNumber, Metric.coveringNumber_subset_le, Metric.HasCoveringExponent.subset, dimH_union, dimH_countable, LipschitzWith.dimH_image_le, dense_compl_of_dimH_lt_finrank]
   E1: auto
+lower:
+  Metric.coveringNumber_le_packingNumber: "one link of the chain that compares covering and packing numbers, with a three line proof"
+  Metric.packingNumber_two_mul_le_externalCoveringNumber: "one link of the chain that compares packing and covering numbers, by an injective map"
+  Metric.coveringNumber_subset_le: "a corollary of the comparison of internal and external covering numbers, with a two line proof"
 families: []
 requires: [V13.C01, V13.C03, V13.C05]
 reads_with: []
@@ -80,17 +84,17 @@ All three are infinite when no finite set works. The cardinality is `Set.encard`
 
 **Proposition** (`Metric.coveringNumber_le_packingNumber`). $\mathrm{cov}(\varepsilon, A) \le \mathrm{pack}(\varepsilon, A)$.
 
-*Proof.* If the packing number is infinite, there is nothing to prove. Otherwise `Metric.maximalSeparatedSet ε A` is an $\varepsilon$-separated subset of $A$ of maximal size. It is maximal for inclusion, so it is an $\varepsilon$-cover of $A$ (`Metric.isCover_maximalSeparatedSet`). Its cardinality is the packing number.
+*Proof.* If the packing number is infinite, there is nothing to prove. Otherwise `Metric.maximalSeparatedSet ε A` is an $\varepsilon$-separated subset of $A$ of maximal size. It is maximal for inclusion, so it is an $\varepsilon$-cover of $A$ (`Metric.isCover_maximalSeparatedSet`). Its cardinality is the packing number. $\square$
 
 **Proposition** (`Metric.packingNumber_two_mul_le_externalCoveringNumber`). $\mathrm{pack}(2\varepsilon, A) \le \mathrm{cov}_{\mathrm{ext}}(\varepsilon, A)$.
 
-*Proof.* Let $N$ be an $\varepsilon$-cover of $A$ and let $C \subseteq A$ be $2\varepsilon$-separated. Send each point of $C$ to a point of $N$ at distance at most $\varepsilon$. Two points of $C$ with the same image are at distance at most $2\varepsilon$, so they are equal. So the map is injective and $|C| \le |N|$.
+*Proof.* Let $N$ be an $\varepsilon$-cover of $A$ and let $C \subseteq A$ be $2\varepsilon$-separated. Send each point of $C$ to a point of $N$ at distance at most $\varepsilon$. Two points of $C$ with the same image are at distance at most $2\varepsilon$, so they are equal. So the map is injective and $|C| \le |N|$. $\square$
 
 The same idea gives `Metric.coveringNumber_two_mul_le_externalCoveringNumber`: an external $\varepsilon$-cover gives an internal $2\varepsilon$-cover. Choose a point of $A$ in each ball that meets $A$. So the internal and the external numbers have the same growth as $\varepsilon \to 0$.
 
 **Proposition** (`Metric.coveringNumber_subset_le`). If $A \subseteq B$, then $\mathrm{cov}(\varepsilon, A) \le \mathrm{cov}(\varepsilon/2, B)$.
 
-*Proof.* An internal $\varepsilon/2$-cover of $B$ is an external $\varepsilon/2$-cover of $A$. Apply `Metric.coveringNumber_two_mul_le_externalCoveringNumber` with the radius $\varepsilon/2$.
+*Proof.* An internal $\varepsilon/2$-cover of $B$ is an external $\varepsilon/2$-cover of $A$. Apply `Metric.coveringNumber_two_mul_le_externalCoveringNumber` with the radius $\varepsilon/2$. $\square$
 
 The halving of the radius is necessary because the internal covering number is not monotone in the set. The external one is monotone (`Metric.externalCoveringNumber_mono_set`). An isometry preserves the covering numbers (`Isometry.coveringNumber_image`).
 

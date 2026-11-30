@@ -10,6 +10,8 @@ modules:
 explains:
   E2: [PiNat.dist_triangle_nonarch, PiNat.mem_cylinder_iff_dist_le, PiNat.exists_lipschitz_retraction_of_isClosed, exists_nat_nat_continuous_surjective_of_completeSpace, IsGδ.polishSpace, PolishSpace.IsClopenable.iUnion, CantorScheme.VanishingDiam.map_continuous, Perfect.exists_nat_bool_injection, exists_nat_bool_continuous_surjective_of_compact]
   E1: auto
+lower:
+  Perfect.exists_nat_bool_injection: "a step toward the cardinality of closed sets in Polish spaces, built from Cantor schemes, with a proof sketch in this section"
 families: []
 requires: [V13.C01, V13.C02, V13.C03, V13.C05, V13.C07]
 reads_with: []
@@ -118,7 +120,7 @@ A set is perfect if it is closed and has no isolated point. The predicate `Perfe
 
 **Theorem** (`Perfect.exists_nat_bool_injection`). A nonempty perfect set $C$ in a complete metric space contains the image of a continuous injective map from `ℕ → Bool`.
 
-*Proof sketch.* Build a scheme $D$ indexed by `Bool` with `Perfect.small_diam_splitting`: $D([\,]) = C$, and the two children of $D(l)$ are disjoint nonempty perfect subsets of diameter at most $u_n$, with $u_n \to 0$. The scheme is disjoint, has vanishing diameter, and each child closure is in its parent. By the three lemmas of the table, the induced map is defined everywhere, continuous and injective.
+*Proof sketch.* Build a scheme $D$ indexed by `Bool` with `Perfect.small_diam_splitting`: $D([\,]) = C$, and the two children of $D(l)$ are disjoint nonempty perfect subsets of diameter at most $u_n$, with $u_n \to 0$. The scheme is disjoint, has vanishing diameter, and each child closure is in its parent. By the three lemmas of the table, the induced map is defined everywhere, continuous and injective. $\square$
 
 With the Cantor-Bendixson theorem of the general library, `IsClosed.exists_nat_bool_injection_of_not_countable` follows: an uncountable closed set in a Polish space contains a copy of the Cantor space. So a closed set in a Polish space is countable or has the cardinality of the continuum.
 

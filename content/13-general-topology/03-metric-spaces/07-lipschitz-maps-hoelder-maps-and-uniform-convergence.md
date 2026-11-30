@@ -7,8 +7,10 @@ modules:
   - Mathlib.Topology.EMetricSpace.Basic
 explains:
   E3: [LipschitzWith, HolderWith, EMetric.tendstoUniformlyOn_iff]
-  E2: [LipschitzWith.edist_le_mul, HolderWith.edist_le, LipschitzWith.holderWith, HolderWith.continuous]
+  E2: [LipschitzWith.edist_le_mul, HolderWith.edist_le, LipschitzWith.holderWith, HolderWith.continuous, HolderOnWith]
   E1: auto
+lower:
+  HolderOnWith: "the restriction of HolderWith to a set, a one line definition with the same theory as HolderWith, which has E3 here"
 families: []
 requires: [V04, V13.C01, V13.C02]
 reads_with: []
@@ -58,6 +60,10 @@ For $r = 1$ this is the Lipschitz condition. For $0 < r < 1$ it allows a map to 
 
 <?decl HolderWith?>
 :::
+
+**Definition (Hölder map on a set).** Let $s \subseteq X$. A map $f : X \to Y$ is Hölder on $s$ with constant $C$ and exponent $r$ if $e(f(x), f(y)) \le C \, e(x, y)^r$ for all $x, y \in s$.
+
+The definition is the Hölder condition for the restriction of $f$ to $s$. Its purpose is the many maps that are Hölder only on a part of their domain: the map $x \mapsto x^2$ on $\mathbb{R}$ is Hölder with constant $2R$ and exponent $1$ on $[-R, R]$, but it is not Hölder with exponent $1$ on $\mathbb{R}$, because $|x^2 - y^2| = |x + y| \, |x - y|$. The Lean name is `HolderOnWith C r f s`. A Hölder map is Hölder on each set (`HolderWith.holderOnWith`), the condition passes to subsets (`HolderOnWith.mono`), and for $r > 0$ it gives continuity on $s$ (`HolderOnWith.continuousOn`), by the proof of part 4 of the theorem below.
 
 **Definition (Uniform convergence on a set).** Let $S$ be a set, $(F_i)_{i \in I}$ a family of maps $S \to Y$, $f : S \to Y$, $s \subseteq S$ and $p$ a filter on $I$. The family $(F_i)$ converges to $f$ uniformly on $s$ along $p$ if for each entourage $V$ of the uniform structure of $Y$, the set of the $i$ with $(f(x), F_i(x)) \in V$ for all $x \in s$ is in $p$. Chapter 7, Section 6 gives the same definition on the whole space for each uniform space $Y$. The uniform structure of $Y$ is the filter on $Y \times Y$ whose members are the sets that contain $U_\varepsilon = \{(y, y') : e(y, y') < \varepsilon\}$ for some $\varepsilon > 0$.
 

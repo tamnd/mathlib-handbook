@@ -10,6 +10,8 @@ modules:
 explains:
   E2: [ZeroAtInftyContinuousMap.isBounded_image, ZeroAtInftyContinuousMap.isClosed_range_toBCF, ZeroAtInftyContinuousMap.instCompleteSpace, ZeroAtInftyContinuousMap.unitizationEquiv, CompactlySupportedContinuousMapClass.instZeroAtInftyContinuousMapClass, ContinuousMapZero.unitizationStarAlgEquiv]
   E1: auto
+lower:
+  ContinuousMapZero.unitizationStarAlgEquiv: "a bookkeeping isomorphism that adds a unit to the maps that fix zero, with a four line proof"
 families: []
 requires: [V04, V05, V13.C01, V13.C02, V13.C03, V13.C05]
 reads_with: []

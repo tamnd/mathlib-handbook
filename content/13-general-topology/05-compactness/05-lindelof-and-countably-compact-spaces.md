@@ -6,8 +6,20 @@ modules:
   - Mathlib.Topology.Compactness.CountablyCompact
   - Mathlib.Topology.Compactness.CompactSystem
 explains:
-  E2: [isLindelof_iff_countable_subcover, cluster_point_of_Lindelof, countable_cover_nhds, IsLindelof.countable, isCountablyCompact_iff_countable_open_cover, isCountablyCompact_iff_isSeqCompact, IsLindelof.isCompact, isCompactSystem_isCompact_isClosed, IsCompactSystem.iff_nonempty_iInter]
+  E2: [isLindelof_iff_countable_subcover, cluster_point_of_Lindelof, countable_cover_nhds, IsLindelof.countable, isCountablyCompact_iff_countable_open_cover, isCountablyCompact_iff_isSeqCompact, IsLindelof.isCompact, isCompactSystem_isCompact_isClosed, IsCompactSystem.iff_nonempty_iInter, HereditarilyLindelofSpace, IsCompact.isCountablyCompact, IsCountablyCompact.elim_directed_cover, IsCountablyCompact.elim_finite_subcover, IsCountablyCompact.exists_accPt_of_infinite, IsCountablyCompact.image, IsCountablyCompact.isSeqCompact, IsSeqCompact.isCountablyCompact, isCountablyCompact_iff_infinite_subset_has_accPt]
   E1: auto
+lower:
+  HereditarilyLindelofSpace: "a class that asks the Lindelöf property for each subset; the definition and the second countable case are all that the volume uses"
+  IsCompact.isCountablyCompact: "a one line consequence of the filter definitions"
+  IsCountablyCompact.elim_directed_cover: "a direct corollary of the finite subcover form"
+  IsCountablyCompact.elim_finite_subcover: "an elimination form of the definition, with a short proof by a countably generated filter"
+  IsCountablyCompact.exists_accPt_of_infinite: "a short consequence of the sequence form with an injective sequence"
+  IsCountablyCompact.image: "a two line proof by the cover form, the same as for compact sets"
+  IsCountablyCompact.isSeqCompact: "a direct use of the subsequence lemma of first countable spaces"
+  IsLindelof.isCompact: "a short proof that composes two cover forms; the section gives it in full"
+  IsSeqCompact.isCountablyCompact: "a short proof by the sequence form"
+  isCountablyCompact_iff_countable_open_cover: "a cover form of the definition with a short proof"
+  isCountablyCompact_iff_infinite_subset_has_accPt: "a classical equivalence with a short proof in the T1 case"
 families: []
 requires: [V04, V13.C01, V13.C02, V13.C04]
 reads_with: []
@@ -39,6 +51,10 @@ The module `Mathlib.Topology.Compactness.Lindelof` defines `IsLindelof s`: for e
 - `LindelofSpace X`: `Set.univ` is Lindelöf, with `isLindelof_univ_iff`;
 - `NonLindelofSpace X`: `Set.univ` is not Lindelöf, with `not_LindelofSpace_iff`;
 - `HereditarilyLindelofSpace X`: each subset is Lindelöf. The predicate on a set is `IsHereditarilyLindelof s`.
+
+**Definition (Hereditarily Lindelöf space).** A topological space $X$ is *hereditarily Lindelöf* if each subset $s \subseteq X$ is Lindelöf, that is, each cover of $s$ by open sets of $X$ has a countable subcover.
+
+The class exists because the Lindelöf property does not pass to subsets in general, while second countability does. For example, the one-point compactification of an uncountable discrete space is compact, so Lindelöf, but its uncountable discrete subspace is not Lindelöf. A second countable space gives the positive case. In a second countable space with a countable base $\mathcal{B}$, each open cover of $s$ is refined by the countably many members of $\mathcal{B}$ that are inside some member of the cover and meet $s$, so a countable subcover exists.
 
 The cover forms are `isLindelof_iff_countable_subcover` and `isLindelof_iff_countable_subfamily_closed`. The elimination lemmas are `IsLindelof.elim_countable_subcover`, `IsLindelof.elim_nhds_subcover` and `IsLindelof.indexed_countable_subcover`, which gives a sequence of indices when the index type is nonempty. In a Lindelöf space, `countable_cover_nhds` gives a countable set $t$ of points such that the neighborhoods $U(x)$ for $x \in t$ cover $X$, and `cluster_point_of_Lindelof` gives a cluster point for each proper filter with countable intersections.
 
@@ -79,6 +95,62 @@ The relations with the other compactness conditions are:
 *Proof sketch.* Let $U_i$ be an open cover of $A$. Since $A$ is Lindelöf, `IsLindelof.indexed_countable_subcover` gives a sequence of indices $i_n$ such that the sets $U_{i_n}$ cover $A$. Since $A$ is countably compact, `IsCountablyCompact.elim_finite_subcover` gives a finite set of $n$ such that the sets $U_{i_n}$ still cover $A$. Then `isCompact_of_finite_subcover` closes the proof.
 
 The instances `instCountablyCompactSpaceSeqCompactSpace` and `instSeqCompactSpaceCountablyCompactSpace` link the class with `SeqCompactSpace`. The direction from countable compactness to sequential compactness needs a first countable space, or a sequential space by `instSeqCompactSpaceOfSequentialSpaceOfCountablyCompactSpace`.
+
+#### The statements with short proofs
+
+The statements below are the basic facts of the module. Each proof uses the definition with countably generated filters, the cover form, or the sequence form `isCountablyCompact_iff_seq_clusterPt`.
+
+**Proposition (Compact implies countably compact).** If $A$ is compact, then $A$ is countably compact.
+
+*Proof.* A countably generated proper filter $f \le \mathcal{P}(A)$ is a proper filter $f \le \mathcal{P}(A)$. Compactness gives a cluster point of $f$ in $A$. $\square$
+
+This is `IsCompact.isCountablyCompact`.
+
+**Proposition (Sequentially compact implies countably compact).** If each sequence in $A$ has a subsequence that converges to a point of $A$, then $A$ is countably compact.
+
+*Proof.* Use the sequence form. Let $x_n$ be eventually in $A$. Change the finitely many terms outside $A$ to a point of $A$ (if $A$ is empty, no sequence is eventually in $A$). The new sequence has a subsequence that converges to some $a \in A$. Then $a$ is a cluster point of the new sequence, and so of $x_n$, because the two sequences agree eventually. $\square$
+
+This is `IsSeqCompact.isCountablyCompact`.
+
+**Proposition (Countably compact implies sequentially compact).** Let $E$ be first countable. If $A$ is countably compact, then $A$ is sequentially compact.
+
+*Proof.* Let $x_n$ be a sequence in $A$. The sequence form gives a cluster point $a \in A$ of $x_n$. In a first countable space, a cluster point of a sequence is the limit of a subsequence, by `MapClusterPt.tendsto_subseq`. $\square$
+
+This is `IsCountablyCompact.isSeqCompact`. Together with the preceding proposition it gives `isCountablyCompact_iff_isSeqCompact`.
+
+**Proposition (Finite subcovers).** Let $A$ be countably compact, let $\iota$ be countable, and let $(U_i)_{i \in \iota}$ be open sets that cover $A$. Then a finite set $t \subseteq \iota$ satisfies $A \subseteq \bigcup_{i \in t} U_i$.
+
+*Proof.* Suppose no finite union covers $A$. The sets $A \setminus \bigcup_{i \in t} U_i$, for $t$ finite, generate a proper filter $f \le \mathcal{P}(A)$. Since $\iota$ is countable, there are countably many finite $t$, so $f$ is countably generated. A cluster point $a \in A$ of $f$ is in some $U_j$, and $U_j$ is a neighbourhood of $a$ that misses the set $A \setminus U_j$ of $f$. This is a contradiction. $\square$
+
+This is `IsCountablyCompact.elim_finite_subcover`. With $\iota = \mathbb{N}$ and the converse direction, it gives the cover form `isCountablyCompact_iff_countable_open_cover`: $A$ is countably compact if and only if each cover of $A$ by a sequence of open sets has a finite subcover.
+
+**Corollary (Directed covers).** Let $A$ be countably compact, let $\iota$ be countable and nonempty, and let $(U_i)$ be a directed family of open sets that covers $A$. Then $A \subseteq U_i$ for one $i$.
+
+*Proof.* Take a finite subcover indexed by $t$. If $t$ is empty, then $A$ is empty and each $i$ works. Otherwise directedness gives one $i$ with $U_j \subseteq U_i$ for each $j \in t$. $\square$
+
+This is `IsCountablyCompact.elim_directed_cover`.
+
+**Proposition (Continuous images).** If $A$ is countably compact and $f$ is continuous, then $f(A)$ is countably compact.
+
+*Proof.* Use the cover form. The preimages $f^{-1}(V_n)$ of a cover of $f(A)$ by open sets $V_n$ are open and cover $A$. A finite subfamily covers $A$, and the corresponding $V_n$ cover $f(A)$. $\square$
+
+This is `IsCountablyCompact.image`.
+
+**Proposition (Accumulation points).** Let $A$ be countably compact and let $B \subseteq A$ be infinite. Then some $a \in A$ is an accumulation point of $B$: each neighbourhood of $a$ contains a point of $B$ other than $a$.
+
+*Proof.* Choose an injective sequence $x_n$ in $B$. The sequence form gives a cluster point $a \in A$. Each neighbourhood $V$ of $a$ contains $x_n$ for infinitely many $n$. Since the $x_n$ are distinct, at most one of them is $a$, so $V$ contains a point of $B$ other than $a$. $\square$
+
+This is `IsCountablyCompact.exists_accPt_of_infinite`. No separation axiom is necessary.
+
+**Proposition (Accumulation point form).** Let $E$ be $T_1$. Then $A$ is countably compact if and only if each infinite $B \subseteq A$ has an accumulation point in $A$.
+
+*Proof.* One direction is the preceding proposition. For the other, suppose that the open sets $U_n$ cover $A$ and no finite union covers $A$. Choose $x_n \in A \setminus (U_0 \cup \dots \cup U_n)$. The set $B = \{x_n\}$ is infinite, because each point of $A$ is in some $U_k$ and so equals $x_n$ only for $n < k$. Let $a \in A$ be an accumulation point of $B$ and let $a \in U_k$. In a $T_1$ space the finite set $\{x_0, \dots, x_{k-1}\} \setminus \{a\}$ is closed, so $U_k$ minus this set is a neighbourhood of $a$. It contains no point of $B$ other than $a$, which is a contradiction. $\square$
+
+This is `isCountablyCompact_iff_infinite_subset_has_accPt`.
+
+**Proposition (Lindelöf and countably compact).** A set that is Lindelöf and countably compact is compact.
+
+The proof is the one of the Theorem above, and the Lean name is `IsLindelof.isCompact`. Note the order of the hypotheses: the first explicit argument is the countable compactness, and the second is the Lindelöf property.
 
 #### Compact systems
 

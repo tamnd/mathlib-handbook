@@ -10,8 +10,22 @@ modules:
   - Mathlib.Topology.Convenient.Category
   - Mathlib.Topology.Convenient.Localization
 explains:
-  E2: [TopCat.GlueData.isOpen_iff, TopCat.GlueData.ι_eq_iff_rel, TopCat.GlueData.ι_isOpenEmbedding, TopCat.GlueData.openCoverGlueHomeo, TopologicalSpace.generatedBy, Topology.IsGeneratedBy.continuous_iff, Topology.IsQuotientMap.isGeneratedBy, Topology.ContinuousMapGeneratedBy.curryEquiv, GeneratedByTopCat.adj]
+  E2: [TopCat.GlueData.isOpen_iff, TopCat.GlueData.ι_eq_iff_rel, TopCat.GlueData.ι_isOpenEmbedding, TopCat.GlueData.openCoverGlueHomeo, TopologicalSpace.generatedBy, Topology.IsGeneratedBy.continuous_iff, Topology.IsQuotientMap.isGeneratedBy, Topology.ContinuousMapGeneratedBy.curryEquiv, GeneratedByTopCat.adj, TopCat.GlueData, TopCat.GlueData.mk, TopCat.GlueData.Rel, TopCat.GlueData.rel_equiv, TopCat.GlueData.ι_jointly_surjective, TopCat.GlueData.preimage_image_eq_image, TopCat.GlueData.preimage_range, TopCat.GlueData.image_inter, TopCat.GlueData.ofOpenSubsets]
   E1: auto
+lower:
+  TopCat.GlueData: "the specialization to TopCat of the general CategoryTheory.GlueData, with open embeddings as the maps f; the content is in TopCat.GlueData.ι_eq_iff_rel and TopCat.GlueData.isOpen_iff"
+  TopCat.GlueData.mk: "the structure constructor of TopCat.GlueData; data given by points use TopCat.GlueData.mk' instead"
+  TopCat.GlueData.Rel: "an auxiliary relation on the charts whose role is to describe the points of the glued space by TopCat.GlueData.ι_eq_iff_rel"
+  TopCat.GlueData.rel_equiv: "a technical step toward TopCat.GlueData.ι_eq_iff_rel: the gluing relation is an equivalence relation"
+  TopCat.GlueData.ι_eq_iff_rel: "the description of the points of the glued space, part of the API of TopCat.GlueData that the library proves through the colimit in sets"
+  TopCat.GlueData.ι_jointly_surjective: "a direct consequence of TopCat.GlueData.π_surjective: each point of the glued space lies in a chart"
+  TopCat.GlueData.isOpen_iff: "the quotient topology of the glued space read chart by chart, a case of the colimit topology of TopCat"
+  TopCat.GlueData.preimage_image_eq_image: "a technical step of the proof of TopCat.GlueData.ι_isOpenEmbedding"
+  TopCat.GlueData.preimage_range: "the special case of TopCat.GlueData.preimage_image_eq_image for the whole chart"
+  TopCat.GlueData.image_inter: "a consequence of TopCat.GlueData.ι_eq_iff_rel that locates the overlap of two charts"
+  TopCat.GlueData.ι_isOpenEmbedding: "a property of the library construction TopCat.GlueData, not a textbook theorem; the section proves it from TopCat.GlueData.isOpen_iff and TopCat.GlueData.preimage_image_eq_image"
+  TopCat.GlueData.ofOpenSubsets: "the gluing datum of a family of open subsets, the basic example of TopCat.GlueData"
+  TopCat.GlueData.openCoverGlueHomeo: "the example TopCat.GlueData.ofOpenSubsets for an open cover, built from TopCat.GlueData.fromOpenSubsetsGlue_isOpenEmbedding"
 families: []
 requires: [V01, V04]
 reads_with: []
@@ -36,17 +50,64 @@ The section uses the category `TopCat` of topological spaces and the notions of 
 
 The module `Mathlib.Topology.Gluing` defines the structure `TopCat.GlueData`. It extends the general `CategoryTheory.GlueData TopCat` by one condition: each map $f_{ij} : V_{ij} \to U_i$ is an open embedding (`TopCat.GlueData.f_open`). The glued space is `D.glued`, and the maps into it are `D.ι i : D.U i ⟶ D.glued`. In the general theory the glued space is a multicoequalizer, a colimit, so the general colimit API applies. The library asks the user to treat it as a black box and to use only the lemmas below.
 
-The relation `TopCat.GlueData.Rel` on the disjoint union $\coprod_i U_i$ identifies $x \in U_i$ with $y \in U_j$ when some point of $V_{ij}$ maps to $x$ by $f_{ij}$ and to $y$ by $f_{ji} \circ t_{ij}$. It is an equivalence relation (`TopCat.GlueData.rel_equiv`), and it describes the points of the glued space:
+**Definition (Gluing datum).** A gluing datum of topological spaces consists of an index set $J$, a space $U_i$ for each $i \in J$, a space $V_{ij}$ with an open embedding $f_{ij} : V_{ij} \to U_i$ for each pair $(i, j)$, and continuous maps $t_{ij} : V_{ij} \to V_{ji}$. The conditions are: $f_{ii}$ is a homeomorphism, $t_{ii}$ is the identity, and the cocycle condition $t_{jk} \circ t_{ij} = t_{ik}$ holds on the triple overlap $V_{ij} \cap V_{ik}$. The glued space $X$ is the quotient of the disjoint union $\coprod_i U_i$ that identifies $f_{ij}(z)$ with $f_{ji}(t_{ij}(z))$ for each $z \in V_{ij}$. It comes with the maps $\iota_i : U_i \to X$.
 
-$$\iota_i(x) = \iota_j(y) \iff (i, x) \sim (j, y),$$
+Think of $V_{ij}$ as the part of the chart $U_i$ that overlaps the chart $U_j$, and of $t_{ij}$ as the change of coordinates. The cocycle condition makes the changes of coordinates agree on three charts at once, so that the identifications fit together. It also gives $t_{ji} \circ t_{ij} = \mathrm{id}$, so each $t_{ij}$ is a homeomorphism.
 
-which is `TopCat.GlueData.ι_eq_iff_rel`. Each point of the glued space comes from some chart (`TopCat.GlueData.ι_jointly_surjective`), and the projection `D.π` from the disjoint union is surjective (`TopCat.GlueData.π_surjective`).
+- `TopCat.GlueData`: the structure that extends `CategoryTheory.GlueData TopCat` by the field `TopCat.GlueData.f_open`, which says that each $f_{ij}$ is an open embedding.
+- `TopCat.GlueData.mk`: the constructor of the structure. It takes a gluing datum of the general theory in `TopCat` and a proof that each $f_{ij}$ is an open embedding. For data given by points and open subsets, `TopCat.GlueData.mk'` below is the better entry point.
 
-The topology of the glued space is the quotient topology. A set $W$ is open if and only if each preimage $\iota_i^{-1}(W)$ is open (`TopCat.GlueData.isOpen_iff`). From this and the openness of the $f_{ij}$ comes the main geometric fact: each $\iota_i$ is an open embedding (`TopCat.GlueData.ι_isOpenEmbedding`). Proof sketch: $\iota_i$ is injective (`TopCat.GlueData.ι_injective`) because $t_{ii}$ is the identity. For $U \subseteq U_i$ open, the preimage of $\iota_i(U)$ in $U_j$ is $f_{ji}(t_{ij}(f_{ij}^{-1}(U)))$ (`TopCat.GlueData.preimage_image_eq_image`). This set is open because $f_{ij}$ is continuous, $t_{ij}$ is a homeomorphism and $f_{ji}$ is open. So $\iota_i(U)$ is open by `TopCat.GlueData.isOpen_iff` (`TopCat.GlueData.open_image_open`). The charts overlap as they should: the images of $U_i$ and $U_j$ meet in the image of $V_{ij}$ (`TopCat.GlueData.image_inter`, `TopCat.GlueData.preimage_range`).
+**Definition (Gluing relation).** On the disjoint union $\coprod_i U_i$, the point $(i, x)$ is related to the point $(j, y)$, written $(i, x) \sim (j, y)$, if some $z \in V_{ij}$ satisfies $f_{ij}(z) = x$ and $f_{ji}(t_{ij}(z)) = y$.
+
+The relation says when two points of the charts are the same point of the glued space. It is the tool that turns statements about the glued space into statements about the charts.
+
+**Proposition.** Let $X$ be the glued space of a gluing datum.
+
+1. The gluing relation is an equivalence relation.
+2. For $x \in U_i$ and $y \in U_j$, $\iota_i(x) = \iota_j(y)$ if and only if $(i, x) \sim (j, y)$.
+3. Each point of $X$ is $\iota_i(x)$ for some $i \in J$ and some $x \in U_i$.
+
+*Proof idea.* For 1, reflexivity uses $V_{ii} = U_i$ and $t_{ii} = \mathrm{id}$. Symmetry takes $t_{ij}(z) \in V_{ji}$ in place of $z$ and uses $t_{ji} \circ t_{ij} = \mathrm{id}$. Transitivity takes the two witnesses, which lie in $V_{ji}$ and $V_{jk}$, and uses the cocycle condition on the triple overlap. For 2, the forgetful functor from `TopCat` to sets preserves colimits, so the points of $X$ are the classes of the equivalence relation generated by the identifications. By 1 this relation is $\sim$ itself. For 3, the projection $\coprod_i U_i \to X$ is surjective (`TopCat.GlueData.π_surjective`), and each point of the disjoint union lies in one summand. $\square$
+
+- `TopCat.GlueData.Rel`: the relation `D.Rel ⟨i, x⟩ ⟨j, y⟩` on the sigma type `Σ i, D.U i`, defined by a witness in `D.V (i, j)` as above.
+- `TopCat.GlueData.rel_equiv`: part 1, as `Equivalence D.Rel`.
+- `TopCat.GlueData.ι_eq_iff_rel`: part 2, the equivalence `D.ι i x = D.ι j y ↔ D.Rel ⟨i, x⟩ ⟨j, y⟩`.
+- `TopCat.GlueData.ι_jointly_surjective`: part 3, for each point `x` of `D.glued` some `i` and `y` with `D.ι i y = x`.
+
+The topology of the glued space is the quotient topology. The next result says that the glued space contains each chart as an open subspace, and that two charts overlap exactly along the given $V_{ij}$.
+
+**Proposition.** Let $X$ be the glued space of a gluing datum, and let $i, j \in J$.
+
+1. A set $W \subseteq X$ is open if and only if $\iota_k^{-1}(W)$ is open in $U_k$ for each $k \in J$.
+2. For each $U \subseteq U_i$, $\iota_j^{-1}(\iota_i(U)) = f_{ji}\big((f_{ij} \circ t_{ji})^{-1}(U)\big)$.
+3. $\iota_j^{-1}(\iota_i(U_i)) = f_{ji}(V_{ji})$.
+4. $\iota_i(U_i) \cap \iota_j(U_j) = \iota_i(f_{ij}(V_{ij}))$.
+5. The map $\iota_i$ is an open embedding.
+
+*Proof.* For 1, $X$ carries the quotient topology of the projection from $\coprod_k U_k$, and a set in a disjoint union is open if and only if its trace on each summand is open. For 2, let $y \in U_j$ with $\iota_j(y) = \iota_i(x)$ and $x \in U$. By the proposition above, $(i, x) \sim (j, y)$, so some $z \in V_{ij}$ has $f_{ij}(z) = x$ and $f_{ji}(t_{ij}(z)) = y$. Put $w = t_{ij}(z) \in V_{ji}$. Then $t_{ji}(w) = z$, so $f_{ij}(t_{ji}(w)) = x \in U$ and $y = f_{ji}(w)$. The same steps in reverse give the other inclusion. Part 3 is part 2 with $U = U_i$. For 4, a point in both images is $\iota_i(x) = \iota_j(y)$, so $(i, x) \sim (j, y)$ and $x = f_{ij}(z)$ for some $z \in V_{ij}$. Conversely, $\iota_i(f_{ij}(z)) = \iota_j(f_{ji}(t_{ij}(z)))$ for each $z \in V_{ij}$. For 5, $\iota_i$ is continuous, and it is injective (`TopCat.GlueData.ι_injective`) because $(i, x) \sim (i, x')$ forces $x = x'$ when $t_{ii}$ is the identity. Let $U \subseteq U_i$ be open. By 2, $\iota_j^{-1}(\iota_i(U))$ is open, because $f_{ij} \circ t_{ji}$ is continuous and $f_{ji}$ is an open map. By 1, $\iota_i(U)$ is open (`TopCat.GlueData.open_image_open`). A continuous injective open map is an open embedding, by `Topology.IsOpenEmbedding.of_continuous_injective_isOpenMap`. $\square$
+
+- `TopCat.GlueData.isOpen_iff`: part 1, for a set `U` of `D.glued`.
+- `TopCat.GlueData.preimage_image_eq_image`: part 2, with the composite written `D.t j i ≫ D.f i j` in the order of the category.
+- `TopCat.GlueData.preimage_range`: part 3, as an equality of `Set.range` sets.
+- `TopCat.GlueData.image_inter`: part 4, with the right side written as the range of `D.f i j ≫ D.ι i`.
+- `TopCat.GlueData.ι_isOpenEmbedding`: part 5, as `IsOpenEmbedding` of the underlying function of `D.ι i`.
 
 A gluing datum is tedious to build with pullbacks. The structure `TopCat.GlueData.MkCore` asks for elementwise data: the spaces `U`, the open sets `V i j`, the maps `t i j`, and the conditions `TopCat.GlueData.MkCore.V_id` ($V_{ii} = U_i$), `TopCat.GlueData.MkCore.t_id` ($t_{ii} = \mathrm{id}$), `TopCat.GlueData.MkCore.t_inter` and `TopCat.GlueData.MkCore.cocycle`, the cocycle condition $t_{jk} \circ t_{ij} = t_{ik}$ on triple overlaps. The function `TopCat.GlueData.mk'` turns these data into a `TopCat.GlueData`. The cocycle condition implies that $t_{ji}$ is the inverse of $t_{ij}$ (`TopCat.GlueData.MkCore.t_inv`).
 
-The simplest example glues open subsets of one space. For a family $U : J \to$ `TopologicalSpace.Opens α`, the datum `TopCat.GlueData.ofOpenSubsets U` glues the $U_i$ along their intersections. The canonical map `TopCat.GlueData.fromOpenSubsetsGlue U` into $\alpha$ is injective, open and an open embedding (`TopCat.GlueData.fromOpenSubsetsGlue_isOpenEmbedding`), and its range is $\bigcup_i U_i$ (`TopCat.GlueData.range_fromOpenSubsetsGlue`). When the $U_i$ cover $\alpha$, the map is a homeomorphism, `TopCat.GlueData.openCoverGlueHomeo`. So a space is the gluing of the members of an open cover.
+The simplest example glues open subsets of one space.
+
+**Definition (Gluing of open subsets).** Let $(U_i)_{i \in J}$ be a family of open subsets of a space $\alpha$. Its gluing datum has the charts $U_i$, the overlaps $V_{ij} = U_i \cap U_j$ with the inclusions $f_{ij}$, and the identity of $U_i \cap U_j$ as $t_{ij}$.
+
+The conditions of a gluing datum hold at once, because all maps are inclusions or identities. This datum tests the theory: the glued space must be the union of the $U_i$.
+
+**Proposition.** Let $(U_i)_{i \in J}$ be a family of open subsets of $\alpha$ with $\bigcup_i U_i = \alpha$. Then the map from the glued space to $\alpha$ that sends $\iota_i(x)$ to $x$ is a homeomorphism.
+
+*Proof.* The map is well defined, because related points are the same point of $\alpha$. It is injective: if $x \in U_i$ and $y \in U_j$ are the same point of $\alpha$, then this point lies in $U_i \cap U_j$, and $(i, x) \sim (j, y)$. It is continuous, by part 1 of the last proposition and the continuity of each inclusion $U_i \to \alpha$. It is open: the image of an open set $W$ is the union of the sets $\iota_i^{-1}(W)$, and each of these is open in $U_i$ and so in $\alpha$. So the map is an open embedding (`TopCat.GlueData.fromOpenSubsetsGlue_isOpenEmbedding`). Its range is $\bigcup_i U_i = \alpha$ (`TopCat.GlueData.range_fromOpenSubsetsGlue`), so it is a bijection, and a continuous open bijection is a homeomorphism. $\square$
+
+- `TopCat.GlueData.ofOpenSubsets`: the gluing datum of a family `U : J → TopologicalSpace.Opens α`, with the canonical map `TopCat.GlueData.fromOpenSubsetsGlue U` into `α`.
+- `TopCat.GlueData.openCoverGlueHomeo`: the homeomorphism of the proposition, from a proof of `⋃ i, ↑(U i) = Set.univ`.
+
+So a space is the gluing of the members of an open cover.
 
 #### The topology generated by a family of spaces
 

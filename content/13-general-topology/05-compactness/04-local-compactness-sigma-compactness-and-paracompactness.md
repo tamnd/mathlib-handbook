@@ -9,8 +9,10 @@ modules:
   - Mathlib.Topology.Compactness.Bases
   - Mathlib.Topology.Compactness.NhdsKer
 explains:
-  E2: [exists_compact_between, compact_basis_nhds, CompactExhaustion.choice, LocallyFinite.countable_univ, precise_refinement, paracompact_of_locallyCompact_sigmaCompact, isCompact_open_iff_eq_finite_iUnion_of_isTopologicalBasis, IsCompact.nhdsKer_iff]
+  E2: [exists_compact_between, compact_basis_nhds, CompactExhaustion.choice, LocallyFinite.countable_univ, precise_refinement, paracompact_of_locallyCompact_sigmaCompact, isCompact_open_iff_eq_finite_iUnion_of_isTopologicalBasis, IsCompact.nhdsKer_iff, IsSigmaCompact]
   E1: auto
+lower:
+  IsSigmaCompact: "the set form of SigmaCompactSpace, a countable union of compact sets; the book uses the class and the closure rules only"
 families: []
 requires: [V04, V13.C01, V13.C02, V13.C04]
 reads_with: []
@@ -62,6 +64,10 @@ The class is stable under the usual constructions. Open subsets, closed subsets 
 The filter `Filter.cocompact X` of Section 1 meets local compactness in `disjoint_nhds_cocompact`: in a weakly locally compact space, the neighborhood filter of a point is disjoint from the cocompact filter. Section 7 uses this fact to separate the new point of the one-point compactification from the points of the space.
 
 #### σ-compact spaces and compact exhaustions
+
+**Definition (σ-compact set).** A set $s$ in a topological space is *σ-compact* if there are compact sets $K_0, K_1, \dots$ with $s = \bigcup_n K_n$. The space is σ-compact if `Set.univ` is σ-compact.
+
+The definition gives a countable form of compactness that is kept by countable unions and continuous images, and each σ-compact set is Lindelöf (`IsSigmaCompact.isLindelof`): a cover of $s$ has a finite subcover for each $K_n$, and the union of these is countable.
 
 The module `Mathlib.Topology.Compactness.SigmaCompact` defines `IsSigmaCompact s`, the statement that $s$ is a countable union of compact sets, and the class `SigmaCompactSpace X`, the statement that `Set.univ` is σ-compact. The predicate on sets has the usual closure rules: `IsCompact.isSigmaCompact`, `isSigmaCompact_iUnion`, `isSigmaCompact_sUnion_of_isCompact`, `IsSigmaCompact.image`, `IsSigmaCompact.of_isClosed_subset` and `isSigmaCompact_iff_sigmaCompactSpace`. A space is σ-compact if it is compact (`CompactSpace.sigmaCompact`) or if it is locally compact and second countable (`sigmaCompactSpace_of_locallyCompact_secondCountable`).
 

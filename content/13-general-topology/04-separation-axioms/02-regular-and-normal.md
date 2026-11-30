@@ -10,8 +10,21 @@ modules:
   - Mathlib.Topology.Separation.NotNormal
 explains:
   E3: [RegularSpace, NormalSpace, SeparatedNhds]
-  E2: [T3Space, T4Space, T5Space, regularSpace_iff, closed_nhds_basis, RegularSpace.of_exists_mem_nhds_isClosed_subset, instT3Space, T4Space.t3Space, instT4SpaceOfT1SpaceOfNormalSpace, NormalSpace.normal, normal_separation, NormalSpace.of_regularSpace_secondCountableTopology, Metric.infDist, Metric.continuous_infDist_pt, IsClosed.notMem_iff_infDist_pos, instNormalSpaceOfPseudoMetrizableSpace, instT4SpaceOfMetrizableSpace, CompletelyRegularSpace, T35Space]
+  E2: [T3Space, T4Space, T5Space, regularSpace_iff, closed_nhds_basis, RegularSpace.of_exists_mem_nhds_isClosed_subset, instT3Space, T4Space.t3Space, instT4SpaceOfT1SpaceOfNormalSpace, NormalSpace.normal, normal_separation, NormalSpace.of_regularSpace_secondCountableTopology, Metric.infDist, Metric.continuous_infDist_pt, IsClosed.notMem_iff_infDist_pos, instNormalSpaceOfPseudoMetrizableSpace, instT4SpaceOfMetrizableSpace, CompletelyRegularSpace, T35Space, T25Space, CompletelyNormalSpace, PerfectlyNormalSpace, T6Space, HasSeparatingCover, hasSeparatingCovers_iff_separatedNhds]
   E1: auto
+lower:
+  T3Space: "the T0 form of RegularSpace; the instance instT3Space builds it from the two axioms"
+  T4Space: "the T1 form of NormalSpace; the instance instT4SpaceOfT1SpaceOfNormalSpace builds it from the two axioms"
+  T5Space: "the T1 form of CompletelyNormalSpace; each T5 space is T4 by T5Space.toT4Space"
+  CompletelyRegularSpace: "the axiom between RegularSpace and NormalSpace; its main fact, that normal spaces with R0 are completely regular, is NormalSpace.instCompletelyRegularSpace of Chapter 8"
+  T35Space: "the T0 form of CompletelyRegularSpace"
+  T25Space: "an axiom between T2Space and T3Space, used as a step in T3Space.t25Space"
+  CompletelyNormalSpace: "a strengthening of NormalSpace to separated sets; the book uses it only through PerfectlyNormalSpace.toCompletelyNormalSpace"
+  PerfectlyNormalSpace: "a strengthening of NormalSpace by closed G-delta sets; its main use is the instance PerfectlyNormalSpace.toCompletelyNormalSpace"
+  T6Space: "the T0 form of PerfectlyNormalSpace"
+  HasSeparatingCover: "a technical witness for SeparatedNhds, used in the proof of hasSeparatingCovers_iff_separatedNhds"
+  hasSeparatingCovers_iff_separatedNhds: "a technical step of the proofs of NormalSpace.of_regularSpace_lindelofSpace and PerfectlyNormalSpace.toCompletelyNormalSpace"
+  Metric.infDist: "a definition by one infimum, used here only as the tool of the proof that metric spaces are normal; Chapter 9 treats its library"
 families: []
 requires: [V13.C01, V13.C02, V13.C03]
 reads_with: ["MIL"]
@@ -126,6 +139,28 @@ A $T_4$ space is $T_3$: a point is a closed set.
 <?decl T4Space.t3Space?>
 :::
 
+The list of axioms goes on in both directions. The next definitions place the other classes of the module around $T_3$ and $T_4$.
+
+**Definition ($T_{2\frac{1}{2}}$ space).** A space $X$ is $T_{2\frac{1}{2}}$, or an Urysohn space, if two distinct points have open neighbourhoods $U \ni x$ and $V \ni y$ with $\overline{U} \cap \overline{V} = \emptyset$.
+
+The axiom sits between $T_2$ and $T_3$. A $T_3$ space is $T_{2\frac{1}{2}}$ (`T3Space.t25Space`): take disjoint open $U \ni x$ and $V \ni y$, then by regularity shrink them to open sets whose closures lie in $U$ and $V$. Mathlib states the axiom with the filters of closed neighbourhoods, which must be disjoint.
+
+**Definition (Completely regular space, $T_{3\frac{1}{2}}$).** A space $X$ is completely regular if for each closed $F$ and each $x \notin F$ there is a continuous $f : X \to [0, 1]$ with $f(x) = 0$ and $f = 1$ on $F$. A $T_{3\frac{1}{2}}$ space, or Tychonoff space, is a completely regular $T_0$ space.
+
+A completely regular space is regular: the sets $\{f < 1/2\}$ and $\{f > 1/2\}$ separate $x$ and $F$. The completely regular spaces are the spaces whose topology comes from their real functions. Chapter 8 proves that each normal $T_1$ space is $T_{3\frac{1}{2}}$.
+
+**Definition (Completely normal space, $T_5$).** Two sets $A, B$ are separated if $\overline{A} \cap B = \emptyset$ and $A \cap \overline{B} = \emptyset$. A space is completely normal if each two separated sets are separated by neighbourhoods. A $T_5$ space is a completely normal $T_1$ space.
+
+Two disjoint closed sets are separated, so a completely normal space is normal. The axiom is the same as "each subspace is normal", which is why it is also called hereditary normality. Each $T_5$ space is $T_4$ (`T5Space.toT4Space`).
+
+**Definition (Perfectly normal space, $T_6$).** A space is perfectly normal if it is normal and each closed set is a $G_\delta$ set, a countable intersection of open sets. A $T_6$ space is a perfectly normal $T_0$ space.
+
+Each metric space is perfectly normal: a closed set $F$ is the intersection of the open sets $\{x : d(x, F) < 1/n\}$. A perfectly normal space is completely normal (`PerfectlyNormalSpace.toCompletelyNormalSpace`), and each $T_6$ space is $T_5$ (`T6Space.toT5Space`).
+
+**Definition (Separating cover).** Let $s, t \subseteq X$. A separating cover of $s$ from $t$ is a sequence of open sets $u_0, u_1, \dots$ whose union contains $s$ and whose closures $\overline{u_n}$ do not meet $t$.
+
+A separating cover is a countable witness of separation. It is easy to produce: regularity and a countable basis give one, and so does a closed $G_\delta$ set in a normal space (`Disjoint.hasSeparatingCover_closed_gdelta_right`). The theorem below turns two such covers into disjoint neighbourhoods.
+
 ### Theorems and proofs
 
 **Theorem (Regularity by closed neighbourhoods).** A space $X$ is regular if and only if, for each $x$, the closed neighbourhoods of $x$ form a basis of $\mathcal{N}(x)$: each neighbourhood $N$ of $x$ contains a closed neighbourhood of $x$.
@@ -219,6 +254,14 @@ The theorem, as an instance. Mathlib proves it from the stronger statement for L
 
 <?decl NormalSpace.of_regularSpace_secondCountableTopology?>
 :::
+
+The proof above has a general core. It uses only two separating covers, one of $A$ from $B$ and one of $B$ from $A$.
+
+**Proposition (Separating covers).** Let $s, t \subseteq X$. Then $s$ has a separating cover from $t$ and $t$ has a separating cover from $s$ if and only if $s$ and $t$ are separated by neighbourhoods.
+
+*Proof.* Let $u_n$ and $v_n$ be the two covers. Put $U = \bigcup_n \big(u_n \setminus \bigcup_{k \le n} \overline{v_k}\big)$ and $V = \bigcup_n \big(v_n \setminus \bigcup_{k \le n} \overline{u_k}\big)$. These sets are open, they contain $s$ and $t$, and they are disjoint, by the argument of the last proof with $u_n$ in place of $W_n$ and $v_n$ in place of $W'_n$. Conversely, let $U \supseteq s$ and $V \supseteq t$ be disjoint open sets. Then $\overline{U}$ does not meet the open set $V$, so the constant sequence $u_n = U$ is a separating cover of $s$ from $t$. In the same way $V$ gives a cover of $t$ from $s$. $\square$
+
+This is `hasSeparatingCovers_iff_separatedNhds`. Mathlib uses it twice: for the normality of regular Lindelöf spaces (`NormalSpace.of_regularSpace_lindelofSpace`) and for the complete normality of perfectly normal spaces.
 
 ### Examples
 

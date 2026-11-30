@@ -5,7 +5,11 @@ modules:
   - Mathlib.Topology.MetricSpace.Contracting
 explains:
   E3: [ContractingWith.exists_fixedPoint]
+  E2: [ContractingWith.fixedPoint, ContractingWith.efixedPoint]
   E1: auto
+lower:
+  ContractingWith.fixedPoint: "a choice of the point that ContractingWith.exists_fixedPoint gives, with no content beyond the theorem"
+  ContractingWith.efixedPoint: "the extended metric form of ContractingWith.fixedPoint, a choice of the point of the theorem for one start point"
 families: []
 requires: [V04, V13.C01, V13.C02, V13.C03, V13.C07]
 reads_with: []
@@ -89,6 +93,13 @@ The metric form: each fixed point equals `ContractingWith.fixedPoint f hf`. The 
 
 <?decl ContractingWith.fixedPoint_unique?>
 :::
+
+**Definition (The fixed point of a contraction).** Let $f$ be a contraction on a complete metric space $X \ne \emptyset$. The fixed point of $f$ is the unique point $p$ with $f(p) = p$. On a complete extended metric space, let $x$ satisfy $d(x, f(x)) < \infty$. The fixed point of $f$ at $x$ is the unique fixed point $y$ with $d(x, y) < \infty$.
+
+*Proof that the definitions make sense.* In the metric case, the first theorem gives a fixed point and the second theorem gives uniqueness. In the extended case, the point $y$ of the first theorem satisfies $d(x, y) \le d(x, f(x)) / (1 - K) < \infty$ by the bound with $n = 0$. If $y'$ is another fixed point with $d(x, y') < \infty$, then $d(y, y') \le d(y, x) + d(x, y') < \infty$, and the uniqueness theorem gives $y = y'$. $\square$
+
+- `ContractingWith.fixedPoint`: the fixed point, for `[Nonempty α] [CompleteSpace α]` on a `MetricSpace`, with `ContractingWith.fixedPoint_isFixedPt`.
+- `ContractingWith.efixedPoint`: the fixed point at `x`, with the hypothesis `edist x (f x) ≠ ⊤`, defined by choice from `ContractingWith.exists_fixedPoint`.
 
 Each hypothesis is needed. Without completeness the iterates can converge to a point outside the space. Without the uniform constant $K < 1$, the steps need not shrink fast enough. Without $d(x, f(x)) < \infty$, Lemma 2 gives no information. The counterexamples below show the first two cases, and Exercise 6 shows the third.
 

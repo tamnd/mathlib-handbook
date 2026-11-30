@@ -13,6 +13,8 @@ modules:
 explains:
   E2: [ContractingWith.dist_inequality, ContractingWith.fixedPoint_unique, ContractingWith.apriori_dist_iterate_fixedPoint_le, IsUltrametricDist.ball_eq_of_mem, IsUltrametricDist.isClopen_ball, IsUltrametricDist.dist_eq_max_of_dist_ne_dist, Metric.Snowflaking.dist_toSnowflaking_toSnowflaking, UniformFun.edist_def, Metric.equicontinuousAt_iff]
   E1: auto
+lower:
+  Metric.equicontinuousAt_iff: "the unfolding of equicontinuity at a point by balls, a change of bases with a two line proof"
 families: []
 requires: [V04, V13.C01, V13.C02, V13.C03, V13.C05, V13.C06, V13.C07]
 reads_with: []
@@ -125,7 +127,7 @@ Chapter 7 defines `EquicontinuousAt F x₀` and `UniformEquicontinuous F` with e
 
 **Proposition** (`Metric.equicontinuousAt_iff`). A family $F_i : \beta \to \alpha$ of maps between pseudometric spaces is equicontinuous at $x_0$ if and only if for each $\varepsilon > 0$ there is $\delta > 0$ such that $d(x, x_0) < \delta$ implies $d(F_i x_0, F_i x) < \varepsilon$ for all $i$.
 
-*Proof.* The balls $B(x_0, \delta)$ form a basis of the neighbourhoods of $x_0$, and the sets $\{(a, b) : d(a, b) < \varepsilon\}$ form a basis of the uniformity of $\alpha$. Insert these bases into the definition of `EquicontinuousAt`.
+*Proof.* The balls $B(x_0, \delta)$ form a basis of the neighbourhoods of $x_0$, and the sets $\{(a, b) : d(a, b) < \varepsilon\}$ form a basis of the uniformity of $\alpha$. Insert these bases into the definition of `EquicontinuousAt`. $\square$
 
 The uniform form is `Metric.uniformEquicontinuous_iff`, and `Metric.equicontinuousAt_iff_pair` uses two points near $x_0$. A common modulus of continuity gives equicontinuity: if $b(t) \to 0$ as $t \to 0$ and $d(F_i x, F_i y) \le b(d(x, y))$ for all $i$, then the family is uniformly equicontinuous (`Metric.uniformEquicontinuous_of_continuity_modulus`), and the local form is `Metric.equicontinuousAt_of_continuity_modulus`. The most frequent case is a common Lipschitz constant: `LipschitzWith.uniformEquicontinuous` and `LipschitzOnWith.uniformEquicontinuousOn`.
 

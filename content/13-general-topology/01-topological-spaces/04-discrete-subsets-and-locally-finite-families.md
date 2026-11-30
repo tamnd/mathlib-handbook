@@ -8,9 +8,17 @@ modules:
   - Mathlib.Topology.LocallyFinsupp
   - Mathlib.Topology.LocallyFinsupp.Pushforward
   - Mathlib.Topology.IndicatorConstPointwise
+  - Mathlib.Topology.Constructions
 explains:
-  E2: [closure_eq_self_union_derivedSet, isClosed_iff_derivedSet_subset, compl_mem_codiscrete_iff, IsClosed.tendsto_coe_cofinite_iff, LocallyFinite.closure_iUnion, LocallyFinite.isClosed_iUnion, LocallyFinite.continuous, Function.locallyFinsuppWithin.finiteSupport, tendsto_indicator_const_iff_forall_eventually]
+  E2: [closure_eq_self_union_derivedSet, isClosed_iff_derivedSet_subset, compl_mem_codiscrete_iff, IsClosed.tendsto_coe_cofinite_iff, LocallyFinite.closure_iUnion, LocallyFinite.isClosed_iUnion, LocallyFinite.continuous, Function.locallyFinsuppWithin.finiteSupport, tendsto_indicator_const_iff_forall_eventually, IsDiscrete, tendsto_cofinite_cocompact_iff, Function.locallyFinsupp.map, tendsto_indicator_const_iff_tendsto_pi_pure]
   E1: auto
+lower:
+  IsDiscrete: "the predicate form of DiscreteTopology for a subspace, equivalent to it by isDiscrete_iff_discreteTopology"
+  IsClosed.tendsto_coe_cofinite_iff: "a criterion for discreteness of a closed set in a weakly locally compact T1 space, built on tendsto_cofinite_cocompact_iff"
+  tendsto_cofinite_cocompact_iff: "the unfolding of a limit to Filter.cocompact along Filter.cofinite by the basis of complements of compact sets"
+  Function.locallyFinsupp.map: "the pushforward of functions with locally finite support along a spectral map, a tool for the cycles of algebraic geometry"
+  tendsto_indicator_const_iff_forall_eventually: "a criterion for pointwise convergence of indicator functions, a special case of tendsto_pi_nhds for a function with two values"
+  tendsto_indicator_const_iff_tendsto_pi_pure: "a restatement of tendsto_indicator_const_iff_forall_eventually with the product filter Filter.pi of point filters"
 families: []
 requires: [V01, V03, V04]
 reads_with: []
@@ -45,7 +53,13 @@ The derived set commutes with finite unions (`derivedSet_union`) and is monotone
 
 #### Discrete subsets
 
-A set $s$ is discrete, `IsDiscrete s`, if the subspace topology on $s$ is the discrete topology. The class form is `DiscreteTopology ↥s`, and `isDiscrete_iff_discreteTopology` passes between the two. The module `Mathlib.Topology.DiscreteSubset` gives the usual criteria.
+**Definition (Discrete subset).** A subset $s$ of a space $X$ is discrete if the subspace topology on $s$ is the discrete topology, that is, if each point $y \in s$ has an open set $U \subseteq X$ with $U \cap s = \{y\}$.
+
+The notion lets a statement say that the points of a set are isolated from each other, without a change of type. The zeros of a nonzero analytic function and the lattice $\mathbb{Z}^n \subseteq \mathbb{R}^n$ are the standard examples.
+
+- `IsDiscrete`: the structure `IsDiscrete s` for a set `s` of a space, with the subspace topology on `↥s` discrete.
+
+The class form is `DiscreteTopology ↥s`, and `isDiscrete_iff_discreteTopology` passes between the two. The module `Mathlib.Topology.DiscreteSubset` gives the usual criteria.
 
 | Lean name | Statement |
 |---|---|
@@ -60,7 +74,19 @@ A set $s$ is discrete, `IsDiscrete s`, if the subspace topology on $s$ is the di
 
 The union lemmas need the closedness. The sets $\{0\}$ and $\{1/n : n \ge 1\}$ in $\mathbb{R}$ are both discrete, but their union is not, because $0$ is a limit of the second set.
 
-The second notion of discreteness concerns compact sets. A set $s$ is *closed and discrete* if and only if each point of $X$ has a punctured neighbourhood that misses $s$ (`isClosed_and_discrete_iff`). In a locally compact space this is a finiteness statement. The theorem `IsClosed.tendsto_coe_cofinite_iff` says: in a $T_1$ space that is weakly locally compact, a closed set $s$ is discrete if and only if the inclusion $s \to X$ tends to the cocompact filter along the cofinite filter. By `tendsto_cofinite_cocompact_iff`, the second condition says that each compact set meets $s$ in a finite set. Proof sketch of one direction: if $K$ is compact and $K \cap s$ is infinite, then $K \cap s$ has an accumulation point in $K$, because $K$ is compact. That point is in $s$, because $s$ is closed, and it is not isolated in $s$. This contradicts discreteness.
+The second notion of discreteness concerns compact sets. A set $s$ is *closed and discrete* if and only if each point of $X$ has a punctured neighbourhood that misses $s$ (`isClosed_and_discrete_iff`). In a locally compact space this is a finiteness statement. The cocompact filter $\mathrm{cocompact}(Y)$ has the complements of the compact sets as a basis, and the cofinite filter has the complements of the finite sets as a basis.
+
+**Lemma.** A map $f : X \to Y$ tends to $\mathrm{cocompact}(Y)$ along $\mathrm{cofinite}(X)$ if and only if $f^{-1}(K)$ is finite for each compact $K \subseteq Y$.
+
+*Proof.* By the basis of the cocompact filter, the limit holds if and only if $f^{-1}(Y \setminus K)$ is cofinite for each compact $K$. This set is $X \setminus f^{-1}(K)$, and it is cofinite exactly when $f^{-1}(K)$ is finite. $\square$
+
+- `tendsto_cofinite_cocompact_iff`: the lemma, for each map `f : X → Y`.
+
+**Proposition.** Let $X$ be a $T_1$ space in which each point has a compact neighbourhood, and let $s \subseteq X$ be closed. Then $s$ is discrete if and only if each compact set $K$ meets $s$ in a finite set.
+
+*Proof.* Let $s$ be discrete, and let $K$ be compact with $K \cap s$ infinite. An infinite subset of a compact set has an accumulation point in it, so some $z \in K$ is an accumulation point of $K \cap s$. Then $z \in \overline{s} = s$, and $z$ is not isolated in $s$. This contradicts discreteness. Conversely, let $y \in s$ and let $K$ be a compact neighbourhood of $y$. The set $F = (K \cap s) \setminus \{y\}$ is finite, so it is closed in the $T_1$ space $X$. Then $\mathrm{int}(K) \setminus F$ is open, it contains $y$, and it meets $s$ only in $y$. $\square$
+
+- `IsClosed.tendsto_coe_cofinite_iff`: the proposition, with the classes `[T1Space X]` and `[WeaklyLocallyCompactSpace X]`; the finiteness condition appears as the limit of the inclusion `Subtype.val` along `cofinite` to `cocompact X`, which the lemma above unfolds.
 
 #### The codiscrete filters
 

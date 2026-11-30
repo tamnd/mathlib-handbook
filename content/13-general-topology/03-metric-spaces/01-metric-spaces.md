@@ -12,6 +12,14 @@ explains:
   E3: [PseudoMetricSpace, MetricSpace, Metric.ball, EMetricSpace, Bornology, Metric.isOpen_iff, Metric.tendsto_atTop, Metric.uniformContinuous_iff, Real.metricSpace, metricSpacePi]
   E2: [Dist, dist_self, dist_comm, dist_triangle, dist_nonneg, dist_eq_zero, Metric.mem_ball, Metric.closedBall, Metric.sphere, Metric.isOpen_ball, Metric.nhds_basis_ball, Metric.mem_nhds_iff, Metric.eventually_nhds_iff, Metric.mem_closure_iff, Metric.continuous_iff, Metric.continuousAt_iff, Metric.tendsto_nhds, Real.dist_eq, Bornology.IsBounded, Metric.isBounded_iff, Prod.pseudoMetricSpaceMax, Prod.dist_eq, Subtype.pseudoMetricSpace, PseudoEMetricSpace, EDist]
   E1: auto
+lower:
+  dist_triangle: "an axiom of PseudoMetricSpace, stated as a lemma; the section states it with the definition"
+  dist_nonneg: "a two step consequence of the axioms, proved in the remarks of the definition"
+  dist_eq_zero: "the axiom of separation of MetricSpace in the form of an equivalence"
+  Metric.nhds_basis_ball: "the definition of the metric topology in the language of filter bases"
+  Metric.mem_closure_iff: "part 3 of the epsilon delta theorem of the section, proved there"
+  Metric.continuous_iff: "part 2 of the epsilon delta theorem of the section, proved there"
+  Bornology.IsBounded: "the predicate of the bornology; the section gives E3 to Bornology and the metric form Metric.isBounded_iff"
 families: []
 requires: [V02, V04, V13.C01, V13.C02]
 reads_with: ["MIL"]

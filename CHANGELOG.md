@@ -8,6 +8,7 @@ Each release has a section. The newest release is first.
 
 ### Changed
 
+- V13 completes the docstring pass: 16 names get E3, 379 names are lowered to E2 with a reason, and the volume has 19 new theory sections ([#153](https://github.com/tamnd/mathlib-handbook/pull/153)).
 - V10 completes the docstring pass: 29 names get E3, 472 names are lowered to E2 with a reason, and the volume has 25 new theory sections ([#152](https://github.com/tamnd/mathlib-handbook/pull/152)).
 - `EDITION` pins mathlib at `fe0320e439`, mathlib-lean at `2c8388cf2a` and mathlib-agent at `ed61200c3c`, the commits of their release v0.8.12.
 

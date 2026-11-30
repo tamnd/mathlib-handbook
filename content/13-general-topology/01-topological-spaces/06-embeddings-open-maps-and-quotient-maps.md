@@ -10,9 +10,17 @@ modules:
   - Mathlib.Topology.Maps.Strict.Module
   - Mathlib.Topology.IsLocalHomeomorph
   - Mathlib.Topology.LocalAtTarget
+  - Mathlib.Topology.Defs.Induced
 explains:
-  E2: [Topology.isInducing_iff_nhds, Topology.IsInducing.continuous_iff, Topology.IsQuotientMap.continuous_iff, IsOpenMap.isQuotientMap, Topology.IsOpenEmbedding.of_continuous_injective_isOpenMap, isOpenMap_iff_nhds_le, IsOpenQuotientMap.iff_isOpenMap_isQuotientMap, Topology.IsStrictMap, Topology.isEmbedding_iff_isStrictMap_injective, IsLocalHomeomorph, IsLocalHomeomorph.isOpenMap, TopologicalSpace.IsOpenCover.isOpenMap_iff_restrictPreimage]
+  E2: [Topology.isInducing_iff_nhds, Topology.IsInducing.continuous_iff, Topology.IsQuotientMap.continuous_iff, IsOpenMap.isQuotientMap, Topology.IsOpenEmbedding.of_continuous_injective_isOpenMap, isOpenMap_iff_nhds_le, IsOpenQuotientMap.iff_isOpenMap_isQuotientMap, Topology.IsStrictMap, Topology.isEmbedding_iff_isStrictMap_injective, IsLocalHomeomorph, IsLocalHomeomorph.isOpenMap, TopologicalSpace.IsOpenCover.isOpenMap_iff_restrictPreimage, Topology.IsInducing, Topology.IsCoinducing, Topology.IsOpenEmbedding, Topology.IsClosedEmbedding, Topology.IsQuotientMap]
   E1: auto
+lower:
+  Topology.IsInducing: "the predicate form of the induced topology TopologicalSpace.induced, which Section 3 treats at E3"
+  Topology.IsCoinducing: "the predicate form of the coinduced topology TopologicalSpace.coinduced, which Section 3 treats at E3"
+  Topology.IsOpenEmbedding: "a special case of Topology.IsEmbedding with the extra condition that the range is open"
+  Topology.IsClosedEmbedding: "a special case of Topology.IsEmbedding with the extra condition that the range is closed"
+  Topology.IsQuotientMap: "Topology.IsCoinducing for a surjective map; the quotient topology of Section 3 carries the theory"
+  IsLocalHomeomorph: "a property of maps built on OpenPartialHomeomorph; this API section lists its library and Section 7 treats the partial homeomorphisms"
 families: []
 requires: [V01, V04]
 reads_with: []
@@ -48,6 +56,24 @@ All the predicates of this section live in the namespace Topology, except `IsOpe
 | `IsOpenMap f` | the image of each open set is open |
 | `IsClosedMap f` | the image of each closed set is closed |
 | `IsOpenQuotientMap f` | surjective, continuous and open |
+
+**Definition (Inducing map, coinducing map).** Let $f : X \to Y$ be a map between topological spaces. The map $f$ is inducing if the topology of $X$ is the topology induced by $f$: the open sets of $X$ are exactly the sets $f^{-1}(V)$ with $V$ open in $Y$. The map $f$ is coinducing if the topology of $Y$ is the topology coinduced by $f$: a set $V \subseteq Y$ is open exactly when $f^{-1}(V)$ is open in $X$.
+
+These two predicates turn the constructions `TopologicalSpace.induced` and `TopologicalSpace.coinduced` of Section 3 into properties of a map. The inclusion of a subspace is inducing, and the projection onto a quotient space is coinducing.
+
+**Definition (Open embedding, closed embedding).** An embedding $f : X \to Y$, as in Section 3, is an open embedding if its range $f(X)$ is open in $Y$. It is a closed embedding if $f(X)$ is closed in $Y$.
+
+An open embedding identifies $X$ with an open subspace of $Y$, so a set $U \subseteq X$ is open exactly when $f(U)$ is open in $Y$. The charts of a manifold and the inclusions of the pieces of a gluing in Section 5 are open embeddings. The inclusion of a closed subset is a closed embedding, `IsClosed.isClosedEmbedding_subtypeVal`, and the inclusion of an open subset is an open embedding, `IsOpen.isOpenEmbedding_subtypeVal`.
+
+**Definition (Quotient map).** A map $f : X \to Y$ is a quotient map if it is surjective and coinducing.
+
+A quotient map identifies $Y$ with the quotient of $X$ by the relation $f(x) = f(x')$. Its universal property, `Topology.IsQuotientMap.continuous_iff`, is below. A continuous surjection from a compact space onto a Hausdorff space is a quotient map, `Topology.IsQuotientMap.of_surjective_continuous`.
+
+- `Topology.IsInducing`: the structure `IsInducing f` with one field, the equality of the topology of `X` with the induced topology `tY.induced f`.
+- `Topology.IsCoinducing`: the structure `IsCoinducing f` with one field, the equality of the topology of `Y` with the coinduced topology `tX.coinduced f`.
+- `Topology.IsOpenEmbedding`: the structure that extends `Topology.IsEmbedding` with the field `isOpen_range`, read by `Topology.IsOpenEmbedding.isOpen_range`.
+- `Topology.IsClosedEmbedding`: the structure that extends `Topology.IsEmbedding` with the field `isClosed_range`, read by `Topology.IsClosedEmbedding.isClosed_range`.
+- `Topology.IsQuotientMap`: the structure that extends `Topology.IsCoinducing` with the field `surjective`, read by `Topology.IsQuotientMap.surjective` and `Topology.IsQuotientMap.isCoinducing`.
 
 An inducing map is continuous (`Topology.IsInducing.continuous`), and so is a coinducing map (`Topology.IsCoinducing.continuous`). An open map or a closed map need not be continuous. Each structure has lemmas for the identity, for the composition and for a factor of a composition, for example `Topology.IsEmbedding.id`, `Topology.IsEmbedding.comp` and `Topology.IsEmbedding.of_comp`. The lemma `Topology.IsEmbedding.of_comp_iff` removes a known factor. The projections between the predicates are named by the target: `Topology.IsOpenEmbedding.isEmbedding`, `Topology.IsEmbedding.isInducing`, `Topology.IsClosedEmbedding.isClosedMap`, `Topology.IsOpenEmbedding.isOpenMap`.
 
@@ -87,7 +113,13 @@ The strict maps contain the two classes above: `Topology.isEmbedding_iff_isStric
 
 #### Local homeomorphisms
 
-A map $f : X \to Y$ is a local homeomorphism, `IsLocalHomeomorph f`, when each point $x$ lies in an open set $U$ such that $f$ restricts to a homeomorphism from $U$ onto an open set of $Y$. Mathlib states this with an open partial homeomorphism `OpenPartialHomeomorph X Y` whose source contains $x$ and whose underlying function is $f$. The relative form is `IsLocalHomeomorphOn f s`. The form without partial homeomorphisms is `isLocalHomeomorph_iff_isOpenEmbedding_restrict`: each point has a neighbourhood on which $f$ is an open embedding. The covering map $\mathbb{R} \to S^1$, $t \mapsto e^{2\pi i t}$, is a local homeomorphism, and each open embedding is one, `Topology.IsOpenEmbedding.isLocalHomeomorph`.
+**Definition (Local homeomorphism).** A map $f : X \to Y$ is a local homeomorphism if each point $x \in X$ has an open neighbourhood $U$ such that $f(U)$ is open in $Y$ and $f$ restricts to a homeomorphism $U \to f(U)$.
+
+The notion describes maps that look like homeomorphisms near each point but need not be injective, such as covering maps and the projection of the space of germs of a sheaf.
+
+- `IsLocalHomeomorph`: the predicate `IsLocalHomeomorph f`, which asks for each `x` an `OpenPartialHomeomorph X Y` with `x` in its source and with `f` as its underlying function.
+
+In detail, a map $f : X \to Y$ is a local homeomorphism, `IsLocalHomeomorph f`, when each point $x$ lies in an open set $U$ such that $f$ restricts to a homeomorphism from $U$ onto an open set of $Y$. Mathlib states this with an open partial homeomorphism `OpenPartialHomeomorph X Y` whose source contains $x$ and whose underlying function is $f$. The relative form is `IsLocalHomeomorphOn f s`. The form without partial homeomorphisms is `isLocalHomeomorph_iff_isOpenEmbedding_restrict`: each point has a neighbourhood on which $f$ is an open embedding. The covering map $\mathbb{R} \to S^1$, $t \mapsto e^{2\pi i t}$, is a local homeomorphism, and each open embedding is one, `Topology.IsOpenEmbedding.isLocalHomeomorph`.
 
 A local homeomorphism is continuous and open (`IsLocalHomeomorph.continuous`, `IsLocalHomeomorph.isOpenMap`), and it is locally injective (`IsLocalHomeomorph.isLocallyInjective`). It keeps neighbourhood filters, `IsLocalHomeomorph.map_nhds_eq`. An injective local homeomorphism is an open embedding, `IsLocalHomeomorph.isOpenEmbedding_of_injective`, and a bijective one is a homeomorphism, `IsLocalHomeomorph.toHomeomorphOfBijective`. Local homeomorphisms compose, `IsLocalHomeomorph.comp`. The local inverse at a point is `IsLocalHomeomorph.localInverseAt`.
 

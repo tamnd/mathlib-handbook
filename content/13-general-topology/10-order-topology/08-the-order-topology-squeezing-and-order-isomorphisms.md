@@ -4,9 +4,16 @@ kind: theory
 modules:
   - Mathlib.Topology.Order.Basic
   - Mathlib.Topology.Order.MonotoneContinuity
+  - Mathlib.Topology.Order.OrderClosed
 explains:
   E3: [OrderTopology, tendsto_of_tendsto_of_tendsto_of_le_of_le, OrderIso.continuous, OrderIso.toHomeomorph]
+  E2: [ClosedIciTopology, ClosedIicTopology, exists_Ico_subset_of_mem_nhds, exists_Ioc_subset_of_mem_nhds]
   E1: auto
+lower:
+  ClosedIciTopology: "a weak hypothesis class whose content is one closedness condition on the rays, used only to state limit lemmas"
+  ClosedIicTopology: "the dual of ClosedIciTopology, a hypothesis class whose content is one closedness condition on the rays"
+  exists_Ico_subset_of_mem_nhds: "a direct consequence of the subbasis of open rays, used as a technical step in one-sided limit arguments"
+  exists_Ioc_subset_of_mem_nhds: "the order dual of exists_Ico_subset_of_mem_nhds, with the same short proof"
 families: []
 requires: [V04, V13.C01, V13.C02, V13.C04]
 reads_with: []
@@ -41,6 +48,26 @@ A class on a type with a `TopologicalSpace` and a `Preorder`: its field `OrderTo
 
 The order topology of a subset is not always the subspace topology. The instance `orderTopology_of_ordConnected` says that the two agree on an order-connected subset of a linear order, such as an interval. The examples below show both cases.
 
+**Definition (Closed rays).** Let $X$ be a preorder with a topology. The space has closed lower rays if each ray $(-\infty, b] = \{x : x \le b\}$ is closed. It has closed upper rays if each ray $[a, \infty) = \{x : a \le x\}$ is closed.
+
+These two conditions are the weakest link between the order and the topology that a limit argument needs. If $X$ has closed lower rays, $f \to a$ along a proper filter, and eventually $f(b) \le c$, then $a \le c$: the closed set $(-\infty, c]$ contains $f(b)$ eventually, so it contains the limit. The order topology of a linear order has both properties, since the complement of $(-\infty, b]$ is the open ray $(b, \infty)$, and the complement of $[a, \infty)$ is $(-\infty, a)$. The real line with the topology whose open sets are the rays $(c, \infty)$, $\emptyset$ and $\mathbb{R}$ has closed lower rays, but not closed upper rays.
+
+::: mathlib
+`ClosedIicTopology` · `Mathlib.Topology.Order.OrderClosed`
+
+A class with one field, `ClosedIicTopology.isClosed_Iic`, that says each `Set.Iic a` is closed. The lemma `le_of_tendsto` is the limit argument above.
+
+<?decl ClosedIicTopology?>
+:::
+
+::: mathlib
+`ClosedIciTopology` · `Mathlib.Topology.Order.OrderClosed`
+
+The dual class for the sets `Set.Ici a`, with the dual lemma `ge_of_tendsto`. Both classes follow from `OrderClosedTopology`, which Section 1 of this chapter describes.
+
+<?decl ClosedIciTopology?>
+:::
+
 ### Theorems and proofs
 
 Let $X$ have the order topology of a preorder, let $\mathcal{F}$ be a filter on a set $B$, and let $f : B \to X$. "Eventually $P$" means that the set where $P$ holds is in $\mathcal{F}$. For a sequence and the filter of cofinite sets, it means "for all large $n$".
@@ -58,6 +85,13 @@ The theorem for a function `f : β → α` and a filter `x` on `β`, with `[Preo
 
 <?decl tendsto_order?>
 :::
+
+**Proposition (Half-open neighbourhoods).** Let $X$ be a linear order with the order topology, let $N$ be a neighbourhood of $a$, and suppose that some point of $X$ is larger than $a$. Then there is $l > a$ with $[a, l) \subseteq N$. In the same way, if some point is smaller than $a$, then there is $l < a$ with $(l, a] \subseteq N$.
+
+*Proof.* As in the last proof, $N$ contains a finite intersection of open rays that contain $a$. A ray $(a', \infty)$ with $a' < a$ contains $[a, \infty)$. Let $l$ be the least of the right ends $a'' > a$ of the rays $(-\infty, a'')$ in the intersection, or the given point above $a$ if there are no such rays. Then $l > a$, and $[a, l)$ lies in each ray, so in $N$. The second claim is the dual. $\square$
+
+- `exists_Ico_subset_of_mem_nhds`: the first claim, with the hypothesis `∃ l, a < l`.
+- `exists_Ioc_subset_of_mem_nhds`: the second claim.
 
 **Theorem (Squeeze theorem).** Let $g, f, h : B \to X$ with $g(b) \le f(b) \le h(b)$ for all $b$. If $g \to a$ and $h \to a$ along $\mathcal{F}$, then $f \to a$ along $\mathcal{F}$.
 

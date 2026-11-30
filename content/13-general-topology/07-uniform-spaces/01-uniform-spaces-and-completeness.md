@@ -8,8 +8,11 @@ modules:
   - Mathlib.Topology.UniformSpace.Real
 explains:
   E3: [UniformSpace, Cauchy, CauchySeq, CompleteSpace, IsComplete, CompactSpace.uniformContinuous_of_continuous, Real.instCompleteSpace]
-  E2: [uniformity, UniformContinuous, Metric.mem_uniformity_dist, UniformContinuous.continuous, IsCompact.uniformContinuousOn_of_continuous, cauchy_nhds, Cauchy.mono, Cauchy.map, Filter.Tendsto.cauchySeq, le_nhds_of_cauchy_adhp, IsClosed.isComplete, IsComplete.isClosed, completeSpace_iff_isComplete_univ, UniformSpace.complete_of_cauchySeq_tendsto]
+  E2: [uniformity, UniformContinuous, Metric.mem_uniformity_dist, UniformContinuous.continuous, IsCompact.uniformContinuousOn_of_continuous, cauchy_nhds, Cauchy.mono, Cauchy.map, Filter.Tendsto.cauchySeq, le_nhds_of_cauchy_adhp, IsClosed.isComplete, IsComplete.isClosed, completeSpace_iff_isComplete_univ, UniformSpace.complete_of_cauchySeq_tendsto, UniformContinuousOn, nhds_basis_uniformity']
   E1: auto
+lower:
+  UniformContinuousOn: "the relative form of the definition UniformContinuous, equal to the uniform continuity of the restriction by uniformContinuousOn_iff_restrict"
+  nhds_basis_uniformity': "a basic step that turns a basis of the uniformity into a basis of each neighbourhood filter; nhds_basis_uniformity is the same with the other side of the entourage"
 families: []
 requires: [V04, V13.C01, V13.C02, V13.C03, V13.C04, V13.C05]
 reads_with: ["MIL"]
@@ -56,6 +59,18 @@ A class with the filter `uniformity α`, written `𝓤 α`, the three axioms in 
 `Tendsto (fun x : α × α => (f x.1, f x.2)) (𝓤 α) (𝓤 β)`. For metric spaces, `Metric.uniformContinuous_iff` gives the $\varepsilon$-$\delta$ form with one $\delta$ for all points. Chapter 3, Section 1 proves it in full. `UniformContinuous.continuous` gives continuity.
 
 <?decl UniformContinuous?>
+:::
+
+**Definition (Uniform continuity on a set).** Let $s \subseteq X$. A map $f : X \to Y$ is uniformly continuous on $s$ if for each entourage $W$ of $Y$ there is an entourage $V$ of $X$ such that $(f(x), f(x')) \in W$ for all $x, x' \in s$ with $(x, x') \in V$.
+
+The definition is the form of uniform continuity that the theorem of Heine gives for a compact subset of a space that is not compact. It is equivalent to the uniform continuity of the restriction $f|_s$ for the induced uniform structure on $s$.
+
+::: mathlib
+`UniformContinuousOn` · `Mathlib.Topology.UniformSpace.Defs`
+
+`Tendsto (fun x : α × α => (f x.1, f x.2)) (𝓤 α ⊓ 𝓟 (s ×ˢ s)) (𝓤 β)`. The lemma `uniformContinuousOn_iff_restrict` gives the form with the restriction, and `Metric.uniformContinuousOn_iff` gives the form with $\varepsilon$ and $\delta$.
+
+<?decl UniformContinuousOn?>
 :::
 
 **Definition (Cauchy filter, complete).** A filter $F$ on $X$ is Cauchy if it is proper and $F \times F \le \mathcal{U}$: for each entourage $V$ there is $A \in F$ with $A \times A \subseteq V$. A sequence is Cauchy if its image filter of $\mathrm{atTop}$ is Cauchy. A set $K$ is complete if each Cauchy filter $F$ with $K \in F$ converges to a point of $K$. The space is complete if $X$ is a complete set.
@@ -108,6 +123,20 @@ For the second, let $V$ be an entourage, and $W$ symmetric with $W \circ W \subs
 The second claim. The first is `cauchy_nhds` for the filter `𝓝 a`, with `Cauchy.mono`.
 
 <?decl le_nhds_of_cauchy_adhp?>
+:::
+
+**Proposition.** Let $(V_i)_{i \in I}$ be a basis of the uniformity of $X$. Then for each $x \in X$ the sets $V_i[x] = \{y : (x, y) \in V_i\}$ form a basis of the neighbourhood filter $\mathcal{N}(x)$.
+
+*Proof.* Each $V_i[x]$ is a neighbourhood of $x$ by the definition of the topology. Let $N$ be a neighbourhood of $x$. Then $N \supseteq V[x]$ for some entourage $V$, and $V \supseteq V_i$ for some $i$, so $N \supseteq V_i[x]$. $\square$
+
+So a basis of entourages gives a basis of neighbourhoods at each point. For a metric space, the entourages $\{d < 1/n\}$ give the balls $B(x, 1/n)$.
+
+::: mathlib
+`nhds_basis_uniformity'` · `Mathlib.Topology.UniformSpace.Defs`
+
+The hypothesis is `(𝓤 α).HasBasis p s`, and the basis of `𝓝 x` is the ball `(s i).inv.ball x`, which is the set $V_i[x]$ above. The form without the prime, `nhds_basis_uniformity`, uses the other side, $\{y : (y, x) \in V_i\}$.
+
+<?decl nhds_basis_uniformity'?>
 :::
 
 **Theorem (Complete and closed sets).** A closed subset of a complete space is complete. In a Hausdorff uniform space, a complete set is closed.

@@ -8,6 +8,11 @@ modules:
 explains:
   E2: [AlexandrovDiscrete, alexandrovDiscrete_iff, isOpen_sInter, principal_nhdsKer_singleton, isOpen_iff_forall_specializes, IsRetrocompact, Topology.IsConstructible, Topology.IsLocallyConstructible, iteratedDerivedSet, perfectKernel]
   E1: auto
+lower:
+  Topology.IsConstructible: "the topological input of the theorem of Chevalley on constructible images in Volume 10; this volume needs only its Boolean algebra API"
+  AlexandrovDiscrete: "a class of spaces outside the standard course of general topology, equivalent to a preorder by isOpen_iff_forall_specializes; the section gives it with its library"
+  IsRetrocompact: "an auxiliary notion for Topology.IsConstructible, the generators of its Boolean algebra"
+  Topology.IsLocallyConstructible: "the local form of Topology.IsConstructible, equal to it on compact quasi-separated prespectral spaces by Topology.IsLocallyConstructible.isConstructible"
 families: []
 requires: [V01, V04]
 reads_with: []
@@ -28,11 +33,43 @@ The second module treats constructible sets. A set is retrocompact if its inters
 
 The third module removes the isolated points of a set again and again, along the ordinals. The process stops at the perfect kernel, the largest perfect subset. This is the Cantor-Bendixson process of the theory of closed sets of reals.
 
+### Definitions
+
+**Definition (Constructible set).** Let $X$ be a topological space. A set $s \subseteq X$ is constructible if it is in the Boolean subalgebra of the power set of $X$ that the retrocompact open sets generate. Here a set $U$ is retrocompact if $U \cap K$ is compact for each compact open set $K$.
+
+So a constructible set is a finite union of sets $U \cap (X \setminus V)$ with $U$ and $V$ retrocompact open. The class is the topological input of the theorem of Chevalley in Volume 10. In a Noetherian space each set is retrocompact, and the constructible sets are the finite unions of locally closed sets.
+
+::: mathlib
+`Topology.IsConstructible` · `Mathlib.Topology.Constructible`
+
+Mathlib defines the predicate as membership in `BooleanSubalgebra.closure` of the set of retrocompact open sets. The Boolean operations then come from the closure, as `Topology.IsConstructible.union` and `Topology.IsConstructible.compl`.
+
+<?decl Topology.IsConstructible?>
+:::
+
+**Definition (Locally constructible set).** A set $s \subseteq X$ is locally constructible if each point $x \in X$ has an open neighbourhood $U$ such that $s \cap U$ is constructible as a subset of the subspace $U$.
+
+The local form glues along open covers, so it suits the schemes of Volume 10. Each constructible set is locally constructible: take $U = X$. On a compact, quasi-separated and prespectral space the two classes are equal.
+
+::: mathlib
+`Topology.IsLocallyConstructible` · `Mathlib.Topology.Constructible`
+
+The predicate asks, for each point, for an open neighbourhood $U$ with `Topology.IsConstructible` for the preimage of $s$ in the subtype $U$. The rule `Topology.IsConstructible.isLocallyConstructible` gives the easy direction, and `Topology.IsLocallyConstructible.isConstructible` gives the other direction on compact, quasi-separated, prespectral spaces.
+
+<?decl Topology.IsLocallyConstructible?>
+:::
+
 ### The library around it
 
 #### Alexandrov-discrete spaces
 
-The class `AlexandrovDiscrete α` says that the intersection of each family of open sets is open. The rule `alexandrovDiscrete_iff` states the definition, and the main rule `isOpen_sInter` uses it: for each family $S$ of open sets, $\bigcap S$ is open. Its forms for indexed families are `isOpen_iInter` and `isOpen_iInter₂`. By complements, each union of closed sets is closed (`isClosed_iUnion`). The interior commutes with all intersections and the closure with all unions (`interior_iInter`, `closure_iUnion`).
+**Definition (Alexandrov-discrete space).** A topological space $X$ is Alexandrov-discrete if the intersection of each family of open sets of $X$ is open.
+
+The axioms of a topology ask this only for finite families. The stronger condition holds in each finite space, and it describes the topologies that come from a preorder, as the proposition below shows.
+
+- `AlexandrovDiscrete`: the class `AlexandrovDiscrete α` with the one field that `⋂₀ S` is open for each set `S` of open sets.
+
+In detail, the class `AlexandrovDiscrete α` says that the intersection of each family of open sets is open. The rule `alexandrovDiscrete_iff` states the definition, and the main rule `isOpen_sInter` uses it: for each family $S$ of open sets, $\bigcap S$ is open. Its forms for indexed families are `isOpen_iInter` and `isOpen_iInter₂`. By complements, each union of closed sets is closed (`isClosed_iUnion`). The interior commutes with all intersections and the closure with all unions (`interior_iInter`, `closure_iUnion`).
 
 The neighbourhood kernel `nhdsKer s` is the intersection of all open sets that contain $s$. Section 5 of Chapter 2 defines it for each space. In an Alexandrov-discrete space it is open (`isOpen_nhdsKer`), so it is the smallest open set that contains $s$. In particular, `nhdsKer {a}` is the smallest open neighbourhood of $a$, and the neighbourhood filter of $a$ is principal:
 
@@ -61,7 +98,13 @@ The instances give many examples. A discrete space, an indiscrete space and a fi
 
 #### Retrocompact and constructible sets
 
-The predicate `IsRetrocompact s` says that $s \cap U$ is compact for each compact open set $U$. The empty set, the whole space, finite unions and intersections of retrocompact open sets are retrocompact. In a compact quasi-separated space, an open set is retrocompact if and only if it is compact (`QuasiSeparatedSpace.isRetrocompact_iff_isCompact`). Spectral spaces, such as the prime spectrum of a ring, are the main examples of such spaces.
+**Definition (Retrocompact set).** A set $s$ of a topological space $X$ is retrocompact if $s \cap U$ is compact for each compact open set $U \subseteq X$.
+
+The notion keeps compactness under intersection with compact open sets. In the spaces of algebraic geometry the compact open sets play the role of the finite pieces, and the retrocompact open sets are the open sets that the Boolean algebra of constructible sets starts from.
+
+- `IsRetrocompact`: the predicate `IsRetrocompact s` of the definition, for a set `s : Set X`.
+
+In detail, the predicate `IsRetrocompact s` says that $s \cap U$ is compact for each compact open set $U$. The empty set, the whole space, finite unions and intersections of retrocompact open sets are retrocompact. In a compact quasi-separated space, an open set is retrocompact if and only if it is compact (`QuasiSeparatedSpace.isRetrocompact_iff_isCompact`). Spectral spaces, such as the prime spectrum of a ring, are the main examples of such spaces.
 
 The predicate `Topology.IsConstructible s` says that $s$ is in the Boolean algebra generated by the retrocompact open sets. So the empty set and the whole space are constructible, and the class is closed under complements, finite unions, finite intersections and differences (`Topology.IsConstructible.compl`, `Topology.IsConstructible.union`, `Topology.IsConstructible.sdiff`). A retrocompact open set is constructible (`IsRetrocompact.isConstructible`), and in a quasi-separated space a compact open set is constructible (`IsCompact.isConstructible`). Preimages under continuous maps for which preimages of retrocompact sets are retrocompact keep the class (`Topology.IsConstructible.preimage`). The induction principle `Topology.IsConstructible.induction_of_isTopologicalBasis` reduces a statement about all constructible sets of a compact quasi-separated space to finite unions of sets of the form $U \setminus V$, with $U$ and $V$ basic.
 

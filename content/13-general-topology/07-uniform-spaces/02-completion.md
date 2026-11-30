@@ -11,6 +11,8 @@ explains:
   E3: [UniformSpace.Completion, uniformly_extend_exists]
   E2: [CauchyFilter, UniformSpace.Completion.completeSpace, UniformSpace.Completion.denseRange_coe, UniformSpace.Completion.isUniformEmbedding_coe, UniformSpace.Completion.coe_injective, UniformSpace.Completion.extension, UniformSpace.Completion.extension_coe, UniformSpace.Completion.uniformContinuous_extension, UniformSpace.Completion.extension_unique, UniformSpace.Completion.map, IsUniformInducing, IsUniformEmbedding, uniformContinuous_uniformly_extend, uniformly_extend_spec, Continuous.ext_on]
   E1: auto
+lower:
+  IsUniformInducing: "a definition of the API of uniform spaces: the property of the inclusion of a subspace with the induced uniformity, which the section uses to define a completion"
 families: []
 requires: [V13.C02, V13.C03, V13.C04]
 reads_with: ["MIL"]

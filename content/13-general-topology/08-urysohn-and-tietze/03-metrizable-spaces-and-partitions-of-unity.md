@@ -11,7 +11,7 @@ modules:
   - Mathlib.Topology.ShrinkingLemma
   - Mathlib.Topology.PartitionOfUnity
 explains:
-  E2: [TopologicalSpace.MetrizableSpace, TopologicalSpace.PseudoMetrizableSpace, UniformSpace.metrizable_uniformity, PseudoMetricSpace.le_two_mul_dist_ofPreNNDist, TopologicalSpace.IsCompletelyMetrizableSpace, exists_iUnion_eq_closure_subset, PartitionOfUnity, BumpCovering.toPartitionOfUnity, PartitionOfUnity.exists_isSubordinate]
+  E2: [TopologicalSpace.MetrizableSpace, TopologicalSpace.PseudoMetrizableSpace, PseudoMetricSpace.le_two_mul_dist_ofPreNNDist, TopologicalSpace.IsCompletelyMetrizableSpace, exists_iUnion_eq_closure_subset, PartitionOfUnity, BumpCovering.toPartitionOfUnity, PartitionOfUnity.exists_isSubordinate]
   E1: auto
 families: []
 requires: [V13.C03, V13.C04, V13.C05, V13.C07]
@@ -35,7 +35,7 @@ The second part of the section treats two results on normal spaces that go with 
 
 #### The classes of metrizable spaces
 
-The module `Mathlib.Topology.Metrizable.Basic` defines two classes in the namespace `TopologicalSpace`. The class `TopologicalSpace.PseudoMetrizableSpace X` says that some pseudometric induces the topology of $X$. The class `TopologicalSpace.MetrizableSpace X` adds the $T_0$ axiom, `TopologicalSpace.MetrizableSpace.toT0Space`. A pseudometric with the $T_0$ property is a metric, so this is the same as the existence of a compatible metric. Conversely, `TopologicalSpace.PseudoMetrizableSpace.toMetrizableSpace` builds the class from a pseudometrizable $T_0$ space.
+The module `Mathlib.Topology.Metrizable.Basic` defines two classes in the namespace `TopologicalSpace`. The class `TopologicalSpace.PseudoMetrizableSpace X` says that some pseudometric induces the topology of $X$. Mathlib states it as the existence of a compatible uniformity with a countably generated filter of entourages, and the metrization of uniform spaces below shows that the two forms agree. The class `TopologicalSpace.MetrizableSpace X` adds the $T_0$ axiom, `TopologicalSpace.MetrizableSpace.toT0Space`. A pseudometric with the $T_0$ property is a metric, so this is the same as the existence of a compatible metric. Conversely, `TopologicalSpace.PseudoMetrizableSpace.toMetrizableSpace` builds the class from a pseudometrizable $T_0$ space.
 
 The function `TopologicalSpace.pseudoMetrizableSpaceUniformity X` chooses a compatible uniformity, and `TopologicalSpace.pseudoMetrizableSpacePseudoMetric X` and `TopologicalSpace.metrizableSpaceMetric X` choose a compatible pseudometric or metric. These are definitions, not instances. A proof uses them with the tactic letI when it needs a metric, and the result does not depend on the choice.
 
@@ -56,13 +56,13 @@ The instance `TopologicalSpace.DiscreteTopology.metrizableSpace` covers discrete
 
 #### Metrization of uniform spaces
 
-A pseudometric space has the countable basis of entourages $\{d < 1/n\}$. The converse is `UniformSpace.metrizable_uniformity`: a uniformity with a countably generated filter of entourages comes from a pseudometric. The definitions `UniformSpace.pseudoMetricSpace X` and `UniformSpace.metricSpace X` give the metric, and `UniformSpace.metrizableSpace` is the instance for the topology. So `UniformSpace.pseudoMetrizableSpace` makes each such uniform space pseudometrizable.
+A pseudometric space has the countable basis of entourages $\{d < 1/n\}$. The converse is `UniformSpace.metrizable_uniformity`: a uniformity with a countably generated filter of entourages comes from a pseudometric. The definitions `UniformSpace.pseudoMetricSpace X` and `UniformSpace.metricSpace X` give the metric, and the theorem `UniformSpace.metrizableSpace` gives the class for the topology of a $T_0$ space. It is not an instance, to avoid a loop. The instance `UniformSpace.pseudoMetrizableSpace` makes each such uniform space pseudometrizable. Section 5 of this chapter proves the theorem in full.
 
 The proof is in `Mathlib.Topology.Metrizable.Uniformity`, and it has a general core. Let $d$ be a symmetric function to $\mathbb{R}_{\ge 0}$ with $d(x, x) = 0$. The definition `PseudoMetricSpace.ofPreNNDist d` is the largest pseudometric below $d$: the distance is the infimum of $\sum_i d(x_i, x_{i+1})$ over all chains from $x$ to $y$. So `PseudoMetricSpace.dist_ofPreNNDist_le` says $\mathrm{dist}(x, y) \le d(x, y)$. The key estimate goes the other way. If $d$ satisfies the weak triangle inequality
 
 $$d(x_1, x_4) \le 2 \max(d(x_1, x_2), d(x_2, x_3), d(x_3, x_4)),$$
 
-then $d(x, y) \le 2\,\mathrm{dist}(x, y)$, by `PseudoMetricSpace.le_two_mul_dist_ofPreNNDist`. The proof is an induction on the length of the chain: it splits the chain at the point where the partial sums pass half of the total. For a uniform space, take a decreasing sequence of symmetric entourages $U_n$ with $U_{n+1} \circ U_{n+1} \circ U_{n+1} \subseteq U_n$, and let $d(x, y) = 2^{-n}$ for the largest $n$ with $(x, y) \in U_n$. This $d$ satisfies the weak triangle inequality, and the pseudometric `PseudoMetricSpace.ofPreNNDist d` induces the uniformity.
+then $d(x, y) \le 2\,\mathrm{dist}(x, y)$, by `PseudoMetricSpace.le_two_mul_dist_ofPreNNDist`. The proof is an induction on the length of the chain: it splits the chain at the point where the partial sums pass half of the total. For a uniform space, take a decreasing sequence of symmetric entourages $U_n$ with $U_{n+1} \circ U_{n+1} \circ U_{n+1} \subseteq U_n$, and let $d(x, y) = 2^{-n}$ for the smallest $n$ with $(x, y) \notin U_n$, or $0$ if there is no such $n$. This $d$ satisfies the weak triangle inequality, and the pseudometric `PseudoMetricSpace.ofPreNNDist d` induces the uniformity.
 
 An extended metric space has the countable basis $\{\mathrm{edist} < 1/n\}$, so `EMetricSpace.metrizableSpace` and `PseudoEMetricSpace.pseudoMetrizableSpace` hold.
 

@@ -15,6 +15,8 @@ modules:
 explains:
   E2: [ContinuousMap.isOpen_setOfPred_mapsTo, ContinuousMap.tendsto_compactOpen_iff_forall, ContinuousMap.instContinuousEvalOfLocallyCompactPair, Homeomorph.curry, ContinuousMap.liftCover, ContinuousMap.dist_le, CocompactMap.isCompact_preimage]
   E1: auto
+lower:
+  Homeomorph.curry: "the currying homeomorphism, a combination of ContinuousMap.curry and ContinuousMap.uncurry with a proof idea in this section"
 families: []
 requires: [V01, V04, V13.C01, V13.C02, V13.C03, V13.C04, V13.C05]
 reads_with: []
@@ -75,11 +77,13 @@ The topology passes the separation axioms from $Y$ to `C(X, Y)`: the instances `
 
 #### Currying
 
-A map $g \in C(X \times Y, Z)$ gives a map $x \mapsto g(x, \cdot)$ from $X$ to `C(Y, Z)`. This is `ContinuousMap.curry`, and it is continuous for the compact-open topology with no hypothesis. The converse `ContinuousMap.uncurry` needs the continuity of evaluation, so it needs $Y$ locally compact. When $X$ and $Y$ are both locally compact, the two maps are inverse homeomorphisms:
+A map $g \in C(X \times Y, Z)$ gives a map $x \mapsto g(x, \cdot)$ from $X$ to `C(Y, Z)`. This is `ContinuousMap.curry`, and it is continuous for the compact-open topology with no hypothesis. The converse `ContinuousMap.uncurry` needs the continuity of evaluation, so it needs $Y$ locally compact. **Proposition** (`Homeomorph.curry`). When $X$ and $Y$ are both locally compact, the two maps are inverse homeomorphisms:
 
 $$C(X \times Y, Z) \cong C(X, C(Y, Z)).$$
 
-This is `Homeomorph.curry`. The map `ContinuousMap.coev`, $y \mapsto (x \mapsto (y, x))$, is the unit of this adjunction, and it is continuous (`ContinuousMap.continuous_coev`). A consequence of the same idea: let $f : X_0 \to X$ be a quotient map and let $Y$ be locally compact. If $g \circ (f \times \mathrm{id}_Y)$ is continuous, then $g$ is continuous on $X \times Y$ (`Topology.IsQuotientMap.continuous_lift_prod_left`).
+*Proof idea.* The two maps are inverse by `ContinuousMap.curry_apply` and `ContinuousMap.uncurry_apply`. A subbasic set $[L, [K, U]]$ on the right corresponds to $[L \times K, U]$ on the left. For locally compact $X$ and $Y$, the sets $[L \times K, U]$ with compact $L$ and $K$ generate the topology on the left, so both maps are continuous. Section 5 proves the continuity of the curried and uncurried maps. $\square$
+
+The map `ContinuousMap.coev`, $y \mapsto (x \mapsto (y, x))$, is the unit of this adjunction, and it is continuous (`ContinuousMap.continuous_coev`). A consequence of the same idea: let $f : X_0 \to X$ be a quotient map and let $Y$ be locally compact. If $g \circ (f \times \mathrm{id}_Y)$ is continuous, then $g$ is continuous on $X \times Y$ (`Topology.IsQuotientMap.continuous_lift_prod_left`).
 
 #### Small modules
 

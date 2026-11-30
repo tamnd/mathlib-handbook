@@ -11,8 +11,13 @@ modules:
   - Mathlib.Order.Filter.ZeroAndBoundedAtFilter
   - Mathlib.Order.Filter.ENNReal
 explains:
-  E2: [Filter.isBoundedUnder_of, Filter.isBoundedUnder_iff_eventually_bddAbove, Filter.not_isBoundedUnder_of_tendsto_atTop, IsMinFilter, IsMaxOn, isMinOn_iff, Filter.EventuallyConst, Filter.eventuallyConst_atTop, Filter.TendstoIxxClass, Filter.tendstoCofinite_iff_finite_preimage_singleton]
+  E2: [Filter.isBoundedUnder_of, Filter.isBoundedUnder_iff_eventually_bddAbove, Filter.not_isBoundedUnder_of_tendsto_atTop, IsMinFilter, IsMaxOn, isMinOn_iff, Filter.EventuallyConst, Filter.eventuallyConst_atTop, Filter.TendstoIxxClass, Filter.tendstoCofinite_iff_finite_preimage_singleton, Filter.TendstoCofinite, Filter.TendstoCofinite.mapDomain, Finsupp.mapDomain_tendstoCofinite]
   E1: auto
+lower:
+  Filter.tendstoCofinite_iff_finite_preimage_singleton: "the characterization of the class Filter.TendstoCofinite by finite fibres, a short computation with the cofinite filter"
+  Filter.TendstoCofinite: "a technical class of the filter library: Tendsto f cofinite cofinite stated as a class, used to rename the variables of power series"
+  Filter.TendstoCofinite.mapDomain: "the API of the class Filter.TendstoCofinite: the sum over the fibres, a form of Finsupp.mapDomain for all functions"
+  Finsupp.mapDomain_tendstoCofinite: "an instance of Filter.TendstoCofinite for Finsupp.mapDomain on monomials, a counting step for power series"
 families: []
 requires: [V04, V05, V13.C01]
 reads_with: []
@@ -78,7 +83,25 @@ The class `Filter.TendstoIxxClass Ixx l₁ l₂` says that the intervals $\mathr
 
 #### Maps that tend to the cofinite filter
 
-The class `Filter.TendstoCofinite f` says that $f$ tends from the cofinite filter to the cofinite filter. This holds if and only if each fibre $f^{-1}(\{b\})$ is finite (`Filter.tendstoCofinite_iff_finite_preimage_singleton`), and so each injective map has it (`Filter.tendstoCofinite_of_injective`). The class is stable under composition (`Filter.TendstoCofinite.comp`). It lets a finitely supported function be pushed forward along $f$ with `Filter.TendstoCofinite.mapDomain`.
+**Definition (Map that tends to the cofinite filter).** A map $f : \alpha \to \beta$ tends to the cofinite filter if $f$ tends from the cofinite filter of $\alpha$ to the cofinite filter of $\beta$: the preimage of each cofinite set is cofinite.
+
+The class `Filter.TendstoCofinite f` records this property. The motivation is a change of variables in a sum: a sum over the fibres of $f$ makes sense only when the fibres are finite. The next proposition says that this is what the class gives.
+
+**Proposition.** A map $f : \alpha \to \beta$ tends to the cofinite filter if and only if each fibre $f^{-1}(\{b\})$ is finite.
+
+*Proof.* If $f$ tends to the cofinite filter, the set $\beta \setminus \{b\}$ is cofinite, so its preimage $\alpha \setminus f^{-1}(\{b\})$ is cofinite, and the fibre is finite. Conversely, let each fibre be finite and let $B$ be a finite set. Then $f^{-1}(B) = \bigcup_{b \in B} f^{-1}(\{b\})$ is a finite union of finite sets, so the preimage of the complement of $B$ is cofinite. $\square$
+
+This is `Filter.tendstoCofinite_iff_finite_preimage_singleton`. So each injective map has the class (`Filter.tendstoCofinite_of_injective`), and the class is stable under composition (`Filter.TendstoCofinite.comp`).
+
+**Definition (Push forward along a map with finite fibres).** Let $f : \alpha \to \beta$ tend to the cofinite filter, and let $v : \alpha \to M$ take values in a commutative additive monoid. The push forward of $v$ is the function $\beta \to M$ with value $\sum_{f(x) = b} v(x)$ at $b$.
+
+The sum is finite by the last proposition. The value is $0$ outside the range of $f$ (`Filter.TendstoCofinite.mapDomain_eq_zero`). The definition `Filter.TendstoCofinite.mapDomain` is this push forward for all functions $v$, while `Finsupp.mapDomain` needs a finitely supported $v$ and no hypothesis on $f$.
+
+**Proposition.** Let $f : \alpha \to \beta$ tend to the cofinite filter. Then the push forward $\mathrm{mapDomain}(f)$ of finitely supported functions $\alpha \to \mathbb{N}$ to finitely supported functions $\beta \to \mathbb{N}$ also tends to the cofinite filter.
+
+*Proof.* Fix $x : \beta \to \mathbb{N}$ with finite support. Let $y$ be in the fibre over $x$. Each point of the support of $y$ maps into the support of $x$, so the support of $y$ is in the finite set $S = f^{-1}(\mathrm{supp}\, x)$. The push forward keeps the total sum, so $\sum_a y(a) = \sum_b x(b)$. There are only finitely many functions $S \to \mathbb{N}$ with a given total sum. So each fibre is finite, and the characterization by finite fibres applies. $\square$
+
+This is the instance `Finsupp.mapDomain_tendstoCofinite`. With $\alpha$ and $\beta$ as sets of variables, the finitely supported functions to $\mathbb{N}$ are the monomials, so the instance says that a renaming of variables with finite fibres sends only finitely many monomials to a given monomial. This is the condition for renaming the variables of a multivariate power series.
 
 #### Functions that tend to zero or are bounded
 

@@ -11,6 +11,8 @@ modules:
 explains:
   E2: [IsLocalMin, IsLocalMinOn.isLocalMin, IsLocalMin.comp_continuous, IsLocalMinOn.closure, isLocalMax_of_mono_anti, exists_Ioo_extr_on_Icc, Function.leftLim, Monotone.continuousAt_iff_leftLim_eq_rightLim, IsRightContinuous, IsCadlag]
   E1: auto
+lower:
+  isLocalMax_of_mono_anti: "a direct criterion from the definitions, with a proof of two lines, used as a tool in calculus"
 families: []
 requires: [V04, V13.C01, V13.C02, V13.C05]
 reads_with: []
