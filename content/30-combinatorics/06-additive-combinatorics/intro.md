@@ -14,6 +14,12 @@ Section 5 proves the Ruzsa covering lemma for finite sets and the theorem that s
 
 Section 6 defines Freiman homomorphisms, proves the no wrap-around principle and the triangle counting lemma in the form of Mathlib, and deduces the corners theorem and the theorem of Roth for subsets of $\{0, \dots, n - 1\}$ from their forms for finite groups.
 
-Sections 1 and 2 need only Volume 3 and the groups of Volume 5, with $\mathbb{Z}/p\mathbb{Z}$ from Volume 12. Sections 3 and 6 need the graphs of Chapter 1 and the cliques of Chapter 3. The level of Section 1 is a first undergraduate course, and the level of Sections 2 and 3 is a first graduate course. The standard reference is Tao and Vu, *Additive Combinatorics*.
+Section 7 gives the steps of the proof of the regularity lemma in the form of Mathlib: the witnesses of non-uniformity, the equitabilisation of a partition, the chunks, the increment partition and the energy increment, with full proofs of the count of parts and of the energy increment.
+
+Section 8 proves the first facts on three tools of Section 4: dissociated sets and their span, approximate subgroups with their images and the intersections of their powers, and the bounds on the Schnirelmann density. It also states the multiplicative forms of the Freiman homomorphisms of Section 6.
+
+Section 9 gives the quantitative side of Section 3: the lower bound $n^2 e^{-4\sqrt{\log n}}$ for the Ruzsa-Szemerédi problem by a tripartite construction from the set of Behrend, the digit map of that construction, and the explicit bound on the number of parts in the regularity lemma.
+
+Sections 1 and 2 need only Volume 3 and the groups of Volume 5, with $\mathbb{Z}/p\mathbb{Z}$ from Volume 12. Sections 3, 6 and 9 need the graphs of Chapter 1 and the cliques of Chapter 3. The level of Section 1 is a first undergraduate course, and the level of Sections 2 and 3 is a first graduate course. The standard reference is Tao and Vu, *Additive Combinatorics*.
 
 In Mathlib, the sumset of two finsets is `s + t`, and it needs `open Pointwise`. The iterated sumset is `n • s`, not the dilate. Most declarations exist in a multiplicative form for arbitrary groups and in an additive form, and the multiplicative form is the primary one in the source. Most modules of this chapter are by Yaël Dillies and Bhavik Mehta, and the formal proof of the regularity lemma is one of the large formal proofs in combinatorics.

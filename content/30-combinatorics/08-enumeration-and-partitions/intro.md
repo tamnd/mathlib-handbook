@@ -12,7 +12,9 @@ Section 4 counts the compositions of an integer as ordered lists of blocks and d
 
 Section 5 proves that the finite products $\prod_{i \in s} (1 - X^{i+1})$ converge to the pentagonal series in the topology of coefficientwise convergence, and that the products $\prod_{i \in s} (1 - x^{i+1})$ converge to the value of the series for $\|x\| < 1$ in a complete normed ring.
 
-Section 6 proves the principle of inclusion and exclusion for sums of weights in an abelian group, by a computation with indicator functions, and derives the totient formula of Euler.
+Section 6 proves the principle of inclusion and exclusion for sums of weights in an abelian group, by a computation with indicator functions, and derives the totient formula of Euler. It defines the zeta and Möbius functions of a locally finite partial order, computes the Möbius function of the divisors and of the subsets, and shows that the number of derangements depends only on the size of the set.
+
+Section 7 proves the facts on the rows, the columns and the size of a Young diagram that Section 2 uses: each row is an initial segment, the row lengths decrease, and the size is the sum of the row lengths and also the sum of the column lengths.
 
 All sections need Volume 3, Chapters 3 and 6. Sections 2 and 5 also need formal power series from Volume 9, Chapter 7 and infinite products from Volume 14, Chapter 7. Section 5 also needs the summability criteria of Volume 14, Chapter 5, normed groups from Volume 16, Chapter 1 and the exponential function from Volume 15, Chapter 5. Section 3 also needs the cycles of permutations from Volume 5, Chapter 7 and the exponential series from Volume 15, Chapter 5. The level is a first undergraduate course in combinatorics, and the standard references are Stanley, *Enumerative Combinatorics*, and Andrews, *The Theory of Partitions*.
 

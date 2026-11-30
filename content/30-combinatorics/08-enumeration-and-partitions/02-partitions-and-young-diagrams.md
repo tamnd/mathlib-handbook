@@ -17,6 +17,11 @@ explains:
   E3: [Nat.Partition, Nat.Partition.genFun, Nat.Partition.hasProd_genFun, Nat.Partition.card_restricted_eq_card_countRestricted, Nat.Partition.card_odds_eq_card_distincts, YoungDiagram, YoungDiagram.transpose, YoungDiagram.equivPartition, Nat.Partition.conjugate, PowerSeries.WithPiTopology.tprod_one_sub_X_pow]
   E2: [Nat.Partition.parts, Nat.Partition.parts_pos, Nat.Partition.parts_sum, Nat.Partition.ofSums, Nat.Partition.ofComposition, Nat.Partition.indiscrete, Nat.Partition.restricted, Nat.Partition.countRestricted, Nat.Partition.odds, Nat.Partition.distincts, Nat.Partition.countRestricted_two, Nat.Partition.coeff_genFun, Nat.Partition.genFun_eq_tprod, Nat.Partition.powerSeriesMk_card_restricted_eq_tprod, Nat.Partition.powerSeriesMk_card_countRestricted_eq_tprod, Nat.Partition.conjugate_conjugate, YoungDiagram.transpose_transpose, YoungDiagram.rowLen, YoungDiagram.colLen, YoungDiagram.rowLen_transpose, YoungDiagram.rowLens, YoungDiagram.ofRowLens, YoungDiagram.ofPartition, YoungDiagram.toPartition, PowerSeries.pentagonalSeries, PowerSeries.coeff_pentagonalSeries_pentagonal, PowerSeries.coeff_pentagonalSeries_eq_zero, pentagonal, pentagonal_neg, pentagonal_injective, Pentagonal.tprod_one_sub_pow, SemistandardYoungTableau, SemistandardYoungTableau.highestWeight]
   E1: auto
+lower:
+  YoungDiagram.rowLen: "a definition of the API of YoungDiagram: the number of cells in a row, given in the definition of a Young diagram"
+  YoungDiagram.colLen: "a definition of the API of YoungDiagram: the number of cells in a column, the row length of the transpose"
+  pentagonal: "a definition that names the numbers k(3k-1)/2 in the statement of the pentagonal number theorem"
+  PowerSeries.pentagonalSeries: "a definition that names the right side of the pentagonal number theorem, the subject of tprod_one_sub_X_pow"
 families: []
 requires: [V03.C03, V03.C06, V09.C07, V14.C07]
 reads_with: []
@@ -186,7 +191,7 @@ With the product formula, the second count has the generating function $\prod_{i
 
 #### The pentagonal number theorem
 
-For an integer $k$, the *pentagonal number* is $\omega(k) = k(3k - 1)/2$. For $k = 1, -1, 2, -2, 3, -3$ it takes the values $1, 2, 5, 7, 12, 15$. The map $\omega$ is injective on $\mathbb{Z}$, and its values are non-negative integers.
+**Definition (pentagonal numbers and series).** For an integer $k$, the *pentagonal number* is $\omega(k) = k(3k - 1)/2$. For $k = 1, -1, 2, -2, 3, -3$ it takes the values $1, 2, 5, 7, 12, 15$. The map $\omega$ is injective on $\mathbb{Z}$, and its values are non-negative integers. The *pentagonal series* is the power series whose coefficient of $X^n$ is $(-1)^k$ when $n = \omega(k)$ and $0$ when $n$ is not a pentagonal number. The injectivity of $\omega$ makes this definition correct.
 
 **Theorem (Euler).** In $\mathbb{Z}[[X]]$,
 $$\prod_{n \ge 1} (1 - X^n) = \sum_{k \in \mathbb{Z}} (-1)^k X^{k(3k-1)/2} = 1 - X - X^2 + X^5 + X^7 - X^{12} - X^{15} + \cdots.$$

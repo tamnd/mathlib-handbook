@@ -8,8 +8,22 @@ modules:
   - Mathlib.Combinatorics.SimpleGraph.Trails
 explains:
   E3: [SimpleGraph.Walk, SimpleGraph.Walk.IsTrail, SimpleGraph.Walk.IsPath, SimpleGraph.Walk.IsCycle, SimpleGraph.Walk.bypass, SimpleGraph.Walk.IsEulerian, SimpleGraph.Walk.IsEulerian.even_degree_iff, SimpleGraph.Walk.IsEulerian.card_odd_degree]
-  E2: [SimpleGraph.Walk.nil, SimpleGraph.Walk.cons, SimpleGraph.Walk.length, SimpleGraph.Walk.support, SimpleGraph.Walk.edges, SimpleGraph.Walk.darts, SimpleGraph.Walk.append, SimpleGraph.Walk.reverse, SimpleGraph.Walk.concat, SimpleGraph.Walk.length_append, SimpleGraph.Walk.length_reverse, SimpleGraph.Walk.length_support, SimpleGraph.Walk.length_edges, SimpleGraph.Walk.edges_subset_edgeSet, SimpleGraph.Walk.IsCircuit, SimpleGraph.Walk.isTrail_def, SimpleGraph.Walk.isPath_def, SimpleGraph.Walk.isCycle_def, SimpleGraph.Walk.cons_isCycle_iff, SimpleGraph.Walk.bypass_isPath, SimpleGraph.Walk.length_bypass_le_length, SimpleGraph.Walk.support_bypass_subset_support, SimpleGraph.Walk.edges_bypass_subset_edges, SimpleGraph.Walk.toPath, SimpleGraph.Path, SimpleGraph.Walk.IsPath.length_lt, SimpleGraph.Walk.IsTrail.length_le_card_edgeFinset, SimpleGraph.Walk.IsCircuit.three_le_length, SimpleGraph.Walk.isEulerian_iff, SimpleGraph.Walk.IsEulerian.isTrail, SimpleGraph.Walk.IsEulerian.edgeSet_eq, SimpleGraph.Walk.IsTrail.isEulerian_of_forall_mem, SimpleGraph.Walk.IsTrail.even_countP_edges_iff, SimpleGraph.Walk.IsEulerian.connected_of_forall_not_isIsolated]
+  E2: [SimpleGraph.Walk.nil, SimpleGraph.Walk.cons, SimpleGraph.Walk.length, SimpleGraph.Walk.support, SimpleGraph.Walk.edges, SimpleGraph.Walk.darts, SimpleGraph.Walk.append, SimpleGraph.Walk.reverse, SimpleGraph.Walk.concat, SimpleGraph.Walk.length_append, SimpleGraph.Walk.length_reverse, SimpleGraph.Walk.length_support, SimpleGraph.Walk.length_edges, SimpleGraph.Walk.edges_subset_edgeSet, SimpleGraph.Walk.IsCircuit, SimpleGraph.Walk.isTrail_def, SimpleGraph.Walk.isPath_def, SimpleGraph.Walk.isCycle_def, SimpleGraph.Walk.cons_isCycle_iff, SimpleGraph.Walk.bypass_isPath, SimpleGraph.Walk.length_bypass_le_length, SimpleGraph.Walk.support_bypass_subset_support, SimpleGraph.Walk.edges_bypass_subset_edges, SimpleGraph.Walk.toPath, SimpleGraph.Path, SimpleGraph.Walk.IsPath.length_lt, SimpleGraph.Walk.IsTrail.length_le_card_edgeFinset, SimpleGraph.Walk.IsCircuit.three_le_length, SimpleGraph.Walk.isEulerian_iff, SimpleGraph.Walk.IsEulerian.isTrail, SimpleGraph.Walk.IsEulerian.edgeSet_eq, SimpleGraph.Walk.IsTrail.isEulerian_of_forall_mem, SimpleGraph.Walk.IsTrail.even_countP_edges_iff, SimpleGraph.Walk.IsEulerian.connected_of_forall_not_isIsolated, SimpleGraph.Walk.Nil, SimpleGraph.Walk.nil', SimpleGraph.Walk.cons', SimpleGraph.Walk.edgeSet]
   E1: auto
+lower:
+  SimpleGraph.Path: "the subtype of the walks with SimpleGraph.Walk.IsPath, which is at E3 in this section"
+  SimpleGraph.Walk.IsTrail.even_countP_edges_iff: "the lemma on the parity of a trail at a vertex, a step in the proof of the theorem of Euler at E3 in this section"
+  SimpleGraph.Walk.darts: "a datum of a SimpleGraph.Walk, defined by recursion on the walk at E3 in this section"
+  SimpleGraph.Walk.edges: "a datum of a SimpleGraph.Walk, the darts with their direction forgotten"
+  SimpleGraph.Walk.length: "a datum of a SimpleGraph.Walk, the number of cons steps"
+  SimpleGraph.Walk.support: "a datum of a SimpleGraph.Walk, the list of the vertices that it visits"
+  SimpleGraph.Walk.append: "a basic operation on the SimpleGraph.Walk type, defined by recursion on the first walk"
+  SimpleGraph.Walk.concat: "the append of a walk and a walk of one step, by SimpleGraph.Walk.concat_eq_append"
+  SimpleGraph.Walk.reverse: "a basic operation on the SimpleGraph.Walk type, defined by recursion with an accumulator"
+  SimpleGraph.Walk.Nil: "the predicate that a walk is the empty walk, equivalent to length zero by SimpleGraph.Walk.length_eq_zero_iff"
+  SimpleGraph.Walk.nil': "the constructor nil of SimpleGraph.Walk with an explicit vertex, for pattern matching"
+  SimpleGraph.Walk.cons': "the constructor cons of SimpleGraph.Walk with explicit vertices, for pattern matching"
+  SimpleGraph.Walk.edgeSet: "the set form of SimpleGraph.Walk.edges, a subset of SimpleGraph.edgeSet"
 families: []
 requires: [V30.C01, V03.C03, V03.C06]
 reads_with: []
@@ -35,6 +49,8 @@ This section defines walks as Mathlib does, by induction, and derives the length
 A walk is thus a sequence $u = v_0, v_1, \ldots, v_n = w$ with $v_{i-1} \sim v_i$ for each $i$. Its length is the number $n$ of steps. Its support is the list $(v_0, \ldots, v_n)$ of $n+1$ vertices. Its edges are the list of the $n$ edges $s(v_{i-1}, v_i)$, and its darts are the list of the $n$ darts $(v_{i-1}, v_i)$. A walk is closed when $u = w$.
 
 The reverse of $v_0, \ldots, v_n$ is $v_n, \ldots, v_0$. The append $p \cdot q$ of a walk $p$ from $u$ to $v$ and a walk $q$ from $v$ to $w$ is $p$ followed by $q$.
+
+**Definition (Empty walks and the edge set of a walk).** A walk is *nil* when it is an empty walk $\mathrm{nil}_u$. A walk is nil if and only if its length is $0$, and then its two ends are equal. The *edge set* of a walk is the set of the edges in its list of edges. It is a subset of $E(G)$, and it forgets the order and the repetitions of the edges.
 
 **Definition (Trail, path, circuit, cycle).** A walk is a trail when its list of edges has no repetition. It is a path when its support has no repetition. A circuit is a closed trail of positive length. A cycle is a circuit $v_0, v_1, \ldots, v_n = v_0$ in which $v_1, \ldots, v_n$ are pairwise different.
 
@@ -150,6 +166,11 @@ Common errors of a learner:
 - `p.support` is a list, not a set. Membership `x ∈ p.support` is list membership, and `p.support.Nodup` is the statement that no vertex repeats.
 - `IsCycle` asks for `p.support.tail.Nodup`, not `p.support.Nodup`. The full support of a closed walk always repeats its first vertex at the end.
 - `IsEulerian` needs `DecidableEq V`, since it counts edges in a list.
+
+- `SimpleGraph.Walk.Nil`: `p.Nil` is the inductive predicate whose only case is `nil`, with `SimpleGraph.Walk.length_eq_zero_iff`, `SimpleGraph.Walk.not_nil_iff_lt_length` and `SimpleGraph.Walk.Nil.eq`.
+- `SimpleGraph.Walk.nil'`: `Walk.nil' u` is `nil` with the vertex `u` explicit, so that a `match` can name it.
+- `SimpleGraph.Walk.cons'`: `Walk.cons' u v w h p` is `cons h p` with the three vertices explicit, for the same use.
+- `SimpleGraph.Walk.edgeSet`: `p.edgeSet` is `{e | e ∈ p.edges}`, with `SimpleGraph.Walk.mem_edgeSet`, `SimpleGraph.Walk.edgeSet_cons` and `SimpleGraph.Walk.edgeSet_subset_edgeSet`.
 
 ### Exercises
 

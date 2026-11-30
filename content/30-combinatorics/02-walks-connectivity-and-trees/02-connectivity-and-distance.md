@@ -7,8 +7,13 @@ modules:
   - Mathlib.Combinatorics.SimpleGraph.Diam
 explains:
   E3: [SimpleGraph.Reachable, SimpleGraph.Connected, SimpleGraph.ConnectedComponent, SimpleGraph.connected_or_connected_compl, SimpleGraph.edist, SimpleGraph.dist, SimpleGraph.eccent, SimpleGraph.ediam, SimpleGraph.diam]
-  E2: [SimpleGraph.Preconnected, SimpleGraph.Reachable.refl, SimpleGraph.Reachable.symm, SimpleGraph.Reachable.trans, SimpleGraph.Reachable.elim_path, SimpleGraph.Reachable.map, SimpleGraph.Adj.reachable, SimpleGraph.reachable_is_equivalence, SimpleGraph.reachableSetoid, SimpleGraph.reachable_iff_reflTransGen, SimpleGraph.connected_iff, SimpleGraph.connected_iff_exists_forall_reachable, SimpleGraph.Connected.preconnected, SimpleGraph.Connected.map, SimpleGraph.Preconnected.mono, SimpleGraph.connected_top, SimpleGraph.connected_bot_iff, SimpleGraph.reachable_or_reachable_compl, SimpleGraph.connectedComponentMk, SimpleGraph.ConnectedComponent.eq, SimpleGraph.ConnectedComponent.sound, SimpleGraph.ConnectedComponent.exact, SimpleGraph.ConnectedComponent.ind, SimpleGraph.ConnectedComponent.supp, SimpleGraph.ConnectedComponent.mem_supp_iff, SimpleGraph.ConnectedComponent.map, SimpleGraph.Iso.connectedComponentEquiv, SimpleGraph.Walk.exists_boundary_dart, SimpleGraph.Reachable.exists_walk_length_eq_dist, SimpleGraph.dist_le, SimpleGraph.edist_le, SimpleGraph.dist_comm, SimpleGraph.dist_eq_zero_iff_eq_or_not_reachable, SimpleGraph.dist_eq_one_iff_adj, SimpleGraph.edist_triangle, SimpleGraph.Connected.dist_triangle, SimpleGraph.edist_eq_top_of_not_reachable, SimpleGraph.radius, SimpleGraph.center, SimpleGraph.mem_center_iff, SimpleGraph.radius_le_ediam, SimpleGraph.ediam_le_two_mul_radius, SimpleGraph.ediam_le_iff, SimpleGraph.eccent_le_iff, SimpleGraph.edist_le_ediam, SimpleGraph.dist_le_diam, SimpleGraph.connected_iff_ediam_ne_top, SimpleGraph.ediam_eq_top_of_not_connected, SimpleGraph.ediam_eq_one, SimpleGraph.diam_top, SimpleGraph.diam_bot, SimpleGraph.center_nonempty]
+  E2: [SimpleGraph.Preconnected, SimpleGraph.Reachable.refl, SimpleGraph.Reachable.symm, SimpleGraph.Reachable.trans, SimpleGraph.Reachable.elim_path, SimpleGraph.Reachable.map, SimpleGraph.Adj.reachable, SimpleGraph.reachable_is_equivalence, SimpleGraph.reachableSetoid, SimpleGraph.reachable_iff_reflTransGen, SimpleGraph.connected_iff, SimpleGraph.connected_iff_exists_forall_reachable, SimpleGraph.Connected.preconnected, SimpleGraph.Connected.map, SimpleGraph.Preconnected.mono, SimpleGraph.connected_top, SimpleGraph.connected_bot_iff, SimpleGraph.reachable_or_reachable_compl, SimpleGraph.connectedComponentMk, SimpleGraph.ConnectedComponent.eq, SimpleGraph.ConnectedComponent.sound, SimpleGraph.ConnectedComponent.exact, SimpleGraph.ConnectedComponent.ind, SimpleGraph.ConnectedComponent.supp, SimpleGraph.ConnectedComponent.mem_supp_iff, SimpleGraph.ConnectedComponent.map, SimpleGraph.Iso.connectedComponentEquiv, SimpleGraph.Walk.exists_boundary_dart, SimpleGraph.Reachable.exists_walk_length_eq_dist, SimpleGraph.dist_le, SimpleGraph.edist_le, SimpleGraph.dist_comm, SimpleGraph.dist_eq_zero_iff_eq_or_not_reachable, SimpleGraph.dist_eq_one_iff_adj, SimpleGraph.edist_triangle, SimpleGraph.Connected.dist_triangle, SimpleGraph.edist_eq_top_of_not_reachable, SimpleGraph.radius, SimpleGraph.center, SimpleGraph.mem_center_iff, SimpleGraph.radius_le_ediam, SimpleGraph.ediam_le_two_mul_radius, SimpleGraph.ediam_le_iff, SimpleGraph.eccent_le_iff, SimpleGraph.edist_le_ediam, SimpleGraph.dist_le_diam, SimpleGraph.connected_iff_ediam_ne_top, SimpleGraph.ediam_eq_top_of_not_connected, SimpleGraph.ediam_eq_one, SimpleGraph.diam_top, SimpleGraph.diam_bot, SimpleGraph.center_nonempty, SimpleGraph.ball]
   E1: auto
+lower:
+  SimpleGraph.Preconnected: "the form of SimpleGraph.Connected, at E3 in this section, without the condition that the vertex type is nonempty"
+  SimpleGraph.center: "the set of the vertices whose SimpleGraph.eccent equals the radius, a definition in one line"
+  SimpleGraph.radius: "the infimum of SimpleGraph.eccent, which is at E3 in this section"
+  SimpleGraph.ball: "the open ball of the metric SimpleGraph.edist, which is at E3 in this section"
 families: []
 requires: [V30.C01, V03.C03, V04.C01, V04.C03]
 reads_with: []
@@ -101,6 +106,8 @@ The empty type is preconnected but not connected. The reason is the same as for 
 <?decl SimpleGraph.diam?>
 :::
 
+**Definition (Ball).** For a vertex $c$ and $r \in \mathbb{N} \cup \{\infty\}$, the ball $B(c, r)$ is the set of the vertices $v$ with $d(v, c) < r$. So $B(c, 0)$ is empty, $B(c, 1) = \{c\}$, and $B(c, 2)$ is $c$ with its neighbours. The ball $B(c, \infty)$ is the connected component of $c$, since $d(v, c) < \infty$ exactly when $v$ is reachable from $c$. The eccentricity $e(c)$ is at most $r$ exactly when $B(c, r + 1) = V$, for finite $r$.
+
 ### Theorems and proofs
 
 **Proposition (Reachability is an equivalence relation).** For all vertices, $u$ is reachable from $u$; if $v$ is reachable from $u$, then $u$ is reachable from $v$; and if $v$ is reachable from $u$ and $w$ from $v$, then $w$ is reachable from $u$.
@@ -158,6 +165,8 @@ Common errors of a learner:
 - `G.Reachable u v` is a proposition. In a proof of a goal that is a type, such as the construction of a walk, the walk cannot be extracted from it. Use `Classical.choice` on the `Nonempty` statement, and expect noncomputable definitions.
 - `G.Connected` fails on the empty type. A lemma stated with `G.Connected` often has a form with `G.Preconnected` for the case of no vertices.
 - `G.dist` and `G.diam` are natural numbers that hide the value $\infty$. Prefer `edist` and `ediam` in statements that must cover disconnected graphs.
+
+- `SimpleGraph.ball`: `G.ball c r` is `{v | G.edist v c < r}` for `r : ℕ∞`, with `SimpleGraph.mem_ball`, `SimpleGraph.ball_zero`, `SimpleGraph.ball_one`, `SimpleGraph.ball_two`, `SimpleGraph.ball_top`, `SimpleGraph.mem_ball_top` and `SimpleGraph.ball_mono`. The ball is open: its radius is a strict bound.
 
 ### Exercises
 

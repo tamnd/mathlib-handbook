@@ -11,6 +11,10 @@ explains:
   E3: [SimpleGraph.Subgraph.IsMatching, SimpleGraph.Subgraph.IsPerfectMatching, SimpleGraph.exists_isMatching_of_forall_ncard_le, SimpleGraph.exists_isPerfectMatching_of_forall_ncard_le, SimpleGraph.IsVertexCover, SimpleGraph.vertexCoverNum, SimpleGraph.IsTutteViolator, SimpleGraph.tutte]
   E2: [SimpleGraph.Subgraph.isPerfectMatching_iff, SimpleGraph.Subgraph.isMatching_iff_forall_degree, SimpleGraph.Subgraph.isPerfectMatching_iff_forall_degree, SimpleGraph.Subgraph.IsMatching.toEdge, SimpleGraph.Subgraph.IsMatching.even_card, SimpleGraph.Subgraph.IsPerfectMatching.even_card, SimpleGraph.Subgraph.IsMatching.sup, SimpleGraph.IsMatchingFree, SimpleGraph.exists_maximal_isMatchingFree, SimpleGraph.IsCycles, SimpleGraph.IsAlternating, SimpleGraph.Subgraph.IsPerfectMatching.symmDiff_isCycles, SimpleGraph.ConnectedComponent.odd_matches_node_outside, SimpleGraph.ConnectedComponent.even_card_of_isPerfectMatching, SimpleGraph.IsClique.even_iff_exists_isMatching, SimpleGraph.exists_bijective_of_forall_ncard_le, SimpleGraph.union_eq_univ_of_forall_ncard_le, SimpleGraph.not_isTutteViolator_of_isPerfectMatching, SimpleGraph.exists_isTutteViolator, SimpleGraph.IsTutteViolator.empty, SimpleGraph.IsTutteViolator.mono, SimpleGraph.Subgraph.IsPerfectMatching.exists_of_isClique_supp, SimpleGraph.isIndepSet_compl_iff_isVertexCover, SimpleGraph.vertexCoverNum_top, SimpleGraph.vertexCoverNum_bot, SimpleGraph.vertexCoverNum_le_card_sub_one, SimpleGraph.vertexCoverNum_exists, SimpleGraph.vertexCoverNum_lt_card, SimpleGraph.IsVertexCover.vertexCoverNum_le, SimpleGraph.universalVerts, SimpleGraph.deleteUniversalVerts, SimpleGraph.isClique_universalVerts, SimpleGraph.Subgraph.IsMatching.exists_of_universalVerts]
   E1: auto
+lower:
+  SimpleGraph.IsAlternating: "a step of SimpleGraph.tutte"
+  SimpleGraph.IsCycles: "a step of SimpleGraph.tutte"
+  SimpleGraph.IsMatchingFree: "a step of SimpleGraph.tutte"
 families: []
 requires: [V30.C01, V30.C02, V30.C03, V03.C03, V04.C04]
 reads_with: []
@@ -25,9 +29,9 @@ reviewed_by: []
 
 ### Overview
 
-A matching in a graph is a set of edges no two of which share a vertex. A perfect matching covers every vertex. The questions are when a graph has a perfect matching, and how large a matching can be.
+A matching in a graph is a set of edges no two of which share a vertex. A perfect matching covers every vertex. The questions are when a perfect matching exists and how large a matching can be.
 
-For bipartite graphs, Hall's theorem of Section 1 answers the first question, and König's theorem answers the second: the largest matching has the size of the smallest vertex cover. For general graphs the obstruction is parity. If the deletion of a set $u$ of vertices leaves more components of odd size than $u$ has vertices, no perfect matching exists. Tutte's theorem says that this is the only obstruction. Mathlib has the full proof of Tutte's theorem.
+For bipartite graphs, Hall's theorem of Section 1 answers the first question, and König's theorem answers the second: the largest matching has the size of the smallest vertex cover. For general graphs the obstruction is parity. If the deletion of a set $u$ of vertices leaves more odd components than $u$ has vertices, no perfect matching exists. Tutte's theorem says that this is the only obstruction, and Mathlib proves it.
 
 The section uses subgraphs from Chapter 1, connected components from Chapter 2, and cliques and bipartite graphs from Chapter 3.
 

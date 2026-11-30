@@ -7,8 +7,18 @@ modules:
   - Mathlib.Combinatorics.Tiling.Tile
   - Mathlib.Combinatorics.Optimization.ValuedCSP
 explains:
-  E2: [Configuration.sum_lineCount_eq_sum_pointCount, Configuration.HasLines.pointCount_le_lineCount, Configuration.HasLines.card_le, Configuration.ProjectivePlane.card_points, IncidenceSystem.toHypergraph_ofHypergraph, IncidenceSystem.IsUniform.nonempty_block, DiscreteTiling.PlacedTile.coe_smul, DiscreteTiling.PlacedTile.mem_smul_iff_smul_inv_mem, ValuedCSP.Instance.IsOptimumSolution, Function.HasMaxCutProperty.forbids_commutativeFractionalPolymorphism]
+  E2: [Configuration.sum_lineCount_eq_sum_pointCount, Configuration.HasLines.pointCount_le_lineCount, Configuration.ProjectivePlane.card_points, IncidenceSystem.toHypergraph_ofHypergraph, IncidenceSystem.IsUniform.nonempty_block, DiscreteTiling.PlacedTile.coe_smul, DiscreteTiling.PlacedTile.mem_smul_iff_smul_inv_mem, ValuedCSP.Instance.IsOptimumSolution, Function.HasMaxCutProperty.forbids_commutativeFractionalPolymorphism, ValuedCSP, ValuedCSP.Term, ValuedCSP.Term.evalSolution, ValuedCSP.Instance, ValuedCSP.Instance.evalSolution, FractionalOperation, FractionalOperation.IsSymmetricFractionalPolymorphismFor, Function.HasMaxCutProperty]
   E1: auto
+lower:
+  ValuedCSP: "an abbreviation for a set of cost functions with arities; the module proves one theorem, on the Max-Cut property"
+  ValuedCSP.Term: "a structure of four fields that the module uses only through Term.evalSolution"
+  ValuedCSP.Term.evalSolution: "a one-line evaluation, the cost function applied to the assignment composed with the map of arguments"
+  ValuedCSP.Instance: "an abbreviation for a multiset of terms, with no API of its own"
+  ValuedCSP.Instance.evalSolution: "a one-line evaluation, the sum of the values of the terms of the multiset"
+  ValuedCSP.Instance.IsOptimumSolution: "a predicate of one line, the least cost over all assignments; the module proves no theorem about it"
+  FractionalOperation: "an abbreviation for a multiset of operations of one arity, with a short API of predicates"
+  FractionalOperation.IsSymmetricFractionalPolymorphismFor: "the conjunction of two predicates of the module, used as the hypothesis of the theorem on the Max-Cut property"
+  Function.HasMaxCutProperty: "a predicate on a binary cost function, used only as the hypothesis of Function.HasMaxCutProperty.forbids_commutativeFractionalPolymorphism"
 families: []
 requires: [V30.C04, V30.C07, V03.C04, V03.C06, V05.C04, V05.C06]
 reads_with: []
@@ -61,7 +71,7 @@ This is `Configuration.HasLines.pointCount_le_lineCount`, and `Configuration.Has
 $$\sum_p r(p) = \sum_l k(l) \le \sum_l r(f(l)).$$
 The right side is a sum over the image of $f$. That image misses some point $p_0$, because $|L| < |P|$, and $r(p_0) > 0$, because a line through $p_0$ exists. So the right side is less than $\sum_p r(p)$, which is a contradiction. $\square$
 
-This is `Configuration.HasLines.card_le`, and `Configuration.HasPoints.card_le` is the dual. Two of the three conditions `HasLines`, `HasPoints` and $|P| = |L|$ give the third. `Configuration.HasLines.hasPoints` and `Configuration.HasPoints.hasLines` construct the missing class from the equality of the cardinalities. They are definitions and not instances, because they need the hypothesis on the cardinalities.
+This is `Configuration.HasLines.card_le`, and `Configuration.HasPoints.card_le` is the dual. Two of the three conditions `HasLines`, `HasPoints` and $|P| = |L|$ give the third. `Configuration.HasLines.hasPoints` and `Configuration.HasPoints.hasLines` construct the missing class from the equality of the cardinalities. They are definitions and not instances, because they need the hypothesis on the cardinalities. Section 6 of this chapter proves `Configuration.HasLines.card_le` in full, together with the case of equality.
 
 #### Projective planes
 
@@ -129,6 +139,28 @@ A binary $f$ has the Max-Cut property at $a \ne b$ (`Function.HasMaxCutPropertyA
 *Proof.* Take $x_1 = (a, b)$ and $x_2 = (b, a)$. For $g \in \omega$, the output is the pair $(g(a, b), g(b, a))$. By symmetry both coordinates are equal to one value $c$. The pair $(c, c)$ is neither $(a, b)$ nor $(b, a)$, because $a \ne b$, so $f(c, c) > f(a, b)$. The multiset $\omega$ is nonempty, so the left side of the inequality is greater than $2 |\omega| f(a, b)$. The right side is $|\omega|(f(a, b) + f(b, a)) = 2|\omega| f(a, b)$. $\square$
 
 This is `Function.HasMaxCutProperty.forbids_commutativeFractionalPolymorphism`. So no template that contains such a function has a symmetric fractional polymorphism of arity $2$.
+
+The definitions of the module, in the notation of the textbooks, are as follows.
+
+**Definition (Valued constraint problem).** A *template* $\Gamma$ over $D$ with costs in $C$ is a set of pairs $(n, f)$ with $f : D^n \to C$. A *term* over $\Gamma$ with variables in $\iota$ is a pair $(n, f) \in \Gamma$ with a map $a : \{0, \ldots, n - 1\} \to \iota$, and its value at $x : \iota \to D$ is $f(x \circ a)$. An *instance* $I$ is a finite multiset of terms, and its value $I(x)$ at $x$ is the sum of the values of its terms. An assignment $x$ is an *optimum solution* of $I$ if $I(x) \le I(y)$ for each $y : \iota \to D$.
+
+A template fixes the kinds of local costs, and an instance adds up local costs on a set of variables. Max-Cut, the satisfiability problems and the minimum cost homomorphisms are all of this form. The algebraic theory classifies the templates by the operations that improve all their functions.
+
+**Definition (Symmetric fractional polymorphism).** A *fractional operation* of arity $m$ is a finite multiset $\omega$ of operations $D^m \to D$. It is a *symmetric fractional polymorphism* of $\Gamma$ if each function of $\Gamma$ admits $\omega$, and each $g \in \omega$ takes the same value on any two tuples that are permutations of each other.
+
+**Definition (Max-Cut property).** A binary cost function $f$ has the *Max-Cut property* if it has the Max-Cut property at some $a \ne b$.
+
+So the theorem above says: a template that contains a function with the Max-Cut property has no valid symmetric fractional polymorphism of arity $2$.
+
+- `ValuedCSP`: `ValuedCSP D C` is the type `Set (Σ n, (Fin n → D) → C)` of templates.
+- `ValuedCSP.Term`: the structure with the fields `n`, `f`, `inΓ` and `app`.
+- `ValuedCSP.Term.evalSolution`: `t.evalSolution x` is `t.f` applied to the composition of `x` and `t.app`.
+- `ValuedCSP.Instance`: `Γ.Instance ι` is `Multiset (Γ.Term ι)`.
+- `ValuedCSP.Instance.evalSolution`: `I.evalSolution x` is the sum of the multiset `I.map (·.evalSolution x)`.
+- `ValuedCSP.Instance.IsOptimumSolution`: `I.IsOptimumSolution x` says `I.evalSolution x ≤ I.evalSolution y` for all `y`.
+- `FractionalOperation`: `FractionalOperation D m` is `Multiset ((Fin m → D) → D)`.
+- `FractionalOperation.IsSymmetricFractionalPolymorphismFor`: the conjunction of `FractionalOperation.IsFractionalPolymorphismFor` and `FractionalOperation.IsSymmetric`.
+- `Function.HasMaxCutProperty`: there are `a ≠ b` with `Function.HasMaxCutPropertyAt f a b`.
 
 #### Common errors
 

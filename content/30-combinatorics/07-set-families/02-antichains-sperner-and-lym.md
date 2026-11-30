@@ -7,8 +7,13 @@ modules:
   - Mathlib.Combinatorics.SetFamily.AhlswedeZhang
 explains:
   E3: [Finset.local_lubell_yamamoto_meshalkin_inequality_mul, Finset.lubell_yamamoto_meshalkin_inequality_sum_card_div_choose, IsAntichain.sperner, Finset.falling, Numbering, Numbering.prefixed, AhlswedeZhang.infSum_eq_one]
-  E2: [Finset.local_lubell_yamamoto_meshalkin_inequality_div, Finset.card_mul_le_card_shadow_mul, Finset.card_div_choose_le_card_shadow_div_choose, Finset.lubell_yamamoto_meshalkin_inequality_sum_inv_choose, Finset.sum_card_slice_div_choose_le_one, Finset.mem_falling, Finset.sized_falling, Finset.slice_subset_falling, Finset.falling_zero_subset, Finset.slice_union_shadow_falling_succ, Finset.IsAntichain.disjoint_slice_shadow_falling, Finset.le_card_falling_div_choose, Numbering.IsPrefix, Numbering.mem_prefixed, Numbering.IsPrefix.subset_of_card_le_card, Numbering.card_prefixed, Numbering.dens_prefixed, Numbering.disjoint_prefixed_prefixed, Numbering.prefixedEquiv, Fintype.card_numbering, AhlswedeZhang.infSum, Finset.truncatedInf]
+  E2: [Finset.local_lubell_yamamoto_meshalkin_inequality_div, Finset.card_mul_le_card_shadow_mul, Finset.card_div_choose_le_card_shadow_div_choose, Finset.lubell_yamamoto_meshalkin_inequality_sum_inv_choose, Finset.sum_card_slice_div_choose_le_one, Finset.mem_falling, Finset.sized_falling, Finset.slice_subset_falling, Finset.falling_zero_subset, Finset.slice_union_shadow_falling_succ, Finset.IsAntichain.disjoint_slice_shadow_falling, Finset.le_card_falling_div_choose, Numbering.IsPrefix, Numbering.mem_prefixed, Numbering.IsPrefix.subset_of_card_le_card, Numbering.card_prefixed, Numbering.dens_prefixed, Numbering.disjoint_prefixed_prefixed, Numbering.prefixedEquiv, Fintype.card_numbering, AhlswedeZhang.infSum, Finset.truncatedInf, Finset.truncatedSup]
   E1: auto
+lower:
+  Finset.local_lubell_yamamoto_meshalkin_inequality_div: "the form with quotients in an ordered semifield of Finset.local_lubell_yamamoto_meshalkin_inequality_mul"
+  AhlswedeZhang.infSum: "the definition of the left side of the identity AhlswedeZhang.infSum_eq_one, which carries the content"
+  Finset.truncatedInf: "a tool for AhlswedeZhang.infSum_eq_one: the intersection of the members inside a set, as in that identity"
+  Finset.truncatedSup: "the dual of Finset.truncatedInf, a tool for the dual sum AhlswedeZhang.supSum in the proof of AhlswedeZhang.infSum_eq_one"
 families: []
 requires: [V03.C03, V03.C04, V03.C06, V04.C01]
 reads_with: []
@@ -62,6 +67,22 @@ So $\mathcal{F}_k$ is $k$-uniform, it contains the slice $\mathcal{A}_k$, and $\
 
 <?decl Finset.falling?>
 :::
+
+**Definition (Truncated infimum and supremum).** Let $L$ be a lattice with a least element $\bot$ and a greatest element $\top$, let $\mathcal{A} \subseteq L$ be finite and let $a \in L$. The *truncated infimum* of $\mathcal{A}$ at $a$ is the infimum of the members $b \in \mathcal{A}$ with $b \le a$, and it is $\bot$ when there is no such member. The *truncated supremum* of $\mathcal{A}$ at $a$ is the supremum of the members $b \in \mathcal{A}$ with $a \le b$, and it is $\top$ when there is no such member.
+
+For a family of subsets of $X$, the truncated infimum at $S$ is the set $\mathcal{A}_S$ of the theorem of Ahlswede and Zhang below. The truncated infimum at $a$ is at most $a$, and the truncated supremum is at least $a$. If $\mathcal{A}$ is an antichain and $a \in \mathcal{A}$, both are $a$, because $a$ is the only member below $a$ and the only member above $a$.
+
+::: mathlib
+`Finset.truncatedInf` · `Mathlib.Combinatorics.SetFamily.AhlswedeZhang`
+
+`Finset.truncatedInf s a` needs `[SemilatticeInf α]`, `[BoundedOrder α]` and decidable `≤`. The value outside the upper closure of `s` is `⊥` (`Finset.truncatedInf_of_notMem`). The dual `Finset.truncatedSup s a` needs only `[OrderTop α]`, and its value outside the lower closure is `⊤` (`Finset.truncatedSup_of_notMem`).
+
+<?decl Finset.truncatedInf?>
+:::
+
+**Definition (Sum of Ahlswede and Zhang).** For a family $\mathcal{A}$ of subsets of $X$, put $$I(\mathcal{A}) = \sum_{S \subseteq X} \frac{|\mathcal{A}_S|}{|S| \binom{n}{|S|}} \in \mathbb{Q},$$ where $\mathcal{A}_S$ is the truncated infimum at $S$ and the term of $S = \emptyset$ is $0$.
+
+This is the left side of the identity of Ahlswede and Zhang. For an antichain, each member $S$ gives the term $1/\binom{n}{|S|}$ of the LYM sum, and the other sets $S$ give non-negative terms.
 
 ### Theorems and proofs
 
@@ -160,7 +181,12 @@ For an antichain $\mathcal{A}$ and $S \in \mathcal{A}$, the only member inside $
 
 The two LYM inequalities live in an ordered semifield `𝕜`, often `ℚ`. To apply them in `ℕ`, multiply out first, or use `Finset.local_lubell_yamamoto_meshalkin_inequality_mul`. The proof of the LYM inequality in the library does not use the file `KatonaCircle`.
 
-The module `Mathlib.Combinatorics.SetFamily.AhlswedeZhang` sharpens the LYM inequality to an identity. For a family $\mathcal{A}$ and a set $s$, the truncated infimum `Finset.truncatedInf 𝒜 s` is the intersection of the members of $\mathcal{A}$ that lie inside $s$, and it is $\emptyset$ when no member lies inside $s$. The truncated supremum `Finset.truncatedSup 𝒜 s` is the dual notion, the union of the members that contain $s$. These are defined in any lattice with a top and a bottom, and lemmas such as `Finset.truncatedInf_le` and `Finset.truncatedInf_of_isAntichain` (for $s$ in an antichain $\mathcal{A}$, the truncated infimum at $s$ is $s$) hold there. The weighted sum `AhlswedeZhang.infSum 𝒜` is the rational number $\sum_{s} |\mathrm{truncatedInf}\ \mathcal{A}\ s| / (|s| \binom{n}{|s|})$ over all subsets $s$ of the ground set of size $n$. The identity of Ahlswede and Zhang is `AhlswedeZhang.infSum_eq_one`, and the theorem above proves it in full. The proof uses the modular law `Finset.card_truncatedInf_union_add_card_truncatedInf_sups` for unions and pointwise unions of families, and the dual sum `AhlswedeZhang.supSum` with the relation `AhlswedeZhang.infSum_compls_add_supSum`.
+The module `Mathlib.Combinatorics.SetFamily.AhlswedeZhang` sharpens the LYM inequality to an identity. For a family $\mathcal{A}$ and a set $s$, the truncated infimum `Finset.truncatedInf 𝒜 s` is the intersection of the members of $\mathcal{A}$ that lie inside $s$, and it is $\emptyset$ when no member lies inside $s$. The truncated supremum `Finset.truncatedSup 𝒜 s` is the dual notion, the union of the members that contain $s$, and it is the whole ground set when no member contains $s$. These are defined in any lattice with a top and a bottom, and lemmas such as `Finset.truncatedInf_le` and `Finset.truncatedInf_of_isAntichain` (for $s$ in an antichain $\mathcal{A}$, the truncated infimum at $s$ is $s$) hold there. The weighted sum `AhlswedeZhang.infSum 𝒜` is the rational number $\sum_{s} |\mathrm{truncatedInf}\ \mathcal{A}\ s| / (|s| \binom{n}{|s|})$ over all subsets $s$ of the ground set of size $n$. The identity of Ahlswede and Zhang is `AhlswedeZhang.infSum_eq_one`, and the theorem above proves it in full. The proof uses the modular law `Finset.card_truncatedInf_union_add_card_truncatedInf_sups` for unions and pointwise unions of families, and the dual sum `AhlswedeZhang.supSum` with the relation `AhlswedeZhang.infSum_compls_add_supSum`.
+
+- `Finset.local_lubell_yamamoto_meshalkin_inequality_div`: for `r ≠ 0` and `Set.Sized r 𝒜`, `#𝒜 / (Fintype.card α).choose r ≤ #(∂ 𝒜) / (Fintype.card α).choose (r - 1)` in an ordered semifield; this is the second form of the local LYM inequality.
+- `Finset.truncatedInf`: the truncated infimum of the Definitions, in a bounded lattice.
+- `Finset.truncatedSup`: the truncated supremum, with `Finset.le_truncatedSup` and `Finset.truncatedSup_of_isAntichain`.
+- `AhlswedeZhang.infSum`: the sum $I(\mathcal{A})$ of the Definitions, a rational number.
 
 Common errors of a learner:
 

@@ -11,7 +11,7 @@ modules:
   - Mathlib.Combinatorics.SetFamily.Compression.Down
 explains:
   E3: [Set.Intersecting, Set.Intersecting.card_le, Set.Intersecting.is_max_iff_card_eq, Finset.erdos_ko_rado, IsUpperSet.le_card_inter_finset, IsLowerSet.le_card_inter_finset, Finset.card_biUnion_le_of_intersecting, four_functions_theorem, Finset.Shatters, Finset.shatterer, Finset.vcDim, Finset.card_le_card_shatterer, Finset.card_shatterer_le_sum_vcDim, Down.compression]
-  E2: [Set.Intersecting.exists_card_eq, Set.Intersecting.isUpperSet', Set.Intersecting.compl_notMem, Set.intersecting_insert, IsLowerSet.card_inter_le_finset, IsUpperSet.card_inter_le_finset, Finset.four_functions_theorem, Finset.le_card_infs_mul_card_sups, fkg, holley, Finset.card_le_card_diffs, Finset.mem_shatterer, Finset.isLowerSet_shatterer, Finset.shatterer_eq, Finset.Shatters.card_le_vcDim, Finset.Shatters.mono_left, Finset.shatterer_compress_subset_shatterer, Finset.vcDim_compress_le, Finset.dualFamily, Finset.vcDim_dualFamily_le, Down.mem_compression, Down.card_compression, Finset.memberSubfamily, Finset.nonMemberSubfamily, Finset.mem_memberSubfamily, Finset.mem_nonMemberSubfamily, Finset.card_memberSubfamily_add_card_nonMemberSubfamily, IsLowerSet.memberSubfamily_subset_nonMemberSubfamily]
+  E2: [Set.Intersecting.exists_card_eq, Set.Intersecting.isUpperSet', Set.Intersecting.compl_notMem, Set.intersecting_insert, IsLowerSet.card_inter_le_finset, IsUpperSet.card_inter_le_finset, Finset.mem_shatterer, Finset.isLowerSet_shatterer, Finset.shatterer_eq, Finset.Shatters.card_le_vcDim, Finset.Shatters.mono_left, Finset.shatterer_compress_subset_shatterer, Finset.vcDim_compress_le, Down.mem_compression, Down.card_compression, Finset.mem_memberSubfamily, Finset.mem_nonMemberSubfamily, Finset.card_memberSubfamily_add_card_nonMemberSubfamily, IsLowerSet.memberSubfamily_subset_nonMemberSubfamily]
   E1: auto
 families: []
 requires: [V03.C03, V03.C04, V03.C06, V04.C01, V04.C03]
@@ -118,7 +118,7 @@ For an upper set $\mathcal{A}$ and a lower set $\mathcal{B}$ the inequality turn
 ::: mathlib
 `IsUpperSet.le_card_inter_finset` · `Mathlib.Combinatorics.SetFamily.HarrisKleitman`
 
-The statement is `#𝒜 * #ℬ ≤ 2 ^ Fintype.card α * #(𝒜 ∩ ℬ)` for `IsUpperSet ↑𝒜` and `IsUpperSet ↑ℬ`. Mathlib proves the form for two lower sets, `IsLowerSet.le_card_inter_finset`, first, by the induction above, with `Finset.memberSubfamily a 𝒜` for $\mathcal{F}_1$ and `Finset.nonMemberSubfamily a 𝒜` for $\mathcal{F}_0$. `IsLowerSet.card_inter_le_finset` is the mixed form.
+The statement is `#𝒜 * #ℬ ≤ 2 ^ Fintype.card α * #(𝒜 ∩ ℬ)` for `IsUpperSet ↑𝒜` and `IsUpperSet ↑ℬ`. Mathlib proves the form for two lower sets, `IsLowerSet.le_card_inter_finset`, first, by the induction above, with `Finset.memberSubfamily a 𝒜` for $\mathcal{F}_1$ and `Finset.nonMemberSubfamily a 𝒜` for $\mathcal{F}_0$. Section 4 defines both. `IsLowerSet.card_inter_le_finset` is the mixed form.
 
 <?decl IsUpperSet.le_card_inter_finset?>
 :::
@@ -148,7 +148,7 @@ The families are `f i` for `i` in a finset `s` of indices, and the bound is `2 ^
 <?decl Finset.card_biUnion_le_of_intersecting?>
 :::
 
-Mathlib also has the four functions theorem of Ahlswede and Daykin. Let $L$ be a finite distributive lattice and $f_1, f_2, f_3, f_4 \ge 0$ functions on $L$ with $f_1(a) f_2(b) \le f_3(a \wedge b) f_4(a \vee b)$ for all $a, b$. Then for all subsets $S, T \subseteq L$, $$\Big(\sum_{a \in S} f_1(a)\Big)\Big(\sum_{b \in T} f_2(b)\Big) \le \Big(\sum_{c \in S \wedge T} f_3(c)\Big)\Big(\sum_{d \in S \vee T} f_4(d)\Big),$$ where $S \wedge T = \{a \wedge b\}$ and $S \vee T = \{a \vee b\}$. With all $f_i = 1$ this is the inequality of Daykin, $|S|\,|T| \le |S \wedge T|\,|S \vee T|$. The FKG inequality follows: if $\mu \ge 0$ satisfies $\mu(a)\mu(b) \le \mu(a \wedge b)\mu(a \vee b)$ and $f, g \ge 0$ are monotone, then $(\sum \mu f)(\sum \mu g) \le (\sum \mu)(\sum \mu f g)$. With $\mu = 1$ and $f, g$ the indicators of two upper sets, it is the Harris-Kleitman inequality. This section does not prove these theorems.
+Mathlib also has the four functions theorem of Ahlswede and Daykin. Let $L$ be a finite distributive lattice and $f_1, f_2, f_3, f_4 \ge 0$ functions on $L$ with $f_1(a) f_2(b) \le f_3(a \wedge b) f_4(a \vee b)$ for all $a, b$. Then for all subsets $S, T \subseteq L$, $$\Big(\sum_{a \in S} f_1(a)\Big)\Big(\sum_{b \in T} f_2(b)\Big) \le \Big(\sum_{c \in S \wedge T} f_3(c)\Big)\Big(\sum_{d \in S \vee T} f_4(d)\Big),$$ where $S \wedge T = \{a \wedge b\}$ and $S \vee T = \{a \vee b\}$. With all $f_i = 1$ this is the inequality of Daykin, $|S|\,|T| \le |S \wedge T|\,|S \vee T|$. The FKG inequality follows: if $\mu \ge 0$ satisfies $\mu(a)\mu(b) \le \mu(a \wedge b)\mu(a \vee b)$ and $f, g \ge 0$ are monotone, then $(\sum \mu f)(\sum \mu g) \le (\sum \mu)(\sum \mu f g)$. With $\mu = 1$ and $f, g$ the indicators of two upper sets, it is the Harris-Kleitman inequality. Section 4 proves these theorems.
 
 ::: mathlib
 `four_functions_theorem` · `Mathlib.Combinatorics.SetFamily.FourFunctions`
@@ -198,7 +198,7 @@ The down-compression at `a` removes `a` from each member where the result is new
 
 ### The library around it
 
-The file `Mathlib.Combinatorics.SetFamily.DualVC` bounds the VC dimension of the dual family: `Finset.vcDim_dualFamily_le` says that if $\mathcal{A}$ has VC dimension at most $d$, the family `𝒜.dualFamily X` of the sets $\{A \in \mathcal{A} : x \in A\}$ has VC dimension at most $2^{d+1} - 1$.
+The file `Mathlib.Combinatorics.SetFamily.DualVC` bounds the VC dimension of the dual family: `Finset.vcDim_dualFamily_le` says that if $\mathcal{A}$ has VC dimension at most $d$, the family `𝒜.dualFamily X` of the sets $\{A \in \mathcal{A} : x \in A\}$ has VC dimension at most $2^{d+1} - 1$. Section 4 proves it.
 
 Common errors of a learner:
 

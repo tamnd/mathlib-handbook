@@ -3,12 +3,17 @@ title: Inclusion and exclusion with weights
 kind: theory
 modules:
   - Mathlib.Combinatorics.Enumerative.InclusionExclusion
+  - Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+  - Mathlib.Combinatorics.Derangements.Finite
 explains:
-  E3: [Finset.inclusion_exclusion_sum_biUnion, Finset.inclusion_exclusion_sum_inf_compl]
-  E2: []
+  E3: [Finset.inclusion_exclusion_sum_biUnion, Finset.inclusion_exclusion_sum_inf_compl, IncidenceAlgebra.mu]
+  E2: [IncidenceAlgebra.zeta, card_derangements_invariant]
   E1: auto
+lower:
+  IncidenceAlgebra.zeta: "the constant function 1 of the incidence algebra; the facts about it are IncidenceAlgebra.zeta_mul_zeta and the inverse law IncidenceAlgebra.mu_mul_zeta of the main definition IncidenceAlgebra.mu"
+  card_derangements_invariant: "a step of the proof of card_derangements_eq_numDerangements: the number of derangements of a finite type depends only on its size"
 families: []
-requires: [V03.C03, V03.C06]
+requires: [V03.C03, V03.C06, V04.C07]
 reads_with: []
 lean: []
 mathlib: e54979a532247ae4eb9d5578a8fd40a1bc332101
@@ -25,7 +30,7 @@ Section 3 of this chapter proves the principle of inclusion and exclusion for th
 
 The weighted form is useful when the quantity of interest is not a number of elements. Examples are the sum of the integers in an interval that are prime to a given number, the generating polynomial $\sum_a X^a$ of such a set, and a probability, where the weight is the probability of a point. In each case the intersections are easier to sum over than the union or the complement.
 
-This section states the two weighted forms of Mathlib, the form for a union and the form for the complement of a union, and proves both from one identity of indicator functions. It ends with the formula of Euler for his totient function as an application of the count form.
+This section states the two weighted forms of Mathlib, the form for a union and the form for the complement of a union, and proves both from one identity of indicator functions. It ends with the formula of Euler for his totient function as an application of the count form. The last definition is the Möbius function of a locally finite partial order. It turns inclusion and exclusion into a principle for every such order, and the lattice of subsets gives back the forms of this section.
 
 Throughout, $\alpha$ is a type with decidable equality, $G$ is an additive abelian group, $f : \alpha \to G$ is a function, $s$ is a finite index set and $S_i \subseteq \alpha$ is a finite set for each $i \in s$. For an integer $k$ and $g \in G$, $k \cdot g$ is the integer multiple, the action of $\mathbb{Z}$ on $G$.
 
@@ -38,6 +43,25 @@ Mathlib writes `Set.indicator A f` for $\mathbf{1}_A f$. The rules $\mathbf{1}_{
 **Definition (Weighted sum over an intersection).** For a non-empty set $T \subseteq s$, the *intersection* of the family over $T$ is $S_T = \bigcap_{i \in T} S_i$, and the *weighted sum* over it is $\sum_{a \in S_T} f(a)$. When $\alpha$ is finite, the intersection over the empty set is defined to be all of $\alpha$.
 
 In Mathlib, the intersection over a non-empty finset $t$ is `t.inf' h S`, where `h` is a proof that `t` is non-empty. The form `t.inf S` needs a top element of the lattice of finsets of $\alpha$. That top element is `Finset.univ`, which exists when $\alpha$ is a `Fintype`.
+
+**Definition (Zeta function).** Let $\alpha$ be a partial order and $𝕜$ a ring. The *zeta function* of $\alpha$ is the element $\zeta$ of the incidence algebra of Section 4 of this chapter with $\zeta(a, b) = 1$ for $a \le b$ and $\zeta(a, b) = 0$ otherwise.
+
+Convolution with $\zeta$ sums over intervals: $(f * \zeta)(a, b) = \sum_{a \le x \le b} f(a, x)$. This is why $\zeta$ is the object that inclusion and exclusion inverts.
+
+**Definition (Möbius function of a poset).** Let $\alpha$ be a locally finite partial order, so that each interval $[a, b]$ is finite, and let $𝕜$ be a ring. The *Möbius function* of $\alpha$ is the function $\mu$ on pairs with $\mu(a, b) = 0$ unless $a \le b$, with $\mu(a, a) = 1$, and for $a < b$
+$$\mu(a, b) = -\sum_{a \le x < b} \mu(a, x).$$
+
+::: mathlib
+`IncidenceAlgebra.mu` · `Mathlib.Combinatorics.Enumerative.IncidenceAlgebra`
+
+`IncidenceAlgebra.mu 𝕜` is an element of `IncidenceAlgebra 𝕜 α` for a preorder `α` with `[LocallyFiniteOrder α]` and decidable equality. The recursion is `IncidenceAlgebra.mu_apply`, and the case $a = b$ is `IncidenceAlgebra.mu_self`. The inverse laws `IncidenceAlgebra.mu_mul_zeta` and `IncidenceAlgebra.zeta_mul_mu` need a partial order.
+
+<?decl IncidenceAlgebra.mu?>
+:::
+
+The recursion is a definition by induction on the size of the interval $[a, b]$: the right side uses only values $\mu(a, x)$ on smaller intervals. The motivation is the first property. For $a \le b$ the recursion says exactly
+$$\sum_{a \le x \le b} \mu(a, x) = \begin{cases} 1 & a = b, \\ 0 & a < b, \end{cases}$$
+that is $\mu * \zeta = 1$ in the incidence algebra. Section 4 of this chapter proves this and also $\zeta * \mu = 1$, so $\mu$ is the inverse of $\zeta$. The second property is Möbius inversion, also in Section 4: if $g(x) = \sum_{y \le x} f(y)$ for all $x$ in an order with a bottom element, then $f(x) = \sum_{y \le x} \mu(y, x)\, g(y)$. The third property is that $\mu(a, b)$ depends only on the interval $[a, b]$ as an ordered set, since the recursion uses no other points. So two isomorphic intervals have the same value of $\mu$.
 
 ### Theorems and proofs
 
@@ -92,6 +116,12 @@ The two theorems are equivalent when $\alpha$ is finite. The sum over $\alpha \s
 
 *Proof.* For $f = 1$, the sum $\sum_{a \in A} 1$ is $|A|$, for each finite set $A$. $\square$
 
+**Lemma (Derangements depend only on the size).** Let $\alpha$ and $\beta$ be finite sets with $|\alpha| = |\beta|$. Then $\alpha$ and $\beta$ have the same number of derangements, the permutations without a fixed point.
+
+*Proof.* Choose a bijection $e : \alpha \to \beta$. For a permutation $\sigma$ of $\alpha$, the permutation $e \sigma e^{-1}$ of $\beta$ fixes $y$ exactly when $\sigma$ fixes $e^{-1}(y)$. So conjugation by $e$ sends derangements to derangements, and conjugation by $e^{-1}$ is its inverse. A bijection between the two finite sets of derangements gives equal sizes. $\square$
+
+Section 3 of this chapter uses the lemma to reduce the count of derangements of any finite set to the count for $\{0, \ldots, n - 1\}$. The complement form also shows the lemma: with $S_i$ the permutations that fix $i$, the number of derangements of a set with $n$ elements is $\sum_{k = 0}^{n} (-1)^k \binom{n}{k} (n - k)!$, a number that depends only on $n$.
+
 **Corollary (The totient formula of Euler).** Let $n \ge 1$ and let $p_1, \ldots, p_r$ be the distinct primes that divide $n$. The number $\phi(n)$ of $a \in \{1, \ldots, n\}$ with $\operatorname{gcd}(a, n) = 1$ is
 $$\phi(n) = n \prod_{i = 1}^{r} \Bigl(1 - \frac{1}{p_i}\Bigr).$$
 
@@ -119,11 +149,18 @@ For a weight that is not uniform the same computation holds, with the sums of th
 
 **Counterexample (The empty intersection in an infinite type).** Let $\alpha = \mathbb{N}$, $s = \{1\}$ and $S_1 = \{0\}$. The complement $\mathbb{N} \setminus \{0\}$ is infinite, so its weighted sum is not a finite sum, and the intersection over $T = \emptyset$ would be all of $\mathbb{N}$. So the complement form needs a finite $\alpha$, and the union form excludes $T = \emptyset$. This is the hypothesis `[Fintype α]` of `Finset.inclusion_exclusion_sum_inf_compl`, which the union form does not have.
 
+**Example (The Möbius function of the divisors of $12$).** Order the divisors $1, 2, 3, 4, 6, 12$ of $12$ by divisibility. The recursion gives $\mu(1, 1) = 1$, then $\mu(1, 2) = \mu(1, 3) = -1$. Next $\mu(1, 4) = -(\mu(1, 1) + \mu(1, 2)) = 0$ and $\mu(1, 6) = -(1 - 1 - 1) = 1$. Last, $\mu(1, 12) = -(1 - 1 - 1 + 0 + 1) = 0$. These are the values of the Möbius function of number theory at $1, 2, 3, 4, 6, 12$, which is `ArithmeticFunction.moebius`. The interval $[d, n]$ of the divisor order is isomorphic to $[1, n/d]$, so $\mu(d, n)$ is the classical value at $n / d$.
+
+**Example (The Möbius function of the subsets of a set).** Order the subsets of $\{1, 2, 3\}$ by inclusion. Then $\mu(\emptyset, \{1\}) = -1$, $\mu(\emptyset, \{1, 2\}) = -(1 - 1 - 1) = 1$ and $\mu(\emptyset, \{1, 2, 3\}) = -(1 - 3 + 3) = -1$. So $\mu(\emptyset, t) = (-1)^{|t|}$ in these cases, and Section 4 derives $\mu(s, t) = (-1)^{|t \setminus s|}$ for all $s \subseteq t$ from `IncidenceAlgebra.mu_prod_mu`. With this value, Möbius inversion on the subsets of $s$ is the complement form of inclusion and exclusion with $f = 1$: put $g(T) = |S_T|$, the number of points that lie in all $S_i$ for $i \in T$.
+
 ### The library around it
 
 The module `Mathlib.Combinatorics.Enumerative.InclusionExclusion` has the weighted forms `Finset.inclusion_exclusion_sum_biUnion` and `Finset.inclusion_exclusion_sum_inf_compl`, the count forms `Finset.inclusion_exclusion_card_biUnion` and `Finset.inclusion_exclusion_card_inf_compl` of Section 3, and the pointwise identity `Finset.indicator_biUnion_eq_sum_powerset`. The library proves the weighted forms from the pointwise identity, as above, and the count forms from the weighted forms with $f = 1$.
 
 The expansion of a product over a finset is `Finset.prod_add`, which writes $\prod_{i \in s} (f(i) + g(i))$ as a sum over the subsets of $s$. It is the general form of the remark after the lemma. Inclusion and exclusion also has forms for measures and integrals, in the measure theory part of the library, with the same alternating sum over non-empty subsets.
+
+- `IncidenceAlgebra.zeta`: the element of `IncidenceAlgebra 𝕜 α` with the value `if a ≤ b then 1 else 0`, by `IncidenceAlgebra.zeta_apply`.
+- `card_derangements_invariant`: if `Fintype.card α = Fintype.card β`, then `Fintype.card (derangements α) = Fintype.card (derangements β)`. The proof uses `Fintype.equivOfCardEq` and `Equiv.derangementsCongr`.
 
 ### Exercises
 
@@ -133,6 +170,7 @@ The expansion of a product over a finset is `Finset.prod_add`, which writes $\pr
 4. (B) Let $\alpha$ be finite and $G$ an abelian group. Derive the complement form from the union form, with the sum over $\alpha$ split into the sums over $U$ and over $\alpha \setminus U$.
 5. (B) Prove the Bonferroni inequality $\sum_{a \in \bigcup_i S_i} f(a) \le \sum_{i \in s} \sum_{a \in S_i} f(a)$ for $f : \alpha \to \mathbb{N}$, and show by an example that the truncation of the alternating sum after the pairs gives a lower bound.
 6. (C) Let $\alpha$ be finite and $k \ge 0$. Show that the number of $a \in \alpha$ that lie in exactly $k$ of the sets $S_i$ is $\sum_{T \subseteq s,\ |T| \ge k} (-1)^{|T| - k} \binom{|T|}{k} |S_T|$. Hint: for a point in exactly $m$ of the sets, compute $\sum_{j = k}^{m} (-1)^{j - k} \binom{m}{j} \binom{j}{k}$.
+7. (B) Compute the Möbius function $\mu(0, n)$ of the chain $0 < 1 < 2 < \cdots$ from the recursion of `IncidenceAlgebra.mu`. Then compute $\mu(1, 30)$ in the divisors of $30$, ordered by divisibility, and compare it with the value of the classical Möbius function at $30$.
 
 ### Notes and history
 

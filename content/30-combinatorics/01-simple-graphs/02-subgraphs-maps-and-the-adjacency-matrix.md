@@ -12,8 +12,21 @@ modules:
   - Mathlib.Combinatorics.SimpleGraph.LapMatrix
 explains:
   E3: [SimpleGraph.Subgraph, SimpleGraph.induce, SimpleGraph.deleteEdges, SimpleGraph.Hom, SimpleGraph.Iso, SimpleGraph.Copy, SimpleGraph.adjMatrix, SimpleGraph.adjMatrix_pow_apply_eq_card_walk]
-  E2: [SimpleGraph.Subgraph.verts, SimpleGraph.Subgraph.Adj, SimpleGraph.Subgraph.IsSpanning, SimpleGraph.Subgraph.IsInduced, SimpleGraph.Subgraph.induce, SimpleGraph.Subgraph.coe, SimpleGraph.Subgraph.spanningCoe, SimpleGraph.Subgraph.deleteVerts, SimpleGraph.Subgraph.degree, SimpleGraph.deleteEdges_adj, SimpleGraph.edgeSet_deleteEdges, SimpleGraph.edgeFinset_deleteEdges, SimpleGraph.Embedding, SimpleGraph.Hom.map_adj, SimpleGraph.Embedding.map_adj_iff, SimpleGraph.Iso.map_adj_iff, SimpleGraph.Iso.degree_eq, SimpleGraph.Iso.card_edgeFinset_eq, SimpleGraph.map, SimpleGraph.comap, SimpleGraph.IsContained, SimpleGraph.Free, SimpleGraph.IsIndContained, SimpleGraph.Copy.ofLE, SimpleGraph.Copy.injective, SimpleGraph.adjMatrix_apply, SimpleGraph.isSymm_adjMatrix, SimpleGraph.trace_adjMatrix, SimpleGraph.adjMatrix_mul_self_apply_self, SimpleGraph.adjMatrix_mulVec_apply, SimpleGraph.adjMatrix_mulVec_const_apply_of_regular, SimpleGraph.adjMatrix_mul_apply, Matrix.IsAdjMatrix, Matrix.IsAdjMatrix.toGraph, SimpleGraph.toGraph_adjMatrix_eq]
+  E2: [SimpleGraph.Subgraph.verts, SimpleGraph.Subgraph.Adj, SimpleGraph.Subgraph.IsSpanning, SimpleGraph.Subgraph.IsInduced, SimpleGraph.Subgraph.induce, SimpleGraph.Subgraph.coe, SimpleGraph.Subgraph.spanningCoe, SimpleGraph.Subgraph.deleteVerts, SimpleGraph.Subgraph.degree, SimpleGraph.deleteEdges_adj, SimpleGraph.edgeSet_deleteEdges, SimpleGraph.edgeFinset_deleteEdges, SimpleGraph.Embedding, SimpleGraph.Hom.map_adj, SimpleGraph.Embedding.map_adj_iff, SimpleGraph.Iso.map_adj_iff, SimpleGraph.Iso.degree_eq, SimpleGraph.Iso.card_edgeFinset_eq, SimpleGraph.map, SimpleGraph.comap, SimpleGraph.IsContained, SimpleGraph.Free, SimpleGraph.IsIndContained, SimpleGraph.Copy.ofLE, SimpleGraph.Copy.injective, SimpleGraph.adjMatrix_apply, SimpleGraph.isSymm_adjMatrix, SimpleGraph.trace_adjMatrix, SimpleGraph.adjMatrix_mul_self_apply_self, SimpleGraph.adjMatrix_mulVec_apply, SimpleGraph.adjMatrix_mulVec_const_apply_of_regular, SimpleGraph.adjMatrix_mul_apply, Matrix.IsAdjMatrix, Matrix.IsAdjMatrix.toGraph, SimpleGraph.toGraph_adjMatrix_eq, Matrix.compl]
   E1: auto
+lower:
+  Matrix.IsAdjMatrix: "the predicate for the matrices of the form SimpleGraph.adjMatrix"
+  Matrix.IsAdjMatrix.toGraph: "the inverse of SimpleGraph.adjMatrix, by SimpleGraph.toGraph_adjMatrix_eq"
+  Matrix.compl: "the matrix form of the complement graph, by SimpleGraph.compl_adjMatrix_eq_adjMatrix_compl"
+  SimpleGraph.IsContained: "the existence of a SimpleGraph.Copy"
+  SimpleGraph.Free: "the negation of SimpleGraph.IsContained"
+  SimpleGraph.Embedding: "the injective form of SimpleGraph.Hom that also reflects edges"
+  SimpleGraph.map: "the pushforward along a map, left adjoint to SimpleGraph.comap"
+  SimpleGraph.comap: "the pullback along a map, right adjoint to SimpleGraph.map"
+  SimpleGraph.Subgraph.IsSpanning: "a predicate on SimpleGraph.Subgraph: all vertices are kept"
+  SimpleGraph.Subgraph.IsInduced: "a predicate on SimpleGraph.Subgraph: all edges between kept vertices are kept"
+  SimpleGraph.Subgraph.coe: "a SimpleGraph.Subgraph read as a graph on its vertex subtype"
+  SimpleGraph.Subgraph.degree: "the analogue of SimpleGraph.degree inside a SimpleGraph.Subgraph"
 families: []
 requires: [V03.C03, V03.C06, V07.C03]
 reads_with: []
@@ -82,6 +95,8 @@ For each $W \subseteq V$ there is exactly one induced subgraph with vertex set $
 <?decl SimpleGraph.Copy?>
 :::
 
+**Definition (Image and preimage of a graph).** Let $f : V \to W$ be a map. For a graph $G$ on $V$, the image $f_* G$ is the graph on $W$ with $a \sim b$ when $a \neq b$ and there is an edge $u \sim v$ of $G$ with $f(u) = a$ and $f(v) = b$. For a graph $H$ on $W$, the preimage $f^* H$ is the graph on $V$ with $u \sim v$ when $f(u) \sim f(v)$ in $H$. The preimage has no loops, since $f(u) \not\sim f(u)$. For injective $f$, $f_* G \le H$ if and only if $G \le f^* H$: both say that each edge $u \sim v$ of $G$ gives an edge $f(u) \sim f(v)$ of $H$.
+
 **Definition (Adjacency matrix).** Let $V$ be finite. The adjacency matrix of $G$ is the $V \times V$ matrix $A$ with $A_{vw} = 1$ when $v \sim w$ and $A_{vw} = 0$ otherwise. Its entries lie in any semiring.
 
 ::: mathlib
@@ -91,6 +106,8 @@ For each $W \subseteq V$ there is exactly one induced subgraph with vertex set $
 
 <?decl SimpleGraph.adjMatrix?>
 :::
+
+**Definition (Complement of an adjacency matrix).** For a $V \times V$ matrix $A$, the matrix $A^c$ has $A^c_{vv} = 0$ on the diagonal. For $v \neq w$ it has $A^c_{vw} = 1$ when $A_{vw} = 0$, and $A^c_{vw} = 0$ otherwise. When $A$ is the adjacency matrix of $G$, the matrix $A^c$ is the adjacency matrix of $\overline{G}$, since $v \sim w$ in $\overline{G}$ exactly when $v \neq w$ and $A_{vw} = 0$. So $A + A^c = J - I$.
 
 ### Theorems and proofs
 
@@ -143,7 +160,12 @@ The graph is 3-regular, so $A\mathbf{1} = 3\mathbf{1}$ for the vector of ones. L
 
 ### The library around it
 
-Mathlib has two notions of a smaller graph. A `Subgraph` of `G` has its own vertex set and lives in the lattice `G.Subgraph`. A graph `H : SimpleGraph V` with `H ≤ G` has all the vertices of `G` and lives in the lattice of graphs on `V`. Spanning subgraphs correspond to the second notion through `spanningCoe`. For $f : V \to W$, the graph `SimpleGraph.comap f H` on $V$ pulls back the edges of $H$, and `SimpleGraph.map f G` on $W$ pushes forward the edges of $G$.
+Mathlib has two notions of a smaller graph. A `Subgraph` of `G` has its own vertex set and lives in the lattice `G.Subgraph`. A graph `H : SimpleGraph V` with `H ≤ G` has all the vertices of `G` and lives in the lattice of graphs on `V`. Spanning subgraphs correspond to the second notion through `spanningCoe`.
+
+- `SimpleGraph.map`: `SimpleGraph.map_adj'` says `(G.map f).Adj u v ↔ u ≠ v ∧ ∃ u' v', G.Adj u' v' ∧ f u' = u ∧ f v' = v`, and `SimpleGraph.map_le_iff_le_comap` is the adjunction for an embedding `f : V ↪ W`.
+- `SimpleGraph.comap`: `SimpleGraph.comap_adj` says `(G.comap f).Adj u v ↔ G.Adj (f u) (f v)`, and `SimpleGraph.comap_map_eq` says that the preimage of the image along an embedding is the graph itself.
+- `Matrix.compl`: `A.compl` is `of fun i j ↦ if i = j then 0 else if A i j = 0 then 1 else 0`. `SimpleGraph.compl_adjMatrix_eq_adjMatrix_compl` says `(G.adjMatrix α).compl = Gᶜ.adjMatrix α`.
+
 
 The module `Mathlib.Combinatorics.SimpleGraph.Finsubgraph` treats the finite subgraphs of a graph. The type `G.Finsubgraph` holds the subgraphs of `G` with a finite vertex set, and it has the lattice operations of `G.Subgraph` (the lemmas `SimpleGraph.Finsubgraph.coe_sup`, `SimpleGraph.Finsubgraph.coe_inf` and the others say that the coercion commutes with them). The basic examples are `SimpleGraph.singletonFinsubgraph v` with one vertex and `SimpleGraph.finsubgraphOfAdj h` with one edge. A `SimpleGraph.FinsubgraphHom G' F` is a homomorphism from a finite subgraph to `F`, and `SimpleGraph.FinsubgraphHom.restrict` restricts it to a smaller finite subgraph. These restrictions form the functor `SimpleGraph.finsubgraphHomFunctor`, and a compactness argument on this inverse system gives `SimpleGraph.nonempty_hom_of_forall_finite_subgraph_hom`: when `W` is finite and each finite subgraph of `G` has a homomorphism to `F`, then `G` has a homomorphism to `F`. With `F` the complete graph on $k$ colours, this is the compactness theorem for colourings: an infinite graph is $k$-colourable when all its finite subgraphs are.
 
