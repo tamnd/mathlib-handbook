@@ -16,6 +16,8 @@ modules:
 explains:
   E2: [LinearIndependent.map, linearIndependent_sum, linearIndepOn_union_iff, LinearIndependent.restrict_scalars, Module.Basis.prod, Module.Basis.mkFinCons, Module.Basis.unitsSMul, Module.Basis.flag, Module.Basis.ofSplitExact, Module.IsUnimodular]
   E1: auto
+lower:
+  linearIndependent_sum: "the form of linearIndepOn_union_iff for a family indexed by a sum type: two independent parts whose spans meet only in zero"
 families: []
 requires: [V01, V03, V04]
 reads_with: []
@@ -49,6 +51,8 @@ The variant `LinearIndependent.map'` takes the hypothesis $\ker f = 0$, and `Lin
 Two independent families combine when their spans are disjoint.
 
 **Proposition (`linearIndependent_sum`).** A family $v : \iota \oplus \iota' \to M$ is linearly independent if and only if its two parts are independent and their spans meet only in $0$.
+
+*Proof.* Let $v$ have the parts $u$ on $\iota$ and $u'$ on $\iota'$. If $\sum_i a_i u_i + \sum_j b_j u'_j = 0$, then $\sum_i a_i u_i = -\sum_j b_j u'_j$ lies in both spans, so it is $0$. The independence of $u$ and of $u'$ then gives $a_i = 0$ and $b_j = 0$. Conversely, a part of an independent family is independent. A nonzero vector $x = \sum_i a_i u_i = \sum_j b_j u'_j$ in both spans gives the relation $\sum_i a_i u_i - \sum_j b_j u'_j = 0$ with a nonzero coefficient. $\square$
 
 The direction used to build families is `LinearIndependent.sum_type`. For sets of vectors, or for a family on a subset of its index type, Mathlib uses the predicate `LinearIndepOn R v s`, independence of $v$ restricted to $s$. The lemma `linearIndepOn_union_iff` is the form of the proposition for disjoint sets $s$ and $t$, and `LinearIndepOn.union` and `LinearIndepOn.id_union` are its constructors. In the other direction, `LinearIndependent.disjoint_span_image` says that disjoint sets of indices have spans that meet only in $0$, and `LinearIndependent.notMem_span_image` says that $v_x$ is not in the span of the other vectors. Two more tests are of everyday use: `linearIndepOn_singleton_iff` says that one vector is independent if and only if it is nonzero, and `linearIndepOn_of_finite` reduces independence of an infinite set to its finite subsets.
 

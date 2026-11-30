@@ -28,6 +28,8 @@ modules:
 explains:
   E2: [Module.ofMinimalAxioms, AddCommGroup.uniqueIntModule, Finset.sum_smul_sum, AddEquiv.module, Module.compHom, AddCommGroup.zmodModule, map_rat_smul, NoZeroSMulDivisors]
   E1: auto
+lower:
+  Module.compHom: "the restriction of scalars along a ring map, a construction that builds a module from a module, not a result of the theory"
 families: []
 requires: [V01, V03, V05]
 reads_with: []

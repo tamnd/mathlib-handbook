@@ -8,8 +8,11 @@ modules:
   - Mathlib.Algebra.Colimit.Finiteness
   - Mathlib.Algebra.Colimit.TensorProduct
 explains:
-  E2: [Module.DirectLimit, Module.DirectLimit.exists_of, Module.DirectLimit.exists_eq_of_of_eq, Module.DirectLimit.linearEquiv, DirectLimit.exists_eq_zero, Ring.DirectLimit.of.zero_exact, Field.DirectLimit.field, Module.fgSystem.equiv, Submodule.FG.exists_rTensor_fg_inclusion_eq]
+  E2: [Module.DirectLimit, Module.DirectLimit.exists_of, Module.DirectLimit.exists_eq_of_of_eq, Module.DirectLimit.linearEquiv, DirectLimit.exists_eq_zero, Ring.DirectLimit.of.zero_exact, Field.DirectLimit.field, Module.fgSystem.equiv, Submodule.FG.exists_rTensor_fg_inclusion_eq, Module.fgSystem]
   E1: auto
+lower:
+  Module.fgSystem: "the directed system of finitely generated submodules, a step in the statement of Module.fgSystem.equiv"
+  Module.fgSystem.equiv: "a standard reduction to finitely generated submodules with a three line proof by Module.DirectLimit.lift_injective; it is a tool for flatness results such as Submodule.FG.exists_rTensor_fg_inclusion_eq"
 families: []
 requires: [V05, V06]
 reads_with: []
@@ -70,7 +73,9 @@ This is `Field.DirectLimit.field`, with the inverse `Field.DirectLimit.inv` and 
 
 #### Reduction to finitely generated modules
 
-Let `Module.fgSystem R M` be the system of finitely generated submodules of $M$, ordered by inclusion, with the inclusions as maps. The index set is directed, since $N_1 + N_2$ is finitely generated.
+**Definition (The system of finitely generated submodules).** Let `Module.fgSystem R M` be the system of finitely generated submodules of $M$, ordered by inclusion, with the inclusions as maps. The index set is directed, since $N_1 + N_2$ is finitely generated. The system exists to write $M$ as a direct limit of finitely generated modules.
+
+- `Module.fgSystem`: the inclusion maps $N_1 \to N_2$ for finitely generated submodules $N_1 \le N_2$ of $M$.
 
 **Theorem.** Each module $M$ is the direct limit of its finitely generated submodules.
 

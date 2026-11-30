@@ -9,6 +9,8 @@ modules:
 explains:
   E2: [Matrix.invertibleTranspose, Matrix.detp, Matrix.adjp, Matrix.Nonsingular, Matrix.instIsStablyFiniteRingOfCommSemiring, Matrix.nonsingular_iff_det_mem_nonZeroDivisors, Matrix.linearIndependent_col_iff, Matrix.zpow_add, Matrix.zpow_neg]
   E1: auto
+lower:
+  Matrix.invertibleTranspose: "an instance whose two equations follow from the transpose of a product"
 families: []
 requires: [V03, V05, V06]
 reads_with: []
@@ -92,7 +94,7 @@ Over a domain this means $\det A \ne 0$ (`Matrix.nonsingular_iff_det_ne_zero`). 
 
 **Theorem (`Matrix.linearIndependent_col_iff`).** Over a commutative semiring with cancellative addition, the columns of a square matrix $A$ are linearly independent if and only if $A$ is nonsingular.
 
-The direction from independence to nonsingularity, `Matrix.Nonsingular.of_linearIndependent_col`, holds without the cancellation. The same is true for rows (`Matrix.linearIndependent_row_iff`), so `Matrix.linearIndependent_col_iff_row` says that the columns are independent if and only if the rows are. The matrix is nonsingular if and only if multiplication by it on the left is injective (`Matrix.isLeftRegular_iff_nonsingular`), and products of nonsingular matrices are nonsingular (`Matrix.nonsingular_mul_iff`). A consequence is `CommSemiring.strongRankCondition_of_nontrivial`: each nontrivial commutative semiring has the strong rank condition of Chapter 2 Section 5.
+The direction from independence to nonsingularity, `Matrix.Nonsingular.of_linearIndependent_col`, holds without the cancellation. Section 11 of this chapter proves both directions and the strong rank condition `CommSemiring.strongRankCondition_of_nontrivial` that follows. The same is true for rows (`Matrix.linearIndependent_row_iff`), so `Matrix.linearIndependent_col_iff_row` says that the columns are independent if and only if the rows are. The matrix is nonsingular if and only if multiplication by it on the left is injective (`Matrix.isLeftRegular_iff_nonsingular`), and products of nonsingular matrices are nonsingular (`Matrix.nonsingular_mul_iff`). A consequence is `CommSemiring.strongRankCondition_of_nontrivial`: each nontrivial commutative semiring has the strong rank condition of Chapter 2 Section 5.
 
 #### Common errors
 

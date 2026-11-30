@@ -9,8 +9,12 @@ modules:
   - Mathlib.LinearAlgebra.SymplecticGroup
   - Mathlib.LinearAlgebra.UnitaryGroup
 explains:
-  E2: [Matrix.SpecialLinearGroup.center_equiv_rootsOfUnity, Matrix.SL2.transvection_induction, Matrix.ProjectiveSpecialLinearGroup, SpecialLinearGroup.SL2Z_generators, FixedDetMatrices.induction_on, SpecialLinearGroup, Matrix.symplecticGroup, SymplecticGroup.det_eq_one]
+  E2: [Matrix.SpecialLinearGroup.center_equiv_rootsOfUnity, Matrix.SL2.transvection_induction, Matrix.ProjectiveSpecialLinearGroup, SpecialLinearGroup.SL2Z_generators, FixedDetMatrices.induction_on, SpecialLinearGroup, Matrix.symplecticGroup, SymplecticGroup.det_eq_one, Matrix.J, Matrix.UnitaryGroup.embeddingGL]
   E1: auto
+lower:
+  Matrix.symplecticGroup: "the matrix group of the standard alternating form Matrix.J; the section gives its definition, its inverse and SymplecticGroup.det_eq_one, and the general theory of classical groups is outside this volume"
+  Matrix.J: "the standard alternating matrix that defines Matrix.symplecticGroup, a step of that definition"
+  Matrix.UnitaryGroup.embeddingGL: "the inclusion of Matrix.unitaryGroup into LinearMap.GeneralLinearGroup, the API of Matrix.unitaryGroup"
 families: []
 requires: [V03, V05, V06]
 reads_with: []
@@ -89,7 +93,11 @@ The determinant of a linear equivalence is the one of Chapter 4 Section 1. When 
 
 **Definition (`Matrix.symplecticGroup`).** For a finite type $l$ and a commutative ring $R$, let `Matrix.J l R` be the block matrix $J = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ indexed by `l ⊕ l`. Then `Matrix.symplecticGroup l R` is the submonoid of the matrices $A$ with $A J A^T = J$.
 
-The membership lemma is `SymplecticGroup.mem_iff`. The matrix $J$ satisfies $J^2 = -1$ (`Matrix.J_squared`) and $J^T = -J$ (`Matrix.J_transpose`), and it is in the group (`SymplecticGroup.J_mem`). The submonoid is a group: each element has the inverse $-J A^T J$ (`SymplecticGroup.inv_eq_symplectic_inv`). The transpose of a symplectic matrix is symplectic (`SymplecticGroup.transpose_mem`).
+The membership lemma is `SymplecticGroup.mem_iff`. The matrix $J$ satisfies $J^2 = -1$ (`Matrix.J_squared`) and $J^T = -J$ (`Matrix.J_transpose`), and it is in the group (`SymplecticGroup.J_mem`): $J J J^T = J (J (-J)) = -J^3 = J$.
+
+- `Matrix.J`: the matrix $J$ indexed by `l ⊕ l`, with the blocks $0$, $-1$, $1$ and $0$.
+- `Matrix.symplecticGroup`: the submonoid of the matrices $A$ with $A J A^T = J$.
+ The submonoid is a group: each element has the inverse $-J A^T J$ (`SymplecticGroup.inv_eq_symplectic_inv`). The transpose of a symplectic matrix is symplectic (`SymplecticGroup.transpose_mem`).
 
 **Theorem (`SymplecticGroup.det_eq_one`).** Over a commutative ring, each symplectic matrix has determinant $1$.
 
@@ -101,7 +109,10 @@ Thus the symplectic group is a subgroup of the special linear group. The matrix 
 
 **Definition (`Matrix.unitaryGroup`).** For a commutative ring $\alpha$ with a star operation, `Matrix.unitaryGroup n α` is the submonoid of the matrices $A$ with $A A^* = 1$ and $A^* A = 1$, where $A^*$ is the conjugate transpose of Chapter 3 Section 7. Section 4 of this chapter treats this group and the orthogonal and special groups in full.
 
-It is the submonoid `unitary` of Volume 3 for the matrix ring. The membership lemma `Matrix.mem_unitaryGroup_iff` needs only $A A^* = 1$, because a one-sided inverse of a square matrix is two-sided. In the group, the inverse is the star (`Matrix.star_eq_inv`). The determinant of a unitary matrix is a unitary element of $\alpha$ (`Matrix.det_of_mem_unitary`), so over $\mathbb{C}$ its absolute value is $1$. The map `Matrix.UnitaryGroup.embeddingGL` is the inclusion into `LinearMap.GeneralLinearGroup α (n → α)`. The special unitary group `Matrix.specialUnitaryGroup n α` adds the condition $\det A = 1$.
+It is the submonoid `unitary` of Volume 3 for the matrix ring. The membership lemma `Matrix.mem_unitaryGroup_iff` needs only $A A^* = 1$, because a one-sided inverse of a square matrix is two-sided. In the group, the inverse is the star (`Matrix.star_eq_inv`). The determinant of a unitary matrix is a unitary element of $\alpha$ (`Matrix.det_of_mem_unitary`), so over $\mathbb{C}$ its absolute value is $1$. The map `Matrix.UnitaryGroup.embeddingGL` is the inclusion into `LinearMap.GeneralLinearGroup α (n → α)`: a unitary matrix $A$ gives the invertible linear map $v \mapsto A v$, with the inverse $v \mapsto A^* v$. It is an injective group homomorphism, since a linear map determines its matrix.
+
+- `Matrix.UnitaryGroup.embeddingGL`: the homomorphism from `Matrix.unitaryGroup n α` to the group of linear automorphisms of `n → α`.
+ The special unitary group `Matrix.specialUnitaryGroup n α` adds the condition $\det A = 1$.
 
 For a commutative ring $R$ with the trivial star, the unitary group is the orthogonal group `Matrix.orthogonalGroup n R`, with the condition $A A^T = 1$ (`Matrix.mem_orthogonalGroup_iff`). The special orthogonal group is `Matrix.specialOrthogonalGroup n R`. In size two, `Matrix.mem_specialOrthogonalGroup_fin_two_iff` says that its elements are the matrices `!![a, -b; b, a]` with $a^2 + b^2 = 1$, which are the rotations.
 

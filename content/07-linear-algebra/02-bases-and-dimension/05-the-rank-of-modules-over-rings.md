@@ -20,6 +20,9 @@ modules:
 explains:
   E2: [Module.rank_lt_aleph0_iff, Module.finBasis, LinearEquiv.ofFinrankEq, Module.finrank_mul_finrank, Module.finrank_pos_iff, Module.finrank_zero_iff, LinearIndependent.fintype_card_le_finrank, linearIndependent_of_top_le_span_of_card_eq_finrank, rank_lt_rank_dual, Module.finrank_linearMap]
   E1: auto
+lower:
+  Module.finBasis: "a choice of basis that reindexes the basis given by Module.Free to Fin (Module.finrank R M); the variant Module.finBasisOfFinrankEq takes the rank as a hypothesis"
+  Module.finrank_mul_finrank: "the tower law for free modules, treated in full for fields as the degree formula in Volume 11, Chapter 1, Section 2; the cardinal form is rank_mul_rank"
 families: []
 requires: [V01, V06]
 reads_with: []
@@ -72,6 +75,8 @@ The module `Mathlib.LinearAlgebra.Dimension.Free` uses the basis that `Module.Fr
 
 **Definition (`Module.finBasis`).** For a finite free module over a ring with the strong rank condition, `Module.finBasis R M` is a basis indexed by `Fin (Module.finrank R M)`.
 
+*Proof idea.* `Module.Free` gives a basis indexed by a type `Module.Free.ChooseBasisIndex R M`, which is finite. Its cardinality is the rank (`Module.finrank_eq_card_chooseBasisIndex`), so an equivalence of this type with `Fin (Module.finrank R M)` reindexes the basis. $\square$
+
 The variant `Module.finBasisOfFinrankEq` takes a proof that the rank is $n$ and gives a basis indexed by `Fin n`, and `Module.basisUnique` gives a basis indexed by a type with one element when the rank is $1$.
 
 Free modules are classified by their rank.
@@ -86,7 +91,9 @@ Ranks multiply in towers.
 
 **Theorem (`Module.finrank_mul_finrank`).** Let $R \to S$ be a map of rings with $S$ free over $R$, and let $M$ be an $S$-module that is free over $S$. Then `Module.finrank R S * Module.finrank S M = Module.finrank R M`.
 
-The proof takes a basis $b$ of $S$ over $R$ and a basis $c$ of $M$ over $S$; the products $b_i c_j$ form a basis of $M$ over $R$ (`Module.Basis.smulTower`). The cardinal form is `rank_mul_rank`. Consequences are `Module.finrank_dvd_finrank_left` and `Module.finrank_dvd_finrank_right`, the division forms `Module.finrank_div_finrank_cancel_left` and `Module.finrank_div_finrank_cancel_right`, and the bounds `Module.finrank_bot_le_finrank_of_isScalarTower_of_free` and `Module.finrank_top_le_finrank_of_isScalarTower_of_free`. In field theory this theorem is the tower law for degrees.
+*Proof idea.* Take a basis $b$ of $S$ over $R$ and a basis $c$ of $M$ over $S$. The products $b_i c_j$ form a basis of $M$ over $R$ (`Module.Basis.smulTower`), so the sizes of the bases multiply. $\square$
+
+The cardinal form is `rank_mul_rank`. Consequences are `Module.finrank_dvd_finrank_left` and `Module.finrank_dvd_finrank_right`, the division forms `Module.finrank_div_finrank_cancel_left` and `Module.finrank_div_finrank_cancel_right`, and the bounds `Module.finrank_bot_le_finrank_of_isScalarTower_of_free` and `Module.finrank_top_le_finrank_of_isScalarTower_of_free`. In field theory this theorem is the tower law for degrees.
 
 The module `Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition` collects the results that need both a free module and the strong rank condition. A spanning family whose size equals the rank is a basis.
 

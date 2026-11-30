@@ -9,8 +9,12 @@ modules:
   - Mathlib.LinearAlgebra.Matrix.Stochastic
   - Mathlib.LinearAlgebra.Matrix.Irreducible.Defs
 explains:
-  E2: [Matrix.IsTotallyUnimodular, Matrix.isTotallyUnimodular_iff, Matrix.IsTotallyNonneg, Matrix.permanent, Matrix.IsHadamard, Matrix.IsHadamard.det_mul_star_det, Matrix.IsHadamard.four_dvd_card, Matrix.rowStochastic, Matrix.IsIrreducible, Matrix.IsPrimitive]
+  E2: [Matrix.IsTotallyUnimodular, Matrix.isTotallyUnimodular_iff, Matrix.permanent, Matrix.IsHadamard, Matrix.IsHadamard.det_mul_star_det, Matrix.IsHadamard.four_dvd_card, Matrix.rowStochastic, Matrix.IsIrreducible, Matrix.IsPrimitive]
   E1: auto
+lower:
+  Matrix.IsTotallyUnimodular: "a class from integer programming whose Mathlib theory is the closure lemmas of this section, with the entries in Matrix.IsTotallyUnimodular.apply"
+  Matrix.isTotallyUnimodular_iff: "a reformulation of Matrix.IsTotallyUnimodular without the injectivity of the maps"
+  Matrix.rowStochastic: "the submonoid of the transition matrices of Markov chains, a definition of the API for probability"
 families: []
 requires: [V03, V05]
 reads_with: []
@@ -47,9 +51,9 @@ In linear programming the constraint matrix often has an identity block beside i
 
 #### Totally nonnegative matrices
 
-**Definition (`Matrix.IsTotallyNonneg`).** A square matrix $M$ indexed by a linear order, over an ordered commutative ring, is totally nonnegative when $0 \le \det$ `M.submatrix rows cols` for all strictly increasing maps $\text{rows}, \text{cols} : \text{Fin } k \to \iota$.
+**Definition (`Matrix.IsTotallyNonneg`).** A square matrix $M$ indexed by a partially ordered type, over an ordered commutative ring, is totally nonnegative when $0 \le \det$ `M.submatrix rows cols` for all strictly increasing maps $\text{rows}, \text{cols} : \text{Fin } k \to \iota$.
 
-Here the order of the indices matters, because a permutation of rows can change the sign of a minor. The entries are nonnegative (`Matrix.IsTotallyNonneg.nonneg`, the case $k = 1$). The identity and the diagonal matrices with nonnegative entries are totally nonnegative (`Matrix.IsTotallyNonneg.one`, `Matrix.IsTotallyNonneg.diagonal`), and `Matrix.isTotallyNonneg_diagonal_iff` gives the converse for diagonal matrices. The class is closed under nonnegative scalar multiples (`Matrix.IsTotallyNonneg.smul`), under the transpose and the conjugate transpose (`Matrix.IsTotallyNonneg.transpose`, `Matrix.IsTotallyNonneg.conjTranspose`), and under submatrices with strictly increasing maps (`Matrix.IsTotallyNonneg.submatrix`). Examples from the theory are the Vandermonde matrices with increasing positive nodes and the matrices of Pascal.
+Here the order of the indices matters, because a permutation of rows can change the sign of a minor. The entries are nonnegative (`Matrix.IsTotallyNonneg.nonneg`, the case $k = 1$). The identity and the diagonal matrices with nonnegative entries are totally nonnegative (`Matrix.IsTotallyNonneg.one`, `Matrix.IsTotallyNonneg.diagonal`), and `Matrix.isTotallyNonneg_diagonal_iff` gives the converse for diagonal matrices. The class is closed under nonnegative scalar multiples (`Matrix.IsTotallyNonneg.smul`), under the transpose and the conjugate transpose (`Matrix.IsTotallyNonneg.transpose`, `Matrix.IsTotallyNonneg.conjTranspose`), and under submatrices with strictly increasing maps (`Matrix.IsTotallyNonneg.submatrix`). Examples from the theory are the Vandermonde matrices with increasing positive nodes and the matrices of Pascal. Section 12 of this chapter treats this definition in full and proves these closure properties.
 
 #### The permanent
 
@@ -93,7 +97,7 @@ A square matrix $A$ over an ordered ring gives the quiver `Matrix.toQuiver A` on
 
 The link between the two is the meaning of the powers. For a nonnegative $A$, the entry $(A^k)_{ij}$ is a sum of products $A_{i i_1} A_{i_1 i_2} \cdots A_{i_{k-1} j}$, and it is positive if and only if one product is positive, that is, if and only if there is a path of length $k$ from $i$ to $j$. This is `Matrix.pow_apply_pos_iff_nonempty_path`. From it, `Matrix.isIrreducible_iff_exists_pow_pos` says that a nonnegative $A$ is irreducible if and only if for each pair $(i, j)$ some positive power has a positive entry at $(i, j)$. A primitive matrix has one power that works for all pairs, so it is irreducible (`Matrix.IsPrimitive.isIrreducible`). The converse is false: the matrix `!![0, 1; 1, 0]` is irreducible, and its powers alternate between it and the identity, so no power is positive.
 
-On a nontrivial index type, each row of an irreducible matrix has a positive entry (`Matrix.IsIrreducible.exists_pos`). The transpose of an irreducible matrix is irreducible (`Matrix.IsIrreducible.transpose`), because reversing all arrows keeps a quiver strongly connected. The theorem of Perron and Frobenius, on the positive eigenvector of an irreducible matrix, is not in this version of Mathlib; the definitions of this module are the start of it.
+On a nontrivial index type, each row of an irreducible matrix has a positive entry (`Matrix.IsIrreducible.exists_pos`). The transpose of an irreducible matrix is irreducible (`Matrix.IsIrreducible.transpose`), because reversing all arrows keeps a quiver strongly connected. The theorem of Perron and Frobenius, on the positive eigenvector of an irreducible matrix, is not in this version of Mathlib; the definitions of this module are the start of it. Section 12 of this chapter proves the characterization by powers and the closure under the transpose.
 
 #### Common errors
 

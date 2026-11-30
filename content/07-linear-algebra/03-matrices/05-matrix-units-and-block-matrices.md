@@ -9,6 +9,9 @@ modules:
 explains:
   E2: [Matrix.single, Matrix.single_mul_single_same, Matrix.matrix_eq_sum_single, Matrix.center_eq_scalar_image, Matrix.fromBlocks, Matrix.fromBlocks_multiply, Matrix.blockDiagonal_mul, Matrix.fromCols_mul_fromRows, Matrix.compRingEquiv]
   E1: auto
+lower:
+  Matrix.fromBlocks: "the basic construction of block matrices; its main rule is Matrix.fromBlocks_multiply, and Section 10 uses it for the rank normal form Matrix.exists_rank_normal_form"
+  Matrix.compRingEquiv: "the ring form of the equivalence Matrix.comp between matrices of matrices and matrices with product indices"
 families: []
 requires: [V04, V05]
 reads_with: []
@@ -88,7 +91,7 @@ This is `Matrix.fromCols_mul_fromRows`. The opposite product is a block matrix, 
 
 #### Matrices of matrices
 
-A matrix whose entries are matrices is one large matrix. For $M : I \times J$ with entries in `Matrix K L R`, the equivalence `Matrix.comp I J K L R` gives the matrix indexed by $(I \times K) \times (J \times L)$ with the entry $M_{ij}$ at $(k, l)$ at the position $((i, k), (j, l))$ (`Matrix.comp_apply`). The structured versions are `Matrix.compAddEquiv`, `Matrix.compLinearEquiv`, the ring isomorphism `Matrix.compRingEquiv` for square matrices, and the algebra isomorphism `Matrix.compAlgEquiv`. So $\operatorname{Mat}_I(\operatorname{Mat}_J(R)) \simeq \operatorname{Mat}_{I \times J}(R)$ as rings. The rules are `Matrix.comp_single_single`, `Matrix.comp_diagonal_diagonal`, `Matrix.transpose_comp` and `Matrix.isUnit_comp_iff`.
+A matrix whose entries are matrices is one large matrix. For $M : I \times J$ with entries in `Matrix K L R`, the equivalence `Matrix.comp I J K L R` gives the matrix indexed by $(I \times K) \times (J \times L)$ with the entry $M_{ij}$ at $(k, l)$ at the position $((i, k), (j, l))$ (`Matrix.comp_apply`). The structured versions are `Matrix.compAddEquiv`, `Matrix.compLinearEquiv`, the ring isomorphism `Matrix.compRingEquiv` for square matrices, and the algebra isomorphism `Matrix.compAlgEquiv`. So $\operatorname{Mat}_I(\operatorname{Mat}_J(R)) \simeq \operatorname{Mat}_{I \times J}(R)$ as rings. *Proof idea.* The entry of the product of the large matrices at $((i, k), (i', k'))$ is a double sum over $(j, l)$, and the inner sum over $l$ is the entry $(k, k')$ of the product of the blocks $M_{ij} N_{ji'}$. Section 11 of this chapter treats these equivalences. The rules are `Matrix.comp_single_single`, `Matrix.comp_diagonal_diagonal`, `Matrix.transpose_comp` and `Matrix.isUnit_comp_iff`.
 
 #### Common errors
 

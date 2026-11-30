@@ -9,6 +9,11 @@ modules:
 explains:
   E2: [Matrix.kroneckerMap, Matrix.kronecker, Matrix.mul_kronecker_mul, Matrix.det_kronecker, Matrix.trace_kronecker, Matrix.kroneckerTMul, Matrix.hadamard, Matrix.sum_hadamard_eq, Matrix.circulant, Matrix.circulant_mul_comm]
   E1: auto
+lower:
+  Matrix.kroneckerMap: "the general construction behind the Kronecker product Matrix.kronecker, with any map of two entries in place of the product"
+  Matrix.hadamard: "the entrywise product of matrices, a special case of the pointwise product of functions; its main rule is Matrix.sum_hadamard_eq"
+  Matrix.circulant: "a special class of matrices built from one vector, studied for the rule Matrix.circulant_mul_comm"
+  Matrix.circulant_mul_comm: "a companion of Matrix.circulant_mul: two circulant matrices commute when the group of indices is commutative"
 families: []
 requires: [V02, V03, V05]
 reads_with: []
@@ -37,7 +42,7 @@ The general construction takes a function of two entries.
 
 The lemma `Matrix.kroneckerMap_apply` states this. With $f$ the product, the result is the Kronecker product `Matrix.kronecker`, with the notation `A ⊗ₖ B` in the scope Kronecker, and `Matrix.kronecker_apply` gives its entries. With $f$ the tensor product of two elements, the result is `Matrix.kroneckerTMul`, a matrix with entries in the tensor product $\alpha \otimes_R \beta$ of Volume 8, with the notation `A ⊗ₖₜ B` and the entries `Matrix.kroneckerTMul_apply`. Most lemmas below exist for both forms.
 
-The general map has the lemmas that need only conditions on $f$: `Matrix.kroneckerMap_transpose`, `Matrix.kroneckerMap_map`, `Matrix.kroneckerMap_reindex`, `Matrix.kroneckerMap_submatrix_submatrix`, and the linearity lemmas `Matrix.kroneckerMap_add_left` and `Matrix.kroneckerMap_smul_left` when $f$ is additive or linear in each argument. For a bilinear $f$, `Matrix.kroneckerMapBilinear` is the bilinear map of matrices, and `Matrix.kroneckerBilinear` is the case of the product in an algebra. The Kronecker product of two diagonal matrices is diagonal (`Matrix.diagonal_kronecker_diagonal`), of two matrix units is a matrix unit (`Matrix.single_kronecker_single`), and of two identity matrices is the identity (`Matrix.one_kronecker_one`). With an identity on one side, the result is a block diagonal matrix: `Matrix.kronecker_one` says that $A \otimes 1$ is block diagonal with copies of $A$, and `Matrix.one_kronecker` says that $1 \otimes B$ is the same after a reindexing.
+The general map has the lemmas that need only conditions on $f$: `Matrix.kroneckerMap_transpose`, `Matrix.kroneckerMap_map`, `Matrix.kroneckerMap_reindex`, `Matrix.kroneckerMap_submatrix_submatrix`, and the linearity lemmas `Matrix.kroneckerMap_add_left` and `Matrix.kroneckerMap_smul_left` when $f$ is additive or linear in each argument. For a bilinear $f$, `Matrix.kroneckerMapBilinear` is the bilinear map of matrices (Section 10 of this chapter), and `Matrix.kroneckerBilinear` is the case of the product in an algebra. The Kronecker product of two diagonal matrices is diagonal (`Matrix.diagonal_kronecker_diagonal`), of two matrix units is a matrix unit (`Matrix.single_kronecker_single`), and of two identity matrices is the identity (`Matrix.one_kronecker_one`). With an identity on one side, the result is a block diagonal matrix: `Matrix.kronecker_one` says that $A \otimes 1$ is block diagonal with copies of $A$, and `Matrix.one_kronecker` says that $1 \otimes B$ is the same after a reindexing.
 
 The main algebraic rule is the mixed product property.
 
@@ -79,7 +84,7 @@ The module `Mathlib.LinearAlgebra.Matrix.WithConv` puts the Hadamard product int
 
 The lemma `Matrix.circulant_apply` states this, and `Matrix.circulant_col_zero_eq` says that the first column is $v$. The usual index type is `Fin n` or `ZMod n` with the subtraction modulo $n$; then each row is the row above it moved by one place to the right. The map $v \mapsto$ `Matrix.circulant v` is injective (`Matrix.circulant_injective`) and linear (`Matrix.circulant_add`, `Matrix.circulant_smul`). The vector $e_0$ gives the identity (`Matrix.circulant_single_one`). The transpose is the circulant matrix of $i \mapsto v(-i)$ (`Matrix.transpose_circulant`), so `Matrix.circulant_isSymm_iff` says that the matrix is symmetric if and only if $v(-i) = v(i)$ for all $i$.
 
-The product of two circulant matrices is circulant: `Matrix.circulant_mul` says that $C(v) C(w) = C(C(v) w)$, for an index type that is an additive group.
+The product of two circulant matrices is circulant: `Matrix.circulant_mul` says that $C(v) C(w) = C(C(v) w)$, for an index type that is an additive group. Section 11 of this chapter proves it.
 
 **Theorem (`Matrix.circulant_mul_comm`).** When the product of $\alpha$ is commutative and the finite index type is a commutative additive group, two circulant matrices commute.
 

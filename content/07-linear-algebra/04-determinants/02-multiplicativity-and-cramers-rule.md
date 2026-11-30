@@ -9,8 +9,12 @@ modules:
   - Mathlib.LinearAlgebra.Vandermonde
 explains:
   E3: [Matrix.det_mul, Matrix.isUnit_iff_isUnit_det, Matrix.adjugate, Matrix.mul_adjugate, Matrix.cramer, LinearMap.det, Matrix.mulVec_cramer, Matrix.inv, Module.Basis.det]
-  E2: [Matrix.det_mul_aux, Matrix.det_conj, Matrix.adjugate_apply, Matrix.cramer_eq_adjugate_mulVec, Matrix.inv_def, Matrix.nonsing_inv_mul, Matrix.exists_mulVec_eq_zero_iff, LinearMap.det_toMatrix, LinearMap.det_comp, Matrix.det_vandermonde]
+  E2: [Matrix.det_mul_aux, Matrix.det_conj, Matrix.adjugate_apply, Matrix.cramer_eq_adjugate_mulVec, Matrix.inv_def, Matrix.nonsing_inv_mul, Matrix.exists_mulVec_eq_zero_iff, LinearMap.det_toMatrix, LinearMap.det_comp, Matrix.det_vandermonde, LinearEquiv.det, Matrix.toLinearEquiv]
   E1: auto
+lower:
+  Matrix.exists_mulVec_eq_zero_iff: "the form of Matrix.isUnit_iff_isUnit_det for an integral domain"
+  LinearEquiv.det: "the restriction of LinearMap.det to automorphisms, with values in the units"
+  Matrix.toLinearEquiv: "a construction from Matrix.isUnit_iff_isUnit_det and the matrix of a linear map"
 families: []
 requires: [V07.C03, V05.C07]
 reads_with: ["MIL"]
@@ -229,6 +233,13 @@ The statement `LinearMap.det (f ∘ₗ g) = LinearMap.det f * LinearMap.det g`.
 
 <?decl LinearMap.det_comp?>
 :::
+
+**Definition (Determinant of an automorphism).** For a linear automorphism $f$ of $M$, $\det f$ is a unit of $R$, since $\det f \cdot \det f^{-1} = \det \mathrm{id} = 1$. So $f \mapsto \det f$ is a group homomorphism into the units $R^\times$.
+
+**Definition (Automorphism of a matrix).** Let $b$ be a basis of $M$ and $A$ a square matrix with $\det A$ a unit. The linear map with the matrix $A$ in $b$ is an automorphism of $M$, since $A$ is invertible by the theorem on invertibility above.
+
+- `LinearEquiv.det`: the homomorphism `(M ≃ₗ[R] M) →* Rˣ`, and `LinearEquiv.coe_det` says that its value is `LinearMap.det f`.
+- `Matrix.toLinearEquiv`: from a basis `b` and `IsUnit A.det`, the automorphism `M ≃ₗ[R] M` with the matrix `A` in `b`.
 
 ### Examples
 

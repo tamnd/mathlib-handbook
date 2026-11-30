@@ -7,8 +7,17 @@ modules:
   - Mathlib.LinearAlgebra.Dual.BaseChange
 explains:
   E3: [Module.Dual, Module.Basis.dualBasis, Module.Dual.eval, Module.evalEquiv]
-  E2: [Module.Basis.dualBasis_apply_self, Module.Basis.dualBasis_repr, Module.Basis.coe_dualBasis, Module.Basis.coord, Module.Basis.toDual, Module.Basis.toDualEquiv, Module.Dual.eval_apply, Module.IsReflexive, Module.Basis.sum_dual_apply_smul_coord]
+  E2: [Module.Basis.dualBasis_apply_self, Module.Basis.dualBasis_repr, Module.Basis.coe_dualBasis, Module.Basis.coord, Module.Basis.toDual, Module.Basis.toDualEquiv, Module.Dual.eval_apply, Module.IsReflexive, Module.Basis.sum_dual_apply_smul_coord, Module.DualBases.basis, Module.DualBases.coe_basis, Module.DualBases.coe_dualBasis, Module.mapEvalEquiv, LinearEquiv.dualMap]
   E1: auto
+lower:
+  Module.Basis.toDual: "the map from M to its dual given by a basis, a basis-dependent companion of the canonical map Module.Dual.eval; its main use is Module.Basis.toDualEquiv"
+  Module.Basis.toDualEquiv: "the finite-basis form of Module.Basis.toDual, a direct consequence of the dual basis theorem for Module.Basis.dualBasis"
+  Module.DualBases.basis: "a test that recognizes a basis from a dual family of functionals; the section treats the dual basis Module.Basis.dualBasis in full"
+  Module.DualBases.coe_basis: "the API of the definition Module.DualBases.basis: it gives the vectors of the basis"
+  Module.DualBases.coe_dualBasis: "the converse of Module.Basis.coe_dualBasis for a dual pair with a finite index type"
+  Module.mapEvalEquiv: "the form of the canonical isomorphism Module.evalEquiv on the lattice of submodules"
+  LinearEquiv.dualMap: "the form of LinearMap.dualMap for a linear equivalence"
+  Module.Basis.coord: "A coordinate of Module.Basis.repr seen as a linear functional. The section treats Module.Basis.dualBasis, built from these functionals, in full."
 families: []
 requires: [V07.C03]
 reads_with: ["MIL"]
@@ -135,6 +144,27 @@ For a finite basis, `b.toDual` as a linear equivalence `M ≃ₗ[R] Dual R M`.
 <?decl Module.Basis.toDualEquiv?>
 :::
 
+A basis gives a dual family. The converse also holds: a family of vectors with a dual family of functionals is a basis. This test is useful when the functionals are known first, as for the Lagrange polynomials of the examples.
+
+**Definition (Dual pair).** Let $(e_i)_{i \in I}$ be vectors of $M$ and $(\varepsilon_i)_{i \in I}$ functionals on $M$. They form a dual pair if $\varepsilon_i(e_j) = \delta_{ij}$, if the $\varepsilon_i$ separate the points of $M$, and if for each $m \in M$ only finitely many $\varepsilon_i(m)$ are nonzero. A dual pair gives a basis of $M$, in which the coordinate of $m$ at $i$ is $\varepsilon_i(m)$.
+
+**Proposition.** For a dual pair $(e, \varepsilon)$, the vectors of this basis are the $e_i$.
+
+**Proposition.** For a dual pair $(e, \varepsilon)$ with a finite index set, the dual basis of this basis is $(\varepsilon_i)$.
+
+*Proof.* Let $m \in M$ and put $m' = \sum_i \varepsilon_i(m) e_i$, a finite sum. Then $\varepsilon_j(m') = \varepsilon_j(m)$ for each $j$, so $m = m'$, because the functionals separate the points. So the $e_i$ span $M$. If $\sum_i c_i e_i = 0$, apply $\varepsilon_j$ to get $c_j = 0$. So $(e_i)$ is a basis, and the coordinate functional $e_i^*$ is $\varepsilon_i$. For a finite index set, the coordinate functionals are the dual basis. $\square$
+
+::: mathlib
+`Module.DualBases.basis` · `Mathlib.LinearAlgebra.Dual.Basis`
+
+The basis `h.basis` built from a proof `h : Module.DualBases e ε` of the four conditions. The coordinates are `Module.DualBases.coeffs`, with the value `ε i m` at `i`.
+
+<?decl Module.DualBases.basis?>
+:::
+
+- `Module.DualBases.coe_basis`: the vectors of `h.basis` are the family `e`.
+- `Module.DualBases.coe_dualBasis`: for a finite index type, the dual basis of `h.basis` is the family `ε`.
+
 **Theorem (Double dual).** For a space $V$ of finite dimension, the evaluation $V \to V^{**}$ is an isomorphism.
 
 *Proof.* Injective: let $x \neq 0$. Extend $x$ to a basis $x = b_1, b_2, \dots, b_n$ by Chapter 2. Then $b_1^*(x) = 1$, so $\operatorname{ev}(x) \neq 0$. By the theorem on the dual basis applied twice, $\dim V^{**} = \dim V^* = \dim V$. An injective linear map between spaces of the same finite dimension is an isomorphism, by rank-nullity. $\square$
@@ -163,6 +193,28 @@ The motivation is the theorem above: a space of finite dimension and its double 
 For a module with the class `Module.IsReflexive`, the evaluation as a linear equivalence `Module.evalEquiv R M : M ≃ₗ[R] Dual R (Dual R M)`. It is canonical: no basis enters its definition. The lemma `Module.evalEquiv_apply` says that it is `Dual.eval`, property 2 is `Module.apply_evalEquiv_symm_apply`, and property 3 is `Module.Dual.eval_naturality`.
 
 <?decl Module.evalEquiv?>
+:::
+
+**Definition (Submodules of the double dual).** For a reflexive module $M$, the map $W \mapsto \operatorname{ev}(W)$ is an isomorphism of ordered sets from the submodules of $M$ to the submodules of $M^{**}$. It carries a statement about the subspaces of $V^{**}$ back to the subspaces of $V$.
+
+::: mathlib
+`Module.mapEvalEquiv` · `Mathlib.LinearAlgebra.Dual.Defs`
+
+The order isomorphism `Module.mapEvalEquiv R M : Submodule R M ≃o Submodule R (Dual R (Dual R M))` for a module with `Module.IsReflexive`. By `Module.mapEvalEquiv_apply`, it sends `W` to `W.map (Dual.eval R M)`.
+
+<?decl Module.mapEvalEquiv?>
+:::
+
+**Definition (Dual of an isomorphism).** For a linear isomorphism $f : M_1 \to M_2$, the map $f^* : M_2^* \to M_1^*$, $\psi \mapsto \psi \circ f$, is a linear isomorphism with the inverse $(f^{-1})^*$. Section 2 treats the dual map $f^*$ of a general linear map.
+
+*Proof.* For $\psi \in M_2^*$, $(f^{-1})^*(f^*(\psi)) = \psi \circ f \circ f^{-1} = \psi$, and in the same way $f^*((f^{-1})^*(\varphi)) = \varphi$. $\square$
+
+::: mathlib
+`LinearEquiv.dualMap` · `Mathlib.LinearAlgebra.Dual.Defs`
+
+For `f : M₁ ≃ₗ[R] M₂`, the equivalence `f.dualMap : Dual R M₂ ≃ₗ[R] Dual R M₁`. The value is `LinearEquiv.dualMap_apply`, `(f.dualMap g) x = g (f x)`, and the inverse is `LinearEquiv.dualMap_symm`.
+
+<?decl LinearEquiv.dualMap?>
 :::
 
 ### Examples

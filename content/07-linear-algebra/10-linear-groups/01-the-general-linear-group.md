@@ -11,8 +11,14 @@ modules:
   - Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.MvPolynomial
   - Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Projective
 explains:
-  E2: [LinearMap.GeneralLinearGroup.generalLinearEquiv, LinearEquiv.conjAlgEquiv_surjective, Matrix.GeneralLinearGroup.det, Matrix.GeneralLinearGroup.toLin, Matrix.GLPos, Matrix.GeneralLinearGroup.center_eq_range_scalar, Matrix.card_GL_field, Matrix.ProjGenLinGroup]
+  E2: [LinearMap.GeneralLinearGroup.generalLinearEquiv, LinearEquiv.conjAlgEquiv_surjective, Matrix.GeneralLinearGroup.det, Matrix.GeneralLinearGroup.toLin, Matrix.GLPos, Matrix.GeneralLinearGroup.center_eq_range_scalar, Matrix.card_GL_field, Matrix.ProjGenLinGroup, Matrix.SpecialLinearGroup.toGL, Matrix.SpecialLinearGroup.toPGL, Matrix.ProjectiveSpecialLinearGroup.toPGL, Matrix.ProjectiveSpecialLinearGroup.isoPSLOfAlgClosed]
   E1: auto
+lower:
+  Matrix.GLPos: "the subgroup of GL n R of the matrices with positive determinant, the kernel of the sign of Matrix.GeneralLinearGroup.det; a special subgroup of the main object Matrix.GeneralLinearGroup"
+  Matrix.SpecialLinearGroup.toGL: "the inclusion of Matrix.SpecialLinearGroup into GL n R, with range the kernel of the determinant by Matrix.SpecialLinearGroup.range_toGL_eq_ker_det"
+  Matrix.SpecialLinearGroup.toPGL: "the composite of Matrix.SpecialLinearGroup.toGL with the quotient map Matrix.ProjGenLinGroup.mk"
+  Matrix.ProjectiveSpecialLinearGroup.toPGL: "the map of Matrix.SpecialLinearGroup.toPGL on the quotient by the center, the API of Matrix.ProjGenLinGroup"
+  Matrix.ProjectiveSpecialLinearGroup.isoPSLOfAlgClosed: "the special case of Matrix.ProjectiveSpecialLinearGroup.toPGL_surj_iff over an algebraically closed field"
 families: []
 requires: [V03, V05, V06]
 reads_with: []
@@ -85,7 +91,16 @@ The membership lemma is `Matrix.mem_glpos`, and the scoped notation `GL(n, R)⁺
 
 The quotient map is `Matrix.ProjGenLinGroup.mk`. It is surjective (`Matrix.ProjGenLinGroup.mk_surjective`), and two matrices have the same image if and only if they differ by a scalar unit (`Matrix.ProjGenLinGroup.mk_eq_mk_iff`). A homomorphism from `GL n R` that is trivial on the scalar matrices passes to the quotient by `Matrix.ProjGenLinGroup.lift`. In the same way, an action of `GL n R` in which the scalar matrices act trivially gives an action of the projective group (`Matrix.ProjGenLinGroup.mulActionOfGL`). A ring homomorphism gives `Matrix.ProjGenLinGroup.map`. Over an ordered ring and for $|n|$ even, the sign of the determinant does not change when the matrix is multiplied by a scalar, so it gives the homomorphism `Matrix.ProjGenLinGroup.signDet`.
 
-The projective special linear group of Section 2 maps into the projective general linear group by `Matrix.ProjectiveSpecialLinearGroup.toPGL`, and this map is injective (`Matrix.ProjectiveSpecialLinearGroup.toPGL_injective`). It is surjective if and only if each unit of $R$ has a root of order $|n|$ (`Matrix.ProjectiveSpecialLinearGroup.toPGL_surj_iff`). Thus over an algebraically closed field the two groups are isomorphic (`Matrix.ProjectiveSpecialLinearGroup.isoPSLOfAlgClosed`).
+The special linear group maps into `GL n R` by `Matrix.SpecialLinearGroup.toGL`, and then into the projective group by the quotient map. The composite is `Matrix.SpecialLinearGroup.toPGL`. Its kernel is the center of the special linear group, so it passes to the projective special linear group of Section 2.
+
+**Proposition.** Let $R$ be a commutative ring, let $n$ be nonempty, and let $m = |n|$. The map $PSL_n(R) \to PGL_n(R)$ is injective. It is surjective if and only if each unit of $R$ is an $m$-th power of a unit. In particular, over an algebraically closed field $F$, the map is an isomorphism $PGL_n(F) \simeq PSL_n(F)$.
+
+*Proof.* An element $A \in SL_n(R)$ has a trivial image in $PGL_n(R)$ exactly when $A$ is a scalar matrix $u \cdot 1$, that is, when $A$ is in the center of $SL_n(R)$; this gives the injectivity. For the surjectivity, let $B \in GL_n(R)$ with $\det B = v$. If $v = u^m$ for a unit $u$, then $u^{-1} B$ has determinant $1$ and the same image as $B$. Conversely, if the class of $B$ comes from $A \in SL_n(R)$, then $B = u A$ for a unit $u$, so $\det B = u^m$; take for $B$ the diagonal matrix with entries $v, 1, \ldots, 1$. Over an algebraically closed field each nonzero element has an $m$-th root. $\square$
+
+- `Matrix.SpecialLinearGroup.toGL`: the inclusion homomorphism from `Matrix.SpecialLinearGroup n R` into `GL n R`.
+- `Matrix.SpecialLinearGroup.toPGL`: the homomorphism from `Matrix.SpecialLinearGroup n R` to `Matrix.ProjGenLinGroup n R`, the composite of the inclusion and the quotient map.
+- `Matrix.ProjectiveSpecialLinearGroup.toPGL`: the induced homomorphism from the projective special linear group to the projective general linear group; `Matrix.ProjectiveSpecialLinearGroup.toPGL_injective` and `Matrix.ProjectiveSpecialLinearGroup.toPGL_surj_iff` are the two claims of the proposition.
+- `Matrix.ProjectiveSpecialLinearGroup.isoPSLOfAlgClosed`: the isomorphism from `Matrix.ProjGenLinGroup n F` to the projective special linear group over an algebraically closed field $F$.
 
 #### Counting over a finite field
 

@@ -12,7 +12,7 @@ modules:
   - Mathlib.LinearAlgebra.Matrix.Hessenberg.Defs
   - Mathlib.LinearAlgebra.Matrix.Hessenberg.Similarity
 explains:
-  E2: [LinearMap.trace, LinearMap.trace_eq_matrix_trace, LinearMap.trace_mul_comm, LinearMap.trace_restrict_eq_of_forall_mem, LinearMap.charpoly_baseChange, Matrix.Represents, LinearMap.exists_monic_and_natDegree_eq_and_coeff_mem_pow_and_aeval_eq_zero, Matrix.charpoly.univ, FiniteField.Matrix.charpoly_pow_card, Matrix.Hessenberg.Similarity.charpoly_eq]
+  E2: [LinearMap.trace, LinearMap.trace_eq_matrix_trace, LinearMap.trace_mul_comm, LinearMap.trace_restrict_eq_of_forall_mem, LinearMap.charpoly_baseChange, Matrix.Represents, LinearMap.exists_monic_and_natDegree_eq_and_coeff_mem_pow_and_aeval_eq_zero, FiniteField.Matrix.charpoly_pow_card]
   E1: auto
 families: []
 requires: [V03, V05, V06]
@@ -72,9 +72,9 @@ The same module gives `LinearMap.det_baseChange` and `LinearEquiv.det_baseChange
 
 The universal case contains all others.
 
-**Definition (`Matrix.charpoly.univ`).** For a commutative ring $R$ and a finite type $n$, `Matrix.charpoly.univ R n` is the characteristic polynomial of the $n \times n$ matrix whose entries are the variables $X_{ij}$ of the ring of polynomials `MvPolynomial (n × n) R`.
+For a commutative ring $R$ and a finite type $n$, `Matrix.charpoly.univ R n` is the characteristic polynomial of the $n \times n$ matrix whose entries are the variables $X_{ij}$ of the ring of polynomials `MvPolynomial (n × n) R`.
 
-Each characteristic polynomial over a commutative $R$-algebra is an image of it: `Matrix.charpoly.univ_map_eval₂Hom` says that the evaluation of the variables at the entries of a matrix $M$ sends it to $\chi_M$. It is monic of degree $|n|$ (`Matrix.charpoly.univ_monic`, `Matrix.charpoly.univ_natDegree`), and the coefficient of $X^i$ is a homogeneous polynomial of degree $|n| - i$ in the entries (`Matrix.charpoly.univ_coeff_isHomogeneous`). This polynomial is the tool to prove an identity for all matrices once: prove it for the generic matrix, over a domain where more methods are available, and then specialize.
+Each characteristic polynomial over a commutative $R$-algebra is an image of it: `Matrix.charpoly.univ_map_eval₂Hom` says that the evaluation of the variables at the entries of a matrix $M$ sends it to $\chi_M$. It is monic of degree $|n|$ (`Matrix.charpoly.univ_monic`, `Matrix.charpoly.univ_natDegree`), and the coefficient of $X^i$ is a homogeneous polynomial of degree $|n| - i$ in the entries (`Matrix.charpoly.univ_coeff_isHomogeneous`). This polynomial is the tool to prove an identity for all matrices once: prove it for the generic matrix, over a domain where more methods are available, and then specialize. Section 9 of this chapter treats it in full.
 
 #### Cayley and Hamilton for finitely generated modules
 
@@ -102,9 +102,7 @@ The trace version is `FiniteField.trace_pow_card`, $\operatorname{tr}(M^q) = \op
 
 A square matrix indexed by a successor order is upper Hessenberg, `Matrix.IsUpperHessenberg`, when $M_{ij} = 0$ for $j + 1 < i$: all entries below the first subdiagonal are zero (`Matrix.isUpperHessenberg_fin_iff`). An upper triangular matrix is upper Hessenberg (`Matrix.IsUpperTriangular.isUpperHessenberg`). The characteristic polynomial of a Hessenberg matrix has a short recursive formula, so numerical methods first reduce a matrix to this form. The structure `Matrix.Hessenberg.Similarity A` is a certificate of such a reduction: a permutation $\sigma$, a lower triangular matrix $L$ with nonzero diagonal and an upper Hessenberg matrix $H$, with $A_\sigma L = L H$ for the matrix $A_\sigma$ with rows and columns permuted by $\sigma$.
 
-**Theorem (`Matrix.Hessenberg.Similarity.charpoly_eq`).** Over a domain, the matrix $H$ of a certificate has the characteristic polynomial of $A$.
-
-*Proof.* The matrix $L$ is triangular with nonzero diagonal, so $\det L \ne 0$, and $A_\sigma L = L H$ gives $\chi_{A_\sigma} = \chi_H$ by `Matrix.charpoly_eq_of_mul_eq_mul`. A simultaneous permutation of rows and columns does not change the characteristic polynomial (`Matrix.charpoly_reindex`). $\square$
+Over a domain, the matrix $H$ of a certificate has the characteristic polynomial of $A$: this is `Matrix.Hessenberg.Similarity.charpoly_eq`. Section 9 of this chapter proves it in full, with examples.
 
 #### Common errors
 

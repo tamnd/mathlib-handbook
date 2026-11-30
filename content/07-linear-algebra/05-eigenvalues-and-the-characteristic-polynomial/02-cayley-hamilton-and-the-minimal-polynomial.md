@@ -6,10 +6,15 @@ modules:
   - Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
   - Mathlib.LinearAlgebra.Eigenspace.Minpoly
   - Mathlib.LinearAlgebra.JordanChevalley
+  - Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 explains:
-  E3: [Matrix.aeval_self_charpoly, LinearMap.aeval_self_charpoly, Module.End.hasEigenvalue_iff_isRoot]
-  E2: [Matrix.minpoly_dvd_charpoly, LinearMap.minpoly_dvd_charpoly, Matrix.trace_eq_sum_roots_charpoly, Matrix.det_eq_prod_roots_charpoly]
+  E3: [Matrix.aeval_self_charpoly, LinearMap.aeval_self_charpoly, Module.End.hasEigenvalue_iff_isRoot, Matrix.charpoly_coeff_eq_sum_minors]
+  E2: [Matrix.minpoly_dvd_charpoly, LinearMap.minpoly_dvd_charpoly, Matrix.trace_eq_sum_roots_charpoly, Matrix.det_eq_prod_roots_charpoly, Matrix.charpolyRev, Matrix.reverse_charpoly, Matrix.coeff_det_one_add_X_smul_eq_sum_minors]
   E1: auto
+lower:
+  Matrix.charpolyRev: "an auxiliary polynomial for Matrix.charpoly_coeff_eq_sum_minors and for the characteristic polynomial of an inverse"
+  Matrix.reverse_charpoly: "the step of the proof of Matrix.charpoly_coeff_eq_sum_minors that reverses the order of the coefficients"
+  Matrix.coeff_det_one_add_X_smul_eq_sum_minors: "the main step of the proof of Matrix.charpoly_coeff_eq_sum_minors, by the multilinearity of the determinant in the rows"
 families: []
 requires: [V07.C04]
 reads_with: ["MIL"]
@@ -51,6 +56,10 @@ The minimal polynomial `minpoly R x` of an element `x` of an `R`-algebra. It is 
 
 <?decl minpoly?>
 :::
+
+**Definition (Reverse characteristic polynomial).** For an $n \times n$ matrix $A$ over a commutative ring $R$, the reverse characteristic polynomial is $\chi_A^{\mathrm{rev}} = \det(I - X A) \in R[X]$.
+
+It has the constant coefficient $1$, since its value at $0$ is $\det I$. It is a tool for the coefficients of $\chi_A$: by the lemma on the reverse below, it lists them in the reverse order. Mathlib also uses it for the characteristic polynomial of an inverse and for nilpotent matrices.
 
 ### Theorems and proofs
 
@@ -146,6 +155,31 @@ The statement `A.det = A.charpoly.roots.prod`.
 <?decl Matrix.det_eq_prod_roots_charpoly?>
 :::
 
+The trace and the determinant are two of the $n$ coefficients of $\chi_A$. The other coefficients also have a formula in the entries of $A$, over each commutative ring, with the principal minors: for a set $S$ of indices, $A[S, S]$ is the square submatrix with the rows and the columns in $S$.
+
+**Lemma (Reverse of the characteristic polynomial).** Let $R$ be nontrivial. For $0 \le k \le n$, the coefficient of $X^k$ in $\chi_A^{\mathrm{rev}}$ is the coefficient of $X^{n-k}$ in $\chi_A$.
+
+*Proof idea.* Work with the Laurent polynomials, where $X$ has the inverse $X^{-1}$. Multiply each of the $n$ rows of $X^{-1} I - A$ by $X$: this multiplies the determinant by $X^n$, so $X^n \chi_A(X^{-1}) = \det(I - X A)$. Since $\chi_A$ is monic of degree $n$, by Section 1, $X^n \chi_A(X^{-1})$ is the polynomial with the coefficients of $\chi_A$ in the reverse order. $\square$
+
+**Lemma (Principal minors).** For each $k$, the coefficient of $X^k$ in $\det(I + X A)$ is $\sum_{|S| = k} \det A[S, S]$.
+
+*Proof.* The row $i$ of $I + X A$ is $e_i + X a_i$, where $a_i$ is the row $i$ of $A$. The determinant is linear in each row, by Chapter 4, Section 1, so $\det(I + X A) = \sum_{S} X^{|S|} \det B_S$, where $B_S$ has the row $a_i$ for $i \in S$ and the row $e_i$ for $i \notin S$. In the formula of Leibniz for $\det B_S$, a permutation $\sigma$ with $\sigma(i) \neq i$ for some $i \notin S$ gives the term $0$, since the only nonzero entry of $e_i$ is at $i$. The other permutations fix each index outside $S$, and they restrict to the permutations of $S$ with the same sign, so $\det B_S = \det A[S, S]$. The coefficient of $X^k$ collects the sets $S$ with $|S| = k$. $\square$
+
+**Theorem (Coefficients as sums of principal minors).** Let $A$ be an $n \times n$ matrix over a commutative ring $R$ and $0 \le k \le n$. Then the coefficient of $X^{n-k}$ in $\chi_A$ is
+$$(-1)^k \sum_{|S| = k} \det A[S, S].$$
+
+*Proof.* Over the zero ring, both sides are $0$. Otherwise, the lemma on the reverse gives that the coefficient of $X^{n-k}$ in $\chi_A$ is the coefficient of $X^k$ in $\det(I - X A) = \det(I + X (-A))$. By the lemma on principal minors for $-A$, this coefficient is $\sum_{|S| = k} \det((-A)[S, S])$. A $k \times k$ determinant is homogeneous of degree $k$ in the entries, so $\det(-B) = (-1)^k \det B$ for each $k \times k$ matrix $B$. This gives the formula. $\square$
+
+For $k = 1$ the principal minors are the diagonal entries, and the formula gives the coefficient $-\operatorname{tr} A$ of $X^{n-1}$. For $k = n$ the only set is $S = \{1, \dots, n\}$, and the formula gives the constant coefficient $(-1)^n \det A$. These are the two formulas of Section 1.
+
+::: mathlib
+`Matrix.charpoly_coeff_eq_sum_minors` · `Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff`
+
+The statement `M.charpoly.coeff (Fintype.card n - k) = (-1) ^ k * ∑ s ∈ Finset.powersetCard k Finset.univ, (M.submatrix Subtype.val Subtype.val).det` for `k ≤ Fintype.card n`. The sets $S$ are the finite sets of `Finset.powersetCard k`, and the submatrix is indexed by the subtype of `s`.
+
+<?decl Matrix.charpoly_coeff_eq_sum_minors?>
+:::
+
 **Theorem (Jordan and Chevalley).** Let $K$ be a perfect field, for example a field of characteristic $0$ or a finite field, and $f$ an endomorphism of a space of finite dimension over $K$. Then $f = n + s$, with $n$ nilpotent, $s$ semisimple, and both $n$ and $s$ polynomials in $f$. In particular $n$ and $s$ commute.
 
 The proof is not given here. Section 7 of this chapter proves it in full. Over an algebraically closed field, $s$ acts on each maximal generalized eigenspace for $\mu$ as $\mu$, and $n = f - s$. Semisimple means that each invariant subspace has an invariant complement; over an algebraically closed field it means diagonalizable.
@@ -166,6 +200,8 @@ For a general $2 \times 2$ matrix the theorem is the identity $A^2 - (a + d) A +
 
 **Example (An inverse from the theorem).** For the same $A$, the theorem gives $A (A - 5I) = 2I$. So $A^{-1} = \tfrac{1}{2}(A - 5I) = \tfrac{1}{2}\begin{pmatrix} -4 & 2 \\ 3 & -1 \end{pmatrix}$. In general, if $\chi_A = X^n + \dots + c_1 X + c_0$ with $c_0 = (-1)^n \det A$ a unit, then $A^{-1} = -c_0^{-1}(A^{n-1} + c_{n-1} A^{n-2} + \dots + c_1 I)$, a polynomial in $A$.
 
+**Example (Coefficients from principal minors).** Let $A = \begin{pmatrix} 1 & 2 & 0 \\ 0 & 3 & 1 \\ 1 & 0 & 2 \end{pmatrix}$ over $\mathbb{Z}$. The principal minors of size $1$ are $1, 3, 2$, with the sum $6$. The principal minors of size $2$ are $1 \cdot 3 - 2 \cdot 0 = 3$ for $S = \{1, 2\}$, $1 \cdot 2 - 0 \cdot 1 = 2$ for $S = \{1, 3\}$ and $3 \cdot 2 - 1 \cdot 0 = 6$ for $S = \{2, 3\}$, with the sum $11$. The determinant is $1 \cdot 6 - 2 \cdot (0 - 1) = 8$. So $\chi_A = X^3 - 6 X^2 + 11 X - 8$ and $\chi_A^{\mathrm{rev}} = 1 - 6 X + 11 X^2 - 8 X^3$. The expansion of $\det(X I - A)$ along the first row gives $(X - 1)(X^2 - 5 X + 6) - 2$, the same polynomial.
+
 **Example (Minimal and characteristic polynomials compared).** Over $\mathbb{Q}$:
 
 - For $I_2$: $\chi = (X - 1)^2$ and $m = X - 1$.
@@ -181,6 +217,10 @@ The matrices $I_2$ and $N$ have the same $\chi$ but different $m$, and they are 
 
 The proof of the theorem is in `Mathlib.LinearAlgebra.Matrix.Charpoly.Basic`, the relation to the minimal polynomial is in `Mathlib.LinearAlgebra.Matrix.Charpoly.Minpoly` and `Mathlib.LinearAlgebra.Eigenspace.Minpoly`, and the decomposition is in `Mathlib.LinearAlgebra.JordanChevalley`. The lemma `Matrix.isNilpotent_charpoly_sub_pow_of_isNilpotent` and the file `Mathlib.LinearAlgebra.Matrix.Charpoly.FiniteField` treat the characteristic polynomial in characteristic $p$, where $\chi_{A^p} = \chi_A$ over $\mathbb{F}_p$.
 
+- `Matrix.charpolyRev`: the definition `M.charpolyRev = det (1 - (X : R[X]) • M.map C)`. Its value at $0$ is `Matrix.eval_charpolyRev`, and its coefficient of $X$ is `Matrix.coeff_charpolyRev_eq_neg_trace`.
+- `Matrix.reverse_charpoly`: the statement `M.charpoly.reverse = M.charpolyRev`, with `Polynomial.reverse`.
+- `Matrix.coeff_det_one_add_X_smul_eq_sum_minors`: the coefficient `k` of `det (1 + (X : R[X]) • M.map C)` is the sum of the principal minors `(M.submatrix Subtype.val Subtype.val).det` over the sets `s` of `Finset.univ.powersetCard k`.
+
 ### Exercises
 
 1. (A) Verify the theorem of Cayley and Hamilton for $\begin{pmatrix} 0 & 1 \\ -6 & 5 \end{pmatrix}$, and use it to compute $A^{-1}$.
@@ -189,7 +229,8 @@ The proof of the theorem is in `Mathlib.LinearAlgebra.Matrix.Charpoly.Basic`, th
 4. (B) Use the theorem to show that a nilpotent $n \times n$ matrix over a field satisfies $A^n = 0$. Hint: $\chi_A = X^n$ by the roots of $m_A$.
 5. (B) Verify the theorem for a general $3 \times 3$ upper triangular matrix by a direct computation of $(A - a_{11} I)(A - a_{22} I)(A - a_{33} I)$.
 6. (B) For $A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$, compute $A^5$ by the relation $A^2 = 5A + 2I$.
-7. (C) Prove the theorem of Cayley and Hamilton for a diagonalizable matrix over a field directly, and deduce it for each complex matrix by the density of the diagonalizable matrices. Explain why this argument does not work over $\mathbb{F}_2$.
+7. (A) Compute the characteristic polynomial of $\begin{pmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{pmatrix}$ with the principal minors, and factor it.
+8. (C) Prove the theorem of Cayley and Hamilton for a diagonalizable matrix over a field directly, and deduce it for each complex matrix by the density of the diagonalizable matrices. Explain why this argument does not work over $\mathbb{F}_2$.
 
 ### Notes and history
 

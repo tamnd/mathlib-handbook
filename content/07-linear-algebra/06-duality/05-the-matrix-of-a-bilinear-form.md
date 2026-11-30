@@ -3,9 +3,16 @@ title: The matrix of a bilinear form
 kind: theory
 modules:
   - Mathlib.LinearAlgebra.Matrix.BilinearForm
+  - Mathlib.LinearAlgebra.Matrix.SesquilinearForm
 explains:
   E3: [LinearMap.BilinForm.toMatrix, LinearMap.BilinForm.toMatrix_comp]
+  E2: [LinearMap.BilinForm.toMatrix', Matrix.toBilin', Matrix.toLinearMap₂, LinearMap.toMatrix₂']
   E1: auto
+lower:
+  LinearMap.BilinForm.toMatrix': "the form of LinearMap.BilinForm.toMatrix for the standard basis of the functions from n to R"
+  Matrix.toBilin': "the inverse of LinearMap.BilinForm.toMatrix', the standard-basis form of Matrix.toBilin"
+  Matrix.toLinearMap₂: "the inverse of LinearMap.toMatrix₂, the form of Matrix.toBilin for bilinear maps between two modules"
+  LinearMap.toMatrix₂': "the form of LinearMap.toMatrix₂ for the standard bases"
 families: []
 requires: [V07.C03]
 reads_with: []
@@ -52,6 +59,23 @@ The linear equivalence `LinearMap.BilinForm.toMatrix b : BilinForm R M ≃ₗ[R]
 
 <?decl LinearMap.BilinForm.toMatrix?>
 :::
+
+On $R^n$ the standard basis $e$ needs no choice, so the matrix of a form has a version without a basis.
+
+**Definition (Standard matrix of a form on $R^n$).** For a bilinear form $B$ on $R^n$, the standard matrix is $[B]_e$, with the entries $B(e_i, e_j)$. It is the form of $[B]_b$ that matrix computations use most.
+
+**Definition (Form of a matrix on $R^n$).** For an $n \times n$ matrix $A$, the form $B_A(x, y) = x^{\mathsf{T}} A y$ on $R^n$. By property 3 it is the inverse of $B \mapsto [B]_e$.
+
+The same construction works for a bilinear map $B : M_1 \times M_2 \to N$ between two modules with the values in a third module.
+
+**Definition (Bilinear map of a matrix).** Let $b$ be a basis of $M_1$ indexed by $n$ and $c$ a basis of $M_2$ indexed by $m$. An $n \times m$ matrix $A$ with the entries in $N$ gives the bilinear map $(x, y) \mapsto \sum_{i, j} [x]_{b,i}\, [y]_{c,j}\, A_{ij}$. It is the inverse of the map $B \mapsto (B(b_i, c_j))_{i,j}$, by the proof of property 3.
+
+**Definition (Standard matrix of a bilinear map).** For a bilinear map $B : R^n \times R^m \to N$, the standard matrix is the $n \times m$ matrix with the entries $B(e_i, e_j)$ in $N$.
+
+- `LinearMap.BilinForm.toMatrix'`: the equivalence `BilinForm R (n → R) ≃ₗ[R] Matrix n n R` with the entries `B (Pi.single i 1) (Pi.single j 1)` (`LinearMap.BilinForm.toMatrix'_apply`).
+- `Matrix.toBilin'`: the inverse equivalence, with `Matrix.toBilin'_apply'`, the formula $B(v, w) = v \cdot (A w)$.
+- `Matrix.toLinearMap₂`: for bases `b₁` and `b₂`, the equivalence `Matrix n m N ≃ₗ[R] M₁ →ₗ[R] M₂ →ₗ[R] N`, inverse to `LinearMap.toMatrix₂ b₁ b₂`.
+- `LinearMap.toMatrix₂'`: the standard matrix of a bilinear map `(n → R) →ₗ (m → R) →ₗ N`; `LinearMap.toMatrix₂_basisFun` identifies it with `LinearMap.toMatrix₂` for the standard bases.
 
 For two modules $M$ and $M'$, a bilinear form $B$ on $M$ and linear maps $l, r : M' \to M$, the composition of $B$ with $l$ and $r$ is the bilinear form on $M'$
 $$B \circ (l, r) : (x, y) \mapsto B(l x, r y).$$

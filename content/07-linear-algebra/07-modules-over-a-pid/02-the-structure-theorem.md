@@ -13,8 +13,13 @@ modules:
   - Mathlib.LinearAlgebra.FreeModule.Norm
 explains:
   E3: [Module.equiv_free_prod_directSum, Submodule.smithNormalForm, Module.equiv_directSum_of_isTorsion]
-  E2: [Module.Basis.SmithNormalForm, Submodule.isInternal_prime_power_torsion_of_pid, Submodule.quotientEquivPiZMod, Submodule.quotientEquivDirectSum, AddSubgroup.index_eq_natAbs_det, Ideal.exists_smith_normal_form]
+  E2: [Module.Basis.SmithNormalForm, Submodule.isInternal_prime_power_torsion_of_pid, Submodule.quotientEquivPiZMod, Submodule.quotientEquivDirectSum, AddSubgroup.index_eq_natAbs_det, Ideal.exists_smith_normal_form, Submodule.quotientEquivPiSpan, Ideal.quotientEquivPiSpan, Submodule.natAbs_det_basis_change, Ideal.primaryComponent]
   E1: auto
+lower:
+  Submodule.quotientEquivPiSpan: "the form of Submodule.quotientEquivDirectSum with a product in place of a direct sum, a consequence of Submodule.smithNormalForm"
+  Ideal.quotientEquivPiSpan: "the special case of Submodule.quotientEquivPiSpan for a nonzero ideal of a ring that is free over a PID"
+  Submodule.natAbs_det_basis_change: "the form of AddSubgroup.index_eq_natAbs_det with the cardinality of the quotient in place of the index"
+  Ideal.primaryComponent: "the generalization of the p-primary part of the structure theorem Module.equiv_directSum_of_isTorsion to an ideal of a commutative ring"
 families: []
 requires: [V07.C04]
 reads_with: ["MIL"]
@@ -146,6 +151,27 @@ The index of a subgroup `N` of `E ≅ ℤ^n` with a basis `bN` of the same size 
 
 <?decl AddSubgroup.index_eq_natAbs_det?>
 :::
+
+The structure theorem has three companions that compute quotients and indices.
+
+**Proposition.** Let $R$ be a PID, $M$ free with a finite basis $(b_i)_{i \in I}$, and $N \subseteq M$ a submodule of the same rank. Then $M / N \cong \prod_{i \in I} R / (a_i)$, where the $a_i$ are the coefficients of a Smith normal form of $N$.
+
+*Proof.* Since $N$ has the full rank, the Smith normal form gives a basis $(e_i)$ of $M$ with $N = \bigoplus_i R a_i e_i$ and each $a_i \ne 0$. The map $M \to \prod_i R/(a_i)$ that sends $\sum_i c_i e_i$ to $(c_i \bmod a_i)_i$ is surjective with the kernel $N$. $\square$
+
+**Proposition.** Let $S$ be a domain that is free with a finite basis over a PID $R$, and let $I \ne 0$ be an ideal of $S$. Then $S / I \cong \prod_i R / (a_i)$ as $R$-modules, with the coefficients $a_i$ of a Smith normal form of $I$.
+
+*Proof.* For $0 \ne x \in I$, the map $s \mapsto x s$ embeds $S$ into $I$, since $S$ is a domain. So $I$ has the full rank, and the last proposition applies to $I \subseteq S$. $\square$
+
+**Proposition.** Let $M$ be a free abelian group of finite rank $n$ with a basis $b$, and let $N \subseteq M$ be a subgroup with a basis $c_1, \dots, c_n$. Let $C$ be the matrix of the coordinates of the $c_j$ in $b$. Then $|\det C|$ is the number of elements of $M / N$.
+
+*Proof.* A change of the basis of $M$ or of $N$ multiplies $\det C$ by $\pm 1$, the determinant of an invertible matrix over $\mathbb{Z}$. In the bases of a Smith normal form, $C = \operatorname{diag}(a_1, \dots, a_n)$. By the first proposition, $M / N \cong \prod_i \mathbb{Z}/(a_i)$, which has $\prod_i |a_i| = |\det C|$ elements. $\square$
+
+**Definition (Primary component).** Let $A$ be a commutative ring, $I$ an ideal and $M$ a module. The $I$-primary component $M(I)$ is the submodule of the $x \in M$ that are killed by some power $I^k$. For a PID and $I = (p)$ it is the $p$-primary part of the structure theorem. Over a Dedekind domain $A$, a torsion module is the direct sum of its components $M(\mathfrak{p})$ over the nonzero primes $\mathfrak{p}$, with no hypothesis of finite generation.
+
+- `Submodule.quotientEquivPiSpan`: the equivalence `(M ⧸ N) ≃ₗ[R] Π i, R ⧸ Ideal.span {smithNormalFormCoeffs b h i}` for `N` of full rank.
+- `Ideal.quotientEquivPiSpan`: the equivalence `(S ⧸ I) ≃ₗ[R] Π i, R ⧸ Ideal.span {Ideal.smithCoeffs b I hI i}` for a nonzero ideal `I`.
+- `Submodule.natAbs_det_basis_change`: `(b.det (Subtype.val ∘ bN)).natAbs = Nat.card (M ⧸ N)`.
+- `Ideal.primaryComponent`: the submodule `⨆ i, torsionBySet A M (I ^ i)`; the decomposition over a Dedekind domain is `Ideal.iSup_primaryComponent_eq_top` with `Ideal.iSupIndep_primaryComponent`.
 
 ### Examples
 

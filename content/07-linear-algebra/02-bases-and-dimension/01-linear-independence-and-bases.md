@@ -10,6 +10,10 @@ explains:
   E3: [LinearIndependent, Module.Basis, Module.Basis.equivFun]
   E2: [linearIndependent_iff, Fintype.linearIndependent_iff, LinearIndependent.pair_iff, Module.Basis.repr, Module.Basis.mk, Module.Basis.constr, Pi.basisFun]
   E1: auto
+lower:
+  Fintype.linearIndependent_iff: "The finite index form of the definition of LinearIndependent, the main definition of the section, which has the full treatment."
+  Module.Basis.repr: "The single field of the structure Module.Basis. The section treats Module.Basis and its coordinate form Module.Basis.equivFun in full."
+  Module.Basis.constr: "The universal property of a basis in the form of a linear equivalence. The theorem has a full proof in the text, and the main results of the section are Module.Basis and Module.Basis.equivFun."
 families: []
 requires: [V07.C01, V03]
 reads_with: ["MIL"]

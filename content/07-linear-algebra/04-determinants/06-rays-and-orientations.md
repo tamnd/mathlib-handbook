@@ -8,6 +8,9 @@ modules:
 explains:
   E2: [SameRay, SameRay.trans, SameRay.exists_pos_left, sameRay_or_sameRay_neg_iff_not_linearIndependent, RayVector, Module.Ray, rayOfNeZero, ray_eq_iff, Module.Ray.units_smul_of_neg, Complex.orientation]
   E1: auto
+lower:
+  SameRay: "the auxiliary relation of the quotient Module.Ray, with the zero vector in each ray; its main property is SameRay.trans"
+  Module.Ray: "the quotient of RayVector by SameRay, the type of the values of an orientation; its theory is the API of SameRay"
 families: []
 requires: [V03, V06]
 reads_with: []

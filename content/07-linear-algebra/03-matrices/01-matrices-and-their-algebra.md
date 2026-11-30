@@ -8,8 +8,16 @@ modules:
   - Mathlib.LinearAlgebra.Matrix.Trace
 explains:
   E3: [Matrix, Matrix.mulVec]
-  E2: [Matrix.of, Matrix.mul_apply, Matrix.transpose, Matrix.diagonal, Matrix.mul_assoc, Matrix.trace, Matrix.trace_mul_comm]
+  E2: [Matrix.of, Matrix.mul_apply, Matrix.transpose, Matrix.diagonal, Matrix.mul_assoc, Matrix.trace, Matrix.trace_mul_comm, dotProduct, Matrix.vecMul, Matrix.vecMulVec, Matrix.module, Matrix.instRing, Matrix.instAddCommMonoidWithOne]
   E1: auto
+lower:
+  Matrix.transpose: "a basic operation on the definition Matrix; its main fact, Matrix.rank_transpose, has the full treatment in Section 3"
+  dotProduct: "a building block of Matrix.mulVec and of the product formula Matrix.mul_apply: each entry of a product is a dot product"
+  Matrix.vecMul: "the mirror of Matrix.mulVec for a row vector on the left"
+  Matrix.vecMulVec: "a special case of the matrix product: a column times a row, as in Matrix.vecMulVec_eq"
+  Matrix.module: "the API of the definition Matrix: the entrywise module structure, a special case of the module of functions"
+  Matrix.instRing: "the API of the definition Matrix: the ring laws, proved entry by entry from Matrix.mul_assoc"
+  Matrix.instAddCommMonoidWithOne: "the API of the definition Matrix: the natural numbers as the scalar matrices, see Matrix.diagonal_natCast"
 families: []
 requires: [V07.C02, V03]
 reads_with: ["MIL"]
@@ -68,6 +76,36 @@ The product of a matrix and a column vector, `M.mulVec v`, with the notation `M 
 <?decl Matrix.mulVec?>
 :::
 
+**Definition (Dot product).** For two vectors $u, v \in R^n$, the dot product is $u \cdot v = \sum_{i \in n} u_i v_i$. Each entry of a product is a dot product: $(A v)_i$ is the dot product of the row $i$ of $A$ with $v$, and $(A B)_{ik}$ is the dot product of the row $i$ of $A$ with the column $k$ of $B$.
+
+::: mathlib
+`dotProduct` · `Mathlib.Data.Matrix.Mul`
+
+The function `dotProduct v w = ∑ i, v i * w i`, with the notation `v ⬝ᵥ w`. It needs only a multiplication and an additive commutative monoid, so it also works over a noncommutative ring. Symmetry is `dotProduct_comm`, over a commutative ring.
+
+<?decl dotProduct?>
+:::
+
+**Definition (Row vector times matrix).** For $v \in R^m$ and an $m \times n$ matrix $A$, the vector $v A \in R^n$ has the entries $(v A)_j = \sum_{i \in m} v_i A_{ij}$. It is the product of $v$, read as a row, with $A$. Over a commutative ring, $v A = A^{\mathsf{T}} v$.
+
+::: mathlib
+`Matrix.vecMul` · `Mathlib.Data.Matrix.Mul`
+
+The product `Matrix.vecMul v A`, with the notation `v ᵥ* A`. The lemma `Matrix.vecMul_vecMul` says `(v ᵥ* M) ᵥ* N = v ᵥ* (M * N)`, and `Matrix.mulVec_transpose` relates it to `mulVec`.
+
+<?decl Matrix.vecMul?>
+:::
+
+**Definition (Outer product).** For $u \in R^m$ and $v \in R^n$, the outer product is the $m \times n$ matrix $u v^{\mathsf{T}}$ with the entries $u_i v_j$. It is the product of the column $u$ and the row $v$. Its columns are multiples of $u$, so over a field it has rank at most $1$.
+
+::: mathlib
+`Matrix.vecMulVec` · `Mathlib.Data.Matrix.Mul`
+
+The matrix `Matrix.vecMulVec u v` with `vecMulVec u v i j = u i * v j` (`Matrix.vecMulVec_apply`). The lemma `Matrix.vecMulVec_eq` writes it as the product of a column matrix and a row matrix.
+
+<?decl Matrix.vecMulVec?>
+:::
+
 **Definition (Identity and diagonal matrices).** For a family $d = (d_i)_{i \in n}$, the diagonal matrix $\operatorname{diag}(d)$ has the entries $d_i$ on the diagonal and $0$ elsewhere. The identity matrix is $I = \operatorname{diag}(1, \dots, 1)$, with entries $I_{ij} = \delta_{ij}$, where $\delta_{ij} = 1$ if $i = j$ and $0$ otherwise.
 
 ::: mathlib
@@ -119,6 +157,38 @@ The law `L * M * N = L * (M * N)` for matrices over a nonunital semiring. The pr
 **Theorem (Ring of matrices).** The $n \times n$ matrices over $R$ form a ring, with the entrywise sum and the product above. The unit is $I$. The product distributes over the sum.
 
 *Proof.* Associativity is the last theorem. For the unit, $(A I)_{ik} = \sum_j A_{ij} \delta_{jk} = A_{ik}$, since only the term $j = k$ is nonzero, and in the same way $(I A)_{ik} = A_{ik}$. For the distributive law, $(A (B + C))_{ik} = \sum_j A_{ij}(B_{jk} + C_{jk}) = \sum_j A_{ij} B_{jk} + \sum_j A_{ij} C_{jk}$, and the same on the other side. The sum is entrywise, so it is an abelian group. $\square$
+
+::: mathlib
+`Matrix.instRing` · `Mathlib.Data.Matrix.Mul`
+
+The instance `Ring (Matrix n n α)` for a ring `α`, a finite type `n` with decidable equality. The semiring structure `Matrix.semiring` needs only a semiring of entries.
+
+<?decl Matrix.instRing?>
+:::
+
+**Proposition.** The $m \times n$ matrices over $R$ form an $R$-module under the entrywise sum and the entrywise product with a scalar, $(c A)_{ij} = c A_{ij}$.
+
+*Proof.* As a set, the matrices are the functions $m \times n \to R$. Each module axiom holds entry by entry, because it holds in $R$. $\square$
+
+::: mathlib
+`Matrix.module` · `Mathlib.LinearAlgebra.Matrix.Defs`
+
+The instance `Module R (Matrix m n α)` for any `R`-module `α` of entries. The entries need not lie in `R`, and the index types need not be finite. The value is `(r • A) i j = r • A i j` (`Matrix.smul_apply`).
+
+<?decl Matrix.module?>
+:::
+
+**Proposition.** For a natural number $k$, the image of $k$ in the ring of $n \times n$ matrices is the scalar matrix $k I = \operatorname{diag}(k, \dots, k)$.
+
+*Proof.* The image of $k$ in a ring is $1 + \dots + 1$, with $k$ terms. The unit is $I$, and the sum is entrywise. So the image is $I + \dots + I = \operatorname{diag}(k, \dots, k)$. $\square$
+
+::: mathlib
+`Matrix.instAddCommMonoidWithOne` · `Mathlib.Data.Matrix.Diagonal`
+
+The square matrices form an additive commutative monoid with a unit, without a product. The cast of a natural number is a diagonal matrix: `Matrix.diagonal_natCast` says `diagonal (fun _ => (k : α)) = (k : Matrix n n α)`.
+
+<?decl Matrix.instAddCommMonoidWithOne?>
+:::
 
 **Theorem (Transpose of a product).** Let $R$ be commutative, $A$ be $l \times m$ and $B$ be $m \times n$. Then $(A B)^{\mathsf{T}} = B^{\mathsf{T}} A^{\mathsf{T}}$. Also $(A^{\mathsf{T}})^{\mathsf{T}} = A$ and $(A + B')^{\mathsf{T}} = A^{\mathsf{T}} + B'^{\mathsf{T}}$ for $B'$ of the size of $A$.
 

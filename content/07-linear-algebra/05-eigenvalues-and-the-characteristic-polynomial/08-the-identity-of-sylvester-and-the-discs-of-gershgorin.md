@@ -4,9 +4,19 @@ kind: theory
 modules:
   - Mathlib.LinearAlgebra.Matrix.SchurComplement
   - Mathlib.LinearAlgebra.Matrix.Gershgorin
+  - Mathlib.LinearAlgebra.Matrix.PosDef
 explains:
   E3: [Matrix.det_one_add_mul_comm, eigenvalue_mem_ball]
+  E2: [Matrix.isUnit_fromBlocks_zero₂₁, Matrix.isUnit_fromBlocks_zero₁₂, Matrix.invOf_fromBlocks_zero₂₁_eq, Matrix.invOf_fromBlocks_zero₁₂_eq, Matrix.det_fromBlocks₂₂, Matrix.PosSemidef.dotProduct_mulVec_zero_iff, Matrix.PosDef.isUnit]
   E1: auto
+lower:
+  Matrix.isUnit_fromBlocks_zero₂₁: "a consequence of the determinant of a block triangular matrix and of the criterion for units by the determinant"
+  Matrix.isUnit_fromBlocks_zero₁₂: "the lower triangular form of Matrix.isUnit_fromBlocks_zero₂₁, with the same proof"
+  Matrix.invOf_fromBlocks_zero₂₁_eq: "a formula for an inverse that a product of block matrices checks"
+  Matrix.invOf_fromBlocks_zero₁₂_eq: "the lower triangular form of Matrix.invOf_fromBlocks_zero₂₁_eq, checked by the same product"
+  Matrix.det_fromBlocks₂₂: "the form of Matrix.det_fromBlocks₁₁ for an invertible lower right block, used here only as a step to the identity of Sylvester"
+  Matrix.PosSemidef.dotProduct_mulVec_zero_iff: "a lemma on the kernel of a positive semidefinite form whose proof is one choice of a test vector"
+  Matrix.PosDef.isUnit: "a corollary in two lines of the definition of a positive definite matrix and of the criterion for injective matrices"
 families: []
 requires: [V07.C04]
 reads_with: []
@@ -27,7 +37,7 @@ The first question: how does a determinant change when the size of the matrix ch
 
 The second question: where are the eigenvalues of a matrix, without a computation of the characteristic polynomial? The theorem of Gershgorin puts each eigenvalue in a disc around a diagonal entry, with the sum of the sizes of the other entries of the row as the radius. A matrix whose diagonal entries are large compared with the rest of the row is thus invertible.
 
-Section 5 of this chapter states both results among the facts on block matrices and on the location of eigenvalues. This section proves them in full, with the examples and the limits of each.
+Section 5 of this chapter states both results among the facts on block matrices and on the location of eigenvalues. This section proves them in full, with the facts on block triangular matrices and on the Schur complement that the first proof uses, and two facts on positive semidefinite matrices.
 
 ### Definitions
 
@@ -91,6 +101,41 @@ For `A : Matrix n n K` over a normed field, `Module.End.HasEigenvalue (Matrix.to
 
 *Proof.* Suppose $\det A = 0$. By the theorem on singular matrices of Chapter 4 Section 2, $A v = 0$ for some $v \ne 0$, so $0$ is an eigenvalue of $A$. By the theorem of Gershgorin, $\|0 - A_{kk}\| \le r_k$ for some $k$. This contradicts $r_k < \|A_{kk}\|$. $\square$
 
+**Proposition (Block triangular units).** Let $A$ be $m \times m$, $D$ be $n \times n$ and $B$ be $m \times n$ over $R$. Then $\begin{pmatrix} A & B \\ 0 & D \end{pmatrix}$ is a unit if and only if $A$ and $D$ are units. In this case its inverse is
+$$\begin{pmatrix} A^{-1} & -A^{-1} B D^{-1} \\ 0 & D^{-1} \end{pmatrix}.$$
+The same holds for $\begin{pmatrix} A & 0 \\ C & D \end{pmatrix}$, with the inverse $\begin{pmatrix} A^{-1} & 0 \\ -D^{-1} C A^{-1} & D^{-1} \end{pmatrix}$.
+
+*Proof.* By Chapter 4 Section 1, the determinant is $\det A \det D$. By the theorem on invertibility of Chapter 4 Section 2, a square matrix over $R$ is a unit if and only if its determinant is a unit of $R$. In a commutative ring, a product $a d$ is a unit if and only if $a$ and $d$ are units. For the inverse, the rule for the products of block matrices gives the product $\begin{pmatrix} A A^{-1} & -A A^{-1} B D^{-1} + B D^{-1} \\ 0 & D D^{-1} \end{pmatrix} = 1$. The lower triangular case is the transpose of the upper triangular case. $\square$
+
+**Theorem (Schur complement of the lower right block).** Let $D$ be invertible. Then
+$$\det \begin{pmatrix} A & B \\ C & D \end{pmatrix} = \det D \cdot \det(A - B D^{-1} C).$$
+
+*Proof.* The rule for the products of block matrices gives
+$$\begin{pmatrix} A & B \\ C & D \end{pmatrix} = \begin{pmatrix} 1 & B D^{-1} \\ 0 & 1 \end{pmatrix} \begin{pmatrix} A - B D^{-1} C & 0 \\ 0 & D \end{pmatrix} \begin{pmatrix} 1 & 0 \\ D^{-1} C & 1 \end{pmatrix}.$$
+The two outer factors are block triangular with the diagonal blocks $1$, so their determinants are $1$. The middle factor has the determinant $\det(A - B D^{-1} C) \det D$. The determinant is multiplicative. $\square$
+
+The matrix $A - B D^{-1} C$ is the Schur complement of $D$. Section 5 states the form for an invertible block $A$.
+
+::: mathlib
+`Matrix.det_fromBlocks₂₂` · `Mathlib.LinearAlgebra.Matrix.SchurComplement`
+
+The statement `(Matrix.fromBlocks A B C D).det = D.det * (A - B * ⅟D * C).det` with the instance `[Invertible D]`. A proof of `IsUnit D` gives the instance by `IsUnit.invertible`.
+
+<?decl Matrix.det_fromBlocks₂₂?>
+:::
+
+Now $R$ is a commutative ring with a partial order and a star operation, where $\bar z z \ge 0$ for each $z$ and $\bar z z = 0$ only for $z = 0$. Examples are $\mathbb{R}$ and $\mathbb{C}$. For vectors $x$, $x^* A y$ is $\sum_{i,j} \overline{x_i} A_{ij} y_j$. Section 5 defines $A$ to be positive semidefinite when $A^* = A$ and $x^* A x \ge 0$ for each $x$, and positive definite when also $x^* A x > 0$ for each $x \ne 0$.
+
+**Proposition (Kernel of a positive semidefinite form).** Let $A$ be positive semidefinite. Then $x^* A x = 0$ if and only if $A x = 0$.
+
+*Proof.* If $A x = 0$, then $x^* A x = 0$. Conversely, let $x^* A x = 0$. Fix $y$, and let $z = x^* A y$ and $c = y^* A y \ge 0$. Since $A^* = A$, $y^* A x = \bar z$ and $\bar c = c$. Put $w = -(1 + c) x + \bar z y$. The expansion of $w^* A w$ with $x^* A x = 0$ gives
+$$0 \le w^* A w = -2 (1 + c) \bar z z + c \bar z z = -(2 + c) \bar z z.$$
+Since $\bar z z \ge 0$ and $c \ge 0$, this gives $\bar z z \le 0$, so $\bar z z = 0$ and $z = 0$. Thus $x^* A y = 0$ for each $y$. With $y = A x$ and $A^* = A$, this is $(A x)^* (A x) = 0$, a sum of terms $\bar u u \ge 0$, so each entry of $A x$ is $0$. $\square$
+
+**Corollary (Positive definite matrices are invertible).** Over a field $K$ of this type, a positive definite matrix $A$ is a unit.
+
+*Proof.* If $A x = 0$, then $x^* A x = 0$, so $x = 0$ by the definition. Thus $x \mapsto A x$ is injective, and an injective square matrix over a field is a unit, by the theorem on singular matrices of Chapter 4 Section 2. $\square$
+
 ### Examples
 
 **Example (A rank one update).** Let $u = (1, 2)^{\mathsf{T}}$ and $v = (3, 4)^{\mathsf{T}}$ over $\mathbb{Q}$. Then $u v^{\mathsf{T}}$ is $2 \times 2$ and $v^{\mathsf{T}} u = 3 + 8 = 11$ is $1 \times 1$. Directly,
@@ -121,6 +166,11 @@ The file `Mathlib.LinearAlgebra.Matrix.Gershgorin` has the theorem on diagonally
 
 A common error: `eigenvalue_mem_ball` speaks of an eigenvalue of the linear map `Matrix.toLin' A`, not of a root of `Matrix.charpoly A`. Over $\mathbb{R}$ a matrix can have complex roots of its characteristic polynomial, and the theorem says nothing about them unless the matrix is first viewed over $\mathbb{C}$.
 
+- `Matrix.isUnit_fromBlocks_zero₂₁` and `Matrix.isUnit_fromBlocks_zero₁₂`: the two forms of the proposition on block triangular units.
+- `Matrix.invOf_fromBlocks_zero₂₁_eq` and `Matrix.invOf_fromBlocks_zero₁₂_eq`: the two inverse formulas, with `⅟` and the instances `Invertible A`, `Invertible D` and `Invertible` of the block matrix.
+- `Matrix.PosSemidef.dotProduct_mulVec_zero_iff`: the statement `star x ⬝ᵥ A *ᵥ x = 0 ↔ A *ᵥ x = 0`, under the classes `StarOrderedRing` and `IsProperStar`.
+- `Matrix.PosDef.isUnit`: `M.PosDef → IsUnit M` over a field with a partial order and a star, by `Matrix.mulVec_injective_iff_isUnit`.
+
 ### Exercises
 
 1. (A) Use the identity of Sylvester to compute $\det(1 + u v^{\mathsf{T}})$ for $u = (1, 1, 1)^{\mathsf{T}}$ and $v = (1, 2, 3)^{\mathsf{T}}$.
@@ -129,7 +179,8 @@ A common error: `eigenvalue_mem_ball` speaks of an eigenvalue of the linear map 
 4. (B) Prove the version of the theorem of Gershgorin for columns: each eigenvalue $\mu$ of $A$ satisfies $\|\mu - A_{kk}\| \le \sum_{j \ne k} \|A_{jk}\|$ for some $k$. Hint: $A$ and $A^{\mathsf{T}}$ have the same characteristic polynomial.
 5. (B) Let $A$ be a real symmetric matrix with $A_{kk} > \sum_{j \ne k} |A_{kj}|$ for each $k$. Show that each real eigenvalue of $A$ is positive.
 6. (B) Show that the eigenvalue $\mu$ of the theorem of Gershgorin lies in the disc $D_k$ for each $k$ with $\|v_k\|$ largest, and find an example where two discs have this property.
-7. (C) Let $A$ be $m \times n$ and $B$ be $n \times m$ over a field. Show that $1 + A B$ is invertible if and only if $1 + B A$ is, and that then $(1 + B A)^{-1} = 1 - B (1 + A B)^{-1} A$.
+7. (A) Compute $\det \begin{pmatrix} 1 & 2 \\ 3 & 5 \end{pmatrix}$ with the Schur complement of the lower right block $(5)$.
+8. (C) Let $A$ be $m \times n$ and $B$ be $n \times m$ over a field. Show that $1 + A B$ is invertible if and only if $1 + B A$ is, and that then $(1 + B A)^{-1} = 1 - B (1 + A B)^{-1} A$.
 
 ### Notes and history
 

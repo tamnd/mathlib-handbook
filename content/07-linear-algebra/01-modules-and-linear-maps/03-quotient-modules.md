@@ -7,8 +7,16 @@ modules:
   - Mathlib.LinearAlgebra.Isomorphisms
 explains:
   E3: [LinearMap.quotKerEquivRange, Submodule.hasQuotient]
-  E2: [Submodule.mkQ, Submodule.Quotient.eq, Submodule.liftQ, LinearMap.quotKerEquivOfSurjective, LinearMap.quotientInfEquivSupQuotient, Submodule.quotientQuotientEquivQuotient, Submodule.Quotient.module]
+  E2: [Submodule.mkQ, Submodule.Quotient.eq, Submodule.liftQ, LinearMap.quotKerEquivOfSurjective, LinearMap.quotientInfEquivSupQuotient, Submodule.quotientQuotientEquivQuotient, Submodule.Quotient.module, Submodule.Quotient.mk, Submodule.mapQ, Submodule.quotEquivOfEq, Submodule.Quotient.restrictScalarsEquiv]
   E1: auto
+lower:
+  Submodule.mkQ: "the quotient map of the definition Submodule.hasQuotient, bundled as a linear map"
+  Submodule.liftQ: "the map of the universal property of Submodule.hasQuotient, a step of the proof of LinearMap.quotKerEquivRange"
+  Submodule.Quotient.module: "the module structure that is part of the definition Submodule.hasQuotient of the quotient"
+  Submodule.Quotient.mk: "the coset map of the definition Submodule.hasQuotient, the plain function under Submodule.mkQ"
+  Submodule.mapQ: "a special case of Submodule.liftQ, applied to the composition of a map with a quotient map"
+  Submodule.quotEquivOfEq: "a technical transport between the quotients by two equal submodules, part of the API of Submodule.hasQuotient"
+  Submodule.Quotient.restrictScalarsEquiv: "the API of the quotient Submodule.hasQuotient under Submodule.restrictScalars: the cosets do not change"
 families: []
 requires: [V05, V04]
 reads_with: ["MIL"]
@@ -60,6 +68,22 @@ The quotient map `N.mkQ : M →ₗ[R] M ⧸ N` as a bundled linear map. The lemm
 
 <?decl Submodule.mkQ?>
 :::
+
+**Definition (Coset map).** The coset map is the function $M \to M / N$, $x \mapsto \bar{x}$. It is the quotient map $\pi$ as a plain function, without the proof that it is linear.
+
+The coset map is the only way to make an element of $M / N$, and each element of $M / N$ is $\bar{x}$ for some $x$. Proofs about the quotient start from this fact.
+
+**Definition (Induced map of quotients).** Let $f : M \to M'$ be linear, $N$ a submodule of $M$ and $N'$ a submodule of $M'$ with $f(N) \subseteq N'$. The induced map is $\bar{f} : M / N \to M' / N'$, $\bar{x} \mapsto \overline{f(x)}$.
+
+The map is well defined and linear: it is the map of the universal property below, applied to the composition $\pi' \circ f : M \to M'/N'$. Its kernel contains $N$, since $f(N) \subseteq N' = \ker \pi'$. The induced map of the identity is the identity, and the induced map of $g \circ f$ is the composition of the induced maps.
+
+**Definition (Quotients by equal submodules).** If $N = N'$, then $M / N \cong M / N'$ by $\bar{x} \mapsto \bar{x}$.
+
+The two quotients are equal as sets, but a proof assistant sees two types that depend on two terms. This equivalence transports an element from one type to the other.
+
+**Definition (Change of the scalars).** Let $S \to R$ be a map of rings, and let $M$ be an $R$-module, so that $M$ is also an $S$-module. Let $N$ be an $R$-submodule of $M$, and let $N_S$ be the same set as an $S$-submodule. Then $M / N_S \cong M / N$ as $S$-modules, by $\bar{x} \mapsto \bar{x}$.
+
+The two quotients have the same cosets, since the relation $x - y \in N$ does not mention the scalars. Only the scalar action differs, and the map is $S$-linear for the action of $S$ through $R$.
 
 ### Theorems and proofs
 
@@ -152,6 +176,11 @@ The equivalence `((M ⧸ S) ⧸ map S.mkQ T) ≃ₗ[R] M ⧸ T` for `S ≤ T`. T
 The quotient is in `Mathlib.LinearAlgebra.Quotient.Defs` and `Mathlib.LinearAlgebra.Quotient.Basic`. The isomorphism theorems are in `Mathlib.LinearAlgebra.Isomorphisms`. For quotients of a ring by an ideal, Mathlib uses the same symbol `R ⧸ I`, and the ring structure comes from `Ideal.Quotient` in the ring theory volumes. The two structures are compatible: the module structure of `R ⧸ I` over `R` is the one of this section.
 
 The Mathlib form of the quotient uses `Quotient` of a `Setoid`. A coset is not a set of vectors in Mathlib. It is an element of a new type, and the map `Submodule.Quotient.mk` is the only way to make one. Lemmas on cosets are proved by `Quotient.inductionOn` or by the tactic `induction x using Submodule.Quotient.induction_on`: each element of `M ⧸ N` is `mk x` for some `x`.
+
+- `Submodule.Quotient.mk`: the coset map `M → M ⧸ p` as a function. The lemma `Submodule.Quotient.mk_surjective` states that it is surjective, and `Submodule.Quotient.mk_eq_zero` states that `mk x = 0` if and only if `x ∈ p`.
+- `Submodule.mapQ`: the induced map `M ⧸ p →ₛₗ[τ₁₂] M₂ ⧸ q` of a map `f` with `p ≤ comap f q`. The lemmas `Submodule.mapQ_apply`, `Submodule.mapQ_id` and `Submodule.mapQ_comp` give its value on a coset and its behaviour on the identity and on compositions.
+- `Submodule.quotEquivOfEq`: the equivalence `(M ⧸ p) ≃ₗ[R] M ⧸ p'` from a proof of `p = p'`. The lemma `Submodule.quotEquivOfEq_mk` states that it sends the coset of `x` to the coset of `x`.
+- `Submodule.Quotient.restrictScalarsEquiv`: the `S`-linear equivalence `(M ⧸ P.restrictScalars S) ≃ₗ[S] M ⧸ P`, for a scalar tower `S`, `R`, `M`. Here `Submodule.restrictScalars` sees the `R`-submodule `P` as an `S`-submodule.
 
 ### Exercises
 

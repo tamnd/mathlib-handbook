@@ -11,8 +11,12 @@ modules:
   - Mathlib.LinearAlgebra.Charpoly.ToMatrix
 explains:
   E3: [Module.End.eigenspace, Module.End.HasEigenvalue, Module.End.eigenvectors_linearIndependent, Matrix.charpoly, Module.End.hasEigenvalue_iff_isRoot_charpoly, Module.End.HasEigenvector, Module.End.exists_eigenvalue]
-  E2: [Module.End.mem_eigenspace_iff, Module.End.hasEigenvalue_iff, Module.End.eigenspaces_iSupIndep, Module.End.iSup_maxGenEigenspace_eq_top, Matrix.charmatrix, Matrix.charpoly_monic, Matrix.trace_eq_neg_charpoly_coeff, Matrix.det_eq_sign_charpoly_coeff, Matrix.charpoly_fin_two, LinearMap.charpoly, LinearMap.charpoly_toMatrix]
+  E2: [Module.End.mem_eigenspace_iff, Module.End.hasEigenvalue_iff, Module.End.eigenspaces_iSupIndep, Module.End.iSup_maxGenEigenspace_eq_top, Matrix.charmatrix, Matrix.charpoly_monic, Matrix.trace_eq_neg_charpoly_coeff, Matrix.det_eq_sign_charpoly_coeff, Matrix.charpoly_fin_two, LinearMap.charpoly, LinearMap.charpoly_toMatrix, Matrix.charpoly_degree_eq_dim]
   E1: auto
+lower:
+  Matrix.trace_eq_neg_charpoly_coeff: "one of the three coefficient formulas of the theorem on the coefficients of the characteristic polynomial"
+  Matrix.det_eq_sign_charpoly_coeff: "the value of the characteristic polynomial at zero, a case of the theorem on its coefficients"
+  Matrix.charpoly_degree_eq_dim: "the form of Matrix.charpoly_natDegree_eq_dim with the degree in place of the natural degree"
 families: []
 requires: [V07.C04]
 reads_with: ["MIL"]
@@ -258,6 +262,8 @@ The matrix $X I - A$ is lower triangular, so $\chi_A = (X - 2)(X - 3)^2$. For $\
 ### The library around it
 
 The eigenspaces are in `Mathlib.LinearAlgebra.Eigenspace.Basic`, and the results over an algebraically closed field are in `Mathlib.LinearAlgebra.Eigenspace.Triangularizable`. A matrix `A` has eigenvalues through its linear map `Matrix.toLin' A`. The spectrum of an element of an algebra, `spectrum R a`, is a related notion for operators on infinite dimensional spaces, and `Module.End.hasEigenvalue_iff_mem_spectrum` connects the two in finite dimension. The semisimple and diagonalizable endomorphisms are in `Mathlib.LinearAlgebra.Semisimple`.
+
+- `Matrix.charpoly_degree_eq_dim`: over a nontrivial ring, `M.charpoly.degree = Fintype.card n`, the degree part of the theorem on the coefficients.
 
 Common errors of a learner:
 

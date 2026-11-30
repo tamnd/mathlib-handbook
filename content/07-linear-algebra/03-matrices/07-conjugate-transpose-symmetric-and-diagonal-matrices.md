@@ -9,6 +9,8 @@ modules:
 explains:
   E2: [Matrix.conjTranspose, Matrix.conjTranspose_mul, Matrix.conjTranspose_list_prod, Matrix.star_eq_conjTranspose, Matrix.IsSymm, Matrix.isSymm_fromBlocks_iff, Matrix.IsSymm.dotProduct_mulVec_comm, Matrix.IsDiag, Matrix.IsDiag.diagonal_diag, Matrix.HasOrthogonalRows]
   E1: auto
+lower:
+  Matrix.IsDiag: "a predicate for the image of Matrix.diagonal, see Matrix.IsDiag.diagonal_diag"
 families: []
 requires: [V02, V03, V05]
 reads_with: []

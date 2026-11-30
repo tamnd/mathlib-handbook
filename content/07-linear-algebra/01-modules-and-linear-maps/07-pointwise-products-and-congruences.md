@@ -14,6 +14,8 @@ modules:
 explains:
   E2: [Submodule.add_eq_sup, Submodule.mem_smul_pointwise_iff_exists, Submodule.set_smul_le_iff, Submodule.map₂, Submodule.map₂_span_span, ModuleCon, ModuleCon.quotientKerEquivOfSurjective, Subbimodule.mk, DirectSum.Gmodule, SModEq]
   E1: auto
+lower:
+  Subbimodule.mk: "the constructor of a subbimodule as a Submodule over TensorProduct R A B, the API of Submodule for bimodules"
 families: []
 requires: [V04, V05]
 reads_with: []

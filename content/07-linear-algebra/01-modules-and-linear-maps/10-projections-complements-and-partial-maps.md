@@ -8,6 +8,9 @@ modules:
 explains:
   E2: [Submodule.prodEquivOfIsCompl, Submodule.projectionOnto, Submodule.projection, Submodule.quotientEquivOfIsCompl, Submodule.isComplEquivProj, LinearMap.IsProj, LinearMap.isIdempotentElem_iff_eq_projection_range_ker, LinearMap.ofIsCompl, LinearMap.fixedSubmodule, LinearPMap]
   E1: auto
+lower:
+  Submodule.projectionOnto: "the first component of Submodule.prodEquivOfIsCompl, a technical form of Submodule.projection with the target p"
+  LinearPMap: "a supporting structure for the extension of linear maps by the lemma of Zorn, used in the theorem of Hahn and Banach"
 families: []
 requires: [V03, V04]
 reads_with: []
