@@ -5,10 +5,30 @@ modules:
   - Mathlib.MeasureTheory.Integral.Bochner.Basic
   - Mathlib.MeasureTheory.Integral.Bochner.L1
   - Mathlib.MeasureTheory.Integral.Bochner.Set
+  - Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 explains:
   E3: [MeasureTheory.integral, MeasureTheory.SimpleFunc.integral, MeasureTheory.L1.integral, MeasureTheory.integral_eq_lintegral_of_nonneg_ae, MeasureTheory.norm_integral_le_integral_norm, MeasureTheory.integral_tendsto_of_tendsto_of_antitone]
-  E2: [MeasureTheory.L1.integralCLM, MeasureTheory.SimpleFunc.integral_eq_sum, MeasureTheory.integral_undef, MeasureTheory.integral_add, MeasureTheory.integral_sub, MeasureTheory.integral_smul, MeasureTheory.integral_congr_ae, MeasureTheory.integral_mono, MeasureTheory.integral_const, MeasureTheory.integral_eq_integral_pos_part_sub_integral_neg_part, MeasureTheory.setIntegral_union, MeasureTheory.integral_indicator]
+  E2: [MeasureTheory.L1.integralCLM, MeasureTheory.SimpleFunc.integral_eq_sum, MeasureTheory.integral_undef, MeasureTheory.integral_add, MeasureTheory.integral_sub, MeasureTheory.integral_smul, MeasureTheory.integral_congr_ae, MeasureTheory.integral_mono, MeasureTheory.integral_const, MeasureTheory.integral_eq_integral_pos_part_sub_integral_neg_part, MeasureTheory.setIntegral_union, MeasureTheory.integral_indicator, LinearIsometry.integral_comp_comm, MeasureTheory.L1.SimpleFunc.integral, MeasureTheory.integral_zero, MeasureTheory.integral_neg, MeasureTheory.Integrable.integral_smul, MeasureTheory.integral_mono_ae, MeasureTheory.integral_nonneg, MeasureTheory.integral_nonneg_of_ae, MeasureTheory.integral_nonpos, MeasureTheory.integral_nonpos_of_ae, MeasureTheory.integral_eq_lintegral_pos_part_sub_lintegral_neg_part, MeasureTheory.integral_biUnion_eq_sum_powerset, MeasureTheory.measureReal_biUnion_eq_sum_powerset]
   E1: auto
+lower:
+  MeasureTheory.integral_add: "one clause of the theorem on linearity and the norm bound, whose E3 name is norm_integral_le_integral_norm"
+  MeasureTheory.integral_sub: "one clause of the theorem on linearity and the norm bound, whose E3 name is norm_integral_le_integral_norm"
+  MeasureTheory.integral_smul: "one clause of the theorem on linearity and the norm bound, whose E3 name is norm_integral_le_integral_norm"
+  MeasureTheory.integral_congr_ae: "one clause of the theorem on linearity and the norm bound, whose E3 name is norm_integral_le_integral_norm"
+  MeasureTheory.integral_mono: "a corollary of integral_eq_lintegral_of_nonneg_ae, which is E3 in this section, with a one line proof"
+  MeasureTheory.integral_mono_ae: "the almost everywhere form of integral_mono, a corollary of integral_eq_lintegral_of_nonneg_ae"
+  MeasureTheory.L1.SimpleFunc.integral: "a construction step of L1.integral, which is E3 in this section"
+  MeasureTheory.integral_zero: "a special case of the linearity of the integral, with a one line proof"
+  MeasureTheory.integral_neg: "a special case of the linearity of the integral, with a one line proof"
+  MeasureTheory.Integrable.integral_smul: "the form of integral_smul for scalars in a normed ring, with integrability as a hypothesis"
+  MeasureTheory.integral_nonneg: "a corollary of integral_eq_lintegral_of_nonneg_ae, which is E3 in this section"
+  MeasureTheory.integral_nonneg_of_ae: "a corollary of integral_eq_lintegral_of_nonneg_ae, which is E3 in this section"
+  MeasureTheory.integral_nonpos: "a corollary of integral_nonneg and integral_neg"
+  MeasureTheory.integral_nonpos_of_ae: "a corollary of integral_nonneg_of_ae and integral_neg"
+  MeasureTheory.integral_eq_lintegral_pos_part_sub_lintegral_neg_part: "a variant of integral_eq_integral_pos_part_sub_integral_neg_part with the two parts written as lower integrals"
+  MeasureTheory.integral_biUnion_eq_sum_powerset: "the inclusion and exclusion formula, a finite computation with indicators from the integrals over sets"
+  MeasureTheory.measureReal_biUnion_eq_sum_powerset: "the case of the constant function 1 of integral_biUnion_eq_sum_powerset"
+  LinearIsometry.integral_comp_comm: "the form of ContinuousLinearMap.integral_comp_comm for an isometry, with no integrability hypothesis"
 families: []
 requires: [V13, V15, V18.C02, V18.C03, V18.C04]
 reads_with: ["MIL"]
@@ -74,6 +94,10 @@ Mathlib runs the construction on the space `α →₁[μ] E` of classes of integ
 <?decl MeasureTheory.L1.integralCLM?>
 :::
 
+**Definition (Integral of a simple class).** A class in $L^1$ is *simple* if it contains a simple integrable function $\varphi$. Its integral is $\int \varphi \, d\mu$, which does not depend on $\varphi$, because two simple functions that are equal almost everywhere have the same integral.
+
+- `MeasureTheory.L1.SimpleFunc.integral`: the integral on the subspace `α →₁ₛ[μ] E` of simple classes, which `L1.integralCLM` extends.
+
 ### Theorems and proofs
 
 **Theorem (Linearity and the norm bound).** For integrable $f, g$ and $c \in \mathbb{R}$, $\int (f + g) \, d\mu = \int f \, d\mu + \int g \, d\mu$ and $\int cf \, d\mu = c \int f \, d\mu$. For all $f$, $\|\int f \, d\mu\| \le \int \|f\| \, d\mu$. If $f = g$ almost everywhere, then $\int f \, d\mu = \int g \, d\mu$.
@@ -94,6 +118,27 @@ For the bound, let $f$ be integrable; otherwise the left side is $0$. The bound 
 <?decl MeasureTheory.integral_congr_ae?>
 :::
 
+**Corollary (Zero, negatives and other scalars).** $\int 0 \, d\mu = 0$ and $\int (-f) \, d\mu = -\int f \, d\mu$ for every $f$. If a normed ring $R$ acts on $E$ with $\|c v\| \le \|c\| \|v\|$, compatibly with the real scalars, then $\int c f \, d\mu = c \int f \, d\mu$ for $c \in R$ and integrable $f$.
+
+*Proof.* The zero function is simple with integral $0$. If $f$ is integrable, so is $-f$, and linearity gives the formula; otherwise neither is integrable and both sides are $0$. For $c \in R$, the map $v \mapsto c v$ is a continuous real linear map, so it commutes with the integral of an integrable function, by the rule for continuous linear maps below. $\square$
+
+- `MeasureTheory.integral_zero`, `MeasureTheory.integral_neg`: the first two claims.
+- `MeasureTheory.Integrable.integral_smul`: the third claim.
+
+The integral commutes with continuous linear maps: for integrable $f$, $\int L(f(x)) \, d\mu(x) = L(\int f \, d\mu)$, by the same approximation, because $L$ maps simple functions to simple functions and $\int \|L f - L \psi_n\| \, d\mu \le \|L\| \int \|f - \psi_n\| \, d\mu$. Section 9 of this chapter states this rule. For an isometry the integrability hypothesis can go.
+
+**Proposition (Linear isometries).** Let $E$ and $F$ be Banach spaces and $L : E \to F$ a linear isometry. Then $\int L(f(x)) \, d\mu(x) = L(\int f \, d\mu)$ for every $f : X \to E$.
+
+*Proof.* If $f$ is integrable, this is the rule for continuous linear maps. Suppose that $f$ is not integrable, so the right side is $L(0) = 0$. The image $L(E)$ is complete, so it is closed in $F$, and the inverse $L^{-1} : L(E) \to E$ is continuous. If $L \circ f$ were almost everywhere strongly measurable, then so would be $f = L^{-1} \circ (L \circ f)$. Also $\|L(f(x))\| = \|f(x)\|$. So $L \circ f$ is integrable if and only if $f$ is, and the left side is $0$ too. $\square$
+
+::: mathlib
+`LinearIsometry.integral_comp_comm` · `Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap`
+
+For `L : E →ₗᵢ[𝕜] F` over `ℝ` or `ℂ` (the class `RCLike 𝕜`) and complete `E` and `F`, `∫ x, L (φ x) ∂μ = L (∫ x, φ x ∂μ)` with no hypothesis on `φ`. The rule for continuous linear maps is `ContinuousLinearMap.integral_comp_comm`, which asks `Integrable φ μ`.
+
+<?decl LinearIsometry.integral_comp_comm?>
+:::
+
 **Theorem (Real functions).** Let $f : X \to \mathbb{R}$ be integrable with $f \ge 0$ almost everywhere. Then $\int f \, d\mu$ is the real number $\int f \, d\mu$ of Chapter 4. For every integrable real $f$, $\int f \, d\mu = \int f^+ \, d\mu - \int f^- \, d\mu$, with $f^+ = \max(f, 0)$ and $f^- = \max(-f, 0)$.
 
 *Proof.* Change $f$ on a null set so that $f \ge 0$ everywhere. Take $\psi_n$ from the lemma and replace it by $\psi_n^+$. Since $f \ge 0$, $|f - \psi_n^+| \le |f - \psi_n|$, so $\psi_n^+$ also approximates $f$. For a simple $\varphi \ge 0$ with finite values, the two integrals are the same sum $\sum_v v \, \mu(\{\varphi = v\})$. Let $I$ be the integral of Chapter 4. Additivity there gives $I(f) \le I(\psi_n^+) + I(|f - \psi_n^+|)$ and $I(\psi_n^+) \le I(f) + I(|f - \psi_n^+|)$. All terms are finite, so $|I(f) - I(\psi_n^+)| \le I(|f - \psi_n^+|) \to 0$. Hence $\int \psi_n^+ \, d\mu = I(\psi_n^+) \to I(f)$. The formula with $f^+$ and $f^-$ follows from $f = f^+ - f^-$ and linearity. $\square$
@@ -112,6 +157,15 @@ For the bound, let $f$ be integrable; otherwise the left side is $0$. The bound 
 <?decl MeasureTheory.integral_mono?>
 :::
 
+**Corollary (Sign of the integral).** Let $f, g : X \to \mathbb{R}$. If $f \ge 0$ almost everywhere, then $\int f \, d\mu \ge 0$, and if $f \le 0$ almost everywhere, then $\int f \, d\mu \le 0$, with no integrability hypothesis. If $f$ and $g$ are integrable and $f \le g$ almost everywhere, then $\int f \, d\mu \le \int g \, d\mu$.
+
+*Proof.* If $f$ is not integrable, $\int f \, d\mu = 0$. Otherwise the theorem on real functions gives $\int f \, d\mu = I(f) \ge 0$ when $f \ge 0$ almost everywhere. For $f \le 0$, apply this to $-f$. For the last claim, apply it to $g - f$ and use linearity. $\square$
+
+- `MeasureTheory.integral_nonneg_of_ae`, `MeasureTheory.integral_nonneg`: the first claim, almost everywhere and at every point.
+- `MeasureTheory.integral_nonpos_of_ae`, `MeasureTheory.integral_nonpos`: the second claim.
+- `MeasureTheory.integral_mono_ae`: the third claim.
+- `MeasureTheory.integral_eq_lintegral_pos_part_sub_lintegral_neg_part`: the formula $\int f \, d\mu = \int f^+ \, d\mu - \int f^- \, d\mu$ of the theorem, with the two parts as integrals of Chapter 4.
+
 **Proposition (Integrals over sets).** Write $\int_A f \, d\mu$ for $\int f \, d(\mu|_A)$. For measurable $A$, $\int_A f \, d\mu = \int f \mathbf{1}_A \, d\mu$. For disjoint measurable $A, B$ and $f$ integrable on both, $\int_{A \cup B} f \, d\mu = \int_A f \, d\mu + \int_B f \, d\mu$.
 
 *Proof.* For simple $f$ both claims are identities of finite sums, since $\mu|_A(\{f = v\}) = \mu(\{f \mathbf{1}_A = v\})$ for $v \ne 0$ and $\mu|_{A \cup B} = \mu|_A + \mu|_B$. The approximating sequences of the lemma pass both identities to the limit. $\square$
@@ -125,6 +179,15 @@ For the bound, let $f$ be integrable; otherwise the left side is $0$. The bound 
 <?decl MeasureTheory.integral_indicator?>
 <?decl MeasureTheory.integral_const?>
 :::
+
+**Proposition (Inclusion and exclusion).** Let $A_1, \dots, A_n$ be measurable, $f$ integrable on each $A_i$, and $A_T = \bigcap_{i \in T} A_i$. Then
+$$\int_{A_1 \cup \dots \cup A_n} f \, d\mu = \sum_{\emptyset \ne T \subseteq \{1, \dots, n\}} (-1)^{|T| + 1} \int_{A_T} f \, d\mu.$$
+If $\mu(A_i) < \infty$ for all $i$, then $\mu(A_1 \cup \dots \cup A_n) = \sum_T (-1)^{|T| + 1} \mu(A_T)$.
+
+*Proof.* Expand the product $1 - \mathbf{1}_{A_1 \cup \dots \cup A_n} = \prod_i (1 - \mathbf{1}_{A_i})$ to get $\mathbf{1}_{A_1 \cup \dots \cup A_n} = \sum_T (-1)^{|T| + 1} \mathbf{1}_{A_T}$. Multiply by $f$ and integrate; each $f \mathbf{1}_{A_T}$ is integrable, since $A_T \subseteq A_i$ for $i \in T$. The second claim is the case $f = 1$. $\square$
+
+- `MeasureTheory.integral_biUnion_eq_sum_powerset`: the first claim.
+- `MeasureTheory.measureReal_biUnion_eq_sum_powerset`: the second claim, with `μ.real`.
 
 **Theorem (Decreasing sequences).** Let $f_n, F : X \to \mathbb{R}$ be integrable. Suppose that for almost every $x$ the sequence $f_n(x)$ decreases and tends to $F(x)$. Then $\int f_n \, d\mu \to \int F \, d\mu$.
 

@@ -10,8 +10,11 @@ modules:
   - Mathlib.MeasureTheory.Function.AEEqOfIntegral
   - Mathlib.MeasureTheory.Function.AEEqOfLIntegral
 explains:
-  E2: [MeasureTheory.setIntegral_condExp, MeasureTheory.integral_condExp, MeasureTheory.condExp_condExp_of_le, MeasureTheory.ae_eq_condExp_of_forall_setIntegral_eq, MeasureTheory.condExpL2, MeasureTheory.condExpL1CLM, MeasureTheory.lpMeas, MeasureTheory.lpMeasToLpTrimLie, MeasureTheory.ae_eq_of_forall_setIntegral_eq_of_sigmaFinite]
+  E2: [MeasureTheory.setIntegral_condExp, MeasureTheory.integral_condExp, MeasureTheory.condExp_condExp_of_le, MeasureTheory.condExpL2, MeasureTheory.condExpL1CLM, MeasureTheory.lpMeas, MeasureTheory.lpMeasToLpTrimLie, MeasureTheory.ae_eq_of_forall_setIntegral_eq_of_sigmaFinite]
   E1: auto
+lower:
+  MeasureTheory.condExpL2: "the first step of the construction of condExp, the orthogonal projection on L2, which the final definition hides"
+  MeasureTheory.ae_eq_of_forall_setIntegral_eq_of_sigmaFinite: "the form of Integrable.ae_eq_of_forall_setIntegral_eq for a σ-finite measure and functions that are only integrable on sets of finite measure"
 families: []
 requires: [V18.C02, V18.C04, V18.C05, V18.C07]
 reads_with: []
@@ -69,7 +72,7 @@ Linearity holds almost everywhere. The lemma `MeasureTheory.condExp_add` needs b
 
 The usual way to compute a conditional expectation is to guess it and check the defining property. The lemma `MeasureTheory.ae_eq_condExp_of_forall_setIntegral_eq` does this. It takes a function $g$ that is $m$-strongly measurable up to a null set and has
 $$\int_s g \, d\mu = \int_s f \, d\mu$$
-for every $m$-measurable set $s$ of finite measure. It also needs $g$ integrable on those sets. Then $g = \mu[f \mid m]$ almost everywhere.
+for every $m$-measurable set $s$ of finite measure. It also needs $g$ integrable on those sets. Then $g = \mu[f \mid m]$ almost everywhere. Section 3 of this chapter states and proves this uniqueness theorem.
 
 The proof rests on lemmas of the file `Mathlib.MeasureTheory.Function.AEEqOfIntegral`. They say that a function is determined by its integrals over measurable sets.
 
@@ -81,6 +84,12 @@ The proof rests on lemmas of the file `Mathlib.MeasureTheory.Function.AEEqOfInte
 | `MeasureTheory.ae_eq_zero_of_forall_dual` | a function with values in a normed space is zero a.e. when every continuous linear form of it is zero a.e. |
 | `MeasureTheory.ae_eq_zero_of_forall_setIntegral_isCompact_eq_zero` | on a locally compact space, integrals over compact sets suffice |
 
+Section 5 of this chapter proves these results. The σ-finite form has its statement here.
+
+**Proposition (Uniqueness on a σ-finite space).** Let $\mu$ be σ-finite, let $E$ be a Banach space, and let $f, g : \alpha \to E$ be integrable on each measurable set of finite measure, with equal integrals there. Then $f = g$ $\mu$-almost everywhere.
+
+*Proof idea.* Write $\alpha = t_1 \cup t_2 \cup \dots$ with $\mu(t_n) < \infty$. The functions $f \mathbf{1}_{t_n}$ and $g \mathbf{1}_{t_n}$ are integrable, and they have equal integrals over each measurable set $s$, since $s \cap t_n$ has finite measure. Theorem (Integrals over sets determine a function) of Section 5 gives $f = g$ almost everywhere on $t_n$. A countable union of null sets is a null set. $\square$
+
 The lemma `MeasureTheory.ae_eq_zero_of_forall_setIntegral_eq_of_finStronglyMeasurable_trim` is the form for a sub-σ-algebra. It only tests sets of $m$, and it needs $f$ finitely strongly measurable for `μ.trim hm`.
 
 The file `Mathlib.MeasureTheory.Function.AEEqOfLIntegral` has the same results for functions with values in $[0, \infty]$. The lemma `MeasureTheory.ae_eq_of_forall_setLIntegral_eq_of_sigmaFinite` is the version for lower integrals. The lemma `MeasureTheory.withDensity_eq_iff` says that two densities give the same measure if and only if they are equal almost everywhere. The lemma `MeasureTheory.lintegral_eq_lintegral_of_isPiSystem` reduces the test to a π-system that generates the σ-algebra.
@@ -88,6 +97,10 @@ The file `Mathlib.MeasureTheory.Function.AEEqOfLIntegral` has the same results f
 #### Step one: the orthogonal projection on $L^2$
 
 The space `MeasureTheory.lpMeas F 𝕜 m p μ` is the submodule of `Lp F p μ` of classes that have an $m$-strongly measurable representative. The lemma `MeasureTheory.mem_lpMeas_iff_aestronglyMeasurable` states the membership condition. The linear isometry `MeasureTheory.lpMeasToLpTrimLie` identifies this submodule with `Lp F p (μ.trim hm)`. Since that space is complete, so is the submodule, and `MeasureTheory.isComplete_aestronglyMeasurable` states this. This is where the seminorms of `μ.trim hm` from Chapter 7 enter.
+
+**Definition (Conditional expectation on $L^2$).** Let $E$ be a Hilbert space over $\mathbb{K}$ and $m \le m_0$. The conditional expectation on $L^2$ is the orthogonal projection of $L^2(\mu; E)$ onto the closed subspace of classes with an $m$-strongly measurable representative.
+
+This projection is the first step of the construction. It gives the defining property at once: for $s \in m$ of finite measure, each indicator $c \mathbf{1}_s$ is in the subspace, so the difference between a class and its projection is orthogonal to it, and the integrals over $s$ agree.
 
 A closed submodule of a Hilbert space has an orthogonal projection. The map `MeasureTheory.condExpL2 E 𝕜 hm` is the orthogonal projection of `Lp E 2 μ` onto `lpMeas E 𝕜 m 2 μ`. It is a continuous linear map of norm at most one. The lemma `MeasureTheory.inner_condExpL2_left_eq_right` says that it is self adjoint. The lemma `MeasureTheory.condExpL2_indicator_of_measurable` says that it fixes the indicator of a set in $m$.
 
@@ -103,7 +116,7 @@ The function `MeasureTheory.condExpL1 hm μ f` applies this map to the class of 
 
 The continuity of `condExpL1CLM` gives limit theorems. The lemma `MeasureTheory.tendsto_condExpL1_of_dominated_convergence` is a dominated convergence theorem: if $f_n \to f$ almost everywhere with an integrable bound, the classes `condExpL1 hm μ (f n)` converge in $L^1$ to the class for $f$. The lemma `MeasureTheory.tendsto_condExp_unique` identifies the limit of conditional expectations. The lemma `MeasureTheory.condExp_tsum` treats series with $\sum_i \int \|f_i\| \, d\mu < \infty$. The lemma `ContinuousLinearMap.comp_condExp_comm` says that a continuous linear map commutes with the conditional expectation.
 
-For induction on $L^p$, `MeasureTheory.Lp.induction_stronglyMeasurable` proves a property for all classes of $L^p$ with $p < \infty$ that have an $m$-strongly measurable representative, from indicators of sets in $m$, sums and closedness. This is the standard pattern for statements about $m$-measurable functions in $L^p$.
+For induction on $L^p$, Section 5 of this chapter states the principle `MeasureTheory.Lp.induction_stronglyMeasurable`. It proves a property for all classes of $L^p$ with $p < \infty$ that have an $m$-strongly measurable representative, from indicators of sets in $m$, sums and closedness. This is the standard pattern for statements about $m$-measurable functions in $L^p$.
 
 #### Common errors
 

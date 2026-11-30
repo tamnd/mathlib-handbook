@@ -16,6 +16,10 @@ explains:
   E3: [MeasureTheory.Measure.IsAddHaarMeasure, MeasureTheory.Measure.addHaarMeasure, MeasureTheory.Measure.addHaarMeasure_unique, MeasureTheory.Measure.isAddLeftInvariant_eq_smul, MeasureTheory.Measure.addHaar_image_linearMap, MeasureTheory.Measure.addHaar_smul, Real.volume_Icc_pi, Real.map_matrix_volume_pi_eq_smul_volume_pi, InnerProductSpace.volume_ball]
   E2: [Real.volume_pi_Ioo, Real.volume_pi_Ioc, Real.volume_preserving_transvectionStruct, Real.smul_map_diagonal_volume_pi, Real.map_linearMap_volume_pi_eq_smul_volume_pi, MeasureTheory.Measure.addHaar_preimage_linearMap, MeasureTheory.Measure.map_linearMap_addHaar_eq_smul_addHaar, MeasureTheory.Measure.addHaar_ball, MeasureTheory.Measure.addHaar_closedBall, MeasureTheory.Measure.addHaar_submodule, MeasureTheory.Measure.addHaar_affineSubspace, MeasureTheory.Measure.addHaar_sphere, MeasureTheory.Measure.addHaar_parallelepiped, MeasureTheory.Measure.haarMeasure_unique, MeasureTheory.Measure.addHaarMeasure_self, MeasureTheory.Measure.addHaarScalarFactor, MeasureTheory.Measure.haar.haarContent, MeasureTheory.Measure.haar.index, MeasureTheory.Measure.IsAddLeftInvariant, MeasureTheory.measure_preimage_add, Module.Basis.addHaar, Module.Basis.parallelepiped, measureSpaceOfInnerProductSpace, OrthonormalBasis.volume_parallelepiped, EuclideanSpace.volume_ball]
   E1: auto
+lower:
+  MeasureTheory.Measure.haarMeasure_unique: "the multiplicative form of addHaarMeasure_unique, which this section treats at E3, with the same proof"
+  Module.Basis.parallelepiped: "a construction step: the compact set with nonempty interior that normalizes Module.Basis.addHaar"
+  Module.Basis.addHaar: "a normalization of addHaarMeasure by a parallelepiped, used to define the volume of an inner product space"
 families: []
 requires: [V07, V13, V18.C01, V18.C02]
 reads_with: ["MIL"]
@@ -138,6 +142,19 @@ Uniqueness on a second countable group: a σ-finite left invariant `μ` equals `
 
 <?decl MeasureTheory.Measure.addHaarMeasure_unique?>
 :::
+
+**Corollary (Uniqueness in multiplicative groups).** Let $G$ be a second countable locally compact Hausdorff group, written multiplicatively, let $K_0 \subseteq G$ be compact with nonempty interior, and let $\mu$ be a σ-finite Borel measure on $G$ with $\mu(gA) = \mu(A)$ for all $g$ and $A$. Then $\mu = \mu(K_0)\,\mu_{K_0}$, where $\mu_{K_0}$ is the Haar measure that gives $K_0$ the value $1$.
+
+*Proof idea.* The proof of the additive statement above uses only the group law, the topology and invariance, so it applies with $gA$ in place of $x + A$. In Mathlib the multiplicative statement is the source, and the additive one is its translation. $\square$
+
+- `MeasureTheory.Measure.haarMeasure_unique`: the corollary, with `μ = μ K₀ • haarMeasure K₀`.
+
+**Definition (The Haar measure of a basis).** Let $E$ be a finite dimensional real normed space with a basis $b = (b_1, \dots, b_n)$. The *parallelepiped* of $b$ is
+$$P_b = \{t_1 b_1 + \dots + t_n b_n : 0 \le t_i \le 1\}.$$
+It is the image of $[0, 1]^n$ under the linear isomorphism $t \mapsto \sum_i t_i b_i$, which is a homeomorphism, so $P_b$ is compact with nonempty interior. The *Haar measure of $b$* is the additive Haar measure normalized by $P_b$: it gives $P_b$ the value $1$. For the standard basis of $\mathbb{R}^n$, $P_b = [0, 1]^n$, and Theorem 1 gives that the Haar measure of $b$ is $\lambda_n$.
+
+- `Module.Basis.parallelepiped`: the set $P_b$, as an element of `PositiveCompacts E`.
+- `Module.Basis.addHaar`: the measure `addHaarMeasure b.parallelepiped`.
 
 **Theorem 5 (Vitali).** There is a subset of $[0, 1]$ that is not Lebesgue measurable.
 

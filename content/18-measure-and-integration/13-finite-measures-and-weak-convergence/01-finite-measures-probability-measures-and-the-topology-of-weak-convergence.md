@@ -12,6 +12,9 @@ modules:
 explains:
   E2: [MeasureTheory.FiniteMeasure, MeasureTheory.ProbabilityMeasure, MeasureTheory.FiniteMeasure.testAgainstNN, MeasureTheory.FiniteMeasure.tendsto_iff_forall_integral_tendsto, MeasureTheory.FiniteMeasure.toWeakDualBCNN, MeasureTheory.FiniteMeasure.normalize, MeasureTheory.ext_of_forall_mem_subalgebra_integral_eq_of_polish, MeasureTheory.FiniteMeasure.prod, MeasureTheory.isEmbedding_diracProba, BoundedContinuousFunction.integrable]
   E1: auto
+lower:
+  MeasureTheory.FiniteMeasure.tendsto_iff_forall_integral_tendsto: "the form for finite measures of MeasureTheory.ProbabilityMeasure.tendsto_iff_forall_integral_tendsto, which Section 5 proves"
+  MeasureTheory.FiniteMeasure.normalize: "the API of MeasureTheory.FiniteMeasure: it turns a nonzero finite measure into a probability measure"
 families: []
 requires: [V13, V16, V18.C02, V18.C04, V18.C05, V18.C06]
 reads_with: []
@@ -48,13 +51,19 @@ A term of `MeasureTheory.FiniteMeasure Ω` is a measure together with a proof th
 
 The type `MeasureTheory.ProbabilityMeasure Ω` has the measures with $\mu(\Omega) = 1$. There is no addition on it, but there is the image under a measurable map, `MeasureTheory.ProbabilityMeasure.map`. The map `MeasureTheory.ProbabilityMeasure.toFiniteMeasure` forgets that the mass is $1$. In the other direction, a nonzero finite measure has a normalized form, `MeasureTheory.FiniteMeasure.normalize`, and every finite measure is its mass times its normalization, `MeasureTheory.FiniteMeasure.self_eq_mass_smul_normalize`. For a measure with an instance `MeasureTheory.IsProbabilityMeasure`, the term of the new type is `MeasureTheory.Measure.toProbabilityMeasure`.
 
+**Definition (Normalization).** Let $\mu$ be a finite measure on $\Omega$ with $\mu(\Omega) \ne 0$. Its *normalization* is the probability measure $\mu / \mu(\Omega)$, with the value $\mu(A) / \mu(\Omega)$ on a measurable set $A$. It reduces questions on finite measures to questions on probability measures, since $\mu$ is its mass times its normalization. For $\mu = 0$ the library takes a point mass, so the theorems on the normalization have the hypothesis $\mu \ne 0$.
+
 #### The topology of weak convergence
 
 The topology on `MeasureTheory.FiniteMeasure Ω` is induced by the pairing with nonnegative bounded continuous functions. The pairing `MeasureTheory.FiniteMeasure.testAgainstNN μ f` is $\int f \, d\mu$ for $f : \Omega \to \mathbb{R}_{\ge 0}$ bounded and continuous, as an element of `ℝ≥0`. It is Lipschitz in $f$ with the constant $\mu(\Omega)$, `MeasureTheory.FiniteMeasure.testAgainstNN_lipschitz`. The map `MeasureTheory.FiniteMeasure.toWeakDualBCNN` sends $\mu$ to this pairing, an element of a weak dual space, and the topology is the topology induced by this map. The map is injective and an embedding, `MeasureTheory.FiniteMeasure.isEmbedding_toWeakDualBCNN`.
 
 The convergence in this topology is weak convergence. The criterion `MeasureTheory.FiniteMeasure.tendsto_iff_forall_integral_tendsto` says that $\mu_n \to \mu$ if and only if $\int f \, d\mu_n \to \int f \, d\mu$ for every real bounded continuous $f$. The variants with nonnegative functions and lower integrals are `MeasureTheory.FiniteMeasure.tendsto_iff_forall_lintegral_tendsto` and `MeasureTheory.FiniteMeasure.tendsto_iff_forall_testAgainstNN_tendsto`, and the one with values in $\mathbb{C}$ is `MeasureTheory.FiniteMeasure.tendsto_iff_forall_integral_rclike_tendsto`. The mass is continuous, `MeasureTheory.FiniteMeasure.continuous_mass`, since the constant $1$ is a test function. The image under a continuous map is continuous, `MeasureTheory.FiniteMeasure.continuous_map`, since $f \circ g$ is bounded and continuous when $f$ is.
 
-The type `MeasureTheory.ProbabilityMeasure Ω` has the topology induced from finite measures, and `MeasureTheory.ProbabilityMeasure.tendsto_iff_forall_integral_tendsto` is the same criterion. Section 5 of this chapter proves the criterion in full. Normalization is continuous where the mass is not $0$: `MeasureTheory.FiniteMeasure.tendsto_normalize_iff_tendsto` says that $\mu_n \to \mu$ if and only if the masses and the normalized measures converge.
+**Proposition.** Let $\mu_i$ and $\mu$ be finite measures on $\Omega$ and $L$ a filter. Then $\mu_i \to \mu$ along $L$ if and only if $\int g \, d\mu_i \to \int g \, d\mu$ along $L$ for every bounded continuous $g : \Omega \to \mathbb{R}$.
+
+*Proof idea.* The topology is defined by the integrals of the nonnegative bounded continuous functions, and each real $g$ is $g^+ - g^-$ with two such functions. Section 5 of this chapter gives the full proof.
+
+The type `MeasureTheory.ProbabilityMeasure Ω` has the topology induced from finite measures, and `MeasureTheory.ProbabilityMeasure.tendsto_iff_forall_integral_tendsto` is the same criterion. Section 5 of this chapter proves the criterion in full. Normalization is continuous where the mass is not $0$: `MeasureTheory.FiniteMeasure.tendsto_normalize_iff_tendsto` says that $\mu_n \to \mu$ if and only if the masses and the normalized measures converge. Section 9 of this chapter proves this and the continuity of the image under a continuous map in full.
 
 #### Uniqueness from integrals
 

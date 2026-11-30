@@ -63,7 +63,7 @@ The file `Mathlib.MeasureTheory.Measure.Haar.DistribChar` does the same for a gr
 
 The file `Mathlib.MeasureTheory.Measure.Haar.Quotient` treats a countable subgroup $\Gamma$ of a group $G$ with a fundamental domain $\mathcal{F}$ for the action of $\Gamma$ by right multiplication. The predicate is `MeasureTheory.IsFundamentalDomain`, and Section 2 treats it. A measure $\mu$ on $G/\Gamma$ agrees with the measure of preimages when $\mu(V) = \nu(\pi^{-1}(V) \cap \mathcal{F})$ for each measurable set $V$; this is the class `MeasureTheory.QuotientMeasureEqMeasurePreimage`. Then the projection $\pi$ is measure preserving from $\nu$ restricted to $\mathcal{F}$, `measurePreserving_quotientGroup_mk_of_QuotientMeasureEqMeasurePreimage`.
 
-For a normal subgroup, the quotient measure of a left invariant measure is left invariant, `MeasureTheory.QuotientMeasureEqMeasurePreimage.mulInvariantMeasure_quotient`, and the quotient of a Haar measure with finite covolume is a Haar measure on $G/\Gamma$, `MeasureTheory.QuotientMeasureEqMeasurePreimage.haarMeasure_quotient`. The integration formula is `QuotientGroup.integral_eq_integral_automorphize`: for an integrable $f$ on $G$,
+For a normal subgroup, the quotient measure of a left invariant measure is left invariant, `MeasureTheory.QuotientMeasureEqMeasurePreimage.mulInvariantMeasure_quotient`, and the quotient of a Haar measure with finite covolume is a Haar measure on $G/\Gamma$, `MeasureTheory.QuotientMeasureEqMeasurePreimage.haarMeasure_quotient`. Section 7 of this chapter proves these results and their converse. The integration formula is `QuotientGroup.integral_eq_integral_automorphize`: for an integrable $f$ on $G$,
 
 $$\int_G f \, d\nu = \int_{G/\Gamma} \sum_{\gamma \in \Gamma} f(x \gamma) \, d\mu(x).$$
 

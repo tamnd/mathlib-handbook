@@ -66,7 +66,7 @@ For two functions $f$ and $g$ of bounded variation on $\mathbb{R}$, Section 3 gi
 
 $$\int_{[a, b]} B(f(x^+), dg) = B(f(b^+), g(b^+)) - B(f(a^-), g(a^-)) - \int_{[a, b]} B(df, g(x^-)).$$
 
-The limits matter at the common jumps of $f$ and $g$: one integral uses right limits and the other left limits. The same formula holds for the other kinds of intervals, for example `BoundedVariationOn.setIntegral_Ioc_rightLim_vectorMeasure_eq_sub`. The proof shows that the measure of the product $B(f, g)$ is $B(df, g^+) + B(f^-, dg)$, `BoundedVariationOn.vectorMeasure_bilinear_comp_eq`, and compares the two measures on intervals, `MeasureTheory.VectorMeasure.ext_of_Icc`.
+The limits matter at the common jumps of $f$ and $g$: one integral uses right limits and the other left limits. The same formula holds for the other kinds of intervals, for example `BoundedVariationOn.setIntegral_Ioc_rightLim_vectorMeasure_eq_sub`. The proof shows that the measure of the product $B(f, g)$ is $B(df, g^+) + B(f^-, dg)$, `BoundedVariationOn.vectorMeasure_bilinear_comp_eq`, and compares the two measures on intervals, `MeasureTheory.VectorMeasure.ext_of_Icc`. Section 8 of this chapter proves the formula with $f(x^-)$ and $g(x^+)$ and the product rule in full.
 
 #### Products and the theorem of Fubini
 

@@ -11,7 +11,7 @@ modules:
   - Mathlib.MeasureTheory.Group.LIntegral
   - Mathlib.MeasureTheory.Group.Prod
 explains:
-  E2: [MeasureTheory.smulInvariantMeasure_tfae, MeasureTheory.measure_smul, MeasureTheory.measurePreserving_smul, MulAction.aestabilizer, MeasureTheory.integral_mul_left_eq_self, MeasureTheory.lintegral_mul_left_eq_self, MeasureTheory.measurePreserving_prod_mul, MeasureTheory.measure_mul_measure_eq, MeasureTheory.absolutelyContinuous_of_isMulLeftInvariant, MeasureTheory.Measure.modularCharacter]
+  E2: [MeasureTheory.smulInvariantMeasure_tfae, MeasureTheory.measure_smul, MeasureTheory.measurePreserving_smul, MulAction.aestabilizer, MeasureTheory.integral_mul_left_eq_self, MeasureTheory.lintegral_mul_left_eq_self, MeasureTheory.measurePreserving_prod_mul, MeasureTheory.measure_mul_measure_eq, MeasureTheory.absolutelyContinuous_of_isMulLeftInvariant]
   E1: auto
 families: []
 requires: [V13, V18.C02, V18.C03, V18.C04, V18.C05, V18.C06]
@@ -87,7 +87,7 @@ The same tricks prove absolute continuity results. Two left invariant measures h
 
 #### The modular character
 
-A left Haar measure need not be right invariant. For each $g$, the image of $\mu$ under $x \mapsto x g$ is left invariant again, so it is a multiple of $\mu$ by uniqueness. The function `MeasureTheory.Measure.modularCharacterFun` gives this multiple. The lemma `MeasureTheory.Measure.map_right_mul_eq_modularCharacterFun_smul` states `map (· * g) μ = modularCharacterFun g • μ` for an inner regular Haar measure. The multiple does not depend on the choice of $\mu$. The homomorphism `MeasureTheory.Measure.modularCharacter` from `G` to `NNReal` packages it, with `MeasureTheory.Measure.modularCharacterFun_map_mul` as the main step. Its values are positive, by `MeasureTheory.Measure.modularCharacterFun_pos`. A group is unimodular when the character is trivial, for example every abelian group and every compact group.
+A left Haar measure need not be right invariant. For each $g$, the image of $\mu$ under $x \mapsto x g$ is left invariant again, so it is a multiple of $\mu$ by uniqueness. The function `MeasureTheory.Measure.modularCharacterFun` gives this multiple. The lemma `MeasureTheory.Measure.map_right_mul_eq_modularCharacterFun_smul` states `map (· * g) μ = modularCharacterFun g • μ` for an inner regular Haar measure. The multiple does not depend on the choice of $\mu$. The homomorphism `MeasureTheory.Measure.modularCharacter` from `G` to `NNReal` packages it, with `MeasureTheory.Measure.modularCharacterFun_map_mul` as the main step. Its values are positive, by `MeasureTheory.Measure.modularCharacterFun_pos`. A group is unimodular when the character is trivial, for example every abelian group and every compact group. Section 7 of this chapter defines the modular character in full and proves these properties.
 
 #### The circle
 

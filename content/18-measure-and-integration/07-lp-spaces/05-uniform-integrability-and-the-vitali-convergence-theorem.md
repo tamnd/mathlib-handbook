@@ -7,6 +7,11 @@ modules:
 explains:
   E2: [MeasureTheory.UnifIntegrable, MeasureTheory.UnifTight, MeasureTheory.tendsto_Lp_finite_of_tendsto_ae, MeasureTheory.tendstoInMeasure_iff_tendsto_Lp_finite, MeasureTheory.uniformIntegrable_iff]
   E1: auto
+lower:
+  MeasureTheory.UnifIntegrable: "the condition without the bound on the norms; Section 6 treats MeasureTheory.UniformIntegrable, which adds the bound, at E3"
+  MeasureTheory.UnifTight: "the tightness hypothesis of MeasureTheory.tendstoInMeasure_iff_tendsto_Lp, which Section 6 proves at E3"
+  MeasureTheory.tendsto_Lp_finite_of_tendsto_ae: "the form of MeasureTheory.tendstoInMeasure_iff_tendsto_Lp for a finite measure and convergence almost everywhere"
+  MeasureTheory.tendstoInMeasure_iff_tendsto_Lp_finite: "the special case of MeasureTheory.tendstoInMeasure_iff_tendsto_Lp for a finite measure, where every family is uniformly tight"
 families: []
 requires: [V18.C04, V18.C05]
 reads_with: []
@@ -83,6 +88,8 @@ The main results relate convergence in $L^p$ to convergence in measure. On a fin
 | `MeasureTheory.tendstoInMeasure_iff_tendsto_Lp` | any $\mu$: convergence in measure, `UnifIntegrable` and `UnifTight` if and only if convergence in $L^p$ |
 
 All of them need $1 \le p < \infty$ and the strong measurability of each $f_n$. The proof for a finite measure uses the theorem of Egorov of Chapter 5: outside a set of small measure the convergence is uniform, and on the small set uniform integrability controls the seminorm. For a general measure, tightness reduces the problem to a set of finite measure. Section 6 of this chapter proves `MeasureTheory.tendstoInMeasure_iff_tendsto_Lp` in full.
+
+*Proof idea for the finite forms.* On a finite measure space every family is uniformly tight: take $s = X$. So `MeasureTheory.tendstoInMeasure_iff_tendsto_Lp_finite` is the general theorem with the tightness condition removed, and it is Corollary 4 of Section 6. For `MeasureTheory.tendsto_Lp_finite_of_tendsto_ae`, the functions $f_n$ need not be in $L^p$ in advance. The proposition of Section 6 on convergence almost everywhere applies, with tightness from $s = X$. Its proof uses convergence in measure on a set of finite measure, which follows from convergence almost everywhere by Section 3 of Chapter 5. $\square$
 
 The converse direction has its own lemmas. `MeasureTheory.unifIntegrable_of_tendsto_Lp` says that a sequence that converges in $L^p$ is `UnifIntegrable`. For limits, `MeasureTheory.UniformIntegrable.memLp_of_ae_tendsto` and `MeasureTheory.UniformIntegrable.integrable_of_ae_tendsto` say that the limit of a uniformly integrable sequence is in $L^p$ and integrable. They are the form of the lemma of Fatou for this setting.
 

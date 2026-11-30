@@ -4,8 +4,10 @@ kind: api
 modules:
   - Mathlib.MeasureTheory.Measure.Hausdorff
 explains:
-  E2: [MeasureTheory.OuterMeasure.IsMetric.borel_le_caratheodory, MeasureTheory.OuterMeasure.mkMetric'_isMetric, MeasureTheory.Measure.hausdorffMeasure_apply, MeasureTheory.Measure.hausdorffMeasure_zero_or_top, LipschitzWith.hausdorffMeasure_image_le, Isometry.hausdorffMeasure_image, MeasureTheory.hausdorffMeasure_pi_real, MeasureTheory.hausdorffMeasure_segment]
+  E2: [MeasureTheory.OuterMeasure.mkMetric'_isMetric, MeasureTheory.Measure.hausdorffMeasure_apply, MeasureTheory.Measure.hausdorffMeasure_zero_or_top, LipschitzWith.hausdorffMeasure_image_le, Isometry.hausdorffMeasure_image, MeasureTheory.hausdorffMeasure_pi_real, MeasureTheory.hausdorffMeasure_segment]
   E1: auto
+lower:
+  MeasureTheory.Measure.hausdorffMeasure_apply: "the formula of the definition of hausdorffMeasure, which Section 6 treats at E3"
 families: []
 requires: [V13, V18.C01, V18.C02]
 reads_with: []
@@ -30,7 +32,7 @@ The measure exists on each extended metric space, and it needs no group structur
 
 #### Metric outer measures
 
-An outer measure $\mu$ on an extended metric space is metric, `MeasureTheory.OuterMeasure.IsMetric`, when $\mu(s \cup t) = \mu(s) + \mu(t)$ for each two sets $s, t$ at positive distance. The main theorem on these outer measures is `MeasureTheory.OuterMeasure.IsMetric.borel_le_caratheodory`: every Borel set is Carathéodory measurable for a metric outer measure. With the theorem of Carathéodory of Chapter 2, a metric outer measure thus gives a Borel measure. The proof first shows that each closed set $F$ is measurable. For a test set $s$, it splits $s \setminus F$ into the shells of points at distance between $1/(n+1)$ and $1/n$ from $F$. Shells with indices of the same parity are at positive distance from each other, which gives the estimate.
+An outer measure $\mu$ on an extended metric space is metric, `MeasureTheory.OuterMeasure.IsMetric`, when $\mu(s \cup t) = \mu(s) + \mu(t)$ for each two sets $s, t$ at positive distance. The main theorem on these outer measures is `MeasureTheory.OuterMeasure.IsMetric.borel_le_caratheodory`: every Borel set is Carathéodory measurable for a metric outer measure. Section 6 proves it in full. With the theorem of Carathéodory of Chapter 2, a metric outer measure thus gives a Borel measure. The proof first shows that each closed set $F$ is measurable. For a test set $s$, it splits $s \setminus F$ into the shells of points at distance between $1/(n+1)$ and $1/n$ from $F$. Shells with indices of the same parity are at positive distance from each other, which gives the estimate.
 
 The construction of Carathéodory gives a metric outer measure from any function $m$ on sets. For $r > 0$, the outer measure `MeasureTheory.OuterMeasure.mkMetric'.pre m r` is the largest outer measure that is at most $m(t)$ on the sets $t$ of diameter at most $r$. It increases as $r$ decreases to $0$, and `MeasureTheory.OuterMeasure.mkMetric' m` is the limit. This limit is always metric, `MeasureTheory.OuterMeasure.mkMetric'_isMetric`. The reason: if $s$ and $t$ are at distance more than $r$, no set of diameter at most $r$ meets both of them, so the covers of $s \cup t$ split into covers of $s$ and of $t$.
 
@@ -38,7 +40,17 @@ The special case where $m(t)$ depends only on the diameter of $t$ is `MeasureThe
 
 #### The Hausdorff measure
 
-The measure `MeasureTheory.Measure.hausdorffMeasure d` is `MeasureTheory.Measure.mkMetric` for the function $t \mapsto t^d$. The notation is `μH[d]`, open in the namespace MeasureTheory. The formula of the overview is `MeasureTheory.Measure.hausdorffMeasure_apply`. In this formula, the empty sets of a cover count with $0$, also when $d = 0$. A lower bound comes from `MeasureTheory.Measure.le_hausdorffMeasure`: if a measure $\mu$ satisfies $\mu(s) \le (\operatorname{diam} s)^d$ for every set $s$ of small diameter, then $\mu \le \mathcal{H}^d$. Upper bounds come from explicit covers, `MeasureTheory.Measure.hausdorffMeasure_le_liminf_sum`: a sequence of finite covers with diameters that tend to $0$ bounds $\mathcal{H}^d(s)$ by the lower limit of the sums.
+The measure `MeasureTheory.Measure.hausdorffMeasure d` is `MeasureTheory.Measure.mkMetric` for the function $t \mapsto t^d$. The notation is `μH[d]`, open in the namespace MeasureTheory. 
+
+**Proposition (Value of the Hausdorff measure).** For every set $s \subseteq X$, not only for Borel sets,
+$$\mathcal{H}^d(s) = \sup_{r > 0} \inf \Big\{ \sum_n m_d(t_n) : s \subseteq \bigcup_n t_n, \ \operatorname{diam} t_n \le r \Big\},$$
+where $m_d(t) = (\operatorname{diam} t)^d$ for nonempty $t$ and $m_d(\emptyset) = 0$.
+
+*Proof idea.* On a Borel set this is the definition. A measure gives an arbitrary set $s$ the infimum of its values on the Borel sets that contain $s$. A set and its closure have the same diameter, so the covers can use closed sets. For $r = 1/k$, take a closed cover of $s$ whose sum is within $1/k$ of the infimum, and let $B$ be the intersection over $k$ of the unions of these covers. Then $B \supseteq s$ is Borel and has the same value as $s$. $\square$
+
+- `MeasureTheory.Measure.hausdorffMeasure_apply`: the proposition, with `Metric.ediam`.
+
+In this formula, the empty sets of a cover count with $0$, also when $d = 0$. A lower bound comes from `MeasureTheory.Measure.le_hausdorffMeasure`: if a measure $\mu$ satisfies $\mu(s) \le (\operatorname{diam} s)^d$ for every set $s$ of small diameter, then $\mu \le \mathcal{H}^d$. Upper bounds come from explicit covers, `MeasureTheory.Measure.hausdorffMeasure_le_liminf_sum`: a sequence of finite covers with diameters that tend to $0$ bounds $\mathcal{H}^d(s)$ by the lower limit of the sums.
 
 The dependence on $d$ has a jump. The measures decrease in $d$, `MeasureTheory.Measure.hausdorffMeasure_mono`. For $d_1 < d_2$, `MeasureTheory.Measure.hausdorffMeasure_zero_or_top` says that $\mathcal{H}^{d_2}(s) = 0$ or $\mathcal{H}^{d_1}(s) = \infty$. The proof compares the sums: $(\operatorname{diam} t)^{d_2} \le r^{d_2 - d_1} (\operatorname{diam} t)^{d_1}$ when $\operatorname{diam} t \le r$. So there is at most one value of $d$ where $\mathcal{H}^d(s)$ is positive and finite. This critical value is the Hausdorff dimension.
 

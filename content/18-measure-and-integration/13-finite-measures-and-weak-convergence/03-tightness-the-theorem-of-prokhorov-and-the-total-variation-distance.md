@@ -10,6 +10,8 @@ modules:
 explains:
   E2: [MeasureTheory.IsTightMeasureSet, MeasureTheory.isTightMeasureSet_iff_exists_isCompact_measure_compl_le, MeasureTheory.isTightMeasureSet_singleton, MeasureTheory.isTightMeasureSet_iff_tendsto_measure_norm_gt, MeasureTheory.isTightMeasureSet_of_isCompact_closure, MeasureTheory.etvDist, MeasureTheory.tvDist, MeasureTheory.etvDist_eq_lintegral_eNorm_rnDeriv_add_singularPart, MeasureTheory.IsHahnDecomposition.tvDist_eq]
   E1: auto
+lower:
+  MeasureTheory.isTightMeasureSet_of_isCompact_closure: "the converse of isCompact_closure_of_isTightMeasureSet, the half of the theorem of Prokhorov that Section 6 proves, for a complete separable metric space"
 families: []
 requires: [V13, V16, V18.C02, V18.C04, V18.C05, V18.C12]
 reads_with: []
@@ -51,6 +53,10 @@ $$\sup_{\mu \in S} \mu(\{x : \|x\| > r\}) \to 0 \quad (r \to \infty),$$
 The file `Mathlib.MeasureTheory.Measure.Prokhorov` proves the two directions. On a Hausdorff space with the Borel σ-algebra, a tight set of probability measures has a compact closure, `isCompact_closure_of_isTightMeasureSet`. The proof is a compactness argument in the space of finite measures. Let $K_n$ be compact sets and $u_n \to 0$ numbers. The set of finite measures $\mu$ with mass at most $C$ and $\mu(K_n^c) \le u_n$ for every $n$ is compact, `isCompact_setOfPred_finiteMeasure_mass_le_compl_isCompact_le`, if the space is normal or the sets $K_n$ increase. The probability form is `isCompact_setOfPred_probabilityMeasure_mass_eq_compl_isCompact_le`. A tight set of probability measures is in such a set: take $K_n$ with $\mu(K_n^c) \le 1/n$ for all $\mu$ in the set, and replace $K_n$ by $K_1 \cup \dots \cup K_n$ to make the sequence increase. On a compact space this gives `isCompact_setOfPred_finiteMeasure_le_of_compactSpace`: the finite measures of mass at most $C$ form a compact set. So the probability measures on a compact Hausdorff space form a compact space, `instCompactSpaceProbabilityMeasure`. Section 6 of this chapter proves the theorem of Prokhorov in full.
 
 The converse needs more of the space. On a complete separable metric space, a set of probability measures with a compact closure is tight, `MeasureTheory.isTightMeasureSet_of_isCompact_closure`. The proof uses `MeasureTheory.exists_measure_iUnion_gt_of_isCompact_closure`: for an open cover $(U_i)$ of the space and $\varepsilon > 0$, a finite union $U_0 \cup \dots \cup U_k$ has measure larger than $1 - \varepsilon$ for all the measures of the set. With covers by balls of radius $1/m$ and errors $\varepsilon 2^{-m}$, the intersection over $m$ of the finite unions has measure at least $1 - \varepsilon$ for every measure of the set. The closure of this intersection is totally bounded and closed, so it is compact by completeness.
+
+**Proposition.** Let $E$ be a complete separable metric space, and let $S$ be a set of probability measures on $E$ with a compact closure in $P(E)$. Then $S$ is tight.
+
+*Proof idea.* Fix $\varepsilon > 0$. For each $m \ge 1$, the balls of radius $1/m$ with centers in a countable dense set cover $E$, and the compactness of the closure of $S$ gives a finite union $V_m$ of them with $\mu(E \setminus V_m) \le \varepsilon 2^{-m}$ for every $\mu \in S$. The closure $K$ of $\bigcap_m V_m$ is closed and totally bounded, so it is compact, and $\mu(E \setminus K) \le \varepsilon$ for every $\mu \in S$. The details are in Billingsley, *Convergence of probability measures*, Section 5.
 
 #### The total variation distance
 

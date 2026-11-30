@@ -9,6 +9,8 @@ modules:
 explains:
   E2: [MeasureTheory.ConvolutionExistsAt, MeasureTheory.ConvolutionExists, MeasureTheory.convolution_def, HasCompactSupport.continuous_convolution_right, MeasureTheory.integral_convolution, MeasureTheory.convolution_tendsto_right, MeasureTheory.lconvolution, MeasureTheory.Measure.conv, MeasureTheory.integral_conv]
   E1: auto
+lower:
+  MeasureTheory.convolution_tendsto_right: "the limit form of the estimate dist_convolution_le for approximate identities, a tool for approximation by smooth functions"
 families: []
 requires: [V13, V18.C04, V18.C05, V18.C06, V18.C07, V18.C08]
 reads_with: []
@@ -71,6 +73,10 @@ Convolution with a continuous function of compact support gives a continuous fun
 #### Approximate identities
 
 A family $\varphi_i$ of nonnegative functions with integral $1$ whose supports shrink to $0$ is an approximate identity. The lemma `MeasureTheory.dist_convolution_le` is the basic estimate. If the support of $\varphi$ lies in the ball of radius $R$ and $g$ stays within $\varepsilon$ of $z_0$ on the ball of radius $R$ about $x_0$, then $(\varphi * g)(x_0)$ is within $\varepsilon$ of $z_0$. The lemma `MeasureTheory.convolution_tendsto_right` turns this into a limit: if $g$ is continuous at $x_0$, then $(\varphi_i * g)(k_i) \to g(x_0)$ for every family of points $k_i \to x_0$. This is the base of approximation by smooth functions.
+
+**Proposition (Approximate identities).** Let $\mu$ be a translation invariant measure on $G$, let $\varphi_i \ge 0$ with $\int \varphi_i \, d\mu = 1$ and with supports that shrink to $0$ along a filter $l$, and let $g_i(x) \to z_0$ as $i \to l$ and $x \to x_0$. Then $(\varphi_i * g_i)(k_i) \to z_0$ for every family $k_i \to x_0$.
+
+*Proof idea.* Let $\varepsilon > 0$. Choose $\delta > 0$ and a set of $l$ on which $\|g_i(x) - z_0\| \le \varepsilon$ for $\|x - x_0\| < 2\delta$, the support of $\varphi_i$ lies in the ball of radius $\delta$ about $0$, and $\|k_i - x_0\| < \delta$. Then $(\varphi_i * g_i)(k_i) - z_0 = \int \varphi_i(t) (g_i(k_i - t) - z_0) \, d\mu(t)$, since $\int \varphi_i = 1$, and each value $g_i(k_i - t)$ with $\varphi_i(t) \ne 0$ is within $\varepsilon$ of $z_0$. So the norm is at most $\varepsilon$. This is the estimate `MeasureTheory.dist_convolution_le`. $\square$
 
 #### Convolution on the positive half line
 

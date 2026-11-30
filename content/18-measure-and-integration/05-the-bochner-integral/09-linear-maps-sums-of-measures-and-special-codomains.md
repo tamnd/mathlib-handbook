@@ -12,6 +12,8 @@ modules:
 explains:
   E2: [ContinuousLinearMap.integral_comp_comm, ContinuousLinearEquiv.integral_comp_comm, integral_withDensity_eq_integral_smul, integral_re_add_im, ContinuousMap.integral_apply, MeasureTheory.integral_sum_measure, MeasureTheory.integral_countable, MeasureTheory.integral_sum_dirac_eq_tsum, MeasureTheory.exists_lt_lowerSemicontinuous_integral_lt, MeasureTheory.eval_integral]
   E1: auto
+lower:
+  ContinuousLinearMap.integral_comp_comm: "a rule of computation for the Bochner integral MeasureTheory.integral, proved by the density argument of its construction"
 families: []
 requires: [V13, V16, V18.C02, V18.C03, V18.C04]
 reads_with: []
@@ -38,7 +40,7 @@ The file `Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap` proves the
 
 $$\int_X L(\varphi(x)) \, d\mu(x) = L\left(\int_X \varphi \, d\mu\right).$$
 
-The proof is the uniqueness of continuous extensions: both sides are continuous linear functions of $\varphi$ in $L^1$, and they agree on indicators. For a continuous linear equivalence, `ContinuousLinearEquiv.integral_comp_comm` holds without the integrability hypothesis, because $L \circ \varphi$ is integrable exactly when $\varphi$ is; both sides are $0$ otherwise. Linear isometries have `LinearIsometry.integral_comp_comm`. A semilinear version is `ContinuousLinearMap.integral_comp_commSL`.
+The proof is the uniqueness of continuous extensions: both sides are continuous linear functions of $\varphi$ in $L^1$, and they agree on indicators. For a continuous linear equivalence, `ContinuousLinearEquiv.integral_comp_comm` holds without the integrability hypothesis, because $L \circ \varphi$ is integrable exactly when $\varphi$ is; both sides are $0$ otherwise. Linear isometries have `LinearIsometry.integral_comp_comm`, which Section 2 proves. A semilinear version is `ContinuousLinearMap.integral_comp_commSL`.
 
 The rule has many named special cases. For a function with values in continuous linear maps, `ContinuousLinearMap.integral_apply` gives $(\int \varphi)(v) = \int \varphi(x)(v)$, and `ContinuousMultilinearMap.integral_apply` does the same for multilinear maps. For products, `fst_integral` and `snd_integral` take the components, and `integral_pair` gives $\int (f, g) = (\int f, \int g)$. For scalars, `integral_smul_const` gives $\int f(x) \cdot c = (\int f) \cdot c$, and `integral_mul_const_of_integrable` is the version for a normed ring.
 

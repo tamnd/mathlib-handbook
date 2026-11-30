@@ -17,8 +17,11 @@ modules:
   - Mathlib.MeasureTheory.Measure.Typeclasses.ZeroOne
   - Mathlib.MeasureTheory.Measure.GiryMonad
 explains:
-  E2: [MeasureTheory.Measure.sum_apply, MeasureTheory.Measure.comap_apply, MeasureTheory.Measure.sub_def, MeasureTheory.trim_measurableSet_eq, MeasureTheory.Measure.restrict_singleton, MeasureTheory.Measure.isAtom_singleton_iff, MeasureTheory.Measure.cofinite_le_ae, MeasureTheory.Measure.bind_apply, MeasureTheory.Measure.join_apply]
+  E2: [MeasureTheory.Measure.sum_apply, MeasureTheory.Measure.comap_apply, MeasureTheory.Measure.sub_def, MeasureTheory.trim_measurableSet_eq, MeasureTheory.Measure.restrict_singleton, MeasureTheory.Measure.isAtom_singleton_iff, MeasureTheory.Measure.cofinite_le_ae, MeasureTheory.Measure.bind_apply, MeasureTheory.Measure.join_apply, MeasureTheory.Measure.trim, MeasureTheory.noAtoms_iff_forall_exists]
   E1: auto
+lower:
+  MeasureTheory.Measure.trim: "the restriction of a measure to a sub-σ-algebra, a tool for the conditional expectation of Chapter 10 whose main property is MeasureTheory.trim_measurableSet_eq"
+  MeasureTheory.noAtoms_iff_forall_exists: "a reformulation of the definition of MeasureTheory.NoAtoms with subsets of smaller measure"
 families: []
 requires: [V04, V13, V18.C01]
 reads_with: []
@@ -67,7 +70,13 @@ This is the definition of a truncated subtraction in an ordered monoid. It gives
 
 #### Restriction to a smaller σ-algebra
 
-Let $m \le m_0$ be two σ-algebras on $\alpha$ and let $\mu$ be a measure for $m_0$. The measure `μ.trim hm` is the restriction of $\mu$ to the sets of $m$. It is the main construction of the theory of conditional expectation, where $m$ is a sub-σ-algebra. On an $m$-measurable set the value does not change, `MeasureTheory.trim_measurableSet_eq`. For an arbitrary set the trimmed measure is larger, `MeasureTheory.le_trim`, because its outer measure uses fewer covering sets. A statement almost everywhere for `μ.trim hm` is a statement almost everywhere for $\mu$, `MeasureTheory.ae_of_ae_trim` and `MeasureTheory.ae_le_of_ae_le_trim`. The converse needs measurability for $m$: `ae_eq_trim_of_measurable` says that two $m$-measurable functions equal $\mu$-almost everywhere are equal `μ.trim hm`-almost everywhere. The trim of a σ-finite measure need not be σ-finite. For the trivial σ-algebra, `MeasureTheory.sigmaFinite_trim_bot_iff` says that the trim is σ-finite exactly when $\mu$ is finite.
+**Definition (trim of a measure).** Let $m \le m_0$ be two σ-algebras on $\alpha$ and let $\mu$ be a measure on $(\alpha, m_0)$. The *trim* $\mu|_m$ is the measure on $(\alpha, m)$ with $\mu|_m(s) = \mu(s)$ for each $s \in m$.
+
+The values on $m$ are countably additive because they are values of $\mu$, so $\mu|_m$ is a measure. A density for $\mu|_m$ is an $m$-measurable function, and this is why conditional expectations need it.
+
+- `MeasureTheory.Measure.trim`: `μ.trim hm` for `hm : m ≤ m0`, defined as the measure for $m$ built from the outer measure of $\mu$.
+
+The measure `μ.trim hm` is the restriction of $\mu$ to the sets of $m$. It is the main construction of the theory of conditional expectation, where $m$ is a sub-σ-algebra. On an $m$-measurable set the value does not change, `MeasureTheory.trim_measurableSet_eq`. For an arbitrary set the trimmed measure is larger, `MeasureTheory.le_trim`, because its outer measure uses fewer covering sets. A statement almost everywhere for `μ.trim hm` is a statement almost everywhere for $\mu$, `MeasureTheory.ae_of_ae_trim` and `MeasureTheory.ae_le_of_ae_le_trim`. The converse needs measurability for $m$: `ae_eq_trim_of_measurable` says that two $m$-measurable functions equal $\mu$-almost everywhere are equal `μ.trim hm`-almost everywhere. The trim of a σ-finite measure need not be σ-finite. For the trivial σ-algebra, `MeasureTheory.sigmaFinite_trim_bot_iff` says that the trim is σ-finite exactly when $\mu$ is finite.
 
 #### Dirac measures and atoms
 
@@ -75,7 +84,13 @@ The Dirac measure `MeasureTheory.Measure.dirac a` comes from Section 1. The file
 $$\mu|_{\{a\}} = \mu(\{a\}) \cdot \delta_a.$$
 To prove it, evaluate both sides at a measurable $s$: the left side is $\mu(s \cap \{a\})$, which is $\mu(\{a\})$ if $a \in s$ and $0$ otherwise. On a countable type with measurable singletons a measure is the sum of its point masses, `MeasureTheory.Measure.sum_smul_dirac`, and two measures that agree on points are equal, `MeasureTheory.Measure.ext_of_singleton`. A Dirac measure and a measure with no point masses are mutually singular, `MeasureTheory.mutuallySingular_dirac`.
 
-An atom of $\mu$ is a measurable set $s$ with $\mu(s) > 0$ such that every subset has measure $0$ or $\mu(s)$; it is the predicate `MeasureTheory.Measure.IsAtom` of `Mathlib.MeasureTheory.Measure.Typeclasses.NoAtoms`. The class `MeasureTheory.NoAtoms` says that no set is an atom. With measurable singletons, a point is an atom exactly when it has positive mass, `MeasureTheory.Measure.isAtom_singleton_iff`; a single point has no proper nonempty subsets, so only the condition $\mu(\{x\}) > 0$ remains. The useful form of the class is `MeasureTheory.noAtoms_iff_forall_exists`: every measurable set of positive measure has a measurable subset of strictly smaller positive measure. The file `Mathlib.MeasureTheory.Measure.Typeclasses.ZeroOne` defines the opposite extreme, the class `MeasureTheory.IsZeroOneMeasure` of measures with values only $0$ and $1$. Then `MeasureTheory.Measure.zero_one` gives the dichotomy for every set, and `MeasureTheory.IsZeroOneMeasure.measure_inter_eq_prod` says that any two measurable sets are independent: $\mu(s \cap t) = \mu(s)\mu(t)$.
+An atom of $\mu$ is a measurable set $s$ with $\mu(s) > 0$ such that every subset has measure $0$ or $\mu(s)$; it is the predicate `MeasureTheory.Measure.IsAtom` of `Mathlib.MeasureTheory.Measure.Typeclasses.NoAtoms`. The class `MeasureTheory.NoAtoms` says that no set is an atom. With measurable singletons, a point is an atom exactly when it has positive mass, `MeasureTheory.Measure.isAtom_singleton_iff`; a single point has no proper nonempty subsets, so only the condition $\mu(\{x\}) > 0$ remains. The useful form of the class is a criterion with subsets.
+
+**Proposition (measures without atoms).** A measure $\mu$ has no atoms if and only if each measurable set $s$ with $\mu(s) > 0$ contains a measurable $t$ with $0 < \mu(t) < \mu(s)$.
+
+*Proof.* Let $s$ be measurable with $\mu(s) > 0$. By definition $s$ is not an atom if and only if some measurable $t \subseteq s$ has $\mu(t) \ne 0$ and $\mu(t) \ne \mu(s)$. Since $\mu(t) \le \mu(s)$ by monotonicity, this says $0 < \mu(t) < \mu(s)$. A set that is not measurable or has measure $0$ is never an atom. So the two conditions agree set by set. $\square$
+
+- `MeasureTheory.noAtoms_iff_forall_exists`: `NoAtoms μ ↔ ∀ s, MeasurableSet s → 0 < μ s → ∃ t ⊆ s, MeasurableSet t ∧ 0 < μ t ∧ μ t < μ s`. The constructor `MeasureTheory.NoAtoms.mk'` drops the measurability of `t`. The file `Mathlib.MeasureTheory.Measure.Typeclasses.ZeroOne` defines the opposite extreme, the class `MeasureTheory.IsZeroOneMeasure` of measures with values only $0$ and $1$. Then `MeasureTheory.Measure.zero_one` gives the dichotomy for every set, and `MeasureTheory.IsZeroOneMeasure.measure_inter_eq_prod` says that any two measurable sets are independent: $\mu(s \cap t) = \mu(s)\mu(t)$.
 
 #### The Giry monad
 

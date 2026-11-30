@@ -4,8 +4,12 @@ kind: theory
 modules:
   - Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 explains:
-  E3: [MeasureTheory.condExp]
+  E3: [MeasureTheory.condExp, MeasureTheory.ae_eq_condExp_of_forall_setIntegral_eq]
+  E2: [MeasureTheory.stronglyMeasurable_condExp, MeasureTheory.integrable_condExp]
   E1: auto
+lower:
+  MeasureTheory.stronglyMeasurable_condExp: "a basic property of the definition condExp, condition 1 of the definition in this section, true with no hypothesis because of the junk value"
+  MeasureTheory.integrable_condExp: "a basic property of the definition condExp, condition 2 of the definition in this section, true with no hypothesis because of the junk value"
 families: []
 requires: [V18.C02, V18.C04, V18.C05, V18.C06, V18.C07]
 reads_with: []
@@ -77,7 +81,7 @@ The proof uses condition 1 in an essential way: the set $\{g_1 > g_2\}$ must be 
 ::: mathlib
 `MeasureTheory.ae_eq_condExp_of_forall_setIntegral_eq` · `Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic`
 
-This is the uniqueness theorem in the form that proofs use: a function `g` that is almost everywhere strongly measurable for `m`, integrable on the sets of `m` of finite measure, and has the same integrals as `f` on these sets, is almost everywhere equal to `μ[f | m]`.
+This is the uniqueness theorem in the form that proofs use: a function `g` that is almost everywhere strongly measurable for `m`, integrable on the sets of `m` of finite measure, and has the same integrals as `f` on these sets, is almost everywhere equal to `μ[f | m]`. The hypotheses are `hm : m ≤ m₀`, the class `SigmaFinite (μ.trim hm)` and `Integrable f μ`. The test sets satisfy `MeasurableSet[m] s` and `μ s < ∞`. Section 5 of this chapter proves the general results on functions determined by their integrals that the Mathlib proof uses.
 
 <?decl MeasureTheory.ae_eq_condExp_of_forall_setIntegral_eq?>
 :::
@@ -106,6 +110,12 @@ This is condition 3 for the Mathlib function: under `hm`, `[SigmaFinite (μ.trim
 
 <?decl MeasureTheory.setIntegral_condExp?>
 :::
+
+**Proposition (Measurability and integrability of the Mathlib function).** Let $E$ be a Banach space and $f : \alpha \to E$ any function. Then the Mathlib function $\mu[f \mid m]$ is $m$-strongly measurable and integrable for $\mu$, with no hypothesis on $m$, $\mu$ or $f$.
+
+*Proof.* Use the three cases of the definition in Section 1. If $m \not\le m_0$, or the trim is not σ-finite, or $f$ is not integrable, the value is $0$, which is $m$-strongly measurable and integrable. If $f$ is integrable and $m$-strongly measurable, the value is $f$. Otherwise the value is an $m$-strongly measurable representative of a class in $L^1(\mu; E)$. It is integrable, since it is almost everywhere equal to an element of $L^1$. $\square$
+
+Thus conditions 1 and 2 of the definition hold for the Mathlib function in all cases, and only condition 3 needs hypotheses.
 
 Every property below follows from uniqueness: compute a candidate, check the three conditions, and conclude.
 
@@ -156,6 +166,9 @@ So $\mathbb{E}[f \mid m] = g$. For $f(x, y) = x + y^2$, the result is $x + \frac
 **Counterexample (A trim that is not σ-finite).** Let $\alpha = \mathbb{R}$ with Lebesgue measure on the Borel sets, and let $m = \{\emptyset, \mathbb{R}\}$. The trim has $\nu(\mathbb{R}) = \infty$, so it is not σ-finite. An $m$-measurable function is a constant $c$. Let $f = \mathbf{1}_{[0, 1]}$. Condition 2 forces $c = 0$, since a nonzero constant is not integrable. Then condition 3 for $s = \mathbb{R}$ reads $0 = 1$. So $f$ has no conditional expectation given $m$. Mathlib returns the junk value $0$ in this case.
 
 ### The library around it
+
+- `MeasureTheory.stronglyMeasurable_condExp`: the function `μ[f | m]` is `StronglyMeasurable[m]`, for all `m`, `μ` and `f`.
+- `MeasureTheory.integrable_condExp`: the function `μ[f | m]` is `Integrable` for `μ`, for all `m`, `μ` and `f`.
 
 Section 1 of this chapter describes the Mathlib construction and the lemmas `MeasureTheory.condExpL2`, `MeasureTheory.condExpL1CLM` and `MeasureTheory.condExp_ae_eq_condExpL1` that connect the three steps. Section 2 gives the properties beyond this section: the pull out property `MeasureTheory.condExp_stronglyMeasurable_mul_of_bound`, the contraction in $L^p$, the conditional inequality of Jensen and the relation with the theorem of Radon and Nikodym. The lemma `MeasureTheory.condExp_bot` gives the case of the trivial σ-algebra, and `MeasureTheory.condExp_nonneg` the positivity.
 

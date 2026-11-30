@@ -9,8 +9,10 @@ modules:
   - Mathlib.MeasureTheory.VectorMeasure.Variation.Semivariation
   - Mathlib.MeasureTheory.VectorMeasure.BoundedVariation
 explains:
-  E2: [MeasureTheory.preVariation, MeasureTheory.IsSigmaSubadditiveSetFun, MeasureTheory.VectorMeasure.variation, MeasureTheory.VectorMeasure.norm_measure_le_variation, MeasureTheory.VectorMeasure.variation_le_of_forall_eNorm_le, MeasureTheory.SignedMeasure.totalVariation_eq_variation, MeasureTheory.VectorMeasure.semivariation, MeasureTheory.VectorMeasure.norm_apply_le_bound, BoundedVariationOn.vectorMeasure, BoundedVariationOn.vectorMeasure_Ioc]
+  E2: [MeasureTheory.preVariation, MeasureTheory.IsSigmaSubadditiveSetFun, MeasureTheory.VectorMeasure.norm_measure_le_variation, MeasureTheory.VectorMeasure.variation_le_of_forall_eNorm_le, MeasureTheory.SignedMeasure.totalVariation_eq_variation, MeasureTheory.VectorMeasure.semivariation, MeasureTheory.VectorMeasure.norm_apply_le_bound, BoundedVariationOn.vectorMeasure, BoundedVariationOn.vectorMeasure_Ioc]
   E1: auto
+lower:
+  MeasureTheory.SignedMeasure.totalVariation_eq_variation: "the comparison of two definitions of the same measure, MeasureTheory.SignedMeasure.totalVariation and MeasureTheory.VectorMeasure.variation, from the Hahn decomposition"
 families: []
 requires: [V13, V15, V16, V18.C02, V18.C03]
 reads_with: []
@@ -45,7 +47,7 @@ over the finite measurable partitions of $A$, and `MeasureTheory.preVariation f`
 
 #### The variation
 
-The variation `MeasureTheory.VectorMeasure.variation μ` is `MeasureTheory.preVariation` of $A \mapsto \|\mu(A)\|_e$, `MeasureTheory.VectorMeasure.variation_apply`. The extended norm is subadditive because $\mu$ is countably additive, `MeasureTheory.VectorMeasure.isSigmaSubadditiveSetFun_eNorm`. The definition works for values in any normed additive monoid with an extended norm, which includes $[0, \infty]$. For a measure seen as a vector measure, the variation is the measure itself, `MeasureTheory.VectorMeasure.variation_eq_ennrealToMeasure`. The variant `MeasureTheory.VectorMeasure.ennrealVariation` is the same measure as a vector measure with values in $[0, \infty]$, and $\mu$ is absolutely continuous with respect to it, `MeasureTheory.VectorMeasure.absolutelyContinuous`.
+The variation `MeasureTheory.VectorMeasure.variation μ` is `MeasureTheory.preVariation` of $A \mapsto \|\mu(A)\|_e$, `MeasureTheory.VectorMeasure.variation_apply`. Section 7 of this chapter treats the definition and the boundedness of vector measures in full. The extended norm is subadditive because $\mu$ is countably additive, `MeasureTheory.VectorMeasure.isSigmaSubadditiveSetFun_eNorm`. The definition works for values in any normed additive monoid with an extended norm, which includes $[0, \infty]$. For a measure seen as a vector measure, the variation is the measure itself, `MeasureTheory.VectorMeasure.variation_eq_ennrealToMeasure`. The variant `MeasureTheory.VectorMeasure.ennrealVariation` is the same measure as a vector measure with values in $[0, \infty]$, and $\mu$ is absolutely continuous with respect to it, `MeasureTheory.VectorMeasure.absolutelyContinuous`.
 
 The basic bound is $\|\mu(A)\| \le |\mu|(A)$. With extended norms it is `MeasureTheory.VectorMeasure.eNorm_measure_le_variation`, and with real norms it is `MeasureTheory.VectorMeasure.norm_measure_le_variation`, which needs $|\mu|(A) < \infty$. The variation is the smallest measure with this property: if $\|\mu(A)\|_e \le m(A)$ for every measurable $A$, then $|\mu| \le m$, `MeasureTheory.VectorMeasure.variation_le_of_forall_eNorm_le`.
 
@@ -53,7 +55,11 @@ The variation is subadditive, $|\mu + \nu| \le |\mu| + |\nu|$, `MeasureTheory.Ve
 
 #### Signed measures
 
-For a signed measure, the file `Mathlib.MeasureTheory.VectorMeasure.Variation.SignedMeasure` proves that the variation is the total variation of the Jordan decomposition, `MeasureTheory.SignedMeasure.totalVariation_eq_variation`. The two definitions are different: one is a supremum over partitions, the other is $s^+ + s^-$. The Hahn set $P$ gives the partition $\{A \cap P, A \setminus P\}$ that attains the supremum. For a finite measure $\mu$, the variation of `μ.toSignedMeasure` is $\mu$, `MeasureTheory.Measure.variation_toSignedMeasure`.
+For a signed measure, the file `Mathlib.MeasureTheory.VectorMeasure.Variation.SignedMeasure` proves that the variation is the total variation of the Jordan decomposition, `MeasureTheory.SignedMeasure.totalVariation_eq_variation`. The two definitions are different: one is a supremum over partitions, the other is $s^+ + s^-$. The Hahn set $P$ gives the partition $\{A \cap P, A \setminus P\}$ that attains the supremum.
+
+**Proposition.** Let $s$ be a signed measure with Jordan parts $s^+$ and $s^-$. Then $|s| = s^+ + s^-$.
+
+*Proof.* Let $A$ be measurable, and let $A_1, \dots, A_n \subseteq A$ be disjoint and measurable. Then $\lvert s(A_k) \rvert = \lvert s^+(A_k) - s^-(A_k) \rvert \le s^+(A_k) + s^-(A_k)$, and the sum over $k$ is at most $s^+(A) + s^-(A)$. So $|s|(A) \le s^+(A) + s^-(A)$. Conversely, let $(P, N)$ be a Hahn decomposition. The two sets $A \cap P$ and $A \cap N$ give $s(A \cap P) - s(A \cap N) = s^+(A) + s^-(A)$. $\square$ For a finite measure $\mu$, the variation of `μ.toSignedMeasure` is $\mu$, `MeasureTheory.Measure.variation_toSignedMeasure`.
 
 #### The semivariation and the bound
 

@@ -5,7 +5,10 @@ modules:
   - Mathlib.MeasureTheory.Measure.Prokhorov
 explains:
   E3: [isCompact_closure_of_isTightMeasureSet, isCompact_setOfPred_finiteMeasure_mass_le_compl_isCompact_le, isCompact_setOfPred_finiteMeasure_mass_eq_compl_isCompact_le, isCompact_setOfPred_probabilityMeasure_mass_eq_compl_isCompact_le]
+  E2: [instCompactSpaceProbabilityMeasure]
   E1: auto
+lower:
+  instCompactSpaceProbabilityMeasure: "a direct consequence of isCompact_setOfPred_finiteMeasure_le_of_compactSpace, the lemma on a compact space, as an instance"
 families: []
 requires: [V13, V18.C02, V18.C04, V18.C05]
 reads_with: []
@@ -71,6 +74,10 @@ The proof follows the lines above, with `isCompact_iff_ultrafilter_le_nhds'` and
 
 <?decl isCompact_setOfPred_finiteMeasure_le_of_compactSpace?>
 :::
+
+**Corollary.** Let $E$ be a compact Hausdorff space with the Borel σ-algebra. Then the space $P(E)$ of probability measures on $E$ is compact.
+
+*Proof.* The mass is continuous on $M_f(E)$, so the set of finite measures of mass $1$ is closed. It is a closed subset of the compact set of mass at most $1$, so it is compact. The space $P(E)$ has the subspace topology, so it is homeomorphic to this set and compact. $\square$
 
 **Lemma (Support in a compact set).** Let $K \subseteq E$ be compact and $C \ge 0$. The set of finite measures $\mu$ on $E$ with $\mu(E) \le C$ and $\mu(E \setminus K) = 0$ is compact.
 

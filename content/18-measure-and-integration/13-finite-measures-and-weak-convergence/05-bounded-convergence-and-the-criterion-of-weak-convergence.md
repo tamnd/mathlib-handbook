@@ -7,7 +7,12 @@ modules:
   - Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
 explains:
   E3: [MeasureTheory.tendsto_lintegral_nn_filter_of_le_const, MeasureTheory.FiniteMeasure.tendsto_lintegral_nn_of_le_const, MeasureTheory.ProbabilityMeasure.tendsto_iff_forall_integral_tendsto]
+  E2: [MeasureTheory.ProbabilityMeasure.toFiniteMeasure, MeasureTheory.FiniteMeasure.tendsto_iff_forall_lintegral_tendsto, MeasureTheory.ProbabilityMeasure.tendsto_iff_forall_lintegral_tendsto]
   E1: auto
+lower:
+  MeasureTheory.ProbabilityMeasure.toFiniteMeasure: "the API of MeasureTheory.ProbabilityMeasure: the inclusion into finite measures, an embedding by MeasureTheory.ProbabilityMeasure.toFiniteMeasure_isEmbedding"
+  MeasureTheory.FiniteMeasure.tendsto_iff_forall_lintegral_tendsto: "a restatement of the definition of the weak topology with lower integrals, the step before MeasureTheory.ProbabilityMeasure.tendsto_iff_forall_integral_tendsto"
+  MeasureTheory.ProbabilityMeasure.tendsto_iff_forall_lintegral_tendsto: "the form for probability measures of MeasureTheory.FiniteMeasure.tendsto_iff_forall_lintegral_tendsto"
 families: []
 requires: [V13, V18.C02, V18.C04, V18.C05, V18.C11]
 reads_with: []
@@ -50,6 +55,8 @@ The map `MeasureTheory.ProbabilityMeasure.toFiniteMeasure` is an embedding, `Mea
 <?decl MeasureTheory.ProbabilityMeasure.tendsto_nhds_iff_toFiniteMeasure_tendsto_nhds?>
 :::
 
+**Definition (Inclusion of probability measures).** The inclusion $P(\Omega) \to M_f(\Omega)$ sends a probability measure to the same measure, as a finite measure of mass $1$. With it, every result on finite measures applies to probability measures, and the lemma above says that it is an embedding of topological spaces.
+
 **Example (Point masses).** Let $a_n \to a$ in $\Omega$. For each $f \in C_b(\Omega, \mathbb{R}_{\ge 0})$, $\langle \delta_{a_n}, f \rangle = f(a_n) \to f(a) = \langle \delta_a, f \rangle$ by continuity. So $\delta_{a_n} \to \delta_a$. On $\mathbb{R}$ this gives $\delta_{1/n} \to \delta_0$, although $\delta_{1/n}(\{0\}) = 0$ for all $n$ and $\delta_0(\{0\}) = 1$. Weak convergence does not give the convergence of the measures of all sets.
 
 **Example (Small masses).** Let $\mu_n = \frac{1}{n} \nu$ for a finite measure $\nu$. Then $\langle \mu_n, f \rangle = \frac{1}{n} \langle \nu, f \rangle \to 0$, so $\mu_n \to 0$, the zero measure. In $P(\Omega)$ no such limit can occur: the constant function $1$ is a test function, so the mass $\mu(\Omega) = \langle \mu, 1 \rangle$ is continuous, and a limit of probability measures in $M_f(\Omega)$ has the mass $1$.
@@ -85,9 +92,9 @@ The measure is a term of `MeasureTheory.FiniteMeasure Î©`, and the hypotheses `â
 <?decl MeasureTheory.FiniteMeasure.tendsto_lintegral_nn_of_le_const?>
 :::
 
-**Lemma (Criterion with nonnegative functions).** A family of finite measures $\mu_i$ converges to $\mu$ along a filter $L$ if and only if $\int f \, d\mu_i \to \int f \, d\mu$ in $[0, \infty]$ for every $f \in C_b(\Omega, \mathbb{R}_{\ge 0})$.
+**Lemma (Criterion with nonnegative functions).** A family of finite measures $\mu_i$ converges to $\mu$ along a filter $L$ if and only if $\int f \, d\mu_i \to \int f \, d\mu$ in $[0, \infty]$ for every $f \in C_b(\Omega, \mathbb{R}_{\ge 0})$. The same holds for probability measures.
 
-*Proof.* By the definition, $\mu_i \to \mu$ if and only if $\langle \mu_i, f \rangle \to \langle \mu, f \rangle$ in $[0, \infty)$ for each $f$. The integral in $[0, \infty]$ is the image of $\langle \mu, f \rangle$ under the inclusion $[0, \infty) \to [0, \infty]$. This inclusion is a homeomorphism onto its image, which contains all the values. So the two convergences are the same. $\square$
+*Proof.* By the definition, $\mu_i \to \mu$ if and only if $\langle \mu_i, f \rangle \to \langle \mu, f \rangle$ in $[0, \infty)$ for each $f$. The integral in $[0, \infty]$ is the image of $\langle \mu, f \rangle$ under the inclusion $[0, \infty) \to [0, \infty]$. This inclusion is a homeomorphism onto its image, which contains all the values. So the two convergences are the same. For probability measures, the subspace topology of $P(\Omega)$ reduces the claim to finite measures. $\square$
 
 **Theorem (Criterion with real functions).** Let $\mu_i$ and $\mu$ be finite measures on $\Omega$ and $L$ a filter. Then $\mu_i \to \mu$ along $L$ if and only if
 $$\int g \, d\mu_i \to \int g \, d\mu \quad \text{along } L$$
@@ -123,6 +130,10 @@ The proof shows why Mathlib can use the nonnegative functions only: every real b
 ### The library around it
 
 The variants of the criterion are in Section 1 of this chapter: `MeasureTheory.FiniteMeasure.tendsto_iff_forall_lintegral_tendsto` is the lemma with nonnegative functions, `MeasureTheory.FiniteMeasure.tendsto_of_forall_integral_tendsto` is the converse half of the theorem, and `MeasureTheory.ProbabilityMeasure.tendsto_iff_forall_integral_rclike_tendsto` takes functions with values in $\mathbb{R}$ or $\mathbb{C}$. The proof of the forward half uses `BoundedContinuousFunction.integral_eq_integral_nnrealPart_sub` for the split $g = g^+ - g^-$, where `BoundedContinuousFunction.nnrealPart` is $g^+$, and `BoundedContinuousFunction.toReal_lintegral_coe_eq_integral` to compare the two integrals.
+
+- `MeasureTheory.FiniteMeasure.tendsto_iff_forall_lintegral_tendsto`: the lemma with nonnegative functions for finite measures, with the integrals in $[0, \infty]$.
+- `MeasureTheory.ProbabilityMeasure.tendsto_iff_forall_lintegral_tendsto`: the same lemma for probability measures.
+- `MeasureTheory.ProbabilityMeasure.toFiniteMeasure`: the inclusion of probability measures into finite measures, with the same values on sets.
 
 The file `Mathlib.MeasureTheory.Measure.HasOuterApproxClosed` applies the bounded convergence theorem to functions that tend to the indicator of a measurable set $E$: then the integrals tend to $\mu(E)$, `MeasureTheory.measure_of_cont_bdd_of_tendsto_filter_indicator`. For a closed set, Section 2 constructs such functions, and this is the step that shows that a finite measure is determined by its integrals of bounded continuous functions. The form with the pairing is `MeasureTheory.FiniteMeasure.tendsto_testAgainstNN_filter_of_le_const`. A family with masses that tend to $0$ tends to the zero measure, `MeasureTheory.FiniteMeasure.tendsto_zero_of_tendsto_zero_mass`.
 

@@ -13,6 +13,10 @@ modules:
 explains:
   E2: [MeasureTheory.VectorMeasure, MeasureTheory.SignedMeasure, MeasureTheory.VectorMeasure.hasSum_of_disjoint_iUnion, MeasureTheory.Measure.toSignedMeasure, MeasureTheory.VectorMeasure.equivMeasure, MeasureTheory.VectorMeasure.restrict, MeasureTheory.VectorMeasure.AbsolutelyContinuous, MeasureTheory.VectorMeasure.MutuallySingular, MeasureTheory.VectorMeasure.exists_extension_of_isSetSemiring_of_le_measure, MeasureTheory.Measure.withDensityᵥ]
   E1: auto
+lower:
+  MeasureTheory.SignedMeasure: "the abbreviation of MeasureTheory.VectorMeasure for real values; the main result on signed measures is the Hahn decomposition MeasureTheory.SignedMeasure.exists_isCompl_positive_negative"
+  MeasureTheory.VectorMeasure.AbsolutelyContinuous: "a basic relation of the API of MeasureTheory.VectorMeasure, used in the theorem of Radon and Nikodym for signed measures MeasureTheory.SignedMeasure.absolutelyContinuous_iff_withDensityᵥ_rnDeriv_eq"
+  MeasureTheory.VectorMeasure.MutuallySingular: "a basic relation of the API of MeasureTheory.VectorMeasure, the form for vector measures of the singularity of measures in the Jordan and Lebesgue decompositions"
 families: []
 requires: [V13, V16, V18.C01, V18.C02, V18.C04, V18.C05]
 reads_with: []
@@ -43,6 +47,10 @@ where the sum is the unconditional sum `HasSum`. The theorem `MeasureTheory.Vect
 
 The abbreviations `MeasureTheory.SignedMeasure α` and `MeasureTheory.ComplexMeasure α` stand for vector measures with values in $\mathbb{R}$ and in $\mathbb{C}$. A signed measure is always finite: its values are real numbers. The finite additivity rules are `MeasureTheory.VectorMeasure.of_union`, `MeasureTheory.VectorMeasure.of_sdiff` and `MeasureTheory.VectorMeasure.of_compl`. Continuity along a monotone sequence of sets is `MeasureTheory.VectorMeasure.tendsto_vectorMeasure_iUnion_atTop_nat`.
 
+**Definition (Signed measure).** A *signed measure* on a measurable space $(X, \mathcal{A})$ is a function $s$ from $\mathcal{A}$ to $\mathbb{R}$ with $s(\emptyset) = 0$ and $s(\bigcup_i A_i) = \sum_i s(A_i)$ for each sequence of pairwise disjoint sets $A_i \in \mathcal{A}$, where the series converges absolutely.
+
+The definition is the frame for the theorems of Hahn and Jordan in Sections 2, 5 and 6: each signed measure is the difference of two finite measures that live on disjoint sets.
+
 #### Measures as vector measures
 
 A measure is a vector measure with values in $[0, \infty]$, and the equivalence `MeasureTheory.VectorMeasure.equivMeasure` identifies the two types. The map `MeasureTheory.Measure.toENNRealVectorMeasure` is one direction. A finite measure $\mu$ gives a signed measure `μ.toSignedMeasure` with values $\mu(A)$ as real numbers, `MeasureTheory.Measure.toSignedMeasure_apply_measurable`. This map is additive, and the difference of two finite measures is the first example of a signed measure: `MeasureTheory.Measure.toSignedMeasure_sub_apply` computes $(\mu - \nu)(A) = \mu(A) - \nu(A)$. Note that this subtraction is in signed measures; the subtraction of Chapter 2 in the type of measures is truncated and gives a different result.
@@ -62,6 +70,12 @@ When $M$ has a partial order, vector measures are ordered by $v \le w$ if $v(A) 
 #### Absolute continuity and singularity
 
 For vector measures $v$ and $w$ with values in different monoids, `MeasureTheory.VectorMeasure.AbsolutelyContinuous v w`, with notation `v ≪ᵥ w`, means that $w(A) = 0$ implies $v(A) = 0$ for every measurable $A$. The relation `MeasureTheory.VectorMeasure.MutuallySingular v w`, with notation `v ⟂ᵥ w`, means that there is a measurable $S$ such that $v$ is $0$ on the subsets of $S$ and $w$ is $0$ on the subsets of the complement. To compare a signed measure with a measure $\mu$, apply these to `μ.toENNRealVectorMeasure`.
+
+**Definition (Absolute continuity).** Let $v$ and $w$ be vector measures on $X$. Then $v$ is *absolutely continuous* with respect to $w$, written $v \ll w$, if $v(A) = 0$ for each measurable $A$ with $w(A) = 0$.
+
+**Definition (Mutual singularity).** The vector measures $v$ and $w$ are *mutually singular*, written $v \perp w$, if there is a measurable set $S$ such that $v(A) = 0$ for each measurable $A \subseteq S$ and $w(A) = 0$ for each measurable $A \subseteq X \setminus S$.
+
+For two measures these are the relations of Chapter 4, Section 3. The theorem of Radon and Nikodym for a signed measure $s$ and a σ-finite measure $\mu$ says that $s \ll \mu$ holds exactly when $s$ has a density with respect to $\mu$ (Section 2). Mutual singularity is the condition that makes the Jordan decomposition unique (Section 6).
 
 The definition of absolute continuity uses only the zero sets of $w$, not those of its variation. For a signed measure $w$, a set with $w(A) = 0$ can contain parts of positive and negative mass that cancel. The usual relation uses the zero sets of the variation $|w|$, and the two differ: for $w = \delta_0 - \delta_1$ and $A = \{0, 1\}$, $w(A) = 0$ but $\delta_0(A) = 1$. In practice $w$ is a measure, and the difference does not occur.
 

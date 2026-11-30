@@ -4,9 +4,15 @@ kind: theory
 modules:
   - Mathlib.MeasureTheory.Measure.Hausdorff
 explains:
-  E3: [MeasureTheory.Measure.hausdorffMeasure]
-  E2: []
+  E3: [MeasureTheory.Measure.hausdorffMeasure, MeasureTheory.OuterMeasure.IsMetric.borel_le_caratheodory]
+  E2: [MeasureTheory.OuterMeasure.IsMetric, MeasureTheory.OuterMeasure.mkMetric', MeasureTheory.OuterMeasure.mkMetric, MeasureTheory.Measure.mkMetric', MeasureTheory.Measure.mkMetric]
   E1: auto
+lower:
+  MeasureTheory.OuterMeasure.IsMetric: "the hypothesis of the E3 theorem IsMetric.borel_le_caratheodory, stated as a definition with no theory of its own"
+  MeasureTheory.OuterMeasure.mkMetric': "a construction step of hausdorffMeasure, the E3 definition of this section"
+  MeasureTheory.OuterMeasure.mkMetric: "a construction step of hausdorffMeasure, the E3 definition of this section"
+  MeasureTheory.Measure.mkMetric': "a construction step of hausdorffMeasure, the E3 definition of this section"
+  MeasureTheory.Measure.mkMetric: "a construction step of hausdorffMeasure, the E3 definition of this section"
 families: []
 requires: [V13, V18.C01, V18.C02]
 reads_with: []
@@ -50,6 +56,15 @@ The first properties follow from the definition.
 
 **Definition (metric outer measure).** An outer measure $\mu$ on $X$ is *metric* if $\mu(s \cup t) = \mu(s) + \mu(t)$ for all sets $s, t$ with $\operatorname{dist}(s, t) > 0$.
 
+- `MeasureTheory.OuterMeasure.IsMetric`: the predicate, for an outer measure on an extended metric space.
+
+**Definition (The metric outer measure of a function).** Let $m$ be a function from the subsets of $X$ to $[0, \infty]$. For $r > 0$, let $\mu_{m, r}$ be the outer measure of Chapter 2, Section 2 for the function that is $m$ on the nonempty sets of diameter at most $r$ and $\infty$ on the other nonempty sets. Put $\mu_m = \sup_{r > 0} \mu_{m, r}$. When $m(t) = \varphi(\operatorname{diam} t)$ for a function $\varphi : [0, \infty] \to [0, \infty]$, write $\mu_\varphi$ for $\mu_m$. The proofs of Lemmas 1 and 2 below use only these properties of $m_d$, so $\mu_m$ is a metric outer measure, and by Theorem 3 its restriction to the Borel sets is a measure. The Hausdorff measure is the case $\varphi(t) = t^d$.
+
+- `MeasureTheory.OuterMeasure.mkMetric'`: the outer measure $\mu_m$.
+- `MeasureTheory.OuterMeasure.mkMetric`: the outer measure $\mu_\varphi$.
+- `MeasureTheory.Measure.mkMetric'`: the restriction of $\mu_m$ to the Borel sets, as a `Measure X`.
+- `MeasureTheory.Measure.mkMetric`: the restriction of $\mu_\varphi$ to the Borel sets.
+
 ### Theorems and proofs
 
 **Lemma 1 (Outer measures).** For each $r > 0$, $\mathcal{H}^d_r$ is an outer measure. So $\mathcal{H}^d$ is an outer measure.
@@ -71,6 +86,14 @@ $$R_k = \{x \in A \setminus F : 1/(k+1) \le \operatorname{dist}(x, F) < 1/k\}.$$
 Since $F$ is closed, each $x \notin F$ has $\operatorname{dist}(x, F) > 0$, so $A \setminus F = A_n \cup \bigcup_{k \ge n} R_k$, and
 $$\mu(A \setminus F) \le \mu(A_n) + \sum_{k \ge n} \mu(R_k).$$
 Let $x \in R_i$ and $y \in R_j$ with $j \ge i + 2$. Then $\operatorname{dist}(x, F) \ge 1/(i+1)$ and $\operatorname{dist}(y, F) < 1/j \le 1/(i+2)$, so $d(x, y) \ge 1/(i+1) - 1/(i+2) > 0$. Thus the sets $R_2, R_4, \dots, R_{2m}$ are at positive distance from each other, and the metric property, applied $m - 1$ times, gives $\sum_{k=1}^{m} \mu(R_{2k}) = \mu(R_2 \cup \dots \cup R_{2m}) \le \mu(A)$. The same holds for the odd indices. So $\sum_k \mu(R_k) \le 2\mu(A) < \infty$, and the tails $\sum_{k \ge n} \mu(R_k)$ tend to $0$. With the monotonicity $\mu(A_n) \le \mu(A \setminus F)$, this gives $\mu(A_n) \to \mu(A \setminus F)$. The last claim follows from Lemmas 1 and 2. $\square$
+
+::: mathlib
+`MeasureTheory.OuterMeasure.IsMetric.borel_le_caratheodory` · `Mathlib.MeasureTheory.Measure.Hausdorff`
+
+Theorem 3 for an outer measure `μ` on an extended metric space with `hm : μ.IsMetric`, stated as an inequality of σ-algebras: `borel X ≤ μ.caratheodory`. The Borel measure is then `μ.toMeasure`, as in `MeasureTheory.Measure.mkMetric'`.
+
+<?decl MeasureTheory.OuterMeasure.IsMetric.borel_le_caratheodory?>
+:::
 
 **Theorem 4 (Zero or infinity).** Let $0 \le d_1 < d_2$ and $s \subseteq X$. Then $\mathcal{H}^{d_2}(s) = 0$ or $\mathcal{H}^{d_1}(s) = \infty$.
 
@@ -97,6 +120,8 @@ Now $\mathcal{H}^1$ is a Borel measure by Theorem 3. It is translation invariant
 **Example (the Cantor set).** Let $C$ be the Cantor set of Section 1 and $s = \log 2 / \log 3$, so $3^{s} = 2$. At step $n$ the construction leaves $2^n$ closed intervals of length $3^{-n}$ that cover $C$, and
 $$\sum m_s(t) = 2^n \cdot 3^{-ns} = 2^n \cdot 2^{-n} = 1.$$
 As $3^{-n} \to 0$, this gives $\mathcal{H}^s(C) \le 1$, and by Theorem 4, $\mathcal{H}^d(C) = 0$ for each $d > s$. In particular $\mathcal{H}^1(C) = \lambda(C) = 0$. The lower bound $\mathcal{H}^s(C) > 0$ is also true, but it needs a more careful argument.
+
+**Example (the Lebesgue outer measure is metric).** Let $\lambda^*$ be the Lebesgue outer measure on $\mathbb{R}$, the infimum of $\sum_n (b_n - a_n)$ over the covers of a set by intervals $(a_n, b_n]$. Let $\operatorname{dist}(s, t) = \delta > 0$. An interval $(a, b]$ is a disjoint union of finitely many intervals of length less than $\delta$ with the same total length, so the infimum can use only intervals of length less than $\delta$. Such an interval does not meet both $s$ and $t$, because two of its points are at distance less than $\delta$. So a cover of $s \cup t$ splits into a cover of $s$ and a cover of $t$, and $\lambda^*(s) + \lambda^*(t) \le \lambda^*(s \cup t)$. Subadditivity gives the equality. Theorem 3 then gives again the result of Section 1: each Borel set of $\mathbb{R}$ is Lebesgue measurable.
 
 **Example (counting measure).** By Proposition 5, $\mathcal{H}^0$ on $\mathbb{R}$ is the counting measure. It is not σ-finite, because each set of finite measure is finite and $\mathbb{R}$ is uncountable. So a Hausdorff measure need not be σ-finite, and the uniqueness theorems for σ-finite measures of Chapter 2 do not apply to it.
 

@@ -5,8 +5,12 @@ modules:
   - Mathlib.MeasureTheory.Function.ConvergenceInDistribution
 explains:
   E3: [MeasureTheory.TendstoInDistribution.continuous_comp, MeasureTheory.TendstoInDistribution.continuous_comp_prodMk_of_tendstoInMeasure_const]
-  E2: []
+  E2: [MeasureTheory.TendstoInDistribution.prodMk_of_tendstoInMeasure_const, MeasureTheory.tendstoInDistribution_of_tendstoInMeasure_sub, MeasureTheory.TendstoInMeasure.tendstoInDistribution]
   E1: auto
+lower:
+  MeasureTheory.TendstoInDistribution.prodMk_of_tendstoInMeasure_const: "the step of the proof of the theorem of Slutsky, MeasureTheory.TendstoInDistribution.continuous_comp_prodMk_of_tendstoInMeasure_const, before the continuous map"
+  MeasureTheory.tendstoInDistribution_of_tendstoInMeasure_sub: "a technical step of the proof of the theorem of Slutsky, MeasureTheory.TendstoInDistribution.continuous_comp_prodMk_of_tendstoInMeasure_const"
+  MeasureTheory.TendstoInMeasure.tendstoInDistribution: "a special case of MeasureTheory.tendstoInDistribution_of_tendstoInMeasure_sub with a constant sequence"
 families: []
 requires: [V13, V18.C02, V18.C04]
 reads_with: []
@@ -98,6 +102,20 @@ Theorem 4 for a countably generated filter `l`, with the hypotheses `Continuous 
 **Corollary 5 (Convergence in probability).** If $X_n \to Z$ in probability on one probability space, then $X_n \to Z$ in distribution.
 
 *Proof.* The constant sequence $Z$ tends to $Z$ in distribution. Apply Lemma 3 to $Z$ and $X_n$. $\square$
+
+**Corollary 6 (The pair).** Let $X_n : \Omega \to E$ and $Y_n : \Omega \to E'$ be random variables on one probability space, with $X_n \to Z$ in distribution and $Y_n \to c$ in probability for a constant $c \in E'$. Then $(X_n, Y_n) \to (Z, c)$ in distribution in $E \times E'$.
+
+*Proof.* This is the step before the last one in the proof of Theorem 4: Theorem 1 gives $(X_n, c) \to (Z, c)$, and Lemma 3 replaces $(X_n, c)$ by $(X_n, Y_n)$. $\square$
+
+::: mathlib
+`MeasureTheory.TendstoInDistribution.prodMk_of_tendstoInMeasure_const` · `Mathlib.MeasureTheory.Function.ConvergenceInDistribution`
+
+Corollary 6, with the same hypotheses as the Mathlib form of Theorem 4 except `Continuous g`. Lemma 3 is `MeasureTheory.tendstoInDistribution_of_tendstoInMeasure_sub`, with the hypothesis `TendstoInMeasure μ'' (Y - X) l 0` and `∀ i, AEMeasurable (Y i) μ''`. Corollary 5 is `MeasureTheory.TendstoInMeasure.tendstoInDistribution`. It needs only an extended distance on the target, and asks `[l.NeBot]` and `∀ i, AEMeasurable (X i) μ'`.
+
+<?decl MeasureTheory.TendstoInDistribution.prodMk_of_tendstoInMeasure_const?>
+<?decl MeasureTheory.tendstoInDistribution_of_tendstoInMeasure_sub?>
+<?decl MeasureTheory.TendstoInMeasure.tendstoInDistribution?>
+:::
 
 ### Examples
 

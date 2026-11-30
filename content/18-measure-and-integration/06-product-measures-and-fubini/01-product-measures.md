@@ -6,8 +6,12 @@ modules:
   - Mathlib.MeasureTheory.Constructions.Pi
 explains:
   E3: [MeasureTheory.Measure.prod, MeasureTheory.Measure.prod_apply, MeasureTheory.Measure.prod_prod, MeasureTheory.Measure.prod_eq, MeasureTheory.Measure.pi, MeasureTheory.Measure.pi_pi]
-  E2: [measurable_measure_prodMk_left, measurable_measure_prodMk_left_finite, MeasureTheory.Measure.prod_swap, MeasureTheory.Measure.prod_apply_symm, MeasureTheory.Measure.measure_prod_null, MeasureTheory.Measure.ae_ae_of_ae_prod, MeasureTheory.Measure.volume_eq_prod, MeasureTheory.Measure.ext_prod, MeasureTheory.Measure.pi_eq, MeasureTheory.OuterMeasure.pi, MeasureTheory.volume_pi, MeasureTheory.volume_pi_pi, MeasureTheory.measurePreserving_finTwoArrow]
+  E2: [measurable_measure_prodMk_left, measurable_measure_prodMk_left_finite, MeasureTheory.Measure.prod_swap, MeasureTheory.Measure.prod_apply_symm, MeasureTheory.Measure.measure_prod_null, MeasureTheory.Measure.ae_ae_of_ae_prod, MeasureTheory.Measure.volume_eq_prod, MeasureTheory.Measure.ext_prod, MeasureTheory.Measure.pi_eq, MeasureTheory.OuterMeasure.pi, MeasureTheory.volume_pi, MeasureTheory.volume_pi_pi, MeasureTheory.measurePreserving_finTwoArrow, Measurable.lintegral_prod_right', MeasureTheory.lintegral_lintegral]
   E1: auto
+lower:
+  MeasureTheory.Measure.prod_apply_symm: "Corollary 4 with its proof, the formula of the product measure with the sections in the other order"
+  Measurable.lintegral_prod_right': "the measurability step of the theorem of Tonelli, proved from Theorem 1 by simple functions"
+  MeasureTheory.lintegral_lintegral: "the theorem of Tonelli for an almost everywhere measurable function, a short corollary"
 families: []
 requires: [V13, V18.C01, V18.C02, V18.C03, V18.C04]
 reads_with: ["MIL"]
@@ -64,6 +68,15 @@ $$\int_X \nu(s_x) \, d\mu(x) = \int_Y \mu(s^y) \, d\nu(y).$$
 
 *Proof.* The integral of a measurable function $f \ge 0$ is zero if and only if $f = 0$ almost everywhere (Chapter 4, Section 1). Apply this to $f(x) = \nu(s_x)$. $\square$
 
+**Proposition 6 (Measurability of a partial integral).** Let $\nu$ be s-finite and let $f : X \times Y \to [0, \infty]$ be measurable. Then $x \mapsto \int f(x, y) \, d\nu(y)$ is measurable.
+
+*Proof.* For $f = \mathbf{1}_s$ with $s$ measurable, the integral is $\nu(s_x)$, which is measurable by Theorem 1. The integral is additive and commutes with multiplication by constants in $[0, \infty)$, so the claim holds for simple functions. For a general $f$, choose simple functions $\varphi_n$ that increase to $f$ (Chapter 4, Section 1). For each $x$, monotone convergence shows that $\int \varphi_n(x, y) \, d\nu(y)$ increases to $\int f(x, y) \, d\nu(y)$. A supremum of a sequence of measurable functions is measurable. $\square$
+
+**Proposition 7 (Iterated integral).** Let $\nu$ be s-finite and let $f : X \times Y \to [0, \infty]$ be equal to a measurable function outside a $(\mu \otimes \nu)$-null set. Then
+$$\int_X \int_Y f(x, y) \, d\nu(y) \, d\mu(x) = \int f \, d(\mu \otimes \nu).$$
+
+*Proof.* For a measurable $f$, this is the theorem of Tonelli, Theorem 1 of Section 2. In general, choose a measurable $g$ and a measurable null set $N$ with $f = g$ outside $N$. The integral does not change when the function changes on a null set, so $\int f \, d(\mu \otimes \nu) = \int g \, d(\mu \otimes \nu)$. By Proposition 5, $\nu(N_x) = 0$ for $\mu$-almost every $x$. For such an $x$, the sections $f(x, \cdot)$ and $g(x, \cdot)$ agree outside $N_x$, so their integrals agree. So the inner integrals of $f$ and $g$ agree $\mu$-almost everywhere, and the outer integrals are equal. Apply Tonelli to $g$. $\square$
+
 **Finite products.** For a finite family of σ-finite measures $\mu_i$ on $X_i$, the same method gives a measure $\bigotimes_i \mu_i$ on $\prod_i X_i$ with
 $$\Big(\bigotimes_i \mu_i\Big)\Big(\prod_i A_i\Big) = \prod_i \mu_i(A_i),$$
 and this property fixes it. For $\mathbb{R}^n$ with Lebesgue measure on each factor, this is the $n$-dimensional Lebesgue measure of Chapter 3, Section 2.
@@ -90,6 +103,15 @@ Theorem 3 is `prod_eq`. It asks for `[SigmaFinite μ] [SigmaFinite ν]` and for 
 <?decl MeasureTheory.Measure.prod_swap?>
 <?decl MeasureTheory.Measure.measure_prod_null?>
 <?decl MeasureTheory.Measure.ae_ae_of_ae_prod?>
+:::
+
+::: mathlib
+`Measurable.lintegral_prod_right'` · `Mathlib.MeasureTheory.Measure.Prod`
+
+Proposition 6 is `Measurable.lintegral_prod_right'` for a function on `α × β`, and `Measurable.lintegral_prod_right` states it for a curried function. Proposition 7 is `lintegral_lintegral`. It asks for `[SFinite ν]` and for `AEMeasurable (Function.uncurry f) (μ.prod ν)`, and its right side is written with `z.1` and `z.2`.
+
+<?decl Measurable.lintegral_prod_right'?>
+<?decl MeasureTheory.lintegral_lintegral?>
 :::
 
 ### Examples

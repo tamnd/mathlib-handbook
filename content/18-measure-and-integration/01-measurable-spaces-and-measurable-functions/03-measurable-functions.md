@@ -13,6 +13,9 @@ explains:
   E3: [Measurable, Continuous.measurable, measurable_of_tendsto_metrizable, MeasurableSpace.comap, MeasurableSpace.prod, MeasurableSpace.pi, MeasurableEmbedding.schroederBernstein]
   E2: [Measurable.comp, measurable_generateFrom, measurable_iff_comap_le, MeasurableSpace.map, measurable_of_Iio, Measurable.iSup, Measurable.limsup, Measurable.max, Measurable.prodMk, measurable_pi_iff, MeasurableEmbedding, MeasurableEquiv]
   E1: auto
+lower:
+  MeasurableEmbedding: "the injective form of Measurable that keeps images measurable, the hypothesis of MeasurableEmbedding.schroederBernstein"
+  MeasurableEquiv: "the isomorphism notion for Measurable, a bijection with Measurable in both directions, the conclusion of MeasurableEmbedding.schroederBernstein"
 families: []
 requires: [V03, V04, V13]
 reads_with: ["MIL"]
@@ -233,7 +236,9 @@ From `hf : MeasurableEmbedding f` and `hg : MeasurableEmbedding g` with `f : α 
 
 ### The library around it
 
-A measurable map with a measurable inverse is a `MeasurableEquiv`, written `α ≃ᵐ β`. A measurable injective map that sends measurable sets to measurable sets is a `MeasurableEmbedding`.
+**Definition (measurable embedding).** A map $f : X \to Y$ is a *measurable embedding* if it is injective and measurable and $f(A)$ is measurable for each measurable $A \subseteq X$. Such a map identifies $X$ with the measurable subset $f(X)$ of $Y$, as the theorem of Schröder and Bernstein above uses.
+
+**Definition (measurable equivalence).** A *measurable equivalence* $X \to Y$ is a bijection $f$ such that $f$ and $f^{-1}$ are measurable. It is the isomorphism of measurable spaces, and each measurable equivalence is a measurable embedding.
 
 ::: mathlib
 `MeasurableEmbedding` · `Mathlib.MeasureTheory.MeasurableSpace.Embedding`
